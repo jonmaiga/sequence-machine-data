@@ -128,24 +128,6 @@ end
 
 end A379001.P4191141440423092342
 
-/-! ## A379001.P16872084894348206060
-
-`A379000(n+1)%record[A360458(n+1)]`
--/
-
-namespace A379001.P16872084894348206060
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360458 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A379000 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A379001.P16872084894348206060
-
 /-! ## A379001.P14371478964670858262
 
 `A379000(n+1)+A000007(A003271(n))`
@@ -1837,21 +1819,6 @@ end
 
 end A379014.P634302589241074694
 
-/-! ## A379014.P9312840334424226070
-
-`A055396(A294639(n+1)%A003381(n+1))`
--/
-
-namespace A379014.P9312840334424226070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055396 (Int.tmod (A294639 (n + 1)) (A003381 (n + 1))).toNat
-
-end
-
-end A379014.P9312840334424226070
-
 /-!
 # A379017: a(n) is the number of distinct sums s(m) + s(m+1) + ... + s(m+n-1), where s = A000002, and m >= 1.
 
@@ -2118,21 +2085,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379027.P7492335895592031548
-
-/-! ## A379027.P15867559016612343909
-
-`A077609(A325360(n+1)%A296603(n+1))`
--/
-
-namespace A379027.P15867559016612343909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077609 (Int.tmod (A325360 (n + 1)) (A296603 (n + 1))).toNat
-
-end
-
-end A379027.P15867559016612343909
 
 /-!
 # A379028: The number of modified exponential divisors of n.

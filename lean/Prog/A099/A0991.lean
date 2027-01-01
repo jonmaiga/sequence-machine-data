@@ -76,7 +76,6 @@ import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
-import Seq.B006.C001
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -99,6 +98,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
@@ -6121,6 +6121,10 @@ namespace A099151
 def P4716613026908157015.Spec : Prop :=
   ∀ n, P4716613026908157015.a n = A099151 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4716613026908157015.correct : P4716613026908157015.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A099151] [A099151.P4716613026908157015.a, A099151.P15911777622680170341.a] [A198698, A198698.P9919228672787771968.a]
+
 end A099151
 
 /-! ## A099151.P8371018440625680817
@@ -7796,21 +7800,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A099161.P14121412925691821061
-
-/-! ## A099161.P5530967693108828097
-
-`A243056(A099160(n+1)%A104825(n+1))`
--/
-
-namespace A099161.P5530967693108828097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243056 (Int.tmod (A099160 (n + 1)) (A104825 (n + 1))).toNat
-
-end
-
-end A099161.P5530967693108828097
 
 /-!
 # A099163: Expansion of (1-2*x^2)/((1-2*x)*(1+x-x^2)).

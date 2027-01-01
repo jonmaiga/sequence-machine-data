@@ -96,7 +96,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -1239,21 +1238,6 @@ end A391917
 The programs for A391919, there is no canonical definition to state claims against.
 -/
 
-/-! ## A391919.P594893028577312658
-
-`A394216(n)%A061955(n+3)`
--/
-
-namespace A391919.P594893028577312658
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394216 n) (A061955 (n + 3))
-
-end
-
-end A391919.P594893028577312658
-
 /-! ## A391919.P13532868134596863900
 
 `A394216(n)^A391048(A326842(n))`
@@ -1268,21 +1252,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A391919.P13532868134596863900
-
-/-! ## A391919.P8196218417327179935
-
-`A394216(n)%A066523(A000041(n))`
--/
-
-namespace A391919.P8196218417327179935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394216 n) (A066523 (A000041 n).toNat)
-
-end
-
-end A391919.P8196218417327179935
 
 /-! ## A391919.P5615053841911245606
 
@@ -4463,21 +4432,6 @@ end A391966.P8765272608491150084
 The programs for A391968, there is no canonical definition to state claims against.
 -/
 
-/-! ## A391968.P9573340105968011132
-
-`A391506(n+1)%A391475(3*n+4)²`
--/
-
-namespace A391968.P9573340105968011132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391506 (n + 1)) (A391475 (3 * n + 4) ^ 2)
-
-end
-
-end A391968.P9573340105968011132
-
 /-! ## A391968.P16106860662483864800
 
 `A391506(n+1)+C(2, A362286(2*n+5))`
@@ -4492,21 +4446,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A391968.P16106860662483864800
-
-/-! ## A391968.P14532085762656476437
-
-`A391506(n+1)%A216002(A351016(n))`
--/
-
-namespace A391968.P14532085762656476437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391506 (n + 1)) (A216002 (A351016 n).toNat)
-
-end
-
-end A391968.P14532085762656476437
 
 /-! ## A391968.P1839000575317871154
 

@@ -5643,21 +5643,6 @@ end A034362.P8946873628515156739
 The programs for A034363, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034363.P15910654291736023960
-
-`A364347(A026758(n)%A139065(n+5))`
--/
-
-namespace A034363.P15910654291736023960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364347 (Int.tmod (A026758 n) (A139065 (n + 5))).toNat
-
-end
-
-end A034363.P15910654291736023960
-
 /-! ## A034363.P4950595327545792424
 
 `A366563(A154372(n))`

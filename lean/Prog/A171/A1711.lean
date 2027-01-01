@@ -127,21 +127,6 @@ set_option linter.unreachableTactic false
 The programs for A171101, there is no canonical definition to state claims against.
 -/
 
-/-! ## A171101.P6038461956797713374
-
-`A171100(3*(n+1))%A160677(floor((n+1)*sqrt(5)))`
--/
-
-namespace A171101.P6038461956797713374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A171100 (3 * (n + 1))) (A160677 ⌊(n + 1 : ℝ) * Real.sqrt (5 : ℝ)⌋.toNat)
-
-end
-
-end A171101.P6038461956797713374
-
 /-! ## A171101.P9140614270150602072
 
 `A171100(3*n+3)+A010054(A263241(n+1))`
@@ -780,20 +765,20 @@ end A171122.P18042922782096503438
 The programs for A171123, there is no canonical definition to state claims against.
 -/
 
-/-! ## A171123.P12528798087664290734
+/-! ## A171123.P772164310403462769
 
-`A068505(A171124(n+1)%A171103(n))`
+`A068505(A171124(n+1))`
 -/
 
-namespace A171123.P12528798087664290734
+namespace A171123.P772164310403462769
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068505 (Int.tmod (A171124 (n + 1)) (A171103 n)).toNat
+  A068505 (A171124 (n + 1)).toNat
 
 end
 
-end A171123.P12528798087664290734
+end A171123.P772164310403462769
 
 /-! ## A171123.P9473846722042981647
 
@@ -2807,21 +2792,6 @@ end A171131.P18275354366857396209
 
 The programs for A171132, there is no canonical definition to state claims against.
 -/
-
-/-! ## A171132.P3133002113595374300
-
-`A259091(n)%57`
--/
-
-namespace A171132.P3133002113595374300
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A259091 n) 57
-
-end
-
-end A171132.P3133002113595374300
 
 /-! ## A171132.P16644954774501238122
 

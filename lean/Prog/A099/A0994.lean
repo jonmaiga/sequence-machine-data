@@ -100,6 +100,8 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -113,42 +115,6 @@ import Tactics.unfold_references
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A099400: Square root of a(n) contains the n-th prime as a string of digits to the immediate right of the decimal point (excluding leading zeros).
-
-The programs for A099400, there is no canonical definition to state claims against.
--/
-
-/-! ## A099400.P16536246732381764483
-
-`A034057(A000040(n+1)%A112633(n+1))`
--/
-
-namespace A099400.P16536246732381764483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034057 (Int.tmod (A000040 (n + 1)) (A112633 (n + 1))).toNat
-
-end
-
-end A099400.P16536246732381764483
-
-/-! ## A099400.P5710738414982815749
-
-`A034057(A000040(n+1))%A153753(n+1)`
--/
-
-namespace A099400.P5710738414982815749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034057 (A000040 (n + 1)).toNat) (A153753 (n + 1))
-
-end
-
-end A099400.P5710738414982815749
 
 /-!
 # A099406: Decimal part of 1/a(n) starts with the n-th prime (leading zeros excluded).
@@ -1249,24 +1215,6 @@ end A099422.P7689472176565683912
 The programs for A099423, there is no canonical definition to state claims against.
 -/
 
-/-! ## A099423.P666994461981093260
-
-`Δ[A035687(2*n+5)%A257630(n+1)]`
--/
-
-namespace A099423.P666994461981093260
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035687 (2 * n + 5)) (A257630 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A099423.P666994461981093260
-
 /-! ## A099423.P2904549097278823589
 
 `C(A094266(n+1), A079468(A325566(n+1)))`
@@ -1311,21 +1259,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A099423.P6828668876228217679
-
-/-! ## A099423.P10558178109018228541
-
-`C(A008621(n)%A115425(3*n), A010883(n))`
--/
-
-namespace A099423.P10558178109018228541
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (Int.tmod (A008621 n) (A115425 (3 * n))).toNat (A010883 n).toNat
-
-end
-
-end A099423.P10558178109018228541
 
 /-!
 # A099424: Inverse of A060000.
@@ -2656,6 +2589,10 @@ namespace A099430
 def P12983725124051166146.Spec : Prop :=
   ∀ n, P12983725124051166146.a n = A099430 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12983725124051166146.correct : P12983725124051166146.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A099430] [A099430.P12983725124051166146.a, A099430.P5657682657797432528.a] []
+
 end A099430
 
 /-! ## A099430.P10985853070791694500
@@ -2780,6 +2717,10 @@ namespace A099430
 /-- `xor(1, A166977(n))` -/
 def P14586041159084779429.Spec : Prop :=
   ∀ n, P14586041159084779429.a n = A099430 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P14586041159084779429.correct : P14586041159084779429.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A099430] [A099430.P14586041159084779429.a, A099430.P5657682657797432528.a] [A166977, A166977.P9076702569533789481.a]
 
 end A099430
 

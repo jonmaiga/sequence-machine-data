@@ -6622,21 +6622,6 @@ end
 
 end A381079.P13626464834809260206
 
-/-! ## A381079.P16307308348365456405
-
-`A307744(A164731(n+1)%A092538(n+1))`
--/
-
-namespace A381079.P16307308348365456405
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307744 (Int.tmod (A164731 (n + 1)) (A092538 (n + 1))).toNat
-
-end
-
-end A381079.P16307308348365456405
-
 /-!
 # A381080: a(n) is the number of transitive finite pure sets of depth at most n.
 

@@ -101,7 +101,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2223,21 +2222,6 @@ end
 
 end A308432.P2114181966373841496
 
-/-! ## A308432.P4809345657431221488
-
-`A024000(A334473(n+1))+(n+1)%A000040(n+1)`
--/
-
-namespace A308432.P4809345657431221488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024000 (A334473 (n + 1)).toNat + Int.tmod (n + 1 : ℤ) (A000040 (n + 1))
-
-end
-
-end A308432.P4809345657431221488
-
 /-!
 # A308433: G.f.: x * (d/dx) x * Product_{k>=1} (1 + x^k)^(a(k)/k).
 
@@ -3638,21 +3622,6 @@ end A308457.P7483728630171516007
 
 The programs for A308460, there is no canonical definition to state claims against.
 -/
-
-/-! ## A308460.P520367978462157392
-
-`A004271(A351761(n)%A062572(n+1))`
--/
-
-namespace A308460.P520367978462157392
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004271 (Int.tmod (A351761 n) (A062572 (n + 1))).toNat
-
-end
-
-end A308460.P520367978462157392
 
 /-! ## A308460.P4472253123168798794
 

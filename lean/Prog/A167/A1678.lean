@@ -289,21 +289,6 @@ end
 
 end A167802.P9840093283356004205
 
-/-! ## A167802.P2630131284793186113
-
-`A105878(n+1)%A002997(A008860(n))`
--/
-
-namespace A167802.P2630131284793186113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A105878 (n + 1)) (A002997 (A008860 n).toNat)
-
-end
-
-end A167802.P2630131284793186113
-
 /-!
 # A167804: Numbers with primitive root -8.
 
@@ -662,24 +647,6 @@ end A167805.P7131067676223867482
 
 The programs for A167806, there is no canonical definition to state claims against.
 -/
-
-/-! ## A167806.P10488735505629151475
-
-`A007348(n+1)%Δ[A345459(n)]`
--/
-
-namespace A167806.P10488735505629151475
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345459 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007348 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A167806.P10488735505629151475
 
 /-! ## A167806.P18189005617454848341
 

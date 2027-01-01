@@ -47,6 +47,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C005
 import Seq.B001.C007
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
@@ -3534,7 +3535,7 @@ end A212837
 /-!
 # A212838: Number of 0..n arrays of length 5 with 0 never adjacent to n.
 
-The programs for A212838, the canonical program `A212838.P14930408340236803162` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212838 has offset 1).
+The programs for A212838, the canonical program `A212838.P14930408340236803162` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212838 has offset 1).
 
 The definition of A212838 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3612,7 +3613,7 @@ end A212838
 
 `round(sqrt(A212837(n+1)*A212839(n+1)))`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212838
@@ -3998,7 +3999,7 @@ end A212846.P5119845816604143082
 /-!
 # A212848: Least prime factor of n-th central trinomial coefficient (A002426).
 
-The programs for A212848, the canonical program `A212848.P14152639286408544635` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212848 has offset 0).
+The programs for A212848, the canonical program `A212848.P14152639286408544635` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212848 has offset 0).
 
 The definition of A212848 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4007,7 +4008,7 @@ The definition of A212848 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A020639(A002426(n))`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212848
@@ -6084,7 +6085,7 @@ end A212885.P9398230514628233690
 /-!
 # A212889: Number of (w,x,y,z) with all terms in {0,...,n} and even range.
 
-The programs for A212889, the canonical program `A212889.P10405451188025400219` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212889 has offset 0).
+The programs for A212889, the canonical program `A212889.P10405451188025400219` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212889 has offset 0).
 
 The definition of A212889 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6093,7 +6094,7 @@ The definition of A212889 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A007588(or(1, n))]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212889
@@ -6323,7 +6324,7 @@ end A212889
 /-!
 # A212890: Number of (w,x,y,z) with all terms in {0,...,n} and odd range.
 
-The programs for A212890, the canonical program `A212890.P18130231142045358713` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212890 has offset 0).
+The programs for A212890, the canonical program `A212890.P18130231142045358713` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212890 has offset 0).
 
 The definition of A212890 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6332,7 +6333,7 @@ The definition of A212890 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A007588(n%2+n)]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212890

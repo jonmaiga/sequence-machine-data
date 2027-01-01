@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1632,6 +1633,10 @@ namespace A112606
 /-- `A262780(4*n)` -/
 def P17833910233268442719.Spec : Prop :=
   ∀ n, P17833910233268442719.a n = A112606 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17833910233268442719.correct : P17833910233268442719.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A112606] [A112606.P17833910233268442719.a, A112606.P17885378761059741003.a] [A112604, A112604.P7169979849370553245.a, A262780, A262780.P16622817894387421388.a, A033762, A033762.P13282187029160693838.a, A122860, A122860.P11540737575163240451.f1, A122860.P11540737575163240451.a, A033999, A033999.P17703899380244199787.a, A049347, A049347.P9996747395155426839.a]
 
 end A112606
 
@@ -10084,24 +10089,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A112664.P1762157643795222304
-
-/-! ## A112664.P9429942294075832414
-
-`record[A114728(n+1)%A271269(n+5)]`
--/
-
-namespace A112664.P9429942294075832414
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A114728 (n + 1)) (A271269 (n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A112664.P9429942294075832414
 
 /-!
 # A112666: Semiprimes n such that 3*n + 4 is a square.

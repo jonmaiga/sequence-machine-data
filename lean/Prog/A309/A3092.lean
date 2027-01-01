@@ -31,7 +31,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -2794,24 +2793,6 @@ end
 
 end A309226.P16895145270152763711
 
-/-! ## A309226.P1148219609916342521
-
-`∑[A324783(n)]%A324783(n%A084422(n))`
--/
-
-namespace A309226.P1148219609916342521
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324783 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A324783 (Int.tmod (n : ℤ) (A084422 n)).toNat)
-
-end
-
-end A309226.P1148219609916342521
-
 /-! ## A309226.P764178708562472366
 
 `lt[A008348(n), A001223(n+1)]`
@@ -5290,21 +5271,6 @@ end
 
 end A309261.P6969632214943521828
 
-/-! ## A309261.P10360653157836325611
-
-`A326834(n)%A003271(n)`
--/
-
-namespace A309261.P10360653157836325611
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326834 n) (A003271 n)
-
-end
-
-end A309261.P10360653157836325611
-
 /-! ## A309261.P8462813589903959846
 
 `A326834(n)+A000007(A008034(n))`
@@ -5379,21 +5345,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309261.P5664382025625012590
-
-/-! ## A309261.P13988403172250215955
-
-`A326834(n)%A000664(n)`
--/
-
-namespace A309261.P13988403172250215955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326834 n) (A000664 n)
-
-end
-
-end A309261.P13988403172250215955
 
 /-!
 # A309263: Terms of A140110 that are not divisible by 6.
@@ -6909,21 +6860,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309279.P6905514115828843222
-
-/-! ## A309279.P13208278529972228358
-
-`A382019(n)%A001665(n)`
--/
-
-namespace A309279.P13208278529972228358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382019 n) (A001665 n)
-
-end
-
-end A309279.P13208278529972228358
 
 /-! ## A309279.P12129273479327811271
 

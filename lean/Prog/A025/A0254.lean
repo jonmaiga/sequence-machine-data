@@ -66,7 +66,6 @@ import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -123,21 +122,6 @@ set_option linter.unreachableTactic false
 
 The programs for A025400, there is no canonical definition to state claims against.
 -/
-
-/-! ## A025400.P11006488301667362654
-
-`A024974(A160547(n+1))%A173095(A046854(n))`
--/
-
-namespace A025400.P11006488301667362654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A024974 (A160547 (n + 1)).toNat) (A173095 (A046854 n).toNat)
-
-end
-
-end A025400.P11006488301667362654
 
 /-! ## A025400.P3792857704195871631
 
@@ -762,51 +746,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025411.P15784706436258298022
-
-/-! ## A025411.P12518330968243998758
-
-`A025408(n+1)%A097400(n)`
--/
-
-namespace A025411.P12518330968243998758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025408 (n + 1)) (A097400 n)
-
-end
-
-end A025411.P12518330968243998758
-
-/-! ## A025411.P16060810768204451304
-
-`A025408(n+1)%A063058(n)`
--/
-
-namespace A025411.P16060810768204451304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025408 (n + 1)) (A063058 n)
-
-end
-
-end A025411.P16060810768204451304
-
-/-! ## A025411.P13184498247004678518
-
-`A025408(n+1)%A054738(n)`
--/
-
-namespace A025411.P13184498247004678518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025408 (n + 1)) (A054738 n)
-
-end
-
-end A025411.P13184498247004678518
 
 /-!
 # A025412: Numbers that are the sum of 4 distinct positive cubes in 2 or more ways.
@@ -2314,21 +2253,6 @@ end
 
 end A025432.P17625948797550895496
 
-/-! ## A025432.P1674160885934664268
-
-`(A025423(n)%A180149(n+1))%A025422(n)`
--/
-
-namespace A025432.P1674160885934664268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A025423 n) (A180149 (n + 1))) (A025422 n)
-
-end
-
-end A025432.P1674160885934664268
-
 /-! ## A025432.P8511465360541958461
 
 `A243148(∑[A160755(n+1)])`
@@ -3465,36 +3389,6 @@ end A025438.P1123579950663859355
 
 The programs for A025439, there is no canonical definition to state claims against.
 -/
-
-/-! ## A025439.P2204959514085523799
-
-`A034968(A331844(n)%A039938(n+1))-A357069(n)`
--/
-
-namespace A025439.P2204959514085523799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034968 (Int.tmod (A331844 n) (A039938 (n + 1))).toNat - A357069 n
-
-end
-
-end A025439.P2204959514085523799
-
-/-! ## A025439.P15002978586946791900
-
-`A034968(A331844(n)%A198277(n))-A357069(n)`
--/
-
-namespace A025439.P15002978586946791900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034968 (Int.tmod (A331844 n) (A198277 n)).toNat - A357069 n
-
-end
-
-end A025439.P15002978586946791900
 
 /-! ## A025439.P12034405594176282879
 
@@ -5808,21 +5702,6 @@ end
 
 end A025448.P4734663274068149144
 
-/-! ## A025448.P2308333165464210379
-
-`A053838(A175368(n)%A125576(n+1))`
--/
-
-namespace A025448.P2308333165464210379
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053838 (Int.tmod (A175368 n) (A125576 (n + 1))).toNat
-
-end
-
-end A025448.P2308333165464210379
-
 /-!
 # A025449: Number of partitions of n into 5 nonnegative cubes.
 
@@ -6605,21 +6484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025456.P4907497453630555873
-
-/-! ## A025456.P10118555470797456644
-
-`A001221(A051344(n)%A175524(n+1)²+1)`
--/
-
-namespace A025456.P10118555470797456644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Int.tmod (A051344 n) (A175524 (n + 1) ^ 2) + 1).toNat
-
-end
-
-end A025456.P10118555470797456644
 
 /-! ## A025456.P7569039325799446872
 
@@ -12094,21 +11958,6 @@ end
 
 end A025482.P7549218480443564492
 
-/-! ## A025482.P12500003637701717982
-
-`A053830(A203565(n+1))%A049057(A137899(n+1))`
--/
-
-namespace A025482.P12500003637701717982
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053830 (A203565 (n + 1)).toNat) (A049057 (A137899 (n + 1)).toNat)
-
-end
-
-end A025482.P12500003637701717982
-
 /-! ## A025482.P14448208939311379743
 
 `A053830(A203565(n+1))*A158388(A045943(2*n+1))`
@@ -12123,21 +11972,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025482.P14448208939311379743
-
-/-! ## A025482.P9329852036106946851
-
-`A053830(A203565(n+1))%A049057(A000010(n+1))`
--/
-
-namespace A025482.P9329852036106946851
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053830 (A203565 (n + 1)).toNat) (A049057 (A000010 (n + 1)).toNat)
-
-end
-
-end A025482.P9329852036106946851
 
 /-! ## A025482.P16658241644427070067
 
@@ -12964,29 +12798,6 @@ def P2149876730244771479.Spec : Prop :=
 
 end A025488
 
-/-! ## A025488.P4778219323325330051
-
-`A056099(n%n²)+a(n-1)` with `a(0)=1`
--/
-
-namespace A025488.P4778219323325330051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A056099 (n % n ^ 2) + a (n - 1)
-
-end
-
-end A025488.P4778219323325330051
-
-namespace A025488
-
-/-- `A056099(n%n²)+a(n-1)` -/
-def P4778219323325330051.Spec : Prop :=
-  ∀ n, P4778219323325330051.a n = A025488 n
-
-end A025488
-
 /-! ## A025488.P16201031350048414902
 
 `A056099(round(acot(n)+n))+a(n-1)` with `a(0)=1`
@@ -13181,21 +12992,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025492.P766759223283532961
-
-/-! ## A025492.P16249013340415791876
-
-`A034699((A122416(n+1)-1)%A309343(2*(n+2)))`
--/
-
-namespace A025492.P16249013340415791876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034699 (Int.tmod (A122416 (n + 1) - 1) (A309343 (2 * (n + 2)))).toNat
-
-end
-
-end A025492.P16249013340415791876
 
 /-!
 # A025493: Smallest k that converges after exactly n iterations of the Kempner function A002034.

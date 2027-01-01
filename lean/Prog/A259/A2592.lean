@@ -36,7 +36,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C053
@@ -5516,21 +5516,6 @@ end A259276.P16753914636214184836
 
 The programs for A259277, there is no canonical definition to state claims against.
 -/
-
-/-! ## A259277.P14903768822543357594
-
-`A288519(A000040(n+1)%A010354(2*(n+2)))`
--/
-
-namespace A259277.P14903768822543357594
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288519 (Int.tmod (A000040 (n + 1)) (A010354 (2 * (n + 2)))).toNat
-
-end
-
-end A259277.P14903768822543357594
 
 /-! ## A259277.P13461384500177376479
 

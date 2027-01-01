@@ -95,6 +95,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -864,21 +865,6 @@ end
 
 end A273608.P4499926170595440513
 
-/-! ## A273608.P6169222408344189771
-
-`a(n-1)+A273606(n)%A135705(n)` with `a(0)=1`
--/
-
-namespace A273608.P6169222408344189771
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273606 n) (A135705 n)
-
-end
-
-end A273608.P6169222408344189771
-
 /-! ## A273608.P4161928092138747996
 
 `A273606(n^A262079(n))+a(n-1)` with `a(0)=1`
@@ -1253,21 +1239,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273612.P10491703730600510313
-
-/-! ## A273612.P13950221034111237416
-
-`A273610(n%A199798(n+3))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273612.P13950221034111237416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273610 (Int.tmod (n : ℤ) (A199798 (n + 3))).toNat + a (n - 1)
-
-end
-
-end A273612.P13950221034111237416
 
 /-!
 # A273613: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 809", based on the 5-celled von Neumann neighborhood.
@@ -3110,21 +3081,6 @@ end A273631
 The programs for A273632, there is no canonical definition to state claims against.
 -/
 
-/-! ## A273632.P3833506610466723825
-
-`A123176(A273638(n+1)%A123176(n+1))`
--/
-
-namespace A273632.P3833506610466723825
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123176 (Int.tmod (A273638 (n + 1)) (A123176 (n + 1))).toNat
-
-end
-
-end A273632.P3833506610466723825
-
 /-! ## A273632.P859468416254271701
 
 `A123176(gcd(A185255(n), A273638(n+1)))`
@@ -3307,21 +3263,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273640.P17336380084188901427
-
-/-! ## A273640.P15989630662376410173
-
-`a(n-1)+A258448(n)%A258440(n+1)` with `a(0)=1`
--/
-
-namespace A273640.P15989630662376410173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A258448 n) (A258440 (n + 1))
-
-end
-
-end A273640.P15989630662376410173
 
 /-! ## A273640.P316593681566263015
 
@@ -4075,21 +4016,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273648.P16650004078223149581
-
-/-! ## A273648.P11030817052202676769
-
-`a(n-1)+A273646(n)%A273622(n+1)` with `a(0)=1`
--/
-
-namespace A273648.P11030817052202676769
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273646 n) (A273622 (n + 1))
-
-end
-
-end A273648.P11030817052202676769
 
 /-!
 # A273649: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 817", based on the 5-celled von Neumann neighborhood.
@@ -6837,6 +6763,10 @@ namespace A273669
 def P1191646060169240169.Spec : Prop :=
   ∀ n, P1191646060169240169.a n = A273669 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P1191646060169240169.correct : P1191646060169240169.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A273669] [A273669.P1191646060169240169.a, A273669.P5696104243905990867.a] []
+
 end A273669
 
 /-! ## A273669.P7763844260170219541
@@ -9366,21 +9296,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273685.P5078091400935076615
-
-/-! ## A273685.P4357543257956343578
-
-`a(n-1)+A273683(n)%A002064(n+1)` with `a(0)=1`
--/
-
-namespace A273685.P4357543257956343578
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273683 n) (A002064 (n + 1))
-
-end
-
-end A273685.P4357543257956343578
 
 /-!
 # A273686: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 841", based on the 5-celled von Neumann neighborhood.

@@ -51,6 +51,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -2285,7 +2286,7 @@ end A357937.P16040110167131889378
 /-!
 # A357938: Inverse Moebius transform of n * 2^omega(n).
 
-The programs for A357938, the canonical program `A357938.P1103833149377693178` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357938 has offset 1).
+The programs for A357938, the canonical program `A357938.P1103833149377693178` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357938 has offset 1).
 
 The definition of A357938 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2294,7 +2295,7 @@ The definition of A357938 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A007913(#)*A001615((n+1)/#)]`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A357938

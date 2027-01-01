@@ -78,7 +78,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -384,42 +383,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A222304.P5269841845784184503
-
-/-! ## A222304.P13734704222420684025
-
-`record[A078898(A045980(n+1))%A000124(n)]`
--/
-
-namespace A222304.P13734704222420684025
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A078898 (A045980 (n + 1)).toNat) (A000124 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A222304.P13734704222420684025
-
-/-! ## A222304.P2060564706360478467
-
-`record[A078898(A045980(n+1)%A001844(n))]`
--/
-
-namespace A222304.P2060564706360478467
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078898 (Int.tmod (A045980 (n + 1)) (A001844 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A222304.P2060564706360478467
 
 /-! ## A222304.P11487823208037687241
 
@@ -2168,21 +2131,6 @@ end A222333.P4279777466426778618
 
 The programs for A222334, there is no canonical definition to state claims against.
 -/
-
-/-! ## A222334.P5314392896996037370
-
-`A330780(A187152(n+1)%A080021(n+2))`
--/
-
-namespace A222334.P5314392896996037370
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330780 (Int.tmod (A187152 (n + 1)) (A080021 (n + 2))).toNat
-
-end
-
-end A222334.P5314392896996037370
 
 /-! ## A222334.P10925915651860364731
 

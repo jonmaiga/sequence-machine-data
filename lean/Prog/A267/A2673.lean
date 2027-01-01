@@ -100,6 +100,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -956,32 +958,6 @@ namespace A267309
 /-- `A016725(n+1)+a(n-1)` -/
 def P356890394542522568.Spec : Prop :=
   ∀ n, P356890394542522568.a n = A267309 (n + 1)
-
-end A267309
-
-/-! ## A267309.P7085363852573379931
-
-`∑[A016725(-xor(n, -1))%(32*A005286(n))]`
--/
-
-namespace A267309.P7085363852573379931
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016725 (-Int.xor (n : ℤ) (-1)).toNat) (32 * A005286 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A267309.P7085363852573379931
-
-namespace A267309
-
-/-- `∑[A016725(-xor(n, -1))%(32*A005286(n))]` -/
-def P7085363852573379931.Spec : Prop :=
-  ∀ n, P7085363852573379931.a n = A267309 (n + 1)
 
 end A267309
 
@@ -6083,6 +6059,10 @@ namespace A267354
 def P2214894593857680275.Spec : Prop :=
   ∀ n, P2214894593857680275.a n = A267354 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2214894593857680275.correct : P2214894593857680275.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A267354] [A267354.P2214894593857680275.a, A267354.P7243712219713199985.f1, A267354.P7243712219713199985.a] []
+
 end A267354
 
 /-! ## A267354.P17866316318721195822
@@ -7939,6 +7919,10 @@ namespace A267370
 /-- `∑[3*xor(∑[xor(n, -1)], -1)]` -/
 def P15506379820705313294.Spec : Prop :=
   ∀ n, P15506379820705313294.a n = A267370 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P15506379820705313294.correct : P15506379820705313294.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A267370] [A267370.P15506379820705313294.f2, A267370.P15506379820705313294.f1, A267370.P15506379820705313294.a, A267370.P17383826425187002967.a] [A002411, A002411.P3000284336972342338.a, A028895, A028895.P13551597639118349483.a]
 
 end A267370
 

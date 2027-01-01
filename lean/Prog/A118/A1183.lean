@@ -5742,24 +5742,6 @@ end
 
 end A118374.P10048369972128995832
 
-/-! ## A118374.P2708568596910645977
-
-`∑[A119350(round(ϕ/(n+2)+n))%A167499(n)]`
--/
-
-namespace A118374.P2708568596910645977
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119350 (SequenceMachineLib.roundAway (Real.goldenRatio / (n + 2 : ℝ) + (n : ℝ))).toNat) (A167499 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A118374.P2708568596910645977
-
 /-!
 # A118375: Minimum over all permutations b of 1..n of sum b(i)*b^{-1}(i).
 
@@ -7924,36 +7906,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A118389.P1047870710634346357
-
-/-! ## A118389.P5189982239785309364
-
-`A000124(A118388(n)%(n+1)²)-1`
--/
-
-namespace A118389.P5189982239785309364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000124 (Int.tmod (A118388 n) ((n + 1) ^ 2 : ℤ)).toNat - 1
-
-end
-
-end A118389.P5189982239785309364
-
-/-! ## A118389.P11046463644755867626
-
-`A000096(A118388(n))-A118388(n%(n+1))`
--/
-
-namespace A118389.P11046463644755867626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000096 (A118388 n).toNat - A118388 (n % (n + 1))
-
-end
-
-end A118389.P11046463644755867626
 
 /-! ## A118389.P481617646579261796
 

@@ -39,7 +39,6 @@ import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
-import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -2854,36 +2853,6 @@ def P6182837208206818467.Spec : Prop :=
 
 end A218445
 
-/-! ## A218445.P2839742679953484578
-
-`∑[A083914(comp[2*(n+1)]+1)%36]`
--/
-
-namespace A218445.P2839742679953484578
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 1)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083914 (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n + 1)) 36
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A218445.P2839742679953484578
-
-namespace A218445
-
-/-- `∑[A083914(comp[2*(n+1)]+1)%36]` -/
-def P2839742679953484578.Spec : Prop :=
-  ∀ n, P2839742679953484578.a n = A218445 n
-
-end A218445
-
 /-! ## A218445.P17099391367600796536
 
 `∑[A083914(2*(n+1))]-A083914(2*(n+1))`
@@ -4648,21 +4617,6 @@ end A218466.P671255022042318685
 The programs for A218468, there is no canonical definition to state claims against.
 -/
 
-/-! ## A218468.P11021503516015091548
-
-`A389116(n+1)%A328651(n+5)`
--/
-
-namespace A218468.P11021503516015091548
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389116 (n + 1)) (A328651 (n + 5))
-
-end
-
-end A218468.P11021503516015091548
-
 /-! ## A218468.P7281579361811338141
 
 `A389116(n+1)+A000007(lt[n/(n%2+2)+1, 12]+1)`
@@ -4683,21 +4637,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218468.P7281579361811338141
-
-/-! ## A218468.P15264508950557752657
-
-`A389116(n+1)%A389102(A038620(n))`
--/
-
-namespace A218468.P15264508950557752657
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389116 (n + 1)) (A389102 (A038620 n).toNat)
-
-end
-
-end A218468.P15264508950557752657
 
 /-! ## A218468.P8026473741109404470
 
@@ -5038,36 +4977,6 @@ namespace A218470
 /-- `∑[comp[10*n]]-A000217(n+1)` -/
 def P6027342187976532821.Spec : Prop :=
   ∀ n, P6027342187976532821.a n = A218470 n
-
-end A218470
-
-/-! ## A218470.P4979325613868814997
-
-`∑[comp[10*n]%(n+1)]%A317186(n)`
--/
-
-namespace A218470.P4979325613868814997
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  10 * n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n % (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A317186 n)
-
-end
-
-end A218470.P4979325613868814997
-
-namespace A218470
-
-/-- `∑[comp[10*n]%(n+1)]%A317186(n)` -/
-def P4979325613868814997.Spec : Prop :=
-  ∀ n, P4979325613868814997.a n = A218470 n
 
 end A218470
 

@@ -3167,21 +3167,6 @@ end
 
 end A054240.P825302271802297116
 
-/-! ## A054240.P10219856802536964079
-
-`A294317(A286109(n)%A124110(2*n+3))`
--/
-
-namespace A054240.P10219856802536964079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294317 (Int.tmod (A286109 n) (A124110 (2 * n + 3))).toNat
-
-end
-
-end A054240.P10219856802536964079
-
 /-!
 # A054241: Number of partitions of bit-interleaved numbers; partitions of n in base sqrt(2).
 

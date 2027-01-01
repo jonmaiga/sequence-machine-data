@@ -6122,21 +6122,6 @@ end
 
 end A213983.P18293304244233167313
 
-/-! ## A213983.P9740244889650459713
-
-`sqrt((A000578(n)+A232267(n)²)%A027848(n+1))`
--/
-
-namespace A213983.P9740244889650459713
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A000578 n + A232267 n ^ 2) (A027848 (n + 1)) : ℝ)
-
-end
-
-end A213983.P9740244889650459713
-
 /-!
 # A213984: Number of n X n 0..2 matrices whose square is also a 0..2 matrix.
 

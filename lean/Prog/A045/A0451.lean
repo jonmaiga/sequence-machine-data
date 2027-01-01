@@ -20,7 +20,6 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C035
@@ -1744,29 +1743,6 @@ namespace A045110
 /-- `eq[3, A338854(A057300(n))]` -/
 def P9708657376593018031.Spec : Prop :=
   ∀ n, (P9708657376593018031.a n : ℤ) = A045110 (n + 1)
-
-end A045110
-
-/-! ## A045110.P5889941143300935221
-
-`A329180(A045134(n+1)%A167487(n))`
--/
-
-namespace A045110.P5889941143300935221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329180 (Int.tmod (A045134 (n + 1)) (A167487 n)).toNat
-
-end
-
-end A045110.P5889941143300935221
-
-namespace A045110
-
-/-- `A329180(A045134(n+1)%A167487(n))` -/
-def P5889941143300935221.Spec : Prop :=
-  ∀ n, P5889941143300935221.a n = A045110 (n + 1)
 
 end A045110
 
@@ -11343,24 +11319,6 @@ end
 
 end A045175.P3290687064844453987
 
-/-! ## A045175.P11762256873553422766
-
-`A023732(∑[A237593(n+1)%A076190(2*(n+1))])`
--/
-
-namespace A045175.P11762256873553422766
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237593 (n + 1)) (A076190 (2 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023732 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A045175.P11762256873553422766
-
 /-!
 # A045176: Numbers whose base-5 representation contains exactly one 0 and no 2's.
 
@@ -12482,21 +12440,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A045190.P2846211894711976606
-
-/-! ## A045190.P14155896545313887773
-
-`A023736(A026371(n+1)%A171928(n+1))`
--/
-
-namespace A045190.P14155896545313887773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023736 (Int.tmod (A026371 (n + 1)) (A171928 (n + 1))).toNat
-
-end
-
-end A045190.P14155896545313887773
 
 /-! ## A045190.P16559385379188916760
 

@@ -39,7 +39,6 @@ import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C009
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -752,21 +751,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A373015.P15442137767181433344
-
-/-! ## A373015.P9950139311575337233
-
-`A259361(A003116(n)%A239412(n+3))`
--/
-
-namespace A373015.P9950139311575337233
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259361 (Int.tmod (A003116 n) (A239412 (n + 3))).toNat
-
-end
-
-end A373015.P9950139311575337233
 
 /-!
 # A373016: a(n) is the least positive integer k such that 3*n^2 + 2*n + k is a square.

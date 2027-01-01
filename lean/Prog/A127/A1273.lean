@@ -99,9 +99,11 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -942,20 +944,20 @@ end
 
 end A127311.P11022124968906175993
 
-/-! ## A127311.P8566381305068911607
+/-! ## A127311.P16771821070693925328
 
-`A283442(A127310(n+1)%A073102(n+1))`
+`A283442(A127310(n+1))`
 -/
 
-namespace A127311.P8566381305068911607
+namespace A127311.P16771821070693925328
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283442 (Int.tmod (A127310 (n + 1)) (A073102 (n + 1))).toNat
+  A283442 (A127310 (n + 1)).toNat
 
 end
 
-end A127311.P8566381305068911607
+end A127311.P16771821070693925328
 
 /-! ## A127311.P8006284855063366675
 
@@ -1300,36 +1302,6 @@ theorem P3893912451400267462.correct : P3893912451400267462.Spec := by
 
 end A127316
 
-/-! ## A127316.P10502586207627917841
-
-`n*(n%comp[∑[n]]+n)+71`
--/
-
-namespace A127316.P10502586207627917841
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n + n) + 71
-
-end
-
-end A127316.P10502586207627917841
-
-namespace A127316
-
-/-- `n*(n%comp[∑[n]]+n)+71` -/
-def P10502586207627917841.Spec : Prop :=
-  ∀ n, (P10502586207627917841.a n : ℤ) = A127316 (n + 1)
-
-end A127316
-
 /-! ## A127316.P16721088280643645390
 
 `A000027(or(1, 2*n²)+70)`
@@ -1350,6 +1322,10 @@ namespace A127316
 /-- `A000027(or(1, 2*n²)+70)` -/
 def P16721088280643645390.Spec : Prop :=
   ∀ n, P16721088280643645390.a n = A127316 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P16721088280643645390.correct : P16721088280643645390.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A127316] [A127316.P16721088280643645390.a, A127316.P591630359575799054.a] [A000027, A000027.P10331202704469894836.a]
 
 end A127316
 
@@ -13514,21 +13490,6 @@ end
 
 end A127378.P8751195455418142858
 
-/-! ## A127378.P11795571029471821823
-
-`A127380(A127377(A127380(n)%A014137(n)))`
--/
-
-namespace A127378.P11795571029471821823
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127380 (A127377 (Int.tmod (A127380 n) (A014137 n)).toNat).toNat
-
-end
-
-end A127378.P11795571029471821823
-
 /-!
 # A127379: Signature-permutation of Callan's 2006 bijection on Dyck Paths, mirrored version (A057164-conjugate).
 
@@ -14041,76 +14002,10 @@ end
 end A127386.P257092875586226036
 
 /-!
-# A127387: Signature-permutation of a Catalan automorphism, a self-inverse variant of A127377.
-
-The programs for A127387, there is no canonical definition to state claims against.
--/
-
-/-! ## A127387.P15921569930667499676
-
-`A127379(A127378(n)%A050248(n+1))`
--/
-
-namespace A127387.P15921569930667499676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127379 (Int.tmod (A127378 n) (A050248 (n + 1))).toNat
-
-end
-
-end A127387.P15921569930667499676
-
-/-!
 # A127388: Signature-permutation of a Catalan automorphism, a self-inverse variant of A127379.
 
 The programs for A127388, there is no canonical definition to state claims against.
 -/
-
-/-! ## A127388.P9513843069265517838
-
-`A127379(A089869(n)%A179679(n+1))`
--/
-
-namespace A127388.P9513843069265517838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127379 (Int.tmod (A089869 n) (A179679 (n + 1))).toNat
-
-end
-
-end A127388.P9513843069265517838
-
-/-! ## A127388.P17274772752700874843
-
-`A127379(A089869(n))%A185545(n+1)`
--/
-
-namespace A127388.P17274772752700874843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A127379 (A089869 n).toNat) (A185545 (n + 1))
-
-end
-
-end A127388.P17274772752700874843
-
-/-! ## A127388.P17708672511323513624
-
-`A127379(A089870(n))%A185545(n+1)`
--/
-
-namespace A127388.P17708672511323513624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A127379 (A089870 n).toNat) (A185545 (n + 1))
-
-end
-
-end A127388.P17708672511323513624
 
 /-! ## A127388.P13721214158646918529
 

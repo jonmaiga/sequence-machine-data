@@ -67,7 +67,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1677,21 +1676,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A301175.P13360512101159793110
-
-/-! ## A301175.P9995329660170606738
-
-`A191677(A073471(n)%A126196(n+1))`
--/
-
-namespace A301175.P9995329660170606738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191677 (Int.tmod (A073471 n) (A126196 (n + 1))).toNat
-
-end
-
-end A301175.P9995329660170606738
 
 /-!
 # A301177: Coordination sequence T11 for Zeolite Code SFG.

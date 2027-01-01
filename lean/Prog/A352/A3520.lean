@@ -88,7 +88,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6260,21 +6259,6 @@ end A352063.P672071366420298726
 The programs for A352064, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352064.P16914031897661745281
-
-`A122111(A343012(n+1)%A229861(2*n+1))`
--/
-
-namespace A352064.P16914031897661745281
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122111 (Int.tmod (A343012 (n + 1)) (A229861 (2 * n + 1))).toNat
-
-end
-
-end A352064.P16914031897661745281
-
 /-! ## A352064.P1182273854859388924
 
 `A277905(n+1)%A319068(A330880(n+1))`
@@ -7507,21 +7491,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352085.P1708419983226508688
-
-/-! ## A352085.P15930063356129269371
-
-`A111890(A243611(n+1)%A286845(n+2))`
--/
-
-namespace A352085.P15930063356129269371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111890 (Int.tmod (A243611 (n + 1)) (A286845 (n + 2))).toNat
-
-end
-
-end A352085.P15930063356129269371
 
 /-!
 # A352087: Numbers whose minimal (or greedy) tribonacci representation (A278038) is palindromic.

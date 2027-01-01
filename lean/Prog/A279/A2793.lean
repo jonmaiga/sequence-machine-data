@@ -1754,21 +1754,6 @@ end
 
 end A279329.P11497275201841799194
 
-/-! ## A279329.P11005089233326745679
-
-`abs(A279484(n)%A059890(n+1))`
--/
-
-namespace A279329.P11005089233326745679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A279484 n) (A059890 (n + 1))|
-
-end
-
-end A279329.P11005089233326745679
-
 /-! ## A279329.P11725919851625202836
 
 `A001221(A080513(A331845(n)²))`
@@ -3636,21 +3621,6 @@ end
 
 end A279348.P8829216470009719280
 
-/-! ## A279348.P18048934279550220404
-
-`A250249(A279338(n+1)%A014206(n))`
--/
-
-namespace A279348.P18048934279550220404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250249 (Int.tmod (A279338 (n + 1)) (A014206 n)).toNat
-
-end
-
-end A279348.P18048934279550220404
-
 /-! ## A279348.P11633999678270028200
 
 `A280495(2*A279338(n+1))`
@@ -4504,39 +4474,6 @@ end A279358.P6044309119336578315
 
 The programs for A279360, there is no canonical definition to state claims against.
 -/
-
-/-! ## A279360.P12993897084025934001
-
-`A289813(A279368(n))%p?[A008262(n)]`
--/
-
-namespace A279360.P12993897084025934001
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008262 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A289813 (A279368 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A279360.P12993897084025934001
-
-/-! ## A279360.P16087018175665996340
-
-`A289831(A279368(n))%A095904(n+1)`
--/
-
-namespace A279360.P16087018175665996340
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A289831 (A279368 n).toNat) (A095904 (n + 1))
-
-end
-
-end A279360.P16087018175665996340
 
 /-! ## A279360.P15910022392399558918
 
@@ -5523,42 +5460,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A279367.P2566618576171846418
-
-/-!
-# A279368: Expansion of Product_{k>=1} (1+3*x^(k^2)).
-
-The programs for A279368, there is no canonical definition to state claims against.
--/
-
-/-! ## A279368.P18431751800422676050
-
-`A119353(A279360(n)²%A107610(n+2))`
--/
-
-namespace A279368.P18431751800422676050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119353 (Int.tmod (A279360 n ^ 2) (A107610 (n + 2))).toNat
-
-end
-
-end A279368.P18431751800422676050
-
-/-! ## A279368.P7948903330952938772
-
-`A161830(A279360(n)%A138025(n+1))`
--/
-
-namespace A279368.P7948903330952938772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161830 (Int.tmod (A279360 n) (A138025 (n + 1))).toNat
-
-end
-
-end A279368.P7948903330952938772
 
 /-!
 # A279370: Numerators of coefficients in expansion of (cos(sqrt(x)))/(1 + cos(sqrt(x))).
@@ -7028,25 +6929,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279397.P2111363250163725847
-
-/-!
-# A279398: a(n) is the smallest prime primitive root modulo A193305(n).
-
-The programs for A279398, there is no canonical definition to state claims against.
--/
-
-/-! ## A279398.P41242676530012224
-
-`A111076(A193305(n+1)%A374806(2*(n+2)))`
--/
-
-namespace A279398.P41242676530012224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111076 (Int.tmod (A193305 (n + 1)) (A374806 (2 * (n + 2)))).toNat
-
-end
-
-end A279398.P41242676530012224
 

@@ -81,10 +81,12 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -10983,16 +10985,16 @@ end
 
 end A163096.P16942172664842316688
 
-/-! ## A163096.P8382307764429302858
+/-! ## A163096.P10809428240716505619
 
-`lt[and(1, A081362(n))%2, and(1, n)]`
+`lt[and(1, A081362(n)), and(1, n)]`
 -/
 
-namespace A163096.P8382307764429302858
+namespace A163096.P10809428240716505619
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.land 1 (A081362 n)) 2
+  Int.land 1 (A081362 n)
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   Nat.land 1 n
@@ -11002,7 +11004,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A163096.P8382307764429302858
+end A163096.P10809428240716505619
 
 /-! ## A163096.P15566242414196453018
 

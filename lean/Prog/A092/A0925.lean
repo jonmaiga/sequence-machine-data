@@ -4664,6 +4664,32 @@ def P13705516341296503548.Spec : Prop :=
 
 end A092523
 
+/-! ## A092523.P7425551649527043095
+
+`log2(∏{p}[2*n+1, 2])`
+-/
+
+namespace A092523.P7425551649527043095
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.logb 2 ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℝ)
+
+end
+
+end A092523.P7425551649527043095
+
+namespace A092523
+
+/-- `log2(∏{p}[2*n+1, 2])` -/
+def P7425551649527043095.Spec : Prop :=
+  ∀ n, P7425551649527043095.a n = (A092523 (n + 1) : ℝ)
+
+end A092523
+
 /-! ## A092523.P12832335605557898552
 
 `∑{p}[Δ[n²], ceil(1/#)]`
@@ -4723,32 +4749,6 @@ namespace A092523
 /-- `∑{e}[Δ[n²], ceil(1/#)]` -/
 def P8079182853225631282.Spec : Prop :=
   ∀ n, P8079182853225631282.a n = A092523 (n + 1)
-
-end A092523
-
-/-! ## A092523.P4291518157654263664
-
-`log2(∏{p}[2*n+1, 2%#])`
--/
-
-namespace A092523.P4291518157654263664
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 ((∏ p ∈ Nat.primeFactors (f1 n), 2 % p : ℕ) : ℝ)
-
-end
-
-end A092523.P4291518157654263664
-
-namespace A092523
-
-/-- `log2(∏{p}[2*n+1, 2%#])` -/
-def P4291518157654263664.Spec : Prop :=
-  ∀ n, P4291518157654263664.a n = (A092523 (n + 1) : ℝ)
 
 end A092523
 
@@ -8131,21 +8131,6 @@ end A092539.P6607714282594022787
 
 The programs for A092541, there is no canonical definition to state claims against.
 -/
-
-/-! ## A092541.P13428150038725387212
-
-`A025285(A331418(n)%A018261(n+2))`
--/
-
-namespace A092541.P13428150038725387212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025285 (Int.tmod (A331418 n) (A018261 (n + 2))).toNat
-
-end
-
-end A092541.P13428150038725387212
 
 /-! ## A092541.P4764877140270223821
 

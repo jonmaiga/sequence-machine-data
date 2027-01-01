@@ -76,7 +76,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C009
+import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
@@ -204,24 +204,6 @@ end A009202.P7001019400459759909
 
 The programs for A009204, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009204.P5358610832330658425
-
-`A009258(n)%p?[2^n-1]`
--/
-
-namespace A009204.P5358610832330658425
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A009258 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A009204.P5358610832330658425
 
 /-! ## A009204.P2151453252886495735
 
@@ -1465,21 +1447,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009217.P9000455956586004775
-
-/-! ## A009217.P10816680858992614806
-
-`A009150(n)+A024258(n)+A024258(n)%A013725(n)`
--/
-
-namespace A009217.P10816680858992614806
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009150 n + (A024258 n + Int.tmod (A024258 n) (A013725 n))
-
-end
-
-end A009217.P10816680858992614806
 
 /-! ## A009217.P16536835780470326220
 
@@ -5231,21 +5198,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009269.P17143164666753293804
-
-/-! ## A009269.P1532387614051841053
-
-`A012654(n)+A012405(n)%A132161(n+1)`
--/
-
-namespace A009269.P1532387614051841053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A012654 n + Int.tmod (A012405 n) (A132161 (n + 1))
-
-end
-
-end A009269.P1532387614051841053
 
 /-!
 # A009270: Expansion of exp(tanh(x)*sin(x)).

@@ -899,21 +899,6 @@ end A240008.P17251120875355077748
 The programs for A240009, there is no canonical definition to state claims against.
 -/
 
-/-! ## A240009.P18429242994509745346
-
-`A106619(A242498(n)%A383367(n+1))`
--/
-
-namespace A240009.P18429242994509745346
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106619 (Int.tmod (A242498 n) (A383367 (n + 1))).toNat
-
-end
-
-end A240009.P18429242994509745346
-
 /-! ## A240009.P4290802803193860178
 
 `A263251(A060187(n+5))`
@@ -2057,21 +2042,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240024.P14296435871406614160
-
-/-! ## A240024.P5687371006537738313
-
-`A140209(A238862(n+1)%A189119(n+1))`
--/
-
-namespace A240024.P5687371006537738313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140209 (Int.tmod (A238862 (n + 1)) (A189119 (n + 1))).toNat
-
-end
-
-end A240024.P5687371006537738313
 
 /-!
 # A240025: Characteristic function of quarter squares, cf. A002620.

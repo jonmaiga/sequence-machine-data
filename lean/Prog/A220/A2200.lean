@@ -7687,59 +7687,29 @@ def P16872858247728346492.Spec : Prop :=
 
 end A220098
 
-/-! ## A220098.P1051188679512208404
+/-! ## A220098.P15804263737636365445
 
-`∑[(-1)^(comp[round(n²/8)]-n)]`
+`abs(∑[(-1)^floor(sqrt(8*n+1))])`
 -/
 
-namespace A220098.P1051188679512208404
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n ^ 2 : ℚ) / 8)
-
-open Classical in
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ ((SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) - (n : ℤ) : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A220098.P1051188679512208404
-
-namespace A220098
-
-/-- `∑[(-1)^(comp[round(n²/8)]-n)]` -/
-def P1051188679512208404.Spec : Prop :=
-  ∀ n, P1051188679512208404.a n = (A220098 (n + 1) : ℚ)
-
-end A220098
-
-/-! ## A220098.P4569456894350851013
-
-`abs(∑[(-1)^(floor(sqrt(8*n+1))%2)])`
--/
-
-namespace A220098.P4569456894350851013
+namespace A220098.P15804263737636365445
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ (Nat.sqrt (8 * n + 1) % 2)
+  (-1) ^ Nat.sqrt (8 * n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   |∑ j ∈ Finset.range (n + 1), f1 j|
 
 end
 
-end A220098.P4569456894350851013
+end A220098.P15804263737636365445
 
 namespace A220098
 
-/-- `abs(∑[(-1)^(floor(sqrt(8*n+1))%2)])` -/
-def P4569456894350851013.Spec : Prop :=
-  ∀ n, P4569456894350851013.a n = A220098 (n + 1)
+/-- `abs(∑[(-1)^floor(sqrt(8*n+1))])` -/
+def P15804263737636365445.Spec : Prop :=
+  ∀ n, P15804263737636365445.a n = A220098 (n + 1)
 
 end A220098
 
@@ -7770,32 +7740,6 @@ namespace A220098
 /-- `a((n+1)²%comp[∑[n]])+1` -/
 def P6694409355722479465.Spec : Prop :=
   ∀ n, (P6694409355722479465.a n : ℤ) = A220098 (n + 1)
-
-end A220098
-
-/-! ## A220098.P12748659783562752976
-
-`abs(∑[(-1)^A194959(n+1)])`
--/
-
-namespace A220098.P12748659783562752976
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (A194959 (n + 1) : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
-
-end
-
-end A220098.P12748659783562752976
-
-namespace A220098
-
-/-- `abs(∑[(-1)^A194959(n+1)])` -/
-def P12748659783562752976.Spec : Prop :=
-  ∀ n, P12748659783562752976.a n = (A220098 (n + 1) : ℚ)
 
 end A220098
 

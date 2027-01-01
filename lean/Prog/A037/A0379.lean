@@ -83,12 +83,11 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
+import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -13612,29 +13611,6 @@ def P3395389919091057586.Spec : Prop :=
 
 end A037993
 
-/-! ## A037993.P678612801084746801
-
-`A044849(n+1)%A002189(n)`
--/
-
-namespace A037993.P678612801084746801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044849 (n + 1)) (A002189 n)
-
-end
-
-end A037993.P678612801084746801
-
-namespace A037993
-
-/-- `A044849(n+1)%A002189(n)` -/
-def P678612801084746801.Spec : Prop :=
-  ∀ n, P678612801084746801.a n = A037993 (n + 1)
-
-end A037993
-
 /-!
 # A037997: Numbers whose maximum base-9 run length is 2.
 
@@ -13775,29 +13751,6 @@ namespace A037997
 /-- `eq[2, A043283(A233583(n+1))]` -/
 def P16145891612637142005.Spec : Prop :=
   ∀ n, (P16145891612637142005.a n : ℤ) = A037997 (n + 1)
-
-end A037997
-
-/-! ## A037997.P7239902805927933361
-
-`A044850(n+1)%A002189(n)`
--/
-
-namespace A037997.P7239902805927933361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044850 (n + 1)) (A002189 n)
-
-end
-
-end A037997.P7239902805927933361
-
-namespace A037997
-
-/-- `A044850(n+1)%A002189(n)` -/
-def P7239902805927933361.Spec : Prop :=
-  ∀ n, P7239902805927933361.a n = A037997 (n + 1)
 
 end A037997
 

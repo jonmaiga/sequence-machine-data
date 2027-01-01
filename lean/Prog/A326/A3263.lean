@@ -726,29 +726,6 @@ theorem P15542453405491403579.correct : P15542453405491403579.Spec := by
 
 end A326302
 
-/-! ## A326302.P14060036403111620661
-
-`lcm(n-A055945(n), n%(3*n+1))`
--/
-
-namespace A326302.P14060036403111620661
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm ((n : ℤ) - A055945 n) ((n % (3 * n + 1) : ℕ) : ℤ)
-
-end
-
-end A326302.P14060036403111620661
-
-namespace A326302
-
-/-- `lcm(n-A055945(n), n%(3*n+1))` -/
-def P14060036403111620661.Spec : Prop :=
-  ∀ n, (P14060036403111620661.a n : ℤ) = A326302 n
-
-end A326302
-
 /-! ## A326302.P11365409582024692227
 
 `lcm(A026741(n), A057889(n))`
@@ -4519,20 +4496,20 @@ end A326340
 The programs for A326341, there is no canonical definition to state claims against.
 -/
 
-/-! ## A326341.P17198829189345929618
+/-! ## A326341.P13933749828825875437
 
-`floor(n-atan(n))!-gcd((n%3)%2, floor(n/3))`
+`floor(n-atan(n))!-gcd(n%2, floor(n/3))`
 -/
 
-namespace A326341.P17198829189345929618
+namespace A326341.P13933749828825875437
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial ⌊(n : ℝ) - Real.arctan (n : ℝ)⌋.toNat : ℤ) - (Int.gcd ((n % 3 % 2 : ℕ) : ℤ) ⌊(n : ℚ) / 3⌋ : ℤ)
+  (Nat.factorial ⌊(n : ℝ) - Real.arctan (n : ℝ)⌋.toNat : ℤ) - (Int.gcd ((n % 2 : ℕ) : ℤ) ⌊(n : ℚ) / 3⌋ : ℤ)
 
 end
 
-end A326341.P17198829189345929618
+end A326341.P13933749828825875437
 
 /-! ## A326341.P1874374327775330871
 

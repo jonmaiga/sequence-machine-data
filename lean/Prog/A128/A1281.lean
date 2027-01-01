@@ -9630,21 +9630,6 @@ end
 
 end A128170.P13224864429950902935
 
-/-! ## A128170.P13219569105893041658
-
-`A263297(A233041(n+1)%A024450(n+1))`
--/
-
-namespace A128170.P13219569105893041658
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263297 (Int.tmod (A233041 (n + 1)) (A024450 (n + 1))).toNat
-
-end
-
-end A128170.P13219569105893041658
-
 /-!
 # A128171: Numbers k such that k divides 1 + Sum_{j=1..k} prime(j)^7.
 

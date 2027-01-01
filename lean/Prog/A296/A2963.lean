@@ -4980,32 +4980,6 @@ def P2255920136339484023.Spec : Prop :=
 
 end A296357
 
-/-! ## A296357.P3100541751900520320
-
-`fp[2*n*atan(2*n)]%(n+2)`
--/
-
-namespace A296357.P3100541751900520320
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (2 * n : ℝ) * Real.arctan (2 * n : ℝ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℝ) < f1 j) 0 % (n + 2)
-
-end
-
-end A296357.P3100541751900520320
-
-namespace A296357
-
-/-- `fp[2*n*atan(2*n)]%(n+2)` -/
-def P3100541751900520320.Spec : Prop :=
-  ∀ n, (P3100541751900520320.a n : ℤ) = A296357 (n + 1)
-
-end A296357
-
 /-! ## A296357.P7298720864929896569
 
 `∑[char[A022844(n)]]`
@@ -6528,21 +6502,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296373.P11120626025840878634
-
-/-! ## A296373.P9631522721840009935
-
-`A081607(A126279(n+1)%A139452(n+1))`
--/
-
-namespace A296373.P9631522721840009935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081607 (Int.tmod (A126279 (n + 1)) (A139452 (n + 1))).toNat
-
-end
-
-end A296373.P9631522721840009935
 
 /-!
 # A296374: a(0) = 3; a(n) = a(n-1)*(a(n-1)^2 - 3*a(n-1) + 4)/2.

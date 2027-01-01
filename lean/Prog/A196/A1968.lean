@@ -585,21 +585,6 @@ end
 
 end A196815.P5210273428705617829
 
-/-! ## A196815.P10157607343613278689
-
-`A056239(A196874(n+1)%A016791(n))`
--/
-
-namespace A196815.P10157607343613278689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A196874 (n + 1)) (A016791 n)).toNat
-
-end
-
-end A196815.P10157607343613278689
-
 /-! ## A196815.P5467488538804275531
 
 `A056239(2*A196874(n+1))-1`
@@ -1712,28 +1697,6 @@ end A196843.P8455240399279898787
 
 The programs for A196844, there is no canonical definition to state claims against.
 -/
-
-/-! ## A196844.P6852264706987135954
-
-`(A094638(n+1)+char[16])%Δ[A055161(n)]`
--/
-
-namespace A196844.P6852264706987135954
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  16
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055161 n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A094638 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)) (f2 (n + 1) - f2 n)
-
-end
-
-end A196844.P6852264706987135954
 
 /-! ## A196844.P3528441862537428080
 

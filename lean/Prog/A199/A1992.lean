@@ -81,6 +81,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -573,6 +574,10 @@ namespace A199207
 /-- `abs(xor(7*4^n, -1))` -/
 def P13534078974689310948.Spec : Prop :=
   ∀ n, P13534078974689310948.a n = A199207 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13534078974689310948.correct : P13534078974689310948.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199207] [A199207.P13534078974689310948.a, A199207.P794686200103323019.a] []
 
 end A199207
 
@@ -1423,6 +1428,10 @@ namespace A199209
 def P11700758137060735777.Spec : Prop :=
   ∀ n, (P11700758137060735777.a n : ℤ) = A199209 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11700758137060735777.correct : P11700758137060735777.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199209] [A199209.P11700758137060735777.a, A199209.P9937275797404371116.a] []
+
 end A199209
 
 /-! ## A199209.P817477774794426379
@@ -1445,6 +1454,10 @@ namespace A199209
 /-- `xor(1, 10*4^n)` -/
 def P817477774794426379.Spec : Prop :=
   ∀ n, (P817477774794426379.a n : ℤ) = A199209 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P817477774794426379.correct : P817477774794426379.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199209] [A199209.P817477774794426379.a, A199209.P9937275797404371116.a] []
 
 end A199209
 
@@ -2653,6 +2666,10 @@ namespace A199212
 def P9847116171291940125.Spec : Prop :=
   ∀ n, (P9847116171291940125.a n : ℤ) = A199212 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9847116171291940125.correct : P9847116171291940125.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199212] [A199212.P9847116171291940125.a, A199212.P17062083861671985709.a] []
+
 end A199212
 
 /-! ## A199212.P5686944437264856933
@@ -2675,6 +2692,10 @@ namespace A199212
 /-- `xor(1, 2*5^n)` -/
 def P5686944437264856933.Spec : Prop :=
   ∀ n, (P5686944437264856933.a n : ℤ) = A199212 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5686944437264856933.correct : P5686944437264856933.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199212] [A199212.P5686944437264856933.a, A199212.P17062083861671985709.a] []
 
 end A199212
 
@@ -2813,6 +2834,10 @@ namespace A199212
 def P10458183107429973825.Spec : Prop :=
   ∀ n, P10458183107429973825.a n = (A199212 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10458183107429973825.correct : P10458183107429973825.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199212] [A199212.P10458183107429973825.f1, A199212.P10458183107429973825.a, A199212.P17062083861671985709.a] []
+
 end A199212
 
 /-! ## A199212.P10867286616195809078
@@ -2838,6 +2863,10 @@ namespace A199212
 /-- `xor(2, Δ[5^n])/2` -/
 def P10867286616195809078.Spec : Prop :=
   ∀ n, P10867286616195809078.a n = (A199212 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10867286616195809078.correct : P10867286616195809078.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199212] [A199212.P10867286616195809078.f1, A199212.P10867286616195809078.a, A199212.P17062083861671985709.a] []
 
 end A199212
 
@@ -3842,6 +3871,10 @@ namespace A199214
 def P5247532971352354718.Spec : Prop :=
   ∀ n, P5247532971352354718.a n = A199214 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5247532971352354718.correct : P5247532971352354718.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199214] [A199214.P5247532971352354718.a, A199214.P12604043165413767863.a] []
+
 end A199214
 
 /-! ## A199214.P16554572317344400886
@@ -4246,6 +4279,10 @@ namespace A199215
 def P8779015896174997535.Spec : Prop :=
   ∀ n, P8779015896174997535.a n = A199215 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8779015896174997535.correct : P8779015896174997535.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199215] [A199215.P8779015896174997535.f1, A199215.P8779015896174997535.a, A199215.P11291765218038879646.a] []
+
 end A199215
 
 /-! ## A199215.P8876358924856479688
@@ -4271,6 +4308,10 @@ namespace A199215
 /-- `xor(1, Δ[5^n])` -/
 def P8876358924856479688.Spec : Prop :=
   ∀ n, P8876358924856479688.a n = A199215 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8876358924856479688.correct : P8876358924856479688.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199215] [A199215.P8876358924856479688.f1, A199215.P8876358924856479688.a, A199215.P11291765218038879646.a] []
 
 end A199215
 
@@ -4436,6 +4477,10 @@ namespace A199215
 /-- `or(2, 8*5^n)/2` -/
 def P11597715264288342327.Spec : Prop :=
   ∀ n, P11597715264288342327.a n = (A199215 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11597715264288342327.correct : P11597715264288342327.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199215] [A199215.P11597715264288342327.a, A199215.P11291765218038879646.a] []
 
 end A199215
 
@@ -4622,6 +4667,10 @@ namespace A199216
 def P17444812926871517151.Spec : Prop :=
   ∀ n, (P17444812926871517151.a n : ℤ) = A199216 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17444812926871517151.correct : P17444812926871517151.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199216] [A199216.P17444812926871517151.a, A199216.P4532041409865639420.a] []
+
 end A199216
 
 /-! ## A199216.P7774957840276771370
@@ -4644,6 +4693,10 @@ namespace A199216
 /-- `xor(1, 6*5^n)` -/
 def P7774957840276771370.Spec : Prop :=
   ∀ n, (P7774957840276771370.a n : ℤ) = A199216 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7774957840276771370.correct : P7774957840276771370.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199216] [A199216.P7774957840276771370.a, A199216.P4532041409865639420.a] []
 
 end A199216
 
@@ -6571,27 +6624,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A199245.P4379799436075476903
-
-/-!
-# A199246: T(n,k)=Number of nXk 0..2 arrays with values 0..2 introduced in row major order, the number of instances of each value within one of each other, and every element equal to zero or two horizontal or vertical neighbors.
-
-The programs for A199246, there is no canonical definition to state claims against.
--/
-
-/-! ## A199246.P5799024402128008190
-
-`A085824(A199133(n+1)%A035064(2*n+5))`
--/
-
-namespace A199246.P5799024402128008190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085824 (Int.tmod (A199133 (n + 1)) (A035064 (2 * n + 5))).toNat
-
-end
-
-end A199246.P5799024402128008190
 
 /-!
 # A199247: G.f. satisfies: A(x) = (1 + x*A(x))*(1 + x^2*A(x)^3 + x^3*A(x)^4).

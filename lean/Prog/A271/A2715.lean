@@ -92,6 +92,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -490,6 +491,10 @@ namespace A271508
 /-- `xor(1, 5*n)` -/
 def P16696658799980022158.Spec : Prop :=
   ∀ n, (P16696658799980022158.a n : ℤ) = A271508 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16696658799980022158.correct : P16696658799980022158.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A271508] [A271508.P16696658799980022158.a, A271508.P4197208334142237378.a] []
 
 end A271508
 
@@ -3768,21 +3773,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271537.P18111792317053828708
-
-/-! ## A271537.P6751519298646391260
-
-`A265916(n%A064808(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271537.P6751519298646391260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A265916 (Int.tmod (n : ℤ) (A064808 n)).toNat + a (n - 1)
-
-end
-
-end A271537.P6751519298646391260
 
 /-!
 # A271538: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 379", based on the 5-celled von Neumann neighborhood.

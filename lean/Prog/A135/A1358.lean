@@ -86,7 +86,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -100,6 +99,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2790,21 +2790,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A135830.P7366780526768911886
-
-/-! ## A135830.P17378183144515287425
-
-`abs(A131331(A014132(n+1))%A000040(n+1))`
--/
-
-namespace A135830.P17378183144515287425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A131331 (A014132 (n + 1)).toNat) (A000040 (n + 1))|
-
-end
-
-end A135830.P17378183144515287425
 
 /-!
 # A135831: Independence number of commuting graph of symmetric group S_n.
@@ -7115,6 +7100,10 @@ namespace A135854
 /-- `(n+1)*(A146528(n)-3)` -/
 def P15138864142275313978.Spec : Prop :=
   ∀ n, P15138864142275313978.a n = A135854 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P15138864142275313978.correct : P15138864142275313978.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A135854] [A135854.P15138864142275313978.a, A135854.P13682036248962058383.a] [A146528, A146528.P13692325072109288007.a]
 
 end A135854
 

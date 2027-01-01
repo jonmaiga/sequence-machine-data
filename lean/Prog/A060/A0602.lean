@@ -7176,20 +7176,20 @@ end
 
 end A060253.P1569763040099634539
 
-/-! ## A060253.P762657400975393664
+/-! ## A060253.P15954685931949292372
 
-`A061395(A066277(n+1)%A066270(n+1))`
+`A061395(A066277(n+1))`
 -/
 
-namespace A060253.P762657400975393664
+namespace A060253.P15954685931949292372
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A066277 (n + 1)) (A066270 (n + 1))).toNat
+  A061395 (A066277 (n + 1)).toNat
 
 end
 
-end A060253.P762657400975393664
+end A060253.P15954685931949292372
 
 /-! ## A060253.P15069936052174844497
 
@@ -7208,21 +7208,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060253.P15069936052174844497
-
-/-! ## A060253.P7497649479291331697
-
-`A061395(2*A066277(n+1))`
--/
-
-namespace A060253.P7497649479291331697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (2 * A066277 (n + 1)).toNat
-
-end
-
-end A060253.P7497649479291331697
 
 /-! ## A060253.P13238553456366658491
 
@@ -11526,7 +11511,7 @@ end A060273.P8261664967382296939
 /-!
 # A060275: At least two ordered triples of positive numbers have sum n and equal products.
 
-The programs for A060275, the canonical program `A060275.P15926730302555462033` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060275 has offset 1).
+The programs for A060275, the canonical program `A060275.P15926730302555462033` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060275 has offset 1).
 
 The definition of A060275 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11535,7 +11520,7 @@ The definition of A060275 is `conjectured`: the Lean definition is a formula tha
 
 `floor(atan(∑[n])²+n+13)`
 
-The canonical program, it is in `Seq.B000.C011`.
+The canonical program, it is in `Seq.B000.C012`.
 -/
 
 namespace A060275

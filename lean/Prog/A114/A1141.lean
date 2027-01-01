@@ -108,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -1871,6 +1872,10 @@ namespace A114113
 /-- `a(n-1)-xor(n, -2)` -/
 def P1054277677038016275.Spec : Prop :=
   ∀ n, P1054277677038016275.a n = A114113 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P1054277677038016275.correct : P1054277677038016275.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A114113] [A114113.P1054277677038016275.a, A114113.P17370459495528090053.a] []
 
 end A114113
 
@@ -6422,21 +6427,6 @@ end
 
 end A114138.P4687832224922510358
 
-/-! ## A114138.P12679754142283019311
-
-`A114140(n)%A002907(n)`
--/
-
-namespace A114138.P12679754142283019311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A114140 n) (A002907 n)
-
-end
-
-end A114138.P12679754142283019311
-
 /-! ## A114138.P7444711099060898421
 
 `and(A114140(n), A383046(n+3))`
@@ -6523,21 +6513,6 @@ end A114140
 
 The programs for A114144, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114144.P9274379841045944347
-
-`floor(a(n-1)+log2(2*n))%A265137(3*n+1)` with `a(0)=3, a(1)=1`
--/
-
-namespace A114144.P9274379841045944347
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 1] fun n a =>
-  Int.tmod ⌊(a (n - 1) : ℝ) + Real.logb 2 (2 * n : ℝ)⌋ (A265137 (3 * n + 1))
-
-end
-
-end A114144.P9274379841045944347
 
 /-! ## A114144.P1406207144170317822
 

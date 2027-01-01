@@ -7,6 +7,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A029165.P8435568563777249995
+
+`ogf(1/(1-x^2-x^3+x^5-x^9-x^10+x^11+2x^12+x^13-x^14-x^15+x^19-x^21-x^22+x^24))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A029165.P8435568563777249995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1] [1, 0, -1, -1, 0, 1, 0, 0, 0, -1, -1, 1, 2, 1, -1, -1, 0, 0, 0, 1, 0, -1, -1, 0, 1] n
+
+end
+
+end A029165.P8435568563777249995
+
+noncomputable section
+
+/-- A029165: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^9)*(1-x^10)).
+
+Offset 0, canonical program `A029165.P8435568563777249995`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^9-x^10+x^11+2x^12+x^13-x^14-x^15+x^19-x^21-x^22+x^24))` (program `A029165.P8435568563777249995`, by `A029165.P8435568563777249995.correct`). Lean does not check the parsing of the name. -/
+def A029165 (n : ℕ) : ℤ :=
+  A029165.P8435568563777249995.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^9-x^10+x^11+2x^12+x^13-x^14-x^15+x^19-x^21-x^22+x^24))` (program `A029165.P8435568563777249995`, by `A029165.P8435568563777249995.correct`). Lean does not check the parsing of the name. -/
+def A029165.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A029166.P2591756859438241884
 
 `ogf(1/(1-x^2-x^3+x^5-x^9+x^12+x^13-x^16+x^20-x^22-x^23+x^25))`
@@ -29297,38 +29327,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A037029.anchor (n : ℕ) (hn : 1 ≤ n) : A037029 n = (Nat.nth (fun p => p.Prime ∧ p % 666 = 1) (n - 1) : ℤ)` in `Proof.A037.A037029`. -/
 def A037029.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A037031.P17145770370026652645
-
-`C(n, ∑[∑{p}[n, C(#, n)]])`
--/
-
-namespace A037031.P17145770370026652645
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), Nat.choose p n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose n (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A037031.P17145770370026652645
-
-noncomputable section
-
-/-- A037031: Number of combinations of n objects taken pi(n) at a time.
-
-Offset 0, canonical program `A037031.P17145770370026652645`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 452 terms. -/
-def A037031 (n : ℕ) : ℤ :=
-  (A037031.P17145770370026652645.a n : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 452 terms. -/
-def A037031.provenance : SequenceMachineLib.Provenance := .conjectured
 

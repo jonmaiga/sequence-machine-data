@@ -99,7 +99,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -486,27 +485,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133907.P2270167077486719151
-
-/-!
-# A133908: Least odd prime number m such that binomial(n+m,m) mod m = 1.
-
-The programs for A133908, there is no canonical definition to state claims against.
--/
-
-/-! ## A133908.P8609824983200025242
-
-`A007918(A133909(n+1)%A020602(n+1))`
--/
-
-namespace A133908.P8609824983200025242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007918 (Int.tmod (A133909 (n + 1)) (A020602 (n + 1))).toNat
-
-end
-
-end A133908.P8609824983200025242
 
 /-!
 # A133910: Period numbers of A133900 divided by n^2.
@@ -4024,21 +4002,6 @@ end
 
 end A133946.P3096634512173210139
 
-/-! ## A133946.P14411018640572719235
-
-`A145340(A115017(n+1)%A031652(n+1))`
--/
-
-namespace A133946.P14411018640572719235
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145340 (Int.tmod (A115017 (n + 1)) (A031652 (n + 1))).toNat
-
-end
-
-end A133946.P14411018640572719235
-
 /-! ## A133946.P10375462239864123967
 
 `A034463(4*A115017(n+1))`
@@ -4668,36 +4631,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133950.P3001513956647614628
-
-/-! ## A133950.P933634386185540423
-
-`A000005(C(n+2, 2))%(n+3)-A133949(n+1)`
--/
-
-namespace A133950.P933634386185540423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000005 (Nat.choose (n + 2) 2)) (n + 3 : ℤ) - A133949 (n + 1)
-
-end
-
-end A133950.P933634386185540423
-
-/-! ## A133950.P3685069332225484684
-
-`A000005(A000217(n+1))%(n+5)-A133949(n+1)`
--/
-
-namespace A133950.P3685069332225484684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000005 (A000217 (n + 1)).toNat) (n + 5 : ℤ) - A133949 (n + 1)
-
-end
-
-end A133950.P3685069332225484684
 
 /-! ## A133950.P4083437965738648795
 

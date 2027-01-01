@@ -23,6 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -89,7 +90,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
@@ -7658,21 +7658,6 @@ end
 
 end A082340.P8719067853560058109
 
-/-! ## A082340.P16840589733518954837
-
-`A122334(A122301(n)%A200504(n+1))`
--/
-
-namespace A082340.P16840589733518954837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122334 (Int.tmod (A122301 n) (A200504 (n + 1))).toNat
-
-end
-
-end A082340.P16840589733518954837
-
 /-! ## A082340.P5811554538952736983
 
 `A069787(A082325(A082325(A072798(A072798(n)))))`
@@ -7741,21 +7726,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082341.P11187326919502135946
-
-/-! ## A082341.P1374363095553586555
-
-`A130936(n)%A003064(n)`
--/
-
-namespace A082341.P1374363095553586555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130936 n) (A003064 n)
-
-end
-
-end A082341.P1374363095553586555
 
 /-! ## A082341.P85768199047316587
 
@@ -8696,21 +8666,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082349.P8367836634219996868
-
-/-! ## A082349.P5326286877865426680
-
-`A123499(A089867(n)%A127066(n))`
--/
-
-namespace A082349.P5326286877865426680
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123499 (Int.tmod (A089867 n) (A127066 n)).toNat
-
-end
-
-end A082349.P5326286877865426680
 
 /-!
 # A082350: Permutation of natural numbers induced by the Catalan bijection gma082350 acting on the parenthesizations encoded by A014486/A063171.

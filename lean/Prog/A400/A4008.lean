@@ -1768,66 +1768,6 @@ end A400829.P14621172052508866176
 The programs for A400832, there is no canonical definition to state claims against.
 -/
 
-/-! ## A400832.P15261517131201827491
-
-`A400834(n+1)%A082534(A211423(2*n+3))`
--/
-
-namespace A400832.P15261517131201827491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400834 (n + 1)) (A082534 (A211423 (2 * n + 3)).toNat)
-
-end
-
-end A400832.P15261517131201827491
-
-/-! ## A400832.P8556744217910844613
-
-`A400834(n+1)%A000010(A008000(n+1))`
--/
-
-namespace A400832.P8556744217910844613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400834 (n + 1)) (A000010 (A008000 (n + 1)).toNat)
-
-end
-
-end A400832.P8556744217910844613
-
-/-! ## A400832.P9677450211982860855
-
-`A400834(n+1)%A000079(A046693(n))`
--/
-
-namespace A400832.P9677450211982860855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400834 (n + 1)) (A000079 (A046693 n).toNat)
-
-end
-
-end A400832.P9677450211982860855
-
-/-! ## A400832.P1752851331939572700
-
-`A400834(n+1)%A001550(n)`
--/
-
-namespace A400832.P1752851331939572700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400834 (n + 1)) (A001550 n)
-
-end
-
-end A400832.P1752851331939572700
-
 /-! ## A400832.P13633784954246273666
 
 `and(A018886(n+1), A400834(n+1))`
@@ -2002,21 +1942,6 @@ end
 
 end A400832.P12709139120825904084
 
-/-! ## A400832.P8607213708184900878
-
-`A400834(n+1)%A000980(n)`
--/
-
-namespace A400832.P8607213708184900878
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400834 (n + 1)) (A000980 n)
-
-end
-
-end A400832.P8607213708184900878
-
 /-! ## A400832.P2940089037158783176
 
 `and(A103454(n), A400834(n+1))`
@@ -2142,21 +2067,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A400833.P15184798409404131062
-
-/-! ## A400833.P10755553049981513678
-
-`A400831(n+1)%A020895(A000031(n))`
--/
-
-namespace A400833.P10755553049981513678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A400831 (n + 1)) (A020895 (A000031 n).toNat)
-
-end
-
-end A400833.P10755553049981513678
 
 /-!
 # A400835: After the initial 0, numbers k such that k is a multiple of A007947(A327860(k)).
@@ -3801,29 +3711,6 @@ def P1320321163544664813.Spec : Prop :=
 theorem P1320321163544664813.correct : P1320321163544664813.Spec := by
   intro n
   simp only [A400872, Nat.add_sub_cancel]
-
-end A400872
-
-/-! ## A400872.P4437418686059593067
-
-`A159793(A049419(n+1)%A207015(n+1))/2`
--/
-
-namespace A400872.P4437418686059593067
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A159793 (Int.tmod (A049419 (n + 1)) (A207015 (n + 1))).toNat : ℚ) / 2
-
-end
-
-end A400872.P4437418686059593067
-
-namespace A400872
-
-/-- `A159793(A049419(n+1)%A207015(n+1))/2` -/
-def P4437418686059593067.Spec : Prop :=
-  ∀ n, P4437418686059593067.a n = (A400872 (n + 1) : ℚ)
 
 end A400872
 

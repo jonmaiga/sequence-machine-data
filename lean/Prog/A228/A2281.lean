@@ -99,6 +99,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -112,6 +113,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -405,21 +407,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228103.P2866976380836190578
-
-/-! ## A228103.P13987168486374222164
-
-`A228381(n+1)%A238237(n+1)*A228381(n+1)`
--/
-
-namespace A228103.P13987168486374222164
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A228381 (n + 1)) (A238237 (n + 1)) * A228381 (n + 1)
-
-end
-
-end A228103.P13987168486374222164
 
 /-!
 # A228104: Numbers of form 2^(2i-1)*3^j, with i,j > 0.
@@ -4153,6 +4140,10 @@ namespace A228137
 def P17014793821012489540.Spec : Prop :=
   ∀ n, P17014793821012489540.a n = A228137 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17014793821012489540.correct : P17014793821012489540.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A228137] [A228137.P17014793821012489540.a, A228137.P6373566349085021603.a] []
+
 end A228137
 
 /-! ## A228137.P6647583650274693604
@@ -4394,6 +4385,10 @@ namespace A228137
 /-- `3*(2*n-and(1, n))+1` -/
 def P295850152688517531.Spec : Prop :=
   ∀ n, P295850152688517531.a n = A228137 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P295850152688517531.correct : P295850152688517531.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A228137] [A228137.P295850152688517531.a, A228137.P6373566349085021603.a] []
 
 end A228137
 

@@ -90,6 +90,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3178,46 +3179,6 @@ end A327843.P4920546406930571006
 
 The programs for A327844, there is no canonical definition to state claims against.
 -/
-
-/-! ## A327844.P9995105149550994622
-
-`A002326((n-C(∑[char[∑[n]]], 2))%A154756(2*n+1))`
--/
-
-namespace A327844.P9995105149550994622
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002326 (Int.tmod ((n : ℤ) - (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j) 2 : ℤ)) (A154756 (2 * n + 1))).toNat
-
-end
-
-end A327844.P9995105149550994622
-
-/-! ## A327844.P3021649989336119725
-
-`A007733(A054582(n)%A058324(n+1))`
--/
-
-namespace A327844.P3021649989336119725
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007733 (Int.tmod (A054582 n) (A058324 (n + 1))).toNat
-
-end
-
-end A327844.P3021649989336119725
 
 /-! ## A327844.P14127215957281326596
 

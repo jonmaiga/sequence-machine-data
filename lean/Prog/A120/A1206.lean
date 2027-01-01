@@ -1360,32 +1360,6 @@ def P14999692380465861264.Spec : Prop :=
 
 end A120614
 
-/-! ## A120614.P16218996059518239184
-
-`Δ[floor(ϕ*floor((n+1)/ϕ))]%3`
--/
-
-namespace A120614.P16218996059518239184
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.goldenRatio * (⌊(n + 1 : ℝ) / Real.goldenRatio⌋ : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A120614.P16218996059518239184
-
-namespace A120614
-
-/-- `Δ[floor(ϕ*floor((n+1)/ϕ))]%3` -/
-def P16218996059518239184.Spec : Prop :=
-  ∀ n, P16218996059518239184.a n = A120614 (n + 1)
-
-end A120614
-
 /-! ## A120614.P10708640532839093545
 
 `and(3, Δ[floor(ϕ*floor((n+1)/ϕ))])`

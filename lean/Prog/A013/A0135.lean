@@ -54,6 +54,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -64,6 +65,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -122,21 +124,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013501.P4939140725881866628
-
-/-! ## A013501.P13340959764423331214
-
-`A013337(n)+-A013333(n)%A332168(n)`
--/
-
-namespace A013501.P13340959764423331214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013337 n + Int.tmod (-A013333 n) (A332168 n)
-
-end
-
-end A013501.P13340959764423331214
 
 /-!
 # A013502: exp(sec(x)-cosh(x))=1+4/4!*x^4+60/6!*x^6+1944/8!*x^8+100920/10!*x^10...
@@ -2009,6 +1996,10 @@ namespace A013574
 /-- `and(2, n+1)!+3*n+2` -/
 def P4251729043928834837.Spec : Prop :=
   ∀ n, (P4251729043928834837.a n : ℤ) = A013574 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4251729043928834837.correct : P4251729043928834837.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A013574] [A013574.P4251729043928834837.a, A013574.P10430781450455716447.a] []
 
 end A013574
 

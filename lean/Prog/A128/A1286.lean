@@ -1735,38 +1735,6 @@ theorem P777128105605663225.correct : P777128105605663225.Spec := by
 
 end A128615
 
-/-! ## A128615.P9014426397929923888
-
-`Δ[∑[∑[n+1]]%(n+1)]%(n+1)`
--/
-
-namespace A128615.P9014426397929923888
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f2 j) % (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f1 (n + 1) : ℤ) - (f1 n : ℤ)) (n + 1 : ℤ)
-
-end
-
-end A128615.P9014426397929923888
-
-namespace A128615
-
-/-- `Δ[∑[∑[n+1]]%(n+1)]%(n+1)` -/
-def P9014426397929923888.Spec : Prop :=
-  ∀ n, P9014426397929923888.a n = A128615 n
-
-end A128615
-
 /-! ## A128615.P15542887214893265868
 
 `Δ[(n+1)/(n-2)*a(n-3)]` with `a(0)=0, a(1)=0, a(2)=1`
@@ -8698,21 +8666,6 @@ end A128650
 
 The programs for A128651, there is no canonical definition to state claims against.
 -/
-
-/-! ## A128651.P11493569552138995619
-
-`A261969(A284318(n+1)%A189556(n+1))`
--/
-
-namespace A128651.P11493569552138995619
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261969 (Int.tmod (A284318 (n + 1)) (A189556 (n + 1))).toNat
-
-end
-
-end A128651.P11493569552138995619
 
 /-! ## A128651.P16049779561966336825
 

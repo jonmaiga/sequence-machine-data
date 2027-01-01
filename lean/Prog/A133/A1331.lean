@@ -109,8 +109,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3296,6 +3296,10 @@ namespace A133124
 def P18235482370849061512.Spec : Prop :=
   ∀ n, (P18235482370849061512.a n : ℤ) = A133124 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18235482370849061512.correct : P18235482370849061512.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133124] [A133124.P18235482370849061512.f1, A133124.P18235482370849061512.a, A133124.P5601932439144371696.a] []
+
 end A133124
 
 /-! ## A133124.P14892811730453752768
@@ -5900,6 +5904,10 @@ namespace A133140
 def P11969718683664717146.Spec : Prop :=
   ∀ n, (P11969718683664717146.a n : ℤ) = A133140 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11969718683664717146.correct : P11969718683664717146.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133140] [A133140.P11969718683664717146.a, A133140.P6737886990711371856.a] []
+
 end A133140
 
 /-! ## A133140.P6568251227110302642
@@ -7251,21 +7259,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133153.P14705579132502684478
-
-/-! ## A133153.P8440060240659093798
-
-`A004396(A335754(n)%A335752(n+1))`
--/
-
-namespace A133153.P8440060240659093798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004396 (Int.tmod (A335754 n) (A335752 (n + 1))).toNat
-
-end
-
-end A133153.P8440060240659093798
 
 /-!
 # A133155: Numbers formed by setting bits representing odd primes, where bit_no = (prime - 1)/2. Setting bit number b is the same as OR-ing with 2^b (i.e., bit numbers start at zero).

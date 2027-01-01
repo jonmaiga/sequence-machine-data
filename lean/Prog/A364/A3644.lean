@@ -3074,21 +3074,6 @@ end
 
 end A364434.P9107899210906528001
 
-/-! ## A364434.P1103797607978320666
-
-`A365277(A325862(n)%-A365280(n+1))`
--/
-
-namespace A364434.P1103797607978320666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A365277 (Int.tmod (A325862 n) (-A365280 (n + 1))).toNat
-
-end
-
-end A364434.P1103797607978320666
-
 /-!
 # A364437: G.f. satisfies A(x) = 1 - x*(1 - 2*A(x)^3).
 

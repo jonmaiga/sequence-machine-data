@@ -102,6 +102,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3313,6 +3315,10 @@ namespace A057721
 /-- `xor(n², -1)²+n²` -/
 def P4356782814717941042.Spec : Prop :=
   ∀ n, P4356782814717941042.a n = A057721 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4356782814717941042.correct : P4356782814717941042.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A057721] [A057721.P4356782814717941042.a, A057721.P14460608629272421114.a] []
 
 end A057721
 
@@ -7984,6 +7990,10 @@ namespace A057769
 def P11002486173610570820.Spec : Prop :=
   ∀ n, P11002486173610570820.a n = A057769 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P11002486173610570820.correct : P11002486173610570820.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A057769] [A057769.P11002486173610570820.a, A057769.P4527469839372896610.a] [A046092, A046092.P16411658895297056450.a]
+
 end A057769
 
 /-! ## A057769.P6177649215102397654
@@ -11192,21 +11202,6 @@ end A057789
 
 The programs for A057790, there is no canonical definition to state claims against.
 -/
-
-/-! ## A057790.P4537405150621905748
-
-`A030530(A227690(n)%A335735(n+1))`
--/
-
-namespace A057790.P4537405150621905748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030530 (Int.tmod (A227690 n) (A335735 (n + 1))).toNat
-
-end
-
-end A057790.P4537405150621905748
 
 /-! ## A057790.P15368229405207711105
 

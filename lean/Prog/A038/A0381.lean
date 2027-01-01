@@ -39,6 +39,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
@@ -112,6 +113,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -2656,21 +2658,6 @@ end A038114.P7729786790521481083
 The programs for A038115, there is no canonical definition to state claims against.
 -/
 
-/-! ## A038115.P17130668122039054689
-
-`A038116(A038128(2*n)%A038120(n))`
--/
-
-namespace A038115.P17130668122039054689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038116 (Int.tmod (A038128 (2 * n)) (A038120 n)).toNat
-
-end
-
-end A038115.P17130668122039054689
-
 /-! ## A038115.P10113499528339935455
 
 `filter[A037089(n), A130630(#)]`
@@ -2770,21 +2757,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A038116.P5520867424609461036
-
-/-! ## A038116.P14394928736882441687
-
-`A038118(A007094(n)%A038120(n))`
--/
-
-namespace A038116.P14394928736882441687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038118 (Int.tmod (A007094 n) (A038120 n)).toNat
-
-end
-
-end A038116.P14394928736882441687
 
 /-! ## A038116.P12461423323475353162
 
@@ -4813,6 +4785,10 @@ namespace A038129
 def P17809835752384371639.Spec : Prop :=
   ∀ n, P17809835752384371639.a n = A038129 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17809835752384371639.correct : P17809835752384371639.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A038129] [A038129.P17809835752384371639.f1, A038129.P17809835752384371639.a, A038129.P8954428659597837511.a] []
+
 end A038129
 
 /-! ## A038129.P2190070970547619143
@@ -5538,21 +5514,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A038134.P15259917670741867773
-
-/-! ## A038134.P8593298752691904362
-
-`A389713(n+1)%A034820(n)`
--/
-
-namespace A038134.P8593298752691904362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389713 (n + 1)) (A034820 n)
-
-end
-
-end A038134.P8593298752691904362
 
 /-! ## A038134.P12313250082568963615
 

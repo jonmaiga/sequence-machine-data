@@ -96,6 +96,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -1345,21 +1346,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A135021.P3222328083226704585
-
-/-! ## A135021.P11801110728331873535
-
-`A102480(A061579(n)%A007198(n+1))`
--/
-
-namespace A135021.P11801110728331873535
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102480 (Int.tmod (A061579 n) (A007198 (n + 1))).toNat
-
-end
-
-end A135021.P11801110728331873535
 
 /-! ## A135021.P9185740049381043280
 
@@ -2902,29 +2888,6 @@ def P7866065732954042731.Spec : Prop :=
 
 end A135034
 
-/-! ## A135034.P17079802435892162307
-
-`ceil(root(n, 2))%(n+1)`
--/
-
-namespace A135034.P17079802435892162307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n : ℝ) ^ (1 / (2 : ℝ))⌉ (n + 1 : ℤ)
-
-end
-
-end A135034.P17079802435892162307
-
-namespace A135034
-
-/-- `ceil(root(n, 2))%(n+1)` -/
-def P17079802435892162307.Spec : Prop :=
-  ∀ n, P17079802435892162307.a n = A135034 n
-
-end A135034
-
 /-! ## A135034.P6383798123220633216
 
 `∑[and(1, char[n²+1])]`
@@ -3262,36 +3225,6 @@ namespace A135034
 /-- `comp[lcm(n, n+1)+1]-n` -/
 def P2657850045364995525.Spec : Prop :=
   ∀ n, P2657850045364995525.a n = A135034 n
-
-end A135034
-
-/-! ## A135034.P8902462358287718036
-
-`∑[char[(n%(n+1))²+1]]`
--/
-
-namespace A135034.P8902462358287718036
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n % (n + 1)) ^ 2 + 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A135034.P8902462358287718036
-
-namespace A135034
-
-/-- `∑[char[(n%(n+1))²+1]]` -/
-def P8902462358287718036.Spec : Prop :=
-  ∀ n, (P8902462358287718036.a n : ℤ) = A135034 n
 
 end A135034
 
@@ -6142,21 +6075,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A135052.P17087438909095159026
-
-/-! ## A135052.P16736308763504826641
-
-`or(A087432(n)%A180514(3*n+5), ceil(n/2))`
--/
-
-namespace A135052.P16736308763504826641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A087432 n) (A180514 (3 * n + 5))) ⌈(n : ℚ) / 2⌉
-
-end
-
-end A135052.P16736308763504826641
 
 /-! ## A135052.P13682105192663338557
 

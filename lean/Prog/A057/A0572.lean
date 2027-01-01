@@ -302,21 +302,6 @@ end A057203.P16735974843259360508
 The programs for A057204, there is no canonical definition to state claims against.
 -/
 
-/-! ## A057204.P7773141236599846967
-
-`A124988(n+1)%A124989(lcm(2, n+1))`
--/
-
-namespace A057204.P7773141236599846967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A124988 (n + 1)) (A124989 (Nat.lcm 2 (n + 1)))
-
-end
-
-end A057204.P7773141236599846967
-
 /-! ## A057204.P3064756897791038933
 
 `A124988(n+1)^A007318(A026021(n))`

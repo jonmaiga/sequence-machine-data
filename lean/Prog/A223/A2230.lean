@@ -1273,21 +1273,6 @@ end
 
 end A223028.P11943003576458110232
 
-/-! ## A223028.P12286214641699436062
-
-`xor(A077957(n)%A052552(n), A223468(n+1))`
--/
-
-namespace A223028.P12286214641699436062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A077957 n) (A052552 n)) (A223468 (n + 1))
-
-end
-
-end A223028.P12286214641699436062
-
 /-! ## A223028.P17483171209311515476
 
 `A223468(n+1)+A060546(n)-A060546(n+1)`
@@ -3905,21 +3890,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223083.P17684982269559388694
-
-/-! ## A223083.P1223973862559748405
-
-`A185589(n+3)%A274363(A008726(n))`
--/
-
-namespace A223083.P1223973862559748405
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A185589 (n + 3)) (A274363 (A008726 n).toNat)
-
-end
-
-end A223083.P1223973862559748405
 
 /-! ## A223083.P13245852459611542952
 

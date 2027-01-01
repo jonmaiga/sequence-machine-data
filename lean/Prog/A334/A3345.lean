@@ -94,6 +94,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -2391,21 +2392,6 @@ end
 
 end A334541.P18194867534772563280
 
-/-! ## A334541.P18213852212172531685
-
-`A038754(A103221(A334732(n+1))%A274154(n))`
--/
-
-namespace A334541.P18213852212172531685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038754 (Int.tmod (A103221 (A334732 (n + 1)).toNat) (A274154 n)).toNat
-
-end
-
-end A334541.P18213852212172531685
-
 /-! ## A334541.P6692585559301212464
 
 `A175128(A167389(n+1))`
@@ -2954,27 +2940,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334548.P16982594448959516574
-
-/-!
-# A334549: Array read by antidiagonals: T(n,k) is the number of {-1,0,1} n X k matrices with all rows and columns summing to zero.
-
-The programs for A334549, there is no canonical definition to state claims against.
--/
-
-/-! ## A334549.P9087582801813328665
-
-`A031876(A119329(n)%A031642(n+1))`
--/
-
-namespace A334549.P9087582801813328665
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031876 (Int.tmod (A119329 n) (A031642 (n + 1))).toNat
-
-end
-
-end A334549.P9087582801813328665
 
 /-!
 # A334551: Number of fixed polyominoes with 2n-1 cells and width and height both equal to n.
@@ -3589,6 +3554,10 @@ namespace A334563
 def P14308692465176608494.Spec : Prop :=
   ∀ n, P14308692465176608494.a n = A334563 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14308692465176608494.correct : P14308692465176608494.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A334563] [A334563.P14308692465176608494.a, A334563.P8882883044150633062.a] []
+
 end A334563
 
 /-! ## A334563.P5661277501983957199
@@ -3964,28 +3933,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334568.P14794258208505559690
-
-/-! ## A334568.P16480237960343871661
-
-`A295343(comp[∑[n-1]]%A295325(n+5))`
--/
-
-namespace A334568.P16480237960343871661
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A295343 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A295325 (n + 5))).toNat
-
-end
-
-end A334568.P16480237960343871661
 
 /-! ## A334568.P4930978160906886594
 
@@ -4485,35 +4432,6 @@ namespace A334573
 /-- `∑[A051903(∑[2*(n+1)])]` -/
 def P7285538746483689538.Spec : Prop :=
   ∀ n, P7285538746483689538.a n = A334573 (n + 2)
-
-end A334573
-
-/-! ## A334573.P2119466259855070762
-
-`∑[A051903(∑[n+2+n])%9]`
--/
-
-namespace A334573.P2119466259855070762
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2 + n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051903 (∑ j ∈ Finset.range (n + 1), f2 j)) 9
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A334573.P2119466259855070762
-
-namespace A334573
-
-/-- `∑[A051903(∑[n+2+n])%9]` -/
-def P2119466259855070762.Spec : Prop :=
-  ∀ n, P2119466259855070762.a n = A334573 (n + 2)
 
 end A334573
 

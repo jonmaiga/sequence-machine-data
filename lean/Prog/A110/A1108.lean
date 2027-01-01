@@ -4674,6 +4674,35 @@ def P4491930422290920123.Spec : Prop :=
 
 end A110854
 
+/-! ## A110854.P13117658753050340315
+
+`Δ[A001223(Δ[n²])]`
+-/
+
+namespace A110854.P13117658753050340315
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001223 ((f2 (n + 1) : ℤ) - (f2 n : ℤ)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A110854.P13117658753050340315
+
+namespace A110854
+
+/-- `Δ[A001223(Δ[n²])]` -/
+def P13117658753050340315.Spec : Prop :=
+  ∀ n, P13117658753050340315.a n = A110854 (n + 1)
+
+end A110854
+
 /-! ## A110854.P12002267846790230349
 
 `Δ[Δ[A008347(2*n)]]`
@@ -4700,65 +4729,6 @@ namespace A110854
 /-- `Δ[Δ[A008347(2*n)]]` -/
 def P12002267846790230349.Spec : Prop :=
   ∀ n, P12002267846790230349.a n = A110854 (n + 1)
-
-end A110854
-
-/-! ## A110854.P17077601278275681644
-
-`Δ[A001223(2*n+1)]`
--/
-
-namespace A110854.P17077601278275681644
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001223 (2 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A110854.P17077601278275681644
-
-namespace A110854
-
-/-- `Δ[A001223(2*n+1)]` -/
-def P17077601278275681644.Spec : Prop :=
-  ∀ n, P17077601278275681644.a n = A110854 (n + 1)
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P17077601278275681644.correct : P17077601278275681644.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A110854] [A110854.P17077601278275681644.f1, A110854.P17077601278275681644.a, A110854.P2471624004047318377.a] [A001223, A001223.P5034056745985311719.a, A155067, A155067.P7765073929489632747.a, A155750, A155750.P12905767560372955311.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031131, A031131.P2453725465626413076.a]
-
-end A110854
-
-/-! ## A110854.P8456451698125480584
-
-`Δ[A001223(Δ[n²])%(n+3)]`
--/
-
-namespace A110854.P8456451698125480584
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001223 ((f2 (n + 1) : ℤ) - (f2 n : ℤ)).toNat) (n + 3 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A110854.P8456451698125480584
-
-namespace A110854
-
-/-- `Δ[A001223(Δ[n²])%(n+3)]` -/
-def P8456451698125480584.Spec : Prop :=
-  ∀ n, P8456451698125480584.a n = A110854 (n + 1)
 
 end A110854
 

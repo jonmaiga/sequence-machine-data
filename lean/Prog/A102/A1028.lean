@@ -111,8 +111,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2894,21 +2894,6 @@ end
 
 end A102823.P11194438378379244159
 
-/-! ## A102823.P6969579519043920769
-
-`A249626(n)%A003064(n)`
--/
-
-namespace A102823.P6969579519043920769
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A249626 n) (A003064 n)
-
-end
-
-end A102823.P6969579519043920769
-
 /-!
 # A102824: "True already", base 2, start 0: a(n) is the least integer such that the sequence up to a(n-1) written in base 2 contains floor(a(n)/2) copies of the digit a(n) % 2, with a(0) = 0.
 
@@ -4672,36 +4657,6 @@ end A102837.P15885184614683750624
 The programs for A102838, there is no canonical definition to state claims against.
 -/
 
-/-! ## A102838.P16818140867854999888
-
-`A397487(n+1)%A278131(n)`
--/
-
-namespace A102838.P16818140867854999888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397487 (n + 1)) (A278131 n)
-
-end
-
-end A102838.P16818140867854999888
-
-/-! ## A102838.P9392875360777029292
-
-`A397487(n+1)%A098808(n)`
--/
-
-namespace A102838.P9392875360777029292
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397487 (n + 1)) (A098808 n)
-
-end
-
-end A102838.P9392875360777029292
-
 /-! ## A102838.P1277435228929761530
 
 `record[A397487(A286617(n))]`
@@ -4719,36 +4674,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102838.P1277435228929761530
-
-/-! ## A102838.P3860784624348676715
-
-`A397487(n+1)%A006960(n)`
--/
-
-namespace A102838.P3860784624348676715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397487 (n + 1)) (A006960 n)
-
-end
-
-end A102838.P3860784624348676715
-
-/-! ## A102838.P2812007724030393942
-
-`A397487(n+1)%A003539(n)`
--/
-
-namespace A102838.P2812007724030393942
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397487 (n + 1)) (A003539 n)
-
-end
-
-end A102838.P2812007724030393942
 
 /-! ## A102838.P449590588786560112
 
@@ -7494,6 +7419,10 @@ namespace A102853
 /-- `and(-1, ∑{e}[2+3*n*n, #])` -/
 def P3927680120348386077.Spec : Prop :=
   ∀ n, P3927680120348386077.a n = A102853 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3927680120348386077.correct : P3927680120348386077.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A102853] [A102853.P3927680120348386077.f1, A102853.P3927680120348386077.a, A102853.P13627313122998968039.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A102853
 

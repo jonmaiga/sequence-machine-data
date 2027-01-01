@@ -106,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2459,6 +2460,10 @@ namespace A237621
 def P11329907421555479458.Spec : Prop :=
   ∀ n, P11329907421555479458.a n = A237621 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11329907421555479458.correct : P11329907421555479458.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A237621] [A237621.P11329907421555479458.a, A237621.P16945391517459549973.a] []
+
 end A237621
 
 /-! ## A237621.P2275827432533204856
@@ -3353,21 +3358,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A237627.P8005698471859875638
-
-/-! ## A237627.P8736547088087077140
-
-`((A127435(n+1)-1)²+1)%A002952(3*(n+1))*A127435(n+1)`
--/
-
-namespace A237627.P8736547088087077140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((A127435 (n + 1) - 1) ^ 2 + 1) (A002952 (3 * (n + 1))) * A127435 (n + 1)
-
-end
-
-end A237627.P8736547088087077140
 
 /-! ## A237627.P1822288084262480156
 
@@ -5332,21 +5322,6 @@ end A237661.P13913661053358048689
 
 The programs for A237662, there is no canonical definition to state claims against.
 -/
-
-/-! ## A237662.P2747114768898944311
-
-`A246655(A141207(n+1)%A057175(n+3))`
--/
-
-namespace A237662.P2747114768898944311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246655 (Int.tmod (A141207 (n + 1)) (A057175 (n + 3))).toNat
-
-end
-
-end A237662.P2747114768898944311
 
 /-! ## A237662.P3597077609559949500
 
@@ -7854,21 +7829,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A237686.P4263723486399584509
-
-/-! ## A237686.P260609864090759900
-
-`a(n-1)+A237711(n)%A126239(n+1)` with `a(0)=1`
--/
-
-namespace A237686.P260609864090759900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A237711 n) (A126239 (n + 1))
-
-end
-
-end A237686.P260609864090759900
 
 /-! ## A237686.P8995980145954547290
 

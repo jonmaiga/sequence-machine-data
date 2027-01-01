@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -680,21 +681,6 @@ end
 
 end A383406.P1350123103609747374
 
-/-! ## A383406.P14183270260970687632
-
-`A383408(n)%A364076(n+1)`
--/
-
-namespace A383406.P14183270260970687632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383408 n) (A364076 (n + 1))
-
-end
-
-end A383406.P14183270260970687632
-
 /-!
 # A383409: Expansion of e.g.f. (exp(x)-1)*(exp(x)-x)*(exp(x)-x^2/2)*(exp(x)-x^3/6).
 
@@ -1062,21 +1048,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A383416.P205379347879101332
-
-/-! ## A383416.P9902937884252974760
-
-`A384188(n)%A362099(2*n+1)`
--/
-
-namespace A383416.P9902937884252974760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A384188 n) (A362099 (2 * n + 1))
-
-end
-
-end A383416.P9902937884252974760
 
 /-! ## A383416.P17008647787234552025
 
@@ -3204,24 +3175,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A383429.P7909548735820772454
-
-/-! ## A383429.P6219757343223532400
-
-`∑[A267623(n)%A072653(3*n+2)]`
--/
-
-namespace A383429.P6219757343223532400
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267623 n) (A072653 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A383429.P6219757343223532400
 
 /-! ## A383429.P5768804793824063190
 
@@ -5753,6 +5706,10 @@ namespace A383464
 /-- `-xor(n*(8*n-5), -1)` -/
 def P16952699075183145502.Spec : Prop :=
   ∀ n, P16952699075183145502.a n = A383464 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16952699075183145502.correct : P16952699075183145502.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A383464] [A383464.P16952699075183145502.a, A383464.P11239286275469596508.a] []
 
 end A383464
 

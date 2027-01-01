@@ -115,7 +115,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -1179,33 +1178,6 @@ def P3966995611397892859.Spec : Prop :=
   ∀ n, P3966995611397892859.a n = A079411 (n + 1)
 
 end A079411
-
-/-!
-# A079412: Number of ways to write n as sum of prime powers p^e such that e>0 and p does not divide n.
-
-The programs for A079412, there is no canonical definition to state claims against.
--/
-
-/-! ## A079412.P9449116793464423446
-
-`A026810(((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]+1)%A077374(n+1))`
--/
-
-namespace A079412.P9449116793464423446
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026810 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) + 1)) (A077374 (n + 1))).toNat
-
-end
-
-end A079412.P9449116793464423446
 
 /-!
 # A079413: Number of ways to write n as sum of powers p^e of distinct primes p such that e>0 and p does not divide n.
@@ -8883,21 +8855,6 @@ end
 
 end A079475.P16743742246064198052
 
-/-! ## A079475.P9696368349714635464
-
-`A062028(A056967(n))+-A187844(n)%A090793(n+1)`
--/
-
-namespace A079475.P9696368349714635464
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062028 (A056967 n).toNat + Int.tmod (-A187844 n) (A090793 (n + 1))
-
-end
-
-end A079475.P9696368349714635464
-
 /-!
 # A079476: First prime greater than or equal to phi(n^2).
 
@@ -9977,25 +9934,25 @@ end A079492.P13144710347201849775
 /-!
 # A079495: Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
 
-The programs for A079495, the canonical program `A079495.P9037516402461332388` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079495 has offset 1).
+The programs for A079495, the canonical program `A079495.P5456731515331733259` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079495 has offset 1).
 
 The definition of A079495 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A079495.P9037516402461332388
+/-! ## A079495.P5456731515331733259
 
-`eq[0, (a(floor(n/3))+n²%3)%3]` with `a(0)=0`
+`eq[0, (a(floor(n/3))+n²)%3]` with `a(0)=0`
 
 The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A079495
 
-/-- `eq[0, (a(floor(n/3))+n²%3)%3]` -/
-def P9037516402461332388.Spec : Prop :=
-  ∀ n, (P9037516402461332388.a n : ℤ) = A079495 (n + 1)
+/-- `eq[0, (a(floor(n/3))+n²)%3]` -/
+def P5456731515331733259.Spec : Prop :=
+  ∀ n, (P5456731515331733259.a n : ℤ) = A079495 (n + 1)
 
-theorem P9037516402461332388.correct : P9037516402461332388.Spec := by
+theorem P5456731515331733259.correct : P5456731515331733259.Spec := by
   intro n
   simp only [A079495, Nat.add_sub_cancel]
 

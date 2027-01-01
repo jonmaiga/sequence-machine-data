@@ -110,7 +110,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -9459,29 +9458,6 @@ theorem P5425437238972833166.correct : P5425437238972833166.Spec := by
 
 end A314851
 
-/-! ## A314851.P10279295010192181694
-
-`A315242(n)+A046978(n+4)%9`
--/
-
-namespace A314851.P10279295010192181694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A315242 n + Int.tmod (A046978 (n + 4)) 9
-
-end
-
-end A314851.P10279295010192181694
-
-namespace A314851
-
-/-- `A315242(n)+A046978(n+4)%9` -/
-def P10279295010192181694.Spec : Prop :=
-  ∀ n, P10279295010192181694.a n = A314851 n
-
-end A314851
-
 /-! ## A314851.P9510859140176171496
 
 `A315242(n)-A101455(A004525(n))`
@@ -10470,21 +10446,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314873.P10178843270656687170
-
-/-! ## A314873.P10042187655579987362
-
-`A092942(n)%A002982(3*n+1)+A008574(n)`
--/
-
-namespace A314873.P10042187655579987362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A092942 n) (A002982 (3 * n + 1)) + A008574 n
-
-end
-
-end A314873.P10042187655579987362
 
 /-!
 # A314874: Coordination sequence Gal.3.33.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -13305,21 +13266,6 @@ end
 
 end A314892.P6424081346479926274
 
-/-! ## A314892.P10830849864802409802
-
-`A001222(n+1)+A311596(n)%A000040(3^n)`
--/
-
-namespace A314892.P10830849864802409802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (n + 1) + Int.tmod (A311596 n) (A000040 (3 ^ n))
-
-end
-
-end A314892.P10830849864802409802
-
 /-!
 # A314893: Coordination sequence Gal.6.259.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -14752,21 +14698,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A314897.P14480980044068404196
-
-/-! ## A314897.P127115001626087605
-
-`A313203(n)+A056594(3*n+1)%2`
--/
-
-namespace A314897.P127115001626087605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A313203 n + Int.tmod (A056594 (3 * n + 1)) 2
-
-end
-
-end A314897.P127115001626087605
 
 /-! ## A314897.P6768325367901049331
 

@@ -89,6 +89,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -104,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -142,21 +144,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A131000.P14883305680083084167
-
-/-! ## A131000.P276898753943633460
-
-`A130359(A073280(n)%A076726(n))`
--/
-
-namespace A131000.P276898753943633460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130359 (Int.tmod (A073280 n) (A076726 n)).toNat
-
-end
-
-end A131000.P276898753943633460
 
 /-! ## A131000.P11333930221861080796
 
@@ -629,21 +616,6 @@ end
 
 end A131009.P17840085054925821050
 
-/-! ## A131009.P5666055109407208588
-
-`A130375(A074683(n)%A089410(n+1))`
--/
-
-namespace A131009.P5666055109407208588
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130375 (Int.tmod (A074683 n) (A089410 (n + 1))).toNat
-
-end
-
-end A131009.P5666055109407208588
-
 /-! ## A131009.P10123153818575505608
 
 `A185284(2*n+3)+A131171(A122349(n))`
@@ -712,21 +684,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131010.P14859868634020059023
-
-/-! ## A131010.P6900155474965500317
-
-`A130959(A085170(n)%A001395(n))`
--/
-
-namespace A131010.P6900155474965500317
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130959 (Int.tmod (A085170 n) (A001395 n)).toNat
-
-end
-
-end A131010.P6900155474965500317
 
 /-!
 # A131011: a(n) = A121295(n) - A121263(n).
@@ -2060,56 +2017,6 @@ def P15147954712050452817.Spec : Prop :=
   ∀ n, (P15147954712050452817.a n : ℤ) = A131021 (n + 1)
 
 end A131021
-
-/-!
-# A131022: Triangular array T read by rows: T(j,1) = 1 for ((j-1) mod 6) < 3, else 0; T(j,k) = T(j-1,k-1) + T(j,k-1) for 2 <= k <= j.
-
-The programs for A131022, there is no canonical definition to state claims against.
--/
-
-/-! ## A131022.P17042228811788523393
-
-`A131074(comp[∑[n]]%A180323(n+2))`
--/
-
-namespace A131022.P17042228811788523393
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131074 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A180323 (n + 2))).toNat
-
-end
-
-end A131022.P17042228811788523393
-
-/-! ## A131022.P7469128654177493017
-
-`A131074(comp[∑[n]])%A213249(n+2)`
--/
-
-namespace A131022.P7469128654177493017
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131074 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A213249 (n + 2))
-
-end
-
-end A131022.P7469128654177493017
 
 /-!
 # A131023: First subdiagonal of triangular array T: T(j,1) = 1 for ((j-1) mod 6) < 3, else 0; T(j,k) = T(j-1,k-1) + T(j-1,k) for 2 <= k <= j.
@@ -6358,6 +6265,10 @@ namespace A131051
 /-- `xor(2, 2*a(n-1))` -/
 def P13090924322871227227.Spec : Prop :=
   ∀ n, (P13090924322871227227.a n : ℤ) = A131051 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P13090924322871227227.correct : P13090924322871227227.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A131051] [A131051.P13090924322871227227.a, A131051.P13950999472243714415.a] []
 
 end A131051
 

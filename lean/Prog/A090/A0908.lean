@@ -285,7 +285,7 @@ end A090801.P5827827777233256065
 /-!
 # A090802: Triangle read by rows: a(n,k) = number of k-length walks in the Hasse diagram of a Boolean algebra of order n.
 
-The programs for A090802, the canonical program `A090802.P12854444307252788888` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090802 has offset 0).
+The programs for A090802, the canonical program `A090802.P12854444307252788888` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090802 has offset 0).
 
 The definition of A090802 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -294,7 +294,7 @@ The definition of A090802 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `col(n)!*C(row(n), col(n))*2^(row(n)-col(n))`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A090802
@@ -5482,21 +5482,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A090846.P9438783639135431974
-
-/-! ## A090846.P9150113292355722878
-
-`A005408(n)+A032634(n)%A332584(n+1)`
--/
-
-namespace A090846.P9150113292355722878
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005408 n + Int.tmod (A032634 n) (A332584 (n + 1))
-
-end
-
-end A090846.P9150113292355722878
 
 /-! ## A090846.P10293624280966961579
 
@@ -11127,35 +11112,6 @@ namespace A090893
 /-- `eq[(n^A163806(A198269(n)))², A000290(n)]` -/
 def P15457328307485581851.Spec : Prop :=
   ∀ n, (P15457328307485581851.a n : ℤ) = A090893 n
-
-end A090893
-
-/-! ## A090893.P3065351824621267535
-
-`eq[(n^A163806(A198269(n)))², (n%A270454(n))²]`
--/
-
-namespace A090893.P3065351824621267535
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n : ℚ) ^ (A163806 (A198269 n).toNat : ℤ)) ^ 2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n : ℤ) (A270454 n) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = (f2 j : ℚ)) n
-
-end
-
-end A090893.P3065351824621267535
-
-namespace A090893
-
-/-- `eq[(n^A163806(A198269(n)))², (n%A270454(n))²]` -/
-def P3065351824621267535.Spec : Prop :=
-  ∀ n, (P3065351824621267535.a n : ℤ) = A090893 n
 
 end A090893
 

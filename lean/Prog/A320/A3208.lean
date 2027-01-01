@@ -1646,6 +1646,27 @@ end
 
 end A320829.P2695909254413313746
 
+/-! ## A320829.P15859361654743252522
+
+`∑[Δ[floor(n*atan(8))]]`
+-/
+
+namespace A320829.P15859361654743252522
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℝ) * Real.arctan (8 : ℝ)⌋
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A320829.P15859361654743252522
+
 /-! ## A320829.P13169709232300293201
 
 `floor(81*(n+1)/56)`
@@ -1698,27 +1719,6 @@ end
 
 end A320829.P714806098535530105
 
-/-! ## A320829.P124111000226412606
-
-`∑[Δ[floor(n*atan(8))]!]`
--/
-
-namespace A320829.P124111000226412606
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.arctan (8 : ℝ)⌋
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A320829.P124111000226412606
-
 /-! ## A320829.P13022729420689704939
 
 `ceil((n+1)*atan(8))-1`
@@ -1733,27 +1733,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320829.P13022729420689704939
-
-/-! ## A320829.P6285960687803678478
-
-`∑[Δ[floor(n*atan(8))]%3]`
--/
-
-namespace A320829.P6285960687803678478
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.arctan (8 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A320829.P6285960687803678478
 
 /-! ## A320829.P2191529217991035395
 
@@ -1860,27 +1839,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320832.P9244619576211533164
-
-/-!
-# A320834: Continued fraction of a constant t with partial denominators {a(n), n>=0} such that the continued fraction of 3*t yields partial denominators {4*a(n), n>=0}.
-
-The programs for A320834, there is no canonical definition to state claims against.
--/
-
-/-! ## A320834.P11803371782511669010
-
-`A026233(A320952(n)%A130745(n+1))`
--/
-
-namespace A320834.P11803371782511669010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026233 (Int.tmod (A320952 n) (A130745 (n + 1))).toNat
-
-end
-
-end A320834.P11803371782511669010
 
 /-!
 # A320835: a(n) = Sum (-1)^k where the sum is over all multiset partitions of a multiset whose multiplicities are the prime indices of n and k is the number of parts, or factorizations of A181821(n).
@@ -3444,29 +3402,29 @@ def P4475477944573800183.Spec : Prop :=
 
 end A320858
 
-/-! ## A320858.P14102163754434791316
+/-! ## A320858.P1824653207642659505
 
-`∑[and(2, A130290(n+1))%3]-n`
+`∑[and(2, A130290(n+1))]-n`
 -/
 
-namespace A320858.P14102163754434791316
+namespace A320858.P1824653207642659505
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.land 2 (A130290 (n + 1))) 3
+  Int.land 2 (A130290 (n + 1))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j - (n : ℤ)
 
 end
 
-end A320858.P14102163754434791316
+end A320858.P1824653207642659505
 
 namespace A320858
 
-/-- `∑[and(2, A130290(n+1))%3]-n` -/
-def P14102163754434791316.Spec : Prop :=
-  ∀ n, P14102163754434791316.a n = A320858 (n + 1)
+/-- `∑[and(2, A130290(n+1))]-n` -/
+def P1824653207642659505.Spec : Prop :=
+  ∀ n, P1824653207642659505.a n = A320858 (n + 1)
 
 end A320858
 

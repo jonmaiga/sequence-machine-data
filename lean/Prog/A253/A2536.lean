@@ -98,7 +98,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -4505,35 +4504,6 @@ namespace A253636
 /-- `A000542(n+1)+∑[A000542(n)]` -/
 def P17586834586723276607.Spec : Prop :=
   ∀ n, P17586834586723276607.a n = A253636 (n + 1)
-
-end A253636
-
-/-! ## A253636.P5930352949627921609
-
-`∑[∑[(n+1)²²²]]%A240362(n+1)`
--/
-
-namespace A253636.P5930352949627921609
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (((n + 1) ^ 2) ^ 2) ^ 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A240362 (n + 1))
-
-end
-
-end A253636.P5930352949627921609
-
-namespace A253636
-
-/-- `∑[∑[(n+1)²²²]]%A240362(n+1)` -/
-def P5930352949627921609.Spec : Prop :=
-  ∀ n, P5930352949627921609.a n = A253636 (n + 1)
 
 end A253636
 

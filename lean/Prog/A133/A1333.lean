@@ -40,7 +40,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -100,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -749,90 +750,30 @@ theorem P9949807608182110852.correct : P9949807608182110852.Spec := by
 
 end A133310
 
-/-! ## A133310.P7393773470613651771
+/-! ## A133310.P930330362092595839
 
-`2-floor(-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
-
-`floor` is left out, it is the identity on integers.
+`3-(1-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
 -/
 
-namespace A133310.P7393773470613651771
+namespace A133310.P930330362092595839
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  2 - (-a (n - 3))
+  3 - (1 - a (n - 3))
 
 end
 
-end A133310.P7393773470613651771
+end A133310.P930330362092595839
 
 namespace A133310
 
-/-- `2-floor(-a(n-3))` -/
-def P7393773470613651771.Spec : Prop :=
-  ∀ n, P7393773470613651771.a n = A133310 n
+/-- `3-(1-a(n-3))` -/
+def P930330362092595839.Spec : Prop :=
+  ∀ n, P930330362092595839.a n = A133310 n
 
 /-- Found by the tactic `generating_function`. -/
-theorem P7393773470613651771.correct : P7393773470613651771.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P7393773470613651771.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
-
-end A133310
-
-/-! ## A133310.P1229183246897207202
-
-`2-ceil(-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A133310.P1229183246897207202
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  2 - (-a (n - 3))
-
-end
-
-end A133310.P1229183246897207202
-
-namespace A133310
-
-/-- `2-ceil(-a(n-3))` -/
-def P1229183246897207202.Spec : Prop :=
-  ∀ n, P1229183246897207202.a n = A133310 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P1229183246897207202.correct : P1229183246897207202.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P1229183246897207202.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
-
-end A133310
-
-/-! ## A133310.P9452910001073226763
-
-`2-round(-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A133310.P9452910001073226763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  2 - (-a (n - 3))
-
-end
-
-end A133310.P9452910001073226763
-
-namespace A133310
-
-/-- `2-round(-a(n-3))` -/
-def P9452910001073226763.Spec : Prop :=
-  ∀ n, P9452910001073226763.a n = A133310 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P9452910001073226763.correct : P9452910001073226763.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P9452910001073226763.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
+theorem P930330362092595839.correct : P930330362092595839.Spec := by
+  sequence_tactic Tactics.generating_function [A133310] [A133310.P930330362092595839.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
 
 end A133310
 
@@ -859,138 +800,6 @@ namespace A133310
 /-- `∑[3-gcd(4, (n+1)%3)]-1` -/
 def P15755722754105884548.Spec : Prop :=
   ∀ n, P15755722754105884548.a n = A133310 n
-
-end A133310
-
-/-! ## A133310.P18425588644588439900
-
-`4-(4/2-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
--/
-
-namespace A133310.P18425588644588439900
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  4 - ((4 : ℚ) / 2 - a (n - 3))
-
-end
-
-end A133310.P18425588644588439900
-
-namespace A133310
-
-/-- `4-(4/2-a(n-3))` -/
-def P18425588644588439900.Spec : Prop :=
-  ∀ n, P18425588644588439900.a n = (A133310 n : ℚ)
-
-/-- Found by the tactic `generating_function`. -/
-theorem P18425588644588439900.correct : P18425588644588439900.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P18425588644588439900.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
-
-end A133310
-
-/-! ## A133310.P3385150004094900039
-
-`3-(1-a(n-3))%n` with `a(0)=1, a(1)=2, a(2)=1`
--/
-
-namespace A133310.P3385150004094900039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  3 - Int.tmod (1 - a (n - 3)) (n : ℤ)
-
-end
-
-end A133310.P3385150004094900039
-
-namespace A133310
-
-/-- `3-(1-a(n-3))%n` -/
-def P3385150004094900039.Spec : Prop :=
-  ∀ n, P3385150004094900039.a n = A133310 n
-
-end A133310
-
-/-! ## A133310.P11209842036791608054
-
-`∑[3-a(a(n-2))]-n` with `a(0)=1, a(1)=2, a(2)=0`
--/
-
-namespace A133310.P11209842036791608054
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 0] fun n f1 =>
-  3 - f1 (f1 (n - 2)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - (n : ℤ)
-
-end
-
-end A133310.P11209842036791608054
-
-namespace A133310
-
-/-- `∑[3-a(a(n-2))]-n` -/
-def P11209842036791608054.Spec : Prop :=
-  ∀ n, P11209842036791608054.a n = A133310 n
-
-end A133310
-
-/-! ## A133310.P8210659694910670315
-
-`n-floor(n-2-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A133310.P8210659694910670315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  (n : ℤ) - ((n : ℤ) - 2 - a (n - 3))
-
-end
-
-end A133310.P8210659694910670315
-
-namespace A133310
-
-/-- `n-floor(n-2-a(n-3))` -/
-def P8210659694910670315.Spec : Prop :=
-  ∀ n, P8210659694910670315.a n = A133310 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P8210659694910670315.correct : P8210659694910670315.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P8210659694910670315.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
-
-end A133310
-
-/-! ## A133310.P5373448244754132408
-
-`n-(a(n-1)-(n-a(n-2)))` with `a(0)=1, a(1)=2`
--/
-
-namespace A133310.P5373448244754132408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  (n : ℤ) - (a (n - 1) - ((n : ℤ) - a (n - 2)))
-
-end
-
-end A133310.P5373448244754132408
-
-namespace A133310
-
-/-- `n-(a(n-1)-(n-a(n-2)))` -/
-def P5373448244754132408.Spec : Prop :=
-  ∀ n, P5373448244754132408.a n = A133310 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P5373448244754132408.correct : P5373448244754132408.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P5373448244754132408.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
 
 end A133310
 
@@ -3402,21 +3211,6 @@ end A133331
 
 The programs for A133334, there is no canonical definition to state claims against.
 -/
-
-/-! ## A133334.P2946669626811131449
-
-`A022336(n+1)%(10^n-n²)+1`
--/
-
-namespace A133334.P2946669626811131449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A022336 (n + 1)) ((10 ^ n : ℤ) - (n ^ 2 : ℤ)) + 1
-
-end
-
-end A133334.P2946669626811131449
 
 /-! ## A133334.P7748030840985416520
 
@@ -7517,6 +7311,10 @@ namespace A133384
 def P8362387103035783806.Spec : Prop :=
   ∀ n, P8362387103035783806.a n = A133384 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8362387103035783806.correct : P8362387103035783806.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A133384] [A133384.P8362387103035783806.a, A133384.P8020588473771031997.a] []
+
 end A133384
 
 /-! ## A133384.P17967724551027115091
@@ -8650,29 +8448,6 @@ def P5192241382453312340.Spec : Prop :=
 
 end A133398
 
-/-! ## A133398.P9955112562114236413
-
-`A138836(n+1)%A004733(n)`
--/
-
-namespace A133398.P9955112562114236413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138836 (n + 1)) (A004733 n)
-
-end
-
-end A133398.P9955112562114236413
-
-namespace A133398
-
-/-- `A138836(n+1)%A004733(n)` -/
-def P9955112562114236413.Spec : Prop :=
-  ∀ n, P9955112562114236413.a n = A133398 (n + 1)
-
-end A133398
-
 /-! ## A133398.P5448414389436503426
 
 `and(A003261(n+1), A138836(n+1))`
@@ -8929,29 +8704,6 @@ namespace A133398
 /-- `min(A001006(n+1), A138836(n+1))` -/
 def P14725592242131667500.Spec : Prop :=
   ∀ n, P14725592242131667500.a n = A133398 (n + 1)
-
-end A133398
-
-/-! ## A133398.P5308805528249884968
-
-`A138836(n+1)%A001550(n)`
--/
-
-namespace A133398.P5308805528249884968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138836 (n + 1)) (A001550 n)
-
-end
-
-end A133398.P5308805528249884968
-
-namespace A133398
-
-/-- `A138836(n+1)%A001550(n)` -/
-def P5308805528249884968.Spec : Prop :=
-  ∀ n, P5308805528249884968.a n = A133398 (n + 1)
 
 end A133398
 

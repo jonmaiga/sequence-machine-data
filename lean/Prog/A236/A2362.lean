@@ -91,7 +91,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -99,6 +98,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -2674,6 +2674,36 @@ theorem P17967685154955128197.correct : P17967685154955128197.Spec := by
 
 end A236209
 
+/-! ## A236209.P14839221488754559858
+
+`∑[(A008864(n+1)-1)^7]`
+-/
+
+namespace A236209.P14839221488754559858
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A008864 (n + 1) - 1) ^ 7
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A236209.P14839221488754559858
+
+namespace A236209
+
+/-- `∑[(A008864(n+1)-1)^7]` -/
+def P14839221488754559858.Spec : Prop :=
+  ∀ n, P14839221488754559858.a n = A236209 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14839221488754559858.correct : P14839221488754559858.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A236209] [A236209.P14839221488754559858.f1, A236209.P14839221488754559858.a, A236209.P7119639684458657341.f1, A236209.P7119639684458657341.a] [A008864, A008864.P9177617808325052279.a, A092759, A092759.P10365930146465751826.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
+
+end A236209
+
 /-! ## A236209.P17134198811455813390
 
 `∑[A030078(n+1)²*A000040(n+1)]`
@@ -3002,35 +3032,6 @@ namespace A236209
 /-- `∑[record[A162753(n)^7]]` -/
 def P116552498976521707.Spec : Prop :=
   ∀ n, P116552498976521707.a n = A236209 (n + 1)
-
-end A236209
-
-/-! ## A236209.P14470140694713378626
-
-`∑[((A008864(n+1)-1)%p?[28*(n-1)+1+n]²)^7]`
--/
-
-namespace A236209.P14470140694713378626
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  28 * ((n : ℤ) - 1) + 1 + (n : ℤ)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008864 (n + 1) - 1) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n) ^ 2) ^ 7
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A236209.P14470140694713378626
-
-namespace A236209
-
-/-- `∑[((A008864(n+1)-1)%p?[28*(n-1)+1+n]²)^7]` -/
-def P14470140694713378626.Spec : Prop :=
-  ∀ n, P14470140694713378626.a n = A236209 (n + 1)
 
 end A236209
 
@@ -8271,21 +8272,6 @@ end
 
 end A236247.P9640419047596058280
 
-/-! ## A236247.P12991188653085354006
-
-`A000290(A141391(n+1)%A255732(n+1))`
--/
-
-namespace A236247.P12991188653085354006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (Int.tmod (A141391 (n + 1)) (A255732 (n + 1))).toNat
-
-end
-
-end A236247.P12991188653085354006
-
 /-!
 # A236248: Numbers m with C(2*m, m) - prime(m) prime, where C(2*m, m) = (2*m)!/(m!)^2.
 
@@ -9388,6 +9374,10 @@ namespace A236267
 def P14352453062664829065.Spec : Prop :=
   ∀ n, (P14352453062664829065.a n : ℤ) = A236267 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14352453062664829065.correct : P14352453062664829065.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A236267] [A236267.P14352453062664829065.a, A236267.P9314982073022898083.a] []
+
 end A236267
 
 /-! ## A236267.P12423551415328246014
@@ -9410,6 +9400,10 @@ namespace A236267
 /-- `xor(3, 8*n)*n+1` -/
 def P12423551415328246014.Spec : Prop :=
   ∀ n, (P12423551415328246014.a n : ℤ) = A236267 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12423551415328246014.correct : P12423551415328246014.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A236267] [A236267.P12423551415328246014.a, A236267.P9314982073022898083.a] []
 
 end A236267
 

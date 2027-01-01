@@ -51,6 +51,7 @@ import Seq.B001.C012
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
@@ -95,7 +96,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3057,21 +3058,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283529.P7182972079108470450
-
-/-! ## A283529.P7098294162534941853
-
-`A001840((1+floor(n/2))%A162730(2*n+1))`
--/
-
-namespace A283529.P7098294162534941853
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001840 (Int.tmod (1 + ⌊(n : ℚ) / 2⌋) (A162730 (2 * n + 1))).toNat
-
-end
-
-end A283529.P7098294162534941853
 
 /-!
 # A283530: The number of reduced phi-partitions of n.

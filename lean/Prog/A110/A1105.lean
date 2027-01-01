@@ -42,7 +42,6 @@ import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -113,6 +112,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -7613,36 +7613,6 @@ end
 
 end A110540.P12074689844999686574
 
-/-! ## A110540.P13049259030919218926
-
-`floor(sqrt(A264428(n)%A270613(2*(n+1))))`
--/
-
-namespace A110540.P13049259030919218926
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A264428 n) (A270613 (2 * (n + 1))))
-
-end
-
-end A110540.P13049259030919218926
-
-/-! ## A110540.P619022878226496879
-
-`A000196(A264428(n)%A250293(n+1))`
--/
-
-namespace A110540.P619022878226496879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A264428 n) (A250293 (n + 1))).toNat
-
-end
-
-end A110540.P619022878226496879
-
 /-!
 # A110541: A number triangle of sums of binomial products.
 
@@ -11038,6 +11008,10 @@ namespace A110567
 def P7873781782952292395.Spec : Prop :=
   ∀ n, P7873781782952292395.a n = A110567 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7873781782952292395.correct : P7873781782952292395.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A110567] [A110567.P7873781782952292395.a, A110567.P2741788888723200647.a] []
+
 end A110567
 
 /-! ## A110567.P3857528612165880336
@@ -11060,6 +11034,10 @@ namespace A110567
 /-- `-xor(n*n^n, -1)` -/
 def P3857528612165880336.Spec : Prop :=
   ∀ n, P3857528612165880336.a n = A110567 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3857528612165880336.correct : P3857528612165880336.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A110567] [A110567.P3857528612165880336.a, A110567.P2741788888723200647.a] []
 
 end A110567
 

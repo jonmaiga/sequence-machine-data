@@ -16,7 +16,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -8390,21 +8389,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126085.P14529608505380303217
-
-/-! ## A126085.P9666828619418789652
-
-`A036425(n+1)+A036425(A325250(n)%A153682(n+1))`
--/
-
-namespace A126085.P9666828619418789652
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036425 (n + 1) + A036425 (Int.tmod (A325250 n) (A153682 (n + 1))).toNat
-
-end
-
-end A126085.P9666828619418789652
 
 /-!
 # A126086: Number of paths from (0,0,0) to (n,n,n) such that at each step (i) at least one coordinate increases, (ii) no coordinate decreases, (iii) no coordinate increases by more than 1 and (iv) all coordinates are integers.

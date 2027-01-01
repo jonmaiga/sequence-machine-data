@@ -20,6 +20,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -2453,21 +2454,6 @@ end A192518.P8914430763822034259
 
 The programs for A192519, there is no canonical definition to state claims against.
 -/
-
-/-! ## A192519.P15457478758191501050
-
-`A191284(n+3)%A134496(n+1)`
--/
-
-namespace A192519.P15457478758191501050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A191284 (n + 3)) (A134496 (n + 1))
-
-end
-
-end A192519.P15457478758191501050
 
 /-! ## A192519.P8268718228224077045
 

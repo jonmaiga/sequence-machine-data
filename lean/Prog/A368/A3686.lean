@@ -769,21 +769,6 @@ end
 
 end A368607.P9245599020378776518
 
-/-! ## A368607.P1642657136296785569
-
-`A289441(A368516(n+1)%A001043(n+1))`
--/
-
-namespace A368607.P1642657136296785569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289441 (Int.tmod (A368516 (n + 1)) (A001043 (n + 1))).toNat
-
-end
-
-end A368607.P1642657136296785569
-
 /-!
 # A368609: a(n) = A368945(A071561(n)).
 

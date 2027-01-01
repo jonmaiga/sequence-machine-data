@@ -5539,21 +5539,6 @@ end
 
 end A282749.P12909585049802381317
 
-/-! ## A282749.P7138064254470143457
-
-`A060162(A193592(n)%A228900(n))`
--/
-
-namespace A282749.P7138064254470143457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060162 (Int.tmod (A193592 n) (A228900 n)).toNat
-
-end
-
-end A282749.P7138064254470143457
-
 /-! ## A282749.P8115157420138418555
 
 `gcd(A057432(A193592(n+1)), A156587(n))`
@@ -5589,21 +5574,6 @@ end A282749.P1176706505244170536
 
 The programs for A282750, there is no canonical definition to state claims against.
 -/
-
-/-! ## A282750.P3871737068306712205
-
-`A003986(A215977(n)%A019998(n))`
--/
-
-namespace A282750.P3871737068306712205
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003986 (Int.tmod (A215977 n) (A019998 n)).toNat
-
-end
-
-end A282750.P3871737068306712205
 
 /-! ## A282750.P1967803370113239301
 
@@ -6565,21 +6535,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A282776.P12458402414151051811
-
-/-! ## A282776.P143793184143737674
-
-`(n%2+4*a(n-2))%A058010(n+1)` with `a(0)=1, a(1)=2`
--/
-
-namespace A282776.P143793184143737674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  Int.tmod (((n % 2 : ℕ) : ℤ) + 4 * a (n - 2)) (A058010 (n + 1))
-
-end
-
-end A282776.P143793184143737674
 
 /-! ## A282776.P9204061059989531623
 
@@ -7655,21 +7610,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A282793.P1689691637418201577
-
-/-! ## A282793.P3413637832612572166
-
-`A153815(A247514(n+1)%A128677(3*n+4))`
--/
-
-namespace A282793.P3413637832612572166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153815 (Int.tmod (A247514 (n + 1)) (A128677 (3 * n + 4))).toNat
-
-end
-
-end A282793.P3413637832612572166
 
 /-!
 # A282794: Indices k of nontrivial Riemann zeta zeros such that floor(Im(zetazero(k))/(2*Pi)*log(Im(zetazero(k))/(2*Pi*e)) + 7/8) - k + 1 = -1.

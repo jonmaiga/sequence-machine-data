@@ -65,7 +65,6 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -3642,24 +3641,6 @@ end A288333.P4027078017775766963
 The programs for A288334, there is no canonical definition to state claims against.
 -/
 
-/-! ## A288334.P9114329196815806480
-
-`A288137(gcd(n, ∑[n])%A288144(2*(n+2)))`
--/
-
-namespace A288334.P9114329196815806480
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288137 (Int.tmod (Nat.gcd n (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ) (A288144 (2 * (n + 2)))).toNat
-
-end
-
-end A288334.P9114329196815806480
-
 /-! ## A288334.P125475164862657806
 
 `A288137(n)-A028641(A203600(3*n+1))`
@@ -4195,29 +4176,6 @@ namespace A288341
 /-- `A001402(n)+a(A023443(n))` -/
 def P3061745747285129410.Spec : Prop :=
   ∀ n, P3061745747285129410.a n = A288341 n
-
-end A288341
-
-/-! ## A288341.P11997202503078204734
-
-`A001402(n%A065042(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A288341.P11997202503078204734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A001402 (Int.tmod (n : ℤ) (A065042 n)).toNat + a (n - 1)
-
-end
-
-end A288341.P11997202503078204734
-
-namespace A288341
-
-/-- `A001402(n%A065042(n))+a(n-1)` -/
-def P11997202503078204734.Spec : Prop :=
-  ∀ n, P11997202503078204734.a n = A288341 n
 
 end A288341
 
@@ -4896,21 +4854,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A288345.P14278367676302969064
-
-/-! ## A288345.P13548583276637840239
-
-`a(n-1)+A008639(n)%A001986(n)` with `a(0)=1`
--/
-
-namespace A288345.P13548583276637840239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A008639 n) (A001986 n)
-
-end
-
-end A288345.P13548583276637840239
 
 /-!
 # A288346: Median of 2^X + 2^Y where X and Y are independent random variables with B(n,1/2) distributions.

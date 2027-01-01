@@ -9314,21 +9314,6 @@ end A260460.P1924502591430336628
 The programs for A260463, there is no canonical definition to state claims against.
 -/
 
-/-! ## A260463.P14381924661024241325
-
-`A018851(n+1)%A099969(n)`
--/
-
-namespace A260463.P14381924661024241325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018851 (n + 1)) (A099969 n)
-
-end
-
-end A260463.P14381924661024241325
-
 /-! ## A260463.P14144892363268768318
 
 `A018851(C(A328617(n+1), n))`
@@ -9343,27 +9328,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260463.P14144892363268768318
-
-/-! ## A260463.P8743569134065076512
-
-`∑[Δ[A018851(n)]%A138174(n+3)]`
--/
-
-namespace A260463.P8743569134065076512
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018851 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A138174 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A260463.P8743569134065076512
 
 /-! ## A260463.P13956064996444241639
 
@@ -9451,27 +9415,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260465.P7188340802815622344
-
-/-! ## A260465.P8168225541456356395
-
-`∑[Δ[A018852(n)]%A117881(n)]`
--/
-
-namespace A260465.P8168225541456356395
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018852 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A117881 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A260465.P8168225541456356395
 
 /-! ## A260465.P4540192131977129964
 

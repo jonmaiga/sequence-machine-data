@@ -96,6 +96,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -108,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -12383,6 +12385,10 @@ namespace A127968
 def P17397298994743394084.Spec : Prop :=
   ∀ n, P17397298994743394084.a n = A127968 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17397298994743394084.correct : P17397298994743394084.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A127968] [A127968.P17397298994743394084.a, A127968.P16396371746639466905.a] []
+
 end A127968
 
 /-! ## A127968.P6540048890810338187
@@ -13364,21 +13370,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127972.P16626551655103365156
-
-/-! ## A127972.P7206725512702845970
-
-`A127969(n%(n+1))²%2`
--/
-
-namespace A127972.P7206725512702845970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A127969 (n % (n + 1)) ^ 2) 2
-
-end
-
-end A127972.P7206725512702845970
 
 /-! ## A127972.P12353532395702039758
 

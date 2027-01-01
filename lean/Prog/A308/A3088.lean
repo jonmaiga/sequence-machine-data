@@ -100,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -579,6 +580,10 @@ namespace A308807
 def P4462213167822597142.Spec : Prop :=
   ∀ n, P4462213167822597142.a n = A308807 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4462213167822597142.correct : P4462213167822597142.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A308807] [A308807.P4462213167822597142.f1, A308807.P4462213167822597142.a, A308807.P224880946425158223.a] []
+
 end A308807
 
 /-! ## A308807.P133065168726777527
@@ -634,6 +639,10 @@ namespace A308807
 /-- `abs(Δ[5^n]-xor(n, -1))` -/
 def P15161372935789366586.Spec : Prop :=
   ∀ n, P15161372935789366586.a n = A308807 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15161372935789366586.correct : P15161372935789366586.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A308807] [A308807.P15161372935789366586.f1, A308807.P15161372935789366586.a, A308807.P224880946425158223.a] []
 
 end A308807
 
@@ -6339,23 +6348,23 @@ end
 
 end A308883.P2576966736767920252
 
-/-! ## A308883.P15513742774218633044
+/-! ## A308883.P13486262005557157869
 
-`∏{d}[A307281(n)-(abs(1-n)-n)%3, A014963(#)]`
+`∏{d}[A307281(n)-(abs(1-n)-n), A014963(#)]`
 -/
 
-namespace A308883.P15513742774218633044
+namespace A308883.P13486262005557157869
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307281 n - Int.tmod (|1 - (n : ℤ)| - (n : ℤ)) 3
+  A307281 n - (|1 - (n : ℤ)| - (n : ℤ))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∏ d ∈ Nat.divisors (f1 n).natAbs, A014963 d
 
 end
 
-end A308883.P15513742774218633044
+end A308883.P13486262005557157869
 
 /-!
 # A308884: Follow along the squares in the square spiral (as in A274641); in each square write the smallest nonnegative number that a knight placed at that square cannot see.

@@ -21,7 +21,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -3750,27 +3749,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A149080.P14504211333483943137
-
-/-!
-# A149081: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 0), (-1, -1, 1), (-1, 0, 0), (1, 1, 0)}.
-
-The programs for A149081, there is no canonical definition to state claims against.
--/
-
-/-! ## A149081.P11045835331820190417
-
-`A222254(A149082(n)%A089675(2*(n+2)))`
--/
-
-namespace A149081.P11045835331820190417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222254 (Int.tmod (A149082 n) (A089675 (2 * (n + 2)))).toNat
-
-end
-
-end A149081.P11045835331820190417
 
 /-!
 # A149082: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, 0, 1), (-1, 1, 0), (-1, 1, 1), (1, 0, 0)}.

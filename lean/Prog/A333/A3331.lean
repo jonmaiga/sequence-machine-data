@@ -3807,24 +3807,6 @@ end
 
 end A333148.P10164695747393998145
 
-/-! ## A333148.P6602745844073257490
-
-`A005378(∑[A200310(n+1)%A144850(n+1)])`
--/
-
-namespace A333148.P6602745844073257490
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A200310 (n + 1)) (A144850 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005378 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A333148.P6602745844073257490
-
 /-! ## A333148.P1065859907768055794
 
 `A193739(C(A186445(2*(n+1)), 2))`
@@ -4268,36 +4250,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333159.P6769952796590670947
-
-/-! ## A333159.P14906684943575124910
-
-`A055265(A133687(n)%A005526(n+1))`
--/
-
-namespace A333159.P14906684943575124910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055265 (Int.tmod (A133687 n) (A005526 (n + 1))).toNat
-
-end
-
-end A333159.P14906684943575124910
-
-/-! ## A333159.P18331567711561071612
-
-`A353850(A047996(n)%A325676(3*n+2))`
--/
-
-namespace A333159.P18331567711561071612
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353850 (Int.tmod (A047996 n) (A325676 (3 * n + 2))).toNat
-
-end
-
-end A333159.P18331567711561071612
 
 /-! ## A333159.P1219178710655761317
 
@@ -5942,32 +5894,6 @@ def P6422781090583792797.Spec : Prop :=
 
 end A333170
 
-/-! ## A333170.P4697835821051261012
-
-`∑[A000010(A002522(n))%A002496(n+1)]`
--/
-
-namespace A333170.P4697835821051261012
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000010 (A002522 n).toNat) (A002496 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A333170.P4697835821051261012
-
-namespace A333170
-
-/-- `∑[A000010(A002522(n))%A002496(n+1)]` -/
-def P4697835821051261012.Spec : Prop :=
-  ∀ n, P4697835821051261012.a n = A333170 n
-
-end A333170
-
 /-! ## A333170.P7942994916820281787
 
 `∑[A000010(A056107(n)+2)/2]`
@@ -6551,58 +6477,6 @@ namespace A333171
 /-- `A000005((n+1)²-2*n)+a(n-1)` -/
 def P13307999471299810054.Spec : Prop :=
   ∀ n, P13307999471299810054.a n = A333171 n
-
-end A333171
-
-/-! ## A333171.P12521984141417565641
-
-`∑[A000005(A002522(n))%47]`
--/
-
-namespace A333171.P12521984141417565641
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000005 (A002522 n).toNat) 47
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A333171.P12521984141417565641
-
-namespace A333171
-
-/-- `∑[A000005(A002522(n))%47]` -/
-def P12521984141417565641.Spec : Prop :=
-  ∀ n, P12521984141417565641.a n = A333171 n
-
-end A333171
-
-/-! ## A333171.P17177148417240494678
-
-`∑[A000005(A000290(n)+1)%A000040(n+1)]`
--/
-
-namespace A333171.P17177148417240494678
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000005 (A000290 n + 1).toNat) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A333171.P17177148417240494678
-
-namespace A333171
-
-/-- `∑[A000005(A000290(n)+1)%A000040(n+1)]` -/
-def P17177148417240494678.Spec : Prop :=
-  ∀ n, P17177148417240494678.a n = A333171 n
 
 end A333171
 
@@ -9571,29 +9445,6 @@ def P6334400909374228635.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6334400909374228635.correct : P6334400909374228635.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A333188] [A333188.P6334400909374228635.a, A333188.P17147979355688188816.a] [A000079, A000079.P10855139691139572931.a, A333186, A333186.P1988053523329754177.a, A333187, A333187.P2153606281102941777.a]
-
-end A333188
-
-/-! ## A333188.P17742375373114211723
-
-`A333186(n+1)-floor(2^(n+1)*cot(1/(n+1)))%A333186(2*(n+1))`
--/
-
-namespace A333188.P17742375373114211723
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333186 (n + 1) - Int.tmod ⌊(2 ^ (n + 1) : ℝ) * Real.cot (1 / (n + 1 : ℚ) : ℝ)⌋ (A333186 (2 * (n + 1)))
-
-end
-
-end A333188.P17742375373114211723
-
-namespace A333188
-
-/-- `A333186(n+1)-floor(2^(n+1)*cot(1/(n+1)))%A333186(2*(n+1))` -/
-def P17742375373114211723.Spec : Prop :=
-  ∀ n, P17742375373114211723.a n = A333188 (n + 1)
 
 end A333188
 

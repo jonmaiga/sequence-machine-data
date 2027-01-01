@@ -1688,21 +1688,6 @@ end
 
 end A229223.P6301189873442701596
 
-/-! ## A229223.P1940653201478545146
-
-`A051162(A269939(n)%A281938(3*n+5))`
--/
-
-namespace A229223.P1940653201478545146
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051162 (Int.tmod (A269939 n) (A281938 (3 * n + 5))).toNat
-
-end
-
-end A229223.P1940653201478545146
-
 /-!
 # A229224: The partition function G(n,7).
 
@@ -2552,27 +2537,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229242.P10412668879475442021
-
-/-!
-# A229243: Number A(n,k) of set partitions of {1,...,k*n} into sets of size at most n; square array A(n,k), n>=0, k>=0, read by antidiagonals.
-
-The programs for A229243, there is no canonical definition to state claims against.
--/
-
-/-! ## A229243.P16278151769602548592
-
-`A000009(A034374(n+2)%A345119(2*(n+1)))`
--/
-
-namespace A229243.P16278151769602548592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000009 (Int.tmod (A034374 (n + 2)) (A345119 (2 * (n + 1)))).toNat
-
-end
-
-end A229243.P16278151769602548592
 
 /-!
 # A229244: Number of n-permutations such that at least one cycle has size ceiling(n/2).

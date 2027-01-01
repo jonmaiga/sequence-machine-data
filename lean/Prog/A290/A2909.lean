@@ -94,7 +94,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -1517,29 +1516,6 @@ namespace A290904
 /-- `(A290930(n)+A290890(n))/2` -/
 def P3749883975558785406.Spec : Prop :=
   ∀ n, P3749883975558785406.a n = (A290904 n : ℚ)
-
-end A290904
-
-/-! ## A290904.P3270692052649486626
-
-`A290905(n)+A290905(n)%A289255(n+1)`
--/
-
-namespace A290904.P3270692052649486626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290905 n + Int.tmod (A290905 n) (A289255 (n + 1))
-
-end
-
-end A290904.P3270692052649486626
-
-namespace A290904
-
-/-- `A290905(n)+A290905(n)%A289255(n+1)` -/
-def P3270692052649486626.Spec : Prop :=
-  ∀ n, P3270692052649486626.a n = A290904 n
 
 end A290904
 
@@ -6919,24 +6895,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A290972.P10838262489972848076
-
-/-! ## A290972.P16537225085215478811
-
-`p?[A165550(A028310(n))%A017331(n)]`
--/
-
-namespace A290972.P16537225085215478811
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A165550 (A028310 n).toNat) (A017331 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A290972.P16537225085215478811
 
 /-!
 # A290974: Alternating sum of row 2n of A022166.

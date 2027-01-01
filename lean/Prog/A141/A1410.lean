@@ -96,11 +96,13 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1824,21 +1826,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A141020.P2034014940515349333
-
-/-! ## A141020.P12290881050624644519
-
-`A057728(n+1)%A002907(n)`
--/
-
-namespace A141020.P12290881050624644519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057728 (n + 1)) (A002907 n)
-
-end
-
-end A141020.P12290881050624644519
 
 /-!
 # A141021: Pascal-like triangle with index of asymmetry y = 4 and index of obliqueness z = 1.
@@ -3849,6 +3836,10 @@ namespace A141032
 def P11733559290412543136.Spec : Prop :=
   ∀ n, (P11733559290412543136.a n : ℤ) = A141032 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11733559290412543136.correct : P11733559290412543136.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A141032] [A141032.P11733559290412543136.a, A141032.P8794503586977925027.a] []
+
 end A141032
 
 /-! ## A141032.P11882772299468572140
@@ -3871,6 +3862,10 @@ namespace A141032
 /-- `xor(4, 16*a(n-1))` -/
 def P11882772299468572140.Spec : Prop :=
   ∀ n, (P11882772299468572140.a n : ℤ) = A141032 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11882772299468572140.correct : P11882772299468572140.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A141032] [A141032.P11882772299468572140.a, A141032.P8794503586977925027.a] []
 
 end A141032
 

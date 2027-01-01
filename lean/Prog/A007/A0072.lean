@@ -95,6 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1059,6 +1060,10 @@ namespace A007204
 def P9618005850975530754.Spec : Prop :=
   ∀ n, (P9618005850975530754.a n : ℤ) = A007204 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9618005850975530754.correct : P9618005850975530754.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A007204] [A007204.P9618005850975530754.a, A007204.P4435489401006619676.a] []
+
 end A007204
 
 /-! ## A007204.P17442579901826165140
@@ -1570,21 +1575,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007211.P12824939606498302405
-
-/-! ## A007211.P16475536845840755722
-
-`A130900(n+1)%A002189(n)`
--/
-
-namespace A007211.P16475536845840755722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130900 (n + 1)) (A002189 n)
-
-end
-
-end A007211.P16475536845840755722
 
 /-! ## A007211.P5904779711437549300
 

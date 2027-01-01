@@ -29,7 +29,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -104,7 +104,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -3151,21 +3150,6 @@ end A230414
 The programs for A230415, there is no canonical definition to state claims against.
 -/
 
-/-! ## A230415.P16140892615881955755
-
-`A060130(A003987(n)%A051980(n+1))`
--/
-
-namespace A230415.P16140892615881955755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060130 (Int.tmod (A003987 n) (A051980 (n + 1))).toNat
-
-end
-
-end A230415.P16140892615881955755
-
 /-! ## A230415.P14111782110017012268
 
 `∑{e}[A083224(A003987(n)), A083230(#)]`
@@ -3198,21 +3182,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230415.P13039418600964100766
-
-/-! ## A230415.P3370535583396494809
-
-`A185218(A280172(n+1)%A247715(n+1))`
--/
-
-namespace A230415.P3370535583396494809
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185218 (Int.tmod (A280172 (n + 1)) (A247715 (n + 1))).toNat
-
-end
-
-end A230415.P3370535583396494809
 
 /-! ## A230415.P16224799472898693289
 
@@ -4036,33 +4005,6 @@ def P3062327781439761514.Spec : Prop :=
 
 end A230423
 
-/-! ## A230423.P7615594986227902494
-
-`A230414(n)+A230414(n%(n+1))`
--/
-
-namespace A230423.P7615594986227902494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230414 n + A230414 (n % (n + 1))
-
-end
-
-end A230423.P7615594986227902494
-
-namespace A230423
-
-/-- `A230414(n)+A230414(n%(n+1))` -/
-def P7615594986227902494.Spec : Prop :=
-  ∀ n, P7615594986227902494.a n = A230423 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P7615594986227902494.correct : P7615594986227902494.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A230423] [A230423.P7615594986227902494.a, A230423.P7455816380585758561.a] []
-
-end A230423
-
 /-! ## A230423.P3754673707576821457
 
 `A230424(n)-gcd(A230414(n), A230424(n))`
@@ -4264,21 +4206,6 @@ end A230424
 
 The programs for A230425, there is no canonical definition to state claims against.
 -/
-
-/-! ## A230425.P16123186117053399999
-
-`A029931(A230426(n)%A275890(n+1))`
--/
-
-namespace A230425.P16123186117053399999
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029931 (Int.tmod (A230426 n) (A275890 (n + 1))).toNat
-
-end
-
-end A230425.P16123186117053399999
 
 /-! ## A230425.P7872601320917872875
 
@@ -4654,21 +4581,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230427.P4221181430237258401
-
-/-! ## A230427.P31936600479592491
-
-`A139252(A230426(n)%A132083(n+1))`
--/
-
-namespace A230427.P31936600479592491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139252 (Int.tmod (A230426 n) (A132083 (n + 1))).toNat
-
-end
-
-end A230427.P31936600479592491
 
 /-!
 # A230429: Triangle T(n,k) giving the largest member of "the infinite trunk of factorial beanstalk" (A219666) whose factorial base representation contains n digits (A084558) and the most significant such digit (A099563) is k.

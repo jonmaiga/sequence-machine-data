@@ -104,8 +104,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2787,57 +2787,6 @@ end
 end A161524.P13681963244024584052
 
 /-!
-# A161525: Number of reduced words of length n in the Weyl group A_25.
-
-The programs for A161525, there is no canonical definition to state claims against.
--/
-
-/-! ## A161525.P10762245984101303651
-
-`∑[A161524(n%A396459(n+1))]`
--/
-
-namespace A161525.P10762245984101303651
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161524 (Int.tmod (n : ℤ) (A396459 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A161525.P10762245984101303651
-
-/-!
-# A161526: Number of reduced words of length n in the Weyl group A_26.
-
-The programs for A161526, there is no canonical definition to state claims against.
--/
-
-/-! ## A161526.P6681325366490876825
-
-`∑[∑[A161524(n%A396459(n+1))]]`
--/
-
-namespace A161526.P6681325366490876825
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161524 (Int.tmod (n : ℤ) (A396459 (n + 1))).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A161526.P6681325366490876825
-
-/-!
 # A161527: Numerators of cumulative sums of rational sequence A038110(k)/A038111(k).
 
 The programs for A161527, the canonical program `A161527.P14768292491964537375` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161527 has offset 1).
@@ -3381,6 +3330,10 @@ namespace A161532
 def P5836832592543710931.Spec : Prop :=
   ∀ n, (P5836832592543710931.a n : ℤ) = A161532 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5836832592543710931.correct : P5836832592543710931.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A161532] [A161532.P5836832592543710931.a, A161532.P17103615400908031824.a] []
+
 end A161532
 
 /-! ## A161532.P2575735289642185626
@@ -3403,6 +3356,10 @@ namespace A161532
 /-- `xor(1, 2*(4+n)*n)` -/
 def P2575735289642185626.Spec : Prop :=
   ∀ n, (P2575735289642185626.a n : ℤ) = A161532 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2575735289642185626.correct : P2575735289642185626.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A161532] [A161532.P2575735289642185626.a, A161532.P17103615400908031824.a] []
 
 end A161532
 
@@ -6285,6 +6242,10 @@ namespace A161549
 def P11827863828947068669.Spec : Prop :=
   ∀ n, (P11827863828947068669.a n : ℤ) = A161549 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11827863828947068669.correct : P11827863828947068669.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A161549] [A161549.P11827863828947068669.a, A161549.P10873518887571627308.a] []
+
 end A161549
 
 /-! ## A161549.P6166027115971360720
@@ -6307,6 +6268,10 @@ namespace A161549
 /-- `xor(1, 2*(7+n)*n)` -/
 def P6166027115971360720.Spec : Prop :=
   ∀ n, (P6166027115971360720.a n : ℤ) = A161549 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6166027115971360720.correct : P6166027115971360720.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A161549] [A161549.P6166027115971360720.a, A161549.P10873518887571627308.a] []
 
 end A161549
 

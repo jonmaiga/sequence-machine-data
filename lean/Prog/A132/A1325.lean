@@ -126,42 +126,6 @@ end
 
 end A132577.P16829987242880756282
 
-/-! ## A132577.P18058599211214106571
-
-`record[A132575(A028310(n))%A022305(n)]`
--/
-
-namespace A132577.P18058599211214106571
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A132575 (A028310 n).toNat) (A022305 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A132577.P18058599211214106571
-
-/-! ## A132577.P5006878036413104114
-
-`record[A132575(A080513(n))%A022305(n)]`
--/
-
-namespace A132577.P5006878036413104114
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A132575 (A080513 n).toNat) (A022305 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A132577.P5006878036413104114
-
 /-! ## A132577.P5659441460484508032
 
 `record[A132575(A051340(n))]%A188165(n)`

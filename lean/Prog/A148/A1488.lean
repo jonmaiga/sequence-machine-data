@@ -2064,45 +2064,6 @@ end A148849.P47529944606486503
 The programs for A148850, there is no canonical definition to state claims against.
 -/
 
-/-! ## A148850.P7325172029693314146
-
-`A148852(n)%p?[2^n-1]`
--/
-
-namespace A148850.P7325172029693314146
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148852 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148850.P7325172029693314146
-
-/-! ## A148850.P7710115134021761066
-
-`A148851(n)%p?[2^(∑[n+1]%(n+2))-1]`
--/
-
-namespace A148850.P7710115134021761066
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ ((∑ j ∈ Finset.range (n + 1), f2 j) % (n + 2)) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148851 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148850.P7710115134021761066
-
 /-! ## A148850.P12081580599696697721
 
 `A148851(A024641(n))`

@@ -106,6 +106,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -270,21 +271,6 @@ end A165102.P4132750866635242395
 The programs for A165108, there is no canonical definition to state claims against.
 -/
 
-/-! ## A165108.P5550448390259739431
-
-`A165099(A258746(n+1)%A081296(n+1))`
--/
-
-namespace A165108.P5550448390259739431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165099 (Int.tmod (A258746 (n + 1)) (A081296 (n + 1))).toNat
-
-end
-
-end A165108.P5550448390259739431
-
 /-! ## A165108.P13908623993150240052
 
 `A165099(A002192(n+1)^A337335(n+3))`
@@ -410,21 +396,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A165110.P13358453584031368688
-
-/-! ## A165110.P4671929942312419731
-
-`A319726(n)-A030108(A319726(n%(n+1)))`
--/
-
-namespace A165110.P4671929942312419731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A319726 n - A030108 (A319726 (n % (n + 1))).toNat
-
-end
-
-end A165110.P4671929942312419731
 
 /-! ## A165110.P15200018862385822292
 
@@ -5811,6 +5782,10 @@ namespace A165157
 def P5191067312048085750.Spec : Prop :=
   ∀ n, (P5191067312048085750.a n : ℤ) = A165157 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5191067312048085750.correct : P5191067312048085750.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A165157] [A165157.P5191067312048085750.f1, A165157.P5191067312048085750.a, A165157.P4182987027322002924.a] []
+
 end A165157
 
 /-! ## A165157.P18125064575668247889
@@ -6038,34 +6013,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A165158.P16317641913882863146
-
-/-!
-# A165160: Short legs in primitive Pythagorean triangles with three side lengths of composite integers.
-
-The programs for A165160, there is no canonical definition to state claims against.
--/
-
-/-! ## A165160.P10641742742325735459
-
-`∪[A103246(n+1), A103248(n+1)]%A103248(n+5)`
--/
-
-namespace A165160.P10641742742325735459
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103246 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103248 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A103248 (n + 5))
-
-end
-
-end A165160.P10641742742325735459
 
 /-!
 # A165161: Numerator of the n-th term in the first differences of the binomial transform of the "original" Bernoulli numbers.

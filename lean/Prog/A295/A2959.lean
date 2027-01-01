@@ -16,7 +16,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -5718,26 +5717,26 @@ end A295958.P18023395385927719859
 The programs for A295959, there is no canonical definition to state claims against.
 -/
 
-/-! ## A295959.P3668733318157932989
+/-! ## A295959.P9388857105524594549
 
-`∑[abs(Δ[A294545(n)])]`
+`∑[Δ[A294545(n)]]`
 -/
 
-namespace A295959.P3668733318157932989
+namespace A295959.P9388857105524594549
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A294545 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A295959.P3668733318157932989
+end A295959.P9388857105524594549
 
 /-! ## A295959.P4913287653809588895
 
@@ -5753,48 +5752,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A295959.P4913287653809588895
-
-/-! ## A295959.P14501472083252221146
-
-`∑[Δ[A294545(n)]%A090991(n+1)]`
--/
-
-namespace A295959.P14501472083252221146
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294545 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A090991 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A295959.P14501472083252221146
-
-/-! ## A295959.P1378242126015770460
-
-`∑[Δ[A294545(n)]%A022128(n)]`
--/
-
-namespace A295959.P1378242126015770460
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294545 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A022128 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A295959.P1378242126015770460
 
 /-! ## A295959.P9630657488295802180
 

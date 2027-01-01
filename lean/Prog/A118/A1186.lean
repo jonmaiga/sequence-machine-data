@@ -96,7 +96,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -106,7 +105,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2474,28 +2472,6 @@ end A118642.P9270719355057285326
 
 The programs for A118643, there is no canonical definition to state claims against.
 -/
-
-/-! ## A118643.P4631571393384237318
-
-`∪[A031879((n+1)²%A401350(n+1)), A043772(n+1)]`
--/
-
-namespace A118643.P4631571393384237318
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031879 (Int.tmod ((n + 1) ^ 2 : ℤ) (A401350 (n + 1))).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A043772 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A118643.P4631571393384237318
 
 /-! ## A118643.P490085412636378964
 
@@ -8532,21 +8508,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A118687.P6544637539851590249
-
-/-! ## A118687.P8921607951645660649
-
-`(T(n-1,k)-T(n-1,k-1))%A395871(n+1)` with `a(0)=1, a(1)=1`
--/
-
-namespace A118687.P8921607951645660649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (SequenceMachineLib.triUp a n - SequenceMachineLib.triUpLeft a n) (A395871 (n + 1))
-
-end
-
-end A118687.P8921607951645660649
 
 /-! ## A118687.P2970021343115225641
 

@@ -1293,29 +1293,29 @@ theorem P8472370967553196302.correct : P8472370967553196302.Spec := by
 
 end A192618
 
-/-! ## A192618.P12705712554970697942
+/-! ## A192618.P16631978971753475681
 
-`(record[A034699(A002731(n+1))]%A189836(n))²`
+`record[A034699(A002731(n+1))]²`
 -/
 
-namespace A192618.P12705712554970697942
+namespace A192618.P16631978971753475681
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A034699 (A002731 (n + 1)).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A189836 n) ^ 2
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) ^ 2
 
 end
 
-end A192618.P12705712554970697942
+end A192618.P16631978971753475681
 
 namespace A192618
 
-/-- `(record[A034699(A002731(n+1))]%A189836(n))²` -/
-def P12705712554970697942.Spec : Prop :=
-  ∀ n, P12705712554970697942.a n = A192618 (n + 1)
+/-- `record[A034699(A002731(n+1))]²` -/
+def P16631978971753475681.Spec : Prop :=
+  ∀ n, P16631978971753475681.a n = A192618 (n + 1)
 
 end A192618
 
@@ -1342,32 +1342,6 @@ namespace A192618
 /-- `record[A034699(A281505(n+1))²]` -/
 def P1920922431199177068.Spec : Prop :=
   ∀ n, P1920922431199177068.a n = A192618 (n + 1)
-
-end A192618
-
-/-! ## A192618.P495444089162785713
-
-`record[A034699(2*A002731(n+1))²]`
--/
-
-namespace A192618.P495444089162785713
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034699 (2 * A002731 (n + 1)).toNat ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A192618.P495444089162785713
-
-namespace A192618
-
-/-- `record[A034699(2*A002731(n+1))²]` -/
-def P495444089162785713.Spec : Prop :=
-  ∀ n, P495444089162785713.a n = A192618 (n + 1)
 
 end A192618
 

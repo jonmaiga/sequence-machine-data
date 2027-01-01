@@ -5248,41 +5248,11 @@ end
 
 end A161238.P17039254834846528842
 
-/-! ## A161238.P11953163199999242840
-
-`A329200(A161062(n+1)%A319513(n))`
--/
-
-namespace A161238.P11953163199999242840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329200 (Int.tmod (A161062 (n + 1)) (A319513 n)).toNat
-
-end
-
-end A161238.P11953163199999242840
-
 /-!
 # A161239: Number of partitions of n into Catalan numbers A000108 where every part appears at least 14 times.
 
 The programs for A161239, there is no canonical definition to state claims against.
 -/
-
-/-! ## A161239.P348427288767758907
-
-`A065650(A161267(n+1)%A180022(n+1))`
--/
-
-namespace A161239.P348427288767758907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065650 (Int.tmod (A161267 (n + 1)) (A180022 (n + 1))).toNat
-
-end
-
-end A161239.P348427288767758907
 
 /-! ## A161239.P3613544674514773971
 
@@ -5797,36 +5767,6 @@ end A161245.P5584454990486163701
 The programs for A161246, there is no canonical definition to state claims against.
 -/
 
-/-! ## A161246.P7685906315655893043
-
-`A161312(n+1)%A160968(n+1)`
--/
-
-namespace A161246.P7685906315655893043
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161312 (n + 1)) (A160968 (n + 1))
-
-end
-
-end A161246.P7685906315655893043
-
-/-! ## A161246.P12517056881928948304
-
-`A161312(n+1)%A000040(A005897(n))`
--/
-
-namespace A161246.P12517056881928948304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161312 (n + 1)) (A000040 (A005897 n).toNat)
-
-end
-
-end A161246.P12517056881928948304
-
 /-! ## A161246.P3268186949330732253
 
 `A161312(n+1)+A000007(A268457(n+1))`
@@ -5893,21 +5833,6 @@ end
 
 end A161247.P12385671003414943243
 
-/-! ## A161247.P15406996670558449721
-
-`A161313(n+1)%A003064(n)`
--/
-
-namespace A161247.P15406996670558449721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161313 (n + 1)) (A003064 n)
-
-end
-
-end A161247.P15406996670558449721
-
 /-! ## A161247.P17279290635655391115
 
 `lcm(A123271(n+2), A161313(n+1))`
@@ -5938,41 +5863,11 @@ end
 
 end A161247.P9787899163405464119
 
-/-! ## A161247.P5126339394395777396
-
-`A161313(n+1)%A000018(n)`
--/
-
-namespace A161247.P5126339394395777396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161313 (n + 1)) (A000018 n)
-
-end
-
-end A161247.P5126339394395777396
-
 /-!
 # A161248: Number of partitions of n into central binomial coefficients A001405 where every part appears at least 9 times.
 
 The programs for A161248, there is no canonical definition to state claims against.
 -/
-
-/-! ## A161248.P4508477699957078565
-
-`A161314(1+n)%A151727(n)`
--/
-
-namespace A161248.P4508477699957078565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161314 (1 + n)) (A151727 n)
-
-end
-
-end A161248.P4508477699957078565
 
 /-! ## A161248.P3937880396841847738
 
@@ -6042,21 +5937,6 @@ end A161248.P9730034152157907507
 
 The programs for A161249, there is no canonical definition to state claims against.
 -/
-
-/-! ## A161249.P12042455961225129920
-
-`A161315(1+n)%A161406(n)`
--/
-
-namespace A161249.P12042455961225129920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161315 (1 + n)) (A161406 n)
-
-end
-
-end A161249.P12042455961225129920
 
 /-! ## A161249.P2674401641161878703
 
@@ -6208,21 +6088,6 @@ end A161249.P14036257373547793793
 The programs for A161250, there is no canonical definition to state claims against.
 -/
 
-/-! ## A161250.P15955967163659813426
-
-`A161316(1+n)%A089647(n)`
--/
-
-namespace A161250.P15955967163659813426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161316 (1 + n)) (A089647 n)
-
-end
-
-end A161250.P15955967163659813426
-
 /-! ## A161250.P2887891654929627049
 
 `A161316(1+n)+A000007(A008150(n))`
@@ -6253,21 +6118,6 @@ end
 
 end A161250.P636121079861891648
 
-/-! ## A161250.P4748853167064206881
-
-`A161316(n+1)%A000040(A301159(n))`
--/
-
-namespace A161250.P4748853167064206881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161316 (n + 1)) (A000040 (A301159 n).toNat)
-
-end
-
-end A161250.P4748853167064206881
-
 /-! ## A161250.P1908984729109625421
 
 `A014709(A007094(n)²)*A161316(n+1)`
@@ -6297,36 +6147,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161250.P16347241084228396904
-
-/-! ## A161250.P7293733493326815734
-
-`A161316(n+1)%A000664(n)`
--/
-
-namespace A161250.P7293733493326815734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161316 (n + 1)) (A000664 n)
-
-end
-
-end A161250.P7293733493326815734
-
-/-! ## A161250.P5835555972593407988
-
-`A161316(n+1)%A000105(n)`
--/
-
-namespace A161250.P5835555972593407988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161316 (n + 1)) (A000105 n)
-
-end
-
-end A161250.P5835555972593407988
 
 /-!
 # A161251: Number of partitions of n into central binomial coefficients A001405 where every part appears at least 12 times.
@@ -6429,21 +6249,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161251.P14833213384066921630
-
-/-! ## A161251.P17466107756968765390
-
-`A161317(n+1)%A000105(n)`
--/
-
-namespace A161251.P17466107756968765390
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161317 (n + 1)) (A000105 n)
-
-end
-
-end A161251.P17466107756968765390
 
 /-!
 # A161252: Number of partitions of n into central binomial coefficients A001405 where every part appears at least 13 times.
@@ -6724,21 +6529,6 @@ end A161259.P6780687474777811761
 The programs for A161260, there is no canonical definition to state claims against.
 -/
 
-/-! ## A161260.P9005624476623962722
-
-`A089870(A161056(n+1))%A164982(n+1)`
--/
-
-namespace A161260.P9005624476623962722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A089870 (A161056 (n + 1)).toNat) (A164982 (n + 1))
-
-end
-
-end A161260.P9005624476623962722
-
 /-! ## A161260.P13436847580620499876
 
 `A089870(A161056(n+1))+A000007(A001001(n+5))`
@@ -6754,21 +6544,6 @@ end
 
 end A161260.P13436847580620499876
 
-/-! ## A161260.P16390022119754335970
-
-`A089870(A161056(1+n)%A096076(n))`
--/
-
-namespace A161260.P16390022119754335970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089870 (Int.tmod (A161056 (1 + n)) (A096076 n)).toNat
-
-end
-
-end A161260.P16390022119754335970
-
 /-! ## A161260.P7074705483644052818
 
 `A089870(A161056(n+1))*A182850(A155045(n+1))`
@@ -6783,36 +6558,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161260.P7074705483644052818
-
-/-! ## A161260.P15293920227350439693
-
-`A089870(A161056(n+1))%A115653(n+1)`
--/
-
-namespace A161260.P15293920227350439693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A089870 (A161056 (n + 1)).toNat) (A115653 (n + 1))
-
-end
-
-end A161260.P15293920227350439693
-
-/-! ## A161260.P5262775744986548816
-
-`A089870(A161056(n+1))%A253375(A363349(n))`
--/
-
-namespace A161260.P5262775744986548816
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A089870 (A161056 (n + 1)).toNat) (A253375 (A363349 n).toNat)
-
-end
-
-end A161260.P5262775744986548816
 
 /-! ## A161260.P7477313963297459067
 
@@ -8728,21 +8473,6 @@ end A161294.P5820551409305849636
 
 The programs for A161295, there is no canonical definition to state claims against.
 -/
-
-/-! ## A161295.P8848623680923876341
-
-`A161082(A194917(n+1))+A161028(n+1)%A121648(n)`
--/
-
-namespace A161295.P8848623680923876341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161082 (A194917 (n + 1)).toNat + Int.tmod (A161028 (n + 1)) (A121648 n)
-
-end
-
-end A161295.P8848623680923876341
 
 /-! ## A161295.P9608937897856915115
 

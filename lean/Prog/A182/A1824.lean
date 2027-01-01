@@ -104,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5127,72 +5128,26 @@ def P13687920262413157310.Spec : Prop :=
 
 end A182445
 
-/-! ## A182445.P14208310971007507884
+/-! ## A182445.P5000288779875703956
 
-`a(n-2)-(n-a(n-1)-n²)%n` with `a(0)=0, a(1)=1`
+`a(n-2)-(1-a(n-1)-1)%n` with `a(0)=0, a(1)=1`
 -/
 
-namespace A182445.P14208310971007507884
+namespace A182445.P5000288779875703956
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 2) - Int.tmod ((n : ℤ) - a (n - 1) - (n ^ 2 : ℤ)) (n : ℤ)
+  a (n - 2) - Int.tmod (1 - a (n - 1) - 1) (n : ℤ)
 
 end
 
-end A182445.P14208310971007507884
+end A182445.P5000288779875703956
 
 namespace A182445
 
-/-- `a(n-2)-(n-a(n-1)-n²)%n` -/
-def P14208310971007507884.Spec : Prop :=
-  ∀ n, P14208310971007507884.a n = A182445 n
-
-end A182445
-
-/-! ## A182445.P5897483570600076899
-
-`a(n-2)-(2-4/2-a(n-1))%n` with `a(0)=0, a(1)=1`
--/
-
-namespace A182445.P5897483570600076899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 2) - Int.tmod (SequenceMachineLib.roundAway (2 - (4 : ℚ) / 2 - (a (n - 1) : ℚ))) (n : ℤ)
-
-end
-
-end A182445.P5897483570600076899
-
-namespace A182445
-
-/-- `a(n-2)-(2-4/2-a(n-1))%n` -/
-def P5897483570600076899.Spec : Prop :=
-  ∀ n, P5897483570600076899.a n = A182445 n
-
-end A182445
-
-/-! ## A182445.P6585945969780780531
-
-`a(n-2)-((1-a(n-1))%n-1)%n` with `a(0)=0, a(1)=1`
--/
-
-namespace A182445.P6585945969780780531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 2) - Int.tmod (Int.tmod (1 - a (n - 1)) (n : ℤ) - 1) (n : ℤ)
-
-end
-
-end A182445.P6585945969780780531
-
-namespace A182445
-
-/-- `a(n-2)-((1-a(n-1))%n-1)%n` -/
-def P6585945969780780531.Spec : Prop :=
-  ∀ n, P6585945969780780531.a n = A182445 n
+/-- `a(n-2)-(1-a(n-1)-1)%n` -/
+def P5000288779875703956.Spec : Prop :=
+  ∀ n, P5000288779875703956.a n = A182445 n
 
 end A182445
 
@@ -6452,99 +6407,26 @@ theorem P17399159086614946635.correct : P17399159086614946635.Spec := by
 
 end A182457
 
-/-! ## A182457.P3174031834745214109
+/-! ## A182457.P4940039456284459024
 
-`(1-ceil(-a(n-1))*a(n-2))%n` with `a(0)=0, a(1)=1`
-
-`ceil` is left out, it is the identity on integers.
+`(1--(a(n-1)*a(n-2)))%n` with `a(0)=0, a(1)=1`
 -/
 
-namespace A182457.P3174031834745214109
+namespace A182457.P4940039456284459024
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  Int.tmod (1 - (-a (n - 1)) * a (n - 2)) (n : ℤ)
+  Int.tmod (1 - (-(a (n - 1) * a (n - 2)))) (n : ℤ)
 
 end
 
-end A182457.P3174031834745214109
+end A182457.P4940039456284459024
 
 namespace A182457
 
-/-- `(1-ceil(-a(n-1))*a(n-2))%n` -/
-def P3174031834745214109.Spec : Prop :=
-  ∀ n, P3174031834745214109.a n = A182457 n
-
-end A182457
-
-/-! ## A182457.P4956901799761858598
-
-`(1-round(-a(n-1))*a(n-2))%n` with `a(0)=0, a(1)=1`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A182457.P4956901799761858598
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  Int.tmod (1 - (-a (n - 1)) * a (n - 2)) (n : ℤ)
-
-end
-
-end A182457.P4956901799761858598
-
-namespace A182457
-
-/-- `(1-round(-a(n-1))*a(n-2))%n` -/
-def P4956901799761858598.Spec : Prop :=
-  ∀ n, P4956901799761858598.a n = A182457 n
-
-end A182457
-
-/-! ## A182457.P11897327983224149666
-
-`-(xor(a(n-1)*a(n-2), -1)%n)` with `a(0)=0, a(1)=1`
--/
-
-namespace A182457.P11897327983224149666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  -Int.tmod (Int.xor (a (n - 1) * a (n - 2)) (-1)) (n : ℤ)
-
-end
-
-end A182457.P11897327983224149666
-
-namespace A182457
-
-/-- `-(xor(a(n-1)*a(n-2), -1)%n)` -/
-def P11897327983224149666.Spec : Prop :=
-  ∀ n, P11897327983224149666.a n = A182457 n
-
-end A182457
-
-/-! ## A182457.P7031075720589441894
-
-`(1--(a(n-1)*a(n-2))%n)%n` with `a(0)=0, a(1)=1`
--/
-
-namespace A182457.P7031075720589441894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  Int.tmod (1 - Int.tmod (-(a (n - 1) * a (n - 2))) (n : ℤ)) (n : ℤ)
-
-end
-
-end A182457.P7031075720589441894
-
-namespace A182457
-
-/-- `(1--(a(n-1)*a(n-2))%n)%n` -/
-def P7031075720589441894.Spec : Prop :=
-  ∀ n, P7031075720589441894.a n = A182457 n
+/-- `(1--(a(n-1)*a(n-2)))%n` -/
+def P4940039456284459024.Spec : Prop :=
+  ∀ n, P4940039456284459024.a n = A182457 n
 
 end A182457
 
@@ -6575,99 +6457,26 @@ theorem P4629191976019288836.correct : P4629191976019288836.Spec := by
 
 end A182458
 
-/-! ## A182458.P12606723732688734554
+/-! ## A182458.P8726730568997058216
 
-`(1-ceil(-a(n-1))*a(n-2))%n` with `a(0)=1, a(1)=2`
-
-`ceil` is left out, it is the identity on integers.
+`(1--(a(n-1)*a(n-2)))%n` with `a(0)=1, a(1)=2`
 -/
 
-namespace A182458.P12606723732688734554
+namespace A182458.P8726730568997058216
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  Int.tmod (1 - (-a (n - 1)) * a (n - 2)) (n : ℤ)
+  Int.tmod (1 - (-(a (n - 1) * a (n - 2)))) (n : ℤ)
 
 end
 
-end A182458.P12606723732688734554
+end A182458.P8726730568997058216
 
 namespace A182458
 
-/-- `(1-ceil(-a(n-1))*a(n-2))%n` -/
-def P12606723732688734554.Spec : Prop :=
-  ∀ n, P12606723732688734554.a n = A182458 n
-
-end A182458
-
-/-! ## A182458.P15378509680846879100
-
-`(1-round(-a(n-1))*a(n-2))%n` with `a(0)=1, a(1)=2`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A182458.P15378509680846879100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  Int.tmod (1 - (-a (n - 1)) * a (n - 2)) (n : ℤ)
-
-end
-
-end A182458.P15378509680846879100
-
-namespace A182458
-
-/-- `(1-round(-a(n-1))*a(n-2))%n` -/
-def P15378509680846879100.Spec : Prop :=
-  ∀ n, P15378509680846879100.a n = A182458 n
-
-end A182458
-
-/-! ## A182458.P10252319698016120719
-
-`-(xor(a(n-1)*a(n-2), -1)%n)` with `a(0)=1, a(1)=2`
--/
-
-namespace A182458.P10252319698016120719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  -Int.tmod (Int.xor (a (n - 1) * a (n - 2)) (-1)) (n : ℤ)
-
-end
-
-end A182458.P10252319698016120719
-
-namespace A182458
-
-/-- `-(xor(a(n-1)*a(n-2), -1)%n)` -/
-def P10252319698016120719.Spec : Prop :=
-  ∀ n, P10252319698016120719.a n = A182458 n
-
-end A182458
-
-/-! ## A182458.P14446457301458198556
-
-`(1--(a(n-1)*a(n-2))%n)%n` with `a(0)=1, a(1)=2`
--/
-
-namespace A182458.P14446457301458198556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  Int.tmod (1 - Int.tmod (-(a (n - 1) * a (n - 2))) (n : ℤ)) (n : ℤ)
-
-end
-
-end A182458.P14446457301458198556
-
-namespace A182458
-
-/-- `(1--(a(n-1)*a(n-2))%n)%n` -/
-def P14446457301458198556.Spec : Prop :=
-  ∀ n, P14446457301458198556.a n = A182458 n
+/-- `(1--(a(n-1)*a(n-2)))%n` -/
+def P8726730568997058216.Spec : Prop :=
+  ∀ n, P8726730568997058216.a n = A182458 n
 
 end A182458
 
@@ -6992,6 +6801,10 @@ namespace A182460
 def P5631463492403220976.Spec : Prop :=
   ∀ n, (P5631463492403220976.a n : ℤ) = A182460 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5631463492403220976.correct : P5631463492403220976.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A182460] [A182460.P5631463492403220976.a, A182460.P13916727926245849058.a] []
+
 end A182460
 
 /-! ## A182460.P5707850306093988466
@@ -7014,6 +6827,10 @@ namespace A182460
 /-- `xor(3, 16*a(n-1))` -/
 def P5707850306093988466.Spec : Prop :=
   ∀ n, (P5707850306093988466.a n : ℤ) = A182460 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5707850306093988466.correct : P5707850306093988466.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A182460] [A182460.P5707850306093988466.a, A182460.P13916727926245849058.a] []
 
 end A182460
 

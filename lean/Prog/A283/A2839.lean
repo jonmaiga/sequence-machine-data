@@ -98,6 +98,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -1636,21 +1637,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A283922.P8098008109046574526
-
-/-! ## A283922.P14009184027729135781
-
-`A007407(n+1)%A296527(n+3)*A027646(n)`
--/
-
-namespace A283922.P14009184027729135781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007407 (n + 1)) (A296527 (n + 3)) * A027646 n
-
-end
-
-end A283922.P14009184027729135781
 
 /-!
 # A283924: Denominators of poly-Bernoulli numbers B_n^(k) with k=6.
@@ -10028,6 +10014,10 @@ namespace A283986
 def P11192354866636924182.Spec : Prop :=
   ∀ n, P11192354866636924182.a n = A283986 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11192354866636924182.correct : P11192354866636924182.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A283986] [A283986.P11192354866636924182.a, A283986.P7450117296325847881.a] []
+
 end A283986
 
 /-! ## A283986.P7383955611576040576
@@ -10888,6 +10878,10 @@ namespace A283988
 /-- `A283978(or(1, 2*n))` -/
 def P9708534165921617902.Spec : Prop :=
   ∀ n, P9708534165921617902.a n = A283988 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9708534165921617902.correct : P9708534165921617902.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A283988] [A283988.P9708534165921617902.a, A283988.P2763794539889423270.a] []
 
 end A283988
 

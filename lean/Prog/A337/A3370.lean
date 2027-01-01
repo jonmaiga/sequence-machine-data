@@ -47,7 +47,6 @@ import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -101,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1602,21 +1602,6 @@ end A337008.P7223587551339951843
 The programs for A337009, there is no canonical definition to state claims against.
 -/
 
-/-! ## A337009.P8768847768269136786
-
-`A102705(A344610(n)%A102705(n+3))`
--/
-
-namespace A337009.P8768847768269136786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102705 (Int.tmod (A344610 n) (A102705 (n + 3))).toNat
-
-end
-
-end A337009.P8768847768269136786
-
 /-! ## A337009.P4068010075600481278
 
 `A102705(A344610(A151818(n)+n))`
@@ -3113,21 +3098,6 @@ end A337027
 
 The programs for A337028, there is no canonical definition to state claims against.
 -/
-
-/-! ## A337028.P4525911445528125058
-
-`A050705(A286926(n+1)%A057874(n))`
--/
-
-namespace A337028.P4525911445528125058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050705 (Int.tmod (A286926 (n + 1)) (A057874 n)).toNat
-
-end
-
-end A337028.P4525911445528125058
 
 /-! ## A337028.P14439916661102718278
 
@@ -7978,6 +7948,10 @@ namespace A337099
 def P16212359639785765031.Spec : Prop :=
   ∀ n, (P16212359639785765031.a n : ℤ) = A337099 (n + 2)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16212359639785765031.correct : P16212359639785765031.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A337099] [A337099.P16212359639785765031.a, A337099.P1669014588285810096.a] []
+
 end A337099
 
 /-! ## A337099.P10558069469219719373
@@ -8000,6 +7974,10 @@ namespace A337099
 /-- `xor(1, 10*a(n-2))` -/
 def P10558069469219719373.Spec : Prop :=
   ∀ n, (P10558069469219719373.a n : ℤ) = A337099 (n + 2)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10558069469219719373.correct : P10558069469219719373.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A337099] [A337099.P10558069469219719373.a, A337099.P1669014588285810096.a] []
 
 end A337099
 

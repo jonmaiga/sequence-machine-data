@@ -8616,21 +8616,6 @@ end
 
 end A071863.P14813530859525845275
 
-/-! ## A071863.P1220711238857556063
-
-`A193458(A193498(n+4)%A193501(n+1))`
--/
-
-namespace A071863.P1220711238857556063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193458 (Int.tmod (A193498 (n + 4)) (A193501 (n + 1))).toNat
-
-end
-
-end A071863.P1220711238857556063
-
 /-!
 # A071866: Number of elements in the continued fraction for prime(n+1)/prime(n).
 
@@ -8669,36 +8654,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A071866.P17712077859230052210
-
-/-! ## A071866.P17923501114865695364
-
-`A049843(C(n+2, n)+1)%6+1`
--/
-
-namespace A071866.P17923501114865695364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A049843 (Nat.choose (n + 2) n + 1)) 6 + 1
-
-end
-
-end A071866.P17923501114865695364
-
-/-! ## A071866.P7328516786756906622
-
-`A049843(A000096(n)+2)%6+1`
--/
-
-namespace A071866.P7328516786756906622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A049843 (A000096 n + 2).toNat) 6 + 1
-
-end
-
-end A071866.P7328516786756906622
 
 /-! ## A071866.P687452798870161400
 
@@ -9337,21 +9292,6 @@ end
 
 end A071869.P16535990662228659759
 
-/-! ## A071869.P10859099966879791385
-
-`A055456(A079747(n+2)%A133215(n+1))`
--/
-
-namespace A071869.P10859099966879791385
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055456 (Int.tmod (A079747 (n + 2)) (A133215 (n + 1))).toNat
-
-end
-
-end A071869.P10859099966879791385
-
 /-! ## A071869.P12970876708934755440
 
 `A113520(A079747(n+1))+Δ[A079747(n+1)]`
@@ -9888,25 +9828,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071877.P10697838923865222594
-
-/-! ## A071877.P15257240787359489353
-
-`9-A010879(comp[floor(21*n/4)]%(12*n+11-A226190(12*n+11)))`
--/
-
-namespace A071877.P15257240787359489353
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊21 * ((n : ℚ) / 4)⌋
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 - A010879 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) ((12 * n + 11 : ℤ) - A226190 (12 * n + 11))).toNat
-
-end
-
-end A071877.P15257240787359489353
 
 /-! ## A071877.P8581535031398112121
 

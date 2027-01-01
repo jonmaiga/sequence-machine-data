@@ -581,21 +581,6 @@ end A106308.P14124667757547978250
 The programs for A106309, there is no canonical definition to state claims against.
 -/
 
-/-! ## A106309.P6087168203356524688
-
-`A371566(n+1)%A002189(n)`
--/
-
-namespace A106309.P6087168203356524688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A371566 (n + 1)) (A002189 n)
-
-end
-
-end A106309.P6087168203356524688
-
 /-! ## A106309.P7059380034857892569
 
 `A037277(A371566(n+1))`

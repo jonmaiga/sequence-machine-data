@@ -2072,32 +2072,6 @@ def P14621073047656498159.Spec : Prop :=
 
 end A036826
 
-/-! ## A036826.P5043191891234873985
-
-`∑[2^((n-1)%(n+1))*n*n]`
--/
-
-namespace A036826.P5043191891234873985
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 1 : ℤ) : ℤ) * (n : ℚ) * (n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A036826.P5043191891234873985
-
-namespace A036826
-
-/-- `∑[2^((n-1)%(n+1))*n*n]` -/
-def P5043191891234873985.Spec : Prop :=
-  ∀ n, P5043191891234873985.a n = (A036826 n : ℚ)
-
-end A036826
-
 /-! ## A036826.P1594555501406797980
 
 `∑[A007758(n)/2]`
@@ -10174,21 +10148,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A036896.P17372314633534856546
-
-/-! ## A036896.P6125730622987377300
-
-`A036897(n+1)%A089894(n)*A036897(n+1)`
--/
-
-namespace A036896.P6125730622987377300
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A036897 (n + 1)) (A089894 n) * A036897 (n + 1)
-
-end
-
-end A036896.P6125730622987377300
 
 /-! ## A036896.P9577438122531573269
 

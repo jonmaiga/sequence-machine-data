@@ -81,7 +81,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -4113,21 +4112,6 @@ end
 
 end A030980.P11992937874944088772
 
-/-! ## A030980.P5728938349085560380
-
-`A101449(A000124(n))%A097801(n)-A030982(n+1)`
--/
-
-namespace A030980.P5728938349085560380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101449 (A000124 n).toNat) (A097801 n) - A030982 (n + 1)
-
-end
-
-end A030980.P5728938349085560380
-
 /-!
 # A030981: Number of noncrossing bushes with n nodes; i.e., rooted noncrossing trees with n nodes and no nonroot nodes of degree 1.
 
@@ -4286,21 +4270,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A030982.P10564265637645616329
-
-/-! ## A030982.P14375170509300392842
-
-`A101449(A000124(n))%A097801(n)-A030980(n+1)`
--/
-
-namespace A030982.P14375170509300392842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101449 (A000124 n).toNat) (A097801 n) - A030980 (n + 1)
-
-end
-
-end A030982.P14375170509300392842
 
 /-!
 # A030983: Number of rooted noncrossing trees with n nodes such that root has degree 1 and the child of the root has degree at least 2.

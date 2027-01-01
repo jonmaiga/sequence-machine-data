@@ -24,7 +24,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -4193,24 +4192,6 @@ end
 
 end A350660.P12580856074734378948
 
-/-! ## A350660.P10388718544543983755
-
-`A215781((2*(n+1)²-∑[A180122(n+1)])%A089030(3*n+4))`
--/
-
-namespace A350660.P10388718544543983755
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180122 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A215781 (Int.tmod ((2 * (n + 1) ^ 2 : ℤ) - ∑ j ∈ Finset.range (n + 1), f1 j) (A089030 (3 * n + 4))).toNat
-
-end
-
-end A350660.P10388718544543983755
-
 /-! ## A350660.P15929892044841981348
 
 `A000196(A053411(n+1+∑[n])+1)`
@@ -6225,21 +6206,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A350670.P13923250724432570715
-
-/-! ## A350670.P7192560076531229997
-
-`lcm(2*n+1, a(n-1)%(2*n)!)` with `a(0)=1`
--/
-
-namespace A350670.P7192560076531229997
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Nat.lcm (2 * n + 1) (a (n - 1) % Nat.factorial (2 * n))
-
-end
-
-end A350670.P7192560076531229997
 
 /-! ## A350670.P4977418606320727446
 

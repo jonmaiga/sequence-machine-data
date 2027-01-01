@@ -106,7 +106,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -144,32 +143,6 @@ def P549788126830790535.Spec : Prop :=
 theorem P549788126830790535.correct : P549788126830790535.Spec := by
   intro n
   simp only [A331400, Nat.add_sub_cancel]
-
-end A331400
-
-/-! ## A331400.P10138021437986278188
-
-`∑[A000034(A017883(n)%A325606(n+1))]`
--/
-
-namespace A331400.P10138021437986278188
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000034 (Int.tmod (A017883 n) (A325606 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A331400.P10138021437986278188
-
-namespace A331400
-
-/-- `∑[A000034(A017883(n)%A325606(n+1))]` -/
-def P10138021437986278188.Spec : Prop :=
-  ∀ n, P10138021437986278188.a n = A331400 (n + 1)
 
 end A331400
 
@@ -6158,27 +6131,6 @@ end
 end A331469.P12956733461382416820
 
 /-!
-# A331470: a(n) is the greatest value of the form s_1^2 + ... + s_k^2 such that the concatenation of the binary representations of s_1^2, ..., s_k^2 equals the binary representation of n.
-
-The programs for A331470, there is no canonical definition to state claims against.
--/
-
-/-! ## A331470.P12508114406965184083
-
-`A056924(A118599(3*n+2))%A100570(n+1)`
--/
-
-namespace A331470.P12508114406965184083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056924 (A118599 (3 * n + 2)).toNat) (A100570 (n + 1))
-
-end
-
-end A331470.P12508114406965184083
-
-/-!
 # A331471: Consider the different ways to split the binary representation of n into palindromic parts; a(n) is the greatest possible sum of the parts of such a split.
 
 The programs for A331471, there is no canonical definition to state claims against.
@@ -6264,21 +6216,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331472.P2484686014486720674
-
-/-! ## A331472.P13515164357900256209
-
-`A321797(n)+A007953(A321801(n)%A143823(n))`
--/
-
-namespace A331472.P13515164357900256209
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321797 n + A007953 (Int.tmod (A321801 n) (A143823 n)).toNat
-
-end
-
-end A331472.P13515164357900256209
 
 /-! ## A331472.P8467707818910555130
 

@@ -24,7 +24,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C039
@@ -3374,21 +3373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359823.P5784963493503654425
-
-/-! ## A359823.P4426879312888144198
-
-`A166589(A074206(2*(n+1))%A157428(3*n+4))`
--/
-
-namespace A359823.P4426879312888144198
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166589 (Int.tmod (A074206 (2 * (n + 1))) (A157428 (3 * n + 4))).toNat
-
-end
-
-end A359823.P4426879312888144198
 
 /-!
 # A359824: Parity of A359823, where A359823 is the Dirichlet inverse of A359820.

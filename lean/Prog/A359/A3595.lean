@@ -101,7 +101,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5420,29 +5419,29 @@ theorem P5957096667995200325.correct : P5957096667995200325.Spec := by
 
 end A359549
 
-/-! ## A359549.P3904393372508014920
+/-! ## A359549.P6539152041124056480
 
-`((∏{e}[n+1, (-C(2, #))^#]+a(floor(n/2))*n%2)%2)²` with `a(0)=1`
+`((∏{e}[n+1, (-C(2, #))^#]+a(floor(n/2))*n)%2)²` with `a(0)=1`
 -/
 
-namespace A359549.P3904393372508014920
+namespace A359549.P6539152041124056480
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-(Nat.choose 2 (Nat.factorization (f1 n) p) : ℤ)) ^ Nat.factorization (f1 n) p + a ⌊(n : ℚ) / 2⌋.toNat * ((n % 2 : ℕ) : ℤ)) 2 ^ 2
+  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-(Nat.choose 2 (Nat.factorization (f1 n) p) : ℤ)) ^ Nat.factorization (f1 n) p + a ⌊(n : ℚ) / 2⌋.toNat * (n : ℤ)) 2 ^ 2
 
 end
 
-end A359549.P3904393372508014920
+end A359549.P6539152041124056480
 
 namespace A359549
 
-/-- `((∏{e}[n+1, (-C(2, #))^#]+a(floor(n/2))*n%2)%2)²` -/
-def P3904393372508014920.Spec : Prop :=
-  ∀ n, P3904393372508014920.a n = A359549 (n + 1)
+/-- `((∏{e}[n+1, (-C(2, #))^#]+a(floor(n/2))*n)%2)²` -/
+def P6539152041124056480.Spec : Prop :=
+  ∀ n, P6539152041124056480.a n = A359549 (n + 1)
 
 end A359549
 
@@ -7842,21 +7841,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359576.P10291232803017390767
-
-/-! ## A359576.P4314639685790887286
-
-`A369892(n+1)%A272186(A098859(n))`
--/
-
-namespace A359576.P4314639685790887286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369892 (n + 1)) (A272186 (A098859 n).toNat)
-
-end
-
-end A359576.P4314639685790887286
 
 /-! ## A359576.P407548294298918538
 
@@ -10518,21 +10502,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359587.P9928743188377697340
-
-/-! ## A359587.P11682087844610786298
-
-`A322976(A023896(n+1)%A141273(n+1))`
--/
-
-namespace A359587.P11682087844610786298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322976 (Int.tmod (A023896 (n + 1)) (A141273 (n + 1))).toNat
-
-end
-
-end A359587.P11682087844610786298
 
 /-!
 # A359590: Absolute values of A355690, where A355690 is the Dirichlet inverse of the characteristic function of numbers not congruent to 2 mod 4.

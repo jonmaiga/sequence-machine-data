@@ -6697,21 +6697,6 @@ end
 
 end A123498.P11583842334618183358
 
-/-! ## A123498.P14761273125435269397
-
-`A123502(n)%A001665(n)`
--/
-
-namespace A123498.P14761273125435269397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A123502 n) (A001665 n)
-
-end
-
-end A123498.P14761273125435269397
-
 /-!
 # A123499: Signature permutation of a nonrecursive Catalan automorphism: rotate a binary tree left if possible, otherwise apply *A089863.
 

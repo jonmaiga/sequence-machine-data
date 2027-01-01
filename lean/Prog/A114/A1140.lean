@@ -56,7 +56,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
@@ -101,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1250,6 +1250,10 @@ namespace A114003
 /-- `or(1, A086369(n+1))` -/
 def P1952942004158565199.Spec : Prop :=
   ∀ n, P1952942004158565199.a n = A114003 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1952942004158565199.correct : P1952942004158565199.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A114003] [A114003.P1952942004158565199.a, A114003.P1695342291946871726.a] [A000005, A000005.P16091521709108585461.a, A086369, A086369.P7849830304355826184.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A114003
 
@@ -3064,21 +3068,6 @@ end
 
 end A114034.P11709130570930504762
 
-/-! ## A114034.P9776765272563040439
-
-`A007931(A267111(n+1)%A109432(n+2))`
--/
-
-namespace A114034.P9776765272563040439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007931 (Int.tmod (A267111 (n + 1)) (A109432 (n + 2))).toNat
-
-end
-
-end A114034.P9776765272563040439
-
 /-!
 # A114035: Self-describing sequence: a(n) gives the number of even integers in the sequence which are strictly < [a(n)]^2.
 
@@ -4389,24 +4378,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A114044.P70721063983118658
-
-/-! ## A114044.P2675708334048227268
-
-`A351724(n)%A001248(Δ[n²]²)`
--/
-
-namespace A114044.P2675708334048227268
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351724 n) (A001248 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat)
-
-end
-
-end A114044.P2675708334048227268
 
 /-! ## A114044.P7875869028472346191
 

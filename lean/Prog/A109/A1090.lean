@@ -103,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -253,6 +254,10 @@ namespace A109002
 /-- `or(1, 9*10^n-1)` -/
 def P7442532969204488415.Spec : Prop :=
   ∀ n, P7442532969204488415.a n = A109002 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7442532969204488415.correct : P7442532969204488415.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A109002] [A109002.P7442532969204488415.a, A109002.P16848678298124710293.a] []
 
 end A109002
 
@@ -2881,6 +2886,29 @@ def P10414826513542567513.Spec : Prop :=
 
 end A109042
 
+/-! ## A109042.P402010949250033931
+
+`lcm(A002262(n), A002262(A061579(n)))`
+-/
+
+namespace A109042.P402010949250033931
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A002262 n) (A002262 (A061579 n).toNat)
+
+end
+
+end A109042.P402010949250033931
+
+namespace A109042
+
+/-- `lcm(A002262(n), A002262(A061579(n)))` -/
+def P402010949250033931.Spec : Prop :=
+  ∀ n, (P402010949250033931.a n : ℤ) = A109042 n
+
+end A109042
+
 /-! ## A109042.P5346475123977560293
 
 `lcm(1-A193592(n), A193592(A038722(n+1)))`
@@ -2901,29 +2929,6 @@ namespace A109042
 /-- `lcm(1-A193592(n), A193592(A038722(n+1)))` -/
 def P5346475123977560293.Spec : Prop :=
   ∀ n, (P5346475123977560293.a n : ℤ) = A109042 n
-
-end A109042
-
-/-! ## A109042.P9009005066662810367
-
-`lcm(A002262(n)%(n+1), A002262(A061579(n)))`
--/
-
-namespace A109042.P9009005066662810367
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A002262 n) (n + 1 : ℤ)) (A002262 (A061579 n).toNat)
-
-end
-
-end A109042.P9009005066662810367
-
-namespace A109042
-
-/-- `lcm(A002262(n)%(n+1), A002262(A061579(n)))` -/
-def P9009005066662810367.Spec : Prop :=
-  ∀ n, (P9009005066662810367.a n : ℤ) = A109042 n
 
 end A109042
 
@@ -8468,27 +8473,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A109070.P12206371870580953397
-
-/-!
-# A109073: Number of decimal digits (counted with multiplicity) in n^2 but not in n.
-
-The programs for A109073, there is no canonical definition to state claims against.
--/
-
-/-! ## A109073.P8975747627365120322
-
-`A055640(A258682(n)%A120897(n))`
--/
-
-namespace A109073.P8975747627365120322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055640 (Int.tmod (A258682 n) (A120897 n)).toNat
-
-end
-
-end A109073.P8975747627365120322
 
 /-!
 # A109074: Numerator of binomial(6*n-2,2*n)/(2*binomial(4*n-1,2*n)).

@@ -56,7 +56,7 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C001
-import Seq.B004.C003
+import Seq.B004.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
@@ -144,6 +144,34 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A399201.P1387661220380365225
+
+/-! ## A399201.P16792640441028175226
+
+`∑[char[lt[and(2*n, n), 1]+1]]`
+-/
+
+namespace A399201.P16792640441028175226
+noncomputable section
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.land (2 * n) n
+
+def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f3 j < f4 j) n + 1
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A399201.P16792640441028175226
 
 /-! ## A399201.P6678944409659927094
 
@@ -278,34 +306,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A399201.P723760496760756420
-
-/-! ## A399201.P16331680045051338280
-
-`∑[char[lt[and(2*n, n)%(n+1), 1]+1]]`
--/
-
-namespace A399201.P16331680045051338280
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.land (2 * n) n % (n + 1)
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f3 j < f4 j) n + 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A399201.P16331680045051338280
 
 /-!
 # A399204: Number of permutations that give the minimum number of comparisons for sorting n elements by binary insertion.
@@ -1354,24 +1354,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399238.P7295410153069537173
-
-/-! ## A399238.P16696767675874124505
-
-`∑[A261588(n)%(A067648(3*n+1)+1)]`
--/
-
-namespace A399238.P16696767675874124505
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A261588 n) (A067648 (3 * n + 1) + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A399238.P16696767675874124505
 
 /-!
 # A399239: a(n) = Sum_{k=0..n} (-1)^(n-k) * binomial(n, k) * T(k), where T(n) = A000081(n) for n >= 1, T(0) = 1.
@@ -3228,29 +3210,6 @@ def P17038560030980740784.Spec : Prop :=
 theorem P17038560030980740784.correct : P17038560030980740784.Spec := by
   intro n
   simp only [A399266]
-
-end A399266
-
-/-! ## A399266.P10668590363641220485
-
-`row(row(A226225(n)%A111390(n+3)))`
--/
-
-namespace A399266.P10668590363641220485
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (SequenceMachineLib.triRow (Int.tmod (A226225 n) (A111390 (n + 3))).toNat)
-
-end
-
-end A399266.P10668590363641220485
-
-namespace A399266
-
-/-- `row(row(A226225(n)%A111390(n+3)))` -/
-def P10668590363641220485.Spec : Prop :=
-  ∀ n, (P10668590363641220485.a n : ℤ) = A399266 n
 
 end A399266
 

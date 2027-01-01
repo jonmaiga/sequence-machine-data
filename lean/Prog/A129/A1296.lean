@@ -726,21 +726,6 @@ end
 
 end A129606.P11347709398044101655
 
-/-! ## A129606.P11878485483609513837
-
-`A130374(A127288(n)%A243497(n))`
--/
-
-namespace A129606.P11878485483609513837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130374 (Int.tmod (A127288 n) (A243497 n)).toNat
-
-end
-
-end A129606.P11878485483609513837
-
 /-!
 # A129607: Signature-permutation of a Catalan automorphism: swap the left and right subtree of degree 2 general trees.
 
@@ -4513,21 +4498,6 @@ end
 
 end A129649.P3759260857897863255
 
-/-! ## A129649.P18284097569622493
-
-`A129650(n+2)%A102982(n+1)`
--/
-
-namespace A129649.P18284097569622493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A129650 (n + 2)) (A102982 (n + 1))
-
-end
-
-end A129649.P18284097569622493
-
 /-! ## A129649.P12392580868786678986
 
 `A151933(A093101(n))+A129650(n+2)`
@@ -4542,21 +4512,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A129649.P12392580868786678986
-
-/-! ## A129649.P9036352744276522963
-
-`A129650(n+2)%A223637(A000041(n))`
--/
-
-namespace A129649.P9036352744276522963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A129650 (n + 2)) (A223637 (A000041 n).toNat)
-
-end
-
-end A129649.P9036352744276522963
 
 /-! ## A129649.P597641297161598104
 

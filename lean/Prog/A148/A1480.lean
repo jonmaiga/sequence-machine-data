@@ -1000,27 +1000,6 @@ end A148014.P9640250331877262798
 The programs for A148016, there is no canonical definition to state claims against.
 -/
 
-/-! ## A148016.P16391873481836375436
-
-`A148017(n)%p?[∑{p}[n+1, ceil(n/#)^4]]`
--/
-
-namespace A148016.P16391873481836375436
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), ⌈(n : ℚ) / (p : ℚ)⌉ ^ 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148017 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148016.P16391873481836375436
-
 /-! ## A148016.P9573145496631575538
 
 `A033862(A148017(n))`
@@ -1231,27 +1210,6 @@ end A148024.P18045514075023538445
 The programs for A148026, there is no canonical definition to state claims against.
 -/
 
-/-! ## A148026.P3718252935205819452
-
-`A148027(n)%p?[∑{p}[n+1, ceil(n/#)^4]]`
--/
-
-namespace A148026.P3718252935205819452
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), ⌈(n : ℚ) / (p : ℚ)⌉ ^ 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148027 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148026.P3718252935205819452
-
 /-! ## A148026.P15966243671733195035
 
 `A148027(A073789(n))`
@@ -1446,24 +1404,6 @@ end A148030.P8271083575446174907
 
 The programs for A148032, there is no canonical definition to state claims against.
 -/
-
-/-! ## A148032.P4497091711135969254
-
-`A148033(n)%p?[(n+1)*2^n-1]`
--/
-
-namespace A148032.P4497091711135969254
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) * 2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148033 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A148032.P4497091711135969254
 
 /-! ## A148032.P14724571425030709469
 

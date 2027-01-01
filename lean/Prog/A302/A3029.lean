@@ -2213,21 +2213,6 @@ end
 
 end A302926.P10346656957075258475
 
-/-! ## A302926.P2238060726900151085
-
-`A302927(n)+A302927(n)%A302922(n)`
--/
-
-namespace A302926.P2238060726900151085
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302927 n + Int.tmod (A302927 n) (A302922 n)
-
-end
-
-end A302926.P2238060726900151085
-
 /-!
 # A302927: Half-cumulants of a Fibonacci-geometric probability distribution.
 
@@ -3201,21 +3186,6 @@ end A302942
 
 The programs for A302943, there is no canonical definition to state claims against.
 -/
-
-/-! ## A302943.P17401588216237511622
-
-`A273469(n+1)%A074004(n+5)`
--/
-
-namespace A302943.P17401588216237511622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A273469 (n + 1)) (A074004 (n + 5))
-
-end
-
-end A302943.P17401588216237511622
 
 /-! ## A302943.P6669961364991513090
 
@@ -6046,24 +6016,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302997.P8174806818343922977
-
-/-! ## A302997.P407520737253003769
-
-`2*A228250(n)%p?[A103609(n)]+1`
--/
-
-namespace A302997.P407520737253003769
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103609 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (A228250 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) + 1
-
-end
-
-end A302997.P407520737253003769
 
 /-!
 # A302998: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals: A(n,k) = [x^(n^2)] (1 + theta_3(x))^k/(2^k*(1 - x)), where theta_3() is the Jacobi theta function.

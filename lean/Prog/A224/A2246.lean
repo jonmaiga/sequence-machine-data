@@ -65,7 +65,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
@@ -5075,21 +5074,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A224698.P11294511637209771343
-
-/-! ## A224698.P16371857187877224244
-
-`A275987(A179749(n+1)%A062241(n))`
--/
-
-namespace A224698.P16371857187877224244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275987 (Int.tmod (A179749 (n + 1)) (A062241 n)).toNat
-
-end
-
-end A224698.P16371857187877224244
 
 /-!
 # A224699: a(n) = smallest k such that there is no square between prime(k) and prime(k+n).

@@ -1387,21 +1387,6 @@ end A352328.P5732990219637539185
 The programs for A352329, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352329.P3659431587299903777
-
-`A353025(n+1)%A323536(n+1)`
--/
-
-namespace A352329.P3659431587299903777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353025 (n + 1)) (A323536 (n + 1))
-
-end
-
-end A352329.P3659431587299903777
-
 /-! ## A352329.P15430755827592614496
 
 `A353025(n+1)+A010051(A063810(n+4))`
@@ -1446,21 +1431,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352329.P2889586739620615796
-
-/-! ## A352329.P10730209553500159003
-
-`A353025(n+1)%A036744(n+1)`
--/
-
-namespace A352329.P10730209553500159003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353025 (n + 1)) (A036744 (n + 1))
-
-end
-
-end A352329.P10730209553500159003
 
 /-!
 # A352333: a(1) = 1. For n >= 2, a(n) is the number whose base a(n-1) + 1 digit values, written in base 10, are the terms from a(1) through a(n-1).
@@ -1788,21 +1758,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A352340.P14301875113792263321
-
-/-! ## A352340.P17448429280315716363
-
-`dr(A352339(n)%A000420(n))`
--/
-
-namespace A352340.P17448429280315716363
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A352339 n) (A000420 n))
-
-end
-
-end A352340.P17448429280315716363
 
 /-!
 # A352341: Numbers whose maximal Pell representation (A352339) is palindromic.

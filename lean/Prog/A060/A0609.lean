@@ -10792,29 +10792,6 @@ def P2404061224395653111.Spec : Prop :=
 
 end A060978
 
-/-! ## A060978.P13325900192401684766
-
-`A061879(n+1)%A063058(n)`
--/
-
-namespace A060978.P13325900192401684766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061879 (n + 1)) (A063058 n)
-
-end
-
-end A060978.P13325900192401684766
-
-namespace A060978
-
-/-- `A061879(n+1)%A063058(n)` -/
-def P13325900192401684766.Spec : Prop :=
-  ∀ n, P13325900192401684766.a n = A060978 (n + 1)
-
-end A060978
-
 /-!
 # A060979: |First digit - second digit + third digit - fourth digit ...| = 11.
 
@@ -11075,29 +11052,6 @@ def P12577074388408089023.Spec : Prop :=
 
 end A060980
 
-/-! ## A060980.P5630631635943840237
-
-`A061881(n+1)%A213301(n)`
--/
-
-namespace A060980.P5630631635943840237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061881 (n + 1)) (A213301 n)
-
-end
-
-end A060980.P5630631635943840237
-
-namespace A060980
-
-/-- `A061881(n+1)%A213301(n)` -/
-def P5630631635943840237.Spec : Prop :=
-  ∀ n, P5630631635943840237.a n = A060980 (n + 1)
-
-end A060980
-
 /-! ## A060980.P11765614953135835548
 
 `A061881(A187829(n+1))`
@@ -11275,29 +11229,6 @@ namespace A060981
 /-- `p?[A226097(A109613(n)-A000035(n))]` -/
 def P1079246859292108703.Spec : Prop :=
   ∀ n, P1079246859292108703.a n = A060981 (n + 1)
-
-end A060981
-
-/-! ## A060981.P11930094402337730975
-
-`A226097(A004442(n)%A118751(n))`
--/
-
-namespace A060981.P11930094402337730975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226097 (Int.tmod (A004442 n) (A118751 n)).toNat
-
-end
-
-end A060981.P11930094402337730975
-
-namespace A060981
-
-/-- `A226097(A004442(n)%A118751(n))` -/
-def P11930094402337730975.Spec : Prop :=
-  ∀ n, P11930094402337730975.a n = A060981 (n + 1)
 
 end A060981
 

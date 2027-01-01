@@ -94,7 +94,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -7142,21 +7141,6 @@ end
 
 end A128462.P5124950878621109359
 
-/-! ## A128462.P3115603064360281032
-
-`(A128530(n+1)/3)%A125038(n+1)`
--/
-
-namespace A128462.P3115603064360281032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A128530 (n + 1) : ℚ) / 3)) (A125038 (n + 1))
-
-end
-
-end A128462.P3115603064360281032
-
 /-! ## A128462.P11857248798846469041
 
 `A128530(n+1)/A020639(A128530(n+1)²)`
@@ -7973,12 +7957,12 @@ def P2897411616903166796.Spec : Prop :=
 
 end A128474
 
-/-! ## A128474.P10475118707840516150
+/-! ## A128474.P6889073948642412415
 
-`val(n+3, 2)+(∑[∏{e}[xor(n, -n), #]]-1-n)%(n+1)`
+`val(n+3, 2)+∑[∏{e}[xor(n, -n), #]]-1-n`
 -/
 
-namespace A128474.P10475118707840516150
+namespace A128474.P6889073948642412415
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -7988,17 +7972,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∏ p ∈ Nat.primeFactors (f2 n).natAbs, Nat.factorization (f2 n).natAbs p
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.valuation (n + 3) 2 : ℤ) + Int.tmod (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1 - (n : ℤ)) (n + 1 : ℤ)
+  (SequenceMachineLib.valuation (n + 3) 2 : ℤ) + (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1 - (n : ℤ))
 
 end
 
-end A128474.P10475118707840516150
+end A128474.P6889073948642412415
 
 namespace A128474
 
-/-- `val(n+3, 2)+(∑[∏{e}[xor(n, -n), #]]-1-n)%(n+1)` -/
-def P10475118707840516150.Spec : Prop :=
-  ∀ n, P10475118707840516150.a n = A128474 (n + 3)
+/-- `val(n+3, 2)+∑[∏{e}[xor(n, -n), #]]-1-n` -/
+def P6889073948642412415.Spec : Prop :=
+  ∀ n, P6889073948642412415.a n = A128474 (n + 3)
 
 end A128474
 

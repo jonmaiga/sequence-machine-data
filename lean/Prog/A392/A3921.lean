@@ -88,7 +88,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3582,27 +3581,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392139.P14065179788547823592
-
-/-!
-# A392142: Starting with a(1) = 1, each term is obtained by doubling the previous term and then deleting repeated digits, keeping only the first occurrence of each digit.
-
-The programs for A392142, there is no canonical definition to state claims against.
--/
-
-/-! ## A392142.P9148497532410612817
-
-`A370748(n+1)%A213300(2*n)`
--/
-
-namespace A392142.P9148497532410612817
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A370748 (n + 1)) (A213300 (2 * n))
-
-end
-
-end A392142.P9148497532410612817
 
 /-!
 # A392143: a(n) = (n^(n - 1) - 1)^n.

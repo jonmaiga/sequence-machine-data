@@ -89,11 +89,9 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -2613,6 +2611,39 @@ theorem P12207907402914949950.correct : P12207907402914949950.Spec := by
 
 end A256320
 
+/-! ## A256320.P11655009099243796618
+
+`∑[∑[a(n-3)]]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=3, a(4)=2`
+-/
+
+namespace A256320.P11655009099243796618
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 3, 2] fun n f2 =>
+  f2 (n - 3)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A256320.P11655009099243796618
+
+namespace A256320
+
+/-- `∑[∑[a(n-3)]]` -/
+def P11655009099243796618.Spec : Prop :=
+  ∀ n, (P11655009099243796618.a n : ℤ) = A256320 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11655009099243796618.correct : P11655009099243796618.Spec := by
+  sequence_tactic Tactics.keepers_merged [A256320] [A256320.P11655009099243796618.f2, A256320.P11655009099243796618.f1, A256320.P11655009099243796618.a, A256320.P56572884103579962.a] []
+
+end A256320
+
 /-! ## A256320.P9690018148725263802
 
 `round(xor(1, 2*n+1)²/3)`
@@ -2659,41 +2690,6 @@ def P17874414273073898830.Spec : Prop :=
 
 end A256320
 
-/-! ## A256320.P12763487655990009600
-
-`∑[∑[floor(a(n-3))]]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=3, a(4)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A256320.P12763487655990009600
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 3, 2] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A256320.P12763487655990009600
-
-namespace A256320
-
-/-- `∑[∑[floor(a(n-3))]]` -/
-def P12763487655990009600.Spec : Prop :=
-  ∀ n, (P12763487655990009600.a n : ℤ) = A256320 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P12763487655990009600.correct : P12763487655990009600.Spec := by
-  sequence_tactic Tactics.keepers_merged [A256320] [A256320.P12763487655990009600.f2, A256320.P12763487655990009600.f1, A256320.P12763487655990009600.a, A256320.P56572884103579962.a] []
-
-end A256320
-
 /-! ## A256320.P16412738296686771335
 
 `round((2*n)^gcd(2, 2*n)/3)`
@@ -2737,69 +2733,6 @@ namespace A256320
 /-- `round(2*n/3*lcm(n, 2*n))` -/
 def P8446177224832379922.Spec : Prop :=
   ∀ n, P8446177224832379922.a n = A256320 n
-
-end A256320
-
-/-! ## A256320.P17877982892989544024
-
-`∑[∑[a(n-3)%4]]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=3, a(4)=2`
--/
-
-namespace A256320.P17877982892989544024
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 3, 2] fun n f2 =>
-  f2 (n - 3) % 4
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A256320.P17877982892989544024
-
-namespace A256320
-
-/-- `∑[∑[a(n-3)%4]]` -/
-def P17877982892989544024.Spec : Prop :=
-  ∀ n, (P17877982892989544024.a n : ℤ) = A256320 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17877982892989544024.correct : P17877982892989544024.Spec := by
-  sequence_tactic Tactics.keepers_merged [A256320] [A256320.P17877982892989544024.f2, A256320.P17877982892989544024.f1, A256320.P17877982892989544024.a, A256320.P56572884103579962.a] []
-
-end A256320
-
-/-! ## A256320.P16139397886669822846
-
-`n²-∑[a(n-3)-2]` with `a(0)=0, a(1)=0, a(2)=-1`
--/
-
-namespace A256320.P16139397886669822846
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 0, -1] fun n f1 =>
-  f1 (n - 3) - 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 : ℤ) - ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A256320.P16139397886669822846
-
-namespace A256320
-
-/-- `n²-∑[a(n-3)-2]` -/
-def P16139397886669822846.Spec : Prop :=
-  ∀ n, P16139397886669822846.a n = A256320 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P16139397886669822846.correct : P16139397886669822846.Spec := by
-  sequence_tactic Tactics.keepers_merged [A256320] [A256320.P16139397886669822846.f1, A256320.P16139397886669822846.a, A256320.P56572884103579962.a] []
 
 end A256320
 
@@ -7565,21 +7498,6 @@ end A256359.P9100490966284768028
 
 The programs for A256360, there is no canonical definition to state claims against.
 -/
-
-/-! ## A256360.P16427526543139066728
-
-`A256359(A330060(n+1)%A071984(3*(n+1)))`
--/
-
-namespace A256360.P16427526543139066728
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256359 (Int.tmod (A330060 (n + 1)) (A071984 (3 * (n + 1) + 32))).toNat
-
-end
-
-end A256360.P16427526543139066728
 
 /-! ## A256360.P5508733409005494257
 

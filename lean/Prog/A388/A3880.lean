@@ -319,21 +319,6 @@ end
 
 end A388010.P538079783663131200
 
-/-! ## A388010.P3061045705725398793
-
-`A026741(A352835(3*(n+1))%A133228(2*n+5))`
--/
-
-namespace A388010.P3061045705725398793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026741 (Int.tmod (A352835 (3 * (n + 1))) (A133228 (2 * n + 5))).toNat
-
-end
-
-end A388010.P3061045705725398793
-
 /-!
 # A388011: Numbers k such that sigma(k)/k < 5/3.
 
@@ -3836,7 +3821,7 @@ end A388070.P1850613314472611700
 /-!
 # A388072: a(n) = Kronecker symbol (-10/n).
 
-The programs for A388072, the canonical program `A388072.P14779318985125589135` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388072 has offset 0).
+The programs for A388072, the canonical program `A388072.P14779318985125589135` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388072 has offset 0).
 
 The definition of A388072 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3845,7 +3830,7 @@ The definition of A388072 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A080891(n)*A188510(n)`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A388072
@@ -3863,7 +3848,7 @@ end A388072
 /-!
 # A388073: a(n) = Kronecker symbol (-39/n) = (n/39).
 
-The programs for A388073, the canonical program `A388073.P2282890064848621379` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388073 has offset 0).
+The programs for A388073, the canonical program `A388073.P2282890064848621379` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388073 has offset 0).
 
 The definition of A388073 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3872,7 +3857,7 @@ The definition of A388073 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A102283(n)*A011583(n)`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A388073

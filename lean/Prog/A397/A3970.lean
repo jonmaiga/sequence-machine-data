@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -22,7 +23,6 @@ import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C041
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C052
@@ -80,7 +80,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold_grind_references
 
@@ -688,32 +687,6 @@ namespace A397034
 /-- `∑[A002265(2*n)-A316864(A299844(2*n+1))]` -/
 def P4697131165729056102.Spec : Prop :=
   ∀ n, P4697131165729056102.a n = A397034 (n + 1)
-
-end A397034
-
-/-! ## A397034.P6235245535876409911
-
-`∑[A054900(A265384(2*n+5))%A387811(n+3)]`
--/
-
-namespace A397034.P6235245535876409911
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A054900 (A265384 (2 * n + 5)).toNat) (A387811 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A397034.P6235245535876409911
-
-namespace A397034
-
-/-- `∑[A054900(A265384(2*n+5))%A387811(n+3)]` -/
-def P6235245535876409911.Spec : Prop :=
-  ∀ n, P6235245535876409911.a n = A397034 (n + 1)
 
 end A397034
 
@@ -2579,38 +2552,20 @@ end
 
 end A397068.P7270810334632939270
 
-/-! ## A397068.P17455648667357970666
+/-! ## A397068.P4020134811772827295
 
-`∑{d}[A397067(n+1), A056239(#)]`
+`A056239(A397067(n+1))`
 -/
 
-namespace A397068.P17455648667357970666
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A397067 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A056239 d
-
-end
-
-end A397068.P17455648667357970666
-
-/-! ## A397068.P15755439487355096548
-
-`A056239(A397067(n+1)%A305267(n))`
--/
-
-namespace A397068.P15755439487355096548
+namespace A397068.P4020134811772827295
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A397067 (n + 1)) (A305267 n)).toNat
+  A056239 (A397067 (n + 1)).toNat
 
 end
 
-end A397068.P15755439487355096548
+end A397068.P4020134811772827295
 
 /-! ## A397068.P7362398327994658914
 

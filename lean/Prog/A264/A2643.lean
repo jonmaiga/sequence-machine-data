@@ -79,6 +79,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
@@ -5077,24 +5078,6 @@ end
 
 end A264390.P3171518056155224900
 
-/-! ## A264390.P10503315155033524478
-
-`∑[A000118((n+1)^2)%A160827(n)]`
--/
-
-namespace A264390.P10503315155033524478
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000118 ((n + 1) ^ 2)) (A160827 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A264390.P10503315155033524478
-
 /-! ## A264390.P3854758224680375286
 
 `∑[A000027(A000118(∑[2*n+1]))]`
@@ -5187,49 +5170,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A264390.P12854953650063721705
-
-/-!
-# A264391: Triangle read by rows: T(n,k) is the number of partitions of n having k perfect cube parts (0<=k<=n).
-
-The programs for A264391, there is no canonical definition to state claims against.
--/
-
-/-! ## A264391.P7768441712667602681
-
-`A078374((C(comp[∑[n]]-n, 2)-n)%A323054(9*n+19))`
--/
-
-namespace A264391.P7768441712667602681
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078374 (Int.tmod ((Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)).toNat 2 : ℤ) - (n : ℤ)) (A323054 (9 * n + 19))).toNat
-
-end
-
-end A264391.P7768441712667602681
-
-/-! ## A264391.P9329010468234633495
-
-`A001996(A025581(n)%A201011(n+1))`
--/
-
-namespace A264391.P9329010468234633495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001996 (Int.tmod (A025581 n) (A201011 (n + 1))).toNat
-
-end
-
-end A264391.P9329010468234633495
 
 /-!
 # A264392: Number of perfect cube parts in all partitions of n.

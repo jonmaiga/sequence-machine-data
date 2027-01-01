@@ -97,7 +97,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -4135,21 +4134,6 @@ end A375474.P6593484791700737152
 
 The programs for A375478, there is no canonical definition to state claims against.
 -/
-
-/-! ## A375478.P4323861530321273794
-
-`A246700(n+1)%A089142(n+3)`
--/
-
-namespace A375478.P4323861530321273794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A246700 (n + 1)) (A089142 (n + 3))
-
-end
-
-end A375478.P4323861530321273794
 
 /-! ## A375478.P11697210237850034592
 

@@ -84,7 +84,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3562,24 +3561,6 @@ end
 
 end A263252.P13302936088822272325
 
-/-! ## A263252.P13792143673850823841
-
-`∑[A263087(n+n)%12]`
--/
-
-namespace A263252.P13792143673850823841
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A263087 (n + n)) 12
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A263252.P13792143673850823841
-
 /-! ## A263252.P10205585166508451951
 
 `∑[dr(A263087(A005843(n)))]`
@@ -3711,24 +3692,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A263253.P13161860897956567880
-
-/-! ## A263253.P1774975519082916363
-
-`∑[A263087(n+1+n)%12]`
--/
-
-namespace A263253.P1774975519082916363
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A263087 (n + 1 + n)) 12
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A263253.P1774975519082916363
 
 /-! ## A263253.P13574226743814307194
 
@@ -7123,21 +7086,6 @@ end A263282.P3066270947787713962
 
 The programs for A263284, there is no canonical definition to state claims against.
 -/
-
-/-! ## A263284.P6542805661992366863
-
-`A332404(n+1)%A117785(n+1)`
--/
-
-namespace A263284.P6542805661992366863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A332404 (n + 1)) (A117785 (n + 1))
-
-end
-
-end A263284.P6542805661992366863
 
 /-! ## A263284.P16869051463980202002
 

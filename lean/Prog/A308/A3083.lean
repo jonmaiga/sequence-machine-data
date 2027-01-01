@@ -3235,6 +3235,21 @@ end A308347
 The programs for A308349, there is no canonical definition to state claims against.
 -/
 
+/-! ## A308349.P5113848848311540526
+
+`a(4)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=1, a(5)=1, a(6)=3, a(7)=13, a(8)=55`
+-/
+
+namespace A308349.P5113848848311540526
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 0, 1, 1, 1, 3, 13, 55] fun n a =>
+  a 4
+
+end
+
+end A308349.P5113848848311540526
+
 /-! ## A308349.P5882557167780165639
 
 `floor((∏[(n+1)/2]+12)/13)`
@@ -3267,39 +3282,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308349.P5335099456493247515
-
-/-! ## A308349.P14011294357208727828
-
-`a(4%n)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=1, a(5)=1, a(6)=3, a(7)=13, a(8)=55`
--/
-
-namespace A308349.P14011294357208727828
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 0, 1, 1, 1, 3, 13, 55] fun n a =>
-  a (4 % n)
-
-end
-
-end A308349.P14011294357208727828
-
-/-! ## A308349.P7404585014380130717
-
-`∑[4*a(n-1)+2]` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=0, a(5)=0`
--/
-
-namespace A308349.P7404585014380130717
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 0, 1, 0, 0] fun n f1 =>
-  4 * f1 (n - 1) + 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A308349.P7404585014380130717
 
 /-! ## A308349.P3926040294822853824
 
@@ -4002,29 +3984,6 @@ namespace A308358
 /-- `floor(sqrt(3)/4*n)` -/
 def P7188355495065559805.Spec : Prop :=
   ∀ n, P7188355495065559805.a n = A308358 n
-
-end A308358
-
-/-! ## A308358.P11293281497572828715
-
-`floor(floor(n*root(3, 2)/2)/2)%((n+1)^3)`
--/
-
-namespace A308358.P11293281497572828715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(⌊(n : ℝ) * (3 : ℝ) ^ (1 / (2 : ℝ)) / 2⌋ : ℚ) / 2⌋ ((n + 1) ^ 3 : ℤ)
-
-end
-
-end A308358.P11293281497572828715
-
-namespace A308358
-
-/-- `floor(floor(n*root(3, 2)/2)/2)%((n+1)^3)` -/
-def P11293281497572828715.Spec : Prop :=
-  ∀ n, P11293281497572828715.a n = A308358 n
 
 end A308358
 

@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged_references
@@ -5210,6 +5211,27 @@ end A160657.P4346754204621860025
 The programs for A160663, there is no canonical definition to state claims against.
 -/
 
+/-! ## A160663.P9460837825352382665
+
+`∑[Δ[A047800(n)]]`
+-/
+
+namespace A160663.P9460837825352382665
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047800 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A160663.P9460837825352382665
+
 /-! ## A160663.P9552289657509294036
 
 `∑[A384797(1+n)]`
@@ -5227,27 +5249,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160663.P9552289657509294036
-
-/-! ## A160663.P3743239294995795933
-
-`∑[abs(Δ[A047800(n)])]`
--/
-
-namespace A160663.P3743239294995795933
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047800 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160663.P3743239294995795933
 
 /-! ## A160663.P6568073626101905183
 
@@ -5278,69 +5279,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
 end
 
 end A160663.P12506925420343760709
-
-/-! ## A160663.P7857050341146151945
-
-`∑[A000027(Δ[A047800(n)])]`
--/
-
-namespace A160663.P7857050341146151945
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047800 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160663.P7857050341146151945
-
-/-! ## A160663.P4203867664254219377
-
-`∑[A028310(Δ[A047800(n)])]`
--/
-
-namespace A160663.P4203867664254219377
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047800 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160663.P4203867664254219377
-
-/-! ## A160663.P16936963045110228362
-
-`∑[Δ[A047800(n)]%A017438(n)]`
--/
-
-namespace A160663.P16936963045110228362
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047800 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A017438 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160663.P16936963045110228362
 
 /-! ## A160663.P10038406743479347793
 
@@ -5472,6 +5410,10 @@ namespace A160664
 /-- `-xor(∑[∑{d}[n, #]], -1)` -/
 def P12221210981925693782.Spec : Prop :=
   ∀ n, P12221210981925693782.a n = A160664 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P12221210981925693782.correct : P12221210981925693782.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A160664] [A160664.P12221210981925693782.f2, A160664.P12221210981925693782.f1, A160664.P12221210981925693782.a, A160664.P14996881624845338289.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A160664
 
@@ -7049,21 +6991,6 @@ end
 
 end A160669.P11318156530500238914
 
-/-! ## A160669.P14172205723194051932
-
-`A020639(A160668(n+1)%A031657(n+1))`
--/
-
-namespace A160669.P14172205723194051932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (Int.tmod (A160668 (n + 1)) (A031657 (n + 1))).toNat
-
-end
-
-end A160669.P14172205723194051932
-
 /-!
 # A160672: Denominator of Laguerre(n, 12).
 
@@ -7794,21 +7721,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160679.P1389001171788581051
-
-/-! ## A160679.P11888849375547115622
-
-`A006042(xor(n, floor(n/4))%A333862(2*(n+2)))`
--/
-
-namespace A160679.P11888849375547115622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006042 (Int.tmod (Int.xor (n : ℤ) ⌊(n : ℚ) / 4⌋) (A333862 (2 * (n + 2)))).toNat
-
-end
-
-end A160679.P11888849375547115622
 
 /-!
 # A160680: a(n) = sigma_0(F(n-1)) + sigma_0(F(n-2)) where F=A000045 and sigma_0=A000005.

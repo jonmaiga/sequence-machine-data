@@ -100,7 +100,7 @@
     },
     {
       "d": "2026-10-31",
-      "ix": "contfrac[C005480]/row(contfrac[ϕ²])%2",
+      "ix": "contfrac[C005480]/row(contfrac[ϕ²])",
       "mt": 95,
       "px": [
         "C005480",
@@ -109,8 +109,6 @@
         "²",
         "contfrac",
         "row",
-        "2",
-        "%",
         "/"
       ]
     }

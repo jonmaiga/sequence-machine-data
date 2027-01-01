@@ -8799,21 +8799,6 @@ end
 
 end A030075.P10147111712333712968
 
-/-! ## A030075.P7643013609217183448
-
-`A030073(n+1)%A030078(n+1)*A030073(n+1)`
--/
-
-namespace A030075.P7643013609217183448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A030073 (n + 1)) (A030078 (n + 1)) * A030073 (n + 1)
-
-end
-
-end A030075.P7643013609217183448
-
 /-!
 # A030076: a(n) = 10 - m, where m = maximal digit of n.
 
@@ -13251,21 +13236,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A030098.P5619932357459324783
-
-/-! ## A030098.P17642478860730605159
-
-`A030097(n+1)*A030097((n+1)%A136244(n+1))`
--/
-
-namespace A030098.P17642478860730605159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030097 (n + 1) * A030097 (Int.tmod (n + 1 : ℤ) (A136244 (n + 1))).toNat
-
-end
-
-end A030098.P17642478860730605159
 
 /-! ## A030098.P7937001554455718499
 

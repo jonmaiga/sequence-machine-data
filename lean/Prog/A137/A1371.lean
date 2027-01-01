@@ -12,7 +12,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -105,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -1920,27 +1920,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137155.P9955985985842390395
-
-/-!
-# A137156: Matrix inverse of triangle A137153(n,k) = C(2^k+n-k-1, n-k), read by rows.
-
-The programs for A137156, there is no canonical definition to state claims against.
--/
-
-/-! ## A137156.P8027028464561147063
-
-`A355635(A061579(n)%A123104(n))`
--/
-
-namespace A137156.P8027028464561147063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355635 (Int.tmod (A061579 n) (A123104 (n + 31))).toNat
-
-end
-
-end A137156.P8027028464561147063
 
 /-!
 # A137157: G.f.: 1 = Sum_{n>=0} a(n)*x^n/(1+x)^(2*2^n).
@@ -11084,6 +11063,10 @@ namespace A137199
 /-- `a(n-2)-2*(xor(1, n)-a(n-1)-n)` -/
 def P10845550650960276098.Spec : Prop :=
   ∀ n, P10845550650960276098.a n = A137199 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10845550650960276098.correct : P10845550650960276098.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A137199] [A137199.P10845550650960276098.a, A137199.P4171463353060273449.a] []
 
 end A137199
 

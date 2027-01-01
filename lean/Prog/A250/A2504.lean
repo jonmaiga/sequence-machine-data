@@ -45,7 +45,6 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -90,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
@@ -1897,7 +1897,7 @@ end A250425.P13143933522148536459
 /-!
 # A250426: Number of (n+1)X(2+1) 0..1 arrays with nondecreasing sum of every two consecutive values in every row and column.
 
-The programs for A250426, the canonical program `A250426.P3029081105641093597` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250426 has offset 1).
+The programs for A250426, the canonical program `A250426.P3029081105641093597` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250426 has offset 1).
 
 The definition of A250426 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1929,7 +1929,7 @@ end A250426
 
 `A008805(n+2)*A008805(n+3)*A002620(n+4)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250426
@@ -2374,7 +2374,7 @@ end A250428
 /-!
 # A250429: Number of (n+1)X(5+1) 0..1 arrays with nondecreasing sum of every two consecutive values in every row and column.
 
-The programs for A250429, the canonical program `A250429.P13624110313230034880` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250429 has offset 1).
+The programs for A250429, the canonical program `A250429.P13624110313230034880` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250429 has offset 1).
 
 The definition of A250429 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2429,7 +2429,7 @@ end A250429
 
 `A001249(A008619(n+1))*A001249(A008619(n))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250429
@@ -2657,7 +2657,7 @@ end A250430
 /-!
 # A250431: Number of (n+1)X(7+1) 0..1 arrays with nondecreasing sum of every two consecutive values in every row and column.
 
-The programs for A250431, the canonical program `A250431.P15289641073879805333` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250431 has offset 1).
+The programs for A250431, the canonical program `A250431.P15289641073879805333` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250431 has offset 1).
 
 The definition of A250431 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2712,7 +2712,7 @@ end A250431
 
 `(A189976(n+10)*A189976(n+11))²`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250431
@@ -5882,6 +5882,10 @@ namespace A250473
 def P11705425836222447433.Spec : Prop :=
   ∀ n, P11705425836222447433.a n = A250473 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11705425836222447433.correct : P11705425836222447433.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A250473] [A250473.P11705425836222447433.a, A250473.P15728952414264512561.a] []
+
 end A250473
 
 /-! ## A250473.P16932426887407776958
@@ -8244,7 +8248,7 @@ end A250496.P4344961794601307304
 /-!
 # A250497: Number of (n+2)X(1+2) 0..1 arrays with nondecreasing medians of every three consecutive values in every row and column.
 
-The programs for A250497, the canonical program `A250497.P8869243887277640981` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250497 has offset 1).
+The programs for A250497, the canonical program `A250497.P8869243887277640981` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250497 has offset 1).
 
 The definition of A250497 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 186 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8253,7 +8257,7 @@ The definition of A250497 is `conjectured`: the Lean definition is a formula tha
 
 `A164406(3+n)^3`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250497

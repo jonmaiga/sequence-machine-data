@@ -101,7 +101,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -111,6 +111,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -311,6 +312,10 @@ namespace A108100
 def P5973389671419221944.Spec : Prop :=
   ∀ n, (P5973389671419221944.a n : ℤ) = A108100 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5973389671419221944.correct : P5973389671419221944.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A108100] [A108100.P5973389671419221944.a, A108100.P3833022910287010970.a] []
+
 end A108100
 
 /-! ## A108100.P18370460283678691487
@@ -333,6 +338,10 @@ namespace A108100
 /-- `xor(2, 8*n²)` -/
 def P18370460283678691487.Spec : Prop :=
   ∀ n, (P18370460283678691487.a n : ℤ) = A108100 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18370460283678691487.correct : P18370460283678691487.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A108100] [A108100.P18370460283678691487.a, A108100.P3833022910287010970.a] []
 
 end A108100
 
@@ -2783,6 +2792,35 @@ theorem P1406995678368216070.correct : P1406995678368216070.Spec := by
 
 end A108120
 
+/-! ## A108120.P17688407470343367239
+
+`∑[Δ[floor(n/sin(1))]]`
+-/
+
+namespace A108120.P17688407470343367239
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℝ) / Real.sin (1 : ℝ)⌋
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A108120.P17688407470343367239
+
+namespace A108120
+
+/-- `∑[Δ[floor(n/sin(1))]]` -/
+def P17688407470343367239.Spec : Prop :=
+  ∀ n, P17688407470343367239.a n = A108120 (n + 1)
+
+end A108120
+
 /-! ## A108120.P13871373929592825935
 
 `fp[floor((n+1)*sin(1))]`
@@ -2806,35 +2844,6 @@ namespace A108120
 /-- `fp[floor((n+1)*sin(1))]` -/
 def P13871373929592825935.Spec : Prop :=
   ∀ n, (P13871373929592825935.a n : ℤ) = A108120 (n + 1)
-
-end A108120
-
-/-! ## A108120.P367323524246667226
-
-`∑[Δ[floor(n/sin(1))]!]`
--/
-
-namespace A108120.P367323524246667226
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.sin (1 : ℝ)⌋
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A108120.P367323524246667226
-
-namespace A108120
-
-/-- `∑[Δ[floor(n/sin(1))]!]` -/
-def P367323524246667226.Spec : Prop :=
-  ∀ n, (P367323524246667226.a n : ℤ) = A108120 (n + 1)
 
 end A108120
 
@@ -2881,35 +2890,6 @@ namespace A108120
 /-- `-ceil((n+1)/sin(-1))` -/
 def P8587337310536099623.Spec : Prop :=
   ∀ n, P8587337310536099623.a n = A108120 (n + 1)
-
-end A108120
-
-/-! ## A108120.P8515956632619189734
-
-`∑[Δ[floor(n/sin(1))]%3]`
--/
-
-namespace A108120.P8515956632619189734
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.sin (1 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A108120.P8515956632619189734
-
-namespace A108120
-
-/-- `∑[Δ[floor(n/sin(1))]%3]` -/
-def P8515956632619189734.Spec : Prop :=
-  ∀ n, P8515956632619189734.a n = A108120 (n + 1)
 
 end A108120
 
@@ -3866,27 +3846,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108125.P17097001882520684264
-
-/-!
-# A108126: Maximal number of squares of side 1 in an ellipse of semiaxes n,2n.
-
-The programs for A108126, there is no canonical definition to state claims against.
--/
-
-/-! ## A108126.P5852716729254135088
-
-`A224212(A194268(n)%A079385(n+1))`
--/
-
-namespace A108126.P5852716729254135088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A224212 (Int.tmod (A194268 n) (A079385 (n + 1))).toNat
-
-end
-
-end A108126.P5852716729254135088
 
 /-!
 # A108128: Number of distinct prime factors of concatenated twin primes.
@@ -14293,29 +14252,29 @@ def P16040499465041929102.Spec : Prop :=
 
 end A108197
 
-/-! ## A108197.P15538634744173716144
+/-! ## A108197.P3465243258494313349
 
-`Δ[A026238(A001358(n+1))-n%A000203(n+1)]`
+`Δ[A026238(A001358(n+1))-n]`
 -/
 
-namespace A108197.P15538634744173716144
+namespace A108197.P3465243258494313349
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026238 (A001358 (n + 1)).toNat - Int.tmod (n : ℤ) (A000203 (n + 1))
+  A026238 (A001358 (n + 1)).toNat - (n : ℤ)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (n + 1) - f1 n
 
 end
 
-end A108197.P15538634744173716144
+end A108197.P3465243258494313349
 
 namespace A108197
 
-/-- `Δ[A026238(A001358(n+1))-n%A000203(n+1)]` -/
-def P15538634744173716144.Spec : Prop :=
-  ∀ n, P15538634744173716144.a n = A108197 (n + 1)
+/-- `Δ[A026238(A001358(n+1))-n]` -/
+def P3465243258494313349.Spec : Prop :=
+  ∀ n, P3465243258494313349.a n = A108197 (n + 1)
 
 end A108197
 

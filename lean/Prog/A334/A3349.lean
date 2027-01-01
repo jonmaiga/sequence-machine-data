@@ -1744,21 +1744,6 @@ end
 
 end A334917.P13999759877352706577
 
-/-! ## A334917.P12538973918046039355
-
-`A002473(A139199(n+1)%A031140(3*n+5))`
--/
-
-namespace A334917.P12538973918046039355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002473 (Int.tmod (A139199 (n + 1)) (A031140 (3 * n + 5))).toNat
-
-end
-
-end A334917.P12538973918046039355
-
 /-!
 # A334919: Numbers of the form i + j + 3*i*j for i,j >= 1 together with numbers of the form -i - j + 3*i*j for i,j >= 2.
 
@@ -3035,21 +3020,6 @@ end A334924.P1708276349844384813
 The programs for A334925, there is no canonical definition to state claims against.
 -/
 
-/-! ## A334925.P2213091992573521804
-
-`A334924(A059537(n+1)%A127723(n+1))`
--/
-
-namespace A334925.P2213091992573521804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334924 (Int.tmod (A059537 (n + 1)) (A127723 (n + 1))).toNat
-
-end
-
-end A334925.P2213091992573521804
-
 /-! ## A334925.P13342145695136442795
 
 `A109400(gcd(A134274(n+1), A204455(n+1)))`
@@ -4010,21 +3980,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334938.P5716386230926069859
-
-/-! ## A334938.P15725880461021050103
-
-`A005843(A330915(n+1)%A001248(n+1)²)`
--/
-
-namespace A334938.P15725880461021050103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A330915 (n + 1)) (A001248 (n + 1) ^ 2)).toNat
-
-end
-
-end A334938.P15725880461021050103
 
 /-!
 # A334939: Sum of the largest side lengths of all Heronian triangles with even sides and perimeter A334936(n).
@@ -5073,21 +5028,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334948.P15555149159872290561
-
-/-! ## A334948.P17336569229303664499
-
-`A317359(A334949(n+1)%A119876(n))`
--/
-
-namespace A334948.P17336569229303664499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317359 (Int.tmod (A334949 (n + 1)) (A119876 n)).toNat
-
-end
-
-end A334948.P17336569229303664499
 
 /-!
 # A334949: a(n) is the total number of parts in all partitions of n into consecutive parts that differ by 6.
@@ -7288,28 +7228,6 @@ end A334971.P11515139898459360729
 The programs for A334972, there is no canonical definition to state claims against.
 -/
 
-/-! ## A334972.P16507766736801804523
-
-`∩[A168086(n+1)%A256265(2*(n+2)), A292982(n+1)]`
--/
-
-namespace A334972.P16507766736801804523
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A168086 (n + 1)) (A256265 (2 * (n + 2)))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292982 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A334972.P16507766736801804523
-
 /-! ## A334972.P13681874007643487137
 
 `∩[A167758(n+1), A174896(n+1)]`
@@ -7403,21 +7321,6 @@ end A334972.P11756215406620281091
 
 The programs for A334974, there is no canonical definition to state claims against.
 -/
-
-/-! ## A334974.P5661966846402789761
-
-`A129656(A317492(n+1)%A095101(3*n+2))`
--/
-
-namespace A334974.P5661966846402789761
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129656 (Int.tmod (A317492 (n + 1)) (A095101 (3 * n + 2))).toNat
-
-end
-
-end A334974.P5661966846402789761
 
 /-! ## A334974.P2775269203121668135
 
@@ -8108,21 +8011,6 @@ end A334983.P1190520380209862996
 
 The programs for A334984, there is no canonical definition to state claims against.
 -/
-
-/-! ## A334984.P13753012735971966328
-
-`A096468(A046100(n+1)%A161796(n+1))`
--/
-
-namespace A334984.P13753012735971966328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096468 (Int.tmod (A046100 (n + 1)) (A161796 (n + 1))).toNat
-
-end
-
-end A334984.P13753012735971966328
 
 /-! ## A334984.P2253721750951543482
 

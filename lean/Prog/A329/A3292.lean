@@ -251,21 +251,6 @@ end
 
 end A329201.P14137250626032208946
 
-/-! ## A329201.P16466900739213447814
-
-`abs(A038608(A040115(n))%A038722(n+1)-n)`
--/
-
-namespace A329201.P16466900739213447814
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A038608 (A040115 n).toNat) (A038722 (n + 1)) - (n : ℤ)|
-
-end
-
-end A329201.P16466900739213447814
-
 /-! ## A329201.P11252184519071844128
 
 `2*n-A329200(n)`
@@ -1512,27 +1497,6 @@ theorem P12416634289347372787.correct : P12416634289347372787.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A329227] [A329227.P12416634289347372787.a, A329227.P5060117533590298669.a] [A000931, A000931.P8773435820604439870.a, A182097, A182097.P4426029162727447789.a]
 
 end A329227
-
-/-!
-# A329228: Triangle read by rows: T(n,k) is the number of digraphs on n unlabeled vertices such that every vertex has outdegree k, n >= 1, 0 <= k < n.
-
-The programs for A329228, there is no canonical definition to state claims against.
--/
-
-/-! ## A329228.P8512775960560168229
-
-`A064960(A007318(n)%A114538(2*n+3))`
--/
-
-namespace A329228.P8512775960560168229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064960 (Int.tmod (A007318 n) (A114538 (2 * n + 3))).toNat
-
-end
-
-end A329228.P8512775960560168229
 
 /-!
 # A329229: Numbers that are the product of two odd prime powers with Euler phi-functions having solely a single 2 as a common prime factor.
@@ -3924,24 +3888,6 @@ end A329265.P3237302797328744299
 The programs for A329266, there is no canonical definition to state claims against.
 -/
 
-/-! ## A329266.P4635522397538287562
-
-`A028629(4*n)%p?[A048305(n)]`
--/
-
-namespace A329266.P4635522397538287562
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048305 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A028629 (4 * n)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A329266.P4635522397538287562
-
 /-! ## A329266.P2038388469173760595
 
 `A028629(4*n)*A181370(A181386(n+1))`
@@ -5383,20 +5329,20 @@ end
 
 end A329290.P2037423257486700419
 
-/-! ## A329290.P14329054912702676648
+/-! ## A329290.P510972006301308074
 
-`abs((ceil((n+1)/2)%2)%3*A212885(n))`
+`abs(ceil((n+1)/2)%2*A212885(n))`
 -/
 
-namespace A329290.P14329054912702676648
+namespace A329290.P510972006301308074
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (Int.tmod ⌈(n + 1 : ℚ) / 2⌉ 2) 3 * A212885 n|
+  |Int.tmod ⌈(n + 1 : ℚ) / 2⌉ 2 * A212885 n|
 
 end
 
-end A329290.P14329054912702676648
+end A329290.P510972006301308074
 
 /-! ## A329290.P13227051756382528717
 

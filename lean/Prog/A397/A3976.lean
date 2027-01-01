@@ -13,10 +13,9 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C032
@@ -2224,21 +2223,6 @@ end A397628
 The programs for A397629, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397629.P18418697114637449776
-
-`A079645(n+3)%A263106(A112033(n))`
--/
-
-namespace A397629.P18418697114637449776
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079645 (n + 3)) (A263106 (A112033 n).toNat)
-
-end
-
-end A397629.P18418697114637449776
-
 /-! ## A397629.P6286564501812187168
 
 `A079645(n+3)+A033326(A272404(n+1))`
@@ -2268,21 +2252,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397629.P13362222897575208788
-
-/-! ## A397629.P70884916180396118
-
-`A079645(n+3)%A017281(A098504(n))`
--/
-
-namespace A397629.P70884916180396118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079645 (n + 3)) (A017281 (A098504 n).toNat)
-
-end
-
-end A397629.P70884916180396118
 
 /-!
 # A397639: a(n) = 2-adic valuation of n! minus the 2-adic valuation of the permanent of the n X n matrix with entries gcd(i,j).
@@ -4356,21 +4325,6 @@ end A397692.P17335808131329405628
 The programs for A397694, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397694.P15869611163010645112
-
-`A397695(n)%A397703(n+6)`
--/
-
-namespace A397694.P15869611163010645112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397695 n) (A397703 (n + 6))
-
-end
-
-end A397694.P15869611163010645112
-
 /-! ## A397694.P12785473598302968610
 
 `A397695(n)+A010051(A296796(n))`
@@ -4385,21 +4339,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397694.P12785473598302968610
-
-/-! ## A397694.P16950597733124219414
-
-`A397695(n)%A345114(A073201(n))`
--/
-
-namespace A397694.P16950597733124219414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397695 n) (A345114 (A073201 n).toNat)
-
-end
-
-end A397694.P16950597733124219414
 
 /-! ## A397694.P5577025346846427181
 

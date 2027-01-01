@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A053344.P8859789379505194863
+
+`floor((n+1)/25)+floor((n+1)%25/10)+floor(((n+1)%25)%10/5)+(((n+1)%25)%10)%5`
+-/
+
+namespace A053344.P8859789379505194863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n + 1 : ℚ) / 25⌋ + ⌊(((n + 1) % 25 : ℕ) : ℚ) / 10⌋ + ⌊(((n + 1) % 25 % 10 : ℕ) : ℚ) / 5⌋ + (((n + 1) % 25 % 10 % 5 : ℕ) : ℤ)
+
+end
+
+end A053344.P8859789379505194863
+
+noncomputable section
+
+/-- A053344: Minimal number of coins needed to pay n cents using coins of denominations 1, 5, 10, 25 cents.
+
+Offset 1, canonical program `A053344.P8859789379505194863`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A053344 (n : ℕ) : ℤ :=
+  A053344.P8859789379505194863.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A053344.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A053347.P9328606196330463444
 
 `C(n+7, 7)+2*C(n+7, 8)`
@@ -19201,28 +19229,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A057539.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A057543.P4366308436392367922
+/-! ## A057543.P5843633314234588472
 
-`n*a(2%n)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
+`n*a(2)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
 -/
 
-namespace A057543.P4366308436392367922
+namespace A057543.P5843633314234588472
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 2, 3] fun n a =>
-  n * a (2 % n)
+  n * a 2
 
 end
 
-end A057543.P4366308436392367922
+end A057543.P5843633314234588472
 
 noncomputable section
 
 /-- A057543: Maximum cycle length (orbit size) in the rotation permutation of 2n non-crossing handshakes.
 
-Offset 0, canonical program `A057543.P4366308436392367922`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A057543.P5843633314234588472`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A057543 (n : ℕ) : ℤ :=
-  (A057543.P4366308436392367922.a n : ℤ)
+  (A057543.P5843633314234588472.a n : ℤ)
 
 end
 
@@ -28932,35 +28960,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2^n-1)*(4^n-1)` (program `A060242.P628711798503248840`, by `A060242.P628711798503248840.correct`). Lean does not check the parsing of the name. -/
 def A060242.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A060275.P15926730302555462033
-
-`floor(atan(∑[n])²+n+13)`
--/
-
-namespace A060275.P15926730302555462033
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.arctan ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℝ) ^ 2 + (n + 13 : ℝ)⌋
-
-end
-
-end A060275.P15926730302555462033
-
-noncomputable section
-
-/-- A060275: At least two ordered triples of positive numbers have sum n and equal products.
-
-Offset 1, canonical program `A060275.P15926730302555462033`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A060275 (n : ℕ) : ℤ :=
-  A060275.P15926730302555462033.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A060275.provenance : SequenceMachineLib.Provenance := .conjectured
 

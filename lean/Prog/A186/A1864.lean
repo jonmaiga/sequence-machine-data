@@ -82,7 +82,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -93,7 +92,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
@@ -5706,27 +5705,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A186434.P1772953946449977755
-
-/-!
-# A186435: Number of evaluation schemes for x^n achieving the minimum number of multiplications.
-
-The programs for A186435, there is no canonical definition to state claims against.
--/
-
-/-! ## A186435.P9398947433141419425
-
-`A048263(A079301(n+1))%A090578(n+3)`
--/
-
-namespace A186435.P9398947433141419425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A048263 (A079301 (n + 1)).toNat) (A090578 (n + 3))
-
-end
-
-end A186435.P9398947433141419425
 
 /-!
 # A186436: Smallest number that equals n times its last digit, or 0 if no such number exists.

@@ -97,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
@@ -1667,21 +1668,6 @@ end
 
 end A283020.P5256474079243216752
 
-/-! ## A283020.P5509184491152445670
-
-`A063524(A224609(n+1)%A209209(n+1))`
--/
-
-namespace A283020.P5509184491152445670
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063524 (Int.tmod (A224609 (n + 1)) (A209209 (n + 1))).toNat
-
-end
-
-end A283020.P5509184491152445670
-
 /-! ## A283020.P1170605585782271834
 
 `A224609(n+1)^-A224492(n+1)`
@@ -2862,27 +2848,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283041.P13669747257459224517
-
-/-!
-# A283042: T(n,k)=Number of nXk 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly one element.
-
-The programs for A283042, there is no canonical definition to state claims against.
--/
-
-/-! ## A283042.P2155746780056593899
-
-`A326875(A016095(n)%A135979(3*n+5))`
--/
-
-namespace A283042.P2155746780056593899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326875 (Int.tmod (A016095 n) (A135979 (3 * n + 5))).toNat
-
-end
-
-end A283042.P2155746780056593899
 
 /-!
 # A283043: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 557", based on the 5-celled von Neumann neighborhood.
@@ -5318,6 +5283,10 @@ namespace A283070
 /-- `abs(xor(2*4^n, -2))` -/
 def P510566828392420630.Spec : Prop :=
   ∀ n, P510566828392420630.a n = A283070 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P510566828392420630.correct : P510566828392420630.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A283070] [A283070.P510566828392420630.a, A283070.P730277057158743359.a] []
 
 end A283070
 

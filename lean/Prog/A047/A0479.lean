@@ -119,6 +119,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2857,32 +2858,32 @@ def P16634777920906585758.Spec : Prop :=
 
 end A047924
 
-/-! ## A047924.P16549952760322922197
+/-! ## A047924.P593878852840184609
 
-`∑[2*runs[ceil(n/ϕ)]%8+1]`
+`∑[2*runs[ceil(n/ϕ)]+1]`
 -/
 
-namespace A047924.P16549952760322922197
+namespace A047924.P593878852840184609
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ⌈(n : ℝ) / Real.goldenRatio⌉
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * ((SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) n) % 8) + 1
+  2 * (SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) n) + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A047924.P16549952760322922197
+end A047924.P593878852840184609
 
 namespace A047924
 
-/-- `∑[2*runs[ceil(n/ϕ)]%8+1]` -/
-def P16549952760322922197.Spec : Prop :=
-  ∀ n, (P16549952760322922197.a n : ℤ) = A047924 n
+/-- `∑[2*runs[ceil(n/ϕ)]+1]` -/
+def P593878852840184609.Spec : Prop :=
+  ∀ n, (P593878852840184609.a n : ℤ) = A047924 n
 
 end A047924
 
@@ -2912,35 +2913,6 @@ namespace A047924
 /-- `floor(∑[runs[floor((n-1)*ϕ)%2]]*ϕ)` -/
 def P1260031035130630338.Spec : Prop :=
   ∀ n, P1260031035130630338.a n = A047924 n
-
-end A047924
-
-/-! ## A047924.P10767514642036071319
-
-`abs(∑[2*runs[ceil(n/ϕ²)]-1]+2)`
--/
-
-namespace A047924.P10767514642036071319
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) / Real.goldenRatio ^ 2⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((2 * (SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) n) : ℕ) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j + 2|
-
-end
-
-end A047924.P10767514642036071319
-
-namespace A047924
-
-/-- `abs(∑[2*runs[ceil(n/ϕ²)]-1]+2)` -/
-def P10767514642036071319.Spec : Prop :=
-  ∀ n, P10767514642036071319.a n = A047924 n
 
 end A047924
 
@@ -9570,24 +9542,6 @@ end
 
 end A047954.P10520185239656492429
 
-/-! ## A047954.P17187584497319737393
-
-`∑[A311601(n)%A104791(n+1)-A029837(n+1)]`
--/
-
-namespace A047954.P17187584497319737393
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311601 n) (A104791 (n + 1)) - A029837 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A047954.P17187584497319737393
-
 /-!
 # A047957: Coordination sequence T5 for Zeolite Code DON.
 
@@ -15096,6 +15050,10 @@ namespace A047999
 /-- `and(1, T(n-1,k)+T(n-1,k-1))` -/
 def P15416631329471561533.Spec : Prop :=
   ∀ n, (P15416631329471561533.a n : ℤ) = A047999 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15416631329471561533.correct : P15416631329471561533.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A047999] [A047999.P15416631329471561533.a, A047999.P9599044945855648779.a] []
 
 end A047999
 

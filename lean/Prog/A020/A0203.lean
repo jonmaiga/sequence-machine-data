@@ -415,29 +415,6 @@ def P4285689964729371610.Spec : Prop :=
 
 end A020330
 
-/-! ## A020330.P9891677643429629629
-
-`(2^ceil(log2(n+2))+1)*(n+1)%(n+2)`
--/
-
-namespace A020330.P9891677643429629629
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((2 : ℚ) ^ (⌈Real.logb 2 (n + 2 : ℝ)⌉ : ℤ) + 1) * (((n + 1) % (n + 2) : ℕ) : ℚ)
-
-end
-
-end A020330.P9891677643429629629
-
-namespace A020330
-
-/-- `(2^ceil(log2(n+2))+1)*(n+1)%(n+2)` -/
-def P9891677643429629629.Spec : Prop :=
-  ∀ n, P9891677643429629629.a n = (A020330 (n + 1) : ℚ)
-
-end A020330
-
 /-! ## A020330.P6659464201693455677
 
 `(1+n)*A076877(1+n)`
@@ -1850,65 +1827,20 @@ end
 
 end A020340.P13437303183235627881
 
-/-! ## A020340.P8365643160432773773
+/-! ## A020340.P6688190064153671634
 
-`A020339(n+2)^(A280865(n)+1)`
+`A020339(n+2)^2`
 -/
 
-namespace A020340.P8365643160432773773
+namespace A020340.P6688190064153671634
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A020339 (n + 2) : ℚ) ^ (A280865 n + 1 : ℤ)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020339 (n + 2) ^ 2
 
 end
 
-end A020340.P8365643160432773773
-
-/-! ## A020340.P9810811101484706924
-
-`A020339(n+2)^(2%A026560(n+5))`
--/
-
-namespace A020340.P9810811101484706924
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A020339 (n + 2) : ℚ) ^ (Int.tmod 2 (A026560 (n + 5)) : ℤ)
-
-end
-
-end A020340.P9810811101484706924
-
-/-! ## A020340.P5148650497911830486
-
-`A020339(n+2)^(A234957(2*n+3)+1)`
--/
-
-namespace A020340.P5148650497911830486
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A020339 (n + 2) : ℚ) ^ (A234957 (2 * n + 3) + 1 : ℤ)
-
-end
-
-end A020340.P5148650497911830486
-
-/-! ## A020340.P12349263365892310400
-
-`A020339(n+2)^(A000007(3*n+2)+2)`
--/
-
-namespace A020340.P12349263365892310400
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A020339 (n + 2) : ℚ) ^ (A000007 (3 * n + 2) + 2 : ℤ)
-
-end
-
-end A020340.P12349263365892310400
+end A020340.P6688190064153671634
 
 /-!
 # A020341: Expansion of 1/((1-5x)(1-7x)(1-12x)).

@@ -49,6 +49,7 @@ import Seq.B006.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -2953,21 +2954,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197460.P5578708463583872800
-
-/-! ## A197460.P10396215798761934653
-
-`A395867(n+2)%A330579(3*n+2)`
--/
-
-namespace A197460.P10396215798761934653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395867 (n + 2)) (A330579 (3 * n + 2))
-
-end
-
-end A197460.P10396215798761934653
 
 /-!
 # A197461: Number of fixed poly-[3.6.3.6]-tiles (holes allowed) with n cells (division into rhombi is significant).

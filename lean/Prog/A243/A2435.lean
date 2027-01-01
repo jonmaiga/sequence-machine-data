@@ -10601,27 +10601,6 @@ def P12220424476443193633.Spec : Prop :=
 end A243589
 
 /-!
-# A243590: Numbers returned when each digit of n is replaced by the sum modulo 10 of the digits to its (wrapped) left and (wrapped) right.
-
-The programs for A243590, there is no canonical definition to state claims against.
--/
-
-/-! ## A243590.P9828692545034340596
-
-`A004520(A004086(n+1)%A104628(3*n+5))`
--/
-
-namespace A243590.P9828692545034340596
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004520 (Int.tmod (A004086 (n + 1)) (A104628 (3 * n + 5))).toNat
-
-end
-
-end A243590.P9828692545034340596
-
-/-!
 # A243591: Numbers k such that floor((3/2)^k)-floor((3/2)^(k-1)) is a prime number.
 
 The programs for A243591, there is no canonical definition to state claims against.
@@ -11153,24 +11132,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243595.P7437285296110790969
-
-/-! ## A243595.P1103362553348310583
-
-`p?[A216968(-xor(n, -1))%A001386(n)]`
--/
-
-namespace A243595.P1103362553348310583
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216968 (-Int.xor (n : ℤ) (-1)).toNat) (A001386 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A243595.P1103362553348310583
 
 /-! ## A243595.P2739769902308653352
 

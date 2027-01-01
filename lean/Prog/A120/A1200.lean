@@ -44,7 +44,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -547,21 +546,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A120004.P16822481682226203262
-
-/-! ## A120004.P6531775845404083735
-
-`dr(A213217(n)%A098406(n))`
--/
-
-namespace A120004.P6531775845404083735
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A213217 n) (A098406 n))
-
-end
-
-end A120004.P6531775845404083735
 
 /-! ## A120004.P12594670468096058601
 

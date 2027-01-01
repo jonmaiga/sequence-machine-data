@@ -117,7 +117,6 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -8797,32 +8796,6 @@ def P4222382848542596898.Spec : Prop :=
 
 end A107241
 
-/-! ## A107241.P14707170974614461465
-
-`∑[A000288(n)*A000288(n%(n+1))]`
--/
-
-namespace A107241.P14707170974614461465
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000288 n * A000288 (n % (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A107241.P14707170974614461465
-
-namespace A107241
-
-/-- `∑[A000288(n)*A000288(n%(n+1))]` -/
-def P14707170974614461465.Spec : Prop :=
-  ∀ n, P14707170974614461465.a n = A107241 (n + 1)
-
-end A107241
-
 /-! ## A107241.P8236740188940914844
 
 `∑[(A001648(n+1)-A135492(n+1))²]`
@@ -9742,36 +9715,6 @@ def P10668843892488283918.Spec : Prop :=
 
 end A107246
 
-/-! ## A107246.P14394903531760260124
-
-`∑[A079262(n)*A079262(n%(n+1))]`
--/
-
-namespace A107246.P14394903531760260124
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079262 n * A079262 (n % (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A107246.P14394903531760260124
-
-namespace A107246
-
-/-- `∑[A079262(n)*A079262(n%(n+1))]` -/
-def P14394903531760260124.Spec : Prop :=
-  ∀ n, P14394903531760260124.a n = A107246 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P14394903531760260124.correct : P14394903531760260124.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A107246] [A107246.P14394903531760260124.f1, A107246.P14394903531760260124.a, A107246.P7222239587590482686.f1, A107246.P7222239587590482686.a] []
-
-end A107246
-
 /-!
 # A107247: Sum of squares of nonacci numbers (Fibonacci 9-step numbers).
 
@@ -10426,29 +10369,6 @@ namespace A107253
 /-- `abs(14*n-A269657(n))` -/
 def P1861258198659920704.Spec : Prop :=
   ∀ n, P1861258198659920704.a n = A107253 (n + 1)
-
-end A107253
-
-/-! ## A107253.P17718754179826019380
-
-`((n+1)²²-15*n)%A270871(n)`
--/
-
-namespace A107253.P17718754179826019380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((((n + 1) ^ 2) ^ 2 : ℤ) - (15 * n : ℤ)) (A270871 n)
-
-end
-
-end A107253.P17718754179826019380
-
-namespace A107253
-
-/-- `((n+1)²²-15*n)%A270871(n)` -/
-def P17718754179826019380.Spec : Prop :=
-  ∀ n, P17718754179826019380.a n = A107253 (n + 1)
 
 end A107253
 

@@ -3535,24 +3535,6 @@ end
 
 end A310973.P5416883270820837787
 
-/-! ## A310973.P17094150383672951181
-
-`A310974(n)%Δ[A103656(n+1)]`
--/
-
-namespace A310973.P17094150383672951181
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103656 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A310974 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A310973.P17094150383672951181
-
 /-! ## A310973.P13273315389425284382
 
 `A310974(A062399(n))`
@@ -4125,21 +4107,6 @@ end A310988
 
 The programs for A310989, there is no canonical definition to state claims against.
 -/
-
-/-! ## A310989.P17422806721581206800
-
-`A064745(A338316(n+1)%A096761(n+1))`
--/
-
-namespace A310989.P17422806721581206800
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064745 (Int.tmod (A338316 (n + 1)) (A096761 (n + 1))).toNat
-
-end
-
-end A310989.P17422806721581206800
 
 /-! ## A310989.P6015313119160637467
 

@@ -45,7 +45,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -90,7 +89,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -394,21 +392,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A036005.P1796567097526463791
-
-/-! ## A036005.P6788743119524540397
-
-`-(A284321(5*n+9)%A000051(n))`
--/
-
-namespace A036005.P6788743119524540397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A284321 (5 * n + 9)) (A000051 n)
-
-end
-
-end A036005.P6788743119524540397
 
 /-! ## A036005.P13105276548656732448
 
@@ -3128,21 +3111,6 @@ end
 
 end A036035.P8338572610168306629
 
-/-! ## A036035.P7749648020664653993
-
-`A059901(n)%A002762(n)`
--/
-
-namespace A036035.P7749648020664653993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A059901 n) (A002762 n)
-
-end
-
-end A036035.P7749648020664653993
-
 /-!
 # A036036: Triangle read by rows in which row n lists all the parts of all reversed partitions of n, sorted first by length and then lexicographically.
 
@@ -3229,21 +3197,6 @@ end A036036.P7499076026648434890
 
 The programs for A036037, there is no canonical definition to state claims against.
 -/
-
-/-! ## A036037.P15257940936303194258
-
-`A334439(n+1)%A358483(A358510(n+1))`
--/
-
-namespace A036037.P15257940936303194258
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334439 (n + 1)) (A358483 (A358510 (n + 1)).toNat)
-
-end
-
-end A036037.P15257940936303194258
 
 /-! ## A036037.P17728017035818793315
 
@@ -3335,21 +3288,6 @@ end
 
 end A036037.P1061757121454125686
 
-/-! ## A036037.P7587911375408249624
-
-`A334439(n+1)%A005235(A005235(n+1))`
--/
-
-namespace A036037.P7587911375408249624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334439 (n + 1)) (A005235 (A005235 (n + 1)).toNat)
-
-end
-
-end A036037.P7587911375408249624
-
 /-! ## A036037.P4122573526259938709
 
 `A334439(n+1)+A049084(A001748(2*n+3))`
@@ -3425,21 +3363,6 @@ end
 
 end A036037.P86078412400125113
 
-/-! ## A036037.P924262168554379986
-
-`A334439(n+1)%A006960(n)`
--/
-
-namespace A036037.P924262168554379986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334439 (n + 1)) (A006960 n)
-
-end
-
-end A036037.P924262168554379986
-
 /-! ## A036037.P4206589427899186612
 
 `A334439(n+1)+A084888(A018825(3*(n+1)))`
@@ -3514,21 +3437,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A036037.P7295499954583776568
-
-/-! ## A036037.P872012471445275698
-
-`A334439(n+1)%A001550(n)`
--/
-
-namespace A036037.P872012471445275698
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334439 (n + 1)) (A001550 n)
-
-end
-
-end A036037.P872012471445275698
 
 /-!
 # A036038: Triangle T(n,k) read by rows: multinomial coefficients for the partitions of n listed in Abramowitz-Stegun order, 1 <= k <= A000041(n).
@@ -5916,21 +5824,6 @@ end A036061.P1334730817464243219
 
 The programs for A036062, there is no canonical definition to state claims against.
 -/
-
-/-! ## A036062.P1998861286597143098
-
-`A036061(n+1)+A036063(n+1)%A114058(n+1)`
--/
-
-namespace A036062.P1998861286597143098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036061 (n + 1) + Int.tmod (A036063 (n + 1)) (A114058 (n + 1))
-
-end
-
-end A036062.P1998861286597143098
 
 /-! ## A036062.P13387802625392831191
 

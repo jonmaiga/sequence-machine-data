@@ -1442,21 +1442,6 @@ end A305530.P16285332593793351882
 The programs for A305531, there is no canonical definition to state claims against.
 -/
 
-/-! ## A305531.P17955154027751389174
-
-`A083258(ceil(atan(n+1)+(2*n)²/3))%A122853(n+1)`
--/
-
-namespace A305531.P17955154027751389174
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083258 ⌈Real.arctan (n + 1 : ℝ) + (((2 * n) ^ 2 : ℚ) / 3 : ℝ)⌉.toNat) (A122853 (n + 1))
-
-end
-
-end A305531.P17955154027751389174
-
 /-! ## A305531.P11059790079687932353
 
 `A083258(A115285(n)^A008676(n))`
@@ -1471,21 +1456,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305531.P11059790079687932353
-
-/-! ## A305531.P7938408383865214644
-
-`A083258(A115285(n))%A122853(n+1)`
--/
-
-namespace A305531.P7938408383865214644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083258 (A115285 n).toNat) (A122853 (n + 1))
-
-end
-
-end A305531.P7938408383865214644
 
 /-! ## A305531.P13933643225963439260
 

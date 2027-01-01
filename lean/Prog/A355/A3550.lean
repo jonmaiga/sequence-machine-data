@@ -350,29 +350,6 @@ def P2348865919332119810.Spec : Prop :=
 
 end A355003
 
-/-! ## A355003.P141332645104903034
-
-`gcd(A008833(n+1)%A270339(n+5), A000010(n+1))`
--/
-
-namespace A355003.P141332645104903034
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A008833 (n + 1)) (A270339 (n + 5))) (A000010 (n + 1))
-
-end
-
-end A355003.P141332645104903034
-
-namespace A355003
-
-/-- `gcd(A008833(n+1)%A270339(n+5), A000010(n+1))` -/
-def P141332645104903034.Spec : Prop :=
-  ∀ n, (P141332645104903034.a n : ℤ) = A355003 (n + 1)
-
-end A355003
-
 /-! ## A355003.P3375402721265413083
 
 `A003557(n+1)^A080131(Δ[A089593(n+1)])`
@@ -1105,21 +1082,6 @@ end A355010.P273953827990452241
 
 The programs for A355011, there is no canonical definition to state claims against.
 -/
-
-/-! ## A355011.P13445290857898940573
-
-`A132075(A131054(n)%A077468(3*n+4))`
--/
-
-namespace A355011.P13445290857898940573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132075 (Int.tmod (A131054 n) (A077468 (3 * n + 4))).toNat
-
-end
-
-end A355011.P13445290857898940573
 
 /-! ## A355011.P3501858334586803958
 
@@ -5720,21 +5682,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A355079.P7615405459402249451
-
-/-! ## A355079.P11267558800208624315
-
-`A286343(A358142(n+1)%A147305(n+1))`
--/
-
-namespace A355079.P11267558800208624315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286343 (Int.tmod (A358142 (n + 1)) (A147305 (n + 1))).toNat
-
-end
-
-end A355079.P11267558800208624315
 
 /-! ## A355079.P2526256559346151822
 

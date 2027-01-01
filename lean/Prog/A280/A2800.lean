@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -350,32 +351,6 @@ namespace A280008
 /-- `Δ[A045917(n+1)%(floor(n/log2(3))+1)]` -/
 def P12235752126744088375.Spec : Prop :=
   ∀ n, P12235752126744088375.a n = A280008 (n + 1)
-
-end A280008
-
-/-! ## A280008.P5087410832338336111
-
-`Δ[(A045917(n+1)%A000008(n))%(n+1)]`
--/
-
-namespace A280008.P5087410832338336111
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A045917 (n + 1)) (A000008 n)) (n + 1 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A280008.P5087410832338336111
-
-namespace A280008
-
-/-- `Δ[(A045917(n+1)%A000008(n))%(n+1)]` -/
-def P5087410832338336111.Spec : Prop :=
-  ∀ n, P5087410832338336111.a n = A280008 (n + 1)
 
 end A280008
 
@@ -3363,7 +3338,7 @@ end A280041.P2906312736961879761
 /-!
 # A280042: a(1) = 1, a(n+1) is the numerator of n-th partial fraction of the continued fraction [1; 10, 100, 1000, ..., 10^n].
 
-The programs for A280042, the canonical program `A280042.P15825611832940832822` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280042 has offset 1).
+The programs for A280042, the canonical program `A280042.P15825611832940832822` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280042 has offset 1).
 
 The definition of A280042 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3372,7 +3347,7 @@ The definition of A280042 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `10^n*a(n-1)+a(n-2)` with `a(0)=1, a(1)=11`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A280042
@@ -4347,7 +4322,7 @@ end A280055.P10811133977437568837
 /-!
 # A280056: Number of 2 X 2 matrices with entries in {0,1,...,n} and even trace with no entries repeated.
 
-The programs for A280056, the canonical program `A280056.P1496369730994719249` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280056 has offset 0).
+The programs for A280056, the canonical program `A280056.P1496369730994719249` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280056 has offset 0).
 
 The definition of A280056 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4356,7 +4331,7 @@ The definition of A280056 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((8x^3+32x^4+32x^5+24x^6)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A280056
@@ -4735,7 +4710,7 @@ end A280057
 /-!
 # A280058: Number of 2 X 2 matrices with entries in {0,1,...,n} with determinant = permanent with no entries repeated.
 
-The programs for A280058, the canonical program `A280058.P16968223727792884466` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280058 has offset 0).
+The programs for A280058, the canonical program `A280058.P16968223727792884466` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280058 has offset 0).
 
 The definition of A280058 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4744,7 +4719,7 @@ The definition of A280058 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `12*C(n, 3)`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A280058
@@ -5284,7 +5259,7 @@ end A280058
 /-!
 # A280059: Number of 2 X 2 matrices having all elements in {-n,..,0,..,n} with determinant = permanent.
 
-The programs for A280059, the canonical program `A280059.P842335069521915048` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280059 has offset 0).
+The programs for A280059, the canonical program `A280059.P842335069521915048` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280059 has offset 0).
 
 The definition of A280059 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5320,7 +5295,7 @@ end A280059
 
 `16*(n+1)^3-28*(n+1)²+16*(n+1)-3`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A280059
@@ -5498,6 +5473,10 @@ namespace A280059
 def P8360657659777661505.Spec : Prop :=
   ∀ n, (P8360657659777661505.a n : ℤ) = A280059 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8360657659777661505.correct : P8360657659777661505.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A280059] [A280059.P8360657659777661505.a, A280059.P842335069521915048.a] []
+
 end A280059
 
 /-! ## A280059.P10596249845316243299
@@ -5520,6 +5499,10 @@ namespace A280059
 /-- `(2*n+1)²*xor(1, 4*n)` -/
 def P10596249845316243299.Spec : Prop :=
   ∀ n, (P10596249845316243299.a n : ℤ) = A280059 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10596249845316243299.correct : P10596249845316243299.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A280059] [A280059.P10596249845316243299.a, A280059.P842335069521915048.a] []
 
 end A280059
 
@@ -5896,7 +5879,7 @@ end A280063.P8707541460675282390
 /-!
 # A280064: Number of n X 3 0..1 arrays with no element unequal to a strict majority of its horizontal, vertical and antidiagonal neighbors and with new values introduced in order 0 sequentially upwards.
 
-The programs for A280064, the canonical program `A280064.P8100231062646994837` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280064 has offset 1).
+The programs for A280064, the canonical program `A280064.P8100231062646994837` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A280064 has offset 1).
 
 The definition of A280064 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 227 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5905,7 +5888,7 @@ The definition of A280064 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1-x-2x^2+4x^3-4x^4-6x^5+x^6-2x^7-x^8)/(1-3x-x^2+6x^3-5x^4+2x^5+2x^6+x^7))`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A280064

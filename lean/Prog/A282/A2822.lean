@@ -283,24 +283,6 @@ end
 
 end A282209.P10777680190523062013
 
-/-! ## A282209.P5017691377364142008
-
-`∑[A265831(n)%A050284(n+1)]`
--/
-
-namespace A282209.P5017691377364142008
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A265831 n) (A050284 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A282209.P5017691377364142008
-
 /-!
 # A282210: Coefficients in q-expansion of E_2^4, where E_2 is the Eisenstein series shown in A006352.
 
@@ -4148,21 +4130,6 @@ end
 
 end A282269.P10210184197803032389
 
-/-! ## A282269.P13610605494832063213
-
-`A282270(n+1)*A282270((n+1)%A246488(n+1))`
--/
-
-namespace A282269.P13610605494832063213
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282270 (n + 1) * A282270 (Int.tmod (n + 1 : ℤ) (A246488 (n + 1))).toNat
-
-end
-
-end A282269.P13610605494832063213
-
 /-!
 # A282270: The square root of the smallest square referenced in A049096 (Numbers n such that 2^n + 1 is divisible by a square > 1).
 
@@ -5393,36 +5360,6 @@ end A282286
 
 The programs for A282288, there is no canonical definition to state claims against.
 -/
-
-/-! ## A282288.P6223756021193613590
-
-`C(19, n%A006203(n+1))`
--/
-
-namespace A282288.P6223756021193613590
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose 19 (Int.tmod (n : ℤ) (A006203 (n + 1))).toNat
-
-end
-
-end A282288.P6223756021193613590
-
-/-! ## A282288.P8765402393004766275
-
-`C(19, (n-1)%A180416(n+1)+1)`
--/
-
-namespace A282288.P8765402393004766275
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose 19 (Int.tmod ((n : ℤ) - 1) (A180416 (n + 1)) + 1).toNat
-
-end
-
-end A282288.P8765402393004766275
 
 /-! ## A282288.P15991381747985326924
 

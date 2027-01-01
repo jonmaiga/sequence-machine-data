@@ -71,6 +71,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1053,27 +1054,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A236829.P12428275661038504006
-
-/-! ## A236829.P5392604490517859747
-
-`A236939(n)%p?[∏[gcd(2, n)]-1]`
--/
-
-namespace A236829.P5392604490517859747
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.gcd 2 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236939 (n + 10)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A236829.P5392604490517859747
 
 /-!
 # A236831: Number of ordered ways to write n = p + q with q > 0 such that p, p + 2 and p + prime(q) + 1 are all prime.
@@ -3687,21 +3667,6 @@ end
 
 end A236846.P7987235847861015335
 
-/-! ## A236846.P12675232861785689150
-
-`A236847(n)%A003064(n)`
--/
-
-namespace A236846.P12675232861785689150
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236847 n) (A003064 n)
-
-end
-
-end A236846.P12675232861785689150
-
 /-! ## A236846.P14825672006111304228
 
 `and(A236847(n), A387410(n+1))`
@@ -3716,21 +3681,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A236846.P14825672006111304228
-
-/-! ## A236846.P10297257591987865109
-
-`A236847(n)%A001668(n)`
--/
-
-namespace A236846.P10297257591987865109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236847 n) (A001668 n)
-
-end
-
-end A236846.P10297257591987865109
 
 /-!
 # A236848: Numbers that have at least one prime divisor encoding a reducible polynomial in ring GF(2)[X]; multiples of terms of A091209.
@@ -4208,21 +4158,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A236852.P5308538240657048044
-
-/-! ## A236852.P11595467804710086430
-
-`A235042(A235042(n)%A046956(n)-A236380(n))`
--/
-
-namespace A236852.P11595467804710086430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235042 (Int.tmod (A235042 n) (A046956 n) - A236380 n).toNat
-
-end
-
-end A236852.P11595467804710086430
 
 /-! ## A236852.P6970482033985359734
 

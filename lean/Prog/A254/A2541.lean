@@ -623,7 +623,7 @@ end A254104.P16758324547270081529
 /-!
 # A254105: Dispersion of A055938; starting from its complementary sequence A005187 as the first column of square array A(row,col), read by antidiagonals A(1,1), A(1,2), A(2,1), A(1,3), A(2,2), A(3,1), ...
 
-The programs for A254105, the canonical program `A254105.P17679957524053403368` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254105 has offset 1).
+The programs for A254105, the canonical program `A254105.P17679957524053403368` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254105 has offset 1).
 
 The definition of A254105 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 254 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -632,7 +632,7 @@ The definition of A254105 is `conjectured`: the Lean definition is a formula tha
 
 `A254107(∑[char[∑[n]]]²-n)`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A254105
@@ -1398,7 +1398,7 @@ end A254110
 /-!
 # A254111: One-based column index of n in A254105: If A234017(n) = 0, then a(n) = 1, otherwise a(n) = 1 + a(A234017(n)).
 
-The programs for A254111, the canonical program `A254111.P598288694993165657` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254111 has offset 1).
+The programs for A254111, the canonical program `A254111.P598288694993165657` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254111 has offset 1).
 
 The definition of A254111 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1407,7 +1407,7 @@ The definition of A254111 is `conjectured`: the Lean definition is a formula tha
 
 `A254110(1+n)+1`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A254111
@@ -3408,7 +3408,7 @@ end A254127.P17437488322486084448
 /-!
 # A254128: Number of binary strings of length n that begin with an odd-length palindrome.
 
-The programs for A254128, the canonical program `A254128.P15982088991823615533` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254128 has offset 0).
+The programs for A254128, the canonical program `A254128.P15982088991823615533` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254128 has offset 0).
 
 The definition of A254128 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3417,7 +3417,7 @@ The definition of A254128 is `conjectured`: the Lean definition is a formula tha
 
 `2*A094536(abs(1-n))`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A254128
@@ -4112,24 +4112,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A254143.P700502621295693021
-
-/-! ## A254143.P14626886035149753119
-
-`A254323(n+1)%A269160(∑[2^n])`
--/
-
-namespace A254143.P14626886035149753119
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A254323 (n + 1)) (A269160 (∑ j ∈ Finset.range (n + 1), f1 j))
-
-end
-
-end A254143.P14626886035149753119
 
 /-! ## A254143.P1824164922427072305
 

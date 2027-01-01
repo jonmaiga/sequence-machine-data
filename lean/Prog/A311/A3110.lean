@@ -30,6 +30,7 @@ import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -2468,24 +2469,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311044.P964488444221143262
-
-/-! ## A311044.P17031311426865346330
-
-`∑[A334347(n+1)%A292937(n)+2]-1`
--/
-
-namespace A311044.P17031311426865346330
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334347 (n + 1)) (A292937 n) + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - 1
-
-end
-
-end A311044.P17031311426865346330
 
 /-! ## A311044.P11935234988271930817
 

@@ -7955,21 +7955,6 @@ end
 
 end A176162.P14776069487368792180
 
-/-! ## A176162.P5752949632096238421
-
-`A000040(A039216(n+1)%A319902(n+1))`
--/
-
-namespace A176162.P5752949632096238421
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A039216 (n + 1)) (A319902 (n + 1))).toNat
-
-end
-
-end A176162.P5752949632096238421
-
 /-! ## A176162.P9577741182320157344
 
 `record[A051698(A362813(n+1)+1)]`
@@ -8209,21 +8194,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A176164.P17682119082628159899
-
-/-! ## A176164.P9939972338173253957
-
-`A008578(A099649(n+1)%A109098(n+1))`
--/
-
-namespace A176164.P9939972338173253957
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008578 (Int.tmod (A099649 (n + 1)) (A109098 (n + 1))).toNat
-
-end
-
-end A176164.P9939972338173253957
 
 /-! ## A176164.P5158737855878672443
 
@@ -12098,27 +12068,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A176196.P11356439515997741539
-
-/-!
-# A176197: Sum of 4 distinct nonzero fourth powers.
-
-The programs for A176197, there is no canonical definition to state claims against.
--/
-
-/-! ## A176197.P16427073202510267088
-
-`A003999(A014312(n+1)%A094491(n+1))`
--/
-
-namespace A176197.P16427073202510267088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003999 (Int.tmod (A014312 (n + 1)) (A094491 (n + 1))).toNat
-
-end
-
-end A176197.P16427073202510267088
 
 /-!
 # A176198: Triangle, read by rows, T(n, k) = f(n,k,q) - f(n,0,q) + 1, where f(n, k, q) = [x^k](p(x,n,q)), p(x, n, q) = (1-x)^(n+1)*Sum_{k >= 0} ( (q*k+1)^n + (q*(k+1)-1)^n )*x^k, and q = 2.

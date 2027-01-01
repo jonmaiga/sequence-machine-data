@@ -1870,21 +1870,6 @@ end A095230.P4248558722344920862
 The programs for A095231, there is no canonical definition to state claims against.
 -/
 
-/-! ## A095231.P7683660883568013366
-
-`A140274(n+1)%A123645(n)`
--/
-
-namespace A095231.P7683660883568013366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A140274 (n + 1)) (A123645 (n + 35))
-
-end
-
-end A095231.P7683660883568013366
-
 /-! ## A095231.P17265669375484074225
 
 `gcd(record[A303489(n)], A140274(n+1))`
@@ -11054,32 +11039,6 @@ def P16638611531666945123.Spec : Prop :=
 
 end A095284
 
-/-! ## A095284.P1200652990261812142
-
-`p?[A031468(n+1)%A031515(n+1)]`
--/
-
-namespace A095284.P1200652990261812142
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A031468 (n + 1)) (A031515 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A095284.P1200652990261812142
-
-namespace A095284
-
-/-- `p?[A031468(n+1)%A031515(n+1)]` -/
-def P1200652990261812142.Spec : Prop :=
-  ∀ n, P1200652990261812142.a n = A095284 (n + 1)
-
-end A095284
-
 /-! ## A095284.P12011354054600911284
 
 `∩[A023720(n+1), A181741(n+1)]`
@@ -11166,21 +11125,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095285.P5243334210764582390
-
-/-! ## A095285.P18078628644362748059
-
-`A095313(n+1)%A002762(n)`
--/
-
-namespace A095285.P18078628644362748059
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095313 (n + 1)) (A002762 n)
-
-end
-
-end A095285.P18078628644362748059
 
 /-! ## A095285.P2545476288816546392
 

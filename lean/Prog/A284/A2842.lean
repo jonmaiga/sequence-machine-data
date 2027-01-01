@@ -93,9 +93,11 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -3178,6 +3180,10 @@ namespace A284238
 def P5404212316757831328.Spec : Prop :=
   ∀ n, (P5404212316757831328.a n : ℤ) = A284238 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5404212316757831328.correct : P5404212316757831328.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A284238] [A284238.P5404212316757831328.a, A284238.P6889333988993122988.a] []
+
 end A284238
 
 /-! ## A284238.P13219937885745619726
@@ -4115,32 +4121,6 @@ def P12956191600061928560.Spec : Prop :=
 
 end A284248
 
-/-! ## A284248.P10658134249955988566
-
-`fp[2^(n+1)+n]%(n+1)`
--/
-
-namespace A284248.P10658134249955988566
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n + 1) + n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => n < f1 j) 0 % (n + 1)
-
-end
-
-end A284248.P10658134249955988566
-
-namespace A284248
-
-/-- `fp[2^(n+1)+n]%(n+1)` -/
-def P10658134249955988566.Spec : Prop :=
-  ∀ n, (P10658134249955988566.a n : ℤ) = A284248 (n + 1)
-
-end A284248
-
 /-! ## A284248.P1303724610303876172
 
 `comp[∑[and(-2, 2^n)+2]]-n`
@@ -4860,21 +4840,6 @@ end
 
 end A284254.P14980075087847672745
 
-/-! ## A284254.P15183554360846785558
-
-`(n+1)/A284253(A284253(n+1)%A224262(n+1))`
--/
-
-namespace A284254.P15183554360846785558
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (A284253 (Int.tmod (A284253 (n + 1)) (A224262 (n + 1))).toNat : ℚ)
-
-end
-
-end A284254.P15183554360846785558
-
 /-! ## A284254.P16985216025993828323
 
 `A284252(n+1)*A284252(A284253(n+1)²)`
@@ -4940,21 +4905,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284255.P13317534698169633900
-
-/-! ## A284255.P8112328427288438272
-
-`A284253(A284253(n+1)%A100967(2*(n+2)))`
--/
-
-namespace A284255.P8112328427288438272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284253 (Int.tmod (A284253 (n + 1)) (A100967 (2 * (n + 2)))).toNat
-
-end
-
-end A284255.P8112328427288438272
 
 /-! ## A284255.P12318839056037449823
 
@@ -10757,24 +10707,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284292.P17046333564430673579
-
-/-! ## A284292.P8160285472175332979
-
-`record[A006530(A062677(n+1)%A062664(n+1))]`
--/
-
-namespace A284292.P8160285472175332979
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (Int.tmod (A062677 (n + 1)) (A062664 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A284292.P8160285472175332979
 
 /-! ## A284292.P4303159197652454679
 

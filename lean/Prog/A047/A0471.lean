@@ -803,21 +803,6 @@ end
 
 end A047110.P4001580038268650247
 
-/-! ## A047110.P17445078287919127780
-
-`A125778(n)%A002907(n)`
--/
-
-namespace A047110.P17445078287919127780
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A125778 n) (A002907 n)
-
-end
-
-end A047110.P17445078287919127780
-
 /-!
 # A047111: Sum{T(i,n-i): i=0,1,...,n}, array T as in A047110.
 

@@ -6170,42 +6170,6 @@ end
 end A022830.P2421783266689638781
 
 /-!
-# A022833: a(0)=2; thereafter a(n) = a(n-1) + prime(n) if a(n-1) < prime(n), otherwise a(n) = a(n-1) - prime(n). Cf. A008348.
-
-The programs for A022833, there is no canonical definition to state claims against.
--/
-
-/-! ## A022833.P18267675969897513343
-
-`((a(n-1)+A006093(n)+1)%A001747(n+1))%A324787(n)` with `a(0)=2`
--/
-
-namespace A022833.P18267675969897513343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (Int.tmod (a (n - 1) + (A006093 n + 1)) (A001747 (n + 1))) (A324787 n)
-
-end
-
-end A022833.P18267675969897513343
-
-/-! ## A022833.P4806451428362635627
-
-`((a(n-1)+A014689(n)+n)%A001747(n+1))%A324787(n)` with `a(0)=2`
--/
-
-namespace A022833.P4806451428362635627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (Int.tmod (a (n - 1) + (A014689 n + (n : ℤ))) (A001747 (n + 1))) (A324787 n)
-
-end
-
-end A022833.P4806451428362635627
-
-/-!
 # A022834: a(n) = c(1)p(3) + ... + c(n)p(n+2), where c(i) = 1 if a(i-1) <= p(i+2) and c(i) = -1 if a(i-1) > p(i+2) (p(i) = primes).
 
 The programs for A022834, there is no canonical definition to state claims against.
@@ -7085,35 +7049,6 @@ def P13070150172364678787.Spec : Prop :=
 
 end A022838
 
-/-! ## A022838.P13799812387574506578
-
-`∑[Δ[floor(n*sqrt(3))]%3]`
--/
-
-namespace A022838.P13799812387574506578
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (3 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022838.P13799812387574506578
-
-namespace A022838
-
-/-- `∑[Δ[floor(n*sqrt(3))]%3]` -/
-def P13799812387574506578.Spec : Prop :=
-  ∀ n, P13799812387574506578.a n = A022838 (n + 1)
-
-end A022838
-
 /-! ## A022838.P9873693711165291660
 
 `∑[A080757(n)]`
@@ -7475,35 +7410,6 @@ namespace A022839
 /-- `∑[dr(Δ[floor(n*sqrt(5))])]` -/
 def P14251107213266212005.Spec : Prop :=
   ∀ n, (P14251107213266212005.a n : ℤ) = A022839 (n + 1)
-
-end A022839
-
-/-! ## A022839.P9414881694448571775
-
-`∑[Δ[floor(n*sqrt(5))]%4]`
--/
-
-namespace A022839.P9414881694448571775
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (5 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022839.P9414881694448571775
-
-namespace A022839
-
-/-- `∑[Δ[floor(n*sqrt(5))]%4]` -/
-def P9414881694448571775.Spec : Prop :=
-  ∀ n, P9414881694448571775.a n = A022839 (n + 1)
 
 end A022839
 
@@ -8020,35 +7926,6 @@ def P8727929862512634545.Spec : Prop :=
 
 end A022840
 
-/-! ## A022840.P10527343335443991523
-
-`∑[Δ[floor(n*sqrt(6))]%4]`
--/
-
-namespace A022840.P10527343335443991523
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (6 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022840.P10527343335443991523
-
-namespace A022840
-
-/-- `∑[Δ[floor(n*sqrt(6))]%4]` -/
-def P10527343335443991523.Spec : Prop :=
-  ∀ n, P10527343335443991523.a n = A022840 (n + 1)
-
-end A022840
-
 /-! ## A022840.P9504554067799418804
 
 `∑[runs[floor((n+1)/sqrt(6))]]`
@@ -8551,35 +8428,6 @@ def P15307079705287841244.Spec : Prop :=
 
 end A022841
 
-/-! ## A022841.P11900129991551816455
-
-`∑[Δ[floor(n*sqrt(7))]%4]`
--/
-
-namespace A022841.P11900129991551816455
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (7 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022841.P11900129991551816455
-
-namespace A022841
-
-/-- `∑[Δ[floor(n*sqrt(7))]%4]` -/
-def P11900129991551816455.Spec : Prop :=
-  ∀ n, P11900129991551816455.a n = A022841 (n + 1)
-
-end A022841
-
 /-! ## A022841.P260347257330181700
 
 `∑[runs[floor((1+n)/sqrt(7))]]`
@@ -9055,35 +8903,6 @@ namespace A022842
 /-- `record[floor(abs(1-n)*sqrt(8))]` -/
 def P7731706492696804691.Spec : Prop :=
   ∀ n, P7731706492696804691.a n = A022842 (n + 1)
-
-end A022842
-
-/-! ## A022842.P6746209310264580789
-
-`∑[Δ[floor(n*sqrt(8))]%4]`
--/
-
-namespace A022842.P6746209310264580789
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (8 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022842.P6746209310264580789
-
-namespace A022842
-
-/-- `∑[Δ[floor(n*sqrt(8))]%4]` -/
-def P6746209310264580789.Spec : Prop :=
-  ∀ n, P6746209310264580789.a n = A022842 (n + 1)
 
 end A022842
 
@@ -10838,29 +10657,6 @@ namespace A022846
 /-- `floor(or(1, floor(n*sqrt(8))+1)/2)` -/
 def P16360531409078909902.Spec : Prop :=
   ∀ n, P16360531409078909902.a n = A022846 n
-
-end A022846
-
-/-! ## A022846.P10625160299291815778
-
-`floor((1+n*sqrt(8))/2)%(n+1)²`
--/
-
-namespace A022846.P10625160299291815778
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(1 + (n : ℝ) * Real.sqrt (8 : ℝ)) / 2⌋ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A022846.P10625160299291815778
-
-namespace A022846
-
-/-- `floor((1+n*sqrt(8))/2)%(n+1)²` -/
-def P10625160299291815778.Spec : Prop :=
-  ∀ n, P10625160299291815778.a n = A022846 n
 
 end A022846
 
@@ -17742,29 +17538,6 @@ namespace A022888
 /-- `A061395(2*A022889(n+1))` -/
 def P3373778922063719650.Spec : Prop :=
   ∀ n, P3373778922063719650.a n = A022888 (n + 1)
-
-end A022888
-
-/-! ## A022888.P3892055088143290532
-
-`A026238(A022889(n+1)%A022889(n+1)²)`
--/
-
-namespace A022888.P3892055088143290532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026238 (Int.tmod (A022889 (n + 1)) (A022889 (n + 1) ^ 2)).toNat
-
-end
-
-end A022888.P3892055088143290532
-
-namespace A022888
-
-/-- `A026238(A022889(n+1)%A022889(n+1)²)` -/
-def P3892055088143290532.Spec : Prop :=
-  ∀ n, P3892055088143290532.a n = A022888 (n + 1)
 
 end A022888
 

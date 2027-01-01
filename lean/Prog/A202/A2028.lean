@@ -92,6 +92,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -1111,6 +1112,10 @@ namespace A202804
 def P17450754856150739191.Spec : Prop :=
   ∀ n, P17450754856150739191.a n = A202804 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17450754856150739191.correct : P17450754856150739191.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A202804] [A202804.P17450754856150739191.f1, A202804.P17450754856150739191.a, A202804.P11278304754932210698.a] []
+
 end A202804
 
 /-! ## A202804.P4999254927227455874
@@ -1136,6 +1141,10 @@ namespace A202804
 /-- `Δ[(n-1)*n*xor(1, 2*n)]` -/
 def P4999254927227455874.Spec : Prop :=
   ∀ n, P4999254927227455874.a n = A202804 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4999254927227455874.correct : P4999254927227455874.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A202804] [A202804.P4999254927227455874.f1, A202804.P4999254927227455874.a, A202804.P11278304754932210698.a] []
 
 end A202804
 
@@ -4639,29 +4648,6 @@ def P14080420205619658398.Spec : Prop :=
 
 end A202835
 
-/-! ## A202835.P1584353557395297145
-
-`A083886(n)^(2%A202827(n))`
--/
-
-namespace A202835.P1584353557395297145
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A083886 n : ℚ) ^ (Int.tmod 2 (A202827 n) : ℤ)
-
-end
-
-end A202835.P1584353557395297145
-
-namespace A202835
-
-/-- `A083886(n)^(2%A202827(n))` -/
-def P1584353557395297145.Spec : Prop :=
-  ∀ n, P1584353557395297145.a n = (A202835 n : ℚ)
-
-end A202835
-
 /-! ## A202835.P12791284387876307390
 
 `record[A083886(A271519(1+n))^2]`
@@ -4807,29 +4793,6 @@ namespace A202836
 /-- `A202837(n)^A040000(n)!` -/
 def P5069071324351318826.Spec : Prop :=
   ∀ n, P5069071324351318826.a n = A202836 n
-
-end A202836
-
-/-! ## A202836.P2640818419134093468
-
-`A202837(n)^(2%A083886(n))`
--/
-
-namespace A202836.P2640818419134093468
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A202837 n : ℚ) ^ (Int.tmod 2 (A083886 n) : ℤ)
-
-end
-
-end A202836.P2640818419134093468
-
-namespace A202836
-
-/-- `A202837(n)^(2%A083886(n))` -/
-def P2640818419134093468.Spec : Prop :=
-  ∀ n, P2640818419134093468.a n = (A202836 n : ℚ)
 
 end A202836
 
@@ -7040,29 +7003,6 @@ namespace A202878
 /-- `A202879(n)^A040000(n)!` -/
 def P17797668072208191880.Spec : Prop :=
   ∀ n, P17797668072208191880.a n = A202878 n
-
-end A202878
-
-/-! ## A202878.P4679520611625575503
-
-`A202879(n)^(2%A083886(n))`
--/
-
-namespace A202878.P4679520611625575503
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A202879 n : ℚ) ^ (Int.tmod 2 (A083886 n) : ℤ)
-
-end
-
-end A202878.P4679520611625575503
-
-namespace A202878
-
-/-- `A202879(n)^(2%A083886(n))` -/
-def P4679520611625575503.Spec : Prop :=
-  ∀ n, P4679520611625575503.a n = (A202878 n : ℚ)
 
 end A202878
 

@@ -98,7 +98,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -108,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -11590,21 +11590,6 @@ end A114279.P3471833411989509727
 The programs for A114282, there is no canonical definition to state claims against.
 -/
 
-/-! ## A114282.P5262751579841330129
-
-`A034888(A114278(n)%A001153(n+1))`
--/
-
-namespace A114282.P5262751579841330129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034888 (Int.tmod (A114278 n) (A001153 (n + 1))).toNat
-
-end
-
-end A114282.P5262751579841330129
-
 /-! ## A114282.P10633955359693004804
 
 `A137512(A114278(n))`
@@ -12554,6 +12539,10 @@ namespace A114285
 /-- `xor(1, -n)` -/
 def P348168493810020677.Spec : Prop :=
   ∀ n, P348168493810020677.a n = A114285 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P348168493810020677.correct : P348168493810020677.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A114285] [A114285.P348168493810020677.a, A114285.P11928007161459456242.a] []
 
 end A114285
 

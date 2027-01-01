@@ -91,6 +91,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -1909,6 +1911,10 @@ namespace A370912
 /-- `Δ[(∑[xor(n, -1)]+2)²]` -/
 def P15457980960323348336.Spec : Prop :=
   ∀ n, P15457980960323348336.a n = A370912 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15457980960323348336.correct : P15457980960323348336.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A370912] [A370912.P15457980960323348336.f2, A370912.P15457980960323348336.f1, A370912.P15457980960323348336.a, A370912.P13249200892205574452.a] []
 
 end A370912
 
@@ -3971,21 +3977,6 @@ end A370943.P11782838939821256370
 The programs for A370945, there is no canonical definition to state claims against.
 -/
 
-/-! ## A370945.P15466534885838408559
-
-`A382302(A365381(n)%A128684(n+3))`
--/
-
-namespace A370945.P15466534885838408559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382302 (Int.tmod (A365381 n) (A128684 (n + 3))).toNat
-
-end
-
-end A370945.P15466534885838408559
-
 /-! ## A370945.P15826299279911472993
 
 `A100196(A369596(n)^A059592(2*n+3))`
@@ -5515,6 +5506,10 @@ namespace A370980
 /-- `-xor(n*floor((n-1)/2), -1)` -/
 def P5085905018465735939.Spec : Prop :=
   ∀ n, P5085905018465735939.a n = A370980 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5085905018465735939.correct : P5085905018465735939.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A370980] [A370980.P5085905018465735939.a, A370980.P16362132867796423213.a] []
 
 end A370980
 

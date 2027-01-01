@@ -43,7 +43,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -83,7 +82,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -443,21 +441,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371310.P1255415193405480600
-
-/-! ## A371310.P3460620663669530458
-
-`A130131(A284906(n+1)%A071893(2*(n+1)))`
--/
-
-namespace A371310.P3460620663669530458
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130131 (Int.tmod (A284906 (n + 1)) (A071893 (2 * (n + 1)))).toNat
-
-end
-
-end A371310.P3460620663669530458
 
 /-!
 # A371312: Expansion of e.g.f. Product_{k>=1} 1 / (1 - x^k/k!)^2.
@@ -1443,29 +1426,6 @@ namespace A371355
 /-- `ceil(n/(2+row(n)))` -/
 def P14902837968665773427.Spec : Prop :=
   ∀ n, P14902837968665773427.a n = A371355 (n + 1)
-
-end A371355
-
-/-! ## A371355.P16303953327600393064
-
-`round(sqrt(ceil(n/2)))%35`
--/
-
-namespace A371355.P16303953327600393064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (⌈(n : ℚ) / 2⌉ : ℝ))) 35
-
-end
-
-end A371355.P16303953327600393064
-
-namespace A371355
-
-/-- `round(sqrt(ceil(n/2)))%35` -/
-def P16303953327600393064.Spec : Prop :=
-  ∀ n, P16303953327600393064.a n = A371355 (n + 1)
 
 end A371355
 

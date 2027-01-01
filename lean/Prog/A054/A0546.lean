@@ -213,29 +213,6 @@ def P15475745462010748652.Spec : Prop :=
 
 end A054600
 
-/-! ## A054600.P3626144472500072340
-
-`A054601(n)+A054601(n)%A002714(n)`
--/
-
-namespace A054600.P3626144472500072340
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054601 n + Int.tmod (A054601 n) (A002714 n)
-
-end
-
-end A054600.P3626144472500072340
-
-namespace A054600
-
-/-- `A054601(n)+A054601(n)%A002714(n)` -/
-def P3626144472500072340.Spec : Prop :=
-  ∀ n, P3626144472500072340.a n = A054600 n
-
-end A054600
-
 /-! ## A054600.P11334094543803364850
 
 `A054601(n)+record[A054601(A059905(n))]`
@@ -5398,21 +5375,6 @@ end
 
 end A054632.P7895917468970911317
 
-/-! ## A054632.P12641119600638959687
-
-`A007376(n%(n+1))+a(n-1)` with `a(0)=0`
--/
-
-namespace A054632.P12641119600638959687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A007376 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A054632.P12641119600638959687
-
 /-! ## A054632.P1398379462138967046
 
 `∑[A261333(n)%10]-A261333(n)%10`
@@ -6412,12 +6374,12 @@ end
 
 end A054637.P4763585701922189172
 
-/-! ## A054637.P11926240029346106807
+/-! ## A054637.P15723677420288587355
 
-`∑[abs(a(A003137(n)))]` with `a(0)=0, a(1)=1, a(2)=2`
+`∑[a(A003137(n))]` with `a(0)=0, a(1)=1, a(2)=2`
 -/
 
-namespace A054637.P11926240029346106807
+namespace A054637.P15723677420288587355
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2] fun n f1 =>
@@ -6428,7 +6390,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A054637.P11926240029346106807
+end A054637.P15723677420288587355
 
 /-! ## A054637.P17835608832126510101
 
@@ -6496,42 +6458,6 @@ end
 
 end A054637.P1467620337980076391
 
-/-! ## A054637.P14068645221440533600
-
-`∑[A007089(a(A003137(n)))]` with `a(0)=0, a(1)=1, a(2)=2`
--/
-
-namespace A054637.P14068645221440533600
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2] fun n f1 =>
-  A007089 (f1 (A003137 n).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A054637.P14068645221440533600
-
-/-! ## A054637.P5206740828356766023
-
-`∑[A007376(a(A003137(n)))]` with `a(0)=0, a(1)=1, a(2)=2`
--/
-
-namespace A054637.P5206740828356766023
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2] fun n f1 =>
-  A007376 (f1 (A003137 n).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A054637.P5206740828356766023
-
 /-! ## A054637.P14537631859595485152
 
 `∑[A003137(A000007(n)+n)]-1`
@@ -6549,24 +6475,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A054637.P14537631859595485152
-
-/-! ## A054637.P15311208837877313269
-
-`∑[a(A003137(n))%A000124(n)]` with `a(0)=0, a(1)=1, a(2)=2`
--/
-
-namespace A054637.P15311208837877313269
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2] fun n f1 =>
-  Int.tmod (f1 (A003137 n).toNat) (A000124 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A054637.P15311208837877313269
 
 /-! ## A054637.P8107195392495412425
 

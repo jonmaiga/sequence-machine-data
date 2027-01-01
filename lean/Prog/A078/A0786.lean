@@ -118,6 +118,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -2359,6 +2360,10 @@ namespace A078615
 def P4477161285763870386.Spec : Prop :=
   ∀ n, (P4477161285763870386.a n : ℤ) = A078615 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4477161285763870386.correct : P4477161285763870386.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A078615] [A078615.P4477161285763870386.f1, A078615.P4477161285763870386.a, A078615.P3889666147541299354.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A078615
 
 /-! ## A078615.P7290346735112211399
@@ -2919,29 +2924,6 @@ namespace A078616
 /-- `A274719(n+n)+a(n-1)` -/
 def P12349513762719118946.Spec : Prop :=
   ∀ n, P12349513762719118946.a n = A078616 n
-
-end A078616
-
-/-! ## A078616.P13872331031884544215
-
-`A010815(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A078616.P13872331031884544215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A010815 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A078616.P13872331031884544215
-
-namespace A078616
-
-/-- `A010815(n%(n+1))+a(n-1)` -/
-def P13872331031884544215.Spec : Prop :=
-  ∀ n, P13872331031884544215.a n = A078616 n
 
 end A078616
 
@@ -13892,24 +13874,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A078663.P12845467404937555334
-
-/-! ## A078663.P14720327095039314228
-
-`∑[A110654(A048951(n+1))%A000124(n+5)]`
--/
-
-namespace A078663.P14720327095039314228
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A110654 (A048951 (n + 1)).toNat) (A000124 (n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A078663.P14720327095039314228
 
 /-! ## A078663.P5839255074780033627
 

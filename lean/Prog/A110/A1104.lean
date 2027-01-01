@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -108,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6820,36 +6818,6 @@ end A110469.P8540023396318545412
 The programs for A110470, there is no canonical definition to state claims against.
 -/
 
-/-! ## A110470.P11475952500871261394
-
-`A358992(A208510(n+1)%A352745(2*n+1))`
--/
-
-namespace A110470.P11475952500871261394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358992 (Int.tmod (A208510 (n + 1)) (A352745 (2 * n + 1))).toNat
-
-end
-
-end A110470.P11475952500871261394
-
-/-! ## A110470.P16627829097183417446
-
-`A066853(A055080(n+1)%A399970(n+1))`
--/
-
-namespace A110470.P16627829097183417446
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066853 (Int.tmod (A055080 (n + 1)) (A399970 (n + 1))).toNat
-
-end
-
-end A110470.P16627829097183417446
-
 /-! ## A110470.P18170584912016556033
 
 `A055080(n+1)-A055999(A185284(2*n+3))`
@@ -8968,21 +8936,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A110484.P7348556410423799223
-
-/-! ## A110484.P16944665771531678062
-
-`(A324846(n+3)%A253825(2*(n+1)))²`
--/
-
-namespace A110484.P16944665771531678062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A324846 (n + 3)) (A253825 (2 * (n + 1))) ^ 2
-
-end
-
-end A110484.P16944665771531678062
 
 /-!
 # A110485: n^2 followed by n followed by n^4 followed by n^3.

@@ -7690,3 +7690,9 @@ Proof/A119/A119695.lean	jonmaiga	54817785		2026-12-26	A119695.anchor
 Proof/A220/A220888.lean	jonmaiga	54817785		2026-12-26	A220888.anchor
 Proof/A387/A387939.lean	jonmaiga	54817785		2026-12-26	A387939.anchor
 Refuted/A051/A051191/P17608971715102057403.lean	jonmaiga	54817785	46	2026-12-30	
+Tactics/bitwise_constants.tactic	jonmaiga	54817785	49	2026-12-30	
+Tactics/bitwise_constants_references.tactic	jonmaiga	54817785	49	2026-12-30	
+Tactics/bitwise_constants_window.tactic	jonmaiga	54817785	49	2026-12-30	
+Tactics/bitwise_constants_window_references.tactic	jonmaiga	54817785	49	2026-12-30	
+Proof/A034/A034103.lean	jonmaiga	54817785	54	2026-12-31	A034103.anchor
+Proof/A111/A111857.lean	jonmaiga	54817785	54	2026-12-31	A111857.anchor

@@ -14,7 +14,6 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C038
@@ -56,6 +55,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -912,21 +912,6 @@ end
 
 end A102115.P3316915725183175676
 
-/-! ## A102115.P13440615786686779984
-
-`A321474(A102120(n)%A102135(n+1))`
--/
-
-namespace A102115.P13440615786686779984
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321474 (Int.tmod (A102120 n) (A102135 (n + 1))).toNat
-
-end
-
-end A102115.P13440615786686779984
-
 /-! ## A102115.P975989599618594245
 
 `A004093(5*A102120(n))`
@@ -1116,21 +1101,6 @@ end
 
 end A102119.P6875443804875703276
 
-/-! ## A102119.P4623151756483071731
-
-`A321474(A102116(n)%A000112(n))`
--/
-
-namespace A102119.P4623151756483071731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321474 (Int.tmod (A102116 n) (A000112 n)).toNat
-
-end
-
-end A102119.P4623151756483071731
-
 /-!
 # A102120: Iccanobirt numbers (10 of 15): a(n) = R(a(n-1) + R(a(n-2)) + a(n-3)), where R is the digit reversal function A004086.
 
@@ -1167,21 +1137,6 @@ end
 
 end A102120.P4964970943347779917
 
-/-! ## A102120.P12092730687535813366
-
-`A321474(A102115(n)%A102135(n+1))`
--/
-
-namespace A102120.P12092730687535813366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321474 (Int.tmod (A102115 n) (A102135 (n + 1))).toNat
-
-end
-
-end A102120.P12092730687535813366
-
 /-! ## A102120.P8107531500438703310
 
 `A321474(A102115(A321474(n)))`
@@ -1211,42 +1166,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102120.P1615512299917053219
-
-/-!
-# A102121: Iccanobirt numbers (11 of 15): a(n) = R(a(n-1) + R(a(n-2)) + R(a(n-3))), where R is the digit reversal function A004086.
-
-The programs for A102121, there is no canonical definition to state claims against.
--/
-
-/-! ## A102121.P5508114749035817272
-
-`A004086(A102114(n)%A181784(n))`
--/
-
-namespace A102121.P5508114749035817272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004086 (Int.tmod (A102114 n) (A181784 n)).toNat
-
-end
-
-end A102121.P5508114749035817272
-
-/-! ## A102121.P18254571653746637558
-
-`A004086(A102114(n))%A102140(n+1)`
--/
-
-namespace A102121.P18254571653746637558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004086 (A102114 n).toNat) (A102140 (n + 1))
-
-end
-
-end A102121.P18254571653746637558
 
 /-!
 # A102122: Iccanobirt numbers (12 of 15): a(n) = R(R(a(n-1)) + a(n-2) + a(n-3)), where R is the digit reversal function A004086.
@@ -1325,21 +1244,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102124.P6448289711550824231
-
-/-! ## A102124.P13496202341782522323
-
-`A004086(A102111(n))%A102140(n+2)`
--/
-
-namespace A102124.P13496202341782522323
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004086 (A102111 n).toNat) (A102140 (n + 2))
-
-end
-
-end A102124.P13496202341782522323
 
 /-!
 # A102125: Iccanobirt numbers (15 of 15): a(n) = R(R(a(n-1)) + R(a(n-2)) + R(a(n-3))), where R is the digit reversal function A004086.
@@ -2240,24 +2144,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A102130.P7562533294120615593
-
-/-! ## A102130.P5770160923432004792
-
-`record[A125256(A016813(n+1))%A134160(n)]`
--/
-
-namespace A102130.P5770160923432004792
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A125256 (A016813 (n + 1)).toNat) (A134160 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A102130.P5770160923432004792
 
 /-! ## A102130.P2070833862822954402
 

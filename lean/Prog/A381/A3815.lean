@@ -99,7 +99,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3070,29 +3069,6 @@ def P2894869489861949738.Spec : Prop :=
 
 end A381551
 
-/-! ## A381551.P17924007834059060187
-
-`A078678(n)^(2%A001792(n))`
--/
-
-namespace A381551.P17924007834059060187
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A078678 n : ℚ) ^ (Int.tmod 2 (A001792 n) : ℤ)
-
-end
-
-end A381551.P17924007834059060187
-
-namespace A381551
-
-/-- `A078678(n)^(2%A001792(n))` -/
-def P17924007834059060187.Spec : Prop :=
-  ∀ n, P17924007834059060187.a n = (A381551 n : ℚ)
-
-end A381551
-
 /-! ## A381551.P258698118450085408
 
 `A078678(n)^gcd(2, A173033(n))`
@@ -3776,21 +3752,6 @@ end A381566.P7115066947378174241
 The programs for A381567, there is no canonical definition to state claims against.
 -/
 
-/-! ## A381567.P17107217412663708630
-
-`A128899(A061579(n)%A226897(n+1))`
--/
-
-namespace A381567.P17107217412663708630
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128899 (Int.tmod (A061579 n) (A226897 (n + 1))).toNat
-
-end
-
-end A381567.P17107217412663708630
-
 /-! ## A381567.P11948841434657901076
 
 `A175585(A378238(n))%A175585(n+3)`
@@ -4213,21 +4174,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A381573.P14608720526381143888
-
-/-! ## A381573.P8656584890598541826
-
-`A339350(n)%A265789(n+1)`
--/
-
-namespace A381573.P8656584890598541826
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339350 n) (A265789 (n + 1))
-
-end
-
-end A381573.P8656584890598541826
 
 /-! ## A381573.P13885749139846422818
 

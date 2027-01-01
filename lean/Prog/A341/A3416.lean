@@ -4984,29 +4984,6 @@ def P5000955898910283370.Spec : Prop :=
 
 end A341620
 
-/-! ## A341620.P9544164517518610001
-
-`A341624(n+1)%A000085(n)`
--/
-
-namespace A341620.P9544164517518610001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341624 (n + 1)) (A000085 n)
-
-end
-
-end A341620.P9544164517518610001
-
-namespace A341620
-
-/-- `A341624(n+1)%A000085(n)` -/
-def P9544164517518610001.Spec : Prop :=
-  ∀ n, P9544164517518610001.a n = A341620 (n + 1)
-
-end A341620
-
 /-! ## A341620.P3751377807327620716
 
 `A174341(n)*A341624(n+1)`
@@ -12923,50 +12900,20 @@ end
 
 end A341681.P4161964822663905252
 
-/-! ## A341681.P13969471810357141685
+/-! ## A341681.P10045016841154277255
 
-`A003422(A080579(n+1)-A087156(n+1))%A000244(n)`
+`A003422(A080579(n+1)-(n+1))%A000244(n)`
 -/
 
-namespace A341681.P13969471810357141685
+namespace A341681.P10045016841154277255
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003422 (A080579 (n + 1) - A087156 (n + 1)).toNat) (A000244 n)
+  Int.tmod (A003422 (A080579 (n + 1) - (n + 1 : ℤ)).toNat) (A000244 n)
 
 end
 
-end A341681.P13969471810357141685
-
-/-! ## A341681.P13503194301994030636
-
-`A003422(A000007(n)+A080579(n+1)-(n+1))%A000244(n)`
--/
-
-namespace A341681.P13503194301994030636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003422 (A000007 n + (A080579 (n + 1) - (n + 1 : ℤ))).toNat) (A000244 n)
-
-end
-
-end A341681.P13503194301994030636
-
-/-! ## A341681.P16341050451413416988
-
-`A003422(A080579(n+1)-(n+1)%A000603(n))%A000244(n)`
--/
-
-namespace A341681.P16341050451413416988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003422 (A080579 (n + 1) - Int.tmod (n + 1 : ℤ) (A000603 n)).toNat) (A000244 n)
-
-end
-
-end A341681.P16341050451413416988
+end A341681.P10045016841154277255
 
 /-! ## A341681.P2164702709717898533
 
@@ -13851,27 +13798,6 @@ def P8037171572687551271.Spec : Prop :=
   ∀ n, P8037171572687551271.a n = A341691 n
 
 end A341691
-
-/-!
-# A341692: Lexicographically earliest sequence of distinct terms > 0 such that the n-th digit of the sequence is shared by a(n) and a(n+1).
-
-The programs for A341692, there is no canonical definition to state claims against.
--/
-
-/-! ## A341692.P3961675553220607434
-
-`A323708(A255261(n+1)%A146205(2*(n+1)))`
--/
-
-namespace A341692.P3961675553220607434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323708 (Int.tmod (A255261 (n + 1)) (A146205 (2 * (n + 1)))).toNat
-
-end
-
-end A341692.P3961675553220607434
 
 /-!
 # A341693: Numbers k whose sum of digits divides sigma(k)-k.

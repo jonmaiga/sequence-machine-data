@@ -104,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -1895,21 +1896,6 @@ end A174224.P3870949576020151371
 
 The programs for A174225, there is no canonical definition to state claims against.
 -/
-
-/-! ## A174225.P13647829776539768873
-
-`A122111(A284457(n+1)%A001562(n+1))`
--/
-
-namespace A174225.P13647829776539768873
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122111 (Int.tmod (A284457 (n + 1)) (A001562 (n + 1))).toNat
-
-end
-
-end A174225.P13647829776539768873
 
 /-! ## A174225.P10855781891208875475
 
@@ -3936,6 +3922,10 @@ namespace A174239
 def P675027923603628211.Spec : Prop :=
   ∀ n, P675027923603628211.a n = A174239 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P675027923603628211.correct : P675027923603628211.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A174239] [A174239.P675027923603628211.a, A174239.P4184978328632838699.a] []
+
 end A174239
 
 /-! ## A174239.P14626099273985692503
@@ -3958,6 +3948,10 @@ namespace A174239
 /-- `2-(and(1, n)-a(n-2))` -/
 def P14626099273985692503.Spec : Prop :=
   ∀ n, P14626099273985692503.a n = A174239 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14626099273985692503.correct : P14626099273985692503.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A174239] [A174239.P14626099273985692503.a, A174239.P4184978328632838699.a] []
 
 end A174239
 

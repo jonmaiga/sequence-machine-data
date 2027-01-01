@@ -22,7 +22,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C028
@@ -570,21 +569,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A188211.P9943267876596268287
-
-/-! ## A188211.P3714102416374561542
-
-`A080677(A125077(n+1)%A125067(n))`
--/
-
-namespace A188211.P3714102416374561542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080677 (Int.tmod (A125077 (n + 1)) (A125067 (n + 10))).toNat
-
-end
-
-end A188211.P3714102416374561542
 
 /-!
 # A188212: Number of nondecreasing arrangements of 4 numbers in -(n+2)..(n+2) with sum zero.

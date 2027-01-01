@@ -115,6 +115,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -469,6 +471,10 @@ namespace A014601
 /-- `xor(1, or(1, n)+n)` -/
 def P13529438224090181721.Spec : Prop :=
   ∀ n, (P13529438224090181721.a n : ℤ) = A014601 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13529438224090181721.correct : P13529438224090181721.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A014601] [A014601.P13529438224090181721.a, A014601.P15167012504094999713.a] []
 
 end A014601
 
@@ -6500,6 +6506,10 @@ namespace A014632
 def P4678077820647451965.Spec : Prop :=
   ∀ n, P4678077820647451965.a n = A014632 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4678077820647451965.correct : P4678077820647451965.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A014632] [A014632.P4678077820647451965.a, A014632.P13043909666610888078.a] [A016777, A016777.P9931792138852554157.a]
+
 end A014632
 
 /-! ## A014632.P352985352944538315
@@ -10319,21 +10329,6 @@ end
 
 end A014643.P3863364268321359064
 
-/-! ## A014643.P17977414963139969961
-
-`A008619(A194029(n+1)%A080289(2*(n+1)))`
--/
-
-namespace A014643.P17977414963139969961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A194029 (n + 1)) (A080289 (2 * (n + 1)))).toNat
-
-end
-
-end A014643.P17977414963139969961
-
 /-! ## A014643.P12564564978933506799
 
 `A043563(A068743(n))`
@@ -11880,21 +11875,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014660.P6233813901780064318
-
-/-! ## A014660.P12783920248964163444
-
-`A014786(n)%A322348(n)`
--/
-
-namespace A014660.P12783920248964163444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014786 n) (A322348 n)
-
-end
-
-end A014660.P12783920248964163444
 
 /-!
 # A014661: Numbers that do not divide 2^k + 1 for any k>0.

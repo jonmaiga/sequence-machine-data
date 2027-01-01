@@ -29,7 +29,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -85,7 +85,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
@@ -2627,27 +2627,6 @@ def P4341674785004411464.Spec : Prop :=
   ∀ n, P4341674785004411464.a n = A315860 n
 
 end A315860
-
-/-!
-# A315863: Coordination sequence Gal.6.266.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
-
-The programs for A315863, there is no canonical definition to state claims against.
--/
-
-/-! ## A315863.P4585192457747829238
-
-`A315864(A073295(n)%A018627(n+1))`
--/
-
-namespace A315863.P4585192457747829238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A315864 (Int.tmod (A073295 n) (A018627 (n + 1))).toNat
-
-end
-
-end A315863.P4585192457747829238
 
 /-!
 # A315864: Coordination sequence Gal.6.518.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

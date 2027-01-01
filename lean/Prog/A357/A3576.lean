@@ -31,6 +31,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -1085,36 +1086,6 @@ end A357615.P3276276356728122095
 
 The programs for A357616, there is no canonical definition to state claims against.
 -/
-
-/-! ## A357616.P6760513827303534746
-
-`A004488(A321464(n)%A360104(2*n))`
--/
-
-namespace A357616.P6760513827303534746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004488 (Int.tmod (A321464 n) (A360104 (2 * n))).toNat
-
-end
-
-end A357616.P6760513827303534746
-
-/-! ## A357616.P3767452366924915578
-
-`A321464(A004488(n)%A340096(3*n+4))`
--/
-
-namespace A357616.P3767452366924915578
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321464 (Int.tmod (A004488 n) (A340096 (3 * n + 4))).toNat
-
-end
-
-end A357616.P3767452366924915578
 
 /-! ## A357616.P2241439270503771857
 
@@ -3134,21 +3105,6 @@ end A357637.P2734381692790097708
 The programs for A357638, there is no canonical definition to state claims against.
 -/
 
-/-! ## A357638.P395264528271464031
-
-`A123359(A245825(n)%A321496(n+1))`
--/
-
-namespace A357638.P395264528271464031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123359 (Int.tmod (A245825 n) (A321496 (n + 1))).toNat
-
-end
-
-end A357638.P395264528271464031
-
 /-! ## A357638.P1365330933625304135
 
 `A255270(A061197(n)^A085208(n+1))`
@@ -3409,21 +3365,6 @@ end A357642.P5200071402263775939
 
 The programs for A357645, there is no canonical definition to state claims against.
 -/
-
-/-! ## A357645.P8491380116540892527
-
-`A333766(A111146(n)%A154363(n+1))`
--/
-
-namespace A357645.P8491380116540892527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333766 (Int.tmod (A111146 n) (A154363 (n + 1))).toNat
-
-end
-
-end A357645.P8491380116540892527
 
 /-! ## A357645.P14619797193121560296
 

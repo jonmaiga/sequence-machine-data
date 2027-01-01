@@ -101,10 +101,10 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -7779,21 +7779,6 @@ end
 
 end A132969.P846811515703400131
 
-/-! ## A132969.P14166748239145479227
-
-`gcd(A132970(n)², A132970(n%(n+1)))`
--/
-
-namespace A132969.P14166748239145479227
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A132970 n ^ 2) (A132970 (n % (n + 1)))
-
-end
-
-end A132969.P14166748239145479227
-
 /-! ## A132969.P12439249882075590047
 
 `A053250(n)+2*A053251(n)`
@@ -10691,21 +10676,6 @@ end
 
 end A132986.P16026231876261073664
 
-/-! ## A132986.P14746677546841361704
-
-`A025487(A104557(n)%A254878(n+1))`
--/
-
-namespace A132986.P14746677546841361704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025487 (Int.tmod (A104557 n) (A254878 (n + 1))).toNat
-
-end
-
-end A132986.P14746677546841361704
-
 /-! ## A132986.P12540616018980310718
 
 `gcd(A048854(n), A131717(A025527(n+1)))`
@@ -11441,6 +11411,10 @@ namespace A132998
 def P6096218006337581495.Spec : Prop :=
   ∀ n, P6096218006337581495.a n = A132998 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6096218006337581495.correct : P6096218006337581495.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A132998] [A132998.P6096218006337581495.a, A132998.P18407272093021045904.a] []
+
 end A132998
 
 /-! ## A132998.P5318419703401028429
@@ -11629,33 +11603,6 @@ def P6837177991565587045.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P6837177991565587045.correct : P6837177991565587045.Spec := by
   sequence_tactic Tactics.keepers_merged [A132998] [A132998.P6837177991565587045.f1, A132998.P6837177991565587045.a, A132998.P18407272093021045904.a] []
-
-end A132998
-
-/-! ## A132998.P7280033882817331133
-
-`(n²-(n%(n+1)+1))*n²`
--/
-
-namespace A132998.P7280033882817331133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n ^ 2 : ℤ) - ((n % (n + 1) + 1 : ℕ) : ℤ)) * (n ^ 2 : ℤ)
-
-end
-
-end A132998.P7280033882817331133
-
-namespace A132998
-
-/-- `(n²-(n%(n+1)+1))*n²` -/
-def P7280033882817331133.Spec : Prop :=
-  ∀ n, P7280033882817331133.a n = A132998 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P7280033882817331133.correct : P7280033882817331133.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A132998] [A132998.P7280033882817331133.a, A132998.P18407272093021045904.a] []
 
 end A132998
 

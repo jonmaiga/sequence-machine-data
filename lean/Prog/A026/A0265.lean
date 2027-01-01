@@ -700,27 +700,6 @@ end A026509.P9358337850498215861
 The programs for A026510, there is no canonical definition to state claims against.
 -/
 
-/-! ## A026510.P4105891491110467107
-
-`lt[n%2-a(floor(n/2)), 1]%A114011(3*n+5)` with `a(0)=1, a(1)=0`
--/
-
-namespace A026510.P4105891491110467107
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 0] fun n f1 =>
-  ((n % 2 : ℕ) : ℤ) - f1 ⌊(n : ℚ) / 2⌋.toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n : ℤ) (A114011 (3 * n + 5))
-
-end
-
-end A026510.P4105891491110467107
-
 /-! ## A026510.P17182000702813876332
 
 `∑[A030312(∑[A286796(n)])]`
@@ -2549,36 +2528,6 @@ end A026518
 
 The programs for A026519, there is no canonical definition to state claims against.
 -/
-
-/-! ## A026519.P960663433293347076
-
-`A342010(A247644(n+1)%A171674(2*n+3))`
--/
-
-namespace A026519.P960663433293347076
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342010 (Int.tmod (A247644 (n + 1)) (A171674 (2 * n + 3))).toNat
-
-end
-
-end A026519.P960663433293347076
-
-/-! ## A026519.P12823399490209460112
-
-`A001462(A226048(n)%A117416(n))`
--/
-
-namespace A026519.P12823399490209460112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001462 (Int.tmod (A226048 n) (A117416 n)).toNat
-
-end
-
-end A026519.P12823399490209460112
 
 /-! ## A026519.P17035941175605396098
 
@@ -13495,29 +13444,6 @@ namespace A026598
 /-- `∑[(A026597(n)+A026585(n))/2]` -/
 def P8649419170516320654.Spec : Prop :=
   ∀ n, P8649419170516320654.a n = (A026598 n : ℚ)
-
-end A026598
-
-/-! ## A026598.P1276181981673382053
-
-`a(n-1)+A026596(n)%A001671(n)` with `a(0)=1, a(1)=2`
--/
-
-namespace A026598.P1276181981673382053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) + Int.tmod (A026596 n) (A001671 n)
-
-end
-
-end A026598.P1276181981673382053
-
-namespace A026598
-
-/-- `a(n-1)+A026596(n)%A001671(n)` -/
-def P1276181981673382053.Spec : Prop :=
-  ∀ n, P1276181981673382053.a n = A026598 n
 
 end A026598
 

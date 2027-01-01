@@ -100,7 +100,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1440,21 +1439,6 @@ end A031310.P9242508212805095543
 The programs for A031311, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031311.P15373935876701810639
-
-`A229186(A061601(n+1))%A064262(A003215(n))`
--/
-
-namespace A031311.P15373935876701810639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A229186 (A061601 (n + 1)).toNat) (A064262 (A003215 n).toNat)
-
-end
-
-end A031311.P15373935876701810639
-
 /-! ## A031311.P5515003745312451994
 
 `A359546(A077806(n+1))+A229186(A061601(n+1))`
@@ -1469,21 +1453,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031311.P5515003745312451994
-
-/-! ## A031311.P8070911463923662928
-
-`A229186(A061601(n+1)%A185128(n+1))`
--/
-
-namespace A031311.P8070911463923662928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229186 (Int.tmod (A061601 (n + 1)) (A185128 (n + 1))).toNat
-
-end
-
-end A031311.P8070911463923662928
 
 /-! ## A031311.P15130245289439423574
 

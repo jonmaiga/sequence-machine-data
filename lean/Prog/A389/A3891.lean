@@ -193,29 +193,6 @@ def P13216552013242433342.Spec : Prop :=
 
 end A389101
 
-/-! ## A389101.P11756170466941963969
-
-`gcd(col(n)%(n+8), A080955(n))`
--/
-
-namespace A389101.P11756170466941963969
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd ((SequenceMachineLib.triCol n % (n + 8) : ℕ) : ℤ) (A080955 n)
-
-end
-
-end A389101.P11756170466941963969
-
-namespace A389101
-
-/-- `gcd(col(n)%(n+8), A080955(n))` -/
-def P11756170466941963969.Spec : Prop :=
-  ∀ n, (P11756170466941963969.a n : ℤ) = A389101 n
-
-end A389101
-
 /-! ## A389101.P10317394369042120346
 
 `gcd(A079901(n), A329221(n))`
@@ -5698,36 +5675,6 @@ end
 
 end A389160.P5400813245587523909
 
-/-! ## A389160.P6025785222243752848
-
-`A389166(n+1)%A005567(n)`
--/
-
-namespace A389160.P6025785222243752848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389166 (n + 1)) (A005567 n)
-
-end
-
-end A389160.P6025785222243752848
-
-/-! ## A389160.P16138902327135589238
-
-`A389166(n+1)%A001816(n)`
--/
-
-namespace A389160.P16138902327135589238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389166 (n + 1)) (A001816 n)
-
-end
-
-end A389160.P16138902327135589238
-
 /-! ## A389160.P14025660800818062153
 
 `and(A107955(n), A389166(n+1))`
@@ -5871,21 +5818,6 @@ end
 
 end A389161.P7617706010244463186
 
-/-! ## A389161.P4043204398503639570
-
-`A389165(n+1)%A005567(n)`
--/
-
-namespace A389161.P4043204398503639570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389165 (n + 1)) (A005567 n)
-
-end
-
-end A389161.P4043204398503639570
-
 /-! ## A389161.P15846635983533915914
 
 `and(A107953(n), A389165(n+1))`
@@ -5900,21 +5832,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389161.P15846635983533915914
-
-/-! ## A389161.P16760051417948323783
-
-`A389165(n+1)%A001816(n)`
--/
-
-namespace A389161.P16760051417948323783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389165 (n + 1)) (A001816 n)
-
-end
-
-end A389161.P16760051417948323783
 
 /-! ## A389161.P2589750750862068860
 

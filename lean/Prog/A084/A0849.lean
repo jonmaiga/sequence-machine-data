@@ -72,7 +72,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -102,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1757,33 +1757,6 @@ def P6096359353292700202.Spec : Prop :=
 
 end A084906
 
-/-! ## A084906.P10165447024734157569
-
-`comp[gcd(n, A084904(n))%A003185(n)]`
--/
-
-namespace A084906.P10165447024734157569
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.gcd (n : ℤ) (A084904 n) : ℤ) (A003185 n)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A084906.P10165447024734157569
-
-namespace A084906
-
-/-- `comp[gcd(n, A084904(n))%A003185(n)]` -/
-def P10165447024734157569.Spec : Prop :=
-  ∀ n, (P10165447024734157569.a n : ℤ) = A084906 (n + 1)
-
-end A084906
-
 /-! ## A084906.P2975561870705864584
 
 `comp[A084904(n)*A013973(n+1)+n]`
@@ -2260,32 +2233,6 @@ namespace A084916
 /-- `record[A032742(A084917(n+2))]` -/
 def P12438208442412768642.Spec : Prop :=
   ∀ n, P12438208442412768642.a n = A084916 (n + 1)
-
-end A084916
-
-/-! ## A084916.P12536219621238317004
-
-`record[A135997(A084917(n+1)%A236331(n+1))]`
--/
-
-namespace A084916.P12536219621238317004
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135997 (Int.tmod (A084917 (n + 1)) (A236331 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A084916.P12536219621238317004
-
-namespace A084916
-
-/-- `record[A135997(A084917(n+1)%A236331(n+1))]` -/
-def P12536219621238317004.Spec : Prop :=
-  ∀ n, P12536219621238317004.a n = A084916 (n + 1)
 
 end A084916
 
@@ -8044,6 +7991,10 @@ namespace A084967
 /-- `5*or(1, 3*n+1)` -/
 def P2442606230170934659.Spec : Prop :=
   ∀ n, (P2442606230170934659.a n : ℤ) = A084967 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2442606230170934659.correct : P2442606230170934659.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A084967] [A084967.P2442606230170934659.a, A084967.P10341513270236216654.a] []
 
 end A084967
 

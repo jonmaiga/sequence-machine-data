@@ -107,8 +107,10 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2530,21 +2532,6 @@ end
 
 end A097031.P5493234540157072281
 
-/-! ## A097031.P15918344556077231533
-
-`A000041(A327159(n+1)%A118759(n+2))`
--/
-
-namespace A097031.P15918344556077231533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (Int.tmod (A327159 (n + 1)) (A118759 (n + 2))).toNat
-
-end
-
-end A097031.P15918344556077231533
-
 /-! ## A097031.P6279952170154478490
 
 `gcd(3, gcd(n+1, A073871(A114511(n)+1)))`
@@ -4787,58 +4774,6 @@ namespace A097046
 /-- `∑[A343265(1+n)]` -/
 def P6073495302324679484.Spec : Prop :=
   ∀ n, P6073495302324679484.a n = A097046 (n + 1)
-
-end A097046
-
-/-! ## A097046.P2080798768787669777
-
-`∑[A079051(A000196(n+1)%A117247(n+1))]`
--/
-
-namespace A097046.P2080798768787669777
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079051 (Int.tmod (A000196 (n + 1)) (A117247 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A097046.P2080798768787669777
-
-namespace A097046
-
-/-- `∑[A079051(A000196(n+1)%A117247(n+1))]` -/
-def P2080798768787669777.Spec : Prop :=
-  ∀ n, P2080798768787669777.a n = A097046 (n + 1)
-
-end A097046
-
-/-! ## A097046.P17395564382777607482
-
-`∑[A008578(A000196(n+1))%A365234(2*n+1)]`
--/
-
-namespace A097046.P17395564382777607482
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008578 (A000196 (n + 1)).toNat) (A365234 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A097046.P17395564382777607482
-
-namespace A097046
-
-/-- `∑[A008578(A000196(n+1))%A365234(2*n+1)]` -/
-def P17395564382777607482.Spec : Prop :=
-  ∀ n, P17395564382777607482.a n = A097046 (n + 1)
 
 end A097046
 
@@ -8566,29 +8501,6 @@ namespace A097065
 /-- `comp[3*n]-xor(1, n+1)` -/
 def P11083536886108394502.Spec : Prop :=
   ∀ n, P11083536886108394502.a n = A097065 n
-
-end A097065
-
-/-! ## A097065.P5959747933488338215
-
-`floor(n/2)+(-1)^(n%2)`
--/
-
-namespace A097065.P5959747933488338215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋ + (-1) ^ (n % 2)
-
-end
-
-end A097065.P5959747933488338215
-
-namespace A097065
-
-/-- `floor(n/2)+(-1)^(n%2)` -/
-def P5959747933488338215.Spec : Prop :=
-  ∀ n, P5959747933488338215.a n = A097065 n
 
 end A097065
 
@@ -12831,6 +12743,10 @@ namespace A097075
 def P8419786869961291008.Spec : Prop :=
   ∀ n, P8419786869961291008.a n = A097075 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8419786869961291008.correct : P8419786869961291008.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097075] [A097075.P8419786869961291008.a, A097075.P6915232925121740084.a] []
+
 end A097075
 
 /-! ## A097075.P7058852656930691610
@@ -15022,21 +14938,6 @@ end
 
 end A097085.P3946247936378487559
 
-/-! ## A097085.P3917122913352041080
-
-`a(n-1)+A263897(n)%A263902(n+1)` with `a(0)=1`
--/
-
-namespace A097085.P3917122913352041080
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A263897 n) (A263902 (n + 1))
-
-end
-
-end A097085.P3917122913352041080
-
 /-!
 # A097091: Number of partitions of n such that the least part occurs exactly three times.
 
@@ -15687,58 +15588,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097097.P3058104455581197024
-
-/-!
-# A097098: Triangle read by rows: T(n,k) is the number of peakless Motzkin paths of length n and having a total of k level steps (1,0) to the left of the first (1,1) step and to the right of the last (1,-1) step (i.e., total length of the two tails is k; can be easily expressed in terms of RNA secondary structure terminology).
-
-The programs for A097098, there is no canonical definition to state claims against.
--/
-
-/-! ## A097098.P4074279115746756812
-
-`A180198(A089731(n))%A179423(A089731(n))`
--/
-
-namespace A097098.P4074279115746756812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A180198 (A089731 n).toNat) (A179423 (A089731 n).toNat)
-
-end
-
-end A097098.P4074279115746756812
-
-/-! ## A097098.P6685821881099873738
-
-`A127287(A089731(n)%A141214(n))`
--/
-
-namespace A097098.P6685821881099873738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127287 (Int.tmod (A089731 n) (A141214 n)).toNat
-
-end
-
-end A097098.P6685821881099873738
-
-/-! ## A097098.P1419008394816733270
-
-`A233279(A089731(n))%p?[A094670(n)]`
--/
-
-namespace A097098.P1419008394816733270
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094670 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A233279 (A089731 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A097098.P1419008394816733270
 

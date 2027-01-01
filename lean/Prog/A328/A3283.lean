@@ -1204,21 +1204,6 @@ end
 
 end A328308.P2969266885947983101
 
-/-! ## A328308.P14643758484087618541
-
-`3%(A341999(n%(n+1))+2)`
--/
-
-namespace A328308.P14643758484087618541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod 3 (A341999 (n % (n + 1)) + 2)
-
-end
-
-end A328308.P14643758484087618541
-
 /-! ## A328308.P17341691847037715084
 
 `xor(1, A341999(A003415(n)))`
@@ -1930,27 +1915,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328312.P17910012230077798595
-
-/-!
-# A328314: Lexicographically earliest infinite sequence such that a(i) = a(j) => A025586(i) = A025586(j) for all i, j.
-
-The programs for A328314, there is no canonical definition to state claims against.
--/
-
-/-! ## A328314.P1734567706699195513
-
-`A308937(A053585(n+1)%A265947(3*(n+1)))`
--/
-
-namespace A328314.P1734567706699195513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A308937 (Int.tmod (A053585 (n + 1)) (A265947 (3 * (n + 1)))).toNat
-
-end
-
-end A328314.P1734567706699195513
 
 /-!
 # A328316: Iterates of A276086 starting from 0.
@@ -3033,51 +2997,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A328325.P3109435092610940705
-
-/-! ## A328325.P13503120986348574611
-
-`A328301(n%A064985(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A328325.P13503120986348574611
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A328301 (Int.tmod (n : ℤ) (A064985 n)).toNat + a (n - 1)
-
-end
-
-end A328325.P13503120986348574611
-
-/-! ## A328325.P15761810902137055779
-
-`A328301(n)+a(n-1)%A117930(n)` with `a(0)=1`
--/
-
-namespace A328325.P15761810902137055779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A328301 n + Int.tmod (a (n - 1)) (A117930 n)
-
-end
-
-end A328325.P15761810902137055779
-
-/-! ## A328325.P17705753596776185591
-
-`a(n-1)+A328301(n)%A064986(n+1)` with `a(0)=1`
--/
-
-namespace A328325.P17705753596776185591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A328301 n) (A064986 (n + 1))
-
-end
-
-end A328325.P17705753596776185591
 
 /-! ## A328325.P7507019769788578132
 
@@ -7789,21 +7708,6 @@ end A328369.P6192002983455298733
 
 The programs for A328370, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328370.P5166813887441238721
-
-`A005276(A146941(n+1))%A061395(2*A126721(n+1))`
--/
-
-namespace A328370.P5166813887441238721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005276 (A146941 (n + 1)).toNat) (A061395 (2 * A126721 (n + 1)).toNat)
-
-end
-
-end A328370.P5166813887441238721
 
 /-! ## A328370.P15804243002580517745
 

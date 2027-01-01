@@ -1692,21 +1692,6 @@ end
 
 end A112213.P11542446824142826454
 
-/-! ## A112213.P9649997311368715581
-
-`sqrt(A112184(n)*A112184(n%(n+1)))`
--/
-
-namespace A112213.P9649997311368715581
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A112184 n * A112184 (n % (n + 1)) : ℝ)
-
-end
-
-end A112213.P9649997311368715581
-
 /-! ## A112213.P2813371582567155251
 
 `∑{d}[A112184(n), A000010(#)]`
@@ -6080,6 +6065,21 @@ end
 
 end A112265.P8802041819859672512
 
+/-! ## A112265.P8151937871071069790
+
+`a(n-1)+A112264(n+1)` with `a(0)=0`
+-/
+
+namespace A112265.P8151937871071069790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  a (n - 1) + A112264 (n + 1)
+
+end
+
+end A112265.P8151937871071069790
+
 /-! ## A112265.P13592743842861876878
 
 `A112264(n+1)+a(A023443(n))` with `a(0)=0`
@@ -6094,36 +6094,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A112265.P13592743842861876878
-
-/-! ## A112265.P17223763447707306309
-
-`a(n-1)+A112264(n+1)+A000038(n)` with `a(0)=0`
--/
-
-namespace A112265.P17223763447707306309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + (A112264 (n + 1) + A000038 n)
-
-end
-
-end A112265.P17223763447707306309
-
-/-! ## A112265.P15041349568916239372
-
-`a(n-1)+A112264(n+1)%A312507(n)` with `a(0)=0`
--/
-
-namespace A112265.P15041349568916239372
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A112264 (n + 1)) (A312507 n)
-
-end
-
-end A112265.P15041349568916239372
 
 /-! ## A112265.P10136468297582099411
 

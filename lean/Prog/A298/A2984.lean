@@ -84,7 +84,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -999,6 +998,32 @@ def P17515130261727761892.Spec : Prop :=
 
 end A298414
 
+/-! ## A298414.P6861902535359848038
+
+`ceil(∑[A171238(n+1)]/8)`
+-/
+
+namespace A298414.P6861902535359848038
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171238 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 8⌉
+
+end
+
+end A298414.P6861902535359848038
+
+namespace A298414
+
+/-- `ceil(∑[A171238(n+1)]/8)` -/
+def P6861902535359848038.Spec : Prop :=
+  ∀ n, P6861902535359848038.a n = A298414 n
+
+end A298414
+
 /-! ## A298414.P11640123165458364133
 
 `round(A173283(round(acot(n)+n))/4)/2`
@@ -1088,58 +1113,6 @@ namespace A298414
 /-- `round(1/A003946(n)+A173283(n)/8)` -/
 def P17448133786612597067.Spec : Prop :=
   ∀ n, P17448133786612597067.a n = A298414 n
-
-end A298414
-
-/-! ## A298414.P12129694038031993528
-
-`ceil(∑[A171238(n+1)]%A252952(n+1)/8)`
--/
-
-namespace A298414.P12129694038031993528
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171238 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A252952 (n + 1)) : ℚ) / 8⌉
-
-end
-
-end A298414.P12129694038031993528
-
-namespace A298414
-
-/-- `ceil(∑[A171238(n+1)]%A252952(n+1)/8)` -/
-def P12129694038031993528.Spec : Prop :=
-  ∀ n, P12129694038031993528.a n = A298414 n
-
-end A298414
-
-/-! ## A298414.P15692682839047332863
-
-`ceil(∑[A171238(n+1)%A198277(n)]/8)`
--/
-
-namespace A298414.P15692682839047332863
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A171238 (n + 1)) (A198277 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 8⌉
-
-end
-
-end A298414.P15692682839047332863
-
-namespace A298414
-
-/-- `ceil(∑[A171238(n+1)%A198277(n)]/8)` -/
-def P15692682839047332863.Spec : Prop :=
-  ∀ n, P15692682839047332863.a n = A298414 n
 
 end A298414
 
@@ -1658,21 +1631,6 @@ end
 
 end A298422.P17842705001226369389
 
-/-! ## A298422.P11342565947165586575
-
-`A008728(A018783(n)%A228150(n+1))`
--/
-
-namespace A298422.P11342565947165586575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008728 (Int.tmod (A018783 n) (A228150 (n + 1))).toNat
-
-end
-
-end A298422.P11342565947165586575
-
 /-! ## A298422.P6297995735128672796
 
 `A106466(A010894(3*n+4))+A018783(n)`
@@ -1687,21 +1645,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298422.P6297995735128672796
-
-/-! ## A298422.P12619020150248503066
-
-`A061383(A328673(n)%A242964(3*(n+1)))`
--/
-
-namespace A298422.P12619020150248503066
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061383 (Int.tmod (A328673 n) (A242964 (3 * (n + 1)))).toNat
-
-end
-
-end A298422.P12619020150248503066
 
 /-!
 # A298423: Number of integer partitions of n such that the predecessor of each part is divisible by the number of parts.
@@ -2126,24 +2069,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298434.P16980655894603170074
-
-/-! ## A298434.P14007665117076035486
-
-`∑[A303168(n)%A019593(n)]`
--/
-
-namespace A298434.P14007665117076035486
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303168 n) (A019593 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A298434.P14007665117076035486
 
 /-! ## A298434.P5111624124751976700
 
@@ -5697,21 +5622,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298486.P5665855507873347789
-
-/-! ## A298486.P11711204164520466327
-
-`A374448(n)%A062335(A216765(n+1))`
--/
-
-namespace A298486.P11711204164520466327
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374448 n) (A062335 (A216765 (n + 1)).toNat)
-
-end
-
-end A298486.P11711204164520466327
 
 /-! ## A298486.P12755425422393305441
 

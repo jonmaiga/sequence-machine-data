@@ -8456,21 +8456,6 @@ end
 
 end A153341.P11109981741149525333
 
-/-! ## A153341.P11827958618102660161
-
-`A071542(A121574(n))%A000040(A048573(n))`
--/
-
-namespace A153341.P11827958618102660161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A071542 (A121574 n).toNat) (A000040 (A048573 n).toNat)
-
-end
-
-end A153341.P11827958618102660161
-
 /-!
 # A153342: Binomial transform of triangle A046854 (shifted).
 

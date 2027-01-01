@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8977,32 +8978,6 @@ def P4312571609142303043.Spec : Prop :=
 
 end A026343
 
-/-! ## A026343.P13418134233622848120
-
-`A004523(A026344(n+1)%(∑[n+4]+3))`
--/
-
-namespace A026343.P13418134233622848120
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004523 (Int.tmod (A026344 (n + 1)) ((∑ j ∈ Finset.range (n + 1), f1 j + 3 : ℕ) : ℤ)).toNat
-
-end
-
-end A026343.P13418134233622848120
-
-namespace A026343
-
-/-- `A004523(A026344(n+1)%(∑[n+4]+3))` -/
-def P13418134233622848120.Spec : Prop :=
-  ∀ n, P13418134233622848120.a n = A026343 (n + 1)
-
-end A026343
-
 /-! ## A026343.P17458658610534911679
 
 `A274616(A026344(n+1)-A000007(n))`
@@ -10218,6 +10193,10 @@ namespace A026351
 def P5002542223222095557.Spec : Prop :=
   ∀ n, P5002542223222095557.a n = A026351 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5002542223222095557.correct : P5002542223222095557.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A026351] [A026351.P5002542223222095557.a, A026351.P16838321733923579855.a] []
+
 end A026351
 
 /-! ## A026351.P14346421754492164118
@@ -11079,32 +11058,6 @@ namespace A026353
 /-- `∑[A019444(n+1)%(n+1)²+n]` -/
 def P1109523299128014881.Spec : Prop :=
   ∀ n, P1109523299128014881.a n = A026353 (n + 2)
-
-end A026353
-
-/-! ## A026353.P11854560068419130462
-
-`(∑[n]+(n+1)*ceil((n+1)/ϕ-and(1, 2*n+1))+n)%A298039(n)`
--/
-
-namespace A026353.P11854560068419130462
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) + (n + 1 : ℤ) * ⌈(n + 1 : ℝ) / Real.goldenRatio - (Nat.land 1 (2 * n + 1) : ℝ)⌉ + (n : ℤ)) (A298039 n)
-
-end
-
-end A026353.P11854560068419130462
-
-namespace A026353
-
-/-- `(∑[n]+(n+1)*ceil((n+1)/ϕ-and(1, 2*n+1))+n)%A298039(n)` -/
-def P11854560068419130462.Spec : Prop :=
-  ∀ n, P11854560068419130462.a n = A026353 (n + 2)
 
 end A026353
 
@@ -16529,29 +16482,6 @@ namespace A026374
 /-- `A319951(A144463(n)+A001263(n+1))` -/
 def P10177290035135978988.Spec : Prop :=
   ∀ n, P10177290035135978988.a n = A026374 n
-
-end A026374
-
-/-! ## A026374.P11468471637135508694
-
-`A045681(A013580(n)%A072396(2*(n+1)))`
--/
-
-namespace A026374.P11468471637135508694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045681 (Int.tmod (A013580 n) (A072396 (2 * (n + 1)))).toNat
-
-end
-
-end A026374.P11468471637135508694
-
-namespace A026374
-
-/-- `A045681(A013580(n)%A072396(2*(n+1)))` -/
-def P11468471637135508694.Spec : Prop :=
-  ∀ n, P11468471637135508694.a n = A026374 n
 
 end A026374
 

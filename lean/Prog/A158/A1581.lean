@@ -84,6 +84,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -7696,6 +7697,10 @@ namespace A158187
 def P6646508660574705891.Spec : Prop :=
   ∀ n, (P6646508660574705891.a n : ℤ) = A158187 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6646508660574705891.correct : P6646508660574705891.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A158187] [A158187.P6646508660574705891.a, A158187.P2080251887677523797.a] []
+
 end A158187
 
 /-! ## A158187.P1026096701402745253
@@ -7718,6 +7723,10 @@ namespace A158187
 /-- `xor(1, 10*n²)` -/
 def P1026096701402745253.Spec : Prop :=
   ∀ n, (P1026096701402745253.a n : ℤ) = A158187 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1026096701402745253.correct : P1026096701402745253.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A158187] [A158187.P1026096701402745253.a, A158187.P2080251887677523797.a] []
 
 end A158187
 
@@ -7802,6 +7811,10 @@ namespace A158187
 def P7492007405627352277.Spec : Prop :=
   ∀ n, P7492007405627352277.a n = A158187 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7492007405627352277.correct : P7492007405627352277.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A158187] [A158187.P7492007405627352277.a, A158187.P2080251887677523797.a] []
+
 end A158187
 
 /-! ## A158187.P14529883691945017646
@@ -7825,6 +7838,10 @@ namespace A158187
 def P14529883691945017646.Spec : Prop :=
   ∀ n, P14529883691945017646.a n = A158187 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14529883691945017646.correct : P14529883691945017646.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A158187] [A158187.P14529883691945017646.a, A158187.P2080251887677523797.a] []
+
 end A158187
 
 /-! ## A158187.P17229033979649729371
@@ -7847,6 +7864,10 @@ namespace A158187
 /-- `and(n*10*n+1, -1)` -/
 def P17229033979649729371.Spec : Prop :=
   ∀ n, P17229033979649729371.a n = A158187 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17229033979649729371.correct : P17229033979649729371.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A158187] [A158187.P17229033979649729371.a, A158187.P2080251887677523797.a] []
 
 end A158187
 

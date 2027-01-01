@@ -1339,31 +1339,6 @@ end
 
 end A391725.P6047141912685924013
 
-/-! ## A391725.P5374602752640827337
-
-`(∑[2*n]%(comp[∑[n]]+1)+1)%A097233(n+1)`
--/
-
-namespace A391725.P5374602752640827337
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (((∑ j ∈ Finset.range (n + 1), f1 j) % (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n + 1) + 1 : ℕ) : ℤ) (A097233 (n + 1))
-
-end
-
-end A391725.P5374602752640827337
-
 /-! ## A391725.P10474798123007413039
 
 `A123864(A025617(n+1))`
@@ -5880,21 +5855,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A391798.P14613048857450230489
-
-/-! ## A391798.P16736828870025533351
-
-`A061395(A391801(n+1)%A177065(n))`
--/
-
-namespace A391798.P16736828870025533351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A391801 (n + 1)) (A177065 n)).toNat
-
-end
-
-end A391798.P16736828870025533351
 
 /-! ## A391798.P1437016659382073144
 

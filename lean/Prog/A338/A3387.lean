@@ -6551,21 +6551,6 @@ end A338778.P13736473922137975093
 The programs for A338780, there is no canonical definition to state claims against.
 -/
 
-/-! ## A338780.P10151613354049303639
-
-`A131360(A291769(n)%A131348(n+1))`
--/
-
-namespace A338780.P10151613354049303639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131360 (Int.tmod (A291769 n) (A131348 (n + 1))).toNat
-
-end
-
-end A338780.P10151613354049303639
-
 /-! ## A338780.P4995240374571431650
 
 `and(A004526(n), A074149(A111500(n)))`
@@ -6887,21 +6872,6 @@ end
 
 end A338785.P1605867620647514151
 
-/-! ## A338785.P18360402837208764200
-
-`A061395(A059800(n+1)%A131993(n+1))`
--/
-
-namespace A338785.P18360402837208764200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A059800 (n + 1)) (A131993 (n + 1))).toNat
-
-end
-
-end A338785.P18360402837208764200
-
 /-! ## A338785.P7851247993173836507
 
 `A061395(2*A059800(n+1))`
@@ -6916,21 +6886,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338785.P7851247993173836507
-
-/-! ## A338785.P8333817801343782717
-
-`A003963(A059800(n+1)%A001539(n))`
--/
-
-namespace A338785.P8333817801343782717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003963 (Int.tmod (A059800 (n + 1)) (A001539 n)).toNat
-
-end
-
-end A338785.P8333817801343782717
 
 /-! ## A338785.P11816381662513052403
 

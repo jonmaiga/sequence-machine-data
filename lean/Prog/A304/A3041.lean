@@ -3165,21 +3165,6 @@ end
 
 end A304133.P14334453976900870004
 
-/-! ## A304133.P4016681339519373044
-
-`A072088(A303682(n+1)%A270613(2*n+3))`
--/
-
-namespace A304133.P4016681339519373044
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072088 (Int.tmod (A303682 (n + 1)) (A270613 (2 * n + 3))).toNat
-
-end
-
-end A304133.P4016681339519373044
-
 /-!
 # A304134: Number of partitions of 5n into exactly n parts.
 
@@ -4015,21 +4000,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A304156.P8649103938911538902
-
-/-! ## A304156.P2978845241461243714
-
-`A305509(n+1)%A000024(n)`
--/
-
-namespace A304156.P2978845241461243714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A305509 (n + 1)) (A000024 n)
-
-end
-
-end A304156.P2978845241461243714
 
 /-! ## A304156.P8532544365549581817
 
@@ -7819,24 +7789,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A304173.P17737810142310082591
-
-/-! ## A304173.P1267465952859839635
-
-`Δ[A025265(n+2)%A123457(n+1)]`
--/
-
-namespace A304173.P1267465952859839635
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025265 (n + 2)) (A123457 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A304173.P1267465952859839635
 
 /-!
 # A304175: Number of leaf-balanced rooted plane trees with n nodes.

@@ -37,6 +37,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -46,7 +47,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C011
@@ -94,6 +94,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -693,36 +694,6 @@ end A058715.P6476931825642678389
 
 The programs for A058716, there is no canonical definition to state claims against.
 -/
-
-/-! ## A058716.P1667147005754931711
-
-`abs(A119328(n)%A130581(n+4))`
--/
-
-namespace A058716.P1667147005754931711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A119328 n) (A130581 (n + 4))|
-
-end
-
-end A058716.P1667147005754931711
-
-/-! ## A058716.P7869061302006850651
-
-`ceil(A122542(n)%A360129(2*n+3)/2)`
--/
-
-namespace A058716.P7869061302006850651
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A122542 n) (A360129 (2 * n + 3)) : ℚ) / 2⌉
-
-end
-
-end A058716.P7869061302006850651
 
 /-! ## A058716.P3842625686915746097
 
@@ -3886,6 +3857,10 @@ namespace A058764
 def P17478503347616838239.Spec : Prop :=
   ∀ n, P17478503347616838239.a n = A058764 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P17478503347616838239.correct : P17478503347616838239.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A058764] [A058764.P17478503347616838239.a, A058764.P7242570610008364563.a] [A055010, A055010.P5809687151668349460.a]
+
 end A058764
 
 /-! ## A058764.P1034210146176825682
@@ -3909,6 +3884,10 @@ namespace A058764
 def P1034210146176825682.Spec : Prop :=
   ∀ n, P1034210146176825682.a n = A058764 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P1034210146176825682.correct : P1034210146176825682.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A058764] [A058764.P1034210146176825682.a, A058764.P7242570610008364563.a] [A083329, A083329.P4694049377414067129.a]
+
 end A058764
 
 /-! ## A058764.P6214872153530932765
@@ -3931,6 +3910,10 @@ namespace A058764
 /-- `or(1, A369491(n))+1` -/
 def P6214872153530932765.Spec : Prop :=
   ∀ n, P6214872153530932765.a n = A058764 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P6214872153530932765.correct : P6214872153530932765.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A058764] [A058764.P6214872153530932765.a, A058764.P7242570610008364563.a] [A369491, A369491.P5983696684221611342.a]
 
 end A058764
 
@@ -3980,6 +3963,10 @@ namespace A058764
 /-- `or(1, A103204(n+1))-1` -/
 def P6364926730730320772.Spec : Prop :=
   ∀ n, P6364926730730320772.a n = A058764 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P6364926730730320772.correct : P6364926730730320772.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A058764] [A058764.P6364926730730320772.a, A058764.P7242570610008364563.a] [A103204, A103204.P2797031779180736580.a]
 
 end A058764
 
@@ -4233,21 +4220,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058767.P6837865916284135679
-
-/-! ## A058767.P7020352158344109237
-
-`(A119529(n+1)-2)%A036290(n+1)+A119529(n+1)-2`
--/
-
-namespace A058767.P7020352158344109237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119529 (n + 1) - 2) (A036290 (n + 1)) + (A119529 (n + 1) - 2)
-
-end
-
-end A058767.P7020352158344109237
 
 /-!
 # A058768: McKay-Thompson series of class 94A for the Monster group.

@@ -6118,21 +6118,6 @@ end
 
 end A392477.P5327514529567556836
 
-/-! ## A392477.P12693085878279109540
-
-`A308106(gcd((n+1)^3+n+1, n%10))`
--/
-
-namespace A392477.P12693085878279109540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A308106 (Nat.gcd ((n + 1) ^ 3 + (n + 1)) (n % 10))
-
-end
-
-end A392477.P12693085878279109540
-
 /-!
 # A392478: Number of dominating sets in the n-necklace graph.
 

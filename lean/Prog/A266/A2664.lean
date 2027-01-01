@@ -92,6 +92,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_norm_num
@@ -2630,21 +2632,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A266417.P12651297049806107341
-
-/-! ## A266417.P9893107541291707859
-
-`A246377(A266637(n+1)%A128933(n+1))`
--/
-
-namespace A266417.P9893107541291707859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246377 (Int.tmod (A266637 (n + 1)) (A128933 (n + 1))).toNat
-
-end
-
-end A266417.P9893107541291707859
 
 /-!
 # A266418: Permutation of natural numbers: a(1) = 1, a(2n) = A266410(a(n)), a(2n+1) = A266409(1+a(n)).
@@ -6116,6 +6103,10 @@ namespace A266438
 def P12867588176269053185.Spec : Prop :=
   ∀ n, (P12867588176269053185.a n : ℤ) = A266438 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12867588176269053185.correct : P12867588176269053185.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A266438] [A266438.P12867588176269053185.a, A266438.P10317711949747375305.a] []
+
 end A266438
 
 /-! ## A266438.P3462137356794276158
@@ -7061,6 +7052,10 @@ namespace A266440
 /-- `C(2+and(n, -2), 2)-1` -/
 def P13711383578619728475.Spec : Prop :=
   ∀ n, P13711383578619728475.a n = A266440 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13711383578619728475.correct : P13711383578619728475.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A266440] [A266440.P13711383578619728475.a, A266440.P13366969977509410069.a] []
 
 end A266440
 
@@ -10221,6 +10216,10 @@ namespace A266464
 def P10715378264900477417.Spec : Prop :=
   ∀ n, P10715378264900477417.a n = A266464 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10715378264900477417.correct : P10715378264900477417.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A266464] [A266464.P10715378264900477417.f1, A266464.P10715378264900477417.a, A266464.P11971142333207034678.a] []
+
 end A266464
 
 /-! ## A266464.P15777722923256123717
@@ -10738,21 +10737,6 @@ end A266469.P13406019240754253520
 
 The programs for A266470, there is no canonical definition to state claims against.
 -/
-
-/-! ## A266470.P15696324211708927991
-
-`A005524(A074909(n)%A377287(3*n+1))`
--/
-
-namespace A266470.P15696324211708927991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005524 (Int.tmod (A074909 n) (A377287 (3 * n + 1))).toNat
-
-end
-
-end A266470.P15696324211708927991
 
 /-! ## A266470.P9770046448732240677
 

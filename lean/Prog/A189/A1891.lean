@@ -4896,6 +4896,27 @@ end
 
 end A189143.P4211015268948742559
 
+/-! ## A189143.P5569011618230744424
+
+`eq[1, A189141(n+1)]+1`
+-/
+
+namespace A189143.P5569011618230744424
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189141 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
+
+end
+
+end A189143.P5569011618230744424
+
 /-! ## A189143.P1872128437613302055
 
 `comp[A189142(1+n)-1]+1`
@@ -4914,108 +4935,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A189143.P1872128437613302055
-
-/-! ## A189143.P3316513357328406916
-
-`eq[1, A189141(abs(2-n)+2)]`
--/
-
-namespace A189143.P3316513357328406916
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189141 (|2 - (n : ℤ)| + 2).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A189143.P3316513357328406916
-
-/-! ## A189143.P10864450340214045699
-
-`record[(n+1)*A189141(n+1)]`
--/
-
-namespace A189143.P10864450340214045699
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A189141 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A189143.P10864450340214045699
-
-/-! ## A189143.P3203150610312735732
-
-`eq[1, A189141(n%(n+1)+1)]+1`
--/
-
-namespace A189143.P3203150610312735732
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189141 (n % (n + 1) + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A189143.P3203150610312735732
-
-/-! ## A189143.P11284734900666792640
-
-`eq[1, A189141(round(acot(n)+n)+1)]+1`
--/
-
-namespace A189143.P11284734900666792640
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189141 (SequenceMachineLib.roundAway (SequenceMachineLib.acot (n : ℝ) + (n : ℝ)) + 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A189143.P11284734900666792640
-
-/-! ## A189143.P8397000098929818040
-
-`eq[1, A189141(round(sqrt(n²+1))+1)]+1`
--/
-
-namespace A189143.P8397000098929818040
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189141 (SequenceMachineLib.roundAway (Real.sqrt (n ^ 2 + 1 : ℝ)) + 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A189143.P8397000098929818040
 
 /-! ## A189143.P14496190506409727841
 

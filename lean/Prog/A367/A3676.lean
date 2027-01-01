@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -630,21 +629,6 @@ end A367613.P15324022634352420626
 The programs for A367614, there is no canonical definition to state claims against.
 -/
 
-/-! ## A367614.P748186383643037352
-
-`A367616(n+1)%A230694(n+1)`
--/
-
-namespace A367614.P748186383643037352
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367616 (n + 1)) (A230694 (n + 1))
-
-end
-
-end A367614.P748186383643037352
-
 /-! ## A367614.P14612472086635563367
 
 `A367616(n+1)*A367622(A299277(n))`
@@ -674,21 +658,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A367614.P16486674226218786090
-
-/-! ## A367614.P12419870361278719445
-
-`A367616(n+1)%A106605(A102541(n))`
--/
-
-namespace A367614.P12419870361278719445
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367616 (n + 1)) (A106605 (A102541 n).toNat)
-
-end
-
-end A367614.P12419870361278719445
 
 /-! ## A367614.P3218729057631871328
 
@@ -1085,36 +1054,6 @@ end A367615
 
 The programs for A367617, there is no canonical definition to state claims against.
 -/
-
-/-! ## A367617.P14420303277609626506
-
-`A367366(n+1)%A230694(n+1)`
--/
-
-namespace A367617.P14420303277609626506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367366 (n + 1)) (A230694 (n + 1))
-
-end
-
-end A367617.P14420303277609626506
-
-/-! ## A367617.P10681017865198320314
-
-`A367366(n+1)%A106605(A102541(n))`
--/
-
-namespace A367617.P10681017865198320314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367366 (n + 1)) (A106605 (A102541 n).toNat)
-
-end
-
-end A367617.P10681017865198320314
 
 /-! ## A367617.P15117517530663469227
 
@@ -5235,24 +5174,6 @@ end A367691.P9862584978071674979
 
 The programs for A367692, there is no canonical definition to state claims against.
 -/
-
-/-! ## A367692.P8773238111733686582
-
-`∑[A399166(n)%A056054(n+1)]`
--/
-
-namespace A367692.P8773238111733686582
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399166 n) (A056054 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A367692.P8773238111733686582
 
 /-! ## A367692.P4318941083746142226
 

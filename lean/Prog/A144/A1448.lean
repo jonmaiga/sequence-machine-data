@@ -48,7 +48,6 @@ import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -90,6 +89,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -4195,21 +4195,6 @@ end
 
 end A144862.P10346890326277451178
 
-/-! ## A144862.P3228239627273951304
-
-`A059172(A089038(n+3)%A057864(n+4))`
--/
-
-namespace A144862.P3228239627273951304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059172 (Int.tmod (A089038 (n + 3)) (A057864 (n + 4))).toNat
-
-end
-
-end A144862.P3228239627273951304
-
 /-! ## A144862.P3636103409274183261
 
 `∩[A059172(n+1), A328189(A004709(n+3))]`
@@ -4520,6 +4505,10 @@ namespace A144864
 def P3183454887000124358.Spec : Prop :=
   ∀ n, (P3183454887000124358.a n : ℤ) = A144864 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3183454887000124358.correct : P3183454887000124358.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A144864] [A144864.P3183454887000124358.a, A144864.P17008004331978144058.a] []
+
 end A144864
 
 /-! ## A144864.P52741619855746178
@@ -4542,6 +4531,10 @@ namespace A144864
 /-- `xor(5, 16*a(n-1))` -/
 def P52741619855746178.Spec : Prop :=
   ∀ n, (P52741619855746178.a n : ℤ) = A144864 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P52741619855746178.correct : P52741619855746178.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A144864] [A144864.P52741619855746178.a, A144864.P17008004331978144058.a] []
 
 end A144864
 

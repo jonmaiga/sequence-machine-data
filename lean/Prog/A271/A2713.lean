@@ -95,6 +95,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -444,21 +445,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271303.P15682116488101231514
-
-/-! ## A271303.P2422548214314050165
-
-`A271301(n%A014616(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271303.P2422548214314050165
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271301 (Int.tmod (n : ℤ) (A014616 n)).toNat + a (n - 1)
-
-end
-
-end A271303.P2422548214314050165
 
 /-! ## A271303.P5126871235963957052
 
@@ -956,21 +942,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271307.P7264683652086688783
-
-/-! ## A271307.P11337689573946584936
-
-`A271305(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271307.P11337689573946584936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271305 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A271307.P11337689573946584936
 
 /-!
 # A271308: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 353", based on the 5-celled von Neumann neighborhood.
@@ -2237,7 +2208,7 @@ end A271322
 /-!
 # A271324: a(n) = n + floor(n/4) + (n mod 4).
 
-The programs for A271324, the canonical program `A271324.P6633347137656778715` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271324 has offset 0).
+The programs for A271324, the canonical program `A271324.P6633347137656778715` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271324 has offset 0).
 
 The definition of A271324 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+floor(n/4)+n%4` (program `A271324.P6633347137656778715`, by `A271324.P6633347137656778715.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2246,7 +2217,7 @@ The definition of A271324 is `verified`: the Lean definition is proven equivalen
 
 `n+floor(n/4)+n%4`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271324
@@ -11603,24 +11574,6 @@ end
 
 end A271397.P9891814314850961287
 
-/-! ## A271397.P12282022123224562671
-
-`1-(A271408(n)-∑[A271408(n)])%A062938(n)`
--/
-
-namespace A271397.P12282022123224562671
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A271408 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - Int.tmod (A271408 n - ∑ j ∈ Finset.range (n + 1), f1 j) (A062938 n)
-
-end
-
-end A271397.P12282022123224562671
-
 /-! ## A271397.P7545471951876823779
 
 `A005408(n)-n-(A271408(n)-∑[A271408(n)]+n)`
@@ -11785,21 +11738,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271399.P12421242459703193832
-
-/-! ## A271399.P6183297663767089063
-
-`a(n-1)+A271397(n)%A075730(n+1)` with `a(0)=1`
--/
-
-namespace A271399.P6183297663767089063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271397 n) (A075730 (n + 1))
-
-end
-
-end A271399.P6183297663767089063
 
 /-! ## A271399.P15967620598140224818
 

@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -287,6 +288,10 @@ namespace A093500
 /-- `5*∑[2*n+1-xor(n, -1)]+1` -/
 def P5168170410974042274.Spec : Prop :=
   ∀ n, P5168170410974042274.a n = A093500 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5168170410974042274.correct : P5168170410974042274.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A093500] [A093500.P5168170410974042274.f1, A093500.P5168170410974042274.a, A093500.P2482358223903963986.a] []
 
 end A093500
 
@@ -1452,27 +1457,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093507.P13154999329328481847
-
-/-!
-# A093508: Semiperimeter of primitive Pythagorean triangles sorted on hypotenuse A020882(n).
-
-The programs for A093508, there is no canonical definition to state claims against.
--/
-
-/-! ## A093508.P17518826346964224523
-
-`A001281(A093507(n+1)%A152294(n+1))`
--/
-
-namespace A093508.P17518826346964224523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001281 (Int.tmod (A093507 (n + 1)) (A152294 (n + 1))).toNat
-
-end
-
-end A093508.P17518826346964224523
 
 /-!
 # A093509: Multiples of 5 or 6.

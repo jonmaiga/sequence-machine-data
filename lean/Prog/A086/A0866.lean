@@ -115,6 +115,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -450,32 +451,6 @@ namespace A086601
 /-- `(root(a(n-1), 2)+n)²` -/
 def P16396461873712888708.Spec : Prop :=
   ∀ n, P16396461873712888708.a n = (A086601 n : ℝ)
-
-end A086601
-
-/-! ## A086601.P3989371762504103697
-
-`(∑[n]+1)^(2%(n+2))`
--/
-
-namespace A086601.P3989371762504103697
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j + 1) ^ (2 % (n + 2))
-
-end
-
-end A086601.P3989371762504103697
-
-namespace A086601
-
-/-- `(∑[n]+1)^(2%(n+2))` -/
-def P3989371762504103697.Spec : Prop :=
-  ∀ n, (P3989371762504103697.a n : ℤ) = A086601 n
 
 end A086601
 
@@ -3425,21 +3400,6 @@ end A086616
 
 The programs for A086617, there is no canonical definition to state claims against.
 -/
-
-/-! ## A086617.P1815310452642135448
-
-`A108359(n%A156587(n))-A101164(n)`
--/
-
-namespace A086617.P1815310452642135448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108359 (Int.tmod (n : ℤ) (A156587 n)).toNat - A101164 n
-
-end
-
-end A086617.P1815310452642135448
 
 /-! ## A086617.P12620506884170043421
 
@@ -8348,6 +8308,10 @@ namespace A086665
 /-- `xor(∑{p}[n+1, #*val(n+1, #)], -1)+∑{d}[n+1, #]+1` -/
 def P15887182483040918372.Spec : Prop :=
   ∀ n, P15887182483040918372.a n = A086665 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P15887182483040918372.correct : P15887182483040918372.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A086665] [A086665.P15887182483040918372.f1, A086665.P15887182483040918372.f2, A086665.P15887182483040918372.a, A086665.P3185455482541912894.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A001414, A001414.P8293929508439252105.f1, A001414.P8293929508439252105.a]
 
 end A086665
 

@@ -3423,21 +3423,6 @@ end A238133.P9462147573085453137
 The programs for A238134, there is no canonical definition to state claims against.
 -/
 
-/-! ## A238134.P9803401779195834099
-
-`A238701(n+1)%A119840(n+1)`
--/
-
-namespace A238134.P9803401779195834099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238701 (n + 1)) (A119840 (n + 1))
-
-end
-
-end A238134.P9803401779195834099
-
 /-! ## A238134.P14692750573643982949
 
 `A238701(A000142(n+1)/A000142(n))`
@@ -3452,21 +3437,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238134.P14692750573643982949
-
-/-! ## A238134.P15858215152573794097
-
-`A238701(1+n)%A000040(A008000(n))`
--/
-
-namespace A238134.P15858215152573794097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238701 (1 + n)) (A000040 (A008000 n).toNat)
-
-end
-
-end A238134.P15858215152573794097
 
 /-! ## A238134.P12576670200063321976
 
@@ -3542,36 +3512,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238134.P10332405919738475977
-
-/-! ## A238134.P14118315476129244096
-
-`A238701(n+1)%A261046(n)`
--/
-
-namespace A238134.P14118315476129244096
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238701 (n + 1)) (A261046 n)
-
-end
-
-end A238134.P14118315476129244096
-
-/-! ## A238134.P12603279550414831749
-
-`A238701(n+1)%A000664(n)`
--/
-
-namespace A238134.P12603279550414831749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238701 (n + 1)) (A000664 n)
-
-end
-
-end A238134.P12603279550414831749
 
 /-!
 # A238136: Primes p such that p^4-p^3+1 and p^4-p^3-1 are also primes.
@@ -4079,21 +4019,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A238147.P5494243013574873822
-
-/-! ## A238147.P9487005361307930642
-
-`a(n-1)+A238759(n)%A085537(A008578(n+2))` with `a(0)=1`
--/
-
-namespace A238147.P9487005361307930642
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A238759 n) (A085537 (A008578 (n + 2)).toNat)
-
-end
-
-end A238147.P9487005361307930642
 
 /-!
 # A238148: Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
@@ -6635,21 +6560,6 @@ end A238187
 
 The programs for A238190, there is no canonical definition to state claims against.
 -/
-
-/-! ## A238190.P3935813196262334265
-
-`A054071(A231473(n+3)%A055161(n))`
--/
-
-namespace A238190.P3935813196262334265
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054071 (Int.tmod (A231473 (n + 3)) (A055161 n)).toNat
-
-end
-
-end A238190.P3935813196262334265
 
 /-! ## A238190.P10699044648416394206
 

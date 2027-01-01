@@ -756,21 +756,6 @@ end A349108.P8901427168660607382
 The programs for A349111, there is no canonical definition to state claims against.
 -/
 
-/-! ## A349111.P9143436718226385524
-
-`A005934(A052382(n+1)%A344360(n+1))`
--/
-
-namespace A349111.P9143436718226385524
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005934 (Int.tmod (A052382 (n + 1)) (A344360 (n + 1))).toNat
-
-end
-
-end A349111.P9143436718226385524
-
 /-! ## A349111.P9028446303283902345
 
 `A005934(∑[A266886(n+1)!])`
@@ -10034,29 +10019,6 @@ def P13325091993040399894.Spec : Prop :=
 
 end A349163
 
-/-! ## A349163.P901364240589943250
-
-`(n+1)/A252463(A349161(n+1)%A033567(n+1))`
--/
-
-namespace A349163.P901364240589943250
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (A252463 (Int.tmod (A349161 (n + 1)) (A033567 (n + 1))).toNat : ℚ)
-
-end
-
-end A349163.P901364240589943250
-
-namespace A349163
-
-/-- `(n+1)/A252463(A349161(n+1)%A033567(n+1))` -/
-def P901364240589943250.Spec : Prop :=
-  ∀ n, P901364240589943250.a n = (A349163 (n + 1) : ℚ)
-
-end A349163
-
 /-!
 # A349164: a(n) = A064989(A003961(n) / gcd(sigma(n), A003961(n))), where A003961 shifts the prime factorization of n one step towards larger primes, while A064989 shifts it back towards smaller primes, and sigma is the sum of divisors function.
 
@@ -10219,29 +10181,6 @@ namespace A349164
 /-- `A349122(and(-1, A349161(n+1)))` -/
 def P3958379683004562020.Spec : Prop :=
   ∀ n, P3958379683004562020.a n = A349164 (n + 1)
-
-end A349164
-
-/-! ## A349164.P4344958145430910309
-
-`A252463(A349161(n+1)%A033567(n+1))`
--/
-
-namespace A349164.P4344958145430910309
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252463 (Int.tmod (A349161 (n + 1)) (A033567 (n + 1))).toNat
-
-end
-
-end A349164.P4344958145430910309
-
-namespace A349164
-
-/-- `A252463(A349161(n+1)%A033567(n+1))` -/
-def P4344958145430910309.Spec : Prop :=
-  ∀ n, P4344958145430910309.a n = A349164 (n + 1)
 
 end A349164
 
@@ -13436,29 +13375,6 @@ namespace A349191
 /-- `A230980(A348907(n+2)-1)+1` -/
 def P6422887690897705982.Spec : Prop :=
   ∀ n, P6422887690897705982.a n = A349191 (n + 1)
-
-end A349191
-
-/-! ## A349191.P669739522754927712
-
-`A049084(A348907(n+2)%A017425(n))`
--/
-
-namespace A349191.P669739522754927712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049084 (Int.tmod (A348907 (n + 2)) (A017425 n)).toNat
-
-end
-
-end A349191.P669739522754927712
-
-namespace A349191
-
-/-- `A049084(A348907(n+2)%A017425(n))` -/
-def P669739522754927712.Spec : Prop :=
-  ∀ n, P669739522754927712.a n = A349191 (n + 1)
 
 end A349191
 

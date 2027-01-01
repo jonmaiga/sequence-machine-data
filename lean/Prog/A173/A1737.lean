@@ -101,6 +101,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -6610,58 +6611,6 @@ namespace A173735
 /-- `∑[∪[10^n, and(10^n, -2)]]+3` -/
 def P296570532606214052.Spec : Prop :=
   ∀ n, (P296570532606214052.a n : ℤ) = A173735 n
-
-end A173735
-
-/-! ## A173735.P4745663707622828997
-
-`round(∑[10^((n-1)%(n+2))])+3`
--/
-
-namespace A173735.P4745663707622828997
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (10 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j) + 3
-
-end
-
-end A173735.P4745663707622828997
-
-namespace A173735
-
-/-- `round(∑[10^((n-1)%(n+2))])+3` -/
-def P4745663707622828997.Spec : Prop :=
-  ∀ n, P4745663707622828997.a n = A173735 n
-
-end A173735
-
-/-! ## A173735.P2256573011600905666
-
-`∑[floor(10^(n-1))%(10^n)]+3`
--/
-
-namespace A173735.P2256573011600905666
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(10 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌋ (10 ^ n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 3
-
-end
-
-end A173735.P2256573011600905666
-
-namespace A173735
-
-/-- `∑[floor(10^(n-1))%(10^n)]+3` -/
-def P2256573011600905666.Spec : Prop :=
-  ∀ n, P2256573011600905666.a n = A173735 n
 
 end A173735
 
@@ -16841,20 +16790,20 @@ end
 
 end A173796.P13959447237755567380
 
-/-! ## A173796.P11308429994706665811
+/-! ## A173796.P12774377734901384503
 
-`A051489(n%(n+1))+a(n-1)` with `a(0)=1`
+`A051489(n)+a(n-1)` with `a(0)=1`
 -/
 
-namespace A173796.P11308429994706665811
+namespace A173796.P12774377734901384503
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A051489 (n % (n + 1)) + a (n - 1)
+  A051489 n + a (n - 1)
 
 end
 
-end A173796.P11308429994706665811
+end A173796.P12774377734901384503
 
 /-!
 # A173797: Partial sums of A046065.

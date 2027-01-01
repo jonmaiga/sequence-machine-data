@@ -30,7 +30,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -99,7 +98,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -109,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -2620,32 +2617,6 @@ namespace A216230
 /-- `char[floor(sinh(log((n+1)²)))]` -/
 def P3630183918334290991.Spec : Prop :=
   ∀ n, (P3630183918334290991.a n : ℤ) = A216230 n
-
-end A216230
-
-/-! ## A216230.P14858727415886197927
-
-`Δ[ceil(sqrt(2*n+1))]%2`
--/
-
-namespace A216230.P14858727415886197927
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt (2 * n + 1 : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A216230.P14858727415886197927
-
-namespace A216230
-
-/-- `Δ[ceil(sqrt(2*n+1))]%2` -/
-def P14858727415886197927.Spec : Prop :=
-  ∀ n, P14858727415886197927.a n = A216230 n
 
 end A216230
 
@@ -5446,29 +5417,6 @@ namespace A216256
 /-- `1+row(ceil(3*n/2))` -/
 def P935339897128331089.Spec : Prop :=
   ∀ n, (P935339897128331089.a n : ℤ) = A216256 (n + 1)
-
-end A216256
-
-/-! ## A216256.P15330002668467392574
-
-`round(sqrt(3*n+1))%(n+2)`
--/
-
-namespace A216256.P15330002668467392574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (3 * n + 1 : ℝ))) (n + 2 : ℤ)
-
-end
-
-end A216256.P15330002668467392574
-
-namespace A216256
-
-/-- `round(sqrt(3*n+1))%(n+2)` -/
-def P15330002668467392574.Spec : Prop :=
-  ∀ n, P15330002668467392574.a n = A216256 (n + 1)
 
 end A216256
 
@@ -10833,21 +10781,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216287.P7716539095370217006
-
-/-! ## A216287.P8873902211388263634
-
-`A199969(A219999(n+1)%A033255(n+1))`
--/
-
-namespace A216287.P8873902211388263634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A199969 (Int.tmod (A219999 (n + 1)) (A033255 (n + 1))).toNat
-
-end
-
-end A216287.P8873902211388263634
 
 /-!
 # A216288: Prime-free decades such that the next decade is also prime-free.

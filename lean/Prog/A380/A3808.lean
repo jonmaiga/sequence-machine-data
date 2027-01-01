@@ -55,9 +55,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -3822,39 +3820,6 @@ end A380832.P5369236417865186827
 The programs for A380833, there is no canonical definition to state claims against.
 -/
 
-/-! ## A380833.P7447099428561247531
-
-`A318979(∏{p}[n+1, #]%A049054(n+3))`
--/
-
-namespace A380833.P7447099428561247531
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318979 (Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) (A049054 (n + 3))).toNat
-
-end
-
-end A380833.P7447099428561247531
-
-/-! ## A380833.P1836095316812471788
-
-`A069910(A333570(n+1)%A089085(n+1))`
--/
-
-namespace A380833.P1836095316812471788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069910 (Int.tmod (A333570 (n + 1)) (A089085 (n + 1))).toNat
-
-end
-
-end A380833.P1836095316812471788
-
 /-! ## A380833.P15522578840253374116
 
 `C(A302041(n+1), A372437(A005893(3*(n+1))))`
@@ -4675,21 +4640,6 @@ end A380843.P8767076816341559737
 
 The programs for A380845, there is no canonical definition to state claims against.
 -/
-
-/-! ## A380845.P7488108634036944518
-
-`A289441(A057723(2*(n+1))%A058325(n+1))`
--/
-
-namespace A380845.P7488108634036944518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289441 (Int.tmod (A057723 (2 * (n + 1))) (A058325 (n + 1))).toNat
-
-end
-
-end A380845.P7488108634036944518
 
 /-! ## A380845.P13105099298282689357
 
@@ -7635,27 +7585,6 @@ def P16497259295320182355.Spec : Prop :=
   ∀ n, (P16497259295320182355.a n : ℤ) = A380892 (n + 1)
 
 end A380892
-
-/-!
-# A380893: Triangle read by rows: T(n,m) = number of solid partitions of n with shape of a plane partition of m.
-
-The programs for A380893, there is no canonical definition to state claims against.
--/
-
-/-! ## A380893.P7095614663410846054
-
-`A175035(A157751(n)%A263612(2*n+3))`
--/
-
-namespace A380893.P7095614663410846054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175035 (Int.tmod (A157751 n) (A263612 (2 * n + 3))).toNat
-
-end
-
-end A380893.P7095614663410846054
 
 /-!
 # A380894: a(1) = 0; a(2) = 1; for n > 2, a(n) = a(n-1) + least unique positive difference of two earlier terms.

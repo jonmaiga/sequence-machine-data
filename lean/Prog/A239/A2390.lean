@@ -107,6 +107,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -163,23 +165,23 @@ end
 
 end A239000.P8296593139729251048
 
-/-! ## A239000.P9100826092532451073
+/-! ## A239000.P4508985921504268021
 
-`A200650(n+1)+∑{e}[A193649(n), (3%#)%3]`
+`A200650(n+1)+∑{e}[A193649(n), 3%#]`
 -/
 
-namespace A239000.P9100826092532451073
+namespace A239000.P4508985921504268021
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A193649 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A200650 (n + 1) + ((∑ p ∈ Nat.primeFactors (f1 n).natAbs, 3 % Nat.factorization (f1 n).natAbs p % 3 : ℕ) : ℤ)
+  A200650 (n + 1) + ((∑ p ∈ Nat.primeFactors (f1 n).natAbs, 3 % Nat.factorization (f1 n).natAbs p : ℕ) : ℤ)
 
 end
 
-end A239000.P9100826092532451073
+end A239000.P4508985921504268021
 
 /-! ## A239000.P7205960052037969000
 
@@ -868,21 +870,6 @@ end
 
 end A239009.P6124118371108380249
 
-/-! ## A239009.P4826119872066782560
-
-`A051204(A076212(n+1)%(A048674(n+4)+1))`
--/
-
-namespace A239009.P4826119872066782560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051204 (Int.tmod (A076212 (n + 1)) (A048674 (n + 4) + 1)).toNat
-
-end
-
-end A239009.P4826119872066782560
-
 /-!
 # A239010: Exponents m such that the decimal expansion of 5^m exhibits its first zero from the right later than any previous exponent.
 
@@ -1368,21 +1355,6 @@ end A239016.P13394640721249625208
 The programs for A239017, there is no canonical definition to state claims against.
 -/
 
-/-! ## A239017.P12765976685258640883
-
-`A007932(A101886(n+1)%A324947(n+4))`
--/
-
-namespace A239017.P12765976685258640883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007932 (Int.tmod (A101886 (n + 1)) (A324947 (n + 4))).toNat
-
-end
-
-end A239017.P12765976685258640883
-
 /-! ## A239017.P16271023135588686876
 
 `eq[A064770(n), A351653(n)]`
@@ -1746,6 +1718,10 @@ namespace A239024
 /-- `4*a(n-2)-and(1, n)` -/
 def P14984378151570477638.Spec : Prop :=
   ∀ n, P14984378151570477638.a n = A239024 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14984378151570477638.correct : P14984378151570477638.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A239024] [A239024.P14984378151570477638.a, A239024.P1845100379353116248.a] []
 
 end A239024
 
@@ -3743,6 +3719,10 @@ namespace A239050
 def P967788478623186181.Spec : Prop :=
   ∀ n, (P967788478623186181.a n : ℤ) = A239050 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P967788478623186181.correct : P967788478623186181.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A239050] [A239050.P967788478623186181.f1, A239050.P967788478623186181.a, A239050.P11778751463060976919.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
+
 end A239050
 
 /-! ## A239050.P15460329515287070738
@@ -4244,6 +4224,10 @@ namespace A239052
 /-- `∑{d}[or(1, 2*n), #]*3` -/
 def P3968941840434146502.Spec : Prop :=
   ∀ n, (P3968941840434146502.a n : ℤ) = A239052 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3968941840434146502.correct : P3968941840434146502.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A239052] [A239052.P3968941840434146502.f1, A239052.P3968941840434146502.a, A239052.P10933618441211416237.a] [A008438, A008438.P15910146822394179905.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A239052
 
@@ -7276,21 +7260,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239066.P13401888097292002636
-
-/-! ## A239066.P4988244517473469749
-
-`A239067(n+1)%A324792(n)`
--/
-
-namespace A239066.P4988244517473469749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A239067 (n + 1)) (A324792 n)
-
-end
-
-end A239066.P4988244517473469749
 
 /-!
 # A239071: Numbers k such that k+x+y is a triangular number (A000217), where x and y are the two triangular numbers nearest to k.

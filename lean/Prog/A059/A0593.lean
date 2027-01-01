@@ -112,6 +112,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -1969,36 +1970,6 @@ end
 
 end A059308.P5140605382897151714
 
-/-! ## A059308.P11048531490589948919
-
-`A059637(A209061(n+1)%A227590(n+3))`
--/
-
-namespace A059308.P11048531490589948919
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059637 (Int.tmod (A209061 (n + 1)) (A227590 (n + 3))).toNat
-
-end
-
-end A059308.P11048531490589948919
-
-/-! ## A059308.P9670260912378478452
-
-`A059637(A115063(n+1)%A059622(n+1))`
--/
-
-namespace A059308.P9670260912378478452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059637 (Int.tmod (A115063 (n + 1)) (A059622 (n + 1))).toNat
-
-end
-
-end A059308.P9670260912378478452
-
 /-! ## A059308.P13438635527486449186
 
 `A059637(A187829(n+1))`
@@ -2446,21 +2417,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059313.P3046998405795998694
-
-/-! ## A059313.P15564622243406008434
-
-`A030430(A304678(n+1)%A328287(2*n+1))`
--/
-
-namespace A059313.P15564622243406008434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030430 (Int.tmod (A304678 (n + 1)) (A328287 (2 * n + 1))).toNat
-
-end
-
-end A059313.P15564622243406008434
 
 /-! ## A059313.P14706911718547118919
 
@@ -2914,43 +2870,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059317.P1537657549054218749
-
-/-! ## A059317.P1727627462305326079
-
-`A322046(n)%p?[A120126(n)]-char[12]`
--/
-
-namespace A059317.P1727627462305326079
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120126 n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322046 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) - ((if ∃ j, f2 j = n then 1 else 0 : ℕ) : ℤ)
-
-end
-
-end A059317.P1727627462305326079
-
-/-! ## A059317.P14735357975761651736
-
-`A065515(A256156(n)%A190881(n+1))`
--/
-
-namespace A059317.P14735357975761651736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065515 (Int.tmod (A256156 n) (A190881 (n + 1))).toNat
-
-end
-
-end A059317.P14735357975761651736
 
 /-!
 # A059318: Pascal's "rhombus" (actually a triangle) mod 2, read by rows: each entry is sum modulo 2 of 3 terms above it in previous row and one term above it two rows back.
@@ -8888,21 +8807,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059362.P450495374025569844
-
-/-! ## A059362.P6134729862124601901
-
-`A212376(n+1)%A002189(n)`
--/
-
-namespace A059362.P6134729862124601901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212376 (n + 1)) (A002189 n)
-
-end
-
-end A059362.P6134729862124601901
 
 /-! ## A059362.P7385855075242572758
 

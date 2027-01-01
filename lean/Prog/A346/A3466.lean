@@ -109,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4769,21 +4768,6 @@ end
 
 end A346632.P12561473694485367314
 
-/-! ## A346632.P3170076738773567621
-
-`(a(n-1)+13)%A048687(A110291(n)%A075935(n))` with `a(0)=1`
--/
-
-namespace A346632.P3170076738773567621
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (a (n - 1) + 13) (A048687 (Int.tmod (A110291 n) (A075935 n)).toNat)
-
-end
-
-end A346632.P3170076738773567621
-
 /-! ## A346632.P12833690254077102905
 
 `A085895(A269129(n))%A055652(n)`
@@ -7054,29 +7038,6 @@ def P12820942437420296544.Spec : Prop :=
 
 end A346646
 
-/-! ## A346646.P1835596802494658407
-
-`a(n-1)+A349331(n)%A349333(n)` with `a(0)=1, a(1)=2, a(2)=7`
--/
-
-namespace A346646.P1835596802494658407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 7] fun n a =>
-  a (n - 1) + Int.tmod (A349331 n) (A349333 n)
-
-end
-
-end A346646.P1835596802494658407
-
-namespace A346646
-
-/-- `a(n-1)+A349331(n)%A349333(n)` -/
-def P1835596802494658407.Spec : Prop :=
-  ∀ n, P1835596802494658407.a n = A346646 n
-
-end A346646
-
 /-!
 # A346647: a(n) = Sum_{k=0..n} binomial(n,k) * binomial(5*k,k) / (4*k + 1).
 
@@ -7149,29 +7110,6 @@ namespace A346647
 /-- `∑{#}[n, C(n, #)*A002294(#)]` -/
 def P1029684666367782545.Spec : Prop :=
   ∀ n, P1029684666367782545.a n = A346647 n
-
-end A346647
-
-/-! ## A346647.P16103724079768598576
-
-`A349332(n%(n+3))+a(n-1)` with `a(0)=1`
--/
-
-namespace A346647.P16103724079768598576
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A349332 (n % (n + 3)) + a (n - 1)
-
-end
-
-end A346647.P16103724079768598576
-
-namespace A346647
-
-/-- `A349332(n%(n+3))+a(n-1)` -/
-def P16103724079768598576.Spec : Prop :=
-  ∀ n, P16103724079768598576.a n = A346647 n
 
 end A346647
 
@@ -8397,21 +8335,6 @@ end
 
 end A346663.P1442344260109886102
 
-/-! ## A346663.P12480934045140819027
-
-`xor(1, or(1, n))%73`
--/
-
-namespace A346663.P12480934045140819027
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.xor 1 (Nat.lor 1 n) % 73
-
-end
-
-end A346663.P12480934045140819027
-
 /-! ## A346663.P4513982153388988741
 
 `(n-74)%2+n`
@@ -8441,21 +8364,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A346663.P12364016053911086278
-
-/-! ## A346663.P8187104297759584822
-
-`2*floor(n/2)%37`
--/
-
-namespace A346663.P8187104297759584822
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod ⌊(n : ℚ) / 2⌋ 37
-
-end
-
-end A346663.P8187104297759584822
 
 /-! ## A346663.P6491560968593878128
 

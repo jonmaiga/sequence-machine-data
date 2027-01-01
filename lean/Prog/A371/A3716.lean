@@ -5646,21 +5646,6 @@ end A371693
 The programs for A371694, there is no canonical definition to state claims against.
 -/
 
-/-! ## A371694.P14054553118387108876
-
-`A000040(A373847(n+1)%A096327(2*n+1))`
--/
-
-namespace A371694.P14054553118387108876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A373847 (n + 1)) (A096327 (2 * n + 1))).toNat
-
-end
-
-end A371694.P14054553118387108876
-
 /-! ## A371694.P2610815469580216710
 
 `∩[A065722(n+1), A102800(n+1)]`

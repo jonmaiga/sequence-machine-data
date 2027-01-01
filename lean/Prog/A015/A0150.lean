@@ -30,6 +30,7 @@ import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
@@ -2424,21 +2425,6 @@ end
 
 end A015021.P4254713147516848730
 
-/-! ## A015021.P11223950873530694780
-
-`A015285(n)%A073261(n)`
--/
-
-namespace A015021.P11223950873530694780
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015285 n) (A073261 n)
-
-end
-
-end A015021.P11223950873530694780
-
 /-!
 # A015022: q-factorial numbers for q=-8.
 
@@ -2880,21 +2866,6 @@ end
 
 end A015029.P6130553906638420377
 
-/-! ## A015029.P10984286992192532710
-
-`A015149(n)%A182744(n+1)`
--/
-
-namespace A015029.P10984286992192532710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015149 n) (A182744 (n + 1))
-
-end
-
-end A015029.P10984286992192532710
-
 /-!
 # A015030: q-Catalan numbers (binomial version) for q=2.
 
@@ -3098,51 +3069,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015032.P9229990819340594569
-
-/-! ## A015032.P17790365177709103939
-
-`A015230(n)%A322348(n)`
--/
-
-namespace A015032.P17790365177709103939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015230 n) (A322348 n)
-
-end
-
-end A015032.P17790365177709103939
-
-/-! ## A015032.P7519035723150792910
-
-`A015362(n)%A322348(n)`
--/
-
-namespace A015032.P7519035723150792910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015362 n) (A322348 n)
-
-end
-
-end A015032.P7519035723150792910
-
-/-! ## A015032.P6494926806860925259
-
-`A015428(n)%A322348(n)`
--/
-
-namespace A015032.P6494926806860925259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015428 n) (A322348 n)
-
-end
-
-end A015032.P6494926806860925259
 
 /-!
 # A015033: q-Catalan numbers (binomial version) for q=3.
@@ -5420,66 +5346,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015080.P14806709157036163478
-
-/-! ## A015080.P9355316627868571249
-
-`A015206(n)%A157439(n)`
--/
-
-namespace A015080.P9355316627868571249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015206 n) (A157439 n)
-
-end
-
-end A015080.P9355316627868571249
-
-/-! ## A015080.P1827373151999634380
-
-`A015458(n)%A157439(n)`
--/
-
-namespace A015080.P1827373151999634380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015458 n) (A157439 n)
-
-end
-
-end A015080.P1827373151999634380
-
-/-! ## A015080.P2773609259364503423
-
-`A015836(n)%A157439(n)`
--/
-
-namespace A015080.P2773609259364503423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015836 n) (A157439 n)
-
-end
-
-end A015080.P2773609259364503423
-
-/-! ## A015080.P4949465362016193362
-
-`A015962(n)%A157439(n)`
--/
-
-namespace A015080.P4949465362016193362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015962 n) (A157439 n)
-
-end
-
-end A015080.P4949465362016193362
 
 /-!
 # A015082: Inverse of 1073rd cyclotomic polynomial.

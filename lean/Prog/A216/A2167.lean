@@ -3002,21 +3002,6 @@ end
 
 end A216735.P11939880216069991387
 
-/-! ## A216735.P15786483366803427373
-
-`A216739(n+1)%A216498(n+1)`
--/
-
-namespace A216735.P15786483366803427373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216739 (n + 1)) (A216498 (n + 1))
-
-end
-
-end A216735.P15786483366803427373
-
 /-! ## A216735.P11074105689624395286
 
 `A216739(n+1)+A010894(ceil((n+1)/∏{p}[n+1, (n+1)/#]))`
@@ -3049,21 +3034,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216735.P2498505252388947453
-
-/-! ## A216735.P17200625516481784151
-
-`A216739(n+1)%A386637(A003105(n))`
--/
-
-namespace A216735.P17200625516481784151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216739 (n + 1)) (A386637 (A003105 n).toNat)
-
-end
-
-end A216735.P17200625516481784151
 
 /-!
 # A216736: Primes p such that x^10 = -2 has no solution mod p.
@@ -3147,21 +3117,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216736.P10943897718188152247
-
-/-! ## A216736.P2342402618153370431
-
-`A216770(n+1)%A034820(n)`
--/
-
-namespace A216736.P2342402618153370431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216770 (n + 1)) (A034820 n)
-
-end
-
-end A216736.P2342402618153370431
 
 /-!
 # A216737: Primes p such that x^12 = -2 has no solution mod p.
@@ -3510,36 +3465,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216740.P6279199822003838282
-
-/-! ## A216740.P12290665251756691126
-
-`A216772(n+1)%A005567(n)`
--/
-
-namespace A216740.P12290665251756691126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216772 (n + 1)) (A005567 n)
-
-end
-
-end A216740.P12290665251756691126
-
-/-! ## A216740.P12430620893418523759
-
-`A216772(n+1)%A001816(n)`
--/
-
-namespace A216740.P12430620893418523759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216772 (n + 1)) (A001816 n)
-
-end
-
-end A216740.P12430620893418523759
 
 /-! ## A216740.P18026020813688589080
 
@@ -3939,21 +3864,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216743.P18315439493924183497
-
-/-! ## A216743.P6817411204768792493
-
-`A216769(n+1)%A002189(n)`
--/
-
-namespace A216743.P6817411204768792493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216769 (n + 1)) (A002189 n)
-
-end
-
-end A216743.P6817411204768792493
 
 /-!
 # A216744: Primes p such that x^26 = -2 has no solution mod p.
@@ -4367,36 +4277,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216747.P12918704017073544560
-
-/-! ## A216747.P2721370323545064978
-
-`A216777(n+1)%A005567(n)`
--/
-
-namespace A216747.P2721370323545064978
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216777 (n + 1)) (A005567 n)
-
-end
-
-end A216747.P2721370323545064978
-
-/-! ## A216747.P11324003430886951649
-
-`A216777(n+1)%A001816(n)`
--/
-
-namespace A216747.P11324003430886951649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216777 (n + 1)) (A001816 n)
-
-end
-
-end A216747.P11324003430886951649
 
 /-! ## A216747.P13976547539554118872
 

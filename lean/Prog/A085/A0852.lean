@@ -516,21 +516,6 @@ end
 
 end A085206.P10964534784892998647
 
-/-! ## A085206.P12453004462568955365
-
-`A130374(A085205(n)%A020721(n))`
--/
-
-namespace A085206.P12453004462568955365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130374 (Int.tmod (A085205 n) (A020721 n)).toNat
-
-end
-
-end A085206.P12453004462568955365
-
 /-!
 # A085207: Array A(x,y): concatenation of binary expansions of x & y, listed antidiagonalwise as A(0,0), A(1,0), A(0,1), A(2,0), A(1,1), A(0,2), ... Zero is expanded as an empty string.
 

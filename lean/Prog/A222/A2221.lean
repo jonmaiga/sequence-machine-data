@@ -87,6 +87,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -4764,14 +4766,12 @@ def P11901770168423953486.Spec : Prop :=
 
 end A222170
 
-/-! ## A222170.P15893819341052739194
+/-! ## A222170.P3890077027258367570
 
-`∑[∑[floor(a(n-3))]]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=4, a(4)=2`
-
-`floor` is left out, it is the identity on integers.
+`∑[∑[a(n-3)]]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=4, a(4)=2`
 -/
 
-namespace A222170.P15893819341052739194
+namespace A222170.P3890077027258367570
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4, 4, 2] fun n f2 =>
@@ -4785,71 +4785,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A222170.P15893819341052739194
+end A222170.P3890077027258367570
 
 namespace A222170
 
-/-- `∑[∑[floor(a(n-3))]]` -/
-def P15893819341052739194.Spec : Prop :=
-  ∀ n, (P15893819341052739194.a n : ℤ) = A222170 n
-
-end A222170
-
-/-! ## A222170.P4307265058152260061
-
-`∑[∑[gcd(4, a(n-3))]]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=4, a(4)=2`
--/
-
-namespace A222170.P4307265058152260061
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4, 4, 2] fun n f2 =>
-  Nat.gcd 4 (f2 (n - 3))
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A222170.P4307265058152260061
-
-namespace A222170
-
-/-- `∑[∑[gcd(4, a(n-3))]]` -/
-def P4307265058152260061.Spec : Prop :=
-  ∀ n, (P4307265058152260061.a n : ℤ) = A222170 n
-
-end A222170
-
-/-! ## A222170.P3856397330085952081
-
-`∑[∑[a(n-3)%5]]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=4, a(4)=2`
--/
-
-namespace A222170.P3856397330085952081
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4, 4, 2] fun n f2 =>
-  f2 (n - 3) % 5
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A222170.P3856397330085952081
-
-namespace A222170
-
-/-- `∑[∑[a(n-3)%5]]` -/
-def P3856397330085952081.Spec : Prop :=
-  ∀ n, (P3856397330085952081.a n : ℤ) = A222170 n
+/-- `∑[∑[a(n-3)]]` -/
+def P3890077027258367570.Spec : Prop :=
+  ∀ n, (P3890077027258367570.a n : ℤ) = A222170 n
 
 end A222170
 
@@ -6163,6 +6105,10 @@ namespace A222182
 def P15912575104669884794.Spec : Prop :=
   ∀ n, P15912575104669884794.a n = A222182 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15912575104669884794.correct : P15912575104669884794.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A222182] [A222182.P15912575104669884794.f1, A222182.P15912575104669884794.a, A222182.P8414222339941885344.a] []
+
 end A222182
 
 /-! ## A222182.P9674765670925485249
@@ -6215,6 +6161,10 @@ namespace A222182
 /-- `-xor(1, (n+2)*2*(1-n))` -/
 def P2919525222726540008.Spec : Prop :=
   ∀ n, P2919525222726540008.a n = A222182 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2919525222726540008.correct : P2919525222726540008.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A222182] [A222182.P2919525222726540008.a, A222182.P8414222339941885344.a] []
 
 end A222182
 

@@ -23,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -5721,21 +5722,6 @@ end
 
 end A227859.P8649868135467501865
 
-/-! ## A227859.P3234727772272530020
-
-`A113230(A026242(n+1)%A113240(2*n+1))`
--/
-
-namespace A227859.P3234727772272530020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113230 (Int.tmod (A026242 (n + 1)) (A113240 (2 * n + 1))).toNat
-
-end
-
-end A227859.P3234727772272530020
-
 /-!
 # A227860: Sequence of integers such that there are d terms between pairs of integers d. Cycle through d=0,1,2,3, trying to insert the least unused pair starting at the next free position.
 
@@ -8751,24 +8737,6 @@ end
 
 end A227876.P8979193918687383732
 
-/-! ## A227876.P7955144471764485968
-
-`∑{digits}[n, #]+A151950(n)%A058331(n²)`
--/
-
-namespace A227876.P7955144471764485968
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + Int.tmod (A151950 n) (A058331 (n ^ 2))
-
-end
-
-end A227876.P7955144471764485968
-
 /-! ## A227876.P4445381260114822435
 
 `A064834(A000196(n²+1))+val(∏{digits}[n, 2^#], 2)`
@@ -8846,21 +8814,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A227876.P1580405819052471752
-
-/-! ## A227876.P17185186481386920454
-
-`A007953(n)+A064834(n)%A085089(A033081(n+1))`
--/
-
-namespace A227876.P17185186481386920454
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007953 n + Int.tmod (A064834 n) (A085089 (A033081 (n + 1)).toNat)
-
-end
-
-end A227876.P17185186481386920454
 
 /-!
 # A227878: Primes occurring twice in A051701.

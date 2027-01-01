@@ -121,20 +121,20 @@ set_option linter.unreachableTactic false
 The programs for A014100, there is no canonical definition to state claims against.
 -/
 
-/-! ## A014100.P9791514937683042880
+/-! ## A014100.P17110536823337083485
 
-`(-1)^(n%2)*A014191(n)`
+`(-1)^n*A014191(n)`
 -/
 
-namespace A014100.P9791514937683042880
+namespace A014100.P17110536823337083485
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ (n % 2) * A014191 n
+  (-1) ^ n * A014191 n
 
 end
 
-end A014100.P9791514937683042880
+end A014100.P17110536823337083485
 
 /-!
 # A014101: a(n) = a(n-1) + a(n-4), starting 1,1,1,3.
@@ -6257,39 +6257,6 @@ namespace A014132
 /-- `∑[gcd(2, char[∑[n]]+1)]` -/
 def P15027997496870713993.Spec : Prop :=
   ∀ n, (P15027997496870713993.a n : ℤ) = A014132 (n + 1)
-
-end A014132
-
-/-! ## A014132.P3345358361371240123
-
-`∑[(char[∑[n]]+1)%3]`
--/
-
-namespace A014132.P3345358361371240123
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f2 j = n then 1 else 0) + 1) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014132.P3345358361371240123
-
-namespace A014132
-
-/-- `∑[(char[∑[n]]+1)%3]` -/
-def P3345358361371240123.Spec : Prop :=
-  ∀ n, (P3345358361371240123.a n : ℤ) = A014132 (n + 1)
 
 end A014132
 
@@ -17116,21 +17083,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014186.P5001726114468874725
-
-/-! ## A014186.P14238862749303606633
-
-`(A002113(n+1)%A002385(n+1))^2`
--/
-
-namespace A014186.P14238862749303606633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002113 (n + 1)) (A002385 (n + 1)) ^ 2
-
-end
-
-end A014186.P14238862749303606633
 
 /-! ## A014186.P16029835600816220637
 

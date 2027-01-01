@@ -101,7 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1501,6 +1501,10 @@ namespace A270710
 def P15231549471895186104.Spec : Prop :=
   ∀ n, P15231549471895186104.a n = A270710 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15231549471895186104.correct : P15231549471895186104.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A270710] [A270710.P15231549471895186104.a, A270710.P7193795266762276404.a] []
+
 end A270710
 
 /-! ## A270710.P8397685502621742090
@@ -1523,6 +1527,10 @@ namespace A270710
 /-- `(n+1)*(n-xor(1, -(2*n)))` -/
 def P8397685502621742090.Spec : Prop :=
   ∀ n, P8397685502621742090.a n = A270710 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8397685502621742090.correct : P8397685502621742090.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A270710] [A270710.P8397685502621742090.a, A270710.P7193795266762276404.a] []
 
 end A270710
 
@@ -2626,21 +2634,6 @@ end
 
 end A270718.P11974835118464926172
 
-/-! ## A270718.P14006492125960069704
-
-`A270716(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270718.P14006492125960069704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270716 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A270718.P14006492125960069704
-
 /-! ## A270718.P14017154197550259566
 
 `∑[A270719(n-1)+a(n-1)]` with `a(0)=1`
@@ -3057,21 +3050,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A270722.P14845296779809539419
-
-/-! ## A270722.P15540646679480160224
-
-`A270720(n%A270720(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270722.P15540646679480160224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270720 (Int.tmod (n : ℤ) (A270720 n)).toNat + a (n - 1)
-
-end
-
-end A270722.P15540646679480160224
 
 /-!
 # A270723: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 201", based on the 5-celled von Neumann neighborhood.
@@ -4197,21 +4175,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A270735.P1139504820070535751
-
-/-! ## A270735.P5396025565356149838
-
-`A270733(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270735.P5396025565356149838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270733 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A270735.P5396025565356149838
 
 /-! ## A270735.P2134092017757534195
 

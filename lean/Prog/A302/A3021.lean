@@ -1162,27 +1162,6 @@ theorem P3836990511142137700.correct : P3836990511142137700.Spec := by
 end A302126
 
 /-!
-# A302127: Primitive terms of A067808.
-
-The programs for A302127, there is no canonical definition to state claims against.
--/
-
-/-! ## A302127.P10015636611742961824
-
-`A067808(A249115(n+1)%A067813(n+1))`
--/
-
-namespace A302127.P10015636611742961824
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067808 (Int.tmod (A249115 (n + 1)) (A067813 (n + 1))).toNat
-
-end
-
-end A302127.P10015636611742961824
-
-/-!
 # A302128: a(n) = a(a(n-2)) + a(n-a(n-1)) with a(1) = a(2) = a(3) = 1.
 
 The programs for A302128, the canonical program `A302128.P8226942823938727600` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A302128 has offset 1).
@@ -3440,36 +3419,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A302177.P7275027253667130880
-
-/-! ## A302177.P5717095181786695237
-
-`a(n-1)+A302176(n)%A067713(n)` with `a(0)=1`
--/
-
-namespace A302177.P5717095181786695237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A302176 n) (A067713 n)
-
-end
-
-end A302177.P5717095181786695237
-
-/-! ## A302177.P4182553226326722971
-
-`A302176(n%A302176(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A302177.P4182553226326722971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A302176 (Int.tmod (n : ℤ) (A302176 n)).toNat + a (n - 1)
-
-end
-
-end A302177.P4182553226326722971
 
 /-!
 # A302178: The number of 3D walks of semilength n in a quadrant returning to the origin.

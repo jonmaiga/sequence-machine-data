@@ -17,7 +17,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -51,7 +50,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1825,21 +1824,6 @@ end
 
 end A335413.P7199626775511716140
 
-/-! ## A335413.P5875540409107901305
-
-`A356119(n+1)%A195942(A357008(n))`
--/
-
-namespace A335413.P5875540409107901305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A356119 (n + 1)) (A195942 (A357008 n).toNat)
-
-end
-
-end A335413.P5875540409107901305
-
 /-! ## A335413.P1246512376052769084
 
 `A356119(n+1)+A000007(A060735(n+1))`
@@ -2303,21 +2287,6 @@ end A335420
 
 The programs for A335421, there is no canonical definition to state claims against.
 -/
-
-/-! ## A335421.P7358528069638322560
-
-`A024698(A103391(n+1)%A138025(n+1))`
--/
-
-namespace A335421.P7358528069638322560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024698 (Int.tmod (A103391 (n + 1)) (A138025 (n + 1))).toNat
-
-end
-
-end A335421.P7358528069638322560
 
 /-! ## A335421.P8689667135575286460
 
@@ -7933,6 +7902,38 @@ def P2677682677935000263.Spec : Prop :=
 
 end A335460
 
+/-! ## A335460.P733671603498283295
+
+`∑{e}[n+1, #]!/∏{e}[n+1, #!]-∑{p}[n+1, C(#, #)]!`
+-/
+
+namespace A335460.P733671603498283295
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ) - (Nat.factorial (∑ p ∈ Nat.primeFactors (f3 n), Nat.choose p p) : ℚ)
+
+end
+
+end A335460.P733671603498283295
+
+namespace A335460
+
+/-- `∑{e}[n+1, #]!/∏{e}[n+1, #!]-∑{p}[n+1, C(#, #)]!` -/
+def P733671603498283295.Spec : Prop :=
+  ∀ n, P733671603498283295.a n = (A335460 (n + 1) : ℚ)
+
+end A335460
+
 /-! ## A335460.P12535996288123857462
 
 `∑{e}[n+1, #]!/∏{e}[n+1, #!]-∑{e}[∏{p}[n+1, #], #]!`
@@ -7965,38 +7966,6 @@ namespace A335460
 /-- `∑{e}[n+1, #]!/∏{e}[n+1, #!]-∑{e}[∏{p}[n+1, #], #]!` -/
 def P12535996288123857462.Spec : Prop :=
   ∀ n, P12535996288123857462.a n = (A335460 (n + 1) : ℚ)
-
-end A335460
-
-/-! ## A335460.P8966501004457462160
-
-`∑{e}[n+1, #]!/∏{e}[n+1, #!]-∑{p}[n+1, C(#%n, #)]!`
--/
-
-namespace A335460.P8966501004457462160
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ) - (Nat.factorial (∑ p ∈ Nat.primeFactors (f3 n), Nat.choose (p % n) p) : ℚ)
-
-end
-
-end A335460.P8966501004457462160
-
-namespace A335460
-
-/-- `∑{e}[n+1, #]!/∏{e}[n+1, #!]-∑{p}[n+1, C(#%n, #)]!` -/
-def P8966501004457462160.Spec : Prop :=
-  ∀ n, P8966501004457462160.a n = (A335460 (n + 1) : ℚ)
 
 end A335460
 

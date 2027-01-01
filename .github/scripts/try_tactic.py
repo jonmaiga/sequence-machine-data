@@ -21,6 +21,7 @@ import os
 import random
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -122,11 +123,21 @@ def call(function, sequence, definitions, refs):
 
 def run_file(lake, lean_dir, path, timeout):
     """Lean's output of a file, None after the timeout."""
-    try:
-        return subprocess.run([lake, 'env', 'lean', path], cwd=lean_dir, capture_output=True, text=True,
-                              timeout=timeout).stdout
-    except subprocess.TimeoutExpired:
-        return None
+    with subprocess.Popen([lake, 'env', 'lean', path], cwd=lean_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          text=True) as process:
+        try:
+            return process.communicate(timeout=timeout)[0]
+        except subprocess.TimeoutExpired:
+            # Lean is a child of `lake env`, and stopping lake alone leaves it running. Not on Windows.
+            if os.name != 'nt':
+                try:
+                    found = subprocess.run(['pgrep', '-P', str(process.pid)], capture_output=True, text=True)
+                    for child in found.stdout.split():
+                        os.kill(int(child), signal.SIGKILL)
+                except OSError:
+                    pass  # no pgrep, or Lean has ended
+            process.kill()
+            return None
 
 
 def main():

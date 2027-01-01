@@ -108,6 +108,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3411,32 +3412,6 @@ def P16641886342673309650.Spec : Prop :=
 
 end A116615
 
-/-! ## A116615.P7221757988287324499
-
-`record[A246277(A055396(12*n+7))%A017101(n)]`
--/
-
-namespace A116615.P7221757988287324499
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A246277 (A055396 (12 * n + 7)).toNat) (A017101 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A116615.P7221757988287324499
-
-namespace A116615
-
-/-- `record[A246277(A055396(12*n+7))%A017101(n)]` -/
-def P7221757988287324499.Spec : Prop :=
-  ∀ n, P7221757988287324499.a n = A116615 (n + 1)
-
-end A116615
-
 /-!
 # A116616: Values of n such that prime(2n+1) mod 12 = 7.
 
@@ -4305,6 +4280,10 @@ namespace A116619
 /-- `-xor(A071681(-xor(n, -1)), -1)` -/
 def P12631242686060912326.Spec : Prop :=
   ∀ n, P12631242686060912326.a n = A116619 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12631242686060912326.correct : P12631242686060912326.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A116619] [A116619.P12631242686060912326.a, A116619.P620027933566622110.a] []
 
 end A116619
 

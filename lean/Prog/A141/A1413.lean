@@ -112,8 +112,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2504,6 +2504,10 @@ namespace A141310
 def P10024344862145780013.Spec : Prop :=
   ∀ n, (P10024344862145780013.a n : ℤ) = A141310 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10024344862145780013.correct : P10024344862145780013.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A141310] [A141310.P10024344862145780013.a, A141310.P2179789103957121271.a] []
+
 end A141310
 
 /-! ## A141310.P4980430610955427463
@@ -2645,6 +2649,10 @@ namespace A141310
 def P15385553466066114922.Spec : Prop :=
   ∀ n, (P15385553466066114922.a n : ℤ) = A141310 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15385553466066114922.correct : P15385553466066114922.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A141310] [A141310.P15385553466066114922.a, A141310.P2179789103957121271.a] []
+
 end A141310
 
 /-! ## A141310.P15588826442041158410
@@ -2765,6 +2773,10 @@ namespace A141310
 /-- `1-xor(1, -a(n-2))` -/
 def P15460620257098446322.Spec : Prop :=
   ∀ n, P15460620257098446322.a n = A141310 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15460620257098446322.correct : P15460620257098446322.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A141310] [A141310.P15460620257098446322.a, A141310.P2179789103957121271.a] []
 
 end A141310
 
@@ -9371,7 +9383,7 @@ end A141354
 /-!
 # A141355: The Jacobsthal sequence, dropping each third term.
 
-The programs for A141355, the canonical program `A141355.P6880466689288274485` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141355 has offset 0).
+The programs for A141355, the canonical program `A141355.P6880466689288274485` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141355 has offset 0).
 
 The definition of A141355 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9407,7 +9419,7 @@ end A141355
 
 `7*a(n-2)+8*a(n-4)` with `a(0)=1, a(1)=1, a(2)=5, a(3)=11`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141355
@@ -10533,7 +10545,7 @@ end A141364
 /-!
 # A141365: Expansion of (1-5x^2-7x^3-2x^4+x^6)/((1-x)(1-x^3)^2).
 
-The programs for A141365, the canonical program `A141365.P9658596638970188275` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141365 has offset 0).
+The programs for A141365, the canonical program `A141365.P9658596638970188275` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141365 has offset 0).
 
 The definition of A141365 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-5x^2-7x^3-2x^4+x^6)/(1-x-2x^3+2x^4+x^6-x^7))` (program `A141365.P9658596638970188275`, by `A141365.P9658596638970188275.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10542,7 +10554,7 @@ The definition of A141365 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-5x^2-7x^3-2x^4+x^6)/(1-x-2x^3+2x^4+x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141365
@@ -10756,7 +10768,7 @@ end A141366.P3111861498339801173
 /-!
 # A141369: E.g.f. satisfies A(x) = exp(x*A(-x)).
 
-The programs for A141369, the canonical program `A141369.P3201615899730596959` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141369 has offset 0).
+The programs for A141369, the canonical program `A141369.P3201615899730596959` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141369 has offset 0).
 
 The definition of A141369 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10765,7 +10777,7 @@ The definition of A141369 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*(n-#+1)^(#-1)*#^(n-#)]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141369
@@ -10901,7 +10913,7 @@ end A141372.P2190116744545616753
 /-!
 # A141373: Primes of the form 3*x^2+16*y^2. Also primes of the form 4*x^2+4*x*y-5*y^2 (as well as primes the form 4*x^2+12*x*y+3*y^2).
 
-The programs for A141373, the canonical program `A141373.P17021326443408811388` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141373 has offset 1).
+The programs for A141373, the canonical program `A141373.P17021326443408811388` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141373 has offset 1).
 
 The definition of A141373 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9844 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10910,7 +10922,7 @@ The definition of A141373 is `conjectured`: the Lean definition is a formula tha
 
 `p?[or(4, 12*n)-9]`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141373
@@ -12779,27 +12791,6 @@ def P5442309261090060563.Spec : Prop :=
   ∀ n, P5442309261090060563.a n = A141388 (n + 1)
 
 end A141388
-
-/-!
-# A141390: Overpseudoprimes to base 5.
-
-The programs for A141390, there is no canonical definition to state claims against.
--/
-
-/-! ## A141390.P2990279355584582067
-
-`A020231((gcd(n, C(2, n))+n)%A209395(2*n+5))`
--/
-
-namespace A141390.P2990279355584582067
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020231 (Int.tmod (Nat.gcd n (Nat.choose 2 n) + n : ℤ) (A209395 (2 * n + 5))).toNat
-
-end
-
-end A141390.P2990279355584582067
 
 /-!
 # A141391: a(n) is the smallest unused number such that the RMS (Root Mean Square) of a(1) through a(n) is an integer.

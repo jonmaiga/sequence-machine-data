@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
@@ -2431,21 +2432,6 @@ end
 
 end A334110.P6658890916544558958
 
-/-! ## A334110.P231332339420670600
-
-`A019565(n)*A019565(n%(n+1))`
--/
-
-namespace A334110.P231332339420670600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019565 n * A019565 (n % (n + 1))
-
-end
-
-end A334110.P231332339420670600
-
 /-! ## A334110.P17160906804441927464
 
 `A019565(n)^A006530(ceil(root(3, n+1)))`
@@ -4531,6 +4517,10 @@ namespace A334136
 /-- `n*∑{d}[xor(n, -1), #]` -/
 def P11238539307729258643.Spec : Prop :=
   ∀ n, (P11238539307729258643.a n : ℤ) = A334136 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P11238539307729258643.correct : P11238539307729258643.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A334136] [A334136.P11238539307729258643.f1, A334136.P11238539307729258643.a, A334136.P7970780228897706429.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A334136
 

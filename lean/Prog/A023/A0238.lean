@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -2987,7 +2986,7 @@ end A023809
 /-!
 # A023810: Xenodromes: all digits in base 16 are different.
 
-The programs for A023810, the canonical program `A023810.P2950296800096099102` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023810 has offset 1).
+The programs for A023810, the canonical program `A023810.P17336958312297870121` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023810 has offset 1).
 
 The definition of A023810 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 241 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3100,48 +3099,22 @@ def P2278983394799626840.Spec : Prop :=
 
 end A023810
 
-/-! ## A023810.P2950296800096099102
+/-! ## A023810.P17336958312297870121
 
-`record[A106618(n)%A309002(n+1)]`
+`record[n-val(A309002(A028310(n)), 17)]`
 
 The canonical program, it is in `Seq.B002.C000`.
 -/
 
 namespace A023810
 
-/-- `record[A106618(n)%A309002(n+1)]` -/
-def P2950296800096099102.Spec : Prop :=
-  ∀ n, P2950296800096099102.a n = A023810 (n + 1)
-
-theorem P2950296800096099102.correct : P2950296800096099102.Spec := by
-  intro n
-  simp only [A023810, Nat.add_sub_cancel]
-
-end A023810
-
-/-! ## A023810.P17336958312297870121
-
-`record[n-val(A309002(A028310(n)), 17)]`
--/
-
-namespace A023810.P17336958312297870121
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - (SequenceMachineLib.valuation (A309002 (A028310 n).toNat).toNat 17 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A023810.P17336958312297870121
-
-namespace A023810
-
 /-- `record[n-val(A309002(A028310(n)), 17)]` -/
 def P17336958312297870121.Spec : Prop :=
   ∀ n, P17336958312297870121.a n = A023810 (n + 1)
+
+theorem P17336958312297870121.correct : P17336958312297870121.Spec := by
+  intro n
+  simp only [A023810, Nat.add_sub_cancel]
 
 end A023810
 
@@ -15884,36 +15857,6 @@ end
 
 end A023893.P13387692729448170248
 
-/-! ## A023893.P15155387592174523420
-
-`a(n-1)+A023894(n)%A068525(n+2)` with `a(0)=1`
--/
-
-namespace A023893.P15155387592174523420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A023894 n) (A068525 (n + 2))
-
-end
-
-end A023893.P15155387592174523420
-
-/-! ## A023893.P6365418026502873623
-
-`a(n-1)+A023894(n)%A160999(n)` with `a(0)=1`
--/
-
-namespace A023893.P6365418026502873623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A023894 n) (A160999 n)
-
-end
-
-end A023893.P6365418026502873623
-
 /-!
 # A023894: Number of partitions of n into prime power parts (1 excluded).
 
@@ -15964,21 +15907,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A023894.P13282047703938459983
-
-/-! ## A023894.P7098676423161471390
-
-`A285799(n)%A002907(n)`
--/
-
-namespace A023894.P7098676423161471390
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A285799 n) (A002907 n)
-
-end
-
-end A023894.P7098676423161471390
 
 /-! ## A023894.P2806563649711618382
 

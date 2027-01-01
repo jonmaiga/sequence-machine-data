@@ -37,7 +37,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C021
@@ -396,21 +395,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012415.P13213291605353597956
-
-/-! ## A012415.P10416137786130604078
-
-`A012660(n)%A133660(n+5)`
--/
-
-namespace A012415.P10416137786130604078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012660 n) (A133660 (n + 5))
-
-end
-
-end A012415.P10416137786130604078
 
 /-!
 # A012416: arctanh(arctan(x)*exp(x))=x+2/2!*x^2+3/3!*x^3+20/4!*x^4+173/5!*x^5...

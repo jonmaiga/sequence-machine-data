@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -400,6 +401,10 @@ namespace A181900
 def P8131425114345494052.Spec : Prop :=
   ∀ n, P8131425114345494052.a n = A181900 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P8131425114345494052.correct : P8131425114345494052.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A181900] [A181900.P8131425114345494052.a, A181900.P12304309937606305492.a] [A022998, A022998.P6062845442791183064.a]
+
 end A181900
 
 /-! ## A181900.P15075302139503691897
@@ -593,6 +598,10 @@ namespace A181900
 /-- `n*n*(and(1, n+1)+1)` -/
 def P12460891684784547015.Spec : Prop :=
   ∀ n, (P12460891684784547015.a n : ℤ) = A181900 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P12460891684784547015.correct : P12460891684784547015.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A181900] [A181900.P12460891684784547015.a, A181900.P12304309937606305492.a] [A022998, A022998.P6062845442791183064.a]
 
 end A181900
 
@@ -2298,6 +2307,10 @@ namespace A181932
 def P4819548587311418109.Spec : Prop :=
   ∀ n, P4819548587311418109.a n = A181932 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4819548587311418109.correct : P4819548587311418109.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A181932] [A181932.P4819548587311418109.a, A181932.P11204992688967279884.a] [A003136, A003136.P7368168797160153222.f1, A003136.P7368168797160153222.f2, A003136.P7368168797160153222.a, A353816, A353816.P1702208988910723846.f1, A353816.P1702208988910723846.a, A132111, A132111.P14495534047387877315.a]
+
 end A181932
 
 /-! ## A181932.P8391890106272273075
@@ -2320,6 +2333,10 @@ namespace A181932
 /-- `and(1, A270672(n+1))` -/
 def P8391890106272273075.Spec : Prop :=
   ∀ n, P8391890106272273075.a n = A181932 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P8391890106272273075.correct : P8391890106272273075.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A181932] [A181932.P8391890106272273075.a, A181932.P11204992688967279884.a] [A003136, A003136.P7368168797160153222.f1, A003136.P7368168797160153222.f2, A003136.P7368168797160153222.a, A270672, A270672.P13724061172493999452.a, A353816, A353816.P1702208988910723846.f1, A353816.P1702208988910723846.a, A132111, A132111.P14495534047387877315.a]
 
 end A181932
 
@@ -3427,29 +3444,6 @@ namespace A181940
 /-- `(abs(1-2*(row(n)-col(n)-col(n)+1))+1)/2-1` -/
 def P10704216571110056628.Spec : Prop :=
   ∀ n, P10704216571110056628.a n = (A181940 n : ℚ)
-
-end A181940
-
-/-! ## A181940.P15947932197962541284
-
-`(ceil(abs(round(sqrt(2*(n+1)))²-(2*n+1)+γ))-1)%26`
--/
-
-namespace A181940.P15947932197962541284
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈|(SequenceMachineLib.roundAway (Real.sqrt (2 * (n + 1) : ℝ)) ^ 2 - (2 * n + 1 : ℤ) : ℝ) + Real.eulerMascheroniConstant|⌉ - 1) 26
-
-end
-
-end A181940.P15947932197962541284
-
-namespace A181940
-
-/-- `(ceil(abs(round(sqrt(2*(n+1)))²-(2*n+1)+γ))-1)%26` -/
-def P15947932197962541284.Spec : Prop :=
-  ∀ n, P15947932197962541284.a n = A181940 n
 
 end A181940
 
@@ -7594,33 +7588,6 @@ namespace A181983
 /-- `n/(-1)^a(n-1)` -/
 def P2179221779975317870.Spec : Prop :=
   ∀ n, P2179221779975317870.a n = (A181983 n : ℝ)
-
-end A181983
-
-/-! ## A181983.P5900794301023069567
-
-`n/(-1)^((n+1)%2)`
--/
-
-namespace A181983.P5900794301023069567
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) / ((-1) ^ ((n + 1) % 2) : ℚ)
-
-end
-
-end A181983.P5900794301023069567
-
-namespace A181983
-
-/-- `n/(-1)^((n+1)%2)` -/
-def P5900794301023069567.Spec : Prop :=
-  ∀ n, P5900794301023069567.a n = (A181983 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P5900794301023069567.correct : P5900794301023069567.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A181983] [A181983.P5900794301023069567.a, A181983.P3699358180015306672.a] []
 
 end A181983
 

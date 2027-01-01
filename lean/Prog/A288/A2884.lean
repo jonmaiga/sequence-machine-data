@@ -31,7 +31,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -97,6 +96,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -341,21 +341,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288406.P7963245768364387937
-
-/-! ## A288406.P4624593568397596679
-
-`A216466(A076188(n+1)%A153512(3*(n+1)))+8`
--/
-
-namespace A288406.P4624593568397596679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A216466 (Int.tmod (A076188 (n + 1)) (A153512 (3 * (n + 1)))).toNat + 8
-
-end
-
-end A288406.P4624593568397596679
 
 /-!
 # A288408: Primes of the form k!2+32, where k!2 is the double factorial number (A006852).
@@ -5127,24 +5112,6 @@ end A288446.P11409367258046453858
 The programs for A288447, there is no canonical definition to state claims against.
 -/
 
-/-! ## A288447.P1761340722289096582
-
-`∑[(2*(col(n)+1))%A114249(n+3)]`
--/
-
-namespace A288447.P1761340722289096582
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (2 * (SequenceMachineLib.triCol n + 1) : ℤ) (A114249 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A288447.P1761340722289096582
-
 /-! ## A288447.P16255006005336636286
 
 `∑[(A351170(3*n+5)²+1)%5*(col(n)+1)]`
@@ -9035,16 +9002,16 @@ end
 
 end A288478.P10693341653402765800
 
-/-! ## A288478.P3438044901022365269
+/-! ## A288478.P13938456833864414464
 
-`char[comp[A288479(∑[((2-n)%4)²%3])]-1]`
+`char[comp[A288479(∑[(2-n)²%3])]-1]`
 -/
 
-namespace A288478.P3438044901022365269
+namespace A288478.P13938456833864414464
 noncomputable section
 
 def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (2 - (n : ℤ)) 4 ^ 2) 3
+  Int.tmod ((2 - (n : ℤ)) ^ 2) 3
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A288479 (∑ j ∈ Finset.range (n + 1), f3 j).toNat
@@ -9059,7 +9026,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A288478.P3438044901022365269
+end A288478.P13938456833864414464
 
 /-! ## A288478.P15059300846024075511
 
@@ -9136,6 +9103,27 @@ end
 
 end A288479.P14406696868375045600
 
+/-! ## A288479.P1668832620428619560
+
+`lt[A288478(n+1)-A000007(n), 1]+1`
+-/
+
+namespace A288479.P1668832620428619560
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288478 (n + 1) - A000007 n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1
+
+end
+
+end A288479.P1668832620428619560
+
 /-! ## A288479.P1224942177464273110
 
 `record[or(-A288478(n+1), A000027(n+1))]`
@@ -9153,27 +9141,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288479.P1224942177464273110
-
-/-! ## A288479.P3934099476332956369
-
-`lt[(A288478(n+1)-A000007(n))%5, 1]+1`
--/
-
-namespace A288479.P3934099476332956369
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288478 (n + 1) - A000007 n) 5
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1
-
-end
-
-end A288479.P3934099476332956369
 
 /-! ## A288479.P5590682686920052002
 

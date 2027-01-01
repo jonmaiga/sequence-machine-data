@@ -50,7 +50,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -84,6 +83,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -101,11 +101,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -1631,21 +1631,6 @@ end
 
 end A352725.P10606170775852906412
 
-/-! ## A352725.P16018165176609129722
-
-`A330090(A057889(n)%A074145(3*n+2))`
--/
-
-namespace A352725.P16018165176609129722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330090 (Int.tmod (A057889 n) (A074145 (3 * n + 2))).toNat
-
-end
-
-end A352725.P16018165176609129722
-
 /-! ## A352725.P17752876604371093822
 
 `A316385(A187829(n+1))%A062383(n)`
@@ -3013,7 +2998,7 @@ end A352741.P13892478831424902446
 /-!
 # A352743: a(n) = Product_{k=1..n} (p(k+1) + p(k))/(p(k+1) - p(k)), where p(k) = prime(k).
 
-The programs for A352743, the canonical program `A352743.P13088174179551840130` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352743 has offset 0).
+The programs for A352743, the canonical program `A352743.P13088174179551840130` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352743 has offset 0).
 
 The definition of A352743 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3022,7 +3007,7 @@ The definition of A352743 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `a(n-1)*(A000040(n+1)+A000040(n))/(A000040(n+1)-A000040(n))` with `a(0)=1`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352743
@@ -3059,7 +3044,7 @@ end A352743
 /-!
 # A352744: Array read by ascending antidiagonals. Generalized Fibonacci numbers F(n, k) = (psi^k*(phi - n) - phi^k*(psi - n)) / (phi - psi) where phi = (1 + sqrt(5))/2 and psi = (1 - sqrt(5))/2. F(n, k) for n >= 0 and k >= 0.
 
-The programs for A352744, the canonical program `A352744.P9010724261724988530` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352744 has offset 0).
+The programs for A352744, the canonical program `A352744.P9010724261724988530` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352744 has offset 0).
 
 The definition of A352744 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3068,7 +3053,7 @@ The definition of A352744 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(row(n)-col(n)-1)*A000045(col(n))+A000045(col(n)+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352744
@@ -4216,23 +4201,23 @@ end
 
 end A352750.P4783929226332917815
 
-/-! ## A352750.P9840671727898535382
+/-! ## A352750.P8065239583643320688
 
-`∏{e}[2^n, A035327(A353240(#)%A080335(n))]`
+`∏{e}[2^n, A035327(A353240(#))]`
 -/
 
-namespace A352750.P9840671727898535382
+namespace A352750.P8065239583643320688
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   2 ^ n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), A035327 (Int.tmod (A353240 (Nat.factorization (f1 n) p)) (A080335 n)).toNat
+  ∏ p ∈ Nat.primeFactors (f1 n), A035327 (A353240 (Nat.factorization (f1 n) p)).toNat
 
 end
 
-end A352750.P9840671727898535382
+end A352750.P8065239583643320688
 
 /-!
 # A352751: Modified Sisyphus function of order 4: a(n) is the concatenation of (number of digits of n)(number digits of n congruent to 0 modulo 4)(number of digits of n congruent to 1 modulo 4)(number of digits of n congruent to 2 modulo 4)(number of digits of n congruent to 3 modulo 4).
@@ -4990,7 +4975,7 @@ end A352754
 /-!
 # A352755: Positive centered cube numbers that can be written as the difference of two positive cubes: a(n) = t*(3*t^2 + 4)*(t^2*(3*t^2 + 4)^2 + 3)/4 with t = 2*n-1 and n > 0.
 
-The programs for A352755, the canonical program `A352755.P16955159392249968499` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352755 has offset 1).
+The programs for A352755, the canonical program `A352755.P16955159392249968499` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352755 has offset 1).
 
 The definition of A352755 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5026,7 +5011,7 @@ end A352755
 
 `A352756(n+1)^3+(A352756(n+1)+1)^3`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352755
@@ -5149,36 +5134,6 @@ def P5700283147465629550.Spec : Prop :=
 /-- Found by the tactic `induction_first_order`. -/
 theorem P5700283147465629550.correct : P5700283147465629550.Spec := by
   sequence_tactic Tactics.induction_first_order [A352756] [A352756.P5700283147465629550.a, A352756.P5865514728052512487.a] []
-
-end A352756
-
-/-! ## A352756.P12173270232008575534
-
-`Δ[3*n^4]+n%(n+1)`
--/
-
-namespace A352756.P12173270232008575534
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n ^ 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ) + ((n % (n + 1) : ℕ) : ℤ)
-
-end
-
-end A352756.P12173270232008575534
-
-namespace A352756
-
-/-- `Δ[3*n^4]+n%(n+1)` -/
-def P12173270232008575534.Spec : Prop :=
-  ∀ n, P12173270232008575534.a n = A352756 (n + 1)
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P12173270232008575534.correct : P12173270232008575534.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A352756] [A352756.P12173270232008575534.f1, A352756.P12173270232008575534.a, A352756.P5865514728052512487.a] []
 
 end A352756
 
@@ -5463,7 +5418,7 @@ end A352758
 /-!
 # A352759: Centered cube numbers that are the difference of two positive cubes; a(n) = 27*t^3*(27*t^6 + 1)/4 with t = 2*n-1.
 
-The programs for A352759, the canonical program `A352759.P2807270408411528565` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352759 has offset 1).
+The programs for A352759, the canonical program `A352759.P2807270408411528565` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352759 has offset 1).
 
 The definition of A352759 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5518,7 +5473,7 @@ end A352759
 
 `A355751(n+1)^3+(A355751(n+1)+1)^3`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352759
@@ -5953,7 +5908,7 @@ end A352774.P3561709969638732274
 /-!
 # A352775: a(n) = pi(n) * (Sum_{n <= q < 2n, q prime} q) + (pi(2n-1) - pi(n-1)) * (Sum_{p <= n, p prime} p).
 
-The programs for A352775, the canonical program `A352775.P2048892064585624364` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352775 has offset 1).
+The programs for A352775, the canonical program `A352775.P2048892064585624364` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352775 has offset 1).
 
 The definition of A352775 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A352753, A352754, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5962,7 +5917,7 @@ The definition of A352775 is `conditional`: the Lean definition is an OEIS formu
 
 `A352753(n+1)+A352754(n+1)`
 
-The canonical program, it is in `Seq.B005.C003`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A352775
@@ -6879,6 +6834,10 @@ namespace A352779
 def P16065827004986729491.Spec : Prop :=
   ∀ n, P16065827004986729491.a n = A352779 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16065827004986729491.correct : P16065827004986729491.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A352779] [A352779.P16065827004986729491.a, A352779.P6023694692476343587.a] []
+
 end A352779
 
 /-! ## A352779.P9995970034231972065
@@ -6901,6 +6860,10 @@ namespace A352779
 /-- `xor(1, (-3)^n-1)` -/
 def P9995970034231972065.Spec : Prop :=
   ∀ n, P9995970034231972065.a n = A352779 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9995970034231972065.correct : P9995970034231972065.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A352779] [A352779.P9995970034231972065.a, A352779.P6023694692476343587.a] []
 
 end A352779
 
@@ -7422,24 +7385,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A352781.P3733500220764071703
-
-/-! ## A352781.P12087639706860548701
-
-`∑[A109812(ϕ²-(ϕ-n))%A017042(n)]`
--/
-
-namespace A352781.P12087639706860548701
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A109812 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (A017042 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A352781.P12087639706860548701
 
 /-! ## A352781.P10381602211953639133
 

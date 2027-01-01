@@ -103,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -2099,49 +2100,26 @@ def P4157080747889305890.Spec : Prop :=
 
 end A249122
 
-/-! ## A249122.P9822231188356632259
+/-! ## A249122.P1287399893822876250
 
-`floor(n/(A250069(A247339(n+1))+1))`
+`floor(n/A259036(A247339(n+1)))`
 -/
 
-namespace A249122.P9822231188356632259
+namespace A249122.P1287399893822876250
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / (A250069 (A247339 (n + 1)).toNat + 1 : ℚ)⌋
+  ⌊(n : ℚ) / (A259036 (A247339 (n + 1)).toNat : ℚ)⌋
 
 end
 
-end A249122.P9822231188356632259
+end A249122.P1287399893822876250
 
 namespace A249122
 
-/-- `floor(n/(A250069(A247339(n+1))+1))` -/
-def P9822231188356632259.Spec : Prop :=
-  ∀ n, P9822231188356632259.a n = A249122 (n + 1)
-
-end A249122
-
-/-! ## A249122.P17605716004701551174
-
-`floor(n/A259036(A247339(n+1)%A029925(n)))`
--/
-
-namespace A249122.P17605716004701551174
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / (A259036 (Int.tmod (A247339 (n + 1)) (A029925 n)).toNat : ℚ)⌋
-
-end
-
-end A249122.P17605716004701551174
-
-namespace A249122
-
-/-- `floor(n/A259036(A247339(n+1)%A029925(n)))` -/
-def P17605716004701551174.Spec : Prop :=
-  ∀ n, P17605716004701551174.a n = A249122 (n + 1)
+/-- `floor(n/A259036(A247339(n+1)))` -/
+def P1287399893822876250.Spec : Prop :=
+  ∀ n, P1287399893822876250.a n = A249122 (n + 1)
 
 end A249122
 
@@ -2191,29 +2169,6 @@ namespace A249122
 /-- `floor(n/A000027(A020639(n*(n+1)+n+2)))` -/
 def P9828875362849265914.Spec : Prop :=
   ∀ n, P9828875362849265914.a n = A249122 (n + 1)
-
-end A249122
-
-/-! ## A249122.P764546464264604277
-
-`floor(n/A020639(A002522(n+1))%A135177(n+1))`
--/
-
-namespace A249122.P764546464264604277
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / (Int.tmod (A020639 (A002522 (n + 1)).toNat) (A135177 (n + 1)) : ℚ)⌋
-
-end
-
-end A249122.P764546464264604277
-
-namespace A249122
-
-/-- `floor(n/A020639(A002522(n+1))%A135177(n+1))` -/
-def P764546464264604277.Spec : Prop :=
-  ∀ n, P764546464264604277.a n = A249122 (n + 1)
 
 end A249122
 
@@ -3649,6 +3604,10 @@ namespace A249133
 /-- `and(1, A017082(n)*A249095(n))` -/
 def P11584391838223660798.Spec : Prop :=
   ∀ n, P11584391838223660798.a n = A249133 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P11584391838223660798.correct : P11584391838223660798.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A249133] [A249133.P11584391838223660798.a, A249133.P6513466101138431158.a] [A017082, A017082.P2752029902419272103.a, A249095, A249095.P14931875295036221106.a, A007318, A007318.P11755526479805562006.a, A122800, A122800.P16993477240022882628.a, A045928, A045928.P6418909097058057068.a, A028391, A028391.P17198271841435315725.a]
 
 end A249133
 
@@ -7652,43 +7611,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249171.P15275440717278786278
-
-/-! ## A249171.P3915238027307259747
-
-`A249172(A004736(n+1))%A249237(n+1)`
--/
-
-namespace A249171.P3915238027307259747
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A249172 (A004736 (n + 1)).toNat) (A249237 (n + 1))
-
-end
-
-end A249171.P3915238027307259747
-
-/-! ## A249171.P17845941800594350629
-
-`A249172((C(comp[∑[n]]-n, 2)-n)%A031673(n+1))`
--/
-
-namespace A249171.P17845941800594350629
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249172 (Int.tmod ((Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)).toNat 2 : ℤ) - (n : ℤ)) (A031673 (n + 1))).toNat
-
-end
-
-end A249171.P17845941800594350629
 
 /-!
 # A249172: Number of length 1+6 0..n arrays with every seven consecutive terms having four times the sum of some three elements equal to three times the sum of the remaining four.

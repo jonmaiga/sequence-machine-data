@@ -111,6 +111,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2858,6 +2859,10 @@ namespace A228318
 def P5507320965778171684.Spec : Prop :=
   ∀ n, (P5507320965778171684.a n : ℤ) = A228318 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5507320965778171684.correct : P5507320965778171684.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A228318] [A228318.P5507320965778171684.a, A228318.P17680154182974769730.a] []
+
 end A228318
 
 /-! ## A228318.P10338265066166570520
@@ -2880,6 +2885,10 @@ namespace A228318
 /-- `or(1, (4*n+10)*(n+1)+4)` -/
 def P10338265066166570520.Spec : Prop :=
   ∀ n, (P10338265066166570520.a n : ℤ) = A228318 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10338265066166570520.correct : P10338265066166570520.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A228318] [A228318.P10338265066166570520.a, A228318.P17680154182974769730.a] []
 
 end A228318
 
@@ -4300,21 +4309,6 @@ end A228333
 
 The programs for A228334, there is no canonical definition to state claims against.
 -/
-
-/-! ## A228334.P11265167281115410444
-
-`sqrt(A180401(n+1)%A180376(n+1))*A236376(n)`
--/
-
-namespace A228334.P11265167281115410444
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A180401 (n + 1)) (A180376 (n + 1)) : ℝ) * (A236376 n : ℝ)
-
-end
-
-end A228334.P11265167281115410444
 
 /-! ## A228334.P5954763602785310524
 
@@ -12947,72 +12941,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228389.P3049970392396192776
-
-/-!
-# A228390: T(n,k)=Number of nXk binary arrays with top left value 1 and no two ones adjacent horizontally or vertically.
-
-The programs for A228390, there is no canonical definition to state claims against.
--/
-
-/-! ## A228390.P7768873958720807401
-
-`A060471(A036355(n))%A137674(2*(n+1))`
--/
-
-namespace A228390.P7768873958720807401
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060471 (A036355 n).toNat) (A137674 (2 * (n + 1)))
-
-end
-
-end A228390.P7768873958720807401
-
-/-! ## A228390.P3793185411241647349
-
-`A331206(A304718(n))%A331205(A304718(n))`
--/
-
-namespace A228390.P3793185411241647349
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331206 (A304718 n).toNat) (A331205 (A304718 n).toNat)
-
-end
-
-end A228390.P3793185411241647349
-
-/-! ## A228390.P5906092540065955315
-
-`A060471(A036355(n))%A331205(n)`
--/
-
-namespace A228390.P5906092540065955315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060471 (A036355 n).toNat) (A331205 n)
-
-end
-
-end A228390.P5906092540065955315
-
-/-! ## A228390.P1371476811149721583
-
-`A331206(A304718(n)%A331205(n))`
--/
-
-namespace A228390.P1371476811149721583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331206 (Int.tmod (A304718 n) (A331205 n)).toNat
-
-end
-
-end A228390.P1371476811149721583
 
 /-!
 # A228391: Volume of elliptic cone (rounded down) with semi-minor axis = height = n and semi-major axis = 3*n/2.

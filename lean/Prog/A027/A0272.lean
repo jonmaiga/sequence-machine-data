@@ -168,21 +168,6 @@ end
 
 end A027200.P11267625246418493100
 
-/-! ## A027200.P11488958973032317083
-
-`A026807(n+1)-A027193(A010766(n+1)%A335389(n+1))`
--/
-
-namespace A027200.P11488958973032317083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026807 (n + 1) - A027193 (Int.tmod (A010766 (n + 1)) (A335389 (n + 1))).toNat
-
-end
-
-end A027200.P11488958973032317083
-
 /-!
 # A027201: a(n) = self-convolution of row n of array T given by A026714.
 

@@ -109,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -456,6 +457,10 @@ namespace A050914
 /-- `-xor(-1, 3^n*n)` -/
 def P17236702035687483910.Spec : Prop :=
   ∀ n, P17236702035687483910.a n = A050914 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17236702035687483910.correct : P17236702035687483910.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A050914] [A050914.P17236702035687483910.a, A050914.P3795340419774393656.a] []
 
 end A050914
 
@@ -1549,6 +1554,10 @@ namespace A050916
 def P1654608536382727230.Spec : Prop :=
   ∀ n, P1654608536382727230.a n = A050916 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1654608536382727230.correct : P1654608536382727230.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A050916] [A050916.P1654608536382727230.a, A050916.P966275114646513705.a] []
+
 end A050916
 
 /-! ## A050916.P15957352997654277227
@@ -2170,6 +2179,10 @@ namespace A050919
 def P14535660443529400862.Spec : Prop :=
   ∀ n, P14535660443529400862.a n = A050919 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14535660443529400862.correct : P14535660443529400862.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A050919] [A050919.P14535660443529400862.a, A050919.P18278914643895436143.a] []
+
 end A050919
 
 /-! ## A050919.P10176203650522123973
@@ -2192,6 +2205,10 @@ namespace A050919
 /-- `-xor(7^n*n, -1)` -/
 def P10176203650522123973.Spec : Prop :=
   ∀ n, P10176203650522123973.a n = A050919 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10176203650522123973.correct : P10176203650522123973.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A050919] [A050919.P10176203650522123973.a, A050919.P18278914643895436143.a] []
 
 end A050919
 
@@ -3849,21 +3866,6 @@ end A050932
 
 The programs for A050934, there is no canonical definition to state claims against.
 -/
-
-/-! ## A050934.P5472481230915293848
-
-`A081377(A164001(n+1)%A227046(n+1))`
--/
-
-namespace A050934.P5472481230915293848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081377 (Int.tmod (A164001 (n + 1)) (A227046 (n + 1))).toNat
-
-end
-
-end A050934.P5472481230915293848
 
 /-! ## A050934.P1314604631500922427
 

@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -3869,6 +3870,10 @@ namespace A160538
 def P16939869874935193716.Spec : Prop :=
   ∀ n, P16939869874935193716.a n = A160538 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16939869874935193716.correct : P16939869874935193716.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A160538] [A160538.P16939869874935193716.f1, A160538.P16939869874935193716.a, A160538.P2096202092056556085.a] []
+
 end A160538
 
 /-! ## A160538.P18239421104147368649
@@ -5375,29 +5380,6 @@ namespace A160543
 /-- `∑[char[∑[and(2, -n)^4]]]+n` -/
 def P562565901509348105.Spec : Prop :=
   ∀ n, (P562565901509348105.a n : ℤ) = A160543 (n + 1)
-
-end A160543
-
-/-! ## A160543.P9023131603638904564
-
-`floor(n/16)+(n+1)%(n+2)`
--/
-
-namespace A160543.P9023131603638904564
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 16⌋ + (((n + 1) % (n + 2) : ℕ) : ℤ)
-
-end
-
-end A160543.P9023131603638904564
-
-namespace A160543
-
-/-- `floor(n/16)+(n+1)%(n+2)` -/
-def P9023131603638904564.Spec : Prop :=
-  ∀ n, P9023131603638904564.a n = A160543 (n + 1)
 
 end A160543
 

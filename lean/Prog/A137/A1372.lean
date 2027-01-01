@@ -107,7 +107,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -115,6 +114,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -7143,6 +7143,10 @@ namespace A137235
 /-- `∑[xor(4, A168361(n+1))]` -/
 def P3198379966629507892.Spec : Prop :=
   ∀ n, P3198379966629507892.a n = A137235 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P3198379966629507892.correct : P3198379966629507892.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A137235] [A137235.P3198379966629507892.f1, A137235.P3198379966629507892.a, A137235.P4195011292957691142.a] [A168361, A168361.P16327445147630340855.a]
 
 end A137235
 
@@ -15339,54 +15343,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137297.P14188281048646425114
-
-/-!
-# A137298: Triangle read by rows: coefficients of a Hermite-like set of recursive polynomials that appear by integration to be orthogonal using the substitution on the Hermite recursion of n->f(n) where f(n)=A000931[n] is the Padovan sequence.
-
-The programs for A137298, there is no canonical definition to state claims against.
--/
-
-/-! ## A137298.P12372720078882539735
-
-`A178090(comp[∑[n]])%A323579(n+3)`
--/
-
-namespace A137298.P12372720078882539735
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A178090 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A323579 (n + 3))
-
-end
-
-end A137298.P12372720078882539735
-
-/-! ## A137298.P11349647569313902226
-
-`A178090(comp[∑[n]])%A323536(A080036(n))`
--/
-
-namespace A137298.P11349647569313902226
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A178090 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A323536 (A080036 n).toNat)
-
-end
-
-end A137298.P11349647569313902226
 

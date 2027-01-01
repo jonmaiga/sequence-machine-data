@@ -6688,21 +6688,6 @@ end A277857.P3745389995582805537
 The programs for A277858, there is no canonical definition to state claims against.
 -/
 
-/-! ## A277858.P17451511105767010919
-
-`A277845(n+1)%A002189(n)`
--/
-
-namespace A277858.P17451511105767010919
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A277845 (n + 1)) (A002189 n)
-
-end
-
-end A277858.P17451511105767010919
-
 /-! ## A277858.P6266404193673355671
 
 `lcm(A123271(n+2), A277845(n+1))`
@@ -8566,21 +8551,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A277870.P8428765282496027434
-
-/-! ## A277870.P1323520075003089740
-
-`A191677(A071904(n+1)%A308963(n+1))`
--/
-
-namespace A277870.P1323520075003089740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191677 (Int.tmod (A071904 (n + 1)) (A308963 (n + 1))).toNat
-
-end
-
-end A277870.P1323520075003089740
 
 /-! ## A277870.P18221714230046587249
 
@@ -11093,21 +11063,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A277899.P9971260941783083948
-
-/-! ## A277899.P4010426441907386429
-
-`A119387(A030101(n)%A372337(3*n+1))`
--/
-
-namespace A277899.P4010426441907386429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119387 (Int.tmod (A030101 n) (A372337 (3 * n + 1))).toNat
-
-end
-
-end A277899.P4010426441907386429
 
 /-! ## A277899.P17036095817550011980
 

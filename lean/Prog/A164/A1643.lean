@@ -51,7 +51,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -3096,21 +3095,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164309.P6444823858025531341
-
-/-! ## A164309.P14479570016902590876
-
-`A267099(A164279(n)%A048578(n))`
--/
-
-namespace A164309.P14479570016902590876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267099 (Int.tmod (A164279 n) (A048578 n)).toNat
-
-end
-
-end A164309.P14479570016902590876
 
 /-!
 # A164310: a(n) = 6*a(n-1) - 6*a(n-2) for n > 1; a(0) = 4, a(1) = 15.
@@ -6344,21 +6328,6 @@ end
 
 end A164329.P10378360882507887361
 
-/-! ## A164329.P16492664413245586595
-
-`A050674(A121684(n+1)%A154562(2*n+5))`
--/
-
-namespace A164329.P16492664413245586595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050674 (Int.tmod (A121684 (n + 1)) (A154562 (2 * n + 5))).toNat
-
-end
-
-end A164329.P16492664413245586595
-
 /-! ## A164329.P16152502304994383875
 
 `A053392(p?[A055649(n+8)])`
@@ -7127,24 +7096,6 @@ end A164339.P18119071179278004240
 
 The programs for A164342, there is no canonical definition to state claims against.
 -/
-
-/-! ## A164342.P12377134843239545650
-
-`A214418(n+1)%p?[2^n-1]`
--/
-
-namespace A164342.P12377134843239545650
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A214418 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A164342.P12377134843239545650
 
 /-! ## A164342.P10098740621778622838
 

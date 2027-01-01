@@ -97,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1117,6 +1118,10 @@ namespace A323824
 def P672353358870791270.Spec : Prop :=
   ∀ n, (P672353358870791270.a n : ℤ) = A323824 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P672353358870791270.correct : P672353358870791270.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A323824] [A323824.P672353358870791270.a, A323824.P9874569052914483524.a] []
+
 end A323824
 
 /-! ## A323824.P13793061867326330387
@@ -1139,6 +1144,10 @@ namespace A323824
 /-- `xor(1, 4*a(n-1))` -/
 def P13793061867326330387.Spec : Prop :=
   ∀ n, (P13793061867326330387.a n : ℤ) = A323824 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13793061867326330387.correct : P13793061867326330387.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A323824] [A323824.P13793061867326330387.a, A323824.P9874569052914483524.a] []
 
 end A323824
 
@@ -1656,21 +1665,6 @@ end A323829.P18246401411788493584
 
 The programs for A323832, there is no canonical definition to state claims against.
 -/
-
-/-! ## A323832.P17617080191543500929
-
-`A306384(n)%A302024(A299287(n))`
--/
-
-namespace A323832.P17617080191543500929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A306384 n) (A302024 (A299287 n).toNat)
-
-end
-
-end A323832.P17617080191543500929
 
 /-! ## A323832.P13675586197851968554
 

@@ -86,6 +86,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -4307,6 +4308,10 @@ namespace A293046
 /-- `ceil(2^(n-1)-n^and(1, n))` -/
 def P16052434814557486359.Spec : Prop :=
   ∀ n, P16052434814557486359.a n = A293046 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16052434814557486359.correct : P16052434814557486359.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A293046] [A293046.P16052434814557486359.a, A293046.P4899036897174396438.a] []
 
 end A293046
 

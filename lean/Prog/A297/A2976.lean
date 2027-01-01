@@ -80,7 +80,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -1636,27 +1636,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A297621.P7962787732623564299
-
-/-!
-# A297622: Triangle read by rows: a(n,k) is the number of k X n matrices which are the first k rows of an alternating sign matrix of size n.
-
-The programs for A297622, there is no canonical definition to state claims against.
--/
-
-/-! ## A297622.P8029179782987238779
-
-`A137706(A008279(n))%A344360(n+1)`
--/
-
-namespace A297622.P8029179782987238779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A137706 (A008279 n).toNat) (A344360 (n + 1))
-
-end
-
-end A297622.P8029179782987238779
 
 /-!
 # A297624: Numbers k such that Fibonacci(2*k+1) and Fibonacci(2*k-1) are prime.
@@ -3973,32 +3952,6 @@ namespace A297662
 /-- `3*lcm(n, n+1)²/4` -/
 def P6663192132947210985.Spec : Prop :=
   ∀ n, P6663192132947210985.a n = (A297662 (n + 1) : ℚ)
-
-end A297662
-
-/-! ## A297662.P18011364468694583752
-
-`∑[3*(n%(n+1))^3]`
--/
-
-namespace A297662.P18011364468694583752
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * (n % (n + 1)) ^ 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A297662.P18011364468694583752
-
-namespace A297662
-
-/-- `∑[3*(n%(n+1))^3]` -/
-def P18011364468694583752.Spec : Prop :=
-  ∀ n, (P18011364468694583752.a n : ℤ) = A297662 (n + 1)
 
 end A297662
 

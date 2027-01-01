@@ -68,7 +68,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C004
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
@@ -99,9 +98,9 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -3349,21 +3348,6 @@ end A242647.P10023659592731083411
 The programs for A242649, there is no canonical definition to state claims against.
 -/
 
-/-! ## A242649.P14267072776515244209
-
-`A323240(A339318(n+1)%A193761(2*n+1))`
--/
-
-namespace A242649.P14267072776515244209
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323240 (Int.tmod (A339318 (n + 1)) (A193761 (2 * n + 1))).toNat
-
-end
-
-end A242649.P14267072776515244209
-
 /-! ## A242649.P13247830261549661634
 
 `A156251(A339319(n+1))`
@@ -3393,21 +3377,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242649.P2319144458268613994
-
-/-! ## A242649.P5295063760579892381
-
-`A340854(A057567(n+1)%A330309(n+1))`
--/
-
-namespace A242649.P5295063760579892381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340854 (Int.tmod (A057567 (n + 1)) (A330309 (n + 1))).toNat
-
-end
-
-end A242649.P5295063760579892381
 
 /-!
 # A242650: For any number m there is a number k such that m-k^3 is congruent mod 96 to one of these 12 numbers.
@@ -4997,6 +4966,10 @@ namespace A242659
 /-- `(n-1)^3-xor(n, -1)` -/
 def P13951296273276025907.Spec : Prop :=
   ∀ n, P13951296273276025907.a n = A242659 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13951296273276025907.correct : P13951296273276025907.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A242659] [A242659.P13951296273276025907.a, A242659.P11891183138377020416.a] []
 
 end A242659
 

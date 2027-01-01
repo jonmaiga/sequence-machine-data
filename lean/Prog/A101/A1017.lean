@@ -76,6 +76,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3248,23 +3249,23 @@ end
 
 end A101743.P5832968753880042618
 
-/-! ## A101743.P6664324554137080402
+/-! ## A101743.P1638538002009823099
 
-`∑{d}[A101742(n+1), A000041(C(#%5, #))]`
+`∑{d}[A101742(n+1), A000041(C(#, #))]`
 -/
 
-namespace A101743.P6664324554137080402
+namespace A101743.P1638538002009823099
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A101742 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A000041 (Nat.choose (d % 5) d)
+  ∑ d ∈ Nat.divisors (f1 n).natAbs, A000041 (Nat.choose d d)
 
 end
 
-end A101743.P6664324554137080402
+end A101743.P1638538002009823099
 
 /-!
 # A101744: Triangular numbers which are 10-almost primes.

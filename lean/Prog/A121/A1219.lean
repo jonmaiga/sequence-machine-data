@@ -10322,26 +10322,3 @@ def P10593113359104917652.Spec : Prop :=
 
 end A121998
 
-/-! ## A121998.P5997448316750569586
-
-`A135223(A169582(n+1)%A045765(n+1))`
--/
-
-namespace A121998.P5997448316750569586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135223 (Int.tmod (A169582 (n + 1)) (A045765 (n + 1))).toNat
-
-end
-
-end A121998.P5997448316750569586
-
-namespace A121998
-
-/-- `A135223(A169582(n+1)%A045765(n+1))` -/
-def P5997448316750569586.Spec : Prop :=
-  ∀ n, P5997448316750569586.a n = A121998 (n + 2)
-
-end A121998
-

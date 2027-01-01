@@ -3497,29 +3497,6 @@ def P13786171583504112466.Spec : Prop :=
 
 end A293408
 
-/-! ## A293408.P17352614181526299623
-
-`round(n/ϕ*n%(n+1))`
--/
-
-namespace A293408.P17352614181526299623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n : ℝ) / Real.goldenRatio * ((n % (n + 1) : ℕ) : ℝ))
-
-end
-
-end A293408.P17352614181526299623
-
-namespace A293408
-
-/-- `round(n/ϕ*n%(n+1))` -/
-def P17352614181526299623.Spec : Prop :=
-  ∀ n, P17352614181526299623.a n = A293408 n
-
-end A293408
-
 /-! ## A293408.P14953366596448946202
 
 `lcm((-1)^(n+1), round(n²/ϕ))`
@@ -12019,6 +11996,24 @@ end A293463.P15088466432365715913
 The programs for A293464, there is no canonical definition to state claims against.
 -/
 
+/-! ## A293464.P5175271880341704120
+
+`∑[A327550(n)*(-1)^n]`
+-/
+
+namespace A293464.P5175271880341704120
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327550 n * (-1) ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A293464.P5175271880341704120
+
 /-! ## A293464.P1202832852841976839
 
 `∑[(-2)^n*A000041(n)]`
@@ -12036,24 +12031,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293464.P1202832852841976839
-
-/-! ## A293464.P16594484115485672091
-
-`∑[A327550(n)*(-1)^(n%2)]`
--/
-
-namespace A293464.P16594484115485672091
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327550 n * (-1) ^ (n % 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A293464.P16594484115485672091
 
 /-! ## A293464.P9862624733024216905
 
@@ -16015,27 +15992,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A293497.P4728369692392557924
-
-/-! ## A293497.P4252459848153423792
-
-`col(lt[0, row(n)%2])%17`
--/
-
-namespace A293497.P4252459848153423792
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow n % 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triCol (SequenceMachineLib.nth (fun j => f1 j < f2 j) n) % 17
-
-end
-
-end A293497.P4252459848153423792
 
 /-! ## A293497.P12406281004375013251
 

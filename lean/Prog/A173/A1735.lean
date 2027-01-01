@@ -105,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3991,6 +3992,10 @@ namespace A173524
 /-- `a(floor(n/4))+and(3, n)` -/
 def P4853917848569825488.Spec : Prop :=
   ∀ n, (P4853917848569825488.a n : ℤ) = A173524 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4853917848569825488.correct : P4853917848569825488.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173524] [A173524.P4853917848569825488.a, A173524.P13458821933964064182.a] []
 
 end A173524
 
@@ -11678,14 +11683,12 @@ def P274512626877620238.Spec : Prop :=
 
 end A173562
 
-/-! ## A173562.P6631504102375279477
+/-! ## A173562.P9707606386755396904
 
-`∑[∑[floor(a(n-4))]]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=2, a(4)=3`
-
-`floor` is left out, it is the identity on integers.
+`∑[∑[a(n-4)]]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=2, a(4)=3`
 -/
 
-namespace A173562.P6631504102375279477
+namespace A173562.P9707606386755396904
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 2, 3] fun n f2 =>
@@ -11699,13 +11702,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A173562.P6631504102375279477
+end A173562.P9707606386755396904
 
 namespace A173562
 
-/-- `∑[∑[floor(a(n-4))]]` -/
-def P6631504102375279477.Spec : Prop :=
-  ∀ n, (P6631504102375279477.a n : ℤ) = A173562 n
+/-- `∑[∑[a(n-4)]]` -/
+def P9707606386755396904.Spec : Prop :=
+  ∀ n, (P9707606386755396904.a n : ℤ) = A173562 n
 
 end A173562
 
@@ -11732,35 +11735,6 @@ namespace A173562
 /-- `record[round((1-n)²+(n-3)/4)]` -/
 def P6469948233840604071.Spec : Prop :=
   ∀ n, P6469948233840604071.a n = A173562 n
-
-end A173562
-
-/-! ## A173562.P15396506689476309294
-
-`∑[∑[a(n-4)%4]]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=2, a(4)=3`
--/
-
-namespace A173562.P15396506689476309294
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 2, 3] fun n f2 =>
-  f2 (n - 4) % 4
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173562.P15396506689476309294
-
-namespace A173562
-
-/-- `∑[∑[a(n-4)%4]]` -/
-def P15396506689476309294.Spec : Prop :=
-  ∀ n, (P15396506689476309294.a n : ℤ) = A173562 n
 
 end A173562
 
@@ -12839,21 +12813,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173585.P12494103326903911945
-
-/-! ## A173585.P14630074687000376319
-
-`A156599(n)%A329665(n+1)*A156599(n)`
--/
-
-namespace A173585.P14630074687000376319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A156599 n) (A329665 (n + 1)) * A156599 n
-
-end
-
-end A173585.P14630074687000376319
 
 /-!
 # A173587: Primes of the form x^3 + 2y^3, with x,y >0.

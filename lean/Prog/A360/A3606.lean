@@ -46,7 +46,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -102,7 +101,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2585,21 +2583,6 @@ end A360618
 The programs for A360620, there is no canonical definition to state claims against.
 -/
 
-/-! ## A360620.P4124221066246617727
-
-`A362553(n)%A179793(2*(n+1))`
--/
-
-namespace A360620.P4124221066246617727
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362553 n) (A179793 (2 * (n + 1)))
-
-end
-
-end A360620.P4124221066246617727
-
 /-! ## A360620.P10581039559679425784
 
 `A362553(n)+A097806(A083575(n))`
@@ -2629,21 +2612,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360620.P3368014240090021177
-
-/-! ## A360620.P14213817687970766350
-
-`A362553(n)%A006889(A006456(n))`
--/
-
-namespace A360620.P14213817687970766350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362553 n) (A006889 (A006456 n).toNat)
-
-end
-
-end A360620.P14213817687970766350
 
 /-! ## A360620.P4755879929514817167
 
@@ -4924,21 +4892,6 @@ end
 
 end A360654.P9605267596058356983
 
-/-! ## A360654.P9060009359702242029
-
-`A360655(n+2)-A135227(A128373(n+2))%A017449(n)`
--/
-
-namespace A360654.P9060009359702242029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360655 (n + 2) - Int.tmod (A135227 (A128373 (n + 2)).toNat) (A017449 n)
-
-end
-
-end A360654.P9060009359702242029
-
 /-!
 # A360655: Irregular table read by rows; for n > 1, the n-th row lists the numbers of the form binomial(m+1, k) such that binomial(m, k) = n.
 
@@ -4989,21 +4942,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360655.P4984168803968258955
-
-/-! ## A360655.P10266343417062916092
-
-`A360654(n+2)+A135227(A128373(n+2))%A017449(n)`
--/
-
-namespace A360655.P10266343417062916092
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360654 (n + 2) + Int.tmod (A135227 (A128373 (n + 2)).toNat) (A017449 n)
-
-end
-
-end A360655.P10266343417062916092
 
 /-!
 # A360657: Number triangle T associated with 2-Stirling numbers and Lehmer-Comtet numbers (see Comments and Formula section).

@@ -102,21 +102,6 @@ set_option linter.unreachableTactic false
 The programs for A377000, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377000.P3445248704328831390
-
-`A208671(A014132(n+1)%A365368(3*n+4))`
--/
-
-namespace A377000.P3445248704328831390
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208671 (Int.tmod (A014132 (n + 1)) (A365368 (3 * n + 4))).toNat
-
-end
-
-end A377000.P3445248704328831390
-
 /-! ## A377000.P9459881386533107102
 
 `A088519(A208919(n+2))`
@@ -1364,25 +1349,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A377021.P18084719392847759928
-
-/-! ## A377021.P5308410140860384904
-
-`comp[A082294(n+1)%A005820(n+1)-1]+1`
--/
-
-namespace A377021.P5308410140860384904
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A082294 (n + 1)) (A005820 (n + 1)) - 1
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1
-
-end
-
-end A377021.P5308410140860384904
 
 /-! ## A377021.P1596152553511869443
 
@@ -3234,21 +3200,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377060.P1015837592213307078
-
-/-! ## A377060.P7100369074166272804
-
-`A240542(A008327(n)%A219915(3*(n+1)))`
--/
-
-namespace A377060.P7100369074166272804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240542 (Int.tmod (A008327 n) (A219915 (3 * (n + 1)))).toNat
-
-end
-
-end A377060.P7100369074166272804
 
 /-! ## A377060.P9138554753351740925
 

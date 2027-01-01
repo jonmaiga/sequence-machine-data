@@ -3087,21 +3087,6 @@ end A039649
 The programs for A039650, there is no canonical definition to state claims against.
 -/
 
-/-! ## A039650.P16983135710177584996
-
-`A039649(A039649(A039649(n+1))%A349168(n+1))`
--/
-
-namespace A039650.P16983135710177584996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039649 (Int.tmod (A039649 (A039649 (n + 1)).toNat) (A349168 (n + 1))).toNat
-
-end
-
-end A039650.P16983135710177584996
-
 /-! ## A039650.P5173338956446099441
 
 `A000005(A066781(A000005(A066781(n+1))))`
@@ -4306,21 +4291,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A039671.P16177014960006047905
-
-/-! ## A039671.P10490352582988034566
-
-`a(n-1)+(A087447(n)-A336482(n))%A001788(n+1)` with `a(0)=1, a(1)=1`
--/
-
-namespace A039671.P10490352582988034566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  a (n - 1) + Int.tmod (A087447 n - A336482 n) (A001788 (n + 1))
-
-end
-
-end A039671.P10490352582988034566
 
 /-! ## A039671.P3977418916202221811
 

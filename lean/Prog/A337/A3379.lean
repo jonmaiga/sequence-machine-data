@@ -6294,29 +6294,6 @@ def P8356488403455815842.Spec : Prop :=
 
 end A337955
 
-/-! ## A337955.P16831610280127826848
-
-`A128767(n+1)-(A337952(n+1)%A128767(n+1))%A338951(n+1)`
--/
-
-namespace A337955.P16831610280127826848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128767 (n + 1) - Int.tmod (Int.tmod (A337952 (n + 1)) (A128767 (n + 1))) (A338951 (n + 1))
-
-end
-
-end A337955.P16831610280127826848
-
-namespace A337955
-
-/-- `A128767(n+1)-(A337952(n+1)%A128767(n+1))%A338951(n+1)` -/
-def P16831610280127826848.Spec : Prop :=
-  ∀ n, P16831610280127826848.a n = A337955 (n + 1)
-
-end A337955
-
 /-!
 # A337956: Number of oriented colorings of the 8 cubic facets of a tesseract or of the 8 vertices of a hyperoctahedron.
 
@@ -9922,27 +9899,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A337988.P10419512958482885168
-
-/-!
-# A337991: Triangle read by rows: T(n,m) = Sum_{i=1..n} C(n,i-m)*C(n+m-i,i-1)*C(n+m-i,m)/n, with T(0,0)=1.
-
-The programs for A337991, there is no canonical definition to state claims against.
--/
-
-/-! ## A337991.P2128911942504782942
-
-`A177151(A193920(n))%A090790(n+1)`
--/
-
-namespace A337991.P2128911942504782942
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A177151 (A193920 n).toNat) (A090790 (n + 1))
-
-end
-
-end A337991.P2128911942504782942
 
 /-!
 # A337992: a(n) = Sum_{k=0..n} (n+1)*2^(n+k)*hypergeom([-n, k-n+1], [2], 1/2). Row sums of A337617.

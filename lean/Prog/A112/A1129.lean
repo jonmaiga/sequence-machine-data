@@ -4452,21 +4452,6 @@ end A112969
 The programs for A112970, there is no canonical definition to state claims against.
 -/
 
-/-! ## A112970.P396859484430565912
-
-`A350126(A003602(n+1)%A350141(n+1))`
--/
-
-namespace A112970.P396859484430565912
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350126 (Int.tmod (A003602 (n + 1)) (A350141 (n + 1))).toNat
-
-end
-
-end A112970.P396859484430565912
-
 /-! ## A112970.P1870435308362432296
 
 `A112971(A055645(n))`

@@ -939,24 +939,6 @@ end
 
 end A173404.P17951049583927906972
 
-/-! ## A173404.P5730982361289524504
-
-`∑[A294775(A034856(n+1))%A267947(n+1)]`
--/
-
-namespace A173404.P5730982361289524504
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294775 (A034856 (n + 1)).toNat) (A267947 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173404.P5730982361289524504
-
 /-!
 # A173406: This sequence starts with any odd, composite number, like 15. There exists a power of two such that every 2^n + s_i is composite, where s_i is a term in the sequence less than 2^n. For example, 128+15=143, 512+15=527, 512+143=655, etc.
 
@@ -1056,6 +1038,21 @@ end
 
 end A173407.P18057399345229254178
 
+/-! ## A173407.P5775006756251823062
+
+`a(n-1)+A002106(n+1)` with `a(0)=1`
+-/
+
+namespace A173407.P5775006756251823062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + A002106 (n + 1)
+
+end
+
+end A173407.P5775006756251823062
+
 /-! ## A173407.P12987076002188007231
 
 `A002106(n+1)+a(A023443(n))` with `a(0)=1`
@@ -1106,21 +1103,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173407.P6625309212822513434
-
-/-! ## A173407.P540574849489615736
-
-`a(n-1)+A002106(n+1)%A270866(n+1)` with `a(0)=1`
--/
-
-namespace A173407.P540574849489615736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A002106 (n + 1)) (A270866 (n + 1))
-
-end
-
-end A173407.P540574849489615736
 
 /-!
 # A173409: The number of imperfect staircase polygons counted by diagonal length (also the distance of the terminal vertex from the origin).
@@ -1704,6 +1686,21 @@ end
 
 end A173420.P14656663139247827243
 
+/-! ## A173420.P11849141393369675217
+
+`A116996(A226151(n+1))`
+-/
+
+namespace A173420.P11849141393369675217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116996 (A226151 (n + 1)).toNat
+
+end
+
+end A173420.P11849141393369675217
+
 /-! ## A173420.P15147582260281838137
 
 `A161680(A226151(1+n)+1)`
@@ -1766,21 +1763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173420.P7684510646633376931
-
-/-! ## A173420.P12243398271519219433
-
-`A116996(A226151(n+1)%(63*(n+1)))`
--/
-
-namespace A173420.P12243398271519219433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116996 (Int.tmod (A226151 (n + 1)) (63 * (n + 1) : ℤ)).toNat
-
-end
-
-end A173420.P12243398271519219433
 
 /-! ## A173420.P11974993415215429082
 
@@ -2466,6 +2448,10 @@ namespace A173433
 def P9764031281860201743.Spec : Prop :=
   ∀ n, P9764031281860201743.a n = A173433 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9764031281860201743.correct : P9764031281860201743.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A173433] [A173433.P9764031281860201743.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a, A001611, A001611.P16593652898942925329.a]
+
 end A173433
 
 /-! ## A173433.P3636729724624074500
@@ -2488,6 +2474,10 @@ namespace A173433
 /-- `A000045(n)+1-a(n-3)` -/
 def P3636729724624074500.Spec : Prop :=
   ∀ n, P3636729724624074500.a n = A173433 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3636729724624074500.correct : P3636729724624074500.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A173433] [A173433.P3636729724624074500.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a]
 
 end A173433
 
@@ -2530,6 +2520,10 @@ namespace A173433
 /-- `A173434(n+1)+A173432(n+1)` -/
 def P15362937491117744294.Spec : Prop :=
   ∀ n, P15362937491117744294.a n = A173433 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15362937491117744294.correct : P15362937491117744294.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173433] [A173433.P15362937491117744294.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a, A173432, A173432.P11309562438191916177.a, A173434, A173434.P2348795158739368342.a]
 
 end A173433
 
@@ -2576,6 +2570,10 @@ namespace A173433
 /-- `A131531(n+1)+A173434(n+1)+1` -/
 def P13811946288305036823.Spec : Prop :=
   ∀ n, P13811946288305036823.a n = A173433 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13811946288305036823.correct : P13811946288305036823.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173433] [A173433.P13811946288305036823.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a, A131531, A131531.P448822105028567874.a, A173434, A173434.P2348795158739368342.a]
 
 end A173433
 
@@ -2645,6 +2643,10 @@ namespace A173433
 /-- `A000045(n+1)-A173434(n+1)` -/
 def P2196569632259287149.Spec : Prop :=
   ∀ n, P2196569632259287149.a n = A173433 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2196569632259287149.correct : P2196569632259287149.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173433] [A173433.P2196569632259287149.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a, A173434, A173434.P2348795158739368342.a]
 
 end A173433
 
@@ -2793,6 +2795,10 @@ namespace A173433
 def P12919581804777604426.Spec : Prop :=
   ∀ n, P12919581804777604426.a n = A173433 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12919581804777604426.correct : P12919581804777604426.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173433] [A173433.P12919581804777604426.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a, A279890, A279890.P15142953968091550547.a]
+
 end A173433
 
 /-! ## A173433.P1388520859465207576
@@ -2867,6 +2873,10 @@ namespace A173433
 /-- `2*A000045(n+1)-A279890(n+1)` -/
 def P6866015785811709381.Spec : Prop :=
   ∀ n, P6866015785811709381.a n = A173433 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6866015785811709381.correct : P6866015785811709381.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173433] [A173433.P6866015785811709381.a, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a] [A000045, A000045.P1633355882836688186.a, A279890, A279890.P15142953968091550547.a]
 
 end A173433
 
@@ -3216,6 +3226,10 @@ namespace A173434
 def P10954072758663899687.Spec : Prop :=
   ∀ n, P10954072758663899687.a n = A173434 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10954072758663899687.correct : P10954072758663899687.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173434] [A173434.P10954072758663899687.a, A173434.P2348795158739368342.a] [A173432, A173432.P11309562438191916177.a, A173433, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a, A000045, A000045.P1633355882836688186.a]
+
 end A173434
 
 /-! ## A173434.P105735617743374552
@@ -3261,6 +3275,10 @@ namespace A173434
 /-- `A173433(n+1)-(A131531(n+1)+1)` -/
 def P2120169185288371330.Spec : Prop :=
   ∀ n, P2120169185288371330.a n = A173434 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2120169185288371330.correct : P2120169185288371330.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173434] [A173434.P2120169185288371330.a, A173434.P2348795158739368342.a] [A131531, A131531.P448822105028567874.a, A173433, A173433.P17813042910063478137.f1, A173433.P17813042910063478137.a, A000045, A000045.P1633355882836688186.a]
 
 end A173434
 

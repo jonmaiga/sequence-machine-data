@@ -100,7 +100,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -317,21 +316,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390309.P16639777372029222600
-
-/-! ## A390309.P17760566195550789519
-
-`A253565(A333220(n+1)%A153663(n+1))`
--/
-
-namespace A390309.P17760566195550789519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A253565 (Int.tmod (A333220 (n + 1)) (A153663 (n + 1))).toNat
-
-end
-
-end A390309.P17760566195550789519
 
 /-!
 # A390310: a(n) = if(n mod 3 = 0, n/3, 4 * n + (-1)^(n mod 3)).
@@ -1198,29 +1182,6 @@ def P14324731915381538911.Spec : Prop :=
 theorem P14324731915381538911.correct : P14324731915381538911.Spec := by
   intro n
   simp only [A390318]
-
-end A390318
-
-/-! ## A390318.P7157504601344370783
-
-`floor(γ^-n)%A227705(n)`
--/
-
-namespace A390318.P7157504601344370783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊Real.eulerMascheroniConstant ^ (-(n : ℤ) : ℤ)⌋ (A227705 n)
-
-end
-
-end A390318.P7157504601344370783
-
-namespace A390318
-
-/-- `floor(γ^-n)%A227705(n)` -/
-def P7157504601344370783.Spec : Prop :=
-  ∀ n, P7157504601344370783.a n = A390318 n
 
 end A390318
 

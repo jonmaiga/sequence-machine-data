@@ -85,7 +85,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6358,21 +6357,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094261.P3622019977360035203
-
-/-! ## A094261.P7743674846420296330
-
-`A007661(n+1)%A287956(3*n+2)*A028310(n)`
--/
-
-namespace A094261.P7743674846420296330
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007661 (n + 1)) (A287956 (3 * n + 2)) * A028310 n
-
-end
-
-end A094261.P7743674846420296330
 
 /-!
 # A094262: Triangle read by rows: T(n,k) is the number of rooted trees with k nodes which are disjoint sets of labels with union {1..n}. If a node has an empty set of labels then it must have at least two children.

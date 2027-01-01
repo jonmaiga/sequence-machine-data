@@ -1621,21 +1621,6 @@ end
 
 end A163311.P1412648095814897522
 
-/-! ## A163311.P2578615545561653026
-
-`A002024(A259454(n)%A112548(n+1))`
--/
-
-namespace A163311.P2578615545561653026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002024 (Int.tmod (A259454 n) (A112548 (n + 1))).toNat
-
-end
-
-end A163311.P2578615545561653026
-
 /-! ## A163311.P16492441765120390272
 
 `A227186(A000740(n+1))+A074909(n)`
@@ -2752,7 +2737,7 @@ end A163325
 /-!
 # A163326: Pick digits at the odd distance from the least significant end of the ternary expansion of n, then convert back to decimal.
 
-The programs for A163326, the canonical program `A163326.P13554713311581923438` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163326 has offset 0).
+The programs for A163326, the canonical program `A163326.P13554713311581923438` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163326 has offset 0).
 
 The definition of A163326 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2761,7 +2746,7 @@ The definition of A163326 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A163325(floor(n/3))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163326
@@ -13725,20 +13710,20 @@ end
 
 end A163381.P17201197927911989039
 
-/-! ## A163381.P666796893292958350
+/-! ## A163381.P15152340814708647791
 
-`A005408(A053645(A163382(n+1))%A005408(n))`
+`A005408(A053645(A163382(n+1)))`
 -/
 
-namespace A163381.P666796893292958350
+namespace A163381.P15152340814708647791
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005408 (Int.tmod (A053645 (A163382 (n + 1)).toNat) (A005408 n)).toNat
+  A005408 (A053645 (A163382 (n + 1)).toNat).toNat
 
 end
 
-end A163381.P666796893292958350
+end A163381.P15152340814708647791
 
 /-! ## A163381.P619279952055380580
 
@@ -15799,7 +15784,7 @@ end A163394.P3457609148416096280
 /-!
 # A163395: a(n) = (n-th even nonprime)^(n-th even number).
 
-The programs for A163395, the canonical program `A163395.P14222380856025125144` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163395 has offset 1).
+The programs for A163395, the canonical program `A163395.P14222380856025125144` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163395 has offset 1).
 
 The definition of A163395 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15831,7 +15816,7 @@ end A163395
 
 `A163300(n+1)^A005843(n)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163395
@@ -16090,7 +16075,7 @@ end A163397.P14038679160198140109
 /-!
 # A163399: a(n) = (the binary order of n)^sigma(n).
 
-The programs for A163399, the canonical program `A163399.P14596577159278331732` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163399 has offset 1).
+The programs for A163399, the canonical program `A163399.P14596577159278331732` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163399 has offset 1).
 
 The definition of A163399 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16099,7 +16084,7 @@ The definition of A163399 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A029837(n+1)^A000203(n+1)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163399

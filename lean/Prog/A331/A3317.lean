@@ -73,7 +73,6 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1945,21 +1944,6 @@ end
 
 end A331730.P13562829355374597187
 
-/-! ## A331730.P11262056452948705992
-
-`A302039(A101296(n+1)+A079616(2*(n+1))%A079606(n+3))`
--/
-
-namespace A331730.P11262056452948705992
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302039 (A101296 (n + 1) + Int.tmod (A079616 (2 * (n + 1))) (A079606 (n + 3))).toNat
-
-end
-
-end A331730.P11262056452948705992
-
 /-! ## A331730.P14871755819741060050
 
 `A001222(A076984(n+1))+A185274(A173304(2*n))+∑{e}[n+1, #]+1`
@@ -3823,33 +3807,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331744.P2653162338995370570
-
-/-!
-# A331746: Lexicographically earliest infinite sequence such that a(i) = a(j) => A009194(i) = A009194(j) and A331166(i) = A331166(j) for all i, j.
-
-The programs for A331746, there is no canonical definition to state claims against.
--/
-
-/-! ## A331746.P5813670170838817789
-
-`∑[Δ[A331300(n)]%A253075(n)]`
--/
-
-namespace A331746.P5813670170838817789
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331300 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A253075 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A331746.P5813670170838817789
 
 /-!
 # A331748: a(n) = A002487(n) XOR A002487(A163511(n)).

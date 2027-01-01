@@ -57,7 +57,6 @@ import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -5211,21 +5210,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A387087.P8854332377683835277
-
-/-! ## A387087.P5257745665404845759
-
-`gcd(A386487(1+n)+1+n, A387075(n+1)%A071600(n+1))`
--/
-
-namespace A387087.P5257745665404845759
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A386487 (1 + n) + (1 + n : ℤ)) (Int.tmod (A387075 (n + 1)) (A071600 (n + 1)))
-
-end
-
-end A387087.P5257745665404845759
 
 /-!
 # A387088: Fixed points of A386482: numbers k such that A386482(k) = k.

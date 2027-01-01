@@ -43,7 +43,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -2809,36 +2808,6 @@ end A196429.P11245331195637148289
 The programs for A196430, there is no canonical definition to state claims against.
 -/
 
-/-! ## A196430.P7707815009747970743
-
-`or(A031213(A022168(n)%A006441(n)), A088725(A227741(n+1)))`
--/
-
-namespace A196430.P7707815009747970743
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A031213 (Int.tmod (A022168 n) (A006441 n)).toNat) (A088725 (A227741 (n + 1)).toNat)
-
-end
-
-end A196430.P7707815009747970743
-
-/-! ## A196430.P13299731931934489039
-
-`or(A004274(A157641(n)%A006441(n)), A088725(A227741(n+1)))`
--/
-
-namespace A196430.P13299731931934489039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (A004274 (Int.tmod (A157641 n) (A006441 n)).toNat) (A088725 (A227741 (n + 1)).toNat)
-
-end
-
-end A196430.P13299731931934489039
-
 /-! ## A196430.P10194430604456249565
 
 `or(or(A008292(n+1)², A001221(A046082(n+1))), A088725(A227741(n+1)))`
@@ -3034,21 +3003,6 @@ end A196435.P14349908926470598857
 
 The programs for A196436, there is no canonical definition to state claims against.
 -/
-
-/-! ## A196436.P13498321562118443515
-
-`A197199(n+1)%A002762(n)`
--/
-
-namespace A196436.P13498321562118443515
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A197199 (n + 1)) (A002762 n)
-
-end
-
-end A196436.P13498321562118443515
 
 /-! ## A196436.P3735848402656558531
 

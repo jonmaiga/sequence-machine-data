@@ -103,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -183,24 +184,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069800.P3168350151694401634
-
-/-! ## A069800.P17012218655674242948
-
-`A098488(A113698(n+1)%p?[round(8*n/7)]²)`
--/
-
-namespace A069800.P17012218655674242948
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (8 * ((n : ℚ) / 7))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098488 (Int.tmod (A113698 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) ^ 2)).toNat
-
-end
-
-end A069800.P17012218655674242948
 
 /-!
 # A069802: Primes related to the nondecreasing subsequence of A053666.
@@ -9208,6 +9191,10 @@ namespace A069894
 def P13671615595423020226.Spec : Prop :=
   ∀ n, P13671615595423020226.a n = A069894 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13671615595423020226.correct : P13671615595423020226.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A069894] [A069894.P13671615595423020226.f1, A069894.P13671615595423020226.a, A069894.P6207372148760126868.a] []
+
 end A069894
 
 /-! ## A069894.P4519360331210545585
@@ -9233,6 +9220,10 @@ namespace A069894
 /-- `-xor(Δ[n²]², -1)` -/
 def P4519360331210545585.Spec : Prop :=
   ∀ n, P4519360331210545585.a n = A069894 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4519360331210545585.correct : P4519360331210545585.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A069894] [A069894.P4519360331210545585.f1, A069894.P4519360331210545585.a, A069894.P6207372148760126868.a] []
 
 end A069894
 

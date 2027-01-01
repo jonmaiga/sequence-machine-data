@@ -95,6 +95,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -6307,21 +6308,6 @@ end
 
 end A349239.P2255704761956433052
 
-/-! ## A349239.P15630980735832472647
-
-`n-A349240(n%(n+1))+n`
--/
-
-namespace A349239.P15630980735832472647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A349240 (n % (n + 1)) + (n : ℤ)
-
-end
-
-end A349239.P15630980735832472647
-
 /-! ## A349239.P17691963161260640520
 
 `A349238(n)-A001489(n)`
@@ -7011,21 +6997,6 @@ end
 
 end A349243.P1776755174744017601
 
-/-! ## A349243.P11388059007961398209
-
-`round(sqrt(2*A117960(n%(n+1)+1)))`
--/
-
-namespace A349243.P11388059007961398209
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (2 * A117960 (n % (n + 1) + 1) : ℝ))
-
-end
-
-end A349243.P11388059007961398209
-
 /-! ## A349243.P3978269076408293425
 
 `round(sqrt(2*A117960((Δ[n²]-1)/2+1)))`
@@ -7204,24 +7175,6 @@ end
 
 end A349249.P14345228870973657616
 
-/-! ## A349249.P4336379870010190155
-
-`A225664(A004186(n)%record[A097598(n)])`
--/
-
-namespace A349249.P4336379870010190155
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097598 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225664 (Int.tmod (A004186 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))).toNat
-
-end
-
-end A349249.P4336379870010190155
-
 /-!
 # A349251: a(n) is the integer reached after repeated application of the map x->A349194(x) or -1 if this process does not terminate.
 
@@ -7287,21 +7240,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349251.P5400093549337068028
-
-/-! ## A349251.P3997546993030799557
-
-`A349194(A349194(n+1)%A038009(n))`
--/
-
-namespace A349251.P3997546993030799557
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349194 (Int.tmod (A349194 (n + 1)) (A038009 n)).toNat
-
-end
-
-end A349251.P3997546993030799557
 
 /-!
 # A349253: G.f. A(x) satisfies A(x) = 1 / ((1 - x) * (1 - 2 * x * A(x)^2)).
@@ -9721,24 +9659,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349282.P16746379659359136969
-
-/-! ## A349282.P10650742700514333747
-
-`∏[A000015(A110654(n)+1)%A380052(3*n+2)]`
--/
-
-namespace A349282.P10650742700514333747
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000015 (A110654 n + 1).toNat) (A380052 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A349282.P10650742700514333747
 
 /-! ## A349282.P14156446449087442897
 

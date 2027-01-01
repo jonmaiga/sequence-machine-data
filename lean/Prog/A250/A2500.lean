@@ -2450,21 +2450,6 @@ end A250037.P759629063528848670
 The programs for A250039, there is no canonical definition to state claims against.
 -/
 
-/-! ## A250039.P15424419907788516111
-
-`A248502(n+1)%A002189(n)`
--/
-
-namespace A250039.P15424419907788516111
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248502 (n + 1)) (A002189 n)
-
-end
-
-end A250039.P15424419907788516111
-
 /-! ## A250039.P4754228885232247299
 
 `lcm(A103754(n+1), A248502(n+1))`
@@ -2670,21 +2655,6 @@ end
 
 end A250041.P15549009921982274776
 
-/-! ## A250041.P9884860228599953713
-
-`A248500(n+1)%A171584(n+1)`
--/
-
-namespace A250041.P9884860228599953713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248500 (n + 1)) (A171584 (n + 1))
-
-end
-
-end A250041.P9884860228599953713
-
 /-! ## A250041.P4145964709248927447
 
 `A242718(A382255(n))*A248500(n+1)`
@@ -2699,21 +2669,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A250041.P4145964709248927447
-
-/-! ## A250041.P11732362469074823985
-
-`A248500(n+1)%A002762(n)`
--/
-
-namespace A250041.P11732362469074823985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248500 (n + 1)) (A002762 n)
-
-end
-
-end A250041.P11732362469074823985
 
 /-!
 # A250042: Numbers n such that m = floor(n/9) is coprime to n and, if nonzero, m is also a term of the sequence.
@@ -5938,21 +5893,6 @@ end A250096.P13025989583931076097
 
 The programs for A250097, there is no canonical definition to state claims against.
 -/
-
-/-! ## A250097.P16745219265526063203
-
-`A026741(A028235(n+2)%A002189(n))`
--/
-
-namespace A250097.P16745219265526063203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026741 (Int.tmod (A028235 (n + 2)) (A002189 n)).toNat
-
-end
-
-end A250097.P16745219265526063203
 
 /-! ## A250097.P1905665505382004624
 

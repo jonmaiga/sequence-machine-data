@@ -114,6 +114,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -429,6 +430,10 @@ namespace A215203
 /-- `or(1, 2*a(n-1))*2^n-1` -/
 def P3179240976328123813.Spec : Prop :=
   ∀ n, P3179240976328123813.a n = A215203 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3179240976328123813.correct : P3179240976328123813.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A215203] [A215203.P3179240976328123813.a, A215203.P13467811047935136745.a] []
 
 end A215203
 
@@ -7578,29 +7583,6 @@ def P2646161899311287155.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P2646161899311287155.correct : P2646161899311287155.Spec := by
   sequence_tactic Tactics.unfold_references [A215259] [A215259.P2646161899311287155.a, A215259.P940527813139096403.a] [A005843, A005843.P3167286115683555970.a, A187284, A187284.P2001770761397353711.a, A003418, A003418.P6976248655893080794.a] {features := []}
-
-end A215259
-
-/-! ## A215259.P7516452015628191446
-
-`A187284(n)%A000124(n)-A001489(n)`
--/
-
-namespace A215259.P7516452015628191446
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187284 n) (A000124 n) - A001489 n
-
-end
-
-end A215259.P7516452015628191446
-
-namespace A215259
-
-/-- `A187284(n)%A000124(n)-A001489(n)` -/
-def P7516452015628191446.Spec : Prop :=
-  ∀ n, P7516452015628191446.a n = A215259 n
 
 end A215259
 

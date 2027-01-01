@@ -9201,21 +9201,6 @@ end
 
 end A292660.P8384990323140433440
 
-/-! ## A292660.P7294611280608059829
-
-`A032766(A109259(n+1)%A336329(n+1))`
--/
-
-namespace A292660.P7294611280608059829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032766 (Int.tmod (A109259 (n + 1)) (A336329 (n + 1))).toNat
-
-end
-
-end A292660.P7294611280608059829
-
 /-!
 # A292661: Rank of n*sqrt(3) when all the numbers h*sqrt(2), j*sqrt(3), k*sqrt(5), for h>=1, j>=1, k>=1, are jointly ranked.
 
@@ -9365,21 +9350,6 @@ end A292661.P8029561202218814094
 
 The programs for A292662, there is no canonical definition to state claims against.
 -/
-
-/-! ## A292662.P10035599237073944720
-
-`A032766(A109260(1+n))%A080739(n)²`
--/
-
-namespace A292662.P10035599237073944720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032766 (A109260 (1 + n)).toNat) (A080739 n ^ 2)
-
-end
-
-end A292662.P10035599237073944720
 
 /-! ## A292662.P10861674497980083510
 
@@ -11133,24 +11103,6 @@ end A292678.P4049741442432064953
 
 The programs for A292679, there is no canonical definition to state claims against.
 -/
-
-/-! ## A292679.P6049941890554934391
-
-`∑[A008619(A162502(n+1)%A105758(n+1))]`
--/
-
-namespace A292679.P6049941890554934391
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A162502 (n + 1)) (A105758 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A292679.P6049941890554934391
 
 /-! ## A292679.P8305926294660354131
 

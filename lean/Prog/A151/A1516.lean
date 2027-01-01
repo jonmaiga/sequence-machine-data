@@ -17,6 +17,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -8777,21 +8778,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151689.P11502014304208833751
-
-/-! ## A151689.P2362832353060557369
-
-`xor(1, A151685(n%(n+1)))`
--/
-
-namespace A151689.P2362832353060557369
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 1 (A151685 (n % (n + 1)))
-
-end
-
-end A151689.P2362832353060557369
 
 /-! ## A151689.P15855798650993018139
 

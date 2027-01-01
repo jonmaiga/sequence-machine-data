@@ -112,6 +112,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8416,48 +8417,6 @@ end
 end A179268.P16354715971155482634
 
 /-!
-# A179269: Number of partitions of n into distinct parts such that the successive differences of consecutive parts are increasing, and first difference > first part.
-
-The programs for A179269, there is no canonical definition to state claims against.
--/
-
-/-! ## A179269.P1577872967725474861
-
-`∑[A280456(2*n)%A255210(n+1)]`
--/
-
-namespace A179269.P1577872967725474861
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A280456 (2 * n)) (A255210 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A179269.P1577872967725474861
-
-/-! ## A179269.P8152217569059131047
-
-`∑[A280456(A005843(n))%A217679(n+1)]`
--/
-
-namespace A179269.P8152217569059131047
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A280456 (A005843 n).toNat) (A217679 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A179269.P8152217569059131047
-
-/-!
 # A179270: G.f. satisfies: inverse of function A(x) + i*A(x)^2 equals the conjugate, A(x) - i*A(x)^2, where i=sqrt(-1).
 
 The programs for A179270, there is no canonical definition to state claims against.
@@ -11533,6 +11492,10 @@ namespace A179297
 /-- `-∑[xor(n*(2-n), -1)]` -/
 def P492519893215258412.Spec : Prop :=
   ∀ n, P492519893215258412.a n = A179297 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P492519893215258412.correct : P492519893215258412.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A179297] [A179297.P492519893215258412.f1, A179297.P492519893215258412.a, A179297.P2434453373742828259.a] []
 
 end A179297
 

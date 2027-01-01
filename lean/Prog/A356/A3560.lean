@@ -617,7 +617,7 @@ end A356009.P10559619425408814331
 /-!
 # A356010: a(n) = n! * Sum_{k=1..n} floor(n/k)/k.
 
-The programs for A356010, the canonical program `A356010.P12530747764151657585` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356010 has offset 1).
+The programs for A356010, the canonical program `A356010.P12530747764151657585` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356010 has offset 1).
 
 The definition of A356010 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A356010.anchor (n : ℕ) : (A356010 (n + 1) : ℚ) = (Nat.factorial (n + 1) : ℚ) * (∑ k ∈ Finset.range (n + 1), (⌊(n + 1 : ℚ) / (k + 1 : ℚ)⌋ : ℚ) / (k + 1 : ℚ))` in `Proof.A356.A356010`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -626,7 +626,7 @@ The definition of A356010 is `verified`: an anchor theorem with a hand-written p
 
 `(n+1)!*∑{#}[n, floor((n+1)/(#+1))/(#+1)]`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A356010
@@ -715,7 +715,7 @@ end A356010
 /-!
 # A356011: a(n) = n! * Sum_{k=1..n} 1/(k! * floor(n/k)).
 
-The programs for A356011, the canonical program `A356011.P14883517964381888175` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356011 has offset 1).
+The programs for A356011, the canonical program `A356011.P14883517964381888175` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356011 has offset 1).
 
 The definition of A356011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -724,7 +724,7 @@ The definition of A356011 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)!*∑{#}[n, 1/((#+1)!*floor((n+1)/(#+1)))]`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A356011
@@ -761,7 +761,7 @@ end A356011
 /-!
 # A356012: a(n) = n! / (6 * floor(n/3)).
 
-The programs for A356012, the canonical program `A356012.P15264921267965854585` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356012 has offset 3).
+The programs for A356012, the canonical program `A356012.P15264921267965854585` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356012 has offset 3).
 
 The definition of A356012 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -770,7 +770,7 @@ The definition of A356012 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+3)!/(6*floor((n+3)/3))`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A356012
@@ -1585,21 +1585,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A356028.P18203093703888620570
-
-/-! ## A356028.P12784763052877317099
-
-`A057512(A306805(n+1)%A214792(3*(n+1)))`
--/
-
-namespace A356028.P12784763052877317099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057512 (Int.tmod (A306805 (n + 1)) (A214792 (3 * (n + 1)))).toNat
-
-end
-
-end A356028.P12784763052877317099
 
 /-!
 # A356029: a(n) = n! * Sum_{k=0..floor(n/2)} (n - 2*k)^k/(2^k * (n - 2*k)!).

@@ -28,14 +28,14 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C008
+import Seq.B001.C007
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C006
 import Seq.B004.C002
@@ -66,7 +66,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -2275,29 +2274,6 @@ namespace A401695
 /-- `min(A000110(n+1), A401697(n+1))` -/
 def P9245916591977551370.Spec : Prop :=
   ∀ n, P9245916591977551370.a n = A401695 (n + 1)
-
-end A401695
-
-/-! ## A401695.P602992964734464668
-
-`A401697(n+1)%A002189(n)`
--/
-
-namespace A401695.P602992964734464668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A401697 (n + 1)) (A002189 n)
-
-end
-
-end A401695.P602992964734464668
-
-namespace A401695
-
-/-- `A401697(n+1)%A002189(n)` -/
-def P602992964734464668.Spec : Prop :=
-  ∀ n, P602992964734464668.a n = A401695 (n + 1)
 
 end A401695
 

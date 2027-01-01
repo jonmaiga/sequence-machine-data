@@ -118,26 +118,26 @@ set_option linter.unreachableTactic false
 The programs for A346002, there is no canonical definition to state claims against.
 -/
 
-/-! ## A346002.P15107070119277113647
+/-! ## A346002.P10261887011573310072
 
-`eq[(-1)^n, ((a(floor(n/3))+n²%3)%3)!]` with `a(0)=1`
+`eq[(-1)^n, ((a(floor(n/3))+n²)%3)!]` with `a(0)=1`
 -/
 
-namespace A346002.P15107070119277113647
+namespace A346002.P10261887011573310072
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   (-1) ^ n
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f2 =>
-  Nat.factorial ((f2 ⌊(n : ℚ) / 3⌋.toNat + n ^ 2 % 3) % 3)
+  Nat.factorial ((f2 ⌊(n : ℚ) / 3⌋.toNat + n ^ 2) % 3)
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = (f2 j : ℤ)) n
 
 end
 
-end A346002.P15107070119277113647
+end A346002.P10261887011573310072
 
 /-! ## A346002.P13113641860730832040
 
@@ -3697,21 +3697,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A346065.P8334767299199761633
-
-/-! ## A346065.P14924549237163743298
-
-`A002295(n)+a(n%A000351(n)-1)` with `a(0)=1`
--/
-
-namespace A346065.P14924549237163743298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A002295 n + a (Int.tmod (n : ℤ) (A000351 n) - 1).toNat
-
-end
-
-end A346065.P14924549237163743298
 
 /-! ## A346065.P11643336375652869556
 

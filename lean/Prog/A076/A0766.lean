@@ -112,6 +112,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -1019,21 +1020,6 @@ end
 
 end A076609.P13380930630880264873
 
-/-! ## A076609.P12046841694045308028
-
-`A056142(A260181(n+1)%A232447(n+1))`
--/
-
-namespace A076609.P12046841694045308028
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056142 (Int.tmod (A260181 (n + 1)) (A232447 (n + 1))).toNat
-
-end
-
-end A076609.P12046841694045308028
-
 /-! ## A076609.P3356631232162617918
 
 `A004151(A117058(n+1))`
@@ -1894,21 +1880,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A076612.P4789663892501323675
-
-/-! ## A076612.P9225433592490075911
-
-`A084985(A084545(n+1)%A069085(n+1))`
--/
-
-namespace A076612.P9225433592490075911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084985 (Int.tmod (A084545 (n + 1)) (A069085 (n + 1))).toNat
-
-end
-
-end A076612.P9225433592490075911
 
 /-! ## A076612.P15110012761145209268
 
@@ -8010,21 +7981,6 @@ end A076651
 The programs for A076654, there is no canonical definition to state claims against.
 -/
 
-/-! ## A076654.P895023691404863522
-
-`A004086(A360470(n+1)%A306872(n+1))`
--/
-
-namespace A076654.P895023691404863522
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004086 (Int.tmod (A360470 (n + 1)) (A306872 (n + 1))).toNat
-
-end
-
-end A076654.P895023691404863522
-
 /-! ## A076654.P1396798748862468697
 
 `A347400(A360470(n+1))`
@@ -8447,32 +8403,6 @@ namespace A076662
 /-- `dr(Δ[ceil(n/ϕ)])+2` -/
 def P17314739687194981133.Spec : Prop :=
   ∀ n, (P17314739687194981133.a n : ℤ) = A076662 (n + 1)
-
-end A076662
-
-/-! ## A076662.P17404684523372487538
-
-`(Δ[ceil(n/ϕ)]+2)%4`
--/
-
-namespace A076662.P17404684523372487538
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) / Real.goldenRatio⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n + 2) 4
-
-end
-
-end A076662.P17404684523372487538
-
-namespace A076662
-
-/-- `(Δ[ceil(n/ϕ)]+2)%4` -/
-def P17404684523372487538.Spec : Prop :=
-  ∀ n, P17404684523372487538.a n = A076662 (n + 1)
 
 end A076662
 
@@ -12037,6 +11967,10 @@ namespace A076694
 def P10908079386202667223.Spec : Prop :=
   ∀ n, P10908079386202667223.a n = A076694 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10908079386202667223.correct : P10908079386202667223.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A076694] [A076694.P10908079386202667223.f1, A076694.P10908079386202667223.a, A076694.P8693598391704263352.a] [A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a]
+
 end A076694
 
 /-! ## A076694.P16987891379507101359
@@ -12095,6 +12029,10 @@ namespace A076694
 /-- `xor(-1, ∑{p}[n+1, #])+n+2` -/
 def P14287350273762761949.Spec : Prop :=
   ∀ n, P14287350273762761949.a n = A076694 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P14287350273762761949.correct : P14287350273762761949.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A076694] [A076694.P14287350273762761949.f1, A076694.P14287350273762761949.a, A076694.P8693598391704263352.a] [A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a]
 
 end A076694
 

@@ -5754,27 +5754,6 @@ def P3692042518567614467.Spec : Prop :=
 end A191662
 
 /-!
-# A191664: Dispersion of A014601 (numbers >2, congruent to 0 or 3 mod 4), by antidiagonals.
-
-The programs for A191664, there is no canonical definition to state claims against.
--/
-
-/-! ## A191664.P16613270166156670165
-
-`A234613(A277820(n+1)%A374144(n+3))`
--/
-
-namespace A191664.P16613270166156670165
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A234613 (Int.tmod (A277820 (n + 1)) (A374144 (n + 3))).toNat
-
-end
-
-end A191664.P16613270166156670165
-
-/-!
 # A191665: Dispersion of A042963 (numbers >1, congruent to 1 or 2 mod 4), by antidiagonals.
 
 The programs for A191665, there is no canonical definition to state claims against.
@@ -6022,29 +6001,6 @@ def P9641621630509978037.Spec : Prop :=
 
 end A191669
 
-/-! ## A191669.P15586110507769613653
-
-`round(A347834(A038722(n+1))%A055237(n)/2)`
--/
-
-namespace A191669.P15586110507769613653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((Int.tmod (A347834 (A038722 (n + 1)).toNat) (A055237 n) : ℚ) / 2)
-
-end
-
-end A191669.P15586110507769613653
-
-namespace A191669
-
-/-- `round(A347834(A038722(n+1))%A055237(n)/2)` -/
-def P15586110507769613653.Spec : Prop :=
-  ∀ n, P15586110507769613653.a n = A191669 (n + 1)
-
-end A191669
-
 /-!
 # A191670: Dispersion of A042968 (>1 and congruent to 1 or 2 or 3 mod 4), by antidiagonals.
 
@@ -6173,21 +6129,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191672.P10143094881639166760
-
-/-! ## A191672.P14173417943752019578
-
-`A064578(A066182(n+1)%A117075(n+1))`
--/
-
-namespace A191672.P14173417943752019578
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064578 (Int.tmod (A066182 (n + 1)) (A117075 (n + 1))).toNat
-
-end
-
-end A191672.P14173417943752019578
 
 /-! ## A191672.P10756948709770912846
 

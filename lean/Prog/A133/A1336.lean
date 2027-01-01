@@ -101,7 +101,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -118,6 +117,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1183,42 +1183,6 @@ def P11448174008455446776.Spec : Prop :=
   ∀ n, P11448174008455446776.a n = A133603 n
 
 end A133603
-
-/-!
-# A133604: Elements of A005282 that are also the sum of a pair of not necessarily distinct elements of A005282.
-
-The programs for A133604, there is no canonical definition to state claims against.
--/
-
-/-! ## A133604.P11235313249817796159
-
-`A005282(A198394(n+1)%A338601(2*(n+1)))`
--/
-
-namespace A133604.P11235313249817796159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005282 (Int.tmod (A198394 (n + 1)) (A338601 (2 * (n + 1)))).toNat
-
-end
-
-end A133604.P11235313249817796159
-
-/-! ## A133604.P16470480968682660449
-
-`A005282(A198394(n+1))%A103426(3*n+4)`
--/
-
-namespace A133604.P16470480968682660449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005282 (A198394 (n + 1)).toNat) (A103426 (3 * n + 4))
-
-end
-
-end A133604.P16470480968682660449
 
 /-!
 # A133607: Triangle read by rows: T(n, k) = qStirling2(n, k, q) for q = -1, with 0 <= k <= n.
@@ -3127,6 +3091,10 @@ namespace A133622
 def P3636938595007347253.Spec : Prop :=
   ∀ n, (P3636938595007347253.a n : ℤ) = A133622 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P3636938595007347253.correct : P3636938595007347253.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133622] [A133622.P3636938595007347253.a, A133622.P7184305992374877769.a] []
+
 end A133622
 
 /-! ## A133622.P10580792593793697296
@@ -3339,6 +3307,10 @@ namespace A133622
 /-- `∑[and(1, n)-a(n-1)]` -/
 def P15945984917091859610.Spec : Prop :=
   ∀ n, P15945984917091859610.a n = A133622 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15945984917091859610.correct : P15945984917091859610.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133622] [A133622.P15945984917091859610.f1, A133622.P15945984917091859610.a, A133622.P7184305992374877769.a] []
 
 end A133622
 
@@ -8298,6 +8270,10 @@ namespace A133649
 /-- `Δ[2*a(n-1)-and(1, n)]` -/
 def P18306212429262839189.Spec : Prop :=
   ∀ n, P18306212429262839189.a n = A133649 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18306212429262839189.correct : P18306212429262839189.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A133649] [A133649.P18306212429262839189.f1, A133649.P18306212429262839189.a, A133649.P9677723394512481694.a] []
 
 end A133649
 

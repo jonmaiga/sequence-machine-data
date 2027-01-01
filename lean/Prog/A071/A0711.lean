@@ -95,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -2276,35 +2275,6 @@ def P4333986714511385908.Spec : Prop :=
 
 end A071121
 
-/-! ## A071121.P5837513197838578329
-
-`∑[∑{digits}[A000578(n+1), #]%99]`
--/
-
-namespace A071121.P5837513197838578329
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000578 (n + 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f2 n).natAbs).map fun (x : ℕ) => x).sum % 99
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A071121.P5837513197838578329
-
-namespace A071121
-
-/-- `∑[∑{digits}[A000578(n+1), #]%99]` -/
-def P5837513197838578329.Spec : Prop :=
-  ∀ n, (P5837513197838578329.a n : ℤ) = A071121 (n + 1)
-
-end A071121
-
 /-!
 # A071122: a(n) = a(n-1) + sum of decimal digits of 2^n.
 
@@ -3106,42 +3076,6 @@ end
 end A071133.P11308409997234946431
 
 /-!
-# A071136: Number of reduced positive-definite ternary forms of determinant -n.
-
-The programs for A071136, there is no canonical definition to state claims against.
--/
-
-/-! ## A071136.P8558738798528825137
-
-`A058266(A252463(n+1)%A127959(n+1))`
--/
-
-namespace A071136.P8558738798528825137
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058266 (Int.tmod (A252463 (n + 1)) (A127959 (n + 1))).toNat
-
-end
-
-end A071136.P8558738798528825137
-
-/-! ## A071136.P13297150249163245894
-
-`A058266(A252463(n+1))%A138082(n+1)`
--/
-
-namespace A071136.P13297150249163245894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A058266 (A252463 (n + 1)).toNat) (A138082 (n + 1))
-
-end
-
-end A071136.P13297150249163245894
-
-/-!
 # A071137: Number of times 2n+p is prime, with p=1 or prime p < n.
 
 The programs for A071137, there is no canonical definition to state claims against.
@@ -3374,36 +3308,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A071139.P8144025664021687377
-
-/-! ## A071139.P17844872079492587357
-
-`A086486(n+1)%A002762(n)`
--/
-
-namespace A071139.P17844872079492587357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A086486 (n + 1)) (A002762 n)
-
-end
-
-end A071139.P17844872079492587357
-
-/-! ## A071139.P13755075803437702570
-
-`A089352(n+1)%A002764(n)`
--/
-
-namespace A071139.P13755075803437702570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A089352 (n + 1)) (A002764 n)
-
-end
-
-end A071139.P13755075803437702570
 
 /-!
 # A071140: Numbers n such that sum of distinct primes dividing n is divisible by largest prime dividing n; n is neither a prime, nor a true power of prime.

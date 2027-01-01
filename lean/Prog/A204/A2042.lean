@@ -104,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_grind_references
@@ -2941,28 +2942,6 @@ end A204212.P14275311441950825401
 
 The programs for A204213, there is no canonical definition to state claims against.
 -/
-
-/-! ## A204213.P16912310848783383480
-
-`A098447(comp[∑[n-1]]%A193940(n))`
--/
-
-namespace A204213.P16912310848783383480
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098447 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A193940 n)).toNat
-
-end
-
-end A204213.P16912310848783383480
 
 /-! ## A204213.P12519724432365321110
 
@@ -8209,6 +8188,10 @@ namespace A204255
 def P2341598918224601570.Spec : Prop :=
   ∀ n, (P2341598918224601570.a n : ℤ) = A204255 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2341598918224601570.correct : P2341598918224601570.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A204255] [A204255.P2341598918224601570.a, A204255.P8306573679800677621.a] []
+
 end A204255
 
 /-! ## A204255.P17176742343166621576
@@ -8321,6 +8304,10 @@ namespace A204255
 /-- `row(n)+or(3, 1-row(n))` -/
 def P13253436221499939270.Spec : Prop :=
   ∀ n, P13253436221499939270.a n = A204255 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13253436221499939270.correct : P13253436221499939270.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A204255] [A204255.P13253436221499939270.a, A204255.P8306573679800677621.a] []
 
 end A204255
 

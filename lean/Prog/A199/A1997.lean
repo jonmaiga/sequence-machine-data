@@ -28,7 +28,6 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
@@ -71,11 +70,11 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -375,6 +374,10 @@ namespace A199705
 def P4882905674430248955.Spec : Prop :=
   ∀ n, P4882905674430248955.a n = A199705 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4882905674430248955.correct : P4882905674430248955.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199705] [A199705.P4882905674430248955.f1, A199705.P4882905674430248955.a, A199705.P4478946208255549817.f1, A199705.P4478946208255549817.a] []
+
 end A199705
 
 /-! ## A199705.P15756215580946775187
@@ -487,6 +490,10 @@ namespace A199705
 /-- `∑[2*(or(3, 2*n)+n)]` -/
 def P1854595527287227823.Spec : Prop :=
   ∀ n, (P1854595527287227823.a n : ℤ) = A199705 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1854595527287227823.correct : P1854595527287227823.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199705] [A199705.P1854595527287227823.f1, A199705.P1854595527287227823.a, A199705.P4478946208255549817.f1, A199705.P4478946208255549817.a] []
 
 end A199705
 
@@ -1958,7 +1965,7 @@ end A199743.P1082895818439582568
 /-!
 # A199744: G.f.: 1/(1 + x + 2*x^2 + 2*x^3 + x^4).
 
-The programs for A199744, the canonical program `A199744.P15440960796344854694` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199744 has offset 0).
+The programs for A199744, the canonical program `A199744.P15440960796344854694` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199744 has offset 0).
 
 The definition of A199744 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 844 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1994,7 +2001,7 @@ end A199744
 
 `a(n-4)+a(n-5)-a(n-2)` with `a(0)=1, a(1)=-1, a(2)=-1, a(3)=1, a(4)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A199744
@@ -2136,7 +2143,7 @@ end A199746.P7841293399651568873
 /-!
 # A199747: a(n) = binomial(n*(3*n+1)/2, n).
 
-The programs for A199747, the canonical program `A199747.P14145470627878626110` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199747 has offset 0).
+The programs for A199747, the canonical program `A199747.P14145470627878626110` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199747 has offset 0).
 
 The definition of A199747 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n*(3*n+1)/2, n)` (program `A199747.P14145470627878626110`, by `A199747.P14145470627878626110.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2145,7 +2152,7 @@ The definition of A199747 is `verified`: the Lean definition is proven equivalen
 
 `C(n*(3*n+1)/2, n)`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A199747
@@ -2241,7 +2248,7 @@ end A199747
 /-!
 # A199748: a(n) = binomial(n*(3*n-1)/2, n).
 
-The programs for A199748, the canonical program `A199748.P13289809499913734485` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199748 has offset 0).
+The programs for A199748, the canonical program `A199748.P13289809499913734485` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199748 has offset 0).
 
 The definition of A199748 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n*(3*n-1)/2, n)` (program `A199748.P13289809499913734485`, by `A199748.P13289809499913734485.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2250,7 +2257,7 @@ The definition of A199748 is `verified`: the Lean definition is proven equivalen
 
 `C(n*(3*n-1)/2, n)`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A199748
@@ -2366,7 +2373,7 @@ end A199748
 /-!
 # A199750: a(n) = 2*11^n+1.
 
-The programs for A199750, the canonical program `A199750.P11300349495876433357` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199750 has offset 0).
+The programs for A199750, the canonical program `A199750.P11300349495876433357` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199750 has offset 0).
 
 The definition of A199750 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*11^n+1` (program `A199750.P11300349495876433357`, by `A199750.P11300349495876433357.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2375,7 +2382,7 @@ The definition of A199750 is `verified`: the Lean definition is proven equivalen
 
 `2*11^n+1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A199750
@@ -2465,6 +2472,10 @@ namespace A199750
 def P13662806758315587231.Spec : Prop :=
   ∀ n, (P13662806758315587231.a n : ℤ) = A199750 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13662806758315587231.correct : P13662806758315587231.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199750] [A199750.P13662806758315587231.a, A199750.P11300349495876433357.a] []
+
 end A199750
 
 /-! ## A199750.P2857120341941444957
@@ -2487,6 +2498,10 @@ namespace A199750
 /-- `xor(1, 2*11^n)` -/
 def P2857120341941444957.Spec : Prop :=
   ∀ n, (P2857120341941444957.a n : ℤ) = A199750 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2857120341941444957.correct : P2857120341941444957.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199750] [A199750.P2857120341941444957.a, A199750.P11300349495876433357.a] []
 
 end A199750
 
@@ -2628,7 +2643,7 @@ end A199750
 /-!
 # A199751: a(n) = (3*11^n+1)/2.
 
-The programs for A199751, the canonical program `A199751.P2969219495547039276` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199751 has offset 0).
+The programs for A199751, the canonical program `A199751.P2969219495547039276` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A199751 has offset 0).
 
 The definition of A199751 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(3*11^n+1)/2` (program `A199751.P9270732228656867339`, by `A199751.P9270732228656867339.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2693,7 +2708,7 @@ end A199751
 
 `11*a(n-1)-5` with `a(0)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A199751
@@ -3180,6 +3195,10 @@ namespace A199753
 def P2156370771920597176.Spec : Prop :=
   ∀ n, (P2156370771920597176.a n : ℤ) = A199753 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2156370771920597176.correct : P2156370771920597176.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199753] [A199753.P2156370771920597176.a, A199753.P15556829936786948682.a] []
+
 end A199753
 
 /-! ## A199753.P11526450121282268338
@@ -3202,6 +3221,10 @@ namespace A199753
 /-- `xor(1, 4*11^n)` -/
 def P11526450121282268338.Spec : Prop :=
   ∀ n, (P11526450121282268338.a n : ℤ) = A199753 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11526450121282268338.correct : P11526450121282268338.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199753] [A199753.P11526450121282268338.a, A199753.P15556829936786948682.a] []
 
 end A199753
 
@@ -3704,6 +3727,10 @@ namespace A199755
 def P15270613361163607548.Spec : Prop :=
   ∀ n, P15270613361163607548.a n = (A199755 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15270613361163607548.correct : P15270613361163607548.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199755] [A199755.P15270613361163607548.f1, A199755.P15270613361163607548.a, A199755.P11771926122342622862.a] []
+
 end A199755
 
 /-! ## A199755.P2639993343962825027
@@ -3729,6 +3756,10 @@ namespace A199755
 /-- `xor(1, Δ[11^n]+3)/2` -/
 def P2639993343962825027.Spec : Prop :=
   ∀ n, P2639993343962825027.a n = (A199755 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2639993343962825027.correct : P2639993343962825027.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199755] [A199755.P2639993343962825027.f1, A199755.P2639993343962825027.a, A199755.P11771926122342622862.a] []
 
 end A199755
 
@@ -3915,6 +3946,10 @@ namespace A199756
 def P15178901266048852241.Spec : Prop :=
   ∀ n, (P15178901266048852241.a n : ℤ) = A199756 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15178901266048852241.correct : P15178901266048852241.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199756] [A199756.P15178901266048852241.a, A199756.P14785815373982145534.a] []
+
 end A199756
 
 /-! ## A199756.P7696946657236051743
@@ -3937,6 +3972,10 @@ namespace A199756
 /-- `xor(1, 6*11^n)` -/
 def P7696946657236051743.Spec : Prop :=
   ∀ n, (P7696946657236051743.a n : ℤ) = A199756 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7696946657236051743.correct : P7696946657236051743.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199756] [A199756.P7696946657236051743.a, A199756.P14785815373982145534.a] []
 
 end A199756
 
@@ -4586,6 +4625,10 @@ namespace A199759
 def P5673354216570298620.Spec : Prop :=
   ∀ n, (P5673354216570298620.a n : ℤ) = A199759 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5673354216570298620.correct : P5673354216570298620.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199759] [A199759.P5673354216570298620.a, A199759.P2206190039063985725.a] []
+
 end A199759
 
 /-! ## A199759.P11214240799013404278
@@ -4608,6 +4651,10 @@ namespace A199759
 /-- `xor(1, 8*11^n)` -/
 def P11214240799013404278.Spec : Prop :=
   ∀ n, (P11214240799013404278.a n : ℤ) = A199759 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11214240799013404278.correct : P11214240799013404278.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199759] [A199759.P11214240799013404278.a, A199759.P2206190039063985725.a] []
 
 end A199759
 
@@ -5615,6 +5662,10 @@ namespace A199763
 def P6055898592645094125.Spec : Prop :=
   ∀ n, P6055898592645094125.a n = A199763 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6055898592645094125.correct : P6055898592645094125.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199763] [A199763.P6055898592645094125.a, A199763.P6771920329356579825.a] []
+
 end A199763
 
 /-! ## A199763.P392059262288541443
@@ -5853,6 +5904,10 @@ namespace A199764
 def P5601626258451003889.Spec : Prop :=
   ∀ n, P5601626258451003889.a n = A199764 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5601626258451003889.correct : P5601626258451003889.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199764] [A199764.P5601626258451003889.f1, A199764.P5601626258451003889.a, A199764.P5667583440997340111.a] []
+
 end A199764
 
 /-! ## A199764.P11243861480108213967
@@ -5879,6 +5934,10 @@ namespace A199764
 def P11243861480108213967.Spec : Prop :=
   ∀ n, P11243861480108213967.a n = A199764 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11243861480108213967.correct : P11243861480108213967.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199764] [A199764.P11243861480108213967.f1, A199764.P11243861480108213967.a, A199764.P5667583440997340111.a] []
+
 end A199764
 
 /-! ## A199764.P14294722294371304170
@@ -5904,6 +5963,10 @@ namespace A199764
 /-- `and(Δ[11^n]+1, -1)` -/
 def P14294722294371304170.Spec : Prop :=
   ∀ n, P14294722294371304170.a n = A199764 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14294722294371304170.correct : P14294722294371304170.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A199764] [A199764.P14294722294371304170.f1, A199764.P14294722294371304170.a, A199764.P5667583440997340111.a] []
 
 end A199764
 

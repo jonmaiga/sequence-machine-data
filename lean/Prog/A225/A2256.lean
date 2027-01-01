@@ -109,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_norm_num
@@ -1309,21 +1308,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A225607.P11834255833242600744
-
-/-! ## A225607.P3472213306619024225
-
-`A227987(A227987(A227987(n+1)%A333035(n)))`
--/
-
-namespace A225607.P3472213306619024225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A227987 (A227987 (Int.tmod (A227987 (n + 1)) (A333035 n)).toNat).toNat
-
-end
-
-end A225607.P3472213306619024225
 
 /-!
 # A225608: The largest n-digit number whose first k digits are divisible by k.
@@ -7106,21 +7090,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A225659.P6546474357122203539
-
-/-! ## A225659.P347644519687481110
-
-`A156756(A298534(n+1)%A065377(n+1))`
--/
-
-namespace A225659.P347644519687481110
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156756 (Int.tmod (A298534 (n + 1)) (A065377 (n + 1))).toNat
-
-end
-
-end A225659.P347644519687481110
 
 /-! ## A225659.P9089670500939552183
 

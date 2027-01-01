@@ -110,6 +110,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -2003,21 +2005,6 @@ end A339218.P2125954723838879858
 
 The programs for A339219, there is no canonical definition to state claims against.
 -/
-
-/-! ## A339219.P3302960613904144558
-
-`A216658(A052938(n+1))%A078943(n+3)`
--/
-
-namespace A339219.P3302960613904144558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216658 (A052938 (n + 1)).toNat) (A078943 (n + 3))
-
-end
-
-end A339219.P3302960613904144558
 
 /-! ## A339219.P14896635782014237790
 
@@ -5625,6 +5612,10 @@ namespace A339265
 def P1606966020692941043.Spec : Prop :=
   ∀ n, P1606966020692941043.a n = A339265 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1606966020692941043.correct : P1606966020692941043.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A339265] [A339265.P1606966020692941043.a, A339265.P9331210432347120952.a] []
+
 end A339265
 
 /-! ## A339265.P7744518671001212915
@@ -5872,6 +5863,10 @@ namespace A339265
 /-- `1-A010673(floor(sqrt(n)))` -/
 def P617789938369279733.Spec : Prop :=
   ∀ n, P617789938369279733.a n = A339265 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P617789938369279733.correct : P617789938369279733.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A339265] [A339265.P617789938369279733.a, A339265.P9331210432347120952.a] [A010673, A010673.P315411129155871031.a]
 
 end A339265
 

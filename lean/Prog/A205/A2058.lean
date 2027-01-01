@@ -87,7 +87,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -95,6 +94,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_simp
 import Tactics.Generated.window7_closers_references
@@ -1104,6 +1104,10 @@ namespace A205809
 /-- `and(1, A000203(8*n+4+n))` -/
 def P3595744616209633020.Spec : Prop :=
   ∀ n, P3595744616209633020.a n = A205809 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3595744616209633020.correct : P3595744616209633020.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A205809] [A205809.P3595744616209633020.a, A205809.P12507200340799352163.f1, A205809.P12507200340799352163.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A205809
 
@@ -6635,21 +6639,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205869.P15029184328937664210
-
-/-! ## A205869.P633522289974512678
-
-`A022144(A205870(n+1)%A016971(n))`
--/
-
-namespace A205869.P633522289974512678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022144 (Int.tmod (A205870 (n + 1)) (A016971 n)).toNat
-
-end
-
-end A205869.P633522289974512678
 
 /-!
 # A205870: [s(k)-s(j)]/8, where the pairs (k,j) are given by A205867 and A205868, and s(k) denotes the (k+1)-st Fibonacci number.

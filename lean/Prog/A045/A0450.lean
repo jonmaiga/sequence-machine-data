@@ -9572,29 +9572,6 @@ def P7151357791383228135.Spec : Prop :=
 
 end A045064
 
-/-! ## A045064.P14846885943887626663
-
-`A031468(A348553(n)%A269238(n+1))`
--/
-
-namespace A045064.P14846885943887626663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031468 (Int.tmod (A348553 n) (A269238 (n + 1))).toNat
-
-end
-
-end A045064.P14846885943887626663
-
-namespace A045064
-
-/-- `A031468(A348553(n)%A269238(n+1))` -/
-def P14846885943887626663.Spec : Prop :=
-  ∀ n, P14846885943887626663.a n = A045064 (n + 1)
-
-end A045064
-
 /-!
 # A045065: Numbers whose base-4 representation contains no 0's and exactly four 3's.
 

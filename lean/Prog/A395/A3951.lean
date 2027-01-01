@@ -43,6 +43,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
@@ -798,27 +799,6 @@ def P12086405591562730305.Spec : Prop :=
   ∀ n, (P12086405591562730305.a n : ℤ) = A395101 (n + 1)
 
 end A395101
-
-/-!
-# A395102: a(1) = 3; a(n) is the smallest odd prime not occurring earlier so that a(n) mod a(n-1) is prime.
-
-The programs for A395102, there is no canonical definition to state claims against.
--/
-
-/-! ## A395102.P10406349766459675762
-
-`A070846((n+floor((n+7)/7))%A296603(3*n+2))`
--/
-
-namespace A395102.P10406349766459675762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070846 (Int.tmod ((n : ℤ) + ⌊(n + 7 : ℚ) / 7⌋) (A296603 (3 * n + 2))).toNat
-
-end
-
-end A395102.P10406349766459675762
 
 /-!
 # A395103: Numbers with exactly k prime factors, counting repeats, with k>1, that are formed by concatenating k primes.
@@ -3112,24 +3092,6 @@ end
 
 end A395155.P1019659745492541896
 
-/-! ## A395155.P2702731719150607259
-
-`∑[A397840(n+1)%A326904(n)]`
--/
-
-namespace A395155.P2702731719150607259
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397840 (n + 1)) (A326904 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A395155.P2702731719150607259
-
 /-!
 # A395156: Square array read by antidiagonals upwards: T(n,k) is the n-th number j with the property that the symmetric representation of sigma(j) has 2*k parts and two parts meet at the center of the Dyck paths, n >= 1, k >= 1, j >= 1.
 
@@ -4540,21 +4502,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395188.P1952567399783588922
-
-/-! ## A395188.P11194112982736598495
-
-`A395191(n)%A002907(n)`
--/
-
-namespace A395188.P11194112982736598495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395191 n) (A002907 n)
-
-end
-
-end A395188.P11194112982736598495
 
 /-! ## A395188.P5122519772368320390
 

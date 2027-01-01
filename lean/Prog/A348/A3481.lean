@@ -43,7 +43,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C015
@@ -4084,21 +4083,6 @@ end
 
 end A348179.P6954165592541358979
 
-/-! ## A348179.P10081257792546328538
-
-`A349422(n)%A250120(n²)`
--/
-
-namespace A348179.P10081257792546328538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349422 n) (A250120 (n ^ 2))
-
-end
-
-end A348179.P10081257792546328538
-
 /-! ## A348179.P12674175457784404303
 
 `A349422(n)*A000034((n-1)*n)`
@@ -5364,31 +5348,6 @@ namespace A348195
 /-- `∑[A077767(n+1)]-A077767(n+1)` -/
 def P17523442058823622282.Spec : Prop :=
   ∀ n, P17523442058823622282.a n = A348195 (n + 1)
-
-end A348195
-
-/-! ## A348195.P5283158147043232602
-
-`A077767(n)-floor(-a((n-1)%A080031(n)))` with `a(0)=0`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A348195.P5283158147043232602
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A077767 n - (-a (Int.tmod ((n : ℤ) - 1) (A080031 n)).toNat)
-
-end
-
-end A348195.P5283158147043232602
-
-namespace A348195
-
-/-- `A077767(n)-floor(-a((n-1)%A080031(n)))` -/
-def P5283158147043232602.Spec : Prop :=
-  ∀ n, P5283158147043232602.a n = A348195 (n + 1)
 
 end A348195
 

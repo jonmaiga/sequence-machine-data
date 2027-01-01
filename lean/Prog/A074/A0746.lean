@@ -86,7 +86,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -105,6 +104,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -797,6 +798,10 @@ namespace A074601
 /-- `xor(1, A074502(n))` -/
 def P5692951374806090517.Spec : Prop :=
   ∀ n, P5692951374806090517.a n = A074601 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P5692951374806090517.correct : P5692951374806090517.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A074601] [A074601.P5692951374806090517.a, A074601.P15053699154710411113.a] [A074502, A074502.P12330941856278510367.a]
 
 end A074601
 
@@ -3344,6 +3349,10 @@ namespace A074606
 def P800030212152699938.Spec : Prop :=
   ∀ n, P800030212152699938.a n = A074606 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P800030212152699938.correct : P800030212152699938.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074606] [A074606.P800030212152699938.a, A074606.P17107400510171925079.a] [A155603, A155603.P7470402468352684501.a]
+
 end A074606
 
 /-! ## A074606.P5450850831651373634
@@ -4470,29 +4479,6 @@ def P8371269193055617934.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8371269193055617934.correct : P8371269193055617934.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A074608] [A074608.P8371269193055617934.a, A074608.P13147997992987809488.a] [A007051, A007051.P7538091996316338365.a, A120741, A120741.P5110243079029674494.a]
-
-end A074608
-
-/-! ## A074608.P4389758892991326137
-
-`lcm(2, A081336(n)%A121199(n))`
--/
-
-namespace A074608.P4389758892991326137
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (Int.tmod (A081336 n) (A121199 n))
-
-end
-
-end A074608.P4389758892991326137
-
-namespace A074608
-
-/-- `lcm(2, A081336(n)%A121199(n))` -/
-def P4389758892991326137.Spec : Prop :=
-  ∀ n, (P4389758892991326137.a n : ℤ) = A074608 n
 
 end A074608
 
@@ -5745,6 +5731,10 @@ namespace A074611
 /-- `abs(xor(-1, A155616(n)))` -/
 def P14487922289990450366.Spec : Prop :=
   ∀ n, P14487922289990450366.a n = A074611 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P14487922289990450366.correct : P14487922289990450366.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074611] [A074611.P14487922289990450366.a, A074611.P3381804651692788497.a] [A155616, A155616.P3538771806995930794.a]
 
 end A074611
 
@@ -7330,6 +7320,10 @@ namespace A074615
 def P4469013048936600212.Spec : Prop :=
   ∀ n, P4469013048936600212.a n = A074615 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4469013048936600212.correct : P4469013048936600212.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074615] [A074615.P4469013048936600212.a, A074615.P3230879015559903895.a] [A155633, A155633.P12303946002347409890.a]
+
 end A074615
 
 /-! ## A074615.P1002195887308404235
@@ -7708,6 +7702,10 @@ namespace A074616
 def P18299466807097325777.Spec : Prop :=
   ∀ n, P18299466807097325777.a n = A074616 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P18299466807097325777.correct : P18299466807097325777.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074616] [A074616.P18299466807097325777.a, A074616.P1217150069312467191.a] [A155634, A155634.P18372646461217167884.a]
+
 end A074616
 
 /-! ## A074616.P6145983152808154287
@@ -8085,6 +8083,10 @@ namespace A074617
 /-- `-xor(A155635(n), -1)` -/
 def P11976098285485118303.Spec : Prop :=
   ∀ n, P11976098285485118303.a n = A074617 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P11976098285485118303.correct : P11976098285485118303.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074617] [A074617.P11976098285485118303.a, A074617.P8814488106222779027.a] [A155635, A155635.P566891527964621299.a]
 
 end A074617
 
@@ -8872,6 +8874,10 @@ namespace A074619
 def P17655269877014053035.Spec : Prop :=
   ∀ n, P17655269877014053035.a n = A074619 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17655269877014053035.correct : P17655269877014053035.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074619] [A074619.P17655269877014053035.a, A074619.P5107111466550013292.a] [A155645, A155645.P112392445795058252.a]
+
 end A074619
 
 /-! ## A074619.P1097751491229325509
@@ -9233,6 +9239,10 @@ namespace A074620
 def P14841159431708670495.Spec : Prop :=
   ∀ n, P14841159431708670495.a n = A074620 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P14841159431708670495.correct : P14841159431708670495.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A074620] [A074620.P14841159431708670495.a, A074620.P2810001240065533373.a] [A074521, A074521.P7181502212402933271.a]
+
 end A074620
 
 /-! ## A074620.P18020358350577384089
@@ -9255,6 +9265,10 @@ namespace A074620
 /-- `abs(xor(-1, A155646(n)))` -/
 def P18020358350577384089.Spec : Prop :=
   ∀ n, P18020358350577384089.a n = A074620 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P18020358350577384089.correct : P18020358350577384089.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074620] [A074620.P18020358350577384089.a, A074620.P2810001240065533373.a] [A155646, A155646.P12730731826256709538.a]
 
 end A074620
 
@@ -10318,6 +10332,10 @@ namespace A074622
 def P14094482673168202008.Spec : Prop :=
   ∀ n, P14094482673168202008.a n = A074622 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P14094482673168202008.correct : P14094482673168202008.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074622] [A074622.P14094482673168202008.a, A074622.P2474329347051089710.a] [A155655, A155655.P4260104681183197795.a]
+
 end A074622
 
 /-! ## A074622.P3007960973918007861
@@ -10611,6 +10629,10 @@ namespace A074623
 /-- `abs(xor(-1, A155656(n)))` -/
 def P18208633804113691019.Spec : Prop :=
   ∀ n, P18208633804113691019.a n = A074623 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P18208633804113691019.correct : P18208633804113691019.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A074623] [A074623.P18208633804113691019.a, A074623.P12972122544469744375.a] [A155656, A155656.P506472263792498639.a]
 
 end A074623
 
@@ -11734,52 +11756,6 @@ namespace A074628
 /-- `eq[3, A020639(A242480(A000203(n+1)+1))]+1` -/
 def P7618707433342157597.Spec : Prop :=
   ∀ n, (P7618707433342157597.a n : ℤ) = A074628 (n + 1)
-
-end A074628
-
-/-! ## A074628.P11004894234692601800
-
-`A232436(n+1)%A014005(n)`
--/
-
-namespace A074628.P11004894234692601800
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A232436 (n + 1)) (A014005 n)
-
-end
-
-end A074628.P11004894234692601800
-
-namespace A074628
-
-/-- `A232436(n+1)%A014005(n)` -/
-def P11004894234692601800.Spec : Prop :=
-  ∀ n, P11004894234692601800.a n = A074628 (n + 1)
-
-end A074628
-
-/-! ## A074628.P268121940079375310
-
-`A232436(n+1)%A001816(n)`
--/
-
-namespace A074628.P268121940079375310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A232436 (n + 1)) (A001816 n)
-
-end
-
-end A074628.P268121940079375310
-
-namespace A074628
-
-/-- `A232436(n+1)%A001816(n)` -/
-def P268121940079375310.Spec : Prop :=
-  ∀ n, P268121940079375310.a n = A074628 (n + 1)
 
 end A074628
 
@@ -16089,21 +16065,6 @@ end
 
 end A074671.P4119389820645198232
 
-/-! ## A074671.P3354041014621662887
-
-`A235157(n+1)%A075466(n)`
--/
-
-namespace A074671.P3354041014621662887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235157 (n + 1)) (A075466 n)
-
-end
-
-end A074671.P3354041014621662887
-
 /-! ## A074671.P13172381025659183805
 
 `∩[A031987(n+1), A045707(n+1)]`
@@ -16125,21 +16086,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A074671.P13172381025659183805
-
-/-! ## A074671.P3617986648317543272
-
-`A235157(n+1)%A063433(n)`
--/
-
-namespace A074671.P3617986648317543272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235157 (n + 1)) (A063433 n)
-
-end
-
-end A074671.P3617986648317543272
 
 /-!
 # A074672: Differences between successive five-digit distinct-digit primes.
@@ -16591,75 +16537,6 @@ namespace A074673
 /-- `min(A235156(n+1), A235157(n+1))` -/
 def P1857182367141137302.Spec : Prop :=
   ∀ n, P1857182367141137302.a n = A074673 (n + 1)
-
-end A074673
-
-/-! ## A074673.P12442685693218759457
-
-`A235156(n+1)%A221286(n)`
--/
-
-namespace A074673.P12442685693218759457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235156 (n + 1)) (A221286 n)
-
-end
-
-end A074673.P12442685693218759457
-
-namespace A074673
-
-/-- `A235156(n+1)%A221286(n)` -/
-def P12442685693218759457.Spec : Prop :=
-  ∀ n, P12442685693218759457.a n = A074673 (n + 1)
-
-end A074673
-
-/-! ## A074673.P2599802561265948822
-
-`A235156(n+1)%A098808(n)`
--/
-
-namespace A074673.P2599802561265948822
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235156 (n + 1)) (A098808 n)
-
-end
-
-end A074673.P2599802561265948822
-
-namespace A074673
-
-/-- `A235156(n+1)%A098808(n)` -/
-def P2599802561265948822.Spec : Prop :=
-  ∀ n, P2599802561265948822.a n = A074673 (n + 1)
-
-end A074673
-
-/-! ## A074673.P12454957247332863234
-
-`A235156(n+1)%A063054(n)`
--/
-
-namespace A074673.P12454957247332863234
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A235156 (n + 1)) (A063054 n)
-
-end
-
-end A074673.P12454957247332863234
-
-namespace A074673
-
-/-- `A235156(n+1)%A063054(n)` -/
-def P12454957247332863234.Spec : Prop :=
-  ∀ n, P12454957247332863234.a n = A074673 (n + 1)
 
 end A074673
 
@@ -19688,21 +19565,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A074690.P5416637999049925970
-
-/-! ## A074690.P9660452916859713854
-
-`A122350(A122334(n)%A233353(n+1))`
--/
-
-namespace A074690.P9660452916859713854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122350 (Int.tmod (A122334 n) (A233353 (n + 1))).toNat
-
-end
-
-end A074690.P9660452916859713854
 
 /-!
 # A074691: Squarefree Fibonacci numbers with odd number of prime factors.

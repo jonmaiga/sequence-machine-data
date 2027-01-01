@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
@@ -5986,21 +5987,6 @@ end
 
 end A117144.P16609148577091693595
 
-/-! ## A117144.P16868154020966330971
-
-`A000926(A029071(n)%A246850(n+1))`
--/
-
-namespace A117144.P16868154020966330971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000926 (Int.tmod (A029071 n) (A246850 (n + 1))).toNat
-
-end
-
-end A117144.P16868154020966330971
-
 /-!
 # A117145: Triangle read by rows: T(n,k) is the number of partitions of n into parts of the form 2^j-1, j=1,2,... and having k parts (n>=0, 0<=k<=n). Partitions into parts of the form 2^j-1, j=1,2,... are called s-partitions.
 
@@ -11764,6 +11750,10 @@ namespace A117197
 def P691102377308333904.Spec : Prop :=
   ∀ n, P691102377308333904.a n = A117197 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P691102377308333904.correct : P691102377308333904.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A117197] [A117197.P691102377308333904.a, A117197.P15669734261078798791.a] []
+
 end A117197
 
 /-! ## A117197.P11983788664045051775
@@ -11787,6 +11777,10 @@ namespace A117197
 def P11983788664045051775.Spec : Prop :=
   ∀ n, P11983788664045051775.a n = A117197 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11983788664045051775.correct : P11983788664045051775.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A117197] [A117197.P11983788664045051775.a, A117197.P15669734261078798791.a] []
+
 end A117197
 
 /-! ## A117197.P15230903072141490489
@@ -11809,6 +11803,10 @@ namespace A117197
 /-- `abs(xor(xor(n, -1)^3, -1)^3)` -/
 def P15230903072141490489.Spec : Prop :=
   ∀ n, P15230903072141490489.a n = A117197 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15230903072141490489.correct : P15230903072141490489.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A117197] [A117197.P15230903072141490489.a, A117197.P15669734261078798791.a] []
 
 end A117197
 
@@ -12166,6 +12164,32 @@ def P2218265384076140306.Spec : Prop :=
 
 end A117198
 
+/-! ## A117198.P9927539480600897888
+
+`∏{p}[2-A126988(n+1), C(#, n)]`
+-/
+
+namespace A117198.P9927539480600897888
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 - A126988 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.choose p n
+
+end
+
+end A117198.P9927539480600897888
+
+namespace A117198
+
+/-- `∏{p}[2-A126988(n+1), C(#, n)]` -/
+def P9927539480600897888.Spec : Prop :=
+  ∀ n, (P9927539480600897888.a n : ℤ) = A117198 n
+
+end A117198
+
 /-! ## A117198.P16503094905174641013
 
 `floor(2/root(A059026(n+1)+1, 2))`
@@ -12186,32 +12210,6 @@ namespace A117198
 /-- `floor(2/root(A059026(n+1)+1, 2))` -/
 def P16503094905174641013.Spec : Prop :=
   ∀ n, P16503094905174641013.a n = A117198 n
-
-end A117198
-
-/-! ## A117198.P16886285716179091915
-
-`∏{p}[2-A126988(n+1), C(#, n)%2]`
--/
-
-namespace A117198.P16886285716179091915
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 - A126988 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.choose p n % 2
-
-end
-
-end A117198.P16886285716179091915
-
-namespace A117198
-
-/-- `∏{p}[2-A126988(n+1), C(#, n)%2]` -/
-def P16886285716179091915.Spec : Prop :=
-  ∀ n, (P16886285716179091915.a n : ℤ) = A117198 n
 
 end A117198
 

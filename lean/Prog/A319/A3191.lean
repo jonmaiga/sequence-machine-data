@@ -1333,21 +1333,6 @@ end
 
 end A319110.P8645656252451749871
 
-/-! ## A319110.P13021549819261069416
-
-`A339396(A039915(n+1)%A135958(n))`
--/
-
-namespace A319110.P13021549819261069416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A339396 (Int.tmod (A039915 (n + 1)) (A135958 n)).toNat
-
-end
-
-end A319110.P13021549819261069416
-
 /-!
 # A319111: Expansion of Product_{k>=1} 1/(1 - phi(k)*x^k), where phi = Euler totient function (A000010).
 
@@ -1879,21 +1864,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319118.P5385537716459855603
-
-/-! ## A319118.P7698144627137094232
-
-`A025487(A319002(n+1)%A089085(n+1))`
--/
-
-namespace A319118.P7698144627137094232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025487 (Int.tmod (A319002 (n + 1)) (A089085 (n + 1))).toNat
-
-end
-
-end A319118.P7698144627137094232
 
 /-!
 # A319119: Number of multimin tree-factorizations of Heinz numbers of integer partitions of n.

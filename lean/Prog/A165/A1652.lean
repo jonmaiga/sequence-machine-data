@@ -1956,6 +1956,10 @@ namespace A165206
 def P3112719809217226475.Spec : Prop :=
   ∀ n, P3112719809217226475.a n = A165206 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3112719809217226475.correct : P3112719809217226475.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A165206] [A165206.P3112719809217226475.a, A165206.P6611519056773476786.a] [A167423, A167423.P3071881897442646682.a, A197649, A197649.P15100077333783278233.a, A000045, A000045.P1633355882836688186.a]
+
 end A165206
 
 /-! ## A165206.P13404682369049588463
@@ -10524,27 +10528,6 @@ def P17257901913809610045.Spec : Prop :=
   ∀ n, P17257901913809610045.a n = A165283 n
 
 end A165283
-
-/-!
-# A165287: Primes which are the sum of at least 3 consecutive odd nonprimes (A014076) >1.
-
-The programs for A165287, there is no canonical definition to state claims against.
--/
-
-/-! ## A165287.P16537666019593204100
-
-`A000040(A320325(2*(n+2))%A029495(n+3))`
--/
-
-namespace A165287.P16537666019593204100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A320325 (2 * (n + 2))) (A029495 (n + 3))).toNat
-
-end
-
-end A165287.P16537666019593204100
 
 /-!
 # A165288: Possible values of the difference between a cube and the largest square not larger than the cube.

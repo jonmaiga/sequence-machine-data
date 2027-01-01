@@ -20,6 +20,7 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C035
 import Seq.B000.C040
@@ -465,29 +466,29 @@ theorem P1924825563724486364.correct : P1924825563724486364.Spec := by
 
 end A364105
 
-/-! ## A364105.P4778892119783849709
+/-! ## A364105.P2622450336394717130
 
-`(col(A000989(A375963(2*n))%4)+∑[n])%(n+1)`
+`(col(A000989(A375963(2*n)))+∑[n])%(n+1)`
 -/
 
-namespace A364105.P4778892119783849709
+namespace A364105.P2622450336394717130
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.triCol (Int.tmod (A000989 (A375963 (2 * n)).toNat) 4).toNat + ∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
+  (SequenceMachineLib.triCol (A000989 (A375963 (2 * n)).toNat).toNat + ∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
 
 end
 
-end A364105.P4778892119783849709
+end A364105.P2622450336394717130
 
 namespace A364105
 
-/-- `(col(A000989(A375963(2*n))%4)+∑[n])%(n+1)` -/
-def P4778892119783849709.Spec : Prop :=
-  ∀ n, (P4778892119783849709.a n : ℤ) = A364105 (n + 1)
+/-- `(col(A000989(A375963(2*n)))+∑[n])%(n+1)` -/
+def P2622450336394717130.Spec : Prop :=
+  ∀ n, (P2622450336394717130.a n : ℤ) = A364105 (n + 1)
 
 end A364105
 
@@ -3031,29 +3032,6 @@ namespace A364191
 /-- `∑{d}[A067695(n+1), A335603(#)]` -/
 def P1051967911801529380.Spec : Prop :=
   ∀ n, P1051967911801529380.a n = A364191 (n + 1)
-
-end A364191
-
-/-! ## A364191.P2161676806792659898
-
-`A335603(A067695(n+1)%A016825(n))`
--/
-
-namespace A364191.P2161676806792659898
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335603 (Int.tmod (A067695 (n + 1)) (A016825 n)).toNat
-
-end
-
-end A364191.P2161676806792659898
-
-namespace A364191
-
-/-- `A335603(A067695(n+1)%A016825(n))` -/
-def P2161676806792659898.Spec : Prop :=
-  ∀ n, P2161676806792659898.a n = A364191 (n + 1)
 
 end A364191
 

@@ -15,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -1066,36 +1065,6 @@ end A269316.P6670759027164366803
 The programs for A269319, there is no canonical definition to state claims against.
 -/
 
-/-! ## A269319.P3869464750825615691
-
-`A269318(A348553(n)%A269322(n+1))`
--/
-
-namespace A269319.P3869464750825615691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269318 (Int.tmod (A348553 n) (A269322 (n + 1))).toNat
-
-end
-
-end A269319.P3869464750825615691
-
-/-! ## A269319.P7551450341080746761
-
-`A269318(A348553(n))%A269322(A092486(n))`
--/
-
-namespace A269319.P7551450341080746761
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A269318 (A348553 n).toNat) (A269322 (A092486 n).toNat)
-
-end
-
-end A269319.P7551450341080746761
-
 /-! ## A269319.P2167147492434715272
 
 `A269318(A348553(n))+A008683(A235893(n+1))`
@@ -1110,36 +1079,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A269319.P2167147492434715272
-
-/-! ## A269319.P16762548756348609637
-
-`A269318(n+1)%A372708(n)`
--/
-
-namespace A269319.P16762548756348609637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A269318 (n + 1)) (A372708 n)
-
-end
-
-end A269319.P16762548756348609637
-
-/-! ## A269319.P12504604293729602447
-
-`A269318(1+n)%A269323(n+1)`
--/
-
-namespace A269319.P12504604293729602447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A269318 (1 + n)) (A269323 (n + 1))
-
-end
-
-end A269319.P12504604293729602447
 
 /-!
 # A269326: Let k be a number which is simultaneously Sierpiński and Riesel, and let P be a set of primes which cover every number of the form k*2^m + 1 and of the form k*2^m - 1 with m >= 1. Sequence shows elements of the set P which has the property that the product of its primes is as small as it is possible.
@@ -8278,16 +8217,16 @@ def P6017250543645486394.Spec : Prop :=
 
 end A269399
 
-/-! ## A269399.P15727996560470382433
+/-! ## A269399.P1026992393776875735
 
-`lt[(A006094(n+6)%3)%5, 2]`
+`lt[A006094(n+6)%3, 2]`
 -/
 
-namespace A269399.P15727996560470382433
+namespace A269399.P1026992393776875735
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A006094 (n + 6)) 3) 5
+  Int.tmod (A006094 (n + 6)) 3
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   2
@@ -8297,13 +8236,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A269399.P15727996560470382433
+end A269399.P1026992393776875735
 
 namespace A269399
 
-/-- `lt[(A006094(n+6)%3)%5, 2]` -/
-def P15727996560470382433.Spec : Prop :=
-  ∀ n, (P15727996560470382433.a n : ℤ) = A269399 (n + 1)
+/-- `lt[A006094(n+6)%3, 2]` -/
+def P1026992393776875735.Spec : Prop :=
+  ∀ n, (P1026992393776875735.a n : ℤ) = A269399 (n + 1)
 
 end A269399
 

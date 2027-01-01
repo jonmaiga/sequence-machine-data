@@ -962,21 +962,6 @@ end
 
 end A003502.P10308937401892866600
 
-/-! ## A003502.P9949168023771723157
-
-`A179612(n+1)%(A003503(n+1)%A007992(n+1))`
--/
-
-namespace A003502.P9949168023771723157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A179612 (n + 1)) (Int.tmod (A003503 (n + 1)) (A007992 (n + 1)))
-
-end
-
-end A003502.P9949168023771723157
-
 /-! ## A003502.P9154041290572107596
 
 `or(A048050(n+1), A179612(n+1))%A003503(n+1)`
@@ -1935,29 +1920,6 @@ namespace A003511
 /-- `record[floor((n-5+a(n-1))/sqrt(3))]` -/
 def P12561946426704706503.Spec : Prop :=
   ∀ n, P12561946426704706503.a n = A003511 (n + 1)
-
-end A003511
-
-/-! ## A003511.P12731926981284551760
-
-`floor((n+1)/(sqrt(3)-1))%(n+2+n)`
--/
-
-namespace A003511.P12731926981284551760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 1 : ℝ) / (Real.sqrt (3 : ℝ) - 1)⌋ (n + 2 + n : ℤ)
-
-end
-
-end A003511.P12731926981284551760
-
-namespace A003511
-
-/-- `floor((n+1)/(sqrt(3)-1))%(n+2+n)` -/
-def P12731926981284551760.Spec : Prop :=
-  ∀ n, P12731926981284551760.a n = A003511 (n + 1)
 
 end A003511
 
@@ -5605,21 +5567,6 @@ end
 
 end A003527.P16365566833461396444
 
-/-! ## A003527.P12447262721788312754
-
-`xor(2*a(n-1), a(n-1)%n²²)` with `a(0)=1, a(1)=3`
--/
-
-namespace A003527.P12447262721788312754
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3] fun n a =>
-  Nat.xor (2 * a (n - 1)) (a (n - 1) % (n ^ 2) ^ 2)
-
-end
-
-end A003527.P12447262721788312754
-
 /-! ## A003527.P16318051855256963371
 
 `char[16]+a(n-1)+2*a(and(n, n-1))` with `a(0)=1`
@@ -5638,21 +5585,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A003527.P16318051855256963371
-
-/-! ## A003527.P17176143826733154019
-
-`(a(n-1)+2*a(and(n, n-1)))%C(n+7, 7)` with `a(0)=1`
--/
-
-namespace A003527.P17176143826733154019
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  (a (n - 1) + 2 * a (Int.land (n : ℤ) ((n : ℤ) - 1)).toNat) % Nat.choose (n + 7) 7
-
-end
-
-end A003527.P17176143826733154019
 
 /-! ## A003527.P15867949163440764945
 
@@ -10130,27 +10062,6 @@ end A003586.P10974326179293511020
 
 The programs for A003587, there is no canonical definition to state claims against.
 -/
-
-/-! ## A003587.P5510261762802742413
-
-`∑[10*a(n-2)]%C(p?[2^n-1]+1, 2)` with `a(0)=1, a(1)=4, a(2)=5`
--/
-
-namespace A003587.P5510261762802742413
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 5] fun n f1 =>
-  10 * f1 (n - 2)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % Nat.choose (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n) + 1).toNat 2
-
-end
-
-end A003587.P5510261762802742413
 
 /-! ## A003587.P15676057482977313506
 

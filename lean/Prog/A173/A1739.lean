@@ -49,7 +49,6 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
@@ -104,6 +103,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -359,21 +360,6 @@ end
 
 end A173904.P12947942344947195697
 
-/-! ## A173904.P7604184703768407398
-
-`A124520(n+1)+A124520((n+1)%A014574(n+1))`
--/
-
-namespace A173904.P7604184703768407398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124520 (n + 1) + A124520 (Int.tmod (n + 1 : ℤ) (A014574 (n + 1))).toNat
-
-end
-
-end A173904.P7604184703768407398
-
 /-! ## A173904.P4712953257777236139
 
 `∩[A024905(n+1), A165298(n+1)]`
@@ -395,21 +381,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A173904.P4712953257777236139
-
-/-! ## A173904.P7327035052354207539
-
-`A124520(n+1)+A124520(n+1)%A211721(n+1)`
--/
-
-namespace A173904.P7327035052354207539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124520 (n + 1) + Int.tmod (A124520 (n + 1)) (A211721 (n + 1))
-
-end
-
-end A173904.P7327035052354207539
 
 /-! ## A173904.P10045432856324652270
 
@@ -3447,21 +3418,6 @@ end
 
 end A173934.P1484699777905887699
 
-/-! ## A173934.P13243667626026205077
-
-`A377040(A358402(n+1)%A358352(n))`
--/
-
-namespace A173934.P13243667626026205077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377040 (Int.tmod (A358402 (n + 1)) (A358352 n)).toNat
-
-end
-
-end A173934.P13243667626026205077
-
 /-! ## A173934.P13185125429864429637
 
 `A000959(A148333(n))%A257690(n+2)`
@@ -3476,21 +3432,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173934.P13185125429864429637
-
-/-! ## A173934.P5321744107893049569
-
-`A197431(A128227(2*n+3)%A079434(n+2))`
--/
-
-namespace A173934.P5321744107893049569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197431 (Int.tmod (A128227 (2 * n + 3)) (A079434 (n + 2))).toNat
-
-end
-
-end A173934.P5321744107893049569
 
 /-! ## A173934.P16887650026280958960
 
@@ -5674,6 +5615,10 @@ namespace A173960
 def P9215081059457145379.Spec : Prop :=
   ∀ n, (P9215081059457145379.a n : ℤ) = A173960 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9215081059457145379.correct : P9215081059457145379.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173960] [A173960.P9215081059457145379.a, A173960.P13449104019235701913.a] []
+
 end A173960
 
 /-! ## A173960.P12363357378810420080
@@ -5696,6 +5641,10 @@ namespace A173960
 /-- `xor(2, (2*(n+2))²)+3` -/
 def P12363357378810420080.Spec : Prop :=
   ∀ n, (P12363357378810420080.a n : ℤ) = A173960 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12363357378810420080.correct : P12363357378810420080.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173960] [A173960.P12363357378810420080.a, A173960.P13449104019235701913.a] []
 
 end A173960
 
@@ -5772,6 +5721,10 @@ namespace A173960
 def P989894042067665340.Spec : Prop :=
   ∀ n, P989894042067665340.a n = A173960 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P989894042067665340.correct : P989894042067665340.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A173960] [A173960.P989894042067665340.a, A173960.P13449104019235701913.a] [A000290, A000290.P12206242496348924484.a]
+
 end A173960
 
 /-! ## A173960.P2886892988781145149
@@ -5795,6 +5748,10 @@ namespace A173960
 def P2886892988781145149.Spec : Prop :=
   ∀ n, P2886892988781145149.a n = A173960 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P2886892988781145149.correct : P2886892988781145149.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A173960] [A173960.P2886892988781145149.a, A173960.P13449104019235701913.a] [A005563, A005563.P13300161655551567421.a]
+
 end A173960
 
 /-! ## A173960.P15162864460529000343
@@ -5817,6 +5774,10 @@ namespace A173960
 /-- `or(1, A222465(n+2)+1)` -/
 def P15162864460529000343.Spec : Prop :=
   ∀ n, P15162864460529000343.a n = A173960 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P15162864460529000343.correct : P15162864460529000343.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A173960] [A173960.P15162864460529000343.a, A173960.P13449104019235701913.a] [A222465, A222465.P2394610701762065528.a]
 
 end A173960
 
@@ -6175,6 +6136,10 @@ namespace A173961
 def P5052636270499554676.Spec : Prop :=
   ∀ n, (P5052636270499554676.a n : ℤ) = A173961 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5052636270499554676.correct : P5052636270499554676.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173961] [A173961.P5052636270499554676.a, A173961.P6149960164284469960.a] []
+
 end A173961
 
 /-! ## A173961.P17872268299409550186
@@ -6197,6 +6162,10 @@ namespace A173961
 /-- `(2*n+1)*(xor(1, 2*n)²+3)` -/
 def P17872268299409550186.Spec : Prop :=
   ∀ n, (P17872268299409550186.a n : ℤ) = A173961 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17872268299409550186.correct : P17872268299409550186.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173961] [A173961.P17872268299409550186.a, A173961.P6149960164284469960.a] []
 
 end A173961
 
@@ -10406,20 +10375,20 @@ end
 
 end A173984.P2737997572263115486
 
-/-! ## A173984.P14982253094203948860
+/-! ## A173984.P15381573542423677232
 
-`A000290(A051536(n%10-a(floor(n/10))))` with `a(0)=1`
+`A000290(A051536(n-a(floor(n/10))))` with `a(0)=1`
 -/
 
-namespace A173984.P14982253094203948860
+namespace A173984.P15381573542423677232
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A000290 (A051536 (((n % 10 : ℕ) : ℤ) - a ⌊(n : ℚ) / 10⌋.toNat).toNat).toNat
+  A000290 (A051536 ((n : ℤ) - a ⌊(n : ℚ) / 10⌋.toNat).toNat).toNat
 
 end
 
-end A173984.P14982253094203948860
+end A173984.P15381573542423677232
 
 /-!
 # A173985: a(n) = numerator of (Zeta(0,2,2/3) - Zeta(0,2,n+2/3)), where Zeta is the Hurwitz Zeta function.

@@ -18,7 +18,6 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -70,7 +69,6 @@ import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -2247,36 +2245,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A241745.P7106143147792508846
-
-/-! ## A241745.P8361991855037148129
-
-`A101048(A390448(n+1)%A050287(n+1))`
--/
-
-namespace A241745.P8361991855037148129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101048 (Int.tmod (A390448 (n + 1)) (A050287 (n + 1))).toNat
-
-end
-
-end A241745.P8361991855037148129
-
-/-! ## A241745.P4917599970069578046
-
-`A101048(A390448(n+1)%A005808(n+1))`
--/
-
-namespace A241745.P4917599970069578046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101048 (Int.tmod (A390448 (n + 1)) (A005808 (n + 1))).toNat
-
-end
-
-end A241745.P4917599970069578046
 
 /-!
 # A241746: Smallest number greater than n that CANNOT be scored using n darts on a standard dartboard.

@@ -85,10 +85,10 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
+import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -3202,21 +3202,6 @@ end A325934.P1067708862792337348
 
 The programs for A325936, there is no canonical definition to state claims against.
 -/
-
-/-! ## A325936.P10040048413658607847
-
-`A000788(A000673(n)%A000679(n))`
--/
-
-namespace A325936.P10040048413658607847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000788 (Int.tmod (A000673 n) (A000679 n)).toNat
-
-end
-
-end A325936.P10040048413658607847
 
 /-! ## A325936.P5610649869289388136
 
@@ -12009,21 +11994,6 @@ end
 
 end A325984.P16957486062208262791
 
-/-! ## A325984.P10494272850847489475
-
-`A091205(A379472(n)%A141497(n+1))`
--/
-
-namespace A325984.P10494272850847489475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091205 (Int.tmod (A379472 n) (A141497 (n + 1))).toNat
-
-end
-
-end A325984.P10494272850847489475
-
 /-!
 # A325985: Inverse permutation to A325984.
 
@@ -12399,21 +12369,6 @@ end
 
 end A325988.P18123925085672648537
 
-/-! ## A325988.P7255908080986085410
-
-`A289026(A050361(n+1)%A226717(n+1))`
--/
-
-namespace A325988.P7255908080986085410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289026 (Int.tmod (A050361 (n + 1)) (A226717 (n + 1))).toNat
-
-end
-
-end A325988.P7255908080986085410
-
 /-! ## A325988.P6100232911094558482
 
 `A225017(A304464(n+1))%A190867(n+1)+1`
@@ -12713,21 +12668,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A325989.P11185140153635542405
-
-/-! ## A325989.P12299987599081735015
-
-`A077610(A324912(n+1)%A001550(n))`
--/
-
-namespace A325989.P12299987599081735015
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077610 (Int.tmod (A324912 (n + 1)) (A001550 n)).toNat
-
-end
-
-end A325989.P12299987599081735015
 
 /-! ## A325989.P4990587335495533267
 

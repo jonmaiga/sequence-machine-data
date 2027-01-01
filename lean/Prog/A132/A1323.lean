@@ -24,6 +24,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -107,6 +108,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -896,6 +898,10 @@ namespace A132308
 /-- `Δ[3^n]+xor(n, -1)` -/
 def P17620764680856282547.Spec : Prop :=
   ∀ n, P17620764680856282547.a n = A132308 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17620764680856282547.correct : P17620764680856282547.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A132308] [A132308.P17620764680856282547.f1, A132308.P17620764680856282547.a, A132308.P10110844445117448834.a] []
 
 end A132308
 
@@ -12668,21 +12674,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A132382.P10463604220291726621
-
-/-! ## A132382.P2017486894470550529
-
-`A113278(round(sqrt(n²+1)))/A097807(n)%2`
--/
-
-namespace A132382.P2017486894470550529
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A113278 (SequenceMachineLib.roundAway (Real.sqrt (n ^ 2 + 1 : ℝ))).toNat : ℚ) / (Int.tmod (A097807 n) 2 : ℚ)
-
-end
-
-end A132382.P2017486894470550529
 
 /-! ## A132382.P7012701623450396272
 

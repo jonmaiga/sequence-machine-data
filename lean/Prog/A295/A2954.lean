@@ -1455,21 +1455,6 @@ end A295423.P15186460146923493732
 The programs for A295424, there is no canonical definition to state claims against.
 -/
 
-/-! ## A295424.P7023717610576848735
-
-`A061357(n+1)+A129363(n+1)%A080862(n+1)`
--/
-
-namespace A295424.P7023717610576848735
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061357 (n + 1) + Int.tmod (A129363 (n + 1)) (A080862 (n + 1))
-
-end
-
-end A295424.P7023717610576848735
-
 /-! ## A295424.P1526153139331814782
 
 `A002372(n+1)-A103675(A220883(n+1))`

@@ -4001,28 +4001,6 @@ end
 
 end A135329.P16608789173728461443
 
-/-! ## A135329.P16261022729028113756
-
-`char[8]+A135331(n)%p?[A039900(n)]`
--/
-
-namespace A135329.P16261022729028113756
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039900 n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + Int.tmod (A135331 n) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n))
-
-end
-
-end A135329.P16261022729028113756
-
 /-! ## A135329.P14296342056749281331
 
 `A178798(A036052(n))+A114463(n)`

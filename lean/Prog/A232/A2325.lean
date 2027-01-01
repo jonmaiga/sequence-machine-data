@@ -4979,21 +4979,6 @@ end A232549.P15995968925406971995
 The programs for A232550, there is no canonical definition to state claims against.
 -/
 
-/-! ## A232550.P8309261186360883277
-
-`A127238(A232529(n+1)%A094377(n))`
--/
-
-namespace A232550.P8309261186360883277
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127238 (Int.tmod (A232529 (n + 1)) (A094377 n)).toNat
-
-end
-
-end A232550.P8309261186360883277
-
 /-! ## A232550.P3020173886745874656
 
 `A140767(A232530(n+1))`
@@ -9001,32 +8986,6 @@ theorem P3438848876993114031.correct : P3438848876993114031.Spec := by
 
 end A232599
 
-/-! ## A232599.P9926674933665796226
-
-`∑[((-1)^n)%2*n^3]`
--/
-
-namespace A232599.P9926674933665796226
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((-1) ^ n) 2 * (n ^ 3 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A232599.P9926674933665796226
-
-namespace A232599
-
-/-- `∑[((-1)^n)%2*n^3]` -/
-def P9926674933665796226.Spec : Prop :=
-  ∀ n, P9926674933665796226.a n = A232599 n
-
-end A232599
-
 /-! ## A232599.P9996846066170372890
 
 `∑[(-1)^n*or(n, n)^3]`
@@ -9050,32 +9009,6 @@ namespace A232599
 /-- `∑[(-1)^n*or(n, n)^3]` -/
 def P9996846066170372890.Spec : Prop :=
   ∀ n, P9996846066170372890.a n = A232599 n
-
-end A232599
-
-/-! ## A232599.P15919845403657230992
-
-`∑[n^(3%(n+2))/(-1)^n]`
--/
-
-namespace A232599.P15919845403657230992
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n ^ (3 % (n + 2)) : ℚ) / ((-1) ^ n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A232599.P15919845403657230992
-
-namespace A232599
-
-/-- `∑[n^(3%(n+2))/(-1)^n]` -/
-def P15919845403657230992.Spec : Prop :=
-  ∀ n, P15919845403657230992.a n = (A232599 n : ℚ)
 
 end A232599
 

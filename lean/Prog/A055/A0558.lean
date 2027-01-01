@@ -103,6 +103,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6016,6 +6018,10 @@ namespace A055831
 def P18116786270129695567.Spec : Prop :=
   ∀ n, P18116786270129695567.a n = A055831 (n + 4)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18116786270129695567.correct : P18116786270129695567.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A055831] [A055831.P18116786270129695567.f2, A055831.P18116786270129695567.f1, A055831.P18116786270129695567.a, A055831.P14520623811707840446.a] []
+
 end A055831
 
 /-! ## A055831.P655912180434866766
@@ -6044,6 +6050,10 @@ namespace A055831
 /-- `∑[1+∑[3-xor(n, -1)]]` -/
 def P655912180434866766.Spec : Prop :=
   ∀ n, P655912180434866766.a n = A055831 (n + 4)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P655912180434866766.correct : P655912180434866766.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A055831] [A055831.P655912180434866766.f2, A055831.P655912180434866766.f1, A055831.P655912180434866766.a, A055831.P14520623811707840446.a] []
 
 end A055831
 
@@ -11914,32 +11924,6 @@ theorem P10528364190642794885.correct : P10528364190642794885.Spec := by
 
 end A055852
 
-/-! ## A055852.P9560554807504625433
-
-`∑[A169793(n)]-A169793(n%(n+1))`
--/
-
-namespace A055852.P9560554807504625433
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A169793 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - A169793 (n % (n + 1))
-
-end
-
-end A055852.P9560554807504625433
-
-namespace A055852
-
-/-- `∑[A169793(n)]-A169793(n%(n+1))` -/
-def P9560554807504625433.Spec : Prop :=
-  ∀ n, P9560554807504625433.a n = A055852 n
-
-end A055852
-
 /-! ## A055852.P2010501837732011528
 
 `2*A055853(n)-∑[A055853(n)]`
@@ -16095,24 +16079,6 @@ end A055884.P11011404729364018669
 The programs for A055885, there is no canonical definition to state claims against.
 -/
 
-/-! ## A055885.P425389463910619840
-
-`round((A091438(n+1)%p?[A159284(n)])^ϕ)`
--/
-
-namespace A055885.P425389463910619840
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A159284 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((Int.tmod (A091438 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) : ℝ) ^ Real.goldenRatio)
-
-end
-
-end A055885.P425389463910619840
-
 /-! ## A055885.P9091369348528675987
 
 `round((A185284(A091434(n))+A091438(n+1))^ϕ)`
@@ -17349,6 +17315,10 @@ namespace A055897
 /-- `abs(n^n*xor(n, -1))` -/
 def P5559138864601947233.Spec : Prop :=
   ∀ n, P5559138864601947233.a n = A055897 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5559138864601947233.correct : P5559138864601947233.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A055897] [A055897.P5559138864601947233.a, A055897.P15855458032712343485.a] []
 
 end A055897
 

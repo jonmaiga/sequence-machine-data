@@ -105,6 +105,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -4739,12 +4740,12 @@ def P17622672022094632523.Spec : Prop :=
 
 end A068344
 
-/-! ## A068344.P161117884416326689
+/-! ## A068344.P12222399768669739644
 
-`(char[∑[4*n]]-1)^(floor(sqrt(8*n+1))%2)`
+`(char[∑[4*n]]-1)^floor(sqrt(8*n+1))`
 -/
 
-namespace A068344.P161117884416326689
+namespace A068344.P12222399768669739644
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -4755,17 +4756,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) - 1) ^ (Nat.sqrt (8 * n + 1) % 2)
+  (((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) - 1) ^ Nat.sqrt (8 * n + 1)
 
 end
 
-end A068344.P161117884416326689
+end A068344.P12222399768669739644
 
 namespace A068344
 
-/-- `(char[∑[4*n]]-1)^(floor(sqrt(8*n+1))%2)` -/
-def P161117884416326689.Spec : Prop :=
-  ∀ n, P161117884416326689.a n = A068344 n
+/-- `(char[∑[4*n]]-1)^floor(sqrt(8*n+1))` -/
+def P12222399768669739644.Spec : Prop :=
+  ∀ n, P12222399768669739644.a n = A068344 n
 
 end A068344
 
@@ -7006,29 +7007,6 @@ namespace A068361
 /-- `∑{d}[A061351(n), A061395(#)]` -/
 def P4338921788391495999.Spec : Prop :=
   ∀ n, P4338921788391495999.a n = A068361 (n + 1)
-
-end A068361
-
-/-! ## A068361.P10853647091622078933
-
-`A061395(A061351(n)%A094489(n+1))`
--/
-
-namespace A068361.P10853647091622078933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A061351 n) (A094489 (n + 1))).toNat
-
-end
-
-end A068361.P10853647091622078933
-
-namespace A068361
-
-/-- `A061395(A061351(n)%A094489(n+1))` -/
-def P10853647091622078933.Spec : Prop :=
-  ∀ n, P10853647091622078933.a n = A068361 (n + 1)
 
 end A068361
 

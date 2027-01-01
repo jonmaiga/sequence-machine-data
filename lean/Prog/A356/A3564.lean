@@ -6139,21 +6139,6 @@ end
 
 end A356475.P393085611893267133
 
-/-! ## A356475.P7312672997948315778
-
-`A008864(A204231(n+1))%(A017498(n)+1)-1`
--/
-
-namespace A356475.P7312672997948315778
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008864 (A204231 (n + 1)).toNat) (A017498 n + 1) - 1
-
-end
-
-end A356475.P7312672997948315778
-
 /-!
 # A356480: a(n) is the minimum number of river crossings necessary to solve the missionaries and cannibals problem for n missionaries and n cannibals where the boat capacity is the minimum necessary to allow a solution.
 

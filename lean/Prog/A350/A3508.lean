@@ -94,6 +94,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
@@ -3567,23 +3568,23 @@ end
 
 end A350866.P3074130198387897771
 
-/-! ## A350866.P5589741672893863285
+/-! ## A350866.P14965429043560396355
 
-`C(C(2, ∑{e}[(A097283(n+1)-n%2)%(n+1), #]), 2)`
+`C(C(2, ∑{e}[A097283(n+1)-n%2, #]), 2)`
 -/
 
-namespace A350866.P5589741672893863285
+namespace A350866.P14965429043560396355
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A097283 (n + 1) - ((n % 2 : ℕ) : ℤ)) (n + 1 : ℤ)
+  A097283 (n + 1) - ((n % 2 : ℕ) : ℤ)
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   Nat.choose (Nat.choose 2 (∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p)) 2
 
 end
 
-end A350866.P5589741672893863285
+end A350866.P14965429043560396355
 
 /-! ## A350866.P9719061567605959875
 
@@ -3991,6 +3992,10 @@ namespace A350872
 def P10146011028399459036.Spec : Prop :=
   ∀ n, P10146011028399459036.a n = A350872 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10146011028399459036.correct : P10146011028399459036.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A350872] [A350872.P10146011028399459036.f1, A350872.P10146011028399459036.a, A350872.P17687886506555039630.f1, A350872.P17687886506555039630.a] []
+
 end A350872
 
 /-! ## A350872.P9221472730856935467
@@ -4068,6 +4073,10 @@ namespace A350872
 /-- `∏{p}[xor(n, -1), 2-and(2, #)]` -/
 def P4058566094029185214.Spec : Prop :=
   ∀ n, P4058566094029185214.a n = A350872 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4058566094029185214.correct : P4058566094029185214.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A350872] [A350872.P4058566094029185214.f1, A350872.P4058566094029185214.a, A350872.P17687886506555039630.f1, A350872.P17687886506555039630.a] []
 
 end A350872
 

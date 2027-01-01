@@ -18,7 +18,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
@@ -61,7 +60,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
@@ -5305,29 +5303,29 @@ theorem P17301947102453587029.correct : P17301947102453587029.Spec := by
 
 end A035755
 
-/-! ## A035755.P2884689224148148285
+/-! ## A035755.P7924040545853190077
 
-`record[A035713(and(n, n-1)%(n+1))]`
+`record[A035713(and(n, n-1))]`
 -/
 
-namespace A035755.P2884689224148148285
+namespace A035755.P7924040545853190077
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035713 (Int.tmod (Int.land (n : ℤ) ((n : ℤ) - 1)) (n + 1 : ℤ)).toNat
+  A035713 (Int.land (n : ℤ) ((n : ℤ) - 1)).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A035755.P2884689224148148285
+end A035755.P7924040545853190077
 
 namespace A035755
 
-/-- `record[A035713(and(n, n-1)%(n+1))]` -/
-def P2884689224148148285.Spec : Prop :=
-  ∀ n, P2884689224148148285.a n = A035755 n
+/-- `record[A035713(and(n, n-1))]` -/
+def P7924040545853190077.Spec : Prop :=
+  ∀ n, P7924040545853190077.a n = A035755 n
 
 end A035755
 

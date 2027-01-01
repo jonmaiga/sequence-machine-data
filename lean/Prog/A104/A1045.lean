@@ -114,6 +114,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1741,32 +1742,6 @@ namespace A104521
 /-- `row(Δ[round(n/sqrt(2))])` -/
 def P3088502676920856912.Spec : Prop :=
   ∀ n, (P3088502676920856912.a n : ℤ) = A104521 n
-
-end A104521
-
-/-! ## A104521.P13025179554453508231
-
-`Δ[round(n/sqrt(2))]%2`
--/
-
-namespace A104521.P13025179554453508231
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n : ℝ) / Real.sqrt (2 : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A104521.P13025179554453508231
-
-namespace A104521
-
-/-- `Δ[round(n/sqrt(2))]%2` -/
-def P13025179554453508231.Spec : Prop :=
-  ∀ n, P13025179554453508231.a n = A104521 n
 
 end A104521
 
@@ -11942,29 +11917,6 @@ def P13967890804508635302.Spec : Prop :=
 
 end A104578
 
-/-! ## A104578.P15673636822118792189
-
-`abs(A321196(n)%A193105(n+1))`
--/
-
-namespace A104578.P15673636822118792189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A321196 n) (A193105 (n + 1))|
-
-end
-
-end A104578.P15673636822118792189
-
-namespace A104578
-
-/-- `abs(A321196(n)%A193105(n+1))` -/
-def P15673636822118792189.Spec : Prop :=
-  ∀ n, P15673636822118792189.a n = A104578 n
-
-end A104578
-
 /-! ## A104578.P9383977087924536363
 
 `A362716(A381602(n+1))`
@@ -12379,6 +12331,10 @@ namespace A104581
 /-- `Δ[and(1, n)-a(n-3)]` -/
 def P6837471390869407554.Spec : Prop :=
   ∀ n, P6837471390869407554.a n = A104581 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6837471390869407554.correct : P6837471390869407554.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A104581] [A104581.P6837471390869407554.f1, A104581.P6837471390869407554.a, A104581.P15497962334637400790.a] []
 
 end A104581
 

@@ -105,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5394,21 +5395,6 @@ end
 
 end A076956.P14514711342086843896
 
-/-! ## A076956.P5255207085330667617
-
-`A076957(n+2)^(2%A010017(n))`
--/
-
-namespace A076956.P5255207085330667617
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A076957 (n + 2) : ℚ) ^ (Int.tmod 2 (A010017 n) : ℤ)
-
-end
-
-end A076956.P5255207085330667617
-
 /-! ## A076956.P6036901369391328299
 
 `A076957(A020725(n+1))*A076957(n+2)`
@@ -8468,6 +8454,10 @@ namespace A076984
 def P5962951022662809199.Spec : Prop :=
   ∀ n, P5962951022662809199.a n = A076984 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P5962951022662809199.correct : P5962951022662809199.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A076984] [A076984.P5962951022662809199.a, A076984.P13104546406193990713.a] [A023645, A023645.P14181426108447540437.a, A049820, A049820.P9428372222244335888.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a]
+
 end A076984
 
 /-! ## A076984.P13928837309800493817
@@ -8566,6 +8556,10 @@ namespace A076984
 /-- `A000005(C(n+1, n))-and(1, n)` -/
 def P6565512335773144989.Spec : Prop :=
   ∀ n, P6565512335773144989.a n = A076984 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P6565512335773144989.correct : P6565512335773144989.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A076984] [A076984.P6565512335773144989.a, A076984.P13104546406193990713.a] [A000005, A000005.P16091521709108585461.a, A023645, A023645.P14181426108447540437.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A076984
 

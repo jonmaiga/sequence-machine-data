@@ -3076,36 +3076,6 @@ end
 
 end A264039.P7307686585143588852
 
-/-! ## A264039.P8520770296760397975
-
-`a(n-1)+A260490(n)%A147562(n)` with `a(0)=0`
--/
-
-namespace A264039.P8520770296760397975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A260490 n) (A147562 n)
-
-end
-
-end A264039.P8520770296760397975
-
-/-! ## A264039.P15884972974070169159
-
-`A260490(n)+a(n-1)%A151723(n)` with `a(0)=0`
--/
-
-namespace A264039.P15884972974070169159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A260490 n + Int.tmod (a (n - 1)) (A151723 n)
-
-end
-
-end A264039.P15884972974070169159
-
 /-! ## A264039.P17482948461727879692
 
 `a(n-1)+A135561(n+1)*A260490(n)` with `a(0)=0`
@@ -3121,21 +3091,6 @@ end
 
 end A264039.P17482948461727879692
 
-/-! ## A264039.P6947431445928206373
-
-`(A260490(n)+a(n-1))%A255366(n+1)` with `a(0)=0`
--/
-
-namespace A264039.P6947431445928206373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A260490 n + a (n - 1)) (A255366 (n + 1))
-
-end
-
-end A264039.P6947431445928206373
-
 /-! ## A264039.P5881021818589466597
 
 `a(n-1)+A260490(n)^A001399(C(3, n))` with `a(0)=0, a(1)=0, a(2)=4`
@@ -3150,36 +3105,6 @@ def a : ℕ → ℚ := SequenceMachineLib.rec [0, 0, 4] fun n a =>
 end
 
 end A264039.P5881021818589466597
-
-/-! ## A264039.P4289280056119850996
-
-`(A260490(n)+a(n-1))%A335796(n)` with `a(0)=0`
--/
-
-namespace A264039.P4289280056119850996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A260490 n + a (n - 1)) (A335796 n)
-
-end
-
-end A264039.P4289280056119850996
-
-/-! ## A264039.P11741686606171263678
-
-`(A260490(n)+a(n-1))%A335794(n)` with `a(0)=0`
--/
-
-namespace A264039.P11741686606171263678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A260490 n + a (n - 1)) (A335794 n)
-
-end
-
-end A264039.P11741686606171263678
 
 /-!
 # A264040: Number of possible permutations of the n X n generalization of the sliding block 15-puzzle.
@@ -4016,21 +3941,6 @@ end A264046
 
 The programs for A264048, there is no canonical definition to state claims against.
 -/
-
-/-! ## A264048.P2893720424501587787
-
-`A322585(A286537(n+1)%A109104(n+1))`
--/
-
-namespace A264048.P2893720424501587787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322585 (Int.tmod (A286537 (n + 1)) (A109104 (n + 1))).toNat
-
-end
-
-end A264048.P2893720424501587787
 
 /-! ## A264048.P2173823520938500727
 

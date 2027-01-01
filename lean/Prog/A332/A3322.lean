@@ -109,6 +109,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -729,21 +731,6 @@ end A332203
 The programs for A332205, there is no canonical definition to state claims against.
 -/
 
-/-! ## A332205.P10032896410937519875
-
-`A335359(A335469(n+1)%A348847(n+1))`
--/
-
-namespace A332205.P10032896410937519875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335359 (Int.tmod (A335469 (n + 1)) (A348847 (n + 1))).toNat
-
-end
-
-end A332205.P10032896410937519875
-
 /-! ## A332205.P15104980366608786772
 
 `A386585(A210605(n+2))`
@@ -1341,21 +1328,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A332207.P3509796147710576776
-
-/-! ## A332207.P18160369983050906089
-
-`A003056(A325685(n)%A071848(n+1))`
--/
-
-namespace A332207.P18160369983050906089
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A325685 n) (A071848 (n + 1))).toNat
-
-end
-
-end A332207.P18160369983050906089
 
 /-! ## A332207.P12002321655255208247
 
@@ -5567,6 +5539,10 @@ namespace A332243
 def P8293936288757967635.Spec : Prop :=
   ∀ n, P8293936288757967635.a n = A332243 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8293936288757967635.correct : P8293936288757967635.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A332243] [A332243.P8293936288757967635.f1, A332243.P8293936288757967635.a, A332243.P7331680661021613078.a] []
+
 end A332243
 
 /-! ## A332243.P1296901391199822459
@@ -5589,6 +5565,10 @@ namespace A332243
 /-- `or(1, 6*A273366(n))` -/
 def P1296901391199822459.Spec : Prop :=
   ∀ n, P1296901391199822459.a n = A332243 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1296901391199822459.correct : P1296901391199822459.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A332243] [A332243.P1296901391199822459.a, A332243.P7331680661021613078.a] [A273366, A273366.P15027353470211613559.a]
 
 end A332243
 
@@ -5921,21 +5901,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A332246.P17581464409176998602
-
-/-! ## A332246.P12153736164578209396
-
-`A116939(A116942(n))%A074698(n+1)`
--/
-
-namespace A332246.P12153736164578209396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A116939 (A116942 n).toNat) (A074698 (n + 1))
-
-end
-
-end A332246.P12153736164578209396
 
 /-!
 # A332248: Number of set partitions of [n] where all prime-indexed blocks are not singletons.
@@ -7059,21 +7024,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A332260.P3167274774575403692
-
-/-! ## A332260.P10677101422132976333
-
-`A261096(A255903(n)%A259441(2*n))`
--/
-
-namespace A332260.P10677101422132976333
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261096 (Int.tmod (A255903 n) (A259441 (2 * n))).toNat
-
-end
-
-end A332260.P10677101422132976333
 
 /-!
 # A332261: Numbers that yield a prime whenever a '4' is inserted between any two digits.

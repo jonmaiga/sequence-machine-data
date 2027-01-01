@@ -1333,27 +1333,6 @@ end
 end A247219.P9360929990328896024
 
 /-!
-# A247222: Numbers n such that n = gcd(n^2, sigma(n^2)).
-
-The programs for A247222, there is no canonical definition to state claims against.
--/
-
-/-! ## A247222.P8090493244481440214
-
-`A232354(A008965(n+1)%A117388(n+2))`
--/
-
-namespace A247222.P8090493244481440214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A232354 (Int.tmod (A008965 (n + 1)) (A117388 (n + 2))).toNat
-
-end
-
-end A247222.P8090493244481440214
-
-/-!
 # A247223: Expansion of f(-x^5, -x^7) in powers of x where f() is a Ramanujan theta function.
 
 The programs for A247223, the canonical program `A247223.P5447369034591034024` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A247223 has offset 0).
@@ -4798,7 +4777,7 @@ end A247282.P13732422156619875000
 /-!
 # A247283: Positions of subrecords in A048673.
 
-The programs for A247283, the canonical program `A247283.P16049492277005752924` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A247283 has offset 1).
+The programs for A247283, the canonical program `A247283.P16049492277005752924` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A247283 has offset 1).
 
 The definition of A247283 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A247284, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4807,7 +4786,7 @@ The definition of A247283 is `conditional`: the Lean definition is an OEIS formu
 
 `A064216(A247284(n+1))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A247283
@@ -4988,29 +4967,6 @@ def P3469418201897483998.Spec : Prop :=
 theorem P3469418201897483998.correct : P3469418201897483998.Spec := by
   intro n
   simp only [A247284, Nat.add_sub_cancel]
-
-end A247284
-
-/-! ## A247284.P2278268226017344517
-
-`A245447(A064216(A247283(n+1)%A005010(n)))`
--/
-
-namespace A247284.P2278268226017344517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245447 (A064216 (Int.tmod (A247283 (n + 1)) (A005010 n)).toNat).toNat
-
-end
-
-end A247284.P2278268226017344517
-
-namespace A247284
-
-/-- `A245447(A064216(A247283(n+1)%A005010(n)))` -/
-def P2278268226017344517.Spec : Prop :=
-  ∀ n, P2278268226017344517.a n = A247284 (n + 1)
 
 end A247284
 
@@ -5714,21 +5670,6 @@ end A247291.P5094759100536752777
 
 The programs for A247293, there is no canonical definition to state claims against.
 -/
-
-/-! ## A247293.P14242210954268082592
-
-`A247292(A248421(n+3)%A080022(n+1))`
--/
-
-namespace A247293.P14242210954268082592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247292 (Int.tmod (A248421 (n + 3)) (A080022 (n + 1))).toNat
-
-end
-
-end A247293.P14242210954268082592
 
 /-! ## A247293.P5369914911598455906
 

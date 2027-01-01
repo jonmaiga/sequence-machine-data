@@ -104,6 +104,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -616,6 +618,10 @@ namespace A341703
 /-- `or(1, A327319(n)+A161680(n))` -/
 def P14889974194338473829.Spec : Prop :=
   ∀ n, P14889974194338473829.a n = A341703 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P14889974194338473829.correct : P14889974194338473829.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A341703] [A341703.P14889974194338473829.a, A341703.P11625102259490537725.a] [A161680, A161680.P17206074215489759881.a, A327319, A327319.P13809795220041064015.a]
 
 end A341703
 
@@ -6418,6 +6424,10 @@ namespace A341768
 def P14978700387238556386.Spec : Prop :=
   ∀ n, P14978700387238556386.a n = A341768 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14978700387238556386.correct : P14978700387238556386.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A341768] [A341768.P14978700387238556386.f1, A341768.P14978700387238556386.a, A341768.P17155034170055407740.a] []
+
 end A341768
 
 /-! ## A341768.P11755628194836827527
@@ -7580,21 +7590,6 @@ end
 
 end A341776.P5961842115449935566
 
-/-! ## A341776.P16590394460553024275
-
-`A000720(A394244(n)%A183196(n+1)+1)`
--/
-
-namespace A341776.P16590394460553024275
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (Int.tmod (A394244 n) (A183196 (n + 1)) + 1).toNat
-
-end
-
-end A341776.P16590394460553024275
-
 /-!
 # A341777: Number of partitions of n into 6 nonzero tetrahedral numbers.
 
@@ -8736,21 +8731,6 @@ end A341790.P9871870653776772957
 
 The programs for A341791, there is no canonical definition to state claims against.
 -/
-
-/-! ## A341791.P14817695462395586804
-
-`A151687(A341793(n)%A050891(n+1))`
--/
-
-namespace A341791.P14817695462395586804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151687 (Int.tmod (A341793 (n + 10)) (A050891 (n + 1))).toNat
-
-end
-
-end A341791.P14817695462395586804
 
 /-! ## A341791.P13011318584092473715
 

@@ -26,7 +26,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
@@ -46,7 +45,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
@@ -394,6 +392,35 @@ def P16945103753862578971.Spec : Prop :=
 
 end A348203
 
+/-! ## A348203.P15158889845714153587
+
+`(∑{p}[n+1, 1/#]+1)*(n+1)-log2(∏{p}[n+1, 2])`
+-/
+
+namespace A348203.P15158889845714153587
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (((∑ p ∈ Nat.primeFactors (f1 n), 1 / (p : ℚ) + 1) * (n + 1 : ℚ) : ℚ) : ℝ) - Real.logb 2 ((∏ p ∈ Nat.primeFactors (f2 n), 2 : ℕ) : ℝ)
+
+end
+
+end A348203.P15158889845714153587
+
+namespace A348203
+
+/-- `(∑{p}[n+1, 1/#]+1)*(n+1)-log2(∏{p}[n+1, 2])` -/
+def P15158889845714153587.Spec : Prop :=
+  ∀ n, P15158889845714153587.a n = (A348203 (n + 1) : ℝ)
+
+end A348203
+
 /-! ## A348203.P4639587128364367560
 
 `∑{p}[n+1, ceil(n/#)]+1+n-∑{p}[n+1, gcd(n, #)]`
@@ -452,35 +479,6 @@ namespace A348203
 /-- `∑{p}[n+1, ceil(n/#)]+1+n-∑{e}[∏{p}[n+1, #], #]` -/
 def P4588664325241483080.Spec : Prop :=
   ∀ n, P4588664325241483080.a n = A348203 (n + 1)
-
-end A348203
-
-/-! ## A348203.P16235771184803541160
-
-`(∑{p}[n+1, 1/#]+1)*(n+1)-log2(∏{p}[n+1, 2%(#+1)])`
--/
-
-namespace A348203.P16235771184803541160
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (((∑ p ∈ Nat.primeFactors (f1 n), 1 / (p : ℚ) + 1) * (n + 1 : ℚ) : ℚ) : ℝ) - Real.logb 2 ((∏ p ∈ Nat.primeFactors (f2 n), 2 % (p + 1) : ℕ) : ℝ)
-
-end
-
-end A348203.P16235771184803541160
-
-namespace A348203
-
-/-- `(∑{p}[n+1, 1/#]+1)*(n+1)-log2(∏{p}[n+1, 2%(#+1)])` -/
-def P16235771184803541160.Spec : Prop :=
-  ∀ n, P16235771184803541160.a n = (A348203 (n + 1) : ℝ)
 
 end A348203
 
@@ -1800,36 +1798,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A348228.P16545143126128996270
-
-/-! ## A348228.P1189787383163519804
-
-`a(n-1)+A348227(n)%A160750(n)` with `a(0)=1`
--/
-
-namespace A348228.P1189787383163519804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A348227 n) (A160750 n)
-
-end
-
-end A348228.P1189787383163519804
-
-/-! ## A348228.P9001635520194102332
-
-`A348227(n)+a(n-1)%A324043(n+1)` with `a(0)=1`
--/
-
-namespace A348228.P9001635520194102332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A348227 n + Int.tmod (a (n - 1)) (A324043 (n + 1))
-
-end
-
-end A348228.P9001635520194102332
 
 /-!
 # A348229: Coordination sequence for Wilkinson's 123-circle packing with respect to a circle of radius 2.
@@ -9080,6 +9048,21 @@ end
 
 end A348296.P12634888571975876846
 
+/-! ## A348296.P11085296634350509700
+
+`A320487(A133457(n+1))`
+-/
+
+namespace A348296.P11085296634350509700
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320487 (A133457 (n + 1)).toNat
+
+end
+
+end A348296.P11085296634350509700
+
 /-! ## A348296.P5210187043880915640
 
 `A011782(A133457(n+1)+1)`
@@ -9124,21 +9107,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348296.P17804112390138581962
-
-/-! ## A348296.P15005475851979021260
-
-`A320487(A133457(n+1)%A250120(n))`
--/
-
-namespace A348296.P15005475851979021260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320487 (Int.tmod (A133457 (n + 1)) (A250120 n)).toNat
-
-end
-
-end A348296.P15005475851979021260
 
 /-! ## A348296.P18407273604098272544
 

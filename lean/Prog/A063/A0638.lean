@@ -3662,21 +3662,6 @@ end
 
 end A063851.P14215904344344876183
 
-/-! ## A063851.P14370192861891440108
-
-`A222317(n+3)%A222313(2*(n+2))`
--/
-
-namespace A063851.P14370192861891440108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A222317 (n + 3)) (A222313 (2 * (n + 2)))
-
-end
-
-end A063851.P14370192861891440108
-
 /-! ## A063851.P2491443640042781279
 
 `A057427(A270995(n))*A222317(n+3)`
@@ -6026,21 +6011,6 @@ end A063883
 
 The programs for A063884, there is no canonical definition to state claims against.
 -/
-
-/-! ## A063884.P13498616413197213595
-
-`A008864(A368239(n)%A065107(n+1)+1)-1`
--/
-
-namespace A063884.P13498616413197213595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008864 (Int.tmod (A368239 n) (A065107 (n + 1)) + 1).toNat - 1
-
-end
-
-end A063884.P13498616413197213595
 
 /-! ## A063884.P3019546832758069059
 

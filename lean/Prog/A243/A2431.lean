@@ -105,7 +105,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -4585,21 +4584,6 @@ end
 
 end A243148.P830568120269257976
 
-/-! ## A243148.P15057709599619024556
-
-`A057427(A337165(n)%A165493(n+1))`
--/
-
-namespace A243148.P15057709599619024556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057427 (Int.tmod (A337165 n) (A165493 (n + 1))).toNat
-
-end
-
-end A243148.P15057709599619024556
-
 /-! ## A243148.P12630861727059286879
 
 `ceil(A337165(n)/A000290(A218038(n+1)))`
@@ -5654,42 +5638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243166.P17795990815762048528
-
-/-! ## A243166.P12346868833680243223
-
-`record[A078898(A243167(n+1)%A002144(n+1))]`
--/
-
-namespace A243166.P12346868833680243223
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078898 (Int.tmod (A243167 (n + 1)) (A002144 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A243166.P12346868833680243223
-
-/-! ## A243166.P3290175059418464899
-
-`record[A078898(A243167(n+1))%A002313(n+1)]`
--/
-
-namespace A243166.P3290175059418464899
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A078898 (A243167 (n + 1)).toNat) (A002313 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A243166.P3290175059418464899
 
 /-!
 # A243167: Nonnegative integers of the form -x^2+6xy+2y^2.
@@ -9425,24 +9373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243193.P8292349518605315276
-
-/-! ## A243193.P3242313286038536013
-
-`record[A078898(A243192(n+1)%A141192(n+1))]`
--/
-
-namespace A243193.P3242313286038536013
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078898 (Int.tmod (A243192 (n + 1)) (A141192 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A243193.P3242313286038536013
 
 /-! ## A243193.P12773377511754780320
 

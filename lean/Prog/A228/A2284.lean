@@ -1053,21 +1053,6 @@ end A228406.P9124167869577292371
 The programs for A228407, there is no canonical definition to state claims against.
 -/
 
-/-! ## A228407.P16228408069736435302
-
-`A231932(n)%A002189(n)`
--/
-
-namespace A228407.P16228408069736435302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231932 n) (A002189 n)
-
-end
-
-end A228407.P16228408069736435302
-
 /-! ## A228407.P1291833694893503046
 
 `lcm(A123271(n+2), A231928(n))`
@@ -1082,51 +1067,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A228407.P1291833694893503046
-
-/-! ## A228407.P2170300445097762850
-
-`A231926(n)%A002764(n)`
--/
-
-namespace A228407.P2170300445097762850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231926 n) (A002764 n)
-
-end
-
-end A228407.P2170300445097762850
-
-/-! ## A228407.P3082545643022168291
-
-`A231928(n)%A002764(n)`
--/
-
-namespace A228407.P3082545643022168291
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231928 n) (A002764 n)
-
-end
-
-end A228407.P3082545643022168291
-
-/-! ## A228407.P13041305519646751382
-
-`A231930(n)%A002764(n)`
--/
-
-namespace A228407.P13041305519646751382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231930 n) (A002764 n)
-
-end
-
-end A228407.P13041305519646751382
 
 /-!
 # A228408: Number of permutations of [n] with exactly two (possibly overlapping) occurrences of some of the consecutive step patterns UUD, UDU, DUU (U=up, D=down).

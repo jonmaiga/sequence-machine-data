@@ -100,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -5199,24 +5200,6 @@ end
 
 end A216452.P10109825157848883479
 
-/-! ## A216452.P12502415300594761506
-
-`A000010(∑[A000122(2*n)]%A218711(n+3))`
--/
-
-namespace A216452.P12502415300594761506
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000122 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A218711 (n + 3))).toNat
-
-end
-
-end A216452.P12502415300594761506
-
 /-! ## A216452.P7846933190847560230
 
 `A340282(A178047(∑[gcd(8, (n+2)²)]-n))`
@@ -6745,6 +6728,10 @@ namespace A216475
 /-- `A000010(2*(n+1)-n+1)+n-or(1, n)` -/
 def P8451448971074108176.Spec : Prop :=
   ∀ n, P8451448971074108176.a n = A216475 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8451448971074108176.correct : P8451448971074108176.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A216475] [A216475.P8451448971074108176.a, A216475.P1503443610381396525.a] []
 
 end A216475
 

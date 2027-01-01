@@ -116,6 +116,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -2397,29 +2398,6 @@ def P16317151704200651847.Spec : Prop :=
 
 end A093320
 
-/-! ## A093320.P16091988144481120330
-
-`A069016(A289559(n+1)%A355920(2*(n+3)))`
--/
-
-namespace A093320.P16091988144481120330
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069016 (Int.tmod (A289559 (n + 1)) (A355920 (2 * (n + 3)))).toNat
-
-end
-
-end A093320.P16091988144481120330
-
-namespace A093320
-
-/-- `A069016(A289559(n+1)%A355920(2*(n+3)))` -/
-def P16091988144481120330.Spec : Prop :=
-  ∀ n, P16091988144481120330.a n = A093320 (n + 1)
-
-end A093320
-
 /-!
 # A093321: a(1) = 1; for m >= 2, a(m) =sum_{primes p<m which do not divide m} a(pi(p)), where pi(p) is the order of p among the primes = the number of primes <= p.
 
@@ -2612,21 +2590,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093323.P451244596665863186
-
-/-! ## A093323.P4515378456620772832
-
-`A003056(A120730(n)%A336192(n+1))`
--/
-
-namespace A093323.P4515378456620772832
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A120730 n) (A336192 (n + 1))).toNat
-
-end
-
-end A093323.P4515378456620772832
 
 /-! ## A093323.P10010070827001001694
 
@@ -2891,6 +2854,10 @@ namespace A093328
 def P15703219743818565986.Spec : Prop :=
   ∀ n, (P15703219743818565986.a n : ℤ) = A093328 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15703219743818565986.correct : P15703219743818565986.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A093328] [A093328.P15703219743818565986.a, A093328.P13671968529086005416.a] []
+
 end A093328
 
 /-! ## A093328.P13528826064112278412
@@ -2913,6 +2880,10 @@ namespace A093328
 /-- `xor(1, n*2*n+2)` -/
 def P13528826064112278412.Spec : Prop :=
   ∀ n, (P13528826064112278412.a n : ℤ) = A093328 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13528826064112278412.correct : P13528826064112278412.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A093328] [A093328.P13528826064112278412.a, A093328.P13671968529086005416.a] []
 
 end A093328
 

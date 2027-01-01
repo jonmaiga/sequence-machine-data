@@ -106,8 +106,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind
@@ -1473,6 +1473,10 @@ namespace A351519
 /-- `1-(A279436(n-or(n, -1))-n)` -/
 def P2447454844928267381.Spec : Prop :=
   ∀ n, P2447454844928267381.a n = A351519 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P2447454844928267381.correct : P2447454844928267381.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A351519] [A351519.P2447454844928267381.a, A351519.P5058596728449047522.a] [A000005, A000005.P16091521709108585461.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A279436, A279436.P15978742674708459391.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A033273, A033273.P18420659424697249895.a, A062298, A062298.P8226643735375377344.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A351519
 
@@ -5580,21 +5584,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351538.P4284516318554772978
-
-/-! ## A351538.P3593777144125564483
-
-`A004277(A351537(n+1)%A044513(n+1))`
--/
-
-namespace A351538.P3593777144125564483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004277 (Int.tmod (A351537 (n + 1)) (A044513 (n + 1))).toNat
-
-end
-
-end A351538.P3593777144125564483
 
 /-!
 # A351539: Number of odd prime factors p of n such that p^(1+valuation(n,p)) divides sigma(n).

@@ -4070,6 +4070,32 @@ def P2166545788805802926.Spec : Prop :=
 
 end A217562
 
+/-! ## A217562.P4163893353751316012
+
+`∑[a(n-4)]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=4`
+-/
+
+namespace A217562.P4163893353751316012
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 4] fun n f1 =>
+  f1 (n - 4)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A217562.P4163893353751316012
+
+namespace A217562
+
+/-- `∑[a(n-4)]` -/
+def P4163893353751316012.Spec : Prop :=
+  ∀ n, (P4163893353751316012.a n : ℤ) = A217562 (n + 1)
+
+end A217562
+
 /-! ## A217562.P16389811933682172798
 
 `fp[(2*or(1, n)-2)/5]`
@@ -4174,34 +4200,6 @@ def P5368534281599283953.Spec : Prop :=
 
 end A217562
 
-/-! ## A217562.P16623553069024855246
-
-`∑[floor(a(n-4))]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=4`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A217562.P16623553069024855246
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 4] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A217562.P16623553069024855246
-
-namespace A217562
-
-/-- `∑[floor(a(n-4))]` -/
-def P16623553069024855246.Spec : Prop :=
-  ∀ n, (P16623553069024855246.a n : ℤ) = A217562 (n + 1)
-
-end A217562
-
 /-! ## A217562.P16292121198525246917
 
 `∑[2*gcd(n+2, ∑[n])]-2`
@@ -4254,32 +4252,6 @@ namespace A217562
 /-- `fp[and(2*n, -3)]+2*n` -/
 def P10279099657788853033.Spec : Prop :=
   ∀ n, (P10279099657788853033.a n : ℤ) = A217562 (n + 1)
-
-end A217562
-
-/-! ## A217562.P7802396891748580737
-
-`∑[a(n-4)%5]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A217562.P7802396891748580737
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 4] fun n f1 =>
-  f1 (n - 4) % 5
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A217562.P7802396891748580737
-
-namespace A217562
-
-/-- `∑[a(n-4)%5]` -/
-def P7802396891748580737.Spec : Prop :=
-  ∀ n, (P7802396891748580737.a n : ℤ) = A217562 (n + 1)
 
 end A217562
 
@@ -9079,21 +9051,6 @@ end A217591.P15192343019109569783
 The programs for A217593, there is no canonical definition to state claims against.
 -/
 
-/-! ## A217593.P14136710435593056397
-
-`A003056(A144299(n)%A153288(n))`
--/
-
-namespace A217593.P14136710435593056397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A144299 n) (A153288 n)).toNat
-
-end
-
-end A217593.P14136710435593056397
-
 /-! ## A217593.P1746193864989915269
 
 `A217315(n)-A143433(A143416(n+3))`
@@ -9138,21 +9095,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A217593.P16912894858585371986
-
-/-! ## A217593.P17907894466077158991
-
-`A217315(n)%A002764(n)`
--/
-
-namespace A217593.P17907894466077158991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A217315 n) (A002764 n)
-
-end
-
-end A217593.P17907894466077158991
 
 /-!
 # A217595: Number of free n-celled polyominoes without holes and odd side lengths.

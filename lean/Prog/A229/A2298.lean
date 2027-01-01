@@ -35,7 +35,6 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -102,6 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
@@ -3745,42 +3745,6 @@ end
 end A229846.P10005738993459226380
 
 /-!
-# A229847: T(n,k)=Number of nXk 0..2 arrays x(i,j) with each element horizontally or vertically next to at least one element with value 2-x(i,j).
-
-The programs for A229847, there is no canonical definition to state claims against.
--/
-
-/-! ## A229847.P10370050567331116884
-
-`A022844(A185559(n+1)%A138301(n+1))`
--/
-
-namespace A229847.P10370050567331116884
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022844 (Int.tmod (A185559 (n + 1)) (A138301 (n + 1))).toNat
-
-end
-
-end A229847.P10370050567331116884
-
-/-! ## A229847.P10969485758123852177
-
-`A022844(A185559(n+1))%A215050(n+1)`
--/
-
-namespace A229847.P10969485758123852177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A022844 (A185559 (n + 1)).toNat) (A215050 (n + 1))
-
-end
-
-end A229847.P10969485758123852177
-
-/-!
 # A229848: Values of n such that the equation x^2 - 3*n*y^2 = n has integer solutions.
 
 The programs for A229848, there is no canonical definition to state claims against.
@@ -4020,6 +3984,10 @@ namespace A229852
 /-- `3*or(1, 3*n+1)²` -/
 def P3169427291970689506.Spec : Prop :=
   ∀ n, (P3169427291970689506.a n : ℤ) = A229852 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P3169427291970689506.correct : P3169427291970689506.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A229852] [A229852.P3169427291970689506.a, A229852.P573498570990364365.a] [A104777, A104777.P15788971021228334833.a, A007310, A007310.P9946423629536973135.a]
 
 end A229852
 
@@ -8174,24 +8142,6 @@ end A229890.P2453922780970071553
 
 The programs for A229891, there is no canonical definition to state claims against.
 -/
-
-/-! ## A229891.P16571305964533485018
-
-`A007318(∑[A320486(n)%A304243(n+1)])`
--/
-
-namespace A229891.P16571305964533485018
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A320486 n) (A304243 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A229891.P16571305964533485018
 
 /-! ## A229891.P11897722529849974620
 

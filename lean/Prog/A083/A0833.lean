@@ -116,6 +116,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3174,6 +3176,10 @@ namespace A083318
 def P6902906341366749197.Spec : Prop :=
   ∀ n, (P6902906341366749197.a n : ℤ) = A083318 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6902906341366749197.correct : P6902906341366749197.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A083318] [A083318.P6902906341366749197.a, A083318.P12261063635234226654.a] []
+
 end A083318
 
 /-! ## A083318.P6490671433855690165
@@ -5011,6 +5017,10 @@ namespace A083323
 /-- `-xor(3^n-2^n, -1)` -/
 def P933007797456764398.Spec : Prop :=
   ∀ n, P933007797456764398.a n = A083323 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P933007797456764398.correct : P933007797456764398.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083323] [A083323.P933007797456764398.a, A083323.P7131212959900331336.a] []
 
 end A083323
 
@@ -7022,6 +7032,10 @@ namespace A083329
 def P1134190896736447336.Spec : Prop :=
   ∀ n, (P1134190896736447336.a n : ℤ) = A083329 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1134190896736447336.correct : P1134190896736447336.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083329] [A083329.P1134190896736447336.a, A083329.P4694049377414067129.a] []
+
 end A083329
 
 /-! ## A083329.P11564938368044786582
@@ -7044,6 +7058,10 @@ namespace A083329
 /-- `xor(1, 2*a(n-1))` -/
 def P11564938368044786582.Spec : Prop :=
   ∀ n, (P11564938368044786582.a n : ℤ) = A083329 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11564938368044786582.correct : P11564938368044786582.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083329] [A083329.P11564938368044786582.a, A083329.P4694049377414067129.a] []
 
 end A083329
 
@@ -12666,21 +12684,6 @@ end
 
 end A083353.P2816913511302740932
 
-/-! ## A083353.P15004126360053778177
-
-`A083354(n)^(2%A083352(n))`
--/
-
-namespace A083353.P15004126360053778177
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A083354 n : ℚ) ^ (Int.tmod 2 (A083352 n) : ℤ)
-
-end
-
-end A083353.P15004126360053778177
-
 /-! ## A083353.P8195666034693362299
 
 `A083354(n)^A000124(n/A028310(n))`
@@ -12695,21 +12698,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A083353.P8195666034693362299
-
-/-! ## A083353.P2145293027795281059
-
-`A083354(n)*A083354(n%A083354(n))`
--/
-
-namespace A083353.P2145293027795281059
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083354 n * A083354 (Int.tmod (n : ℤ) (A083354 n)).toNat
-
-end
-
-end A083353.P2145293027795281059
 
 /-!
 # A083354: Square root of coefficients of power series: A083352(x)^2 + A083352(x) - 1; term-by-term square root of A083353.
@@ -13358,21 +13346,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A083360.P3735392760636019245
-
-/-! ## A083360.P11907549722600847724
-
-`A324258(A268335(n+1)%A324258(3*n+2))`
--/
-
-namespace A083360.P11907549722600847724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324258 (Int.tmod (A268335 (n + 1)) (A324258 (3 * n + 2))).toNat
-
-end
-
-end A083360.P11907549722600847724
 
 /-! ## A083360.P3200372185857042353
 

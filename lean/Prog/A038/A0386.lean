@@ -107,8 +107,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2603,33 +2603,6 @@ namespace A038608
 /-- `-xor(1, a(n-1))` -/
 def P2673575208762941898.Spec : Prop :=
   ∀ n, P2673575208762941898.a n = A038608 n
-
-end A038608
-
-/-! ## A038608.P8041497759475708533
-
-`n/(-1)^(n%2)`
--/
-
-namespace A038608.P8041497759475708533
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) / ((-1) ^ (n % 2) : ℚ)
-
-end
-
-end A038608.P8041497759475708533
-
-namespace A038608
-
-/-- `n/(-1)^(n%2)` -/
-def P8041497759475708533.Spec : Prop :=
-  ∀ n, P8041497759475708533.a n = (A038608 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P8041497759475708533.correct : P8041497759475708533.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A038608] [A038608.P8041497759475708533.a, A038608.P11893247063823867553.a] []
 
 end A038608
 
@@ -8321,29 +8294,6 @@ def P10905267682863335454.Spec : Prop :=
 
 end A038621
 
-/-! ## A038621.P4462901312592729014
-
-`A038620(n%A038620(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A038621.P4462901312592729014
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A038620 (Int.tmod (n : ℤ) (A038620 n)).toNat + a (n - 1)
-
-end
-
-end A038621.P4462901312592729014
-
-namespace A038621
-
-/-- `A038620(n%A038620(n))+a(n-1)` -/
-def P4462901312592729014.Spec : Prop :=
-  ∀ n, P4462901312592729014.a n = A038621 n
-
-end A038621
-
 /-! ## A038621.P10150962669257983165
 
 `A038620(A004525(2*n))+a(n-1)` with `a(0)=1`
@@ -12606,6 +12556,10 @@ namespace A038668
 /-- `∑[A304092(n+1)-1-and(1, n)]` -/
 def P13507655494114900701.Spec : Prop :=
   ∀ n, P13507655494114900701.a n = A038668 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P13507655494114900701.correct : P13507655494114900701.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A038668] [A038668.P13507655494114900701.f1, A038668.P13507655494114900701.a, A038668.P9455390079618952805.f1, A038668.P9455390079618952805.a] [A304092, A304092.P2677980584225925041.f1, A304092.P2677980584225925041.a, A304094, A304094.P7370092225823776362.a, A059841, A059841.P7264174615531153985.a, A102460, A102460.P15049539756938352044.f1, A102460.P15049539756938352044.a]
 
 end A038668
 

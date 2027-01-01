@@ -5313,21 +5313,6 @@ end A300497.P16947924722343787457
 The programs for A300498, there is no canonical definition to state claims against.
 -/
 
-/-! ## A300498.P4799310274851896159
-
-`A300937(n+1)%A075935(n)`
--/
-
-namespace A300498.P4799310274851896159
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300937 (n + 1)) (A075935 n)
-
-end
-
-end A300498.P4799310274851896159
-
 /-! ## A300498.P11099271328749827989
 
 `A300937((n+1)^A053878(n+2))`

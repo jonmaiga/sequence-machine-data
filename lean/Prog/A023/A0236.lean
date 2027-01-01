@@ -75,6 +75,7 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -95,7 +96,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -7720,6 +7721,10 @@ namespace A023645
 def P7080623521185283823.Spec : Prop :=
   ∀ n, P7080623521185283823.a n = A023645 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7080623521185283823.correct : P7080623521185283823.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A023645] [A023645.P7080623521185283823.a, A023645.P14181426108447540437.a] [A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+
 end A023645
 
 /-! ## A023645.P12196345010744852740
@@ -7742,6 +7747,10 @@ namespace A023645
 /-- `or(1, n)-A062968(n+1)` -/
 def P12196345010744852740.Spec : Prop :=
   ∀ n, P12196345010744852740.a n = A023645 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P12196345010744852740.correct : P12196345010744852740.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A023645] [A023645.P12196345010744852740.a, A023645.P14181426108447540437.a] [A000005, A000005.P16091521709108585461.a, A062968, A062968.P12745258028289340812.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A049820, A049820.P9428372222244335888.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A023645
 
@@ -12649,21 +12658,6 @@ end A023678.P1830621136534885682
 
 The programs for A023679, there is no canonical definition to state claims against.
 -/
-
-/-! ## A023679.P13267968364384267335
-
-`A106312(A325360(n+1)%A374337(2*n+5))`
--/
-
-namespace A023679.P13267968364384267335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106312 (Int.tmod (A325360 (n + 1)) (A374337 (2 * n + 5))).toNat
-
-end
-
-end A023679.P13267968364384267335
 
 /-! ## A023679.P13648002998508648114
 

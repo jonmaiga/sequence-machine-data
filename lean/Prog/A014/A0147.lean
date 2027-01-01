@@ -101,6 +101,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -113,8 +114,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -9678,51 +9679,6 @@ end
 
 end A014737.P4156531657988199643
 
-/-! ## A014737.P1120809183914456395
-
-`A014961(n)%A157439(n)`
--/
-
-namespace A014737.P1120809183914456395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014961 n) (A157439 n)
-
-end
-
-end A014737.P1120809183914456395
-
-/-! ## A014737.P14388179104269362288
-
-`A015073(n)%A157439(n)`
--/
-
-namespace A014737.P14388179104269362288
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015073 n) (A157439 n)
-
-end
-
-end A014737.P14388179104269362288
-
-/-! ## A014737.P9343498225166914752
-
-`A015297(n)%A157439(n)`
--/
-
-namespace A014737.P9343498225166914752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015297 n) (A157439 n)
-
-end
-
-end A014737.P9343498225166914752
-
 /-!
 # A014738: Squares of even triangular numbers.
 
@@ -10529,14 +10485,12 @@ theorem P17738125819861290316.correct : P17738125819861290316.Spec := by
 
 end A014739
 
-/-! ## A014739.P784012618306455841
+/-! ## A014739.P8993219906151287180
 
-`3-floor(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
+`3-(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=2`
 -/
 
-namespace A014739.P784012618306455841
+namespace A014739.P8993219906151287180
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
@@ -10544,97 +10498,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 
 end
 
-end A014739.P784012618306455841
+end A014739.P8993219906151287180
 
 namespace A014739
 
-/-- `3-floor(1-a(n-1)-a(n-2))` -/
-def P784012618306455841.Spec : Prop :=
-  ∀ n, P784012618306455841.a n = A014739 n
+/-- `3-(1-a(n-1)-a(n-2))` -/
+def P8993219906151287180.Spec : Prop :=
+  ∀ n, P8993219906151287180.a n = A014739 n
 
 /-- Found by the tactic `generating_function`. -/
-theorem P784012618306455841.correct : P784012618306455841.Spec := by
-  sequence_tactic Tactics.generating_function [A014739] [A014739.P784012618306455841.a, A014739.P6366722670631811608.a] [] {numerator := [1, 0, 1], denominator := [1, -2, 0, 1], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
-
-end A014739
-
-/-! ## A014739.P4525716221993872262
-
-`n-∑[a(n-1)-(1-a(n-2))]` with `a(0)=-1, a(1)=0`
--/
-
-namespace A014739.P4525716221993872262
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [-1, 0] fun n f1 =>
-  f1 (n - 1) - (1 - f1 (n - 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014739.P4525716221993872262
-
-namespace A014739
-
-/-- `n-∑[a(n-1)-(1-a(n-2))]` -/
-def P4525716221993872262.Spec : Prop :=
-  ∀ n, P4525716221993872262.a n = A014739 n
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P4525716221993872262.correct : P4525716221993872262.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A014739] [A014739.P4525716221993872262.f1, A014739.P4525716221993872262.a, A014739.P6366722670631811608.a] []
-
-end A014739
-
-/-! ## A014739.P7568973861382847456
-
-`4-(4/2-a(n-1)-a(n-2))` with `a(0)=1, a(1)=2`
--/
-
-namespace A014739.P7568973861382847456
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 2] fun n a =>
-  4 - ((4 : ℚ) / 2 - a (n - 1) - a (n - 2))
-
-end
-
-end A014739.P7568973861382847456
-
-namespace A014739
-
-/-- `4-(4/2-a(n-1)-a(n-2))` -/
-def P7568973861382847456.Spec : Prop :=
-  ∀ n, P7568973861382847456.a n = (A014739 n : ℚ)
-
-/-- Found by the tactic `generating_function`. -/
-theorem P7568973861382847456.correct : P7568973861382847456.Spec := by
-  sequence_tactic Tactics.generating_function [A014739] [A014739.P7568973861382847456.a, A014739.P6366722670631811608.a] [] {numerator := [1, 0, 1], denominator := [1, -2, 0, 1], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
-
-end A014739
-
-/-! ## A014739.P11454287614067947338
-
-`3-((1-a(n-1))%a(n-1)-a(n-2))` with `a(0)=1, a(1)=2`
--/
-
-namespace A014739.P11454287614067947338
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  3 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 2))
-
-end
-
-end A014739.P11454287614067947338
-
-namespace A014739
-
-/-- `3-((1-a(n-1))%a(n-1)-a(n-2))` -/
-def P11454287614067947338.Spec : Prop :=
-  ∀ n, P11454287614067947338.a n = A014739 n
+theorem P8993219906151287180.correct : P8993219906151287180.Spec := by
+  sequence_tactic Tactics.generating_function [A014739] [A014739.P8993219906151287180.a, A014739.P6366722670631811608.a] [] {numerator := [1, 0, 1], denominator := [1, -2, 0, 1], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
 
 end A014739
 
@@ -11794,21 +11668,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014744.P16044934857667043376
-
-/-! ## A014744.P11785259330464528406
-
-`A015626(n)%A182744(n+1)`
--/
-
-namespace A014744.P11785259330464528406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015626 n) (A182744 (n + 1))
-
-end
-
-end A014744.P11785259330464528406
 
 /-!
 # A014746: Inverse of 737th cyclotomic polynomial.
@@ -14290,21 +14149,6 @@ end
 
 end A014756.P9764892343185270855
 
-/-! ## A014756.P1183729274699491253
-
-`A014469(n+1)^(2%A000040(n+1))`
--/
-
-namespace A014756.P1183729274699491253
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A014469 (n + 1) : ℚ) ^ (Int.tmod 2 (A000040 (n + 1)) : ℤ)
-
-end
-
-end A014756.P1183729274699491253
-
 /-! ## A014756.P11140255939260512806
 
 `A014469(n+1)^A020639(A000118(n))`
@@ -14400,21 +14244,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014757.P17907435713397908773
-
-/-! ## A014757.P12126226303142681502
-
-`A014845(n)%A182744(n+1)`
--/
-
-namespace A014757.P12126226303142681502
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014845 n) (A182744 (n + 1))
-
-end
-
-end A014757.P12126226303142681502
 
 /-!
 # A014758: Squares of numbers in array formed from odd elements to the right of middle of rows of triangle of Eulerian numbers that are not 1.
@@ -16913,6 +16742,10 @@ namespace A014771
 def P757974343079003905.Spec : Prop :=
   ∀ n, (P757974343079003905.a n : ℤ) = A014771 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P757974343079003905.correct : P757974343079003905.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A014771] [A014771.P757974343079003905.a, A014771.P15166460962546886426.a] []
+
 end A014771
 
 /-! ## A014771.P5318671893375449554
@@ -18137,51 +17970,6 @@ end
 
 end A014774.P5604673521696469287
 
-/-! ## A014774.P14065692529900893384
-
-`A014864(n)%A157439(n)`
--/
-
-namespace A014774.P14065692529900893384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014864 n) (A157439 n)
-
-end
-
-end A014774.P14065692529900893384
-
-/-! ## A014774.P3584826106395026103
-
-`A015044(n)%A157439(n)`
--/
-
-namespace A014774.P3584826106395026103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015044 n) (A157439 n)
-
-end
-
-end A014774.P3584826106395026103
-
-/-! ## A014774.P16923352047944706394
-
-`A015314(n)%A157439(n)`
--/
-
-namespace A014774.P16923352047944706394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015314 n) (A157439 n)
-
-end
-
-end A014774.P16923352047944706394
-
 /-!
 # A014775: Expansion of exp ( - x - (1/2)*x^2 - (1/6)*x^3).
 
@@ -18319,21 +18107,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014778.P18262175472940428121
-
-/-! ## A014778.P2313778639884834801
-
-`A216400(n+1)%A101640(n+9)`
--/
-
-namespace A014778.P2313778639884834801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216400 (n + 1)) (A101640 (n + 9))
-
-end
-
-end A014778.P2313778639884834801
 
 /-! ## A014778.P13246157328002951222
 
@@ -19097,21 +18870,6 @@ end
 
 end A014789.P1925396083961336421
 
-/-! ## A014789.P8603450878879311350
-
-`A015029(n)%A242465(n)`
--/
-
-namespace A014789.P8603450878879311350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015029 n) (A242465 n)
-
-end
-
-end A014789.P8603450878879311350
-
 /-!
 # A014790: Inverse of 781st cyclotomic polynomial.
 
@@ -19246,29 +19004,6 @@ namespace A014792
 /-- `A014640((n+n)/2)^2` -/
 def P16057023751558635228.Spec : Prop :=
   ∀ n, P16057023751558635228.a n = A014792 n
-
-end A014792
-
-/-! ## A014792.P18076085374688689866
-
-`A014640(n)*A014640(n%A005279(n+1))`
--/
-
-namespace A014792.P18076085374688689866
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014640 n * A014640 (Int.tmod (n : ℤ) (A005279 (n + 1))).toNat
-
-end
-
-end A014792.P18076085374688689866
-
-namespace A014792
-
-/-- `A014640(n)*A014640(n%A005279(n+1))` -/
-def P18076085374688689866.Spec : Prop :=
-  ∀ n, P18076085374688689866.a n = A014792 n
 
 end A014792
 

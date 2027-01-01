@@ -1106,21 +1106,6 @@ end A036315.P6327743529597295706
 The programs for A036316, there is no canonical definition to state claims against.
 -/
 
-/-! ## A036316.P9443320985234365540
-
-`A057493(n+4)%A133027(n+5)`
--/
-
-namespace A036316.P9443320985234365540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057493 (n + 4)) (A133027 (n + 5))
-
-end
-
-end A036316.P9443320985234365540
-
 /-! ## A036316.P13457944198252404676
 
 `∩[A057493(n+1), A209799(n+1)]`

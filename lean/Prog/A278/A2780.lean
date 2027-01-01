@@ -5989,21 +5989,6 @@ end
 
 end A278068.P2770515628403633068
 
-/-! ## A278068.P9811043759402067950
-
-`a(n-2)%A254311(n+2)²` with `a(0)=57, a(1)=2`
--/
-
-namespace A278068.P9811043759402067950
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [57, 2] fun n a =>
-  Int.tmod (a (n - 2)) (A254311 (n + 2) ^ 2)
-
-end
-
-end A278068.P9811043759402067950
-
 /-! ## A278068.P7595393479319755315
 
 `A040810(A106648(n))+1`
@@ -6066,21 +6051,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278068.P2947005828911058435
-
-/-! ## A278068.P6200546700780909952
-
-`a(n-2)%A004396(A182205(n))` with `a(0)=57, a(1)=2`
--/
-
-namespace A278068.P6200546700780909952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [57, 2] fun n a =>
-  Int.tmod (a (n - 2)) (A004396 (A182205 n).toNat)
-
-end
-
-end A278068.P6200546700780909952
 
 /-!
 # A278069: a(n) = hypergeometric([n, -n], [], 1).

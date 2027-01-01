@@ -5216,21 +5216,6 @@ end
 
 end A283176.P7618680991008525144
 
-/-! ## A283176.P7097634050865474495
-
-`A077812(A283178(n)%A000079(n+3))`
--/
-
-namespace A283176.P7097634050865474495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077812 (Int.tmod (A283178 n) (A000079 (n + 3))).toNat
-
-end
-
-end A283176.P7097634050865474495
-
 /-! ## A283176.P3301990945863606421
 
 `A305989(A283177(n))`
@@ -5851,21 +5836,6 @@ end A283184.P3451541130584789134
 
 The programs for A283187, there is no canonical definition to state claims against.
 -/
-
-/-! ## A283187.P4267189049964144560
-
-`A283165(A087808(n))%A288152(n+5)`
--/
-
-namespace A283187.P4267189049964144560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A283165 (A087808 n).toNat) (A288152 (n + 5))
-
-end
-
-end A283187.P4267189049964144560
 
 /-! ## A283187.P15132025880849940377
 

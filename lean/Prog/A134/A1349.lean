@@ -103,6 +103,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3298,29 +3299,6 @@ def P3378247820629254149.Spec : Prop :=
 
 end A134925
 
-/-! ## A134925.P3672246956468771060
-
-`floor((n^acot(1))²)%(n+1)²`
--/
-
-namespace A134925.P3672246956468771060
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n : ℝ) ^ (SequenceMachineLib.acot (1 : ℝ))) ^ 2⌋ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A134925.P3672246956468771060
-
-namespace A134925
-
-/-- `floor((n^acot(1))²)%(n+1)²` -/
-def P3672246956468771060.Spec : Prop :=
-  ∀ n, P3672246956468771060.a n = A134925 n
-
-end A134925
-
 /-! ## A134925.P14822375778231837690
 
 `fp[root(n+1, acos(0))]`
@@ -3396,29 +3374,6 @@ namespace A134925
 /-- `fp[root(n+1, π)²]` -/
 def P13658404877449904834.Spec : Prop :=
   ∀ n, (P13658404877449904834.a n : ℤ) = A134925 n
-
-end A134925
-
-/-! ## A134925.P5857588796179193467
-
-`floor((n^atan(1))²)%(2^n)`
--/
-
-namespace A134925.P5857588796179193467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n : ℝ) ^ (Real.arctan (1 : ℝ))) ^ 2⌋ (2 ^ n : ℤ)
-
-end
-
-end A134925.P5857588796179193467
-
-namespace A134925
-
-/-- `floor((n^atan(1))²)%(2^n)` -/
-def P5857588796179193467.Spec : Prop :=
-  ∀ n, P5857588796179193467.a n = A134925 n
 
 end A134925
 
@@ -5479,6 +5434,10 @@ namespace A134934
 /-- `or(1, 14*n)^2` -/
 def P4726838223178256284.Spec : Prop :=
   ∀ n, (P4726838223178256284.a n : ℤ) = A134934 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4726838223178256284.correct : P4726838223178256284.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A134934] [A134934.P4726838223178256284.a, A134934.P7326976837344224725.a] []
 
 end A134934
 
@@ -9656,42 +9615,6 @@ end
 
 end A134971.P5487421393066009714
 
-/-! ## A134971.P906784976532141951
-
-`record[A020639(A134970(n+1))%A024408(n+1)]`
--/
-
-namespace A134971.P906784976532141951
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020639 (A134970 (n + 1)).toNat) (A024408 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A134971.P906784976532141951
-
-/-! ## A134971.P15438474994351423546
-
-`record[A020639(A134970(n+1)%A134951(n+1))]`
--/
-
-namespace A134971.P15438474994351423546
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (Int.tmod (A134970 (n + 1)) (A134951 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A134971.P15438474994351423546
-
 /-!
 # A134972: Decimal expansion of 2 divided by golden ratio = 2/phi = 4/(1 + sqrt(5)) = 2*(-1 + phi).
 
@@ -11020,21 +10943,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134984.P6858486011333362359
-
-/-! ## A134984.P7074574769739346220
-
-`A138724(n+1)%(A116431(n)+3)`
--/
-
-namespace A134984.P7074574769739346220
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138724 (n + 1)) (A116431 n + 3)
-
-end
-
-end A134984.P7074574769739346220
 
 /-! ## A134984.P12338302077590314772
 

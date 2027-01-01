@@ -68,7 +68,6 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -95,7 +94,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -108,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1149,21 +1148,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090311.P9540919877995418666
-
-/-! ## A090311.P1199998487738948556
-
-`A080670(A339116(n+2)%A208294(n+1))`
--/
-
-namespace A090311.P1199998487738948556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080670 (Int.tmod (A339116 (n + 2)) (A208294 (n + 1))).toNat
-
-end
-
-end A090311.P1199998487738948556
 
 /-! ## A090311.P8089699102846919096
 
@@ -3707,21 +3691,6 @@ end
 
 end A090331.P14203506284013263253
 
-/-! ## A090331.P17693081151130519019
-
-`gcd(A319998(n+1)%A167662(2*n+1), A026741(n+2))`
--/
-
-namespace A090331.P17693081151130519019
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A319998 (n + 1)) (A167662 (2 * n + 1))) (A026741 (n + 2))
-
-end
-
-end A090331.P17693081151130519019
-
 /-! ## A090331.P1316878072001679732
 
 `gcd((n+2)², A000005(A208887(n)))`
@@ -4817,6 +4786,10 @@ namespace A090340
 /-- `Δ[xor(∑{p}[n+1, #*val(n+1, #)], -1)]` -/
 def P7578377914409275037.Spec : Prop :=
   ∀ n, P7578377914409275037.a n = A090340 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7578377914409275037.correct : P7578377914409275037.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A090340] [A090340.P7578377914409275037.f2, A090340.P7578377914409275037.f1, A090340.P7578377914409275037.a, A090340.P10386058790835216760.a] [A001414, A001414.P8293929508439252105.f1, A001414.P8293929508439252105.a]
 
 end A090340
 

@@ -7243,21 +7243,6 @@ end A292985.P9221320424810022237
 The programs for A292986, there is no canonical definition to state claims against.
 -/
 
-/-! ## A292986.P17294023520266640135
-
-`A306984(n+1)%A186625(n+1)`
--/
-
-namespace A292986.P17294023520266640135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A306984 (n + 1)) (A186625 (n + 1))
-
-end
-
-end A292986.P17294023520266640135
-
 /-! ## A292986.P2321264431075049176
 
 `lcm(runs[A262611(3*(n+1))], A306984(n+1))`

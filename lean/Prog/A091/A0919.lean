@@ -114,6 +114,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -3404,25 +3405,25 @@ end A091919
 /-!
 # A091921: Sum of odd proper distinct prime divisors of n. That is, the sum of odd distinct prime divisors of n that are less than n.
 
-The programs for A091921, the canonical program `A091921.P5237237314111395054` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091921 has offset 1).
+The programs for A091921, the canonical program `A091921.P10357898642906645287` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091921 has offset 1).
 
 The definition of A091921 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A091921.P5237237314111395054
+/-! ## A091921.P10357898642906645287
 
-`((∑{p}[2*(n+1), #]+n)%(n+1)+n)%(n+1)`
+`(∑{p}[2*(n+1), #]+n+n)%(n+1)`
 
 The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A091921
 
-/-- `((∑{p}[2*(n+1), #]+n)%(n+1)+n)%(n+1)` -/
-def P5237237314111395054.Spec : Prop :=
-  ∀ n, (P5237237314111395054.a n : ℤ) = A091921 (n + 1)
+/-- `(∑{p}[2*(n+1), #]+n+n)%(n+1)` -/
+def P10357898642906645287.Spec : Prop :=
+  ∀ n, (P10357898642906645287.a n : ℤ) = A091921 (n + 1)
 
-theorem P5237237314111395054.correct : P5237237314111395054.Spec := by
+theorem P10357898642906645287.correct : P10357898642906645287.Spec := by
   intro n
   simp only [A091921, Nat.add_sub_cancel]
 
@@ -10667,21 +10668,6 @@ end
 
 end A091970.P14230623533520067265
 
-/-! ## A091970.P12110476226163786909
-
-`A330168(A029915(n)%(A101823(n+1)+1))`
--/
-
-namespace A091970.P12110476226163786909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330168 (Int.tmod (A029915 n) (A101823 (n + 1) + 1)).toNat
-
-end
-
-end A091970.P12110476226163786909
-
 /-!
 # A091971: G.f.: (1+x^3)*(1+x^5)*(1+x^6)/((1-x^4)*(1-x^5)*(1-x^6)).
 
@@ -12160,36 +12146,6 @@ end
 
 end A091980.P8624008321352707544
 
-/-! ## A091980.P4800477387842645656
-
-`a(n-1)+A168542(n)%A173435(n)` with `a(0)=1, a(1)=2`
--/
-
-namespace A091980.P4800477387842645656
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) + Int.tmod (A168542 n) (A173435 n)
-
-end
-
-end A091980.P4800477387842645656
-
-/-! ## A091980.P18394583386591150149
-
-`a(n-1)+A168542(n)%A007051(n)` with `a(0)=1`
--/
-
-namespace A091980.P18394583386591150149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A168542 n) (A007051 n)
-
-end
-
-end A091980.P18394583386591150149
-
 /-! ## A091980.P2688548844427787797
 
 `∑{#}[n, A309049(C(n+1, 2)+#)]`
@@ -13255,24 +13211,6 @@ end
 
 end A091992.P4429644774818189824
 
-/-! ## A091992.P12009665823536681647
-
-`A005843(A093013(n+1)%∑[n+3])`
--/
-
-namespace A091992.P12009665823536681647
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A093013 (n + 1)) ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)).toNat
-
-end
-
-end A091992.P12009665823536681647
-
 /-! ## A091992.P6076578442156595958
 
 `A029578(A093013(n+1)+A093013(n+1)+1)`
@@ -13473,26 +13411,26 @@ def P17554856689429616512.Spec : Prop :=
 
 end A091995
 
-/-! ## A091995.P9994094884468606761
+/-! ## A091995.P8310558520545697703
 
-`A285733(A274428(n+1)%A001538(n))`
+`A285733(A274428(n+1))`
 -/
 
-namespace A091995.P9994094884468606761
+namespace A091995.P8310558520545697703
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285733 (Int.tmod (A274428 (n + 1)) (A001538 n)).toNat
+  A285733 (A274428 (n + 1)).toNat
 
 end
 
-end A091995.P9994094884468606761
+end A091995.P8310558520545697703
 
 namespace A091995
 
-/-- `A285733(A274428(n+1)%A001538(n))` -/
-def P9994094884468606761.Spec : Prop :=
-  ∀ n, P9994094884468606761.a n = A091995 (n + 1)
+/-- `A285733(A274428(n+1))` -/
+def P8310558520545697703.Spec : Prop :=
+  ∀ n, P8310558520545697703.a n = A091995 (n + 1)
 
 end A091995
 
@@ -13992,6 +13930,10 @@ namespace A091998
 /-- `3-xor(2, -(6*n))` -/
 def P18107809242985774669.Spec : Prop :=
   ∀ n, P18107809242985774669.a n = A091998 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18107809242985774669.correct : P18107809242985774669.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A091998] [A091998.P18107809242985774669.a, A091998.P7604830975372506493.a] []
 
 end A091998
 
@@ -14613,6 +14555,10 @@ namespace A091999
 /-- `xor(1, n+3)+5*n` -/
 def P5746969261828633472.Spec : Prop :=
   ∀ n, (P5746969261828633472.a n : ℤ) = A091999 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5746969261828633472.correct : P5746969261828633472.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A091999] [A091999.P5746969261828633472.a, A091999.P607186116855953643.a] []
 
 end A091999
 

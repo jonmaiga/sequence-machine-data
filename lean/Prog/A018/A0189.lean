@@ -7698,36 +7698,6 @@ end
 
 end A018937.P16232362266948323469
 
-/-! ## A018937.P2373283614120364071
-
-`and(A103412(n+1)%A103411(3*n+2), A103413(n+1))`
--/
-
-namespace A018937.P2373283614120364071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (Int.tmod (A103412 (n + 1)) (A103411 (3 * n + 2))) (A103413 (n + 1))
-
-end
-
-end A018937.P2373283614120364071
-
-/-! ## A018937.P9510388382654825972
-
-`and(A103413(n+1)%A103412(3*n+2), A103412(n+1))`
--/
-
-namespace A018937.P9510388382654825972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (Int.tmod (A103413 (n + 1)) (A103412 (3 * n + 2))) (A103412 (n + 1))
-
-end
-
-end A018937.P9510388382654825972
-
 /-!
 # A018940: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite ABW = Li-A (Barrer and White).
 
@@ -7938,21 +7908,6 @@ end
 
 end A018964.P1301731375010121492
 
-/-! ## A018964.P3930494398957802099
-
-`A018994(n+2)%A018942(n+5)`
--/
-
-namespace A018964.P3930494398957802099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018994 (n + 2)) (A018942 (n + 5))
-
-end
-
-end A018964.P3930494398957802099
-
 /-!
 # A018965: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite AFS = MAPSO-46 starting with a T1 atom.
 
@@ -8009,21 +7964,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A018966.P7523584670921818635
-
-/-! ## A018966.P17922445027076123909
-
-`A018996(n+2)%A018975(n+5)`
--/
-
-namespace A018966.P17922445027076123909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018996 (n + 2)) (A018975 (n + 5))
-
-end
-
-end A018966.P17922445027076123909
 
 /-!
 # A018967: Cycle class sequence c(2n) (the number of true cycles of length 2n in which a certain node is included) for zeolite AFT = AlPO4-52 starting with a T1 atom.

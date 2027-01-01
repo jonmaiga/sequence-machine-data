@@ -6169,21 +6169,6 @@ end A380367.P10657101616245352456
 The programs for A380368, there is no canonical definition to state claims against.
 -/
 
-/-! ## A380368.P13041698461530826205
-
-`A219653(A128899(n)%A247834(3*n+2))`
--/
-
-namespace A380368.P13041698461530826205
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219653 (Int.tmod (A128899 n) (A247834 (3 * n + 2))).toNat
-
-end
-
-end A380368.P13041698461530826205
-
 /-! ## A380368.P8584941112993425102
 
 `A002024(A193824(n))*A326413(3^A132393(n))`
@@ -8326,24 +8311,6 @@ end
 
 end A380398.P12338365216947799195
 
-/-! ## A380398.P3217992820338493306
-
-`A091050(n+1)-A048105((n+1)/∏{p}[n+1, #])%A309941(n+2)`
--/
-
-namespace A380398.P3217992820338493306
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091050 (n + 1) - Int.tmod (A048105 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ))).toNat) (A309941 (n + 2))
-
-end
-
-end A380398.P3217992820338493306
-
 /-! ## A380398.P16749140054817976668
 
 `A066060(A066060(n+1))+∑{e}[n+1, 1-floor(1/#)]`
@@ -8550,24 +8517,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A380399.P17484540633397239563
-
-/-! ## A380399.P5030868600515358421
-
-`A048105(((n+1)/∏{p}[n+1, #])%A210000(n+2))`
--/
-
-namespace A380399.P5030868600515358421
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048105 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ))) (A210000 (n + 2))).toNat
-
-end
-
-end A380399.P5030868600515358421
 
 /-! ## A380399.P10829629987139095496
 

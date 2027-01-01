@@ -59,7 +59,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -3956,39 +3955,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198463.P17494334776906376765
-
-/-! ## A198463.P4870226414259569974
-
-`A198461(A016789(n))%A000124(A048585(n))`
--/
-
-namespace A198463.P4870226414259569974
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A198461 (A016789 n).toNat) (A000124 (A048585 n).toNat)
-
-end
-
-end A198463.P4870226414259569974
-
-/-! ## A198463.P3279559325827746159
-
-`A198461(3*n+2)%record[A187812(n+2)]`
--/
-
-namespace A198463.P3279559325827746159
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187812 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A198461 (3 * n + 2)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A198463.P3279559325827746159
 
 /-!
 # A198465: Consider triples a<=b<c where (a^2+b^2-c^2)/(c-a-b) = -1, ordered by a and then b; sequence gives a, b and c values in that order.

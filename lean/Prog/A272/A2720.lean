@@ -102,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1650,29 +1651,6 @@ def P12332733105593510058.Spec : Prop :=
 
 end A272009
 
-/-! ## A272009.P15615283915087206196
-
-`A272007(n%A044534(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A272009.P15615283915087206196
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A272007 (Int.tmod (n : ℤ) (A044534 n)).toNat + a (n - 1)
-
-end
-
-end A272009.P15615283915087206196
-
-namespace A272009
-
-/-- `A272007(n%A044534(n))+a(n-1)` -/
-def P15615283915087206196.Spec : Prop :=
-  ∀ n, P15615283915087206196.a n = A272009 n
-
-end A272009
-
 /-! ## A272009.P2726350354464675441
 
 `A271062(n)+2*A052928(n)`
@@ -2281,28 +2259,6 @@ end
 
 end A272011.P311105894530141697
 
-/-! ## A272011.P12659898981223993012
-
-`A009996(A272020(n)%comp[∑[n]])`
--/
-
-namespace A272011.P12659898981223993012
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009996 (Int.tmod (A272020 n) (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ)).toNat
-
-end
-
-end A272011.P12659898981223993012
-
 /-! ## A272011.P6377678688387569775
 
 `A200748(n)%A272020(n)`
@@ -2808,24 +2764,6 @@ end
 
 end A272014.P10045612756330657128
 
-/-! ## A272014.P1956100063334909116
-
-`a(n-1)+A272012(n)%Δ[A172045(n)]` with `a(0)=1`
--/
-
-namespace A272014.P1956100063334909116
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172045 n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A272012 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A272014.P1956100063334909116
-
 /-! ## A272014.P15758011946873389741
 
 `∑[∑[A272015(n)]+1-A272015(n)]`
@@ -3287,21 +3225,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A272018.P12224513453779236859
-
-/-! ## A272018.P1241193084357024361
-
-`A272016(n%(2*n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A272018.P1241193084357024361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A272016 (n % (2 * n + 1)) + a (n - 1)
-
-end
-
-end A272018.P1241193084357024361
 
 /-! ## A272018.P9131314082897123855
 
@@ -5164,6 +5087,10 @@ namespace A272039
 def P8771478141819910757.Spec : Prop :=
   ∀ n, (P8771478141819910757.a n : ℤ) = A272039 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8771478141819910757.correct : P8771478141819910757.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A272039] [A272039.P8771478141819910757.a, A272039.P16521876396814227489.a] []
+
 end A272039
 
 /-! ## A272039.P9802482483041665929
@@ -5186,6 +5113,10 @@ namespace A272039
 /-- `xor(1, (4+10*n)*n)` -/
 def P9802482483041665929.Spec : Prop :=
   ∀ n, (P9802482483041665929.a n : ℤ) = A272039 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9802482483041665929.correct : P9802482483041665929.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A272039] [A272039.P9802482483041665929.a, A272039.P16521876396814227489.a] []
 
 end A272039
 
@@ -6859,21 +6790,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A272051.P15460905518861125622
-
-/-! ## A272051.P16690186792607615407
-
-`A272049(n%A006254(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A272051.P16690186792607615407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A272049 (Int.tmod (n : ℤ) (A006254 n)).toNat + a (n - 1)
-
-end
-
-end A272051.P16690186792607615407
 
 /-! ## A272051.P15631947058186782605
 
@@ -10149,21 +10065,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A272091.P15284032569699770938
-
-/-! ## A272091.P7285334102966654743
-
-`a(n-1)+A272089(n)%A272103(n)` with `a(0)=1`
--/
-
-namespace A272091.P7285334102966654743
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A272089 n) (A272103 n)
-
-end
-
-end A272091.P7285334102966654743
 
 /-! ## A272091.P9828553012365879487
 

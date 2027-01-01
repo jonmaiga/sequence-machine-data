@@ -14372,27 +14372,6 @@ end
 
 end A166097.P198538158206150639
 
-/-! ## A166097.P9741475887065025246
-
-`eq[n, A166087(A166040(n))%A000040(n+2)]`
--/
-
-namespace A166097.P9741475887065025246
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A166087 (A166040 n).toNat) (A000040 (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A166097.P9741475887065025246
-
 /-!
 # A166098: Distinct values of A166040 in the order of appearance.
 

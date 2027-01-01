@@ -453,27 +453,6 @@ end
 
 end A175302.P12042128904177731176
 
-/-! ## A175302.P13115462094619506531
-
-`∑[A175301(Δ[n²]-n)%A016825(n)]`
--/
-
-namespace A175302.P13115462094619506531
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A175301 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) (A016825 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A175302.P13115462094619506531
-
 /-!
 # A175303: a(n) = number of finite sequences using numbers drawn from (1,2,3,...,n), using each number at most once, where each number in a finite sequence is not coprime to the previous number, and each finite sequence must continued if possible. (See example.)
 
@@ -7370,21 +7349,6 @@ end
 
 end A175361.P15019193944957712439
 
-/-! ## A175361.P10643616922864847029
-
-`a(n-1)+A000141(n)%A008451(n)` with `a(0)=1`
--/
-
-namespace A175361.P10643616922864847029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A000141 n) (A008451 n)
-
-end
-
-end A175361.P10643616922864847029
-
 /-! ## A175361.P872499487538011043
 
 `∑[A008425(2*n)]`
@@ -7710,21 +7674,6 @@ end
 
 end A175363.P6887745081989634886
 
-/-! ## A175363.P9361829180549395659
-
-`a(n-1)+A175362(n)%A175361(n)` with `a(0)=1`
--/
-
-namespace A175363.P9361829180549395659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A175362 n) (A175361 n)
-
-end
-
-end A175363.P9361829180549395659
-
 /-! ## A175363.P8688032699569131992
 
 `a(n-1)+A175362(n)+val(A000040(n+1), 2)` with `a(0)=1`
@@ -7811,21 +7760,6 @@ end
 
 end A175366.P13743476175617288862
 
-/-! ## A175366.P17020517635497139063
-
-`A175365(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A175366.P17020517635497139063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A175365 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A175366.P17020517635497139063
-
 /-! ## A175366.P12944336714272464917
 
 `A175365(n)+a(A023443(n))` with `a(0)=1`
@@ -7885,21 +7819,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A175366.P6090250332086165441
-
-/-! ## A175366.P1170723970434548561
-
-`a(n-1)+A175365(n)%A105703(n)` with `a(0)=1`
--/
-
-namespace A175366.P1170723970434548561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A175365 n) (A105703 n)
-
-end
-
-end A175366.P1170723970434548561
 
 /-! ## A175366.P9535200168604156934
 
@@ -8182,21 +8101,6 @@ end
 
 end A175369.P10612627542529504568
 
-/-! ## A175369.P2477934937933537471
-
-`a(n-1)+A175368(n)%A017058(n)` with `a(0)=1`
--/
-
-namespace A175369.P2477934937933537471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A175368 n) (A017058 n)
-
-end
-
-end A175369.P2477934937933537471
-
 /-!
 # A175370: a(n) = A175369(n^2).
 
@@ -8437,21 +8341,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A175376.P3931512263081780960
-
-/-! ## A175376.P4013916111241985653
-
-`a(n-1)+A175375(n)%A161714(n)` with `a(0)=1`
--/
-
-namespace A175376.P4013916111241985653
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A175375 n) (A161714 n)
-
-end
-
-end A175376.P4013916111241985653
 
 /-!
 # A175377: a(n) = A175376(n^2).

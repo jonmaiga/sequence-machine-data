@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -1654,6 +1655,10 @@ namespace A056107
 def P3777910193200729452.Spec : Prop :=
   ∀ n, P3777910193200729452.a n = A056107 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3777910193200729452.correct : P3777910193200729452.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A056107] [A056107.P3777910193200729452.a, A056107.P16256314836093114361.a] []
+
 end A056107
 
 /-! ## A056107.P14683373087262313740
@@ -1676,6 +1681,10 @@ namespace A056107
 /-- `-xor(3*n², -1)` -/
 def P14683373087262313740.Spec : Prop :=
   ∀ n, P14683373087262313740.a n = A056107 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14683373087262313740.correct : P14683373087262313740.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A056107] [A056107.P14683373087262313740.a, A056107.P16256314836093114361.a] []
 
 end A056107
 
@@ -1996,6 +2005,10 @@ namespace A056107
 /-- `abs(or(1, (2*n)²)-n²)` -/
 def P8136743695063143336.Spec : Prop :=
   ∀ n, P8136743695063143336.a n = A056107 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8136743695063143336.correct : P8136743695063143336.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A056107] [A056107.P8136743695063143336.a, A056107.P16256314836093114361.a] []
 
 end A056107
 
@@ -3066,6 +3079,10 @@ namespace A056109
 def P10429405225663166215.Spec : Prop :=
   ∀ n, P10429405225663166215.a n = A056109 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10429405225663166215.correct : P10429405225663166215.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A056109] [A056109.P10429405225663166215.a, A056109.P1021656474208167212.a] []
+
 end A056109
 
 /-! ## A056109.P13912633517978973551
@@ -3088,6 +3105,10 @@ namespace A056109
 /-- `abs(xor(2, (2*n)²)-(n-1)²)` -/
 def P13912633517978973551.Spec : Prop :=
   ∀ n, P13912633517978973551.a n = A056109 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13912633517978973551.correct : P13912633517978973551.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A056109] [A056109.P13912633517978973551.a, A056109.P1021656474208167212.a] []
 
 end A056109
 
@@ -16976,21 +16997,6 @@ end
 
 end A056176.P14136218414089476391
 
-/-! ## A056176.P3142606426402644710
-
-`floor((n+2)^sqrt(2)/2)%A127489(n+1)`
--/
-
-namespace A056176.P3142606426402644710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 2 : ℝ) ^ (Real.sqrt (2 : ℝ)) / 2⌋ (A127489 (n + 1))
-
-end
-
-end A056176.P3142606426402644710
-
 /-! ## A056176.P8278666866639187245
 
 `A008620(A003056(∑[A161188(n+1)²]))`
@@ -17095,21 +17101,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056177.P2812611914310126908
-
-/-! ## A056177.P5274967150345668466
-
-`A110656(A054519(3*n+1)%A139028(n+3))`
--/
-
-namespace A056177.P5274967150345668466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110656 (Int.tmod (A054519 (3 * n + 1)) (A139028 (n + 3))).toNat
-
-end
-
-end A056177.P5274967150345668466
 
 /-! ## A056177.P2255979104903829157
 
@@ -17647,6 +17638,10 @@ namespace A056182
 /-- `Δ[or(1, 3^n-2^(n+1))]` -/
 def P12811084843675854922.Spec : Prop :=
   ∀ n, P12811084843675854922.a n = A056182 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12811084843675854922.correct : P12811084843675854922.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A056182] [A056182.P12811084843675854922.f1, A056182.P12811084843675854922.a, A056182.P12278696812602532658.a] []
 
 end A056182
 
@@ -18400,21 +18395,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A056188.P3957304726778650899
-
-/-! ## A056188.P17979847573941210430
-
-`A060546(2*(n+1))-A056189(n+1)%A060546(2*(n+1))`
--/
-
-namespace A056188.P17979847573941210430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060546 (2 * (n + 1)) - Int.tmod (A056189 (n + 1)) (A060546 (2 * (n + 1)))
-
-end
-
-end A056188.P17979847573941210430
 
 /-!
 # A056189: a(n) = 2^n - A056188(n).

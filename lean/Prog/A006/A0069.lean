@@ -3450,21 +3450,6 @@ end
 
 end A006935.P15594089835124070926
 
-/-! ## A006935.P1587327460844842787
-
-`A347906(n+1)+A347906(n+1)%A347906(n+2)`
--/
-
-namespace A006935.P1587327460844842787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347906 (n + 1) + Int.tmod (A347906 (n + 1)) (A347906 (n + 2))
-
-end
-
-end A006935.P1587327460844842787
-
 /-!
 # A006936: Moebius transform of numbers of preferential arrangements.
 
@@ -7129,21 +7114,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A006971.P5675208921052248406
-
-/-! ## A006971.P9693719688025499193
-
-`A047713(A250482(n+1)%A048053(n+1))`
--/
-
-namespace A006971.P9693719688025499193
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047713 (Int.tmod (A250482 (n + 1)) (A048053 (n + 1))).toNat
-
-end
-
-end A006971.P9693719688025499193
 
 /-! ## A006971.P2526144338564588178
 

@@ -2039,21 +2039,6 @@ end
 
 end A291125.P2549908840709767487
 
-/-! ## A291125.P12538915030080825934
-
-`A009129(A007417(n+1)%A001997(3*(n+1)))`
--/
-
-namespace A291125.P12538915030080825934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009129 (Int.tmod (A007417 (n + 1)) (A001997 (3 * (n + 1)))).toNat
-
-end
-
-end A291125.P12538915030080825934
-
 /-!
 # A291127: Consider the zeros of the polynomial P(m,x) whose coefficients are the divisors of a number m. The sequence lists the numbers m such that P(m,x) contains at least two zeros that are purely imaginary numbers.
 
@@ -3318,29 +3303,6 @@ def P16925626104907868160.Spec : Prop :=
 
 end A291143
 
-/-! ## A291143.P9121323096486502681
-
-`3*A052103(n)%A369228(n+1)`
--/
-
-namespace A291143.P9121323096486502681
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * Int.tmod (A052103 n) (A369228 (n + 1))
-
-end
-
-end A291143.P9121323096486502681
-
-namespace A291143
-
-/-- `3*A052103(n)%A369228(n+1)` -/
-def P9121323096486502681.Spec : Prop :=
-  ∀ n, P9121323096486502681.a n = A291143 n
-
-end A291143
-
 /-! ## A291143.P2669551561827462736
 
 `A040218((n²+17*n+64)*2^(n-2)-15)*A290997(n)`
@@ -3411,21 +3373,6 @@ end A291145.P13695210578838971335
 
 The programs for A291146, there is no canonical definition to state claims against.
 -/
-
-/-! ## A291146.P623739779580692061
-
-`A367800(n)%A002764(n)`
--/
-
-namespace A291146.P623739779580692061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367800 n) (A002764 n)
-
-end
-
-end A291146.P623739779580692061
 
 /-! ## A291146.P16219481321809992067
 
@@ -5390,32 +5337,6 @@ def P12347732886849579905.Spec : Prop :=
 theorem P12347732886849579905.correct : P12347732886849579905.Spec := by
   intro n
   simp only [A291180, Nat.add_sub_cancel]
-
-end A291180
-
-/-! ## A291180.P17982856622568963864
-
-`record[A123901(4*n+2)%A111304(n+1)]`
--/
-
-namespace A291180.P17982856622568963864
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A123901 (4 * n + 2)) (A111304 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A291180.P17982856622568963864
-
-namespace A291180
-
-/-- `record[A123901(4*n+2)%A111304(n+1)]` -/
-def P17982856622568963864.Spec : Prop :=
-  ∀ n, P17982856622568963864.a n = A291180 (n + 1)
 
 end A291180
 

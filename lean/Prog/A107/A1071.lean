@@ -64,6 +64,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
@@ -811,21 +812,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A107106.P17008784217762630471
-
-/-! ## A107106.P4066403567167011977
-
-`A134133(n)/A003963(A129129(n)%A018829(2*n+5))`
--/
-
-namespace A107106.P4066403567167011977
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A134133 n : ℚ) / (A003963 (Int.tmod (A129129 n) (A018829 (2 * n + 5))).toNat : ℚ)
-
-end
-
-end A107106.P4066403567167011977
 
 /-! ## A107106.P13815294876388739584
 
@@ -12139,21 +12125,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A107155.P16898334841361278805
-
-/-! ## A107155.P16422262499969876650
-
-`A141172(A002808(n+1)%A049058(n))`
--/
-
-namespace A107155.P16422262499969876650
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141172 (Int.tmod (A002808 (n + 1)) (A049058 n)).toNat
-
-end
-
-end A107155.P16422262499969876650
 
 /-!
 # A107156: Primes of the form 2x^2 + 25y^2.

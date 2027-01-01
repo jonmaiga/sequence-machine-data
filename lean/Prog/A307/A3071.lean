@@ -1088,24 +1088,6 @@ end A307109.P1621442417688719446
 The programs for A307110, there is no canonical definition to state claims against.
 -/
 
-/-! ## A307110.P4499494246041006246
-
-`A307731(n)%p?[A084849(n)]`
--/
-
-namespace A307110.P4499494246041006246
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084849 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307731 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A307110.P4499494246041006246
-
 /-! ## A307110.P12213331229876497530
 
 `A003056(A000217(A307731(n)))`

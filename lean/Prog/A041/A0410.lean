@@ -60,7 +60,6 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -79,12 +78,12 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -323,24 +322,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A041002.P11978690990043096955
-
-/-! ## A041002.P2162914055752009418
-
-`record[(n+1)*A041004((n+1)%(n+1)²)]`
--/
-
-namespace A041002.P2162914055752009418
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A041004 ((n + 1) % (n + 1) ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A041002.P2162914055752009418
 
 /-! ## A041002.P12902874281104135366
 
@@ -2995,6 +2976,10 @@ namespace A041015
 def P7815151502984654450.Spec : Prop :=
   ∀ n, P7815151502984654450.a n = A041015 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7815151502984654450.correct : P7815151502984654450.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A041015] [A041015.P7815151502984654450.a, A041015.P10000831926119744971.a] []
+
 end A041015
 
 /-! ## A041015.P4846162505658820220
@@ -3017,6 +3002,10 @@ namespace A041015
 /-- `a(n-2)-(and(1, n)-2)*3*a(n-1)` -/
 def P4846162505658820220.Spec : Prop :=
   ∀ n, P4846162505658820220.a n = A041015 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4846162505658820220.correct : P4846162505658820220.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A041015] [A041015.P4846162505658820220.a, A041015.P10000831926119744971.a] []
 
 end A041015
 

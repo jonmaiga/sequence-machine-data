@@ -3700,29 +3700,6 @@ theorem P4900920825107627410.correct : P4900920825107627410.Spec := by
 
 end A317842
 
-/-! ## A317842.P14610556461434847868
-
-`A006463(A249810(n+1)%A325639(2*n+1))`
--/
-
-namespace A317842.P14610556461434847868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006463 (Int.tmod (A249810 (n + 1)) (A325639 (2 * n + 1))).toNat
-
-end
-
-end A317842.P14610556461434847868
-
-namespace A317842
-
-/-- `A006463(A249810(n+1)%A325639(2*n+1))` -/
-def P14610556461434847868.Spec : Prop :=
-  ∀ n, P14610556461434847868.a n = A317842 (n + 1)
-
-end A317842
-
 /-! ## A317842.P14539599487174450174
 
 `A252736(n+1)*A338731(A019464(n))`
@@ -5445,21 +5422,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317854.P12395133403455301152
-
-/-! ## A317854.P4750973039534754261
-
-`or(A317754(n+1)%A317766(n+1), A317742(n+1))`
--/
-
-namespace A317854.P4750973039534754261
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A317754 (n + 1)) (A317766 (n + 1))) (A317742 (n + 1))
-
-end
-
-end A317854.P4750973039534754261
 
 /-!
 # A317856: Number of nXn 0..1 arrays with every element unequal to 1, 2 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.

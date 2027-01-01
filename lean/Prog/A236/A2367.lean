@@ -66,6 +66,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
@@ -1884,21 +1885,6 @@ end A236748.P9716533287827819220
 
 The programs for A236749, there is no canonical definition to state claims against.
 -/
-
-/-! ## A236749.P3119010413106445851
-
-`A227227(A227194(n+2)%A227212(3*n+4))`
--/
-
-namespace A236749.P3119010413106445851
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A227227 (Int.tmod (A227194 (n + 2)) (A227212 (3 * n + 4))).toNat
-
-end
-
-end A236749.P3119010413106445851
 
 /-! ## A236749.P7654002695388865012
 

@@ -101,7 +101,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -630,72 +629,6 @@ theorem P17907095412538425633.correct : P17907095412538425633.Spec := by
   sequence_tactic Tactics.unfold_references [A337303] [A337303.P17907095412538425633.a, A337303.P13600975029511963536.a] [A000142, A000142.P3272619076580183195.a, A337302, A337302.P12856594040456002554.a, A000316, A000316.P502515888872783753.a, A000459, A000459.P17736649955540889842.a] {features := []}
 
 end A337303
-
-/-!
-# A337304: a(n) is the greatest number m not yet in the sequence such that the binary expansions of n and of m have the same runs of consecutive equal digits (up to order but with multiplicity).
-
-The programs for A337304, there is no canonical definition to state claims against.
--/
-
-/-! ## A337304.P17728726526685245395
-
-`A322464(A322463(n))%A008509(2*n+1)`
--/
-
-namespace A337304.P17728726526685245395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322464 (A322463 n).toNat) (A008509 (2 * n + 1))
-
-end
-
-end A337304.P17728726526685245395
-
-/-! ## A337304.P18011546865406572328
-
-`A322464(A322463(n))%A351318(A134745(n+1))`
--/
-
-namespace A337304.P18011546865406572328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322464 (A322463 n).toNat) (A351318 (A134745 (n + 1)).toNat)
-
-end
-
-end A337304.P18011546865406572328
-
-/-! ## A337304.P8239942956678905843
-
-`A322464(A322463(n)%A322419(n))`
--/
-
-namespace A337304.P8239942956678905843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322464 (Int.tmod (A322463 n) (A322419 n)).toNat
-
-end
-
-end A337304.P8239942956678905843
-
-/-! ## A337304.P3617226482602911381
-
-`A322464(A322463(n))%A087988(n+2)`
--/
-
-namespace A337304.P3617226482602911381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322464 (A322463 n).toNat) (A087988 (n + 2))
-
-end
-
-end A337304.P3617226482602911381
 
 /-!
 # A337308: Natural numbers that yield a coprime pair representing a proper fraction under the inverse of Cantor's pairing function.
@@ -2617,47 +2550,26 @@ end A337327.P15036049381175914016
 The programs for A337328, there is no canonical definition to state claims against.
 -/
 
-/-! ## A337328.P6661093386942924902
+/-! ## A337328.P15926455319588499325
 
-`∑{#}[∏{p}[n+1, 2%#²], #]`
+`∑{#}[∏{p}[n+1, 2], #]`
 -/
 
-namespace A337328.P6661093386942924902
+namespace A337328.P15926455319588499325
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), 2 % p ^ 2
+  ∏ p ∈ Nat.primeFactors (f2 n), 2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ k ∈ Finset.range (f1 n + 1), k
 
 end
 
-end A337328.P6661093386942924902
-
-/-! ## A337328.P14534761322860372997
-
-`∑{#}[∏{p}[n+1, ceil(root(2, #))], #]`
--/
-
-namespace A337328.P14534761322860372997
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), ⌈(2 : ℝ) ^ (1 / (p : ℝ))⌉
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, k
-
-end
-
-end A337328.P14534761322860372997
+end A337328.P15926455319588499325
 
 /-! ## A337328.P13884633056770985255
 
@@ -2700,30 +2612,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A337328.P364831561953079971
-
-/-! ## A337328.P16531128486498745534
-
-`∑{#}[2^∑{e}[∏{p}[n+1, #], #], #]`
--/
-
-namespace A337328.P16531128486498745534
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f3 n), p
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), k
-
-end
-
-end A337328.P16531128486498745534
 
 /-! ## A337328.P6903321495002188710
 
@@ -6938,21 +6826,6 @@ end A337356.P6351379087744311733
 
 The programs for A337358, there is no canonical definition to state claims against.
 -/
-
-/-! ## A337358.P11610990900259639124
-
-`A307448(2*n+1)%A307453(n)`
--/
-
-namespace A337358.P11610990900259639124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307448 (2 * n + 1)) (A307453 n)
-
-end
-
-end A337358.P11610990900259639124
 
 /-! ## A337358.P16158334695981637534
 

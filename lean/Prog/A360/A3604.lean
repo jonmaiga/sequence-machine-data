@@ -59,7 +59,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -3075,27 +3074,6 @@ end
 end A360433.P3345180674392288302
 
 /-!
-# A360434: a(n) is the greatest number k not yet in the sequence such that A022290(n) = A022290(k).
-
-The programs for A360434, there is no canonical definition to state claims against.
--/
-
-/-! ## A360434.P7215984762986455557
-
-`A307613(A345101(n)%A204559(n+1))`
--/
-
-namespace A360434.P7215984762986455557
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307613 (Int.tmod (A345101 n) (A204559 (n + 1))).toNat
-
-end
-
-end A360434.P7215984762986455557
-
-/-!
 # A360435: a(n) = A038547(3^n), smallest number with 3^n odd divisors.
 
 The programs for A360435, there is no canonical definition to state claims against.
@@ -4226,21 +4204,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360457.P18414599224309336817
-
-/-! ## A360457.P7625861643982087352
-
-`A028310(A390430(n+1)%A350099(n+1))`
--/
-
-namespace A360457.P7625861643982087352
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (Int.tmod (A390430 (n + 1)) (A350099 (n + 1))).toNat
-
-end
-
-end A360457.P7625861643982087352
 
 /-! ## A360457.P7818396386138001056
 

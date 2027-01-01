@@ -45,6 +45,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -104,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -3144,6 +3146,10 @@ namespace A120849
 def P13813440117284319253.Spec : Prop :=
   ∀ n, P13813440117284319253.a n = A120849 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P13813440117284319253.correct : P13813440117284319253.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A120849] [A120849.P13813440117284319253.a, A120849.P12240104246286886661.a] [A001047, A001047.P13659031121335709313.a]
+
 end A120849
 
 /-! ## A120849.P18229621440141781942
@@ -3227,21 +3233,6 @@ end A120849
 
 The programs for A120853, there is no canonical definition to state claims against.
 -/
-
-/-! ## A120853.P1555243818410962392
-
-`A120418(n+1)%A120433(A120446(n))`
--/
-
-namespace A120853.P1555243818410962392
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A120418 (n + 1)) (A120433 (A120446 n).toNat)
-
-end
-
-end A120853.P1555243818410962392
 
 /-! ## A120853.P5333023889210110760
 
@@ -9295,55 +9286,29 @@ The programs for A120891, the canonical program `A120891.P14989150919995251867` 
 The definition of A120891 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A120891.P10940991553978133275
+/-! ## A120891.P571798139257932624
 
-`floor(∏{p}[2*n+1, 2%#²]/2)`
+`floor(∏{p}[2*n+1, 2]/2)`
 -/
 
-namespace A120891.P10940991553978133275
+namespace A120891.P571798139257932624
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   2 * n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((∏ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℚ) / 2⌋
+  ⌊((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2⌋
 
 end
 
-end A120891.P10940991553978133275
+end A120891.P571798139257932624
 
 namespace A120891
 
-/-- `floor(∏{p}[2*n+1, 2%#²]/2)` -/
-def P10940991553978133275.Spec : Prop :=
-  ∀ n, P10940991553978133275.a n = A120891 (n + 1)
-
-end A120891
-
-/-! ## A120891.P6252240510528433167
-
-`floor(∏{p}[2*n+1, ceil(root(2, #))]/2)`
--/
-
-namespace A120891.P6252240510528433167
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((∏ p ∈ Nat.primeFactors (f1 n), ⌈(2 : ℝ) ^ (1 / (p : ℝ))⌉ : ℤ) : ℚ) / 2⌋
-
-end
-
-end A120891.P6252240510528433167
-
-namespace A120891
-
-/-- `floor(∏{p}[2*n+1, ceil(root(2, #))]/2)` -/
-def P6252240510528433167.Spec : Prop :=
-  ∀ n, P6252240510528433167.a n = A120891 (n + 1)
+/-- `floor(∏{p}[2*n+1, 2]/2)` -/
+def P571798139257932624.Spec : Prop :=
+  ∀ n, P571798139257932624.a n = A120891 (n + 1)
 
 end A120891
 

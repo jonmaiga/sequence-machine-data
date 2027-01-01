@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
@@ -3139,34 +3140,6 @@ end
 end A391849.P6858540526427079633
 
 /-!
-# A391850: Numbers k such that 15*k = A048720(m, k) for some m, where A048720 is carryless base-2 multiplication.
-
-The programs for A391850, there is no canonical definition to state claims against.
--/
-
-/-! ## A391850.P13983523658880746723
-
-`∩[A391744(n+1)%A115772(2*n+1), A391848(n+1)]`
--/
-
-namespace A391850.P13983523658880746723
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391744 (n + 1)) (A115772 (2 * n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A391848 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A391850.P13983523658880746723
-
-/-!
 # A391851: Odd numbers k such that 15*k = A048720(m, k) for some m, where A048720 is carryless base-2 multiplication.
 
 The programs for A391851, there is no canonical definition to state claims against.
@@ -3735,21 +3708,6 @@ end A391857.P7374038734507514892
 The programs for A391858, there is no canonical definition to state claims against.
 -/
 
-/-! ## A391858.P6135362526826667986
-
-`A391854(n+1)%A097159(2*n+1)`
--/
-
-namespace A391858.P6135362526826667986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391854 (n + 1)) (A097159 (2 * n + 1))
-
-end
-
-end A391858.P6135362526826667986
-
 /-! ## A391858.P17894817578427830013
 
 `A391854(n+1)+A288352(A273177(n))`
@@ -3764,21 +3722,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A391858.P17894817578427830013
-
-/-! ## A391858.P18208528779284879526
-
-`A391854(n+1)%A000037(A001611(n))`
--/
-
-namespace A391858.P18208528779284879526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391854 (n + 1)) (A000037 (A001611 n).toNat)
-
-end
-
-end A391858.P18208528779284879526
 
 /-! ## A391858.P16065550485757554098
 
@@ -5223,6 +5166,10 @@ namespace A391888
 /-- `(a(xor(-1, -n))+2)*n` -/
 def P12245705582898737376.Spec : Prop :=
   ∀ n, (P12245705582898737376.a n : ℤ) = A391888 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12245705582898737376.correct : P12245705582898737376.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A391888] [A391888.P12245705582898737376.a, A391888.P18368503689218933571.a] []
 
 end A391888
 

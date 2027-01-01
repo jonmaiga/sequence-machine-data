@@ -52,7 +52,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1765,27 +1764,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352820.P8474021945451654259
-
-/-!
-# A352821: G.f. A(x) satisfies: 1 - x = Sum_{n>=0} (x^(5*n) + (-1)^n*A(x))^n.
-
-The programs for A352821, there is no canonical definition to state claims against.
--/
-
-/-! ## A352821.P16685809814578674684
-
-`A318736(A098131(n)%A078228(n+1))`
--/
-
-namespace A352821.P16685809814578674684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318736 (Int.tmod (A098131 n) (A078228 (n + 1))).toNat
-
-end
-
-end A352821.P16685809814578674684
 
 /-!
 # A352822: Number of fixed points y(i) = i, where y is the weakly increasing sequence of prime indices of n.
@@ -4521,7 +4499,7 @@ end A352850.P14089274019808468445
 /-!
 # A352851: a(n) = prime(n)^2 + prime(n+1).
 
-The programs for A352851, the canonical program `A352851.P9611710498335111080` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352851 has offset 1).
+The programs for A352851, the canonical program `A352851.P9611710498335111080` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352851 has offset 1).
 
 The definition of A352851 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(n+1)²+A000040(n+2)` (program `A352851.P9611710498335111080`, by `A352851.P9611710498335111080.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4557,7 +4535,7 @@ end A352851
 
 `A000040(n+1)²+A000040(n+2)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352851
@@ -6033,21 +6011,6 @@ end
 
 end A352872.P10971706123158849436
 
-/-! ## A352872.P4371725131073980150
-
-`A118672(n+1)%A002762(n)`
--/
-
-namespace A352872.P4371725131073980150
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118672 (n + 1)) (A002762 n)
-
-end
-
-end A352872.P4371725131073980150
-
 /-! ## A352872.P15926649325273854882
 
 `lcm(A118672(n+1), A124778(n))`
@@ -6436,24 +6399,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352879.P5580565995067541546
-
-/-! ## A352879.P4329627233436191027
-
-`∑[floor(exp(n+1)/(2*(n+1)²))%A317718(2*n+3)]`
--/
-
-namespace A352879.P4329627233436191027
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊Real.exp (n + 1 : ℝ) / (2 * (n + 1) ^ 2 : ℝ)⌋ (A317718 (2 * n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A352879.P4329627233436191027
 
 /-! ## A352879.P3469336374482941544
 
@@ -7508,21 +7453,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352898.P12619700673498955577
-
-/-! ## A352898.P2675047745086790018
-
-`A318500(1+n)%A003335(A151728(n))`
--/
-
-namespace A352898.P2675047745086790018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318500 (1 + n)) (A003335 (A151728 n).toNat)
-
-end
-
-end A352898.P2675047745086790018
 
 /-! ## A352898.P4321395765110721896
 

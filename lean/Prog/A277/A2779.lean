@@ -115,6 +115,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7237,6 +7239,10 @@ namespace A277936
 def P9777549783929080286.Spec : Prop :=
   ∀ n, P9777549783929080286.a n = A277936 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9777549783929080286.correct : P9777549783929080286.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A277936] [A277936.P9777549783929080286.a, A277936.P303935819095340694.a] []
+
 end A277936
 
 /-! ## A277936.P15694591518392668849
@@ -12820,6 +12826,10 @@ namespace A277975
 def P6930095458366477269.Spec : Prop :=
   ∀ n, P6930095458366477269.a n = A277975 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6930095458366477269.correct : P6930095458366477269.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A277975] [A277975.P6930095458366477269.f1, A277975.P6930095458366477269.a, A277975.P9130100705901054392.a] []
+
 end A277975
 
 /-! ## A277975.P2871846513012480061
@@ -14656,6 +14666,10 @@ namespace A277979
 def P12088159530594749148.Spec : Prop :=
   ∀ n, (P12088159530594749148.a n : ℤ) = A277979 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12088159530594749148.correct : P12088159530594749148.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A277979] [A277979.P12088159530594749148.a, A277979.P8157014002560634549.a] []
+
 end A277979
 
 /-! ## A277979.P17956366638643523867
@@ -15164,6 +15178,10 @@ namespace A277980
 /-- `(or(3, 12*n)+15)*n` -/
 def P10086183227689482088.Spec : Prop :=
   ∀ n, (P10086183227689482088.a n : ℤ) = A277980 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10086183227689482088.correct : P10086183227689482088.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A277980] [A277980.P10086183227689482088.a, A277980.P488489438075414926.a] []
 
 end A277980
 

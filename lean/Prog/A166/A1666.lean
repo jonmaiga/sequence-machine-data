@@ -5,7 +5,6 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
-import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -87,6 +86,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1148,6 +1148,10 @@ namespace A166621
 def P6027084112234098537.Spec : Prop :=
   ∀ n, (P6027084112234098537.a n : ℤ) = A166621 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6027084112234098537.correct : P6027084112234098537.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A166621] [A166621.P6027084112234098537.a, A166621.P8559102465399384594.a] []
+
 end A166621
 
 /-! ## A166621.P3558327360772281239
@@ -1541,6 +1545,10 @@ namespace A166621
 /-- `5*(and(1, n)+1+n)` -/
 def P19462776655614817.Spec : Prop :=
   ∀ n, (P19462776655614817.a n : ℤ) = A166621 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P19462776655614817.correct : P19462776655614817.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A166621] [A166621.P19462776655614817.a, A166621.P8559102465399384594.a] []
 
 end A166621
 
@@ -3189,29 +3197,6 @@ namespace A166627
 /-- `lcm(A123667(n+1), A166624(n+1))` -/
 def P15898962542454495618.Spec : Prop :=
   ∀ n, (P15898962542454495618.a n : ℤ) = A166627 (n + 1)
-
-end A166627
-
-/-! ## A166627.P4083426192257236044
-
-`(A024062(A001222(n+1)%(n+1))+1)*(n+1)`
--/
-
-namespace A166627.P4083426192257236044
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A024062 (Int.tmod (A001222 (n + 1)) (n + 1 : ℤ)).toNat + 1) * (n + 1 : ℤ)
-
-end
-
-end A166627.P4083426192257236044
-
-namespace A166627
-
-/-- `(A024062(A001222(n+1)%(n+1))+1)*(n+1)` -/
-def P4083426192257236044.Spec : Prop :=
-  ∀ n, P4083426192257236044.a n = A166627 (n + 1)
 
 end A166627
 
@@ -8403,6 +8388,10 @@ namespace A166639
 /-- `8*or(1, n)-(2*n+1)` -/
 def P9261196408359328718.Spec : Prop :=
   ∀ n, P9261196408359328718.a n = A166639 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9261196408359328718.correct : P9261196408359328718.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A166639] [A166639.P9261196408359328718.a, A166639.P10890832771845589303.a] []
 
 end A166639
 
@@ -18739,6 +18728,29 @@ The programs for A166692, the canonical program `A166692.P3793629774854990532` i
 The definition of A166692 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A166692.P15411938331895498649
+
+`gcd(T(n,k-1)+T(n-1,k-1), T(n-2,k))` with `a(0)=1`
+-/
+
+namespace A166692.P15411938331895498649
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  Nat.gcd (SequenceMachineLib.triLeft a n + SequenceMachineLib.triUpLeft a n) (SequenceMachineLib.triUp2 a n)
+
+end
+
+end A166692.P15411938331895498649
+
+namespace A166692
+
+/-- `gcd(T(n,k-1)+T(n-1,k-1), T(n-2,k))` -/
+def P15411938331895498649.Spec : Prop :=
+  ∀ n, (P15411938331895498649.a n : ℤ) = A166692 n
+
+end A166692
+
 /-! ## A166692.P11538299267125375321
 
 `or(T(n,k-1)+T(n-1,k-1), T(n-2,k))` with `a(0)=1`
@@ -18759,29 +18771,6 @@ namespace A166692
 /-- `or(T(n,k-1)+T(n-1,k-1), T(n-2,k))` -/
 def P11538299267125375321.Spec : Prop :=
   ∀ n, (P11538299267125375321.a n : ℤ) = A166692 n
-
-end A166692
-
-/-! ## A166692.P7872184974860886392
-
-`gcd(T(n,k-1)+T(n-1,k-1), T(n-2,k)%2)` with `a(0)=1`
--/
-
-namespace A166692.P7872184974860886392
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Nat.gcd (SequenceMachineLib.triLeft a n + SequenceMachineLib.triUpLeft a n) (SequenceMachineLib.triUp2 a n % 2)
-
-end
-
-end A166692.P7872184974860886392
-
-namespace A166692
-
-/-- `gcd(T(n,k-1)+T(n-1,k-1), T(n-2,k)%2)` -/
-def P7872184974860886392.Spec : Prop :=
-  ∀ n, (P7872184974860886392.a n : ℤ) = A166692 n
 
 end A166692
 

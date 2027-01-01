@@ -89,7 +89,6 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
@@ -1944,21 +1943,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324818.P7366831461322855629
-
-/-! ## A324818.P3870857709778146813
-
-`A331307(A332827(n+1)%A125068(n+8))`
--/
-
-namespace A324818.P3870857709778146813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331307 (Int.tmod (A332827 (n + 1)) (A125068 (n + 8))).toNat
-
-end
-
-end A324818.P3870857709778146813
 
 /-! ## A324818.P5159025089881191670
 
@@ -7001,21 +6985,6 @@ end A324856
 The programs for A324857, there is no canonical definition to state claims against.
 -/
 
-/-! ## A324857.P11351265310393763600
-
-`A324456(A306202(n+1)%A028749(2*n+1))`
--/
-
-namespace A324857.P11351265310393763600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324456 (Int.tmod (A306202 (n + 1)) (A028749 (2 * n + 1))).toNat
-
-end
-
-end A324857.P11351265310393763600
-
 /-! ## A324857.P13423262306065719198
 
 `∩[A028749(n+1), A324456(n+1)]`
@@ -9482,21 +9451,6 @@ end
 
 end A324874.P16719686049474432897
 
-/-! ## A324874.P10248022778527069290
-
-`A061395(A019565(A324398(n+1)%A017222(n)))`
--/
-
-namespace A324874.P10248022778527069290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (A019565 (Int.tmod (A324398 (n + 1)) (A017222 n)).toNat).toNat
-
-end
-
-end A324874.P10248022778527069290
-
 /-!
 # A324875: Xor-Moebius transform of A324865, where A324865(n) = A323243(n) - A156552(n).
 
@@ -10156,21 +10110,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324882.P10572764480187488789
-
-/-! ## A324882.P15179627411897212029
-
-`A123143(A324396(n+1)%A102505(n+1))`
--/
-
-namespace A324882.P15179627411897212029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123143 (Int.tmod (A324396 (n + 1)) (A102505 (n + 1))).toNat
-
-end
-
-end A324882.P15179627411897212029
 
 /-!
 # A324883: a(n) = 1 if A055396(n) < A324885(n), otherwise 0.

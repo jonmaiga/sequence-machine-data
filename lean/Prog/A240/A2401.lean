@@ -196,21 +196,6 @@ end A240102.P11907723951500109327
 The programs for A240103, there is no canonical definition to state claims against.
 -/
 
-/-! ## A240103.P13448443065950182993
-
-`A019345(n+1)%A138597(n+4)`
--/
-
-namespace A240103.P13448443065950182993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A019345 (n + 1)) (A138597 (n + 4))
-
-end
-
-end A240103.P13448443065950182993
-
 /-! ## A240103.P4965661110603541192
 
 `A019345(n+1)^(A028240(n+2)+1)`
@@ -255,21 +240,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240103.P16960496163181686352
-
-/-! ## A240103.P9351377916961607644
-
-`A019345(n+1)%A205581(A267167(n))`
--/
-
-namespace A240103.P9351377916961607644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A019345 (n + 1)) (A205581 (A267167 n).toNat)
-
-end
-
-end A240103.P9351377916961607644
 
 /-!
 # A240107: Numbers with primitive root -20.

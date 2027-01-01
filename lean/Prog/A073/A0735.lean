@@ -10581,21 +10581,6 @@ end
 
 end A073585.P6705576359925884059
 
-/-! ## A073585.P1071689592993664362
-
-`A157507(n+8)%A180408(A009766(n))`
--/
-
-namespace A073585.P1071689592993664362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A157507 (n + 8)) (A180408 (A009766 n).toNat)
-
-end
-
-end A073585.P1071689592993664362
-
 /-!
 # A073587: a(n) = a(n-1)*2^n + 1 where a(0)=1.
 

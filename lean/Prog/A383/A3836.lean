@@ -41,7 +41,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C009
+import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -88,6 +88,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -4610,29 +4611,6 @@ def P1413774718032191880.Spec : Prop :=
 
 end A383679
 
-/-! ## A383679.P15219955960993531342
-
-`A252463(A383680(n+1)%A001248(n+1))`
--/
-
-namespace A383679.P15219955960993531342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252463 (Int.tmod (A383680 (n + 1)) (A001248 (n + 1))).toNat
-
-end
-
-end A383679.P15219955960993531342
-
-namespace A383679
-
-/-- `A252463(A383680(n+1)%A001248(n+1))` -/
-def P15219955960993531342.Spec : Prop :=
-  ∀ n, P15219955960993531342.a n = A383679 (n + 1)
-
-end A383679
-
 /-! ## A383679.P4544468387371335298
 
 `∩[A049386(n), A175584(n+1)]`
@@ -5907,21 +5885,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A383695.P5289794545149411161
-
-/-! ## A383695.P4516411813208032326
-
-`A383696(n+1)%A383696(ceil(2^n*(3+sqrt(5))/2))`
--/
-
-namespace A383695.P4516411813208032326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383696 (n + 1)) (A383696 ⌈(2 ^ n : ℝ) * (3 + Real.sqrt (5 : ℝ)) / 2⌉.toNat)
-
-end
-
-end A383695.P4516411813208032326
 
 /-! ## A383695.P16313252690711086374
 

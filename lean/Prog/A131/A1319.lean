@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1076,46 +1077,10 @@ end
 end A131904.P11795724660579868488
 
 /-!
-# A131905: Integers x such that sigma_2(k)=sigma_2(x) for some 0<k<x, where A001157=sigma_2 is the sum of squares of divisors.
-
-The programs for A131905, there is no canonical definition to state claims against.
--/
-
-/-! ## A131905.P17483162934937718934
-
-`A110927(A140595(n)%A353103(n+2))`
--/
-
-namespace A131905.P17483162934937718934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110927 (Int.tmod (A140595 n) (A353103 (n + 2))).toNat
-
-end
-
-end A131905.P17483162934937718934
-
-/-!
 # A131906: Smallest positive integer k with the same sum of squares of divisors as the n-th integer for which such a k exists.
 
 The programs for A131906, there is no canonical definition to state claims against.
 -/
-
-/-! ## A131906.P10709598338301977417
-
-`A110926(A140595(n)%A353103(n+2))`
--/
-
-namespace A131906.P10709598338301977417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110926 (Int.tmod (A140595 n) (A353103 (n + 2))).toNat
-
-end
-
-end A131906.P10709598338301977417
 
 /-! ## A131906.P9635018555424687545
 
@@ -3919,6 +3884,10 @@ namespace A131924
 def P2777615787638952719.Spec : Prop :=
   ∀ n, P2777615787638952719.a n = A131924 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2777615787638952719.correct : P2777615787638952719.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A131924] [A131924.P2777615787638952719.a, A131924.P7510618184630256618.a] []
+
 end A131924
 
 /-! ## A131924.P2330345632341785247
@@ -5510,35 +5479,6 @@ end
 
 end A131937.P8095292711822336916
 
-/-! ## A131937.P4535943504787619139
-
-`∑[comp[∑[comp[n^(n%7)]]]]%(7*n²+10)`
--/
-
-namespace A131937.P4535943504787619139
-noncomputable section
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ (n % 7)
-
-open Classical in
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f4 j ≠ x) n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (7 * n ^ 2 + 10)
-
-end
-
-end A131937.P4535943504787619139
-
 /-! ## A131937.P5504426589998297203
 
 `∑[A204164(3*(n+1))]+∑[n]`
@@ -5677,78 +5617,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
 end
 
 end A131938.P7705119370567118139
-
-/-! ## A131938.P11950409921213492246
-
-`∑[ceil(sqrt((n+1)*tan(1))+n)]%(7*n²+10)`
--/
-
-namespace A131938.P11950409921213492246
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt ((n + 1 : ℝ) * Real.tan (1 : ℝ)) + (n : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (7 * n ^ 2 + 10 : ℤ)
-
-end
-
-end A131938.P11950409921213492246
-
-/-! ## A131938.P11147610336586955124
-
-`∑[ceil(sqrt((n+1)*cosh(1))+n)]%(7*n²+10)`
--/
-
-namespace A131938.P11147610336586955124
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt ((n + 1 : ℝ) * Real.cosh (1 : ℝ)) + (n : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (7 * n ^ 2 + 10 : ℤ)
-
-end
-
-end A131938.P11147610336586955124
-
-/-! ## A131938.P17125039686880611168
-
-`∑[ceil(sqrt((n+1)/cot(1))+n)]%(7*n²+10)`
--/
-
-namespace A131938.P17125039686880611168
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt ((n + 1 : ℝ) / Real.cot (1 : ℝ)) + (n : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (7 * n ^ 2 + 10 : ℤ)
-
-end
-
-end A131938.P17125039686880611168
-
-/-! ## A131938.P1323129486655752947
-
-`∑[round((n+1)^cos(1)+n+1)]%(7*n²+10)`
--/
-
-namespace A131938.P1323129486655752947
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n + 1 : ℝ) ^ (Real.cos (1 : ℝ)) + (n + 1 : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (7 * n ^ 2 + 10 : ℤ)
-
-end
-
-end A131938.P1323129486655752947
 
 /-!
 # A131939: Least k such that the difference between consecutive 3-almost primes A014612(k) equals n, or 0 if no such k exists.
@@ -9234,21 +9102,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A131952.P14287307797773595970
-
-/-! ## A131952.P6838322872197057954
-
-`A019320(A143584(n+1)%A344515(n+1))`
--/
-
-namespace A131952.P6838322872197057954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019320 (Int.tmod (A143584 (n + 1)) (A344515 (n + 1))).toNat
-
-end
-
-end A131952.P6838322872197057954
 
 /-!
 # A131953: A130321 + A059268 - A000012(signed).

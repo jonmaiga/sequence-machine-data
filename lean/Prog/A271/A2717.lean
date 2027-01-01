@@ -107,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -5664,6 +5665,10 @@ namespace A271771
 def P14749359088797652374.Spec : Prop :=
   ∀ n, P14749359088797652374.a n = A271771 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14749359088797652374.correct : P14749359088797652374.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271771] [A271771.P14749359088797652374.a, A271771.P1012351759369634342.a] []
+
 end A271771
 
 /-! ## A271771.P8152339682744025081
@@ -6013,36 +6018,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271772.P275938272638572760
-
-/-! ## A271772.P9797162403211882926
-
-`A271885(n%A056109(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271772.P9797162403211882926
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271885 (Int.tmod (n : ℤ) (A056109 n)).toNat + a (n - 1)
-
-end
-
-end A271772.P9797162403211882926
-
-/-! ## A271772.P897905475164857022
-
-`a(n-1)+A271885(n)%A006221(n+1)` with `a(0)=1`
--/
-
-namespace A271772.P897905475164857022
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271885 n) (A006221 (n + 1))
-
-end
-
-end A271772.P897905475164857022
 
 /-! ## A271772.P13758483206602814051
 

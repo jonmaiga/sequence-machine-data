@@ -6689,21 +6689,6 @@ end
 
 end A335879.P18310693701558971140
 
-/-! ## A335879.P12175177729873435827
-
-`A243071(A332213(A335882(n+1)%A144482(n+1)))`
--/
-
-namespace A335879.P12175177729873435827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243071 (A332213 (Int.tmod (A335882 (n + 1)) (A144482 (n + 1))).toNat).toNat
-
-end
-
-end A335879.P12175177729873435827
-
 /-!
 # A335880: Lexicographically earliest infinite sequence such that a(i) = a(j) => A329697(i) = A329697(j) and A331410(i) = A331410(j) for all i, j >= 1.
 

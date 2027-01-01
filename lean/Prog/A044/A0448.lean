@@ -1264,21 +1264,6 @@ end
 
 end A044816.P4314054205749098484
 
-/-! ## A044816.P15653087370377476862
-
-`A297133(n+1)%A002762(n)`
--/
-
-namespace A044816.P15653087370377476862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297133 (n + 1)) (A002762 n)
-
-end
-
-end A044816.P15653087370377476862
-
 /-! ## A044816.P12806916063338821178
 
 `and(A297133(n+1), A359082(n+1))`
@@ -1360,41 +1345,11 @@ end
 
 end A044817.P2589226813548316400
 
-/-! ## A044817.P14477375299214915781
-
-`A297136(n+1)%A002762(n)`
--/
-
-namespace A044817.P14477375299214915781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297136 (n + 1)) (A002762 n)
-
-end
-
-end A044817.P14477375299214915781
-
 /-!
 # A044818: Positive integers having distinct base-7 run lengths.
 
 The programs for A044818, there is no canonical definition to state claims against.
 -/
-
-/-! ## A044818.P5264940642927312840
-
-`A297139(n+1)%A002189(n)`
--/
-
-namespace A044818.P5264940642927312840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297139 (n + 1)) (A002189 n)
-
-end
-
-end A044818.P5264940642927312840
 
 /-! ## A044818.P4137327360968368941
 
@@ -1521,21 +1476,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044819.P11091253152740056064
-
-/-! ## A044819.P3624706527625348641
-
-`A297142(n+1)%A063048(A109368(n))`
--/
-
-namespace A044819.P3624706527625348641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297142 (n + 1)) (A063048 (A109368 n).toNat)
-
-end
-
-end A044819.P3624706527625348641
 
 /-! ## A044819.P13784724131697318253
 
@@ -1813,21 +1753,6 @@ end
 
 end A044820.P16099273449889974103
 
-/-! ## A044820.P2711750900847056957
-
-`A297145(n+1)%A002189(n)`
--/
-
-namespace A044820.P2711750900847056957
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297145 (n + 1)) (A002189 n)
-
-end
-
-end A044820.P2711750900847056957
-
 /-! ## A044820.P7575402444803416325
 
 `lcm(A123271(n+2), A297145(n+1))`
@@ -1869,51 +1794,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A044821.P1855397595866966042
-
-/-! ## A044821.P17032151006859291320
-
-`A297148(n+1)%A007484(n)`
--/
-
-namespace A044821.P17032151006859291320
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297148 (n + 1)) (A007484 n)
-
-end
-
-end A044821.P17032151006859291320
-
-/-! ## A044821.P9948258299974477534
-
-`A297148(n+1)%A002317(n)`
--/
-
-namespace A044821.P9948258299974477534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297148 (n + 1)) (A002317 n)
-
-end
-
-end A044821.P9948258299974477534
-
-/-! ## A044821.P3042213871530004345
-
-`A297148(n+1)%A000980(n)`
--/
-
-namespace A044821.P3042213871530004345
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297148 (n + 1)) (A000980 n)
-
-end
-
-end A044821.P3042213871530004345
 
 /-! ## A044821.P6752807300291791160
 
@@ -2603,21 +2483,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A044826.P18188696196080923979
-
-/-! ## A044826.P117108303358446969
-
-`A044964(A070915(n+1)%A233552(n+1))`
--/
-
-namespace A044826.P117108303358446969
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A044964 (Int.tmod (A070915 (n + 1)) (A233552 (n + 1))).toNat
-
-end
-
-end A044826.P117108303358446969
 
 /-! ## A044826.P8394946066078735494
 
@@ -4581,21 +4446,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A044852.P6474626785746112616
-
-/-! ## A044852.P5773844369824027263
-
-`A141259(A365886(n+1)%A162694(n+1))`
--/
-
-namespace A044852.P5773844369824027263
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141259 (Int.tmod (A365886 (n + 1)) (A162694 (n + 1))).toNat
-
-end
-
-end A044852.P5773844369824027263
 
 /-!
 # A044853: Positive integers having no fewer base-12 runs of even length than odd.

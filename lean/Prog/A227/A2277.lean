@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5366,21 +5367,6 @@ end
 
 end A227745.P6673312600599008981
 
-/-! ## A227745.P11051348349296076679
-
-`A056926(A227744(n+1)%A244869(n))`
--/
-
-namespace A227745.P11051348349296076679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056926 (Int.tmod (A227744 (n + 1)) (A244869 n)).toNat
-
-end
-
-end A227745.P11051348349296076679
-
 /-!
 # A227746: Number of n X n 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (n+1) binary array having determinant equal to one.
 
@@ -8903,6 +8889,10 @@ namespace A227776
 def P2251607974593436392.Spec : Prop :=
   ∀ n, (P2251607974593436392.a n : ℤ) = A227776 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2251607974593436392.correct : P2251607974593436392.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A227776] [A227776.P2251607974593436392.a, A227776.P10684709739672148907.a] []
+
 end A227776
 
 /-! ## A227776.P16341643156257291853
@@ -8925,6 +8915,10 @@ namespace A227776
 /-- `xor(1, 6*n²)` -/
 def P16341643156257291853.Spec : Prop :=
   ∀ n, (P16341643156257291853.a n : ℤ) = A227776 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16341643156257291853.correct : P16341643156257291853.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A227776] [A227776.P16341643156257291853.a, A227776.P10684709739672148907.a] []
 
 end A227776
 

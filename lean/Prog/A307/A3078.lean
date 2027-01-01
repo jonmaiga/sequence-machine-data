@@ -814,29 +814,6 @@ def P8148844768732357601.Spec : Prop :=
 
 end A307811
 
-/-! ## A307811.P13213327744106255963
-
-`A104454(n)^(2%A045661(n+1))`
--/
-
-namespace A307811.P13213327744106255963
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A104454 n : ℚ) ^ (Int.tmod 2 (A045661 (n + 1)) : ℤ)
-
-end
-
-end A307811.P13213327744106255963
-
-namespace A307811
-
-/-- `A104454(n)^(2%A045661(n+1))` -/
-def P13213327744106255963.Spec : Prop :=
-  ∀ n, P13213327744106255963.a n = (A307811 n : ℚ)
-
-end A307811
-
 /-!
 # A307812: Triangular numbers t(n) with a zeroless decimal representation such that (product of decimal digits of t(n)) / n is an integer.
 

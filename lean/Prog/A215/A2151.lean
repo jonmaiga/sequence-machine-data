@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -93,7 +94,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -5038,21 +5038,6 @@ end
 
 end A215120.P11118055465302477086
 
-/-! ## A215120.P4018816505339087472
-
-`A006046(A182222(n)%A300550(n+3))`
--/
-
-namespace A215120.P4018816505339087472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006046 (Int.tmod (A182222 n) (A300550 (n + 3))).toNat
-
-end
-
-end A215120.P4018816505339087472
-
 /-! ## A215120.P745067568308098631
 
 `A167743(A216294(n))`
@@ -7368,29 +7353,6 @@ def P5543747301426335974.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P5543747301426335974.correct : P5543747301426335974.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A215143] [A215143.P5543747301426335974.f1, A215143.P5543747301426335974.a, A215143.P6465041324424134257.a] [A215008, A215008.P15413971604075836098.a]
-
-end A215143
-
-/-! ## A215143.P3436153762885980861
-
-`A215008(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A215143.P3436153762885980861
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A215008 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A215143.P3436153762885980861
-
-namespace A215143
-
-/-- `A215008(n%(n+1))+a(n-1)` -/
-def P3436153762885980861.Spec : Prop :=
-  ∀ n, P3436153762885980861.a n = A215143 n
 
 end A215143
 

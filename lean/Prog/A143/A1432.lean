@@ -106,7 +106,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -4663,7 +4662,7 @@ end A143217
 /-!
 # A143218: Triangle read by rows, A127775 * A000012 * A127775; 1<=k<=n.
 
-The programs for A143218, the canonical program `A143218.P4477130466891666479` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143218 has offset 1).
+The programs for A143218, the canonical program `A143218.P4477130466891666479` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143218 has offset 1).
 
 The definition of A143218 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4672,7 +4671,7 @@ The definition of A143218 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(2*(row(n)+1)-1)*(2*(col(n)+1)-1)`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A143218
@@ -5180,7 +5179,7 @@ end A143218
 /-!
 # A143219: Triangle read by rows, A127648 * A000012 * A127773, 1 <= k <= n.
 
-The programs for A143219, the canonical program `A143219.P277378728002589156` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143219 has offset 1).
+The programs for A143219, the canonical program `A143219.P277378728002589156` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143219 has offset 1).
 
 The definition of A143219 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5189,7 +5188,7 @@ The definition of A143219 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(row(n)+1)*C(col(n)+2, 2)`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A143219
@@ -11016,7 +11015,7 @@ end A143253.P16236138038900046737
 /-!
 # A143254: Triangle read by rows, T(n,k) = (4n-3)*(4k-3); 1<=k<=n.
 
-The programs for A143254, the canonical program `A143254.P2396680240871345187` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143254 has offset 1).
+The programs for A143254, the canonical program `A143254.P2396680240871345187` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143254 has offset 1).
 
 The definition of A143254 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*(row(n)+1)-3)*(4*(col(n)+1)-3)` (program `A143254.P2396680240871345187`, by `A143254.P2396680240871345187.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -11025,7 +11024,7 @@ The definition of A143254 is `verified`: the Lean definition is proven equivalen
 
 `(4*(row(n)+1)-3)*(4*(col(n)+1)-3)`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A143254
@@ -14182,26 +14181,26 @@ def P3709837314593909062.Spec : Prop :=
 
 end A143268
 
-/-! ## A143268.P12823490411118063283
+/-! ## A143268.P8241231685030308334
 
-`A000010(C(n+1, n))%(n+2)*C(n+2, 2)`
+`A000010(C(n+1, n))*C(n+2, 2)`
 -/
 
-namespace A143268.P12823490411118063283
+namespace A143268.P8241231685030308334
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000010 (Nat.choose (n + 1) n)) (n + 2 : ℤ) * (Nat.choose (n + 2) 2 : ℤ)
+  A000010 (Nat.choose (n + 1) n) * (Nat.choose (n + 2) 2 : ℤ)
 
 end
 
-end A143268.P12823490411118063283
+end A143268.P8241231685030308334
 
 namespace A143268
 
-/-- `A000010(C(n+1, n))%(n+2)*C(n+2, 2)` -/
-def P12823490411118063283.Spec : Prop :=
-  ∀ n, P12823490411118063283.a n = A143268 (n + 1)
+/-- `A000010(C(n+1, n))*C(n+2, 2)` -/
+def P8241231685030308334.Spec : Prop :=
+  ∀ n, P8241231685030308334.a n = A143268 (n + 1)
 
 end A143268
 
@@ -15250,7 +15249,7 @@ end A143270
 /-!
 # A143271: Triangle read by rows: A130209 * A000012 * A127648.
 
-The programs for A143271, the canonical program `A143271.P7454982716110152083` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143271 has offset 1).
+The programs for A143271, the canonical program `A143271.P7454982716110152083` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143271 has offset 1).
 
 The definition of A143271 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15259,7 +15258,7 @@ The definition of A143271 is `conjectured`: the Lean definition is a formula tha
 
 `(col(n)+1)*∏{e}[row(n)+1, #+1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A143271
@@ -19209,42 +19208,6 @@ def P1671461303409580281.Spec : Prop :=
   ∀ n, P1671461303409580281.a n = A143290 n
 
 end A143290
-
-/-!
-# A143291: Triangle T(n,k), n>=2, 0<=k<=n-2, read by rows: numbers of binary words of length n containing at least one subword 10^{k}1 and no subwords 10^{i}1 with i<k.
-
-The programs for A143291, there is no canonical definition to state claims against.
--/
-
-/-! ## A143291.P17035733714786471660
-
-`A093717(A134546(n+1)%A093793(n+1))`
--/
-
-namespace A143291.P17035733714786471660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093717 (Int.tmod (A134546 (n + 1)) (A093793 (n + 1))).toNat
-
-end
-
-end A143291.P17035733714786471660
-
-/-! ## A143291.P13863351810429731042
-
-`A093717(A134546(n+1))%A171280(n+1)`
--/
-
-namespace A143291.P13863351810429731042
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A093717 (A134546 (n + 1)).toNat) (A171280 (n + 1))
-
-end
-
-end A143291.P13863351810429731042
 
 /-!
 # A143292: Gray code of prime(n) (decimal representation).

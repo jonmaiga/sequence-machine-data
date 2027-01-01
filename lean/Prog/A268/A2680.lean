@@ -20,6 +20,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -92,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -4029,6 +4031,10 @@ namespace A268044
 def P10564167243216905463.Spec : Prop :=
   ∀ n, (P10564167243216905463.a n : ℤ) = A268044 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10564167243216905463.correct : P10564167243216905463.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A268044] [A268044.P10564167243216905463.a, A268044.P220033184078637914.a] []
+
 end A268044
 
 /-! ## A268044.P17372006448295177828
@@ -7706,21 +7712,6 @@ end A268091.P16993917751154024117
 
 The programs for A268092, there is no canonical definition to state claims against.
 -/
-
-/-! ## A268092.P6879742772525611635
-
-`ceil(A268026(n+1)%A000203(A268019(n+1))/3)`
--/
-
-namespace A268092.P6879742772525611635
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A268026 (n + 1)) (A000203 (A268019 (n + 1)).toNat) : ℚ) / 3⌉
-
-end
-
-end A268092.P6879742772525611635
 
 /-! ## A268092.P16075696468046953644
 

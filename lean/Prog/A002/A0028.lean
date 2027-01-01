@@ -5067,29 +5067,6 @@ def P16701381763930357002.Spec : Prop :=
 
 end A002821
 
-/-! ## A002821.P1860030413975813736
-
-`round(sqrt(n^3))%(n+1)²`
--/
-
-namespace A002821.P1860030413975813736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (n ^ 3 : ℝ))) ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A002821.P1860030413975813736
-
-namespace A002821
-
-/-- `round(sqrt(n^3))%(n+1)²` -/
-def P1860030413975813736.Spec : Prop :=
-  ∀ n, P1860030413975813736.a n = A002821 n
-
-end A002821
-
 /-! ## A002821.P3692209125292647294
 
 `-xor(round(sqrt(n^3))-1, -1)`
@@ -5110,29 +5087,6 @@ namespace A002821
 /-- `-xor(round(sqrt(n^3))-1, -1)` -/
 def P3692209125292647294.Spec : Prop :=
   ∀ n, P3692209125292647294.a n = A002821 n
-
-end A002821
-
-/-! ## A002821.P10447595665822321391
-
-`floor(sqrt(floor(sqrt(n%4+n^3))+n^3))`
--/
-
-namespace A002821.P10447595665822321391
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt (Nat.sqrt (n % 4 + n ^ 3) + n ^ 3)
-
-end
-
-end A002821.P10447595665822321391
-
-namespace A002821
-
-/-- `floor(sqrt(floor(sqrt(n%4+n^3))+n^3))` -/
-def P10447595665822321391.Spec : Prop :=
-  ∀ n, (P10447595665822321391.a n : ℤ) = A002821 n
 
 end A002821
 
@@ -7435,36 +7389,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A002850.P5493783078110514606
-
-/-! ## A002850.P9170193335435330467
-
-`A342515(A068309(n+1)%A105746(3*(n+1)))`
--/
-
-namespace A002850.P9170193335435330467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342515 (Int.tmod (A068309 (n + 1)) (A105746 (3 * (n + 1)))).toNat
-
-end
-
-end A002850.P9170193335435330467
-
-/-! ## A002850.P14045315882863969572
-
-`A342515(A068309(n+1)%A181383(2*n))`
--/
-
-namespace A002850.P14045315882863969572
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342515 (Int.tmod (A068309 (n + 1)) (A181383 (2 * n))).toNat
-
-end
-
-end A002850.P14045315882863969572
 
 /-! ## A002850.P10071675770062103603
 

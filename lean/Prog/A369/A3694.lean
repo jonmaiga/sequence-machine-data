@@ -23,7 +23,6 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
@@ -106,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4763,27 +4763,6 @@ def P11204322186567730822.Spec : Prop :=
 end A369446
 
 /-!
-# A369447: Lexicographically earliest infinite sequence such that a(i) = a(j) => A001065(i) = A001065(j) and A342671(i) = A342671(j), for all i, j >= 1.
-
-The programs for A369447, there is no canonical definition to state claims against.
--/
-
-/-! ## A369447.P12371588395686713321
-
-`(A378605(n+1)+A157928(n))%A293893(n+1)`
--/
-
-namespace A369447.P12371588395686713321
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A378605 (n + 1) + A157928 n) (A293893 (n + 1))
-
-end
-
-end A369447.P12371588395686713321
-
-/-!
 # A369449: a(n) = A003415(gcd(A003415(n), A276086(n))), where A003415 is the arithmetic derivative and A276086 is the primorial base exp-function.
 
 The programs for A369449, the canonical program `A369449.P8045217014488078156` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A369449 has offset 0).
@@ -5093,27 +5072,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369451.P8503048830019153907
-
-/-! ## A369451.P903707157837491224
-
-`∑[A369055(A016789(n))%∑{d}[n+1, #]]`
--/
-
-namespace A369451.P903707157837491224
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369055 (A016789 n).toNat) ((∑ d ∈ Nat.divisors (f2 n), d : ℕ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A369451.P903707157837491224
 
 /-! ## A369451.P5727314281583028736
 
@@ -5489,21 +5447,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369454.P16303090153240636013
-
-/-! ## A369454.P8613742867718500781
-
-`A008683(A092089(n+1)%A048543(n+1))`
--/
-
-namespace A369454.P8613742867718500781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008683 (Int.tmod (A092089 (n + 1)) (A048543 (n + 1))).toNat
-
-end
-
-end A369454.P8613742867718500781
 
 /-!
 # A369455: Dirichlet convolution of A083345 with A055615 (Dirichlet inverse of n), where A083345(n) = (n'/gcd(n,n')) and n' is the arithmetic derivative of n.
@@ -6752,21 +6695,6 @@ end
 
 end A369466.P4096492516767789375
 
-/-! ## A369466.P17520346412481157337
-
-`A101296(A250470(n+1)%A075935(n))`
--/
-
-namespace A369466.P17520346412481157337
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101296 (Int.tmod (A250470 (n + 1)) (A075935 n)).toNat
-
-end
-
-end A369466.P17520346412481157337
-
 /-! ## A369466.P15301038486568168868
 
 `A242363(A113175(n+1))`
@@ -6787,36 +6715,6 @@ end A369466.P15301038486568168868
 
 The programs for A369467, there is no canonical definition to state claims against.
 -/
-
-/-! ## A369467.P13922984421924552198
-
-`A353853((floor(n/(xor(n, n+1)+1))+1)%A330217(3*n+5))`
--/
-
-namespace A369467.P13922984421924552198
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353853 (Int.tmod (⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋ + 1) (A330217 (3 * n + 5))).toNat
-
-end
-
-end A369467.P13922984421924552198
-
-/-! ## A369467.P8813501493905922457
-
-`A284318((((n+1)/2^val(n+1, 2)+1)/2)%A271269(2*(n+2)))`
--/
-
-namespace A369467.P8813501493905922457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284318 (Int.tmod (SequenceMachineLib.roundAway (((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ) + 1) / 2)) (A271269 (2 * (n + 2)))).toNat
-
-end
-
-end A369467.P8813501493905922457
 
 /-! ## A369467.P9759326855875202036
 
@@ -8096,6 +7994,10 @@ namespace A369491
 def P7110005462010212617.Spec : Prop :=
   ∀ n, (P7110005462010212617.a n : ℤ) = A369491 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7110005462010212617.correct : P7110005462010212617.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A369491] [A369491.P7110005462010212617.a, A369491.P5983696684221611342.a] []
+
 end A369491
 
 /-! ## A369491.P11887938139784842114
@@ -8118,6 +8020,10 @@ namespace A369491
 /-- `2*xor(1, a(n-1))` -/
 def P11887938139784842114.Spec : Prop :=
   ∀ n, (P11887938139784842114.a n : ℤ) = A369491 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11887938139784842114.correct : P11887938139784842114.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A369491] [A369491.P11887938139784842114.a, A369491.P5983696684221611342.a] []
 
 end A369491
 

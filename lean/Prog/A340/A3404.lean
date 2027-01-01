@@ -19,7 +19,6 @@ import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C027
@@ -31,6 +30,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C046
@@ -1040,56 +1040,11 @@ end
 
 end A340425.P3106945106896300155
 
-/-! ## A340425.P17954746258406677860
-
-`A137688(n)²*A149324(A008288(n)%A121076(n))`
--/
-
-namespace A340425.P17954746258406677860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137688 n ^ 2 * A149324 (Int.tmod (A008288 n) (A121076 n)).toNat
-
-end
-
-end A340425.P17954746258406677860
-
-/-! ## A340425.P4634562828697246192
-
-`A137688(n)²*A149324(A086620(n)%A121076(n))`
--/
-
-namespace A340425.P4634562828697246192
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137688 n ^ 2 * A149324 (Int.tmod (A086620 n) (A121076 n)).toNat
-
-end
-
-end A340425.P4634562828697246192
-
 /-!
 # A340426: Triangle read by rows: T(n,k) = A000203(n-k+1)*A002865(k-1), 1 <= k <= n.
 
 The programs for A340426, there is no canonical definition to state claims against.
 -/
-
-/-! ## A340426.P13001695819419662413
-
-`A340583((A114327(n)+1+n)%A145283(n+1))`
--/
-
-namespace A340426.P13001695819419662413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340583 (Int.tmod (A114327 n + 1 + (n : ℤ)) (A145283 (n + 1))).toNat
-
-end
-
-end A340426.P13001695819419662413
 
 /-! ## A340426.P5251070407799447470
 
@@ -1165,21 +1120,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340426.P15852815671447871299
-
-/-! ## A340426.P16260211605381890014
-
-`A340583(A038722(n+1))%A007088(A276086(n+1))`
--/
-
-namespace A340426.P16260211605381890014
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A340583 (A038722 (n + 1)).toNat) (A007088 (A276086 (n + 1)).toNat)
-
-end
-
-end A340426.P16260211605381890014
 
 /-! ## A340426.P369617224944269222
 

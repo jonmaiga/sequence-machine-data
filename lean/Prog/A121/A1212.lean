@@ -102,6 +102,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -217,6 +219,10 @@ namespace A121200
 /-- `-xor(A155634(n)+2*n, -1)` -/
 def P3022594154926547049.Spec : Prop :=
   ∀ n, P3022594154926547049.a n = A121200 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3022594154926547049.correct : P3022594154926547049.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A121200] [A121200.P3022594154926547049.a, A121200.P3738993836091328120.a] [A155634, A155634.P18372646461217167884.a]
 
 end A121200
 
@@ -2012,6 +2018,10 @@ namespace A121213
 /-- `xor(1, A155640(n))` -/
 def P17118370950001742862.Spec : Prop :=
   ∀ n, P17118370950001742862.a n = A121213 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P17118370950001742862.correct : P17118370950001742862.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A121213] [A121213.P17118370950001742862.a, A121213.P12174951734277892704.a] [A155640, A155640.P12133634133554210082.a]
 
 end A121213
 
@@ -4098,21 +4108,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A121239.P18056341128366302993
-
-/-! ## A121239.P15937820179889015437
-
-`9-A001355(n+2+n)%17`
--/
-
-namespace A121239.P15937820179889015437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 - Int.tmod (A001355 (n + 2 + n)) 17
-
-end
-
-end A121239.P15937820179889015437
 
 /-! ## A121239.P15788899417670167892
 
@@ -7241,6 +7236,10 @@ namespace A121257
 def P15980597509069915469.Spec : Prop :=
   ∀ n, P15980597509069915469.a n = A121257 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15980597509069915469.correct : P15980597509069915469.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A121257] [A121257.P15980597509069915469.a, A121257.P17841054764828038356.a] [A001870, A001870.P8517268419378659254.a, A167423, A167423.P3071881897442646682.a]
+
 end A121257
 
 /-! ## A121257.P16976419980644333801
@@ -8125,36 +8124,6 @@ end A121265.P6520649798444399211
 
 The programs for A121266, there is no canonical definition to state claims against.
 -/
-
-/-! ## A121266.P13525825084308074339
-
-`A309559(n)%A126727(n+1)+9`
--/
-
-namespace A121266.P13525825084308074339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A309559 n) (A126727 (n + 1)) + 9
-
-end
-
-end A121266.P13525825084308074339
-
-/-! ## A121266.P838997634423778560
-
-`A020723(A309559(n)%A126727(n+1))`
--/
-
-namespace A121266.P838997634423778560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020723 (Int.tmod (A309559 n) (A126727 (n + 1))).toNat
-
-end
-
-end A121266.P838997634423778560
 
 /-! ## A121266.P10864127768047933242
 
@@ -10117,7 +10086,7 @@ end A121291.P13541426746984836217
 /-!
 # A121292: a(n) = Bell(3*n+1).
 
-The programs for A121292, the canonical program `A121292.P11684611243156005255` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121292 has offset 0).
+The programs for A121292, the canonical program `A121292.P11684611243156005255` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121292 has offset 0).
 
 The definition of A121292 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(3*n+1)` (program `A121292.P11684611243156005255`, by `A121292.P11684611243156005255.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10126,7 +10095,7 @@ The definition of A121292 is `verified`: the Lean definition is proven equivalen
 
 `A000110(3*n+1)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121292
@@ -10242,7 +10211,7 @@ end A121292
 /-!
 # A121293: a(n) = Bell(3*n+2).
 
-The programs for A121293, the canonical program `A121293.P4324738036396896625` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121293 has offset 0).
+The programs for A121293, the canonical program `A121293.P4324738036396896625` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121293 has offset 0).
 
 The definition of A121293 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(3*n+2)` (program `A121293.P4324738036396896625`, by `A121293.P4324738036396896625.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10251,7 +10220,7 @@ The definition of A121293 is `verified`: the Lean definition is proven equivalen
 
 `A000110(3*n+2)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121293

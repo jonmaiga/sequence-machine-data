@@ -74,6 +74,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -3036,24 +3037,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379957.P7219011288521826443
-
-/-! ## A379957.P2597420451913681292
-
-`Δ[A322912(n)%A131277(n+4)]`
--/
-
-namespace A379957.P2597420451913681292
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322912 n) (A131277 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A379957.P2597420451913681292
 
 /-! ## A379957.P6020117525920672701
 
@@ -6199,24 +6182,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A379979.P10617249109521137328
-
-/-! ## A379979.P8603835303091896313
-
-`∑[A355813(n+1)%A195933(n+1)]`
--/
-
-namespace A379979.P8603835303091896313
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A355813 (n + 1)) (A195933 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A379979.P8603835303091896313
 
 /-! ## A379979.P881623931148767422
 

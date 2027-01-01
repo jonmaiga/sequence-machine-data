@@ -111,6 +111,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4064,6 +4065,10 @@ namespace A027620
 def P14824051119037334778.Spec : Prop :=
   ∀ n, P14824051119037334778.a n = (A027620 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14824051119037334778.correct : P14824051119037334778.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A027620] [A027620.P14824051119037334778.a, A027620.P6451220114165535432.a] []
+
 end A027620
 
 /-! ## A027620.P10072034818341662730
@@ -6030,21 +6035,6 @@ end
 
 end A027634.P16066932407708448742
 
-/-! ## A027634.P2427077606966793021
-
-`A352095(n)+A029331(A005843(n))%A062965(n+1)`
--/
-
-namespace A027634.P2427077606966793021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352095 n + Int.tmod (A029331 (A005843 n).toNat) (A062965 (n + 1))
-
-end
-
-end A027634.P2427077606966793021
-
 /-!
 # A027635: Expansion of (1-x^8)*(1+x^5)/(1-x^2)^5.
 
@@ -7341,21 +7331,6 @@ end A027644.P3738705389815213287
 The programs for A027646, there is no canonical definition to state claims against.
 -/
 
-/-! ## A027646.P5937418403285827408
-
-`A283922(n)/A007407(n+1)%A296527(n+3)`
--/
-
-namespace A027646.P5937418403285827408
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A283922 n : ℚ) / (Int.tmod (A007407 (n + 1)) (A296527 (n + 3)) : ℚ)
-
-end
-
-end A027646.P5937418403285827408
-
 /-! ## A027646.P16389416909650824651
 
 `A064549(A219247(n))`
@@ -7515,32 +7490,6 @@ theorem P14194102375356375439.correct : P14194102375356375439.Spec := by
 
 end A027649
 
-/-! ## A027649.P10474046330590345927
-
-`Δ[(3^n-2^n)%(3^n)]`
--/
-
-namespace A027649.P10474046330590345927
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((3 ^ n : ℤ) - (2 ^ n : ℤ)) (3 ^ n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A027649.P10474046330590345927
-
-namespace A027649
-
-/-- `Δ[(3^n-2^n)%(3^n)]` -/
-def P10474046330590345927.Spec : Prop :=
-  ∀ n, P10474046330590345927.a n = A027649 n
-
-end A027649
-
 /-! ## A027649.P11425171407151876507
 
 `Δ[-(xor(-2, 3^n)+2^n)]`
@@ -7564,6 +7513,10 @@ namespace A027649
 /-- `Δ[-(xor(-2, 3^n)+2^n)]` -/
 def P11425171407151876507.Spec : Prop :=
   ∀ n, P11425171407151876507.a n = A027649 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11425171407151876507.correct : P11425171407151876507.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A027649] [A027649.P11425171407151876507.f1, A027649.P11425171407151876507.a, A027649.P2434933350896167885.a] []
 
 end A027649
 
@@ -11303,29 +11256,6 @@ def P1379489649696345682.Spec : Prop :=
 theorem P1379489649696345682.correct : P1379489649696345682.Spec := by
   intro n
   simp only [A027662, Nat.add_sub_cancel]
-
-end A027662
-
-/-! ## A027662.P8904432564383658068
-
-`A033425(A033433(n+1)%A133191(n))`
--/
-
-namespace A027662.P8904432564383658068
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033425 (Int.tmod (A033433 (n + 1)) (A133191 n)).toNat
-
-end
-
-end A027662.P8904432564383658068
-
-namespace A027662
-
-/-- `A033425(A033433(n+1)%A133191(n))` -/
-def P8904432564383658068.Spec : Prop :=
-  ∀ n, P8904432564383658068.a n = A027662 (n + 1)
 
 end A027662
 
@@ -15662,6 +15592,10 @@ namespace A027694
 /-- `abs(9-n*xor(n, -1))` -/
 def P1695686172773982685.Spec : Prop :=
   ∀ n, P1695686172773982685.a n = A027694 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1695686172773982685.correct : P1695686172773982685.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A027694] [A027694.P1695686172773982685.a, A027694.P2269874103153134715.a] []
 
 end A027694
 

@@ -41,7 +41,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
@@ -5609,36 +5608,6 @@ end A106936.P14856941746097149219
 The programs for A106937, there is no canonical definition to state claims against.
 -/
 
-/-! ## A106937.P16379907192182912835
-
-`A106938(A336547(n+1)%A117824(2*(n+2)))`
--/
-
-namespace A106937.P16379907192182912835
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106938 (Int.tmod (A336547 (n + 1)) (A117824 (2 * (n + 2)))).toNat
-
-end
-
-end A106937.P16379907192182912835
-
-/-! ## A106937.P15030186085331473718
-
-`A106938(A318275(n+1)%A095531(n))`
--/
-
-namespace A106937.P15030186085331473718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106938 (Int.tmod (A318275 (n + 1)) (A095531 n)).toNat
-
-end
-
-end A106937.P15030186085331473718
-
 /-! ## A106937.P2041068717833642175
 
 `A106938(A141807(n+1)^A207539(n))`
@@ -8687,21 +8656,6 @@ end A106964.P14592756312435961441
 
 The programs for A106965, there is no canonical definition to state claims against.
 -/
-
-/-! ## A106965.P12010308329956464222
-
-`A106864(A181709(n+1)%A036688(n+1))`
--/
-
-namespace A106965.P12010308329956464222
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106864 (Int.tmod (A181709 (n + 1)) (A036688 (n + 1))).toNat
-
-end
-
-end A106965.P12010308329956464222
 
 /-! ## A106965.P4174182366886703656
 

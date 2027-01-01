@@ -74,7 +74,6 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -100,7 +99,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2774,21 +2772,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259846.P17054812245641017283
-
-/-! ## A259846.P6725957851700957247
-
-`A334097(n+1)+A334204(A137317(n+1))%A279624(n+1)`
--/
-
-namespace A259846.P6725957851700957247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334097 (n + 1) + Int.tmod (A334204 (A137317 (n + 1)).toNat) (A279624 (n + 1))
-
-end
-
-end A259846.P6725957851700957247
 
 /-!
 # A259847: Number of steps to get from n to 1 by process of replacing with the Carmichael function lambda if the result is odd, or dividing by 2 if even.

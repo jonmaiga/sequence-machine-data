@@ -75,6 +75,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -85,6 +86,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -2743,32 +2745,6 @@ theorem P9895920539812199807.correct : P9895920539812199807.Spec := by
 
 end A022523
 
-/-! ## A022523.P7400828551858131933
-
-`Δ[n^(7%(n+2)!)]`
--/
-
-namespace A022523.P7400828551858131933
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ (7 % Nat.factorial (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ)
-
-end
-
-end A022523.P7400828551858131933
-
-namespace A022523
-
-/-- `Δ[n^(7%(n+2)!)]` -/
-def P7400828551858131933.Spec : Prop :=
-  ∀ n, P7400828551858131933.a n = A022523 n
-
-end A022523
-
 /-!
 # A022524: Nexus numbers (n+1)^8 - n^8.
 
@@ -2819,6 +2795,10 @@ namespace A022524
 /-- `or(1, Δ[n²²²])` -/
 def P4789658965750800322.Spec : Prop :=
   ∀ n, P4789658965750800322.a n = A022524 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4789658965750800322.correct : P4789658965750800322.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A022524] [A022524.P4789658965750800322.f1, A022524.P4789658965750800322.a, A022524.P15595221110547193685.a] []
 
 end A022524
 
@@ -5306,6 +5286,10 @@ namespace A022532
 /-- `or(1, Δ[n²²²²])` -/
 def P16907975974000178560.Spec : Prop :=
   ∀ n, P16907975974000178560.a n = A022532 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16907975974000178560.correct : P16907975974000178560.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A022532] [A022532.P16907975974000178560.f1, A022532.P16907975974000178560.a, A022532.P9517477861749076244.a] []
 
 end A022532
 
@@ -8608,32 +8592,6 @@ namespace A022554
 /-- `∑[floor(sqrt(or(n, n)))]` -/
 def P6746673636347868640.Spec : Prop :=
   ∀ n, (P6746673636347868640.a n : ℤ) = A022554 n
-
-end A022554
-
-/-! ## A022554.P17602956408089899204
-
-`∑[floor(sqrt(n))%100]`
--/
-
-namespace A022554.P17602956408089899204
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt n % 100
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022554.P17602956408089899204
-
-namespace A022554
-
-/-- `∑[floor(sqrt(n))%100]` -/
-def P17602956408089899204.Spec : Prop :=
-  ∀ n, (P17602956408089899204.a n : ℤ) = A022554 n
 
 end A022554
 

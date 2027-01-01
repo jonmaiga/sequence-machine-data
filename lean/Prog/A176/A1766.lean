@@ -7753,21 +7753,6 @@ end
 
 end A176654.P13459611049546526071
 
-/-! ## A176654.P2041906081975344938
-
-`A335097(A175706(n+1))%A000712(n)+1`
--/
-
-namespace A176654.P2041906081975344938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335097 (A175706 (n + 1)).toNat) (A000712 n) + 1
-
-end
-
-end A176654.P2041906081975344938
-
 /-!
 # A176655: Numbers that are divisible by exactly 7 distinct primes.
 
@@ -9205,21 +9190,6 @@ end
 
 end A176667.P3643673934384868378
 
-/-! ## A176667.P16765866782905789297
-
-`A112358(A061579(n)%A001395(n))`
--/
-
-namespace A176667.P16765866782905789297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112358 (Int.tmod (A061579 n) (A001395 n)).toNat
-
-end
-
-end A176667.P16765866782905789297
-
 /-! ## A176667.P18160912201788708081
 
 `A112358(A061579(n))*A157928(A014150(n+1))`
@@ -10389,24 +10359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A176681.P15998803871776062819
-
-/-! ## A176681.P12575952805464400350
-
-`A008588(A154712(n+1)%∑[n+3])`
--/
-
-namespace A176681.P12575952805464400350
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008588 (Int.tmod (A154712 (n + 1)) ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)).toNat
-
-end
-
-end A176681.P12575952805464400350
 
 /-!
 # A176682: Numbers k such that k^2 +-7 are primes.
@@ -11987,39 +11939,6 @@ namespace A176693
 /-- `abs(∪[n*(n+1)-n, 2*n])` -/
 def P14138471451986586349.Spec : Prop :=
   ∀ n, (P14138471451986586349.a n : ℤ) = A176693 (n + 1)
-
-end A176693
-
-/-! ## A176693.P12554400643862238886
-
-`∪[∑[2*n+1], 2*n]%(2*n+1)`
--/
-
-namespace A176693.P12554400643862238886
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∨ ∃ j, f3 j = x) n % (2 * n + 1)
-
-end
-
-end A176693.P12554400643862238886
-
-namespace A176693
-
-/-- `∪[∑[2*n+1], 2*n]%(2*n+1)` -/
-def P12554400643862238886.Spec : Prop :=
-  ∀ n, (P12554400643862238886.a n : ℤ) = A176693 (n + 1)
 
 end A176693
 

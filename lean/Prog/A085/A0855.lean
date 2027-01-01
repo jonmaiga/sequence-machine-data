@@ -93,7 +93,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -101,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1909,29 +1909,6 @@ def P9256648714614616092.Spec : Prop :=
 
 end A085525
 
-/-! ## A085525.P14745172742284268560
-
-`((n%37)^(n+1))²`
--/
-
-namespace A085525.P14745172742284268560
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n % 37) ^ (n + 1)) ^ 2
-
-end
-
-end A085525.P14745172742284268560
-
-namespace A085525
-
-/-- `((n%37)^(n+1))²` -/
-def P14745172742284268560.Spec : Prop :=
-  ∀ n, (P14745172742284268560.a n : ℤ) = A085525 n
-
-end A085525
-
 /-! ## A085525.P6407153716561243758
 
 `(gcd(n, n)^(n+1))²`
@@ -2247,6 +2224,10 @@ namespace A085527
 def P6361734153449233700.Spec : Prop :=
   ∀ n, P6361734153449233700.a n = A085527 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6361734153449233700.correct : P6361734153449233700.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085527] [A085527.P6361734153449233700.a, A085527.P7137416442509202037.a] []
+
 end A085527
 
 /-! ## A085527.P11914164024403695379
@@ -2269,6 +2250,10 @@ namespace A085527
 /-- `abs((-xor(1, 2*n))^n)` -/
 def P11914164024403695379.Spec : Prop :=
   ∀ n, P11914164024403695379.a n = A085527 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11914164024403695379.correct : P11914164024403695379.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085527] [A085527.P11914164024403695379.a, A085527.P7137416442509202037.a] []
 
 end A085527
 
@@ -3067,6 +3052,10 @@ namespace A085532
 def P9477557209748661798.Spec : Prop :=
   ∀ n, P9477557209748661798.a n = A085532 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9477557209748661798.correct : P9477557209748661798.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085532] [A085532.P9477557209748661798.a, A085532.P1576629317241842509.a] []
+
 end A085532
 
 /-! ## A085532.P14777488610001069752
@@ -3184,6 +3173,10 @@ namespace A085532
 /-- `2*n*and(2*n, -2)^n` -/
 def P3765851598360097156.Spec : Prop :=
   ∀ n, P3765851598360097156.a n = A085532 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3765851598360097156.correct : P3765851598360097156.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085532] [A085532.P3765851598360097156.a, A085532.P1576629317241842509.a] []
 
 end A085532
 
@@ -4346,6 +4339,10 @@ namespace A085538
 def P15611997840205605500.Spec : Prop :=
   ∀ n, P15611997840205605500.a n = A085538 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15611997840205605500.correct : P15611997840205605500.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085538] [A085538.P15611997840205605500.a, A085538.P4728706090558992157.a] []
+
 end A085538
 
 /-! ## A085538.P7711844705615671204
@@ -5354,6 +5351,10 @@ namespace A085540
 def P13676105830886671032.Spec : Prop :=
   ∀ n, P13676105830886671032.a n = A085540 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13676105830886671032.correct : P13676105830886671032.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085540] [A085540.P13676105830886671032.a, A085540.P1594090999451982572.a] []
+
 end A085540
 
 /-! ## A085540.P16733132376738810518
@@ -5577,33 +5578,6 @@ namespace A085540
 /-- `record[(1-n)^4]-(n+1)^3` -/
 def P12643145841604190902.Spec : Prop :=
   ∀ n, P12643145841604190902.a n = A085540 n
-
-end A085540
-
-/-! ## A085540.P3260927718662934793
-
-`n%(n+1)/(n+1)^-3`
--/
-
-namespace A085540.P3260927718662934793
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n % (n + 1) : ℕ) : ℚ) / (n + 1 : ℚ) ^ (-3 : ℤ)
-
-end
-
-end A085540.P3260927718662934793
-
-namespace A085540
-
-/-- `n%(n+1)/(n+1)^-3` -/
-def P3260927718662934793.Spec : Prop :=
-  ∀ n, P3260927718662934793.a n = (A085540 n : ℚ)
-
-/-- Found by the tactic `unfold_simp`. -/
-theorem P3260927718662934793.correct : P3260927718662934793.Spec := by
-  sequence_tactic Tactics.unfold_simp [A085540] [A085540.P3260927718662934793.a, A085540.P1594090999451982572.a] []
 
 end A085540
 

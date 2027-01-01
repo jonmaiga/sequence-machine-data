@@ -90,6 +90,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_simp
@@ -1007,21 +1008,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279722.P7914915142471301045
-
-/-! ## A279722.P14963102310954028623
-
-`A282267(n)%A002907(n)`
--/
-
-namespace A279722.P14963102310954028623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282267 n) (A002907 n)
-
-end
-
-end A279722.P14963102310954028623
 
 /-!
 # A279723: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 193", based on the 5-celled von Neumann neighborhood.
@@ -3707,21 +3693,6 @@ end
 
 end A279758.P897727403482633391
 
-/-! ## A279758.P11390324370003322714
-
-`A000031(A064459(n)%A259964(n+1))`
--/
-
-namespace A279758.P11390324370003322714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000031 (Int.tmod (A064459 n) (A259964 (n + 1))).toNat
-
-end
-
-end A279758.P11390324370003322714
-
 /-! ## A279758.P15593031270781918626
 
 `fp[A134324(∑[2*n])]`
@@ -3765,28 +3736,6 @@ end
 
 end A279758.P16597101720623197322
 
-/-! ## A279758.P7009475341940102982
-
-`A096360(∑[char[12*n]]%A169633(n+4))`
--/
-
-namespace A279758.P7009475341940102982
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12 * n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096360 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A169633 (n + 4))).toNat
-
-end
-
-end A279758.P7009475341940102982
-
 /-!
 # A279759: Expansion of Product_{k>=1} 1/(1 - x^(k*(3*k-1)*(3*k-2)/2)).
 
@@ -3822,36 +3771,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279759.P13708279405111690599
-
-/-! ## A279759.P14766077436768518398
-
-`A179051(A004526(n)%A185341(n+1))`
--/
-
-namespace A279759.P14766077436768518398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179051 (Int.tmod (A004526 n) (A185341 (n + 1))).toNat
-
-end
-
-end A279759.P14766077436768518398
-
-/-! ## A279759.P8643329006066816956
-
-`A008621(A002266(n)%A218251(2*(n+1)))`
--/
-
-namespace A279759.P8643329006066816956
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008621 (Int.tmod (A002266 n) (A218251 (2 * (n + 1)))).toNat
-
-end
-
-end A279759.P8643329006066816956
 
 /-! ## A279759.P14681726393989908722
 
@@ -5044,6 +4963,10 @@ namespace A279767
 def P1551736283057331944.Spec : Prop :=
   ∀ n, P1551736283057331944.a n = A279767 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1551736283057331944.correct : P1551736283057331944.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A279767] [A279767.P1551736283057331944.a, A279767.P7172078549649584683.a] [A074997, A074997.P11484418625540137745.f1, A074997.P11484418625540137745.f2, A074997.P11484418625540137745.a, A067888, A067888.P402082068900506709.a, A280382, A280382.P9861939106869173717.f1, A280382.P9861939106869173717.f2, A280382.P9861939106869173717.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A062832, A062832.P107409337447898240.f1, A062832.P107409337447898240.f2, A062832.P107409337447898240.a, A000005, A000005.P16091521709108585461.a]
+
 end A279767
 
 /-! ## A279767.P17268195253942003332
@@ -5261,29 +5184,6 @@ namespace A279767
 /-- `eq[A046523(n+2), A046523(A054000(n+1)%(n+1)+1)]` -/
 def P15930454521226702007.Spec : Prop :=
   ∀ n, (P15930454521226702007.a n : ℤ) = A279767 (n + 1)
-
-end A279767
-
-/-! ## A279767.P15743197591735730124
-
-`A233583(A074997(n+1)%A017021(n))`
--/
-
-namespace A279767.P15743197591735730124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233583 (Int.tmod (A074997 (n + 1)) (A017021 n)).toNat
-
-end
-
-end A279767.P15743197591735730124
-
-namespace A279767
-
-/-- `A233583(A074997(n+1)%A017021(n))` -/
-def P15743197591735730124.Spec : Prop :=
-  ∀ n, P15743197591735730124.a n = A279767 (n + 1)
 
 end A279767
 

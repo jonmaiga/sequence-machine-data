@@ -43,7 +43,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B006.C001
@@ -150,21 +149,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A159456.P1468770289356808112
-
-/-! ## A159456.P16256911768413446721
-
-`(A050275(n+2)%A050279(2*n+1))²`
--/
-
-namespace A159456.P16256911768413446721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A050275 (n + 2)) (A050279 (2 * n + 1)) ^ 2
-
-end
-
-end A159456.P16256911768413446721
 
 /-!
 # A159458: Numbers m such that m^2 divides A159068(m), where A159068(m) = Sum_{k=1..m} binomial(m,k) * gcd(m,k).
@@ -3415,6 +3399,32 @@ def P5831996813588797687.Spec : Prop :=
 
 end A159481
 
+/-! ## A159481.P6790351804554598683
+
+`∑[and(1, a(floor(n/2))+n)]` with `a(0)=1`
+-/
+
+namespace A159481.P6790351804554598683
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
+  Nat.land 1 (f1 ⌊(n : ℚ) / 2⌋.toNat + n)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A159481.P6790351804554598683
+
+namespace A159481
+
+/-- `∑[and(1, a(floor(n/2))+n)]` -/
+def P6790351804554598683.Spec : Prop :=
+  ∀ n, (P6790351804554598683.a n : ℤ) = A159481 n
+
+end A159481
+
 /-! ## A159481.P13407388639864100287
 
 `char[xor(n, 2*n)]+a(n-1)` with `a(0)=1`
@@ -3439,32 +3449,6 @@ namespace A159481
 /-- `char[xor(n, 2*n)]+a(n-1)` -/
 def P13407388639864100287.Spec : Prop :=
   ∀ n, (P13407388639864100287.a n : ℤ) = A159481 n
-
-end A159481
-
-/-! ## A159481.P13651330233983621898
-
-`∑[and(1, a(floor(n/2))+n%2)]` with `a(0)=1`
--/
-
-namespace A159481.P13651330233983621898
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  Nat.land 1 (f1 ⌊(n : ℚ) / 2⌋.toNat + n % 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A159481.P13651330233983621898
-
-namespace A159481
-
-/-- `∑[and(1, a(floor(n/2))+n%2)]` -/
-def P13651330233983621898.Spec : Prop :=
-  ∀ n, (P13651330233983621898.a n : ℤ) = A159481 n
 
 end A159481
 

@@ -85,6 +85,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -233,51 +234,6 @@ end A144501.P4855322546465853568
 
 The programs for A144502, there is no canonical definition to state claims against.
 -/
-
-/-! ## A144502.P8857055247965186327
-
-`A005117(A104557(n)%A143835(n+1))`
--/
-
-namespace A144502.P8857055247965186327
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005117 (Int.tmod (A104557 n) (A143835 (n + 1))).toNat
-
-end
-
-end A144502.P8857055247965186327
-
-/-! ## A144502.P439213877498462997
-
-`A005117(A104557(n))%A331040(2*n+3)`
--/
-
-namespace A144502.P439213877498462997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005117 (A104557 n).toNat) (A331040 (2 * n + 3))
-
-end
-
-end A144502.P439213877498462997
-
-/-! ## A144502.P11243998178011906575
-
-`A005117(A104557(n))%A000040(A283877(n))`
--/
-
-namespace A144502.P11243998178011906575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005117 (A104557 n).toNat) (A000040 (A283877 n).toNat)
-
-end
-
-end A144502.P11243998178011906575
 
 /-! ## A144502.P13735714010026647232
 

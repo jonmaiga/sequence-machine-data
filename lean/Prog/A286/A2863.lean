@@ -122,27 +122,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
-# A286300: Square root of smallest square formed from n by incorporating all the digits of n in a new decimal number.
-
-The programs for A286300, there is no canonical definition to state claims against.
--/
-
-/-! ## A286300.P6541759274203868947
-
-`A091873(A071786(n+1)%A045978(n))`
--/
-
-namespace A286300.P6541759274203868947
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091873 (Int.tmod (A071786 (n + 1)) (A045978 n)).toNat
-
-end
-
-end A286300.P6541759274203868947
-
-/-!
 # A286301: Primes of the form p^10 + p^9 + p^8 + p^7 + p^6 + p^5 + p^4 + p^3 + p^2 + p + 1 when p is prime.
 
 The programs for A286301, there is no canonical definition to state claims against.
@@ -5975,29 +5954,6 @@ namespace A286355
 /-- `floor(A292665(n+1)+A309287(n+1)/13)` -/
 def P1740865471649922003.Spec : Prop :=
   ∀ n, P1740865471649922003.a n = A286355 (n + 1)
-
-end A286355
-
-/-! ## A286355.P17784576566635449005
-
-`A292665(n+1)%A002189(n)`
--/
-
-namespace A286355.P17784576566635449005
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A292665 (n + 1)) (A002189 n)
-
-end
-
-end A286355.P17784576566635449005
-
-namespace A286355
-
-/-- `A292665(n+1)%A002189(n)` -/
-def P17784576566635449005.Spec : Prop :=
-  ∀ n, P17784576566635449005.a n = A286355 (n + 1)
 
 end A286355
 

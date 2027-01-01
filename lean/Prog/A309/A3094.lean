@@ -13,7 +13,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
@@ -652,29 +651,6 @@ def P13966311176528186971.Spec : Prop :=
 theorem P13966311176528186971.correct : P13966311176528186971.Spec := by
   intro n
   simp only [A309416]
-
-end A309416
-
-/-! ## A309416.P299767028238856033
-
-`A073290(A296239(n)%A013658(2*(n+2)))`
--/
-
-namespace A309416.P299767028238856033
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073290 (Int.tmod (A296239 n) (A013658 (2 * (n + 2)))).toNat
-
-end
-
-end A309416.P299767028238856033
-
-namespace A309416
-
-/-- `A073290(A296239(n)%A013658(2*(n+2)))` -/
-def P299767028238856033.Spec : Prop :=
-  ∀ n, P299767028238856033.a n = A309416 n
 
 end A309416
 
@@ -1974,21 +1950,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309438.P18038243035398674840
-
-/-! ## A309438.P10640577968891403398
-
-`A309439(n+1)%A332362(2*(n+2))`
--/
-
-namespace A309438.P10640577968891403398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A309439 (n + 1)) (A332362 (2 * (n + 2)))
-
-end
-
-end A309438.P10640577968891403398
 
 /-! ## A309438.P5853045678061817608
 
@@ -5094,57 +5055,6 @@ theorem P3690274714061289843.correct : P3690274714061289843.Spec := by
   simp only [A309494, Nat.add_sub_cancel]
 
 end A309494
-
-/-!
-# A309495: Triangle read by rows, derived from A007318, row sums = the Bell Sequence.
-
-The programs for A309495, there is no canonical definition to state claims against.
--/
-
-/-! ## A309495.P15293647518231775685
-
-`A325361(A071944(n))%A209622(2*(n+2))`
--/
-
-namespace A309495.P15293647518231775685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325361 (A071944 n).toNat) (A209622 (2 * (n + 2)))
-
-end
-
-end A309495.P15293647518231775685
-
-/-! ## A309495.P431235088570783827
-
-`A325361(A071944(n)%A270613(2*n+5))`
--/
-
-namespace A309495.P431235088570783827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325361 (Int.tmod (A071944 n) (A270613 (2 * n + 5))).toNat
-
-end
-
-end A309495.P431235088570783827
-
-/-! ## A309495.P14071180122651067936
-
-`A052040(A071944(n))%A401225(n+8)`
--/
-
-namespace A309495.P14071180122651067936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A052040 (A071944 n).toNat) (A401225 (n + 8))
-
-end
-
-end A309495.P14071180122651067936
 
 /-!
 # A309496: a(1) = 1, a(2) = 3, a(3) = a(4) = a(6) = 6, a(5) = 2, a(7) = 4; a(n) = a(n-a(n-4)) + a(n-a(n-5)) for n > 7.

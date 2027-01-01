@@ -70,7 +70,6 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
@@ -78,6 +77,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -2258,24 +2258,6 @@ end
 
 end A234644.P15368549718876721850
 
-/-! ## A234644.P7161964451094398600
-
-`record[A228200(A136181(n+4)%A028779(2*n+3))]`
--/
-
-namespace A234644.P7161964451094398600
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228200 (Int.tmod (A136181 (n + 4)) (A028779 (2 * n + 3))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A234644.P7161964451094398600
-
 /-!
 # A234645: Sum of the divisors of n^3+1.
 
@@ -2408,32 +2390,6 @@ namespace A234645
 /-- `floor(sqrt(∑{d}[n*n²+1, #]²+1))` -/
 def P8110348174706434899.Spec : Prop :=
   ∀ n, (P8110348174706434899.a n : ℤ) = A234645 n
-
-end A234645
-
-/-! ## A234645.P12055399237200669063
-
-`∑{d}[n*n²+1, #]%(2*(n+1))²²`
--/
-
-namespace A234645.P12055399237200669063
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * n ^ 2 + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ d ∈ Nat.divisors (f1 n), d) % ((2 * (n + 1)) ^ 2) ^ 2
-
-end
-
-end A234645.P12055399237200669063
-
-namespace A234645
-
-/-- `∑{d}[n*n²+1, #]%(2*(n+1))²²` -/
-def P12055399237200669063.Spec : Prop :=
-  ∀ n, (P12055399237200669063.a n : ℤ) = A234645 n
 
 end A234645
 

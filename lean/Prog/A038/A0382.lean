@@ -174,29 +174,6 @@ def P17689994095556336343.Spec : Prop :=
 
 end A038200
 
-/-! ## A038200.P11417513271835936949
-
-`A109978(A000124(n))%A000040(2^n)-a(n-1)` with `a(0)=1`
--/
-
-namespace A038200.P11417513271835936949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A109978 (A000124 n).toNat) (A000040 (2 ^ n)) - a (n - 1)
-
-end
-
-end A038200.P11417513271835936949
-
-namespace A038200
-
-/-- `A109978(A000124(n))%A000040(2^n)-a(n-1)` -/
-def P11417513271835936949.Spec : Prop :=
-  ∀ n, P11417513271835936949.a n = A038200 (n + 1)
-
-end A038200
-
 /-!
 # A038202: Least k such that n! + k^2 is a square.
 

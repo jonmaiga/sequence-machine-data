@@ -615,30 +615,6 @@ end
 end A369516.P13426837998146310458
 
 /-!
-# A369519: Expansion of Product_{k>=1} 1/((1 - x^(k^2))*(1 - x^(k^3))).
-
-The programs for A369519, there is no canonical definition to state claims against.
--/
-
-/-! ## A369519.P3264922701348105741
-
-`∑[A131799(n)%A127857(n+1)]`
--/
-
-namespace A369519.P3264922701348105741
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131799 n) (A127857 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A369519.P3264922701348105741
-
-/-!
 # A369520: Expansion of Product_{k>=1} 1/((1 - x^(k^2))*(1 - x^k)).
 
 The programs for A369520, there is no canonical definition to state claims against.
@@ -745,28 +721,6 @@ end A369523.P4765085598399141249
 
 The programs for A369524, there is no canonical definition to state claims against.
 -/
-
-/-! ## A369524.P12636138077942553279
-
-`A059259(comp[∑[n]]%A112902(n+1))`
--/
-
-namespace A369524.P12636138077942553279
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059259 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A112902 (n + 1))).toNat
-
-end
-
-end A369524.P12636138077942553279
 
 /-! ## A369524.P13309944586448017185
 
@@ -3264,78 +3218,6 @@ end A369572.P363257320553496482
 
 The programs for A369573, there is no canonical definition to state claims against.
 -/
-
-/-! ## A369573.P7777394914593880323
-
-`∑[A104276(n)%A095110(A001156(n))]`
--/
-
-namespace A369573.P7777394914593880323
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104276 n) (A095110 (A001156 n).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A369573.P7777394914593880323
-
-/-! ## A369573.P7596537657381911897
-
-`∑[A104276(n)%A104264(n+1)]`
--/
-
-namespace A369573.P7596537657381911897
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104276 n) (A104264 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A369573.P7596537657381911897
-
-/-! ## A369573.P735288360748846704
-
-`∑[A104276(n)%A000040(A083493(n))]`
--/
-
-namespace A369573.P735288360748846704
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104276 n) (A000040 (A083493 n).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A369573.P735288360748846704
-
-/-! ## A369573.P7169417894253252105
-
-`∑[A104276(n)%A095110(n+1)]`
--/
-
-namespace A369573.P7169417894253252105
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104276 n) (A095110 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A369573.P7169417894253252105
 
 /-! ## A369573.P11240723103286430519
 

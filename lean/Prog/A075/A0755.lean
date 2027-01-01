@@ -92,6 +92,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3697,6 +3698,10 @@ namespace A075520
 /-- `A001749(n+1)+and(3, A000040(n+1))` -/
 def P9713576873629908459.Spec : Prop :=
   ∀ n, P9713576873629908459.a n = A075520 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P9713576873629908459.correct : P9713576873629908459.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A075520] [A075520.P9713576873629908459.a, A075520.P6843216313764235666.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001749, A001749.P16106244962881767471.a]
 
 end A075520
 
@@ -8883,29 +8888,6 @@ def P3320214797019452773.Spec : Prop :=
 
 end A075561
 
-/-! ## A075561.P5718227013172022877
-
-`ceil((n+1)/3)^(2%(n+1))`
--/
-
-namespace A075561.P5718227013172022877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n + 1 : ℚ) / 3⌉ ^ (2 % (n + 1))
-
-end
-
-end A075561.P5718227013172022877
-
-namespace A075561
-
-/-- `ceil((n+1)/3)^(2%(n+1))` -/
-def P5718227013172022877.Spec : Prop :=
-  ∀ n, P5718227013172022877.a n = A075561 (n + 1)
-
-end A075561
-
 /-! ## A075561.P10603030445260018331
 
 `ceil((n+1)/3)^gcd(2, 2*n)`
@@ -9887,21 +9869,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075577.P9430101295346277053
-
-/-! ## A075577.P18079397915323086586
-
-`A109306(n+1)%A027862(n+1)*A109306(n+1)`
--/
-
-namespace A075577.P18079397915323086586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A109306 (n + 1)) (A027862 (n + 1)) * A109306 (n + 1)
-
-end
-
-end A075577.P18079397915323086586
 
 /-! ## A075577.P3375509126862883345
 

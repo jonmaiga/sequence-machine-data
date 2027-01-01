@@ -2630,21 +2630,6 @@ end
 
 end A279636.P3340490224126948064
 
-/-! ## A279636.P5476871370348900298
-
-`A028310(A108458(n+1)%A128458(n+1))`
--/
-
-namespace A279636.P5476871370348900298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (Int.tmod (A108458 (n + 1)) (A128458 (n + 1))).toNat
-
-end
-
-end A279636.P5476871370348900298
-
 /-!
 # A279637: Exponential transform of the fourth powers A000583.
 

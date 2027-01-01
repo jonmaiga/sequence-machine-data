@@ -865,21 +865,6 @@ end
 
 end A328707.P5301616714537591053
 
-/-! ## A328707.P10248288850556296002
-
-`A061069(A067824(n+1)%A046002(n+1))`
--/
-
-namespace A328707.P10248288850556296002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061069 (Int.tmod (A067824 (n + 1)) (A046002 (n + 1))).toNat
-
-end
-
-end A328707.P10248288850556296002
-
 /-! ## A328707.P9661950293795963981
 
 `A120835(A253249(n+1))`
@@ -1180,21 +1165,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328710.P6214208445984640841
-
-/-! ## A328710.P5783647104688420764
-
-`A243490(A046523(n+1)%A123287(n))`
--/
-
-namespace A328710.P5783647104688420764
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243490 (Int.tmod (A046523 (n + 1)) (A123287 (n + 31))).toNat
-
-end
-
-end A328710.P5783647104688420764
 
 /-! ## A328710.P8762951930579956224
 
@@ -1737,21 +1707,6 @@ end A328716.P6851708456549931288
 The programs for A328718, there is no canonical definition to state claims against.
 -/
 
-/-! ## A328718.P18382060420294771746
-
-`A110180(n)%A093669(n+1)`
--/
-
-namespace A328718.P18382060420294771746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A110180 n) (A093669 (n + 1))
-
-end
-
-end A328718.P18382060420294771746
-
 /-! ## A328718.P17839397148463262261
 
 `A185213(A278657(n))+A110180(n)`
@@ -1796,21 +1751,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A328718.P4491749995321142365
-
-/-! ## A328718.P16572737208221197640
-
-`A110180(n)%A000125(A000141(n))`
--/
-
-namespace A328718.P16572737208221197640
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A110180 n) (A000125 (A000141 n).toNat)
-
-end
-
-end A328718.P16572737208221197640
 
 /-!
 # A328719: Triangular array read by rows: row n consists of the numbers k from 1 to n sorted in ascending lexicographic order of their sequences of p-adic valuations.
@@ -4711,21 +4651,6 @@ end A328746.P13878220762620541694
 The programs for A328747, there is no canonical definition to state claims against.
 -/
 
-/-! ## A328747.P1678304682446415748
-
-`A160160(A081718(n)%A161806(n))`
--/
-
-namespace A328747.P1678304682446415748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160160 (Int.tmod (A081718 n) (A161806 n)).toNat
-
-end
-
-end A328747.P1678304682446415748
-
 /-! ## A328747.P16875912122771257524
 
 `A160160(A081718(n))^A000108(A333351(n))`
@@ -4755,21 +4680,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A328747.P2457780254551617000
-
-/-! ## A328747.P14811190666082469523
-
-`A160160(A081718(n))%A200777(A328807(n))`
--/
-
-namespace A328747.P14811190666082469523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A160160 (A081718 n).toNat) (A200777 (A328807 n).toNat)
-
-end
-
-end A328747.P14811190666082469523
 
 /-!
 # A328748: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) is Sum_{i=0..n} (-2)^(n-i)*binomial(n,i)*Sum_{j=0..i} binomial(i,j)^k.
@@ -5718,21 +5628,6 @@ end A328766
 
 The programs for A328768, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328768.P17397915402540069414
-
-`A374123(n)%A130969(n)`
--/
-
-namespace A328768.P17397915402540069414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374123 n) (A130969 n)
-
-end
-
-end A328768.P17397915402540069414
 
 /-! ## A328768.P10618797882679794980
 

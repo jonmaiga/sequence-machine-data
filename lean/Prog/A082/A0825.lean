@@ -123,6 +123,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8821,6 +8822,10 @@ namespace A082542
 def P8079290235248100617.Spec : Prop :=
   ∀ n, P8079290235248100617.a n = A082542 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P8079290235248100617.correct : P8079290235248100617.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A082542] [A082542.P8079290235248100617.a, A082542.P17184651886074543973.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
+
 end A082542
 
 /-! ## A082542.P15393392438490509408
@@ -13004,35 +13009,20 @@ end
 
 end A082572.P14182943827562484766
 
-/-! ## A082572.P16393469750364239228
+/-! ## A082572.P12524147596263174916
 
-`A266618(n+2)%A002762(n)`
+`A266618(n+2)+A063524(A134331(2*n+1))`
 -/
 
-namespace A082572.P16393469750364239228
+namespace A082572.P12524147596263174916
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A266618 (n + 2)) (A002762 n)
+  A266618 (n + 2) + A063524 (A134331 (2 * n + 1)).toNat
 
 end
 
-end A082572.P16393469750364239228
-
-/-! ## A082572.P14857719011158243509
-
-`A266618(n+2)+A063524(A134331(2*n+1)%A209209(n+1))`
--/
-
-namespace A082572.P14857719011158243509
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266618 (n + 2) + A063524 (Int.tmod (A134331 (2 * n + 1)) (A209209 (n + 1))).toNat
-
-end
-
-end A082572.P14857719011158243509
+end A082572.P12524147596263174916
 
 /-!
 # A082573: a(1)=1, a(n)=ceiling(n*(a(n-1)+3/a(n-1))).
@@ -16003,21 +15993,6 @@ end
 
 end A082588.P14962702445289987630
 
-/-! ## A082588.P12613123345057300843
-
-`A325681(A046523(n+1)%A256473(2*n+1))`
--/
-
-namespace A082588.P12613123345057300843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325681 (Int.tmod (A046523 (n + 1)) (A256473 (2 * n + 1))).toNat
-
-end
-
-end A082588.P12613123345057300843
-
 /-! ## A082588.P13105613216868495939
 
 `A194057(A006241(n+1))`
@@ -17307,25 +17282,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082598.P10494579193698835172
-
-/-!
-# A082599: Palindromic prime units W appearing four times in second-order fractal palindromic primes WxWmWxW, where part WxW is also a palindromic prime.
-
-The programs for A082599, there is no canonical definition to state claims against.
--/
-
-/-! ## A082599.P15691952530498071494
-
-`A082598(A051772(n+1)%A082618(n+1))`
--/
-
-namespace A082599.P15691952530498071494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082598 (Int.tmod (A051772 (n + 1)) (A082618 (n + 1))).toNat
-
-end
-
-end A082599.P15691952530498071494
 

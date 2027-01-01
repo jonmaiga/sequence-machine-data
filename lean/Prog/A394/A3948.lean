@@ -82,6 +82,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -202,27 +203,6 @@ def P13677119666703622500.Spec : Prop :=
   ∀ n, P13677119666703622500.a n = A394800 n
 
 end A394800
-
-/-!
-# A394801: G.f. A(x) satisfies A(x) = 1 - x^3 * d/dx log(1 - x*A(x)).
-
-The programs for A394801, there is no canonical definition to state claims against.
--/
-
-/-! ## A394801.P4602690804465227163
-
-`A006046(A346503(n))%A003433(2*n+3)`
--/
-
-namespace A394801.P4602690804465227163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006046 (A346503 n).toNat) (A003433 (2 * n + 3))
-
-end
-
-end A394801.P4602690804465227163
 
 /-!
 # A394802: G.f. A(x) satisfies A(x) = 1 - x^4 * d/dx log(1 - x*A(x)).

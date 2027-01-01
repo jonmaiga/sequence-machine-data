@@ -2150,21 +2150,6 @@ end
 
 end A334622.P12920563711560961839
 
-/-! ## A334622.P14299576172881060348
-
-`A161207(A208447(n)%A270831(2*n+3))`
--/
-
-namespace A334622.P14299576172881060348
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161207 (Int.tmod (A208447 n) (A270831 (2 * n + 3))).toNat
-
-end
-
-end A334622.P14299576172881060348
-
 /-!
 # A334623: Sum of the n-th powers of the descent set statistics for permutations of [n].
 
@@ -2293,21 +2278,6 @@ end
 
 end A334626.P9768327282050400484
 
-/-! ## A334626.P6169009827830525414
-
-`(A026814(n)+1)%A075929(n)`
--/
-
-namespace A334626.P6169009827830525414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026814 n + 1) (A075929 n)
-
-end
-
-end A334626.P6169009827830525414
-
 /-! ## A334626.P12064021233290061433
 
 `A026814(A157685(3*n+1))+1`
@@ -2322,21 +2292,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334626.P12064021233290061433
-
-/-! ## A334626.P13222278484964522869
-
-`A026814(n)%A109663(n+1)+1`
--/
-
-namespace A334626.P13222278484964522869
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026814 n) (A109663 (n + 1)) + 1
-
-end
-
-end A334626.P13222278484964522869
 
 /-!
 # A334628: Total area of all distinct rectangles whose length and width are relatively prime and L + W = n.
@@ -6966,42 +6921,6 @@ end
 end A334675.P9329375480875322456
 
 /-!
-# A334676: a(n) is the least number that can be reached starting from n and iterating the nondeterministic map x -> x/d where d is a nonzero digit of x dividing x.
-
-The programs for A334676, there is no canonical definition to state claims against.
--/
-
-/-! ## A334676.P15510457587979609607
-
-`A382895(A334684(n+1)%A253035(n+1))`
--/
-
-namespace A334676.P15510457587979609607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382895 (Int.tmod (A334684 (n + 1)) (A253035 (n + 1))).toNat
-
-end
-
-end A334676.P15510457587979609607
-
-/-! ## A334676.P10679220055004617086
-
-`A382895(A334684(n+1)%A206169(n+1))`
--/
-
-namespace A334676.P10679220055004617086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A382895 (Int.tmod (A334684 (n + 1)) (A206169 (n + 1))).toNat
-
-end
-
-end A334676.P10679220055004617086
-
-/-!
 # A334677: Number of integer-sided triangles with nonintegral area and perimeter A009005(n).
 
 The programs for A334677, there is no canonical definition to state claims against.
@@ -7153,24 +7072,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334678.P1342458611359696665
-
-/-! ## A334678.P3232964856624435860
-
-`record[A198389(n+1)%A103278(n+4)]`
--/
-
-namespace A334678.P3232964856624435860
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A198389 (n + 1)) (A103278 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A334678.P3232964856624435860
 
 /-!
 # A334680: a(n) is the total number of down-steps after the final up-step in all 2-Dyck paths of length 3*n (n up-steps and 2*n down-steps).
@@ -8102,21 +8003,6 @@ end A334685.P2053859327656118850
 
 The programs for A334686, there is no canonical definition to state claims against.
 -/
-
-/-! ## A334686.P6984271669984962786
-
-`A059041(A049108(n+1)%A069354(n+1))`
--/
-
-namespace A334686.P6984271669984962786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059041 (Int.tmod (A049108 (n + 1)) (A069354 (n + 1))).toNat
-
-end
-
-end A334686.P6984271669984962786
 
 /-! ## A334686.P13094686649517611726
 

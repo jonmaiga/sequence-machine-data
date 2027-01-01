@@ -113,8 +113,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
 import Tactics.Generated.unfold_grind
@@ -330,6 +330,10 @@ namespace A090603
 /-- `abs(xor(n, -1)^n²)` -/
 def P10934762527932450143.Spec : Prop :=
   ∀ n, P10934762527932450143.a n = A090603 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10934762527932450143.correct : P10934762527932450143.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A090603] [A090603.P10934762527932450143.a, A090603.P7975004412568802719.a] []
 
 end A090603
 
@@ -1449,29 +1453,6 @@ def P16425903096174072806.Spec : Prop :=
 
 end A090613
 
-/-! ## A090613.P9497968603239729196
-
-`A066328(A045437(n+1)%A107618(n+1))`
--/
-
-namespace A090613.P9497968603239729196
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066328 (Int.tmod (A045437 (n + 1)) (A107618 (n + 1))).toNat
-
-end
-
-end A090613.P9497968603239729196
-
-namespace A090613
-
-/-- `A066328(A045437(n+1)%A107618(n+1))` -/
-def P9497968603239729196.Spec : Prop :=
-  ∀ n, P9497968603239729196.a n = A090613 (n + 1)
-
-end A090613
-
 /-! ## A090613.P8165289336684221600
 
 `record[A263111(7*n+3)]`
@@ -2262,21 +2243,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090615.P7467034311434532111
-
-/-! ## A090615.P9105898184811535820
-
-`A003416(n+3)%A119478(A003557(n+3))`
--/
-
-namespace A090615.P9105898184811535820
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003416 (n + 3)) (A119478 (A003557 (n + 3)).toNat)
-
-end
-
-end A090615.P9105898184811535820
 
 /-!
 # A090616: Exponent of highest power of 4 dividing n!.
@@ -3859,6 +3825,32 @@ The programs for A090620, the canonical program `A090620.P440755148048645582` is
 The definition of A090620 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A090620.P7241268260268674420
+
+`∑[val(gcd(n, C(2, n)), 13)]`
+-/
+
+namespace A090620.P7241268260268674420
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.valuation (Nat.gcd n (Nat.choose 2 n)) 13
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A090620.P7241268260268674420
+
+namespace A090620
+
+/-- `∑[val(gcd(n, C(2, n)), 13)]` -/
+def P7241268260268674420.Spec : Prop :=
+  ∀ n, (P7241268260268674420.a n : ℤ) = A090620 n
+
+end A090620
+
 /-! ## A090620.P440755148048645582
 
 `a(n-1)+val(n, 13)` with `a(0)=0`
@@ -3927,32 +3919,6 @@ namespace A090620
 /-- `∑[val(n+1, 13)]-val(n+1, 13)` -/
 def P205202978437924880.Spec : Prop :=
   ∀ n, P205202978437924880.a n = A090620 n
-
-end A090620
-
-/-! ## A090620.P8051584872407972110
-
-`∑[val(gcd(n, C(2, n)), 13)]%(n+1)`
--/
-
-namespace A090620.P8051584872407972110
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (Nat.gcd n (Nat.choose 2 n)) 13
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
-
-end
-
-end A090620.P8051584872407972110
-
-namespace A090620
-
-/-- `∑[val(gcd(n, C(2, n)), 13)]%(n+1)` -/
-def P8051584872407972110.Spec : Prop :=
-  ∀ n, (P8051584872407972110.a n : ℤ) = A090620 n
 
 end A090620
 
@@ -6655,29 +6621,6 @@ namespace A090642
 /-- `C(A003056(n)², A057555(2*n+1)-1)` -/
 def P8227115631886795000.Spec : Prop :=
   ∀ n, (P8227115631886795000.a n : ℤ) = A090642 n
-
-end A090642
-
-/-! ## A090642.P15471546821946872125
-
-`C(A003056(n)², A057554(2*n+1)%63)`
--/
-
-namespace A090642.P15471546821946872125
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A003056 n ^ 2).toNat (Int.tmod (A057554 (2 * n + 1)) 63).toNat
-
-end
-
-end A090642.P15471546821946872125
-
-namespace A090642
-
-/-- `C(A003056(n)², A057554(2*n+1)%63)` -/
-def P15471546821946872125.Spec : Prop :=
-  ∀ n, (P15471546821946872125.a n : ℤ) = A090642 n
 
 end A090642
 
@@ -13517,28 +13460,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090690.P4160846375347046126
-
-/-! ## A090690.P9915731412852957282
-
-`A002144(comp[∑[n]]%A128067(n+1))`
--/
-
-namespace A090690.P9915731412852957282
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002144 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A128067 (n + 1))).toNat
-
-end
-
-end A090690.P9915731412852957282
 
 /-!
 # A090692: Expansion of 2*(x^2-9*x+15) / ((1+x)*(1-3*x+x^2)).

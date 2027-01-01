@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8778,21 +8779,6 @@ end
 
 end A026626.P15110186924399070260
 
-/-! ## A026626.P15948337435825762938
-
-`A387909(A026648(n+1)%A387899(n+3))`
--/
-
-namespace A026626.P15948337435825762938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A387909 (Int.tmod (A026648 (n + 1)) (A387899 (n + 3))).toNat
-
-end
-
-end A026626.P15948337435825762938
-
 /-! ## A026626.P4545278803520255426
 
 `A090106(A136482(n))`
@@ -9731,6 +9717,10 @@ namespace A026633
 def P9641050418890104846.Spec : Prop :=
   ∀ n, (P9641050418890104846.a n : ℤ) = A026633 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9641050418890104846.correct : P9641050418890104846.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A026633] [A026633.P9641050418890104846.a, A026633.P5932809756005761071.a] []
+
 end A026633
 
 /-! ## A026633.P3893693901186518508
@@ -10569,21 +10559,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026637.P16457462908548284199
-
-/-! ## A026637.P4848269359295954900
-
-`A026659(n+1)%A002907(n)`
--/
-
-namespace A026637.P4848269359295954900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026659 (n + 1)) (A002907 n)
-
-end
-
-end A026637.P4848269359295954900
 
 /-! ## A026637.P6974858294203096885
 
@@ -12082,6 +12057,10 @@ namespace A026644
 /-- `2*(a(n-1)+and(1, n))` -/
 def P758354854153297061.Spec : Prop :=
   ∀ n, (P758354854153297061.a n : ℤ) = A026644 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P758354854153297061.correct : P758354854153297061.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A026644] [A026644.P758354854153297061.a, A026644.P16501472109801589792.a] []
 
 end A026644
 

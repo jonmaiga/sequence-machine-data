@@ -55,7 +55,6 @@ import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
@@ -101,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -565,21 +565,6 @@ end
 
 end A271604.P8876717116654974466
 
-/-! ## A271604.P4745580118010166439
-
-`A271602(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271604.P4745580118010166439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271602 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A271604.P4745580118010166439
-
 /-! ## A271604.P245074776348416618
 
 `A271602(n)+a(A023443(n))` with `a(0)=1`
@@ -594,21 +579,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271604.P245074776348416618
-
-/-! ## A271604.P14081533007212434554
-
-`a(n-1)+A271602(n)%A017320(n)` with `a(0)=1`
--/
-
-namespace A271604.P14081533007212434554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271602 n) (A017320 n)
-
-end
-
-end A271604.P14081533007212434554
 
 /-!
 # A271605: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 393", based on the 5-celled von Neumann neighborhood.
@@ -1764,6 +1734,10 @@ namespace A271624
 def P10164654283441193625.Spec : Prop :=
   ∀ n, P10164654283441193625.a n = A271624 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10164654283441193625.correct : P10164654283441193625.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271624] [A271624.P10164654283441193625.a, A271624.P5642077601287799624.a] []
+
 end A271624
 
 /-! ## A271624.P1179106937718558341
@@ -1786,6 +1760,10 @@ namespace A271624
 /-- `-(2*xor(-1, n²))` -/
 def P1179106937718558341.Spec : Prop :=
   ∀ n, P1179106937718558341.a n = A271624 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1179106937718558341.correct : P1179106937718558341.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271624] [A271624.P1179106937718558341.a, A271624.P5642077601287799624.a] []
 
 end A271624
 
@@ -1954,6 +1932,10 @@ namespace A271624
 /-- `xor(1, n*2*n+3)` -/
 def P11805994631895747065.Spec : Prop :=
   ∀ n, (P11805994631895747065.a n : ℤ) = A271624 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11805994631895747065.correct : P11805994631895747065.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271624] [A271624.P11805994631895747065.a, A271624.P5642077601287799624.a] []
 
 end A271624
 
@@ -2276,6 +2258,10 @@ namespace A271625
 def P2349700001438137493.Spec : Prop :=
   ∀ n, (P2349700001438137493.a n : ℤ) = A271625 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2349700001438137493.correct : P2349700001438137493.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271625] [A271625.P2349700001438137493.a, A271625.P5598533269613636058.a] []
+
 end A271625
 
 /-! ## A271625.P6124966089523173248
@@ -2298,6 +2284,10 @@ namespace A271625
 /-- `xor(1, 2*((n+1)²+2*n))` -/
 def P6124966089523173248.Spec : Prop :=
   ∀ n, (P6124966089523173248.a n : ℤ) = A271625 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6124966089523173248.correct : P6124966089523173248.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271625] [A271625.P6124966089523173248.a, A271625.P5598533269613636058.a] []
 
 end A271625
 
@@ -2503,6 +2493,10 @@ namespace A271625
 def P17129518924463725737.Spec : Prop :=
   ∀ n, P17129518924463725737.a n = A271625 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17129518924463725737.correct : P17129518924463725737.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271625] [A271625.P17129518924463725737.a, A271625.P5598533269613636058.a] []
+
 end A271625
 
 /-! ## A271625.P1647010941498693729
@@ -2525,6 +2519,10 @@ namespace A271625
 /-- `abs(xor(1, (2*n+1)*(n+3)+n-1))` -/
 def P1647010941498693729.Spec : Prop :=
   ∀ n, P1647010941498693729.a n = A271625 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1647010941498693729.correct : P1647010941498693729.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271625] [A271625.P1647010941498693729.a, A271625.P5598533269613636058.a] []
 
 end A271625
 
@@ -5130,6 +5128,10 @@ namespace A271649
 def P8152389354408831357.Spec : Prop :=
   ∀ n, P8152389354408831357.a n = A271649 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8152389354408831357.correct : P8152389354408831357.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271649] [A271649.P8152389354408831357.a, A271649.P3588751524819908092.a] []
+
 end A271649
 
 /-! ## A271649.P5868664031240503856
@@ -5201,6 +5203,10 @@ namespace A271649
 /-- `or(1, (n+1)*2*n)+3` -/
 def P15194672566959490540.Spec : Prop :=
   ∀ n, (P15194672566959490540.a n : ℤ) = A271649 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15194672566959490540.correct : P15194672566959490540.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A271649] [A271649.P15194672566959490540.a, A271649.P3588751524819908092.a] []
 
 end A271649
 
@@ -9402,21 +9408,6 @@ end
 
 end A271687.P15904096452382644758
 
-/-! ## A271687.P12394219921894809786
-
-`a(n-1)+A271685(n)%A245542(n+1)` with `a(0)=1`
--/
-
-namespace A271687.P12394219921894809786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271685 n) (A245542 (n + 1))
-
-end
-
-end A271687.P12394219921894809786
-
 /-!
 # A271688: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 395", based on the 5-celled von Neumann neighborhood.
 
@@ -10092,21 +10083,6 @@ end
 
 end A271695.P17128766820259688055
 
-/-! ## A271695.P12168971671702636806
-
-`A271693(n%A271693(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271695.P12168971671702636806
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271693 (Int.tmod (n : ℤ) (A271693 n)).toNat + a (n - 1)
-
-end
-
-end A271695.P12168971671702636806
-
 /-! ## A271695.P24752875799067562
 
 `A271693(gcd(n, A033954(n)))+a(n-1)` with `a(0)=1`
@@ -10319,21 +10295,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A271697.P5944762708845561283
-
-/-! ## A271697.P4254893107642911407
-
-`A092494(A371761(n)%(A261082(2*n+1)+4)+1)`
--/
-
-namespace A271697.P4254893107642911407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092494 (Int.tmod (A371761 n) (A261082 (2 * n + 1) + 4) + 1).toNat
-
-end
-
-end A271697.P4254893107642911407
 
 /-! ## A271697.P6821621926089427278
 

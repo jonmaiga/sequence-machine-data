@@ -55,9 +55,11 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2481,6 +2483,10 @@ namespace A024215
 /-- `∑[xor(3*n, -1)²]` -/
 def P2639262338049681630.Spec : Prop :=
   ∀ n, P2639262338049681630.a n = A024215 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2639262338049681630.correct : P2639262338049681630.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A024215] [A024215.P2639262338049681630.f1, A024215.P2639262338049681630.a, A024215.P2161442089814255343.a] []
 
 end A024215
 
@@ -5399,21 +5405,6 @@ end
 
 end A024246.P15409799966423386269
 
-/-! ## A024246.P13422324794431046203
-
-`A009664(A005843(n))%A009668(n)/2`
--/
-
-namespace A024246.P13422324794431046203
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A009664 (A005843 n).toNat) (A009668 n) : ℚ) / 2
-
-end
-
-end A024246.P13422324794431046203
-
 /-! ## A024246.P16872481838445981035
 
 `(A009664(A005843(n))+A000038(A000230(n)))/2`
@@ -5464,21 +5455,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A024247.P15903986478824266807
-
-/-! ## A024247.P9741955324057874593
-
-`A009507(A005843(n))%A009506(n)/2`
--/
-
-namespace A024247.P9741955324057874593
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A009507 (A005843 n).toNat) (A009506 n) : ℚ) / 2
-
-end
-
-end A024247.P9741955324057874593
 
 /-!
 # A024248: Expansion of sin(tan(x)*x)/2.

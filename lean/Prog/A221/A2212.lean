@@ -3955,36 +3955,6 @@ end
 
 end A221273.P4065092249210569306
 
-/-! ## A221273.P545035485885107893
-
-`A063656(A221308(n+1)%A147928(n+1))`
--/
-
-namespace A221273.P545035485885107893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063656 (Int.tmod (A221308 (n + 1)) (A147928 (n + 1))).toNat
-
-end
-
-end A221273.P545035485885107893
-
-/-! ## A221273.P14379711809768939391
-
-`A063656(A221308(n+1))%A134382(2*(n+1))`
--/
-
-namespace A221273.P14379711809768939391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A063656 (A221308 (n + 1)).toNat) (A134382 (2 * (n + 1)))
-
-end
-
-end A221273.P14379711809768939391
-
 /-! ## A221273.P13619361637631184023
 
 `A001221(A030078(n+1))*A063656(A221308(n+1))`
@@ -5270,21 +5240,6 @@ end
 
 end A221285.P13647897762762013078
 
-/-! ## A221285.P3377449879049816375
-
-`A221284(n+1)%A240927(n+1)*A221284(n+1)`
--/
-
-namespace A221285.P3377449879049816375
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A221284 (n + 1)) (A240927 (n + 1)) * A221284 (n + 1)
-
-end
-
-end A221285.P3377449879049816375
-
 /-!
 # A221287: Equals two maps: number of n X n binary arrays indicating the locations of corresponding elements equal to exactly two of their horizontal and antidiagonal neighbors in a random 0..3 n X n array.
 
@@ -5404,21 +5359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221290.P7110993140539738742
-
-/-! ## A221290.P2459779956068579064
-
-`A220935(n+1)%A002907(n)`
--/
-
-namespace A221290.P2459779956068579064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A220935 (n + 1)) (A002907 n)
-
-end
-
-end A221290.P2459779956068579064
 
 /-! ## A221290.P650349327672787809
 

@@ -42,6 +42,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -82,7 +83,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -656,35 +656,6 @@ namespace A177102
 /-- `record[floor(abs(1-n)*sqrt(10))]` -/
 def P15409562622299783307.Spec : Prop :=
   ∀ n, P15409562622299783307.a n = A177102 (n + 1)
-
-end A177102
-
-/-! ## A177102.P10511356781737494060
-
-`∑[Δ[floor(n*sqrt(10))]%6]`
--/
-
-namespace A177102.P10511356781737494060
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (10 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A177102.P10511356781737494060
-
-namespace A177102
-
-/-- `∑[Δ[floor(n*sqrt(10))]%6]` -/
-def P10511356781737494060.Spec : Prop :=
-  ∀ n, P10511356781737494060.a n = A177102 (n + 1)
 
 end A177102
 
@@ -6196,21 +6167,6 @@ end A177151.P14777725200512248915
 The programs for A177152, there is no canonical definition to state claims against.
 -/
 
-/-! ## A177152.P5184487445413365738
-
-`A315655(n)-n%A084798(n)`
--/
-
-namespace A177152.P5184487445413365738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A315655 n - Int.tmod (n : ℤ) (A084798 n)
-
-end
-
-end A177152.P5184487445413365738
-
 /-! ## A177152.P12302109398834414704
 
 `A315655(n)-A065033(2*n)%A097002(n+1)`
@@ -6225,21 +6181,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177152.P12302109398834414704
-
-/-! ## A177152.P7790147226132386038
-
-`A315655(n)%A201836(4*n+3)-n`
--/
-
-namespace A177152.P7790147226132386038
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A315655 n) (A201836 (4 * n + 3)) - (n : ℤ)
-
-end
-
-end A177152.P7790147226132386038
 
 /-! ## A177152.P11352829336698374094
 
@@ -7465,32 +7406,6 @@ namespace A177189
 /-- `round(a(n-1)+(n/4)²)` -/
 def P10773507944916841540.Spec : Prop :=
   ∀ n, P10773507944916841540.a n = A177189 n
-
-end A177189
-
-/-! ## A177189.P4899186598824840022
-
-`∑[round((n/4)²)%((n+1)^4)]`
--/
-
-namespace A177189.P4899186598824840022
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((n : ℚ) / 4) ^ 2)) ((n + 1) ^ 4 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A177189.P4899186598824840022
-
-namespace A177189
-
-/-- `∑[round((n/4)²)%((n+1)^4)]` -/
-def P4899186598824840022.Spec : Prop :=
-  ∀ n, P4899186598824840022.a n = A177189 n
 
 end A177189
 

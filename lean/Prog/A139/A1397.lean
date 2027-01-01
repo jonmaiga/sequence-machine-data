@@ -105,6 +105,9 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -653,6 +656,10 @@ namespace A139701
 /-- `or(1, A140062(n+1)-A000079(n))` -/
 def P2033092659685984891.Spec : Prop :=
   ∀ n, P2033092659685984891.a n = A139701 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P2033092659685984891.correct : P2033092659685984891.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A139701] [A139701.P2033092659685984891.a, A139701.P13454018413338560680.a] [A000079, A000079.P10855139691139572931.a, A140062, A140062.P937066635946769971.a]
 
 end A139701
 
@@ -7132,6 +7139,10 @@ namespace A139741
 def P5135016280846342111.Spec : Prop :=
   ∀ n, P5135016280846342111.a n = A139741 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P5135016280846342111.correct : P5135016280846342111.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A139741] [A139741.P5135016280846342111.a, A139741.P17176577733514973666.a] [A155624, A155624.P16256479816710775269.a]
+
 end A139741
 
 /-! ## A139741.P3588701631328087981
@@ -10200,6 +10211,10 @@ namespace A139757
 def P12570109900456074250.Spec : Prop :=
   ∀ n, P12570109900456074250.a n = A139757 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12570109900456074250.correct : P12570109900456074250.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139757] [A139757.P12570109900456074250.f1, A139757.P12570109900456074250.a, A139757.P12680836282204562874.a] []
+
 end A139757
 
 /-! ## A139757.P7034769010636397243
@@ -10225,6 +10240,10 @@ namespace A139757
 /-- `-(Δ[n²]²*xor(n, -1))` -/
 def P7034769010636397243.Spec : Prop :=
   ∀ n, P7034769010636397243.a n = A139757 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7034769010636397243.correct : P7034769010636397243.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139757] [A139757.P7034769010636397243.f1, A139757.P7034769010636397243.a, A139757.P12680836282204562874.a] []
 
 end A139757
 
@@ -10282,6 +10301,10 @@ namespace A139757
 def P18116202902185735011.Spec : Prop :=
   ∀ n, P18116202902185735011.a n = (A139757 n : ℚ)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18116202902185735011.correct : P18116202902185735011.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139757] [A139757.P18116202902185735011.a, A139757.P12680836282204562874.a] []
+
 end A139757
 
 /-! ## A139757.P6411564375081490902
@@ -10304,6 +10327,10 @@ namespace A139757
 /-- `(n+1)/xor(1, 2*n)^-2` -/
 def P6411564375081490902.Spec : Prop :=
   ∀ n, P6411564375081490902.a n = (A139757 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6411564375081490902.correct : P6411564375081490902.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139757] [A139757.P6411564375081490902.a, A139757.P12680836282204562874.a] []
 
 end A139757
 
@@ -10476,6 +10503,10 @@ namespace A139757
 /-- `(n+1)/(1/xor(1, 2*n))^2` -/
 def P13972417434275551569.Spec : Prop :=
   ∀ n, P13972417434275551569.a n = (A139757 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13972417434275551569.correct : P13972417434275551569.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139757] [A139757.P13972417434275551569.a, A139757.P12680836282204562874.a] []
 
 end A139757
 
@@ -12511,27 +12542,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139766.P9401108181748038951
-
-/-!
-# A139767: Let e = 2n+1; consider the cyclotomic cosets C_i of 2 mod e; a(n) = maximal value of minimal number of copies of C_1 needed to add together to get any coset C_i.
-
-The programs for A139767, there is no canonical definition to state claims against.
--/
-
-/-! ## A139767.P18408938628758516271
-
-`A056239(A000374(2*n+3)%A082668(n))`
--/
-
-namespace A139767.P18408938628758516271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A000374 (2 * n + 3)) (A082668 n)).toNat
-
-end
-
-end A139767.P18408938628758516271
 
 /-!
 # A139770: Smallest number having at least as many divisors as n.

@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6964,27 +6965,6 @@ end
 end A104740.P13134240734754944609
 
 /-!
-# A104741: First terms in the rearrangements of integer numbers (see comments).
-
-The programs for A104741, there is no canonical definition to state claims against.
--/
-
-/-! ## A104741.P14439586846431878126
-
-`A336934(A334111(n+1)%A190881(n+3))`
--/
-
-namespace A104741.P14439586846431878126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336934 (Int.tmod (A334111 (n + 1)) (A190881 (n + 3))).toNat
-
-end
-
-end A104741.P14439586846431878126
-
-/-!
 # A104742: Number of rooted maps of (orientable) genus 3 containing n edges.
 
 The programs for A104742, there is no canonical definition to state claims against.
@@ -11512,6 +11492,10 @@ namespace A104777
 def P6446010944666700601.Spec : Prop :=
   ∀ n, (P6446010944666700601.a n : ℤ) = A104777 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P6446010944666700601.correct : P6446010944666700601.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A104777] [A104777.P6446010944666700601.a, A104777.P15788971021228334833.a] [A007310, A007310.P9946423629536973135.a]
+
 end A104777
 
 /-! ## A104777.P4842965429703165561
@@ -11534,6 +11518,10 @@ namespace A104777
 /-- `or(1, 3*n+1)^2` -/
 def P4842965429703165561.Spec : Prop :=
   ∀ n, (P4842965429703165561.a n : ℤ) = A104777 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4842965429703165561.correct : P4842965429703165561.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A104777] [A104777.P4842965429703165561.a, A104777.P15788971021228334833.a] [A007310, A007310.P9946423629536973135.a]
 
 end A104777
 

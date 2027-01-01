@@ -99,11 +99,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -2682,12 +2682,12 @@ The programs for A165621, the canonical program `A165621.P2440575893113926756` i
 The definition of A165621 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A165621.P15834592636095003874
+/-! ## A165621.P17613925773208446147
 
-`A053121(n+1-(2-gcd(2, comp[∑[4*n]]))%10)`
+`A053121(n+1-(2-gcd(2, comp[∑[4*n]])))`
 -/
 
-namespace A165621.P15834592636095003874
+namespace A165621.P17613925773208446147
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -2698,17 +2698,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053121 ((n + 1 : ℤ) - Int.tmod (2 - (Nat.gcd 2 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n) : ℤ)) 10).toNat
+  A053121 ((n + 1 : ℤ) - (2 - (Nat.gcd 2 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n) : ℤ))).toNat
 
 end
 
-end A165621.P15834592636095003874
+end A165621.P17613925773208446147
 
 namespace A165621
 
-/-- `A053121(n+1-(2-gcd(2, comp[∑[4*n]]))%10)` -/
-def P15834592636095003874.Spec : Prop :=
-  ∀ n, P15834592636095003874.a n = A165621 n
+/-- `A053121(n+1-(2-gcd(2, comp[∑[4*n]])))` -/
+def P17613925773208446147.Spec : Prop :=
+  ∀ n, P17613925773208446147.a n = A165621 n
 
 end A165621
 
@@ -6937,36 +6937,6 @@ theorem P3174097142128789711.correct : P3174097142128789711.Spec := by
 
 end A165665
 
-/-! ## A165665.P17814776182404814846
-
-`Δ[(1-2^(n%(n+1)))²]`
--/
-
-namespace A165665.P17814776182404814846
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 - (2 ^ (n % (n + 1)) : ℤ)) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A165665.P17814776182404814846
-
-namespace A165665
-
-/-- `Δ[(1-2^(n%(n+1)))²]` -/
-def P17814776182404814846.Spec : Prop :=
-  ∀ n, P17814776182404814846.a n = A165665 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P17814776182404814846.correct : P17814776182404814846.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A165665] [A165665.P17814776182404814846.f1, A165665.P17814776182404814846.a, A165665.P4989862259801627612.a] []
-
-end A165665
-
 /-! ## A165665.P12602634137749481174
 
 `Δ[Δ[2*a(n-1)-n]²]` with `a(0)=1`
@@ -7389,28 +7359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A165666.P9472956759500168025
-
-/-! ## A165666.P13518818890501748230
-
-`∪[A038959(n+1)%A373108(n), A038957(n+1)]`
--/
-
-namespace A165666.P13518818890501748230
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A038959 (n + 1)) (A373108 n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038957 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A165666.P13518818890501748230
 
 /-! ## A165666.P9177445141186093523
 
@@ -8844,6 +8792,10 @@ namespace A165680
 def P5473506663556140396.Spec : Prop :=
   ∀ n, (P5473506663556140396.a n : ℤ) = A165680 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5473506663556140396.correct : P5473506663556140396.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A165680] [A165680.P5473506663556140396.a, A165680.P13433390768109348712.a] []
+
 end A165680
 
 /-! ## A165680.P4879551015229641318
@@ -10100,21 +10052,6 @@ end A165684
 
 The programs for A165685, there is no canonical definition to state claims against.
 -/
-
-/-! ## A165685.P8690030684132221218
-
-`A165684(A152271(n)%A141214(n+1))`
--/
-
-namespace A165685.P8690030684132221218
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165684 (Int.tmod (A152271 n) (A141214 (n + 1))).toNat
-
-end
-
-end A165685.P8690030684132221218
 
 /-! ## A165685.P15601342522754891151
 

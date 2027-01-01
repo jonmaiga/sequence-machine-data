@@ -45,12 +45,12 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.window7_closers_references
@@ -2570,21 +2570,6 @@ end A041241
 
 The programs for A041246, there is no canonical definition to state claims against.
 -/
-
-/-! ## A041246.P16219684742500532091
-
-`a(n-1)%A197459(3*n+4)+a(n-2)` with `a(0)=11, a(1)=12`
--/
-
-namespace A041246.P16219684742500532091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [11, 12] fun n a =>
-  Int.tmod (a (n - 1)) (A197459 (3 * n + 4)) + a (n - 2)
-
-end
-
-end A041246.P16219684742500532091
 
 /-! ## A041246.P3633884863107245055
 
@@ -5128,6 +5113,10 @@ namespace A041275
 /-- `(and(1, n)+1)*A042151(n)` -/
 def P8937844794861510320.Spec : Prop :=
   ∀ n, P8937844794861510320.a n = A041275 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P8937844794861510320.correct : P8937844794861510320.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A041275] [A041275.P8937844794861510320.a, A041275.P8845619507041156250.a] [A042151, A042151.P8442895041224723279.a]
 
 end A041275
 

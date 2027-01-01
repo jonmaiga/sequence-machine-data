@@ -98,14 +98,14 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2595,6 +2595,10 @@ namespace A136516
 def P14935049909990211844.Spec : Prop :=
   ∀ n, P14935049909990211844.a n = A136516 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14935049909990211844.correct : P14935049909990211844.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A136516] [A136516.P14935049909990211844.a, A136516.P4207146833680102269.a] []
+
 end A136516
 
 /-! ## A136516.P2455052921403413163
@@ -4158,36 +4162,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136529.P15446703215957984948
-
-/-! ## A136529.P16921089125635422285
-
-`A062011(A020639(n+2)%(A090513(2*(n+1))+1)+1)/2`
--/
-
-namespace A136529.P16921089125635422285
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A062011 (Int.tmod (A020639 (n + 2)) (A090513 (2 * (n + 1)) + 1) + 1).toNat : ℚ) / 2
-
-end
-
-end A136529.P16921089125635422285
-
-/-! ## A136529.P17992491281836497393
-
-`A136528(A092067(n+1)%A050519(n+1))`
--/
-
-namespace A136529.P17992491281836497393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136528 (Int.tmod (A092067 (n + 1)) (A050519 (n + 1))).toNat
-
-end
-
-end A136529.P17992491281836497393
 
 /-! ## A136529.P12192608713449276319
 
@@ -8109,6 +8083,10 @@ namespace A136574
 /-- `∑[xor(-n!, -1)]+1` -/
 def P14117407344093899301.Spec : Prop :=
   ∀ n, P14117407344093899301.a n = A136574 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14117407344093899301.correct : P14117407344093899301.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A136574] [A136574.P14117407344093899301.f1, A136574.P14117407344093899301.a, A136574.P13021674049424972667.a] []
 
 end A136574
 

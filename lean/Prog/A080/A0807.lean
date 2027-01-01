@@ -112,6 +112,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6770,6 +6771,10 @@ namespace A080737
 def P3381391483082277231.Spec : Prop :=
   ∀ n, P3381391483082277231.a n = A080737 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3381391483082277231.correct : P3381391483082277231.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A080737] [A080737.P3381391483082277231.a, A080737.P2999580833327456197.a] [A067240, A067240.P3266130279275368684.a, A003557, A003557.P6364735403900941810.a, A008475, A008475.P2912436043946083167.f1, A008475.P2912436043946083167.a, A056169, A056169.P17430176249366647977.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A055231, A055231.P8962300905713718501.a, A071773, A071773.P10551485978970375506.a]
+
 end A080737
 
 /-! ## A080737.P30410957494333144
@@ -7723,21 +7728,6 @@ end
 
 end A080747.P16714311856182994765
 
-/-! ## A080747.P9081217185928614917
-
-`A306487(n+1)%A059666(n+1)`
--/
-
-namespace A080747.P9081217185928614917
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A306487 (n + 1)) (A059666 (n + 1))
-
-end
-
-end A080747.P9081217185928614917
-
 /-! ## A080747.P245115034555990421
 
 `lcm(A123271(n+2), A306487(n+1))`
@@ -7767,21 +7757,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080747.P12766478237048448351
-
-/-! ## A080747.P9090099059061805518
-
-`A306487(n+1)%A050814(n+1)`
--/
-
-namespace A080747.P9090099059061805518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A306487 (n + 1)) (A050814 (n + 1))
-
-end
-
-end A080747.P9090099059061805518
 
 /-!
 # A080748: Number of distinct prime factors of n-th Fermat pseudoprime to base 2.
@@ -9350,35 +9325,6 @@ def P4695338702401121743.Spec : Prop :=
 
 end A080755
 
-/-! ## A080755.P14352421817867374393
-
-`∑[Δ[ceil(n/(2-sqrt(2)))]%4]`
--/
-
-namespace A080755.P14352421817867374393
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) / (2 - Real.sqrt (2 : ℝ))⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A080755.P14352421817867374393
-
-namespace A080755
-
-/-- `∑[Δ[ceil(n/(2-sqrt(2)))]%4]` -/
-def P14352421817867374393.Spec : Prop :=
-  ∀ n, P14352421817867374393.a n = A080755 (n + 1)
-
-end A080755
-
 /-! ## A080755.P18435923184947934400
 
 `n+1-floor(xor(n, -1)/sqrt(2))`
@@ -10393,32 +10339,6 @@ namespace A080757
 /-- `log2(runs[ceil((n+1)/sqrt(3))])+1` -/
 def P12483505811945665528.Spec : Prop :=
   ∀ n, P12483505811945665528.a n = (A080757 n : ℝ)
-
-end A080757
-
-/-! ## A080757.P5615862305636818554
-
-`Δ[floor(n/sqrt(1/3))]%(n+4)`
--/
-
-namespace A080757.P5615862305636818554
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.sqrt ((1 : ℚ) / 3 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (n + 4 : ℤ)
-
-end
-
-end A080757.P5615862305636818554
-
-namespace A080757
-
-/-- `Δ[floor(n/sqrt(1/3))]%(n+4)` -/
-def P5615862305636818554.Spec : Prop :=
-  ∀ n, P5615862305636818554.a n = A080757 n
 
 end A080757
 
@@ -11713,32 +11633,6 @@ namespace A080764
 /-- `dr(Δ[floor((n+1)/sqrt(2))])` -/
 def P12822094786210563328.Spec : Prop :=
   ∀ n, (P12822094786210563328.a n : ℤ) = A080764 n
-
-end A080764
-
-/-! ## A080764.P5360131813675087817
-
-`Δ[floor((n+1)/sqrt(2))]%2`
--/
-
-namespace A080764.P5360131813675087817
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) / Real.sqrt (2 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A080764.P5360131813675087817
-
-namespace A080764
-
-/-- `Δ[floor((n+1)/sqrt(2))]%2` -/
-def P5360131813675087817.Spec : Prop :=
-  ∀ n, P5360131813675087817.a n = A080764 n
 
 end A080764
 

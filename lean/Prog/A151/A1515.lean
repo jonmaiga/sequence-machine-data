@@ -80,7 +80,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -89,6 +88,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7504,6 +7504,10 @@ namespace A151575
 /-- `xor(1, A171501(n))` -/
 def P15458360168387152896.Spec : Prop :=
   ∀ n, P15458360168387152896.a n = A151575 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P15458360168387152896.correct : P15458360168387152896.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A151575] [A151575.P15458360168387152896.a, A151575.P12730425805375642226.a] [A078008, A078008.P1209086084566211837.a, A171501, A171501.P14509963721716043443.a]
 
 end A151575
 

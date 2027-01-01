@@ -5067,21 +5067,6 @@ end
 
 end A326837.P5297217021606087987
 
-/-! ## A326837.P6292284457130763527
-
-`A326847(n+1)%A002762(n)`
--/
-
-namespace A326837.P6292284457130763527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326847 (n + 1)) (A002762 n)
-
-end
-
-end A326837.P6292284457130763527
-
 /-!
 # A326838: Heinz numbers of non-constant integer partitions whose length and maximum both divide their sum.
 
@@ -5776,21 +5761,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326842.P35506395005678337
-
-/-! ## A326842.P7327491076042799923
-
-`A143873(A032741(n)%A143871(n))`
--/
-
-namespace A326842.P7327491076042799923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143873 (Int.tmod (A032741 n) (A143871 n)).toNat
-
-end
-
-end A326842.P7327491076042799923
 
 /-!
 # A326843: Number of integer partitions of n whose length and maximum both divide n.
@@ -8574,21 +8544,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326874.P3906200533978376170
-
-/-! ## A326874.P17906421833535389945
-
-`A326979(A051038(n+1)%A070040(n+5))`
--/
-
-namespace A326874.P17906421833535389945
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326979 (Int.tmod (A051038 (n + 1)) (A070040 (n + 5))).toNat
-
-end
-
-end A326874.P17906421833535389945
 
 /-! ## A326874.P10230097098707493279
 

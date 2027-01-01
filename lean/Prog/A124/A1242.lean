@@ -1571,21 +1571,6 @@ end A124215.P9409584189271654868
 The programs for A124216, there is no canonical definition to state claims against.
 -/
 
-/-! ## A124216.P5993617901386671490
-
-`A132787(n+1)-A014473(n)%A071855(n+1)`
--/
-
-namespace A124216.P5993617901386671490
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132787 (n + 1) - Int.tmod (A014473 n) (A071855 (n + 1))
-
-end
-
-end A124216.P5993617901386671490
-
 /-! ## A124216.P8305346049657835442
 
 `A122080(A001263(n+1))-A007318(n)`
@@ -1600,21 +1585,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A124216.P8305346049657835442
-
-/-! ## A124216.P1217401734781027259
-
-`A001614(A001263(n+1)%A093416(3*n+2))`
--/
-
-namespace A124216.P1217401734781027259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001614 (Int.tmod (A001263 (n + 1)) (A093416 (3 * n + 2))).toNat
-
-end
-
-end A124216.P1217401734781027259
 
 /-! ## A124216.P11341781525650693351
 

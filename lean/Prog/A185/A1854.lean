@@ -70,13 +70,13 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2323,6 +2323,10 @@ namespace A185438
 def P4525030446096632612.Spec : Prop :=
   ∀ n, P4525030446096632612.a n = A185438 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4525030446096632612.correct : P4525030446096632612.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A185438] [A185438.P4525030446096632612.a, A185438.P17362725107201576435.a] []
+
 end A185438
 
 /-! ## A185438.P2959227994546822845
@@ -2345,6 +2349,10 @@ namespace A185438
 /-- `xor(1, 2*((2*n)²-n))` -/
 def P2959227994546822845.Spec : Prop :=
   ∀ n, P2959227994546822845.a n = A185438 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2959227994546822845.correct : P2959227994546822845.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A185438] [A185438.P2959227994546822845.a, A185438.P17362725107201576435.a] []
 
 end A185438
 
@@ -3938,6 +3946,35 @@ def P11084533502989908359.Spec : Prop :=
 
 end A185456
 
+/-! ## A185456.P10462654711519440784
+
+`eq[0, a(floor(n/2)+1)]` with `a(0)=1, a(1)=0, a(2)=2, a(3)=0, a(4)=1`
+-/
+
+namespace A185456.P10462654711519440784
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 2, 0, 1] fun n f2 =>
+  f2 (⌊(n : ℚ) / 2⌋ + 1).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A185456.P10462654711519440784
+
+namespace A185456
+
+/-- `eq[0, a(floor(n/2)+1)]` -/
+def P10462654711519440784.Spec : Prop :=
+  ∀ n, (P10462654711519440784.a n : ℤ) = A185456 (n + 1)
+
+end A185456
+
 /-! ## A185456.P11303262509427994558
 
 `or(n-1, a(n-1)-1)+2` with `a(0)=1, a(1)=3`
@@ -3958,35 +3995,6 @@ namespace A185456
 /-- `or(n-1, a(n-1)-1)+2` -/
 def P11303262509427994558.Spec : Prop :=
   ∀ n, P11303262509427994558.a n = A185456 (n + 1)
-
-end A185456
-
-/-! ## A185456.P16301431664846567110
-
-`eq[0, a(floor(n/2)+1)%7]` with `a(0)=1, a(1)=0, a(2)=2, a(3)=0, a(4)=1`
--/
-
-namespace A185456.P16301431664846567110
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 2, 0, 1] fun n f2 =>
-  f2 (⌊(n : ℚ) / 2⌋ + 1).toNat % 7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A185456.P16301431664846567110
-
-namespace A185456
-
-/-- `eq[0, a(floor(n/2)+1)%7]` -/
-def P16301431664846567110.Spec : Prop :=
-  ∀ n, (P16301431664846567110.a n : ℤ) = A185456 (n + 1)
 
 end A185456
 

@@ -50,7 +50,6 @@ import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C003
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B006.C001
@@ -61,14 +60,11 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -2146,29 +2142,6 @@ namespace A018007
 /-- `gcd(round(root(11, 3)^n), A000038(n))` -/
 def P6349207247936749749.Spec : Prop :=
   ∀ n, (P6349207247936749749.a n : ℤ) = A018007 n
-
-end A018007
-
-/-! ## A018007.P528259686141062423
-
-`round(root(11, 3)^n)%A164549(n+1)`
--/
-
-namespace A018007.P528259686141062423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((11 : ℝ) ^ (1 / (3 : ℝ))) ^ n)) (A164549 (n + 1))
-
-end
-
-end A018007.P528259686141062423
-
-namespace A018007
-
-/-- `round(root(11, 3)^n)%A164549(n+1)` -/
-def P528259686141062423.Spec : Prop :=
-  ∀ n, P528259686141062423.a n = A018007 n
 
 end A018007
 
@@ -7789,29 +7762,6 @@ The programs for A018031, the canonical program `A018031.P16726517439334196273` 
 The definition of A018031 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 118 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A018031.P5065847697922848629
-
-`round(19^(n/3))%A300765(n+1)`
--/
-
-namespace A018031.P5065847697922848629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((19 : ℝ) ^ ((n : ℚ) / 3 : ℝ))) (A300765 (n + 1))
-
-end
-
-end A018031.P5065847697922848629
-
-namespace A018031
-
-/-- `round(19^(n/3))%A300765(n+1)` -/
-def P5065847697922848629.Spec : Prop :=
-  ∀ n, P5065847697922848629.a n = A018031 n
-
-end A018031
-
 /-! ## A018031.P9208585519595696270
 
 `round(sqrt(A018030(2*n)))`
@@ -8552,29 +8502,6 @@ The programs for A018034, the canonical program `A018034.P5652497311994361569` i
 The definition of A018034 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 116 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A018034.P351934015245521545
-
-`round(20^(n/3))%A137713(3*(n+1))`
--/
-
-namespace A018034.P351934015245521545
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((20 : ℝ) ^ ((n : ℚ) / 3 : ℝ))) (A137713 (3 * (n + 1)))
-
-end
-
-end A018034.P351934015245521545
-
-namespace A018034
-
-/-- `round(20^(n/3))%A137713(3*(n+1))` -/
-def P351934015245521545.Spec : Prop :=
-  ∀ n, P351934015245521545.a n = A018034 n
-
-end A018034
-
 /-! ## A018034.P13950188727328271421
 
 `round(round(20^(n/2))^(2/3))`
@@ -8637,29 +8564,6 @@ namespace A018034
 /-- `ceil(A018035(2*n)/A018035(n))` -/
 def P17079249861075978584.Spec : Prop :=
   ∀ n, P17079249861075978584.a n = A018034 n
-
-end A018034
-
-/-! ## A018034.P6851636849120879010
-
-`round(20^(n/3))%A278346(A008706(n))`
--/
-
-namespace A018034.P6851636849120879010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((20 : ℝ) ^ ((n : ℚ) / 3 : ℝ))) (A278346 (A008706 n).toNat)
-
-end
-
-end A018034.P6851636849120879010
-
-namespace A018034
-
-/-- `round(20^(n/3))%A278346(A008706(n))` -/
-def P6851636849120879010.Spec : Prop :=
-  ∀ n, P6851636849120879010.a n = A018034 n
 
 end A018034
 
@@ -9326,29 +9230,10 @@ end A018036
 /-!
 # A018037: Powers of cube root of 21 rounded to nearest integer.
 
-The programs for A018037, the canonical program `A018037.P11225067572236605742` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018037 has offset 0).
+The programs for A018037, the canonical program `A018037.P13640782452945944227` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018037 has offset 0).
 
-The definition of A018037 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 196 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018037 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 114 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A018037.P11225067572236605742
-
-`round(21^(n/3))%A183712(n+1)`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018037
-
-/-- `round(21^(n/3))%A183712(n+1)` -/
-def P11225067572236605742.Spec : Prop :=
-  ∀ n, P11225067572236605742.a n = A018037 n
-
-theorem P11225067572236605742.correct : P11225067572236605742.Spec := by
-  intro n
-  simp only [A018037]
-
-end A018037
 
 /-! ## A018037.P6848881976056521151
 
@@ -9399,17 +9284,9 @@ end A018037
 /-! ## A018037.P13640782452945944227
 
 `floor(A018036(2*n)/A018036(n))`
+
+The canonical program, it is in `Seq.B001.C000`.
 -/
-
-namespace A018037.P13640782452945944227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A018036 (2 * n) : ℚ) / (A018036 n : ℚ)⌋
-
-end
-
-end A018037.P13640782452945944227
 
 namespace A018037
 
@@ -9417,28 +9294,9 @@ namespace A018037
 def P13640782452945944227.Spec : Prop :=
   ∀ n, P13640782452945944227.a n = A018037 n
 
-end A018037
-
-/-! ## A018037.P13411667911353377943
-
-`round(21^(n/3))%A001555(n)`
--/
-
-namespace A018037.P13411667911353377943
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((21 : ℝ) ^ ((n : ℚ) / 3 : ℝ))) (A001555 n)
-
-end
-
-end A018037.P13411667911353377943
-
-namespace A018037
-
-/-- `round(21^(n/3))%A001555(n)` -/
-def P13411667911353377943.Spec : Prop :=
-  ∀ n, P13411667911353377943.a n = A018037 n
+theorem P13640782452945944227.correct : P13640782452945944227.Spec := by
+  intro n
+  simp only [A018037]
 
 end A018037
 
@@ -9913,29 +9771,10 @@ end A018039
 /-!
 # A018040: Powers of cube root of 22 rounded to nearest integer.
 
-The programs for A018040, the canonical program `A018040.P12584903542677254656` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018040 has offset 0).
+The programs for A018040, the canonical program `A018040.P7530210667363858858` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018040 has offset 0).
 
-The definition of A018040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 174 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 112 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A018040.P12584903542677254656
-
-`round(22^(n/3))%A106257(n+1)`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018040
-
-/-- `round(22^(n/3))%A106257(n+1)` -/
-def P12584903542677254656.Spec : Prop :=
-  ∀ n, P12584903542677254656.a n = A018040 n
-
-theorem P12584903542677254656.correct : P12584903542677254656.Spec := by
-  intro n
-  simp only [A018040]
-
-end A018040
 
 /-! ## A018040.P14911402512243892213
 
@@ -10009,23 +9848,19 @@ end A018040
 /-! ## A018040.P7530210667363858858
 
 `floor(A018039(2*n)/A018039(n))`
+
+The canonical program, it is in `Seq.B001.C000`.
 -/
-
-namespace A018040.P7530210667363858858
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(A018039 (2 * n) : ℚ) / (A018039 n : ℚ)⌋
-
-end
-
-end A018040.P7530210667363858858
 
 namespace A018040
 
 /-- `floor(A018039(2*n)/A018039(n))` -/
 def P7530210667363858858.Spec : Prop :=
   ∀ n, P7530210667363858858.a n = A018040 n
+
+theorem P7530210667363858858.correct : P7530210667363858858.Spec := by
+  intro n
+  simp only [A018040]
 
 end A018040
 
@@ -11471,29 +11306,6 @@ theorem P4298966318019453348.correct : P4298966318019453348.Spec := by
 
 end A018046
 
-/-! ## A018046.P13667325368198792060
-
-`round(24^(n/3))%A254463(n)`
--/
-
-namespace A018046.P13667325368198792060
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((24 : ℝ) ^ ((n : ℚ) / 3 : ℝ))) (A254463 n)
-
-end
-
-end A018046.P13667325368198792060
-
-namespace A018046
-
-/-- `round(24^(n/3))%A254463(n)` -/
-def P13667325368198792060.Spec : Prop :=
-  ∀ n, P13667325368198792060.a n = A018046 n
-
-end A018046
-
 /-! ## A018046.P16369246027015096924
 
 `ceil(A018047(2*n)/A018047(n))`
@@ -12375,29 +12187,6 @@ def P5319960098338900082.Spec : Prop :=
 
 end A018050
 
-/-! ## A018050.P12603664415383530074
-
-`ceil(sqrt(sqrt(2^n)))%A000051(n)`
--/
-
-namespace A018050.P12603664415383530074
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈Real.sqrt (Real.sqrt (2 ^ n : ℝ))⌉ (A000051 n)
-
-end
-
-end A018050.P12603664415383530074
-
-namespace A018050
-
-/-- `ceil(sqrt(sqrt(2^n)))%A000051(n)` -/
-def P12603664415383530074.Spec : Prop :=
-  ∀ n, P12603664415383530074.a n = A018050 n
-
-end A018050
-
 /-! ## A018050.P2551069692363045351
 
 `fp[log2(n²²+1)]`
@@ -12670,29 +12459,6 @@ namespace A018052
 /-- `cos(-π)²*round(sqrt(sqrt(3)^n))` -/
 def P8117050496722477792.Spec : Prop :=
   ∀ n, P8117050496722477792.a n = (A018052 n : ℝ)
-
-end A018052
-
-/-! ## A018052.P3548097558231986504
-
-`round(sqrt(sqrt(3)^n))%A059162(n)`
--/
-
-namespace A018052.P3548097558231986504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (Real.sqrt (3 : ℝ) ^ n))) (A059162 n)
-
-end
-
-end A018052.P3548097558231986504
-
-namespace A018052
-
-/-- `round(sqrt(sqrt(3)^n))%A059162(n)` -/
-def P3548097558231986504.Spec : Prop :=
-  ∀ n, P3548097558231986504.a n = A018052 n
 
 end A018052
 

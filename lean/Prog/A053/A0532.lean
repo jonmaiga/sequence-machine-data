@@ -116,6 +116,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6122,6 +6123,10 @@ namespace A053222
 /-- `Δ[7*A000203(-xor(n, -1))]/7` -/
 def P3008182973408993628.Spec : Prop :=
   ∀ n, P3008182973408993628.a n = (A053222 (n + 1) : ℚ)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3008182973408993628.correct : P3008182973408993628.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053222] [A053222.P3008182973408993628.f1, A053222.P3008182973408993628.a, A053222.P10935068220858784370.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A053222
 
@@ -13480,21 +13485,6 @@ end
 
 end A053260.P1228992440619073896
 
-/-! ## A053260.P6798185238704643758
-
-`A194083(n)-A008619(A025876(2*n)%A239010(n+2))`
--/
-
-namespace A053260.P6798185238704643758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194083 n - A008619 (Int.tmod (A025876 (2 * n)) (A239010 (n + 2))).toNat
-
-end
-
-end A053260.P6798185238704643758
-
 /-! ## A053260.P938575402109959851
 
 `A008676(lt[A003114(n), A195161(n)])`
@@ -13551,21 +13541,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053261.P225992106241991138
-
-/-! ## A053261.P3163844802399697314
-
-`A008619(A025876(2*n)%A239010(n+2))`
--/
-
-namespace A053261.P3163844802399697314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A025876 (2 * n)) (A239010 (n + 2))).toNat
-
-end
-
-end A053261.P3163844802399697314
 
 /-!
 # A053262: Coefficients of the 5th-order mock theta function chi_0(q).

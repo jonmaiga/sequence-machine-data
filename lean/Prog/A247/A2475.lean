@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -906,21 +907,6 @@ end
 
 end A247505.P842464413967122001
 
-/-! ## A247505.P8401679663487427536
-
-`A011371(A316723(n)%A129286(n))`
--/
-
-namespace A247505.P8401679663487427536
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011371 (Int.tmod (A316723 n) (A129286 n)).toNat
-
-end
-
-end A247505.P8401679663487427536
-
 /-! ## A247505.P8369626725826125425
 
 `A186732(n+1)%A152977(n)`
@@ -1107,28 +1093,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247507.P18312181754502486859
-
-/-! ## A247507.P8998289742554763474
-
-`A294498(comp[∑[n-1]]%A211746(n+1))`
--/
-
-namespace A247507.P8998289742554763474
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294498 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A211746 (n + 1))).toNat
-
-end
-
-end A247507.P8998289742554763474
 
 /-! ## A247507.P5185836721096218257
 
@@ -4689,6 +4653,10 @@ namespace A247541
 def P17196411909963690936.Spec : Prop :=
   ∀ n, P17196411909963690936.a n = A247541 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17196411909963690936.correct : P17196411909963690936.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A247541] [A247541.P17196411909963690936.a, A247541.P3935640903610456510.a] []
+
 end A247541
 
 /-! ## A247541.P5770158572946889242
@@ -4711,6 +4679,10 @@ namespace A247541
 /-- `-xor(7*n², -1)` -/
 def P5770158572946889242.Spec : Prop :=
   ∀ n, P5770158572946889242.a n = A247541 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5770158572946889242.correct : P5770158572946889242.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A247541] [A247541.P5770158572946889242.a, A247541.P3935640903610456510.a] []
 
 end A247541
 

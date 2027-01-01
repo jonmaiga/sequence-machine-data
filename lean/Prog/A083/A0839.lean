@@ -64,7 +64,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -5466,29 +5465,29 @@ def P1098001082068220569.Spec : Prop :=
 
 end A083922
 
-/-! ## A083922.P18348656761225593881
+/-! ## A083922.P7654179227784518029
 
-`∑[a(a(n-1)*A288932(n+2))%3]` with `a(0)=1, a(1)=2`
+`∑[a(a(n-1)*A288932(n+2))]` with `a(0)=1, a(1)=2`
 -/
 
-namespace A083922.P18348656761225593881
+namespace A083922.P7654179227784518029
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n f1 =>
-  f1 ((f1 (n - 1) : ℤ) * A288932 (n + 2)).toNat % 3
+  f1 ((f1 (n - 1) : ℤ) * A288932 (n + 2)).toNat
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A083922.P18348656761225593881
+end A083922.P7654179227784518029
 
 namespace A083922
 
-/-- `∑[a(a(n-1)*A288932(n+2))%3]` -/
-def P18348656761225593881.Spec : Prop :=
-  ∀ n, (P18348656761225593881.a n : ℤ) = A083922 (n + 1)
+/-- `∑[a(a(n-1)*A288932(n+2))]` -/
+def P7654179227784518029.Spec : Prop :=
+  ∀ n, (P7654179227784518029.a n : ℤ) = A083922 (n + 1)
 
 end A083922
 
@@ -10638,27 +10637,6 @@ end
 end A083984.P6900635048996867394
 
 /-!
-# A083985: If k is a number with exactly two distinct decimal digits, say a and b, neither of which is 0 (i.e., a member of A101594), define the self-complement of k, SC(k), to be the number obtained by replacing a with b and vice versa. Then a(n) = gcd(A101594(n), SC(A101594(n))).
-
-The programs for A083985, there is no canonical definition to state claims against.
--/
-
-/-! ## A083985.P13628507792568266358
-
-`A055483(A125290(n+1)%A345803(2*(n+1)))`
--/
-
-namespace A083985.P13628507792568266358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055483 (Int.tmod (A125290 (n + 1)) (A345803 (2 * (n + 1)))).toNat
-
-end
-
-end A083985.P13628507792568266358
-
-/-!
 # A083986: If k is a number with exactly two distinct decimal digits, say a and b, neither of which is 0 (i.e., a member of A101594), define the self-complement of k, SC(k), to be the number obtained by replacing a with b and vice versa. Then a(n) = lcm(A101594(n), SC(A101594(n))).
 
 The programs for A083986, there is no canonical definition to state claims against.
@@ -10879,21 +10857,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A083991.P2898566240284414179
-
-/-! ## A083991.P7688577988252883307
-
-`A372082(n+1)%A058324(3*(n+1))`
--/
-
-namespace A083991.P7688577988252883307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A372082 (n + 1)) (A058324 (3 * (n + 1)))
-
-end
-
-end A083991.P7688577988252883307
 
 /-! ## A083991.P15427104299213056497
 

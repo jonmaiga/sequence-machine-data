@@ -104,6 +104,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6688,21 +6689,6 @@ end A153239.P11494366129640548323
 The programs for A153240, there is no canonical definition to state claims against.
 -/
 
-/-! ## A153240.P3287308234008924951
-
-`A153241(n)%A001333(n)`
--/
-
-namespace A153240.P3287308234008924951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153241 n) (A001333 n)
-
-end
-
-end A153240.P3287308234008924951
-
 /-! ## A153240.P7388944794448742682
 
 `A360480(A046644(n+1))+A153241(n)`
@@ -6762,36 +6748,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153240.P11697087089864094679
-
-/-! ## A153240.P4507723909801291623
-
-`A153241(n)%A000501(n)`
--/
-
-namespace A153240.P4507723909801291623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153241 n) (A000501 n)
-
-end
-
-end A153240.P4507723909801291623
-
-/-! ## A153240.P17549075865504051081
-
-`A153241(n)%A000055(n)`
--/
-
-namespace A153240.P17549075865504051081
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153241 n) (A000055 n)
-
-end
-
-end A153240.P17549075865504051081
 
 /-! ## A153240.P3633552763968450234
 
@@ -8993,6 +8949,10 @@ namespace A153257
 /-- `xor(-1, -(∑[n-1]*2*n))` -/
 def P14422914455337232634.Spec : Prop :=
   ∀ n, P14422914455337232634.a n = A153257 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14422914455337232634.correct : P14422914455337232634.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A153257] [A153257.P14422914455337232634.f1, A153257.P14422914455337232634.a, A153257.P10992381773923415324.a] []
 
 end A153257
 

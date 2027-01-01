@@ -44,7 +44,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
@@ -2580,29 +2579,6 @@ def P18339645185212350641.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P18339645185212350641.correct : P18339645185212350641.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A191014] [A191014.P18339645185212350641.a, A191014.P1046555839299162881.a] [A001353, A001353.P13512861713370832559.a, A002605, A002605.P4908228614026404610.a, A006253, A006253.P17136310962896981150.a]
-
-end A191014
-
-/-! ## A191014.P11464734669643546992
-
-`lcm(A002605(n)%A001075(n), A120893(n))`
--/
-
-namespace A191014.P11464734669643546992
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A002605 n) (A001075 n)) (A120893 n)
-
-end
-
-end A191014.P11464734669643546992
-
-namespace A191014
-
-/-- `lcm(A002605(n)%A001075(n), A120893(n))` -/
-def P11464734669643546992.Spec : Prop :=
-  ∀ n, (P11464734669643546992.a n : ℤ) = A191014 n
 
 end A191014
 
@@ -11043,21 +11019,6 @@ end
 
 end A191047.P1453139353981224523
 
-/-! ## A191047.P13305091265817147380
-
-`A117366(A317964(n+4)%A223631(n+3))`
--/
-
-namespace A191047.P13305091265817147380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117366 (Int.tmod (A317964 (n + 4)) (A223631 (n + 3))).toNat
-
-end
-
-end A191047.P13305091265817147380
-
 /-!
 # A191048: Primes that are squares mod 79.
 
@@ -19445,21 +19406,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191090.P9176451039785344302
-
-/-! ## A191090.P13566527778292256366
-
-`A241898(n+1)%A002907(n)`
--/
-
-namespace A191090.P13566527778292256366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A241898 (n + 1)) (A002907 n)
-
-end
-
-end A191090.P13566527778292256366
 
 /-!
 # A191091: Least number of squares required when writing n as a sum of squares with the smallest square as large as possible.

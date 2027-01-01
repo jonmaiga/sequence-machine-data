@@ -1248,24 +1248,6 @@ end
 
 end A177518.P8522073721400452848
 
-/-! ## A177518.P6975581313667364705
-
-`record[A242820(n)%A218350(n+1)]`
--/
-
-namespace A177518.P6975581313667364705
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A242820 n) (A218350 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A177518.P6975581313667364705
-
 /-!
 # A177519: Number of permutations of 1..n avoiding adjacent step pattern up, down, down, up.
 
@@ -1685,21 +1667,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177525.P8315311693711936413
-
-/-! ## A177525.P8529337806304982405
-
-`A177532(n)%A176692(n)`
--/
-
-namespace A177525.P8529337806304982405
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A177532 n) (A176692 n)
-
-end
-
-end A177525.P8529337806304982405
 
 /-! ## A177525.P4658600847448578010
 

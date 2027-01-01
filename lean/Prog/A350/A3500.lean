@@ -3720,36 +3720,6 @@ end
 
 end A350063.P6512963013096610230
 
-/-! ## A350063.P12462715188571702803
-
-`A333255(A350065(n+1)%A144325(n+1))`
--/
-
-namespace A350063.P12462715188571702803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333255 (Int.tmod (A350065 (n + 1)) (A144325 (n + 1))).toNat
-
-end
-
-end A350063.P12462715188571702803
-
-/-! ## A350063.P3346798246829344638
-
-`A004275(A324117(n+1)%A141214(n))`
--/
-
-namespace A350063.P3346798246829344638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004275 (Int.tmod (A324117 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A350063.P3346798246829344638
-
 /-! ## A350063.P1570704695858476555
 
 `A346700(A350065(n+1)^A350065(n+1))`

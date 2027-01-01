@@ -64,7 +64,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -99,6 +98,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1370,6 +1370,10 @@ namespace A097110
 /-- `and(1, n+1)+2*a(n-2)` -/
 def P8473201534254691436.Spec : Prop :=
   ∀ n, (P8473201534254691436.a n : ℤ) = A097110 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8473201534254691436.correct : P8473201534254691436.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097110] [A097110.P8473201534254691436.a, A097110.P16654272147198244145.a] []
 
 end A097110
 
@@ -3350,29 +3354,6 @@ namespace A097123
 /-- `∑{#}[n, C(n, #)*A133851(#)]` -/
 def P1915718963733340718.Spec : Prop :=
   ∀ n, P1915718963733340718.a n = A097123 n
-
-end A097123
-
-/-! ## A097123.P2171246253329194450
-
-`A042968(A378850(n)%A062934(3*n+4))`
--/
-
-namespace A097123.P2171246253329194450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A042968 (Int.tmod (A378850 n) (A062934 (3 * n + 4))).toNat
-
-end
-
-end A097123.P2171246253329194450
-
-namespace A097123
-
-/-- `A042968(A378850(n)%A062934(3*n+4))` -/
-def P2171246253329194450.Spec : Prop :=
-  ∀ n, P2171246253329194450.a n = A097123 n
 
 end A097123
 
@@ -8435,6 +8416,10 @@ namespace A097141
 def P15365806429452443227.Spec : Prop :=
   ∀ n, P15365806429452443227.a n = A097141 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15365806429452443227.correct : P15365806429452443227.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097141] [A097141.P15365806429452443227.a, A097141.P10353127114285959957.a] []
+
 end A097141
 
 /-! ## A097141.P7988895158870120318
@@ -8507,6 +8492,10 @@ namespace A097141
 /-- `2-xor(1, a(n-1)+2)` -/
 def P5397886965817954369.Spec : Prop :=
   ∀ n, P5397886965817954369.a n = A097141 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5397886965817954369.correct : P5397886965817954369.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097141] [A097141.P5397886965817954369.a, A097141.P10353127114285959957.a] []
 
 end A097141
 
@@ -8634,6 +8623,10 @@ namespace A097141
 def P5283869812609665497.Spec : Prop :=
   ∀ n, P5283869812609665497.a n = A097141 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5283869812609665497.correct : P5283869812609665497.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097141] [A097141.P5283869812609665497.a, A097141.P10353127114285959957.a] []
+
 end A097141
 
 /-! ## A097141.P7611905049489224751
@@ -8656,6 +8649,10 @@ namespace A097141
 /-- `1-a(n-1)-2*and(1, n)` -/
 def P7611905049489224751.Spec : Prop :=
   ∀ n, P7611905049489224751.a n = A097141 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7611905049489224751.correct : P7611905049489224751.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097141] [A097141.P7611905049489224751.a, A097141.P10353127114285959957.a] []
 
 end A097141
 
@@ -9844,6 +9841,10 @@ namespace A097163
 def P6883622653515924887.Spec : Prop :=
   ∀ n, (P6883622653515924887.a n : ℤ) = A097163 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6883622653515924887.correct : P6883622653515924887.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097163] [A097163.P6883622653515924887.a, A097163.P15039010162723198516.a] []
+
 end A097163
 
 /-! ## A097163.P8307350826853549621
@@ -9866,6 +9867,10 @@ namespace A097163
 /-- `xor(1, 4*a(n-2))` -/
 def P8307350826853549621.Spec : Prop :=
   ∀ n, (P8307350826853549621.a n : ℤ) = A097163 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8307350826853549621.correct : P8307350826853549621.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097163] [A097163.P8307350826853549621.a, A097163.P15039010162723198516.a] []
 
 end A097163
 
@@ -12486,27 +12491,6 @@ def P8626109460399020496.Spec : Prop :=
   ∀ n, P8626109460399020496.a n = (A097178 n : ℚ)
 
 end A097178
-
-/-!
-# A097179: Triangle read by rows in which row n gives coefficients of polynomial R_n(y) that satisfies R_n(1/2) = 4^n, where R_n(y) forms the initial (n+1) terms of g.f. A077860(y)^(n+1).
-
-The programs for A097179, there is no canonical definition to state claims against.
--/
-
-/-! ## A097179.P5698347651083848624
-
-`A112351(A245300(n))%A310398(A000108(n))`
--/
-
-namespace A097179.P5698347651083848624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112351 (A245300 n).toNat) (A310398 (A000108 n).toNat)
-
-end
-
-end A097179.P5698347651083848624
 
 /-!
 # A097180: Row sums of triangle A097179, in which the n-th row polynomial R_n(y) is formed from the initial (n+1) terms of g.f. A077860(y)^(n+1), where R_n(1/2) = 4^n for all n>=0.

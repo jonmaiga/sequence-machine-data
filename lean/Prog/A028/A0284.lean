@@ -98,6 +98,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -108,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -196,6 +198,10 @@ namespace A028400
 /-- `xor(-1, 2^n)^2` -/
 def P8191569570621807206.Spec : Prop :=
   ∀ n, P8191569570621807206.a n = A028400 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8191569570621807206.correct : P8191569570621807206.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A028400] [A028400.P8191569570621807206.a, A028400.P8275181187823269939.a] []
 
 end A028400
 
@@ -5582,20 +5588,20 @@ end
 
 end A028438.P5939687415610991704
 
-/-! ## A028438.P17069800177945790156
+/-! ## A028438.P4825989502666428751
 
-`A004768(n)-val(A000430(A240875(n)+1), 2)%2`
+`A004768(n)-val(A000430(A240875(n)+1), 2)`
 -/
 
-namespace A028438.P17069800177945790156
+namespace A028438.P4825989502666428751
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004768 n - ((SequenceMachineLib.valuation (A000430 (A240875 n + 1).toNat).toNat 2 % 2 : ℕ) : ℤ)
+  A004768 n - (SequenceMachineLib.valuation (A000430 (A240875 n + 1).toNat).toNat 2 : ℤ)
 
 end
 
-end A028438.P17069800177945790156
+end A028438.P4825989502666428751
 
 /-! ## A028438.P461134937642063798
 

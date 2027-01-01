@@ -3162,21 +3162,6 @@ end
 
 end A046218.P5531685990729679290
 
-/-! ## A046218.P7182252759840464643
-
-`A046221(n+1)%A002907(n)`
--/
-
-namespace A046218.P7182252759840464643
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046221 (n + 1)) (A002907 n)
-
-end
-
-end A046218.P7182252759840464643
-
 /-!
 # A046219: Denominators of elements of 1/2-Pascal triangle (by row).
 

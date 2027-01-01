@@ -333,20 +333,20 @@ end
 
 end A108602.P7877058935208715860
 
-/-! ## A108602.P12649313234292138197
+/-! ## A108602.P6482028203273466578
 
-`A056239(A272605(n+1))`
+`A055396(A272605(n+1))`
 -/
 
-namespace A108602.P12649313234292138197
+namespace A108602.P6482028203273466578
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (A272605 (n + 1)).toNat
+  A055396 (A272605 (n + 1)).toNat
 
 end
 
-end A108602.P12649313234292138197
+end A108602.P6482028203273466578
 
 /-! ## A108602.P2170762466127955984
 
@@ -362,21 +362,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108602.P2170762466127955984
-
-/-! ## A108602.P10135389865807173070
-
-`A055396(A272605(n+1)%(n+2))`
--/
-
-namespace A108602.P10135389865807173070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055396 (Int.tmod (A272605 (n + 1)) (n + 2 : ℤ)).toNat
-
-end
-
-end A108602.P10135389865807173070
 
 /-! ## A108602.P7517690898977882453
 
@@ -437,21 +422,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108602.P9226200367153232289
-
-/-! ## A108602.P10370444108374157312
-
-`A055396(A272605(n+1)²)`
--/
-
-namespace A108602.P10370444108374157312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055396 (A272605 (n + 1) ^ 2).toNat
-
-end
-
-end A108602.P10370444108374157312
 
 /-! ## A108602.P9398325331786230398
 
@@ -4016,27 +3986,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108620.P3189501686993413353
-
-/-!
-# A108621: Pi self-erasure.
-
-The programs for A108621, there is no canonical definition to state claims against.
--/
-
-/-! ## A108621.P8714766993995125169
-
-`A000796(A047269(n+1)%A253302(n+1))`
--/
-
-namespace A108621.P8714766993995125169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000796 ((Int.tmod (A047269 (n + 1)) (A253302 (n + 1))).toNat + 1)
-
-end
-
-end A108621.P8714766993995125169
 
 /-!
 # A108622: Number of numerals to represent n in a base b multiplicative grouping numeral system where b=10.
@@ -10370,21 +10319,6 @@ end A108651.P7111603983572464095
 The programs for A108652, there is no canonical definition to state claims against.
 -/
 
-/-! ## A108652.P15485652609137563706
-
-`A140665(n+1)%A001668(n)`
--/
-
-namespace A108652.P15485652609137563706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A140665 (n + 1)) (A001668 n)
-
-end
-
-end A108652.P15485652609137563706
-
 /-! ## A108652.P5490159571078025211
 
 `and(A140665(n+1), A387415(n+1))`
@@ -13111,35 +13045,6 @@ def P15767694634753431846.Spec : Prop :=
 
 end A108674
 
-/-! ## A108674.P13226740880056344520
-
-`∑[(n+1)²]*∑[(n+1)%(n+2)]`
--/
-
-namespace A108674.P13226740880056344520
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) % (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * (∑ j ∈ Finset.range (n + 1), f2 j)
-
-end
-
-end A108674.P13226740880056344520
-
-namespace A108674
-
-/-- `∑[(n+1)²]*∑[(n+1)%(n+2)]` -/
-def P13226740880056344520.Spec : Prop :=
-  ∀ n, (P13226740880056344520.a n : ℤ) = A108674 n
-
-end A108674
-
 /-! ## A108674.P10113194188598576746
 
 `∑[C(n+1, n)]*∑[∑[2*n+1]]`
@@ -14110,32 +14015,6 @@ namespace A108678
 /-- `(n+1)*∑[(n+1)^acos(cos(2))]` -/
 def P15434908796421875406.Spec : Prop :=
   ∀ n, P15434908796421875406.a n = (A108678 n : ℝ)
-
-end A108678
-
-/-! ## A108678.P2584815047742042336
-
-`(n+1)*∑[((n+1)%(n+2))²]`
--/
-
-namespace A108678.P2584815047742042336
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n + 1) % (n + 2)) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A108678.P2584815047742042336
-
-namespace A108678
-
-/-- `(n+1)*∑[((n+1)%(n+2))²]` -/
-def P2584815047742042336.Spec : Prop :=
-  ∀ n, (P2584815047742042336.a n : ℤ) = A108678 n
 
 end A108678
 

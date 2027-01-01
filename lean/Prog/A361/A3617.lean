@@ -30,7 +30,6 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -2739,39 +2738,6 @@ end A361733.P5383179048872363756
 The programs for A361734, there is no canonical definition to state claims against.
 -/
 
-/-! ## A361734.P4820255546914909589
-
-`A249576(A365393(n)%A301750(2*(n+2)))`
--/
-
-namespace A361734.P4820255546914909589
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249576 (Int.tmod (A365393 n) (A301750 (2 * (n + 2)))).toNat
-
-end
-
-end A361734.P4820255546914909589
-
-/-! ## A361734.P13629694124749978343
-
-`A087897(gcd(n, ∑[n])%A062572(n+1))`
--/
-
-namespace A361734.P13629694124749978343
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087897 (Int.tmod (Nat.gcd n (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ) (A062572 (n + 1))).toNat
-
-end
-
-end A361734.P13629694124749978343
-
 /-! ## A361734.P3352840130656292982
 
 `A062756(A000931(n)^A000120(n))`
@@ -2822,21 +2788,6 @@ end A361734.P7772705691373354119
 
 The programs for A361735, there is no canonical definition to state claims against.
 -/
-
-/-! ## A361735.P4474167023964422892
-
-`A053251((lcm(16, n)/16)%A137625(n+1))`
--/
-
-namespace A361735.P4474167023964422892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053251 (Int.tmod (SequenceMachineLib.roundAway ((Nat.lcm 16 n : ℚ) / 16)) (A137625 (n + 1))).toNat
-
-end
-
-end A361735.P4474167023964422892
 
 /-! ## A361735.P6438301852070164632
 
@@ -5692,21 +5643,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361788.P14410273088873570915
-
-/-! ## A361788.P6299683498753533973
-
-`A003056(A070633(n+1)%A188384(n+1))`
--/
-
-namespace A361788.P6299683498753533973
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A070633 (n + 1)) (A188384 (n + 1))).toNat
-
-end
-
-end A361788.P6299683498753533973
 
 /-!
 # A361789: A(n, k) is the sum of the distinct terms in the dual Zeckendorf representations of n or of k; square array A(n, k) read by antidiagonals, n, k >= 0.

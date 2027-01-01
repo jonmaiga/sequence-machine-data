@@ -32,6 +32,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -101,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -2372,6 +2374,10 @@ namespace A113726
 def P14044785952228513139.Spec : Prop :=
   ∀ n, (P14044785952228513139.a n : ℤ) = A113726 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14044785952228513139.correct : P14044785952228513139.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113726] [A113726.P14044785952228513139.a, A113726.P4262229525198185789.a] []
+
 end A113726
 
 /-! ## A113726.P9761363152965813084
@@ -3847,21 +3853,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A113749.P13621418680270893637
-
-/-! ## A113749.P4586799506655089043
-
-`A001462(A119258(n)%A270339(2*(n+1)))`
--/
-
-namespace A113749.P4586799506655089043
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001462 (Int.tmod (A119258 n) (A270339 (2 * (n + 1)))).toNat
-
-end
-
-end A113749.P4586799506655089043
 
 /-!
 # A113750: Consider the generalized Mancala solitaire (A002491); to get n-th term, start with n and successively round up to next k multiples of n-1, n-2, ..., 1, for n>=1. Now construct the array, t, such that t(n,k) is the n-th and successively rounding up to the next k multiples. This sequence is the determinant of that array.
@@ -5807,71 +5798,6 @@ end A113763
 The programs for A113764, there is no canonical definition to state claims against.
 -/
 
-/-! ## A113764.P13993529582070941323
-
-`A051004(∑[char[∑[n]]]%A263241(n+1))`
--/
-
-namespace A113764.P13993529582070941323
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051004 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A263241 (n + 1))).toNat
-
-end
-
-end A113764.P13993529582070941323
-
-/-! ## A113764.P16419900803362000280
-
-`A163807(A002024(n+1)%p?[7*n²-6])`
--/
-
-namespace A113764.P16419900803362000280
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (7 * n ^ 2 : ℤ) - 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163807 (Int.tmod (A002024 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A113764.P16419900803362000280
-
-/-! ## A113764.P13870994099133896090
-
-`A070698((comp[∑[n%11]]-(n+1))%A050921(n+1))`
--/
-
-namespace A113764.P13870994099133896090
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 11
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070698 (Int.tmod ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n + 1 : ℤ)) (A050921 (n + 1))).toNat
-
-end
-
-end A113764.P13870994099133896090
-
 /-! ## A113764.P1447063952409905506
 
 `A344759(A282289(2*n+1)+1)+comp[C(n, 2)-2]-n`
@@ -6640,21 +6566,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A113774.P7367739963784749984
-
-/-! ## A113774.P7049946592352842585
-
-`A343666(n)-A328153(n)%A280041(n+1)`
--/
-
-namespace A113774.P7049946592352842585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343666 n - Int.tmod (A328153 n) (A280041 (n + 1))
-
-end
-
-end A113774.P7049946592352842585
 
 /-!
 # A113775: Number of sets of lists (cf. A000262) whose list sizes are not a multiple of 3.

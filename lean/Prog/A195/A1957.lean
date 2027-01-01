@@ -56,6 +56,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -820,6 +821,10 @@ namespace A195744
 def P8879572638536559601.Spec : Prop :=
   ∀ n, (P8879572638536559601.a n : ℤ) = A195744 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8879572638536559601.correct : P8879572638536559601.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A195744] [A195744.P8879572638536559601.a, A195744.P16037549295852236584.a] []
+
 end A195744
 
 /-! ## A195744.P17564757071964058435
@@ -842,6 +847,10 @@ namespace A195744
 /-- `xor(1, 30*2^n)` -/
 def P17564757071964058435.Spec : Prop :=
   ∀ n, (P17564757071964058435.a n : ℤ) = A195744 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17564757071964058435.correct : P17564757071964058435.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A195744] [A195744.P17564757071964058435.a, A195744.P16037549295852236584.a] []
 
 end A195744
 
@@ -1465,24 +1474,6 @@ end
 
 end A195760.P14852128335175283579
 
-/-! ## A195760.P13175913547946149453
-
-`∑[A261636(n)%A057796(n)]`
--/
-
-namespace A195760.P13175913547946149453
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A261636 n) (A057796 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A195760.P13175913547946149453
-
 /-! ## A195760.P17093017425819661354
 
 `∑[A262689(A261636(n)*A261636(n))]`
@@ -1539,24 +1530,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195761.P17526560332810510483
-
-/-! ## A195761.P10404657821056058137
-
-`A321418(3*n)%Δ[A321467(n+3)]`
--/
-
-namespace A195761.P10404657821056058137
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321467 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321418 (3 * n)) (f1 (n + 1) - f1 n)
-
-end
-
-end A195761.P10404657821056058137
 
 /-! ## A195761.P5059480090628572634
 

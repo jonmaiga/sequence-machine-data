@@ -117,32 +117,6 @@ theorem P14312791718751837966.correct : P14312791718751837966.Spec := by
 
 end A380706
 
-/-! ## A380706.P11443455023926438208
-
-`A001168(∑{digits}[9*n, #/9]%A308220(n+1))`
--/
-
-namespace A380706.P11443455023926438208
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  9 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001168 (Int.tmod (SequenceMachineLib.roundAway ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => (x : ℚ) / 9).sum) (A308220 (n + 1))).toNat
-
-end
-
-end A380706.P11443455023926438208
-
-namespace A380706
-
-/-- `A001168(∑{digits}[9*n, #/9]%A308220(n+1))` -/
-def P11443455023926438208.Spec : Prop :=
-  ∀ n, P11443455023926438208.a n = A380706 n
-
-end A380706
-
 /-! ## A380706.P9183602000086146172
 
 `A095827(A118763(n)+1)+A000007(n)`
@@ -258,12 +232,12 @@ def P11876243693115060743.Spec : Prop :=
 
 end A380706
 
-/-! ## A380706.P3881684124556476021
+/-! ## A380706.P11818303586810072116
 
-`∑{digits}[9*n, #/9]^A001221(2^∑{digits}[n, #%C(n, #)])`
+`∑{digits}[9*n, #/9]^A001221(2^∑{digits}[n, #])`
 -/
 
-namespace A380706.P3881684124556476021
+namespace A380706.P11818303586810072116
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -273,17 +247,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => (x : ℚ) / 9).sum ^ (A001221 (2 ^ ((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x % Nat.choose n x).sum) : ℤ)
+  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => (x : ℚ) / 9).sum ^ (A001221 (2 ^ ((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x).sum) : ℤ)
 
 end
 
-end A380706.P3881684124556476021
+end A380706.P11818303586810072116
 
 namespace A380706
 
-/-- `∑{digits}[9*n, #/9]^A001221(2^∑{digits}[n, #%C(n, #)])` -/
-def P3881684124556476021.Spec : Prop :=
-  ∀ n, P3881684124556476021.a n = (A380706 n : ℚ)
+/-- `∑{digits}[9*n, #/9]^A001221(2^∑{digits}[n, #])` -/
+def P11818303586810072116.Spec : Prop :=
+  ∀ n, P11818303586810072116.a n = (A380706 n : ℚ)
 
 end A380706
 

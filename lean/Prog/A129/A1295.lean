@@ -31,7 +31,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -9029,21 +9028,6 @@ end
 
 end A129564.P6108524998816886717
 
-/-! ## A129564.P897265650400344226
-
-`A036987(A127057(n+1)%A218522(n+1))`
--/
-
-namespace A129564.P897265650400344226
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036987 (Int.tmod (A127057 (n + 1)) (A218522 (n + 1))).toNat
-
-end
-
-end A129564.P897265650400344226
-
 /-! ## A129564.P16257405089339098185
 
 `A040000(A122908(n))-A129572(n+1)`
@@ -13385,21 +13369,6 @@ end
 
 end A129595.P922284615105920617
 
-/-! ## A129595.P9204997527683311097
-
-`A264994(A003991(n+1)%A389379(3*n+2))`
--/
-
-namespace A129595.P9204997527683311097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A264994 (Int.tmod (A003991 (n + 1)) (A389379 (3 * n + 2))).toNat
-
-end
-
-end A129595.P9204997527683311097
-
 /-! ## A129595.P11078244654693916872
 
 `A106289(A165251(n+1))`
@@ -13435,21 +13404,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A129596.P609946899738555859
-
-/-! ## A129596.P13721119604547770450
-
-`A241916(A075362(n+1)%A102952(n+1))`
--/
-
-namespace A129596.P13721119604547770450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241916 (Int.tmod (A075362 (n + 1)) (A102952 (n + 1))).toNat
-
-end
-
-end A129596.P13721119604547770450
 
 /-!
 # A129597: Central diagonal of array A129595.
@@ -14275,29 +14229,29 @@ def P12357099995903353369.Spec : Prop :=
 
 end A129598
 
-/-! ## A129598.P10042081161230089363
+/-! ## A129598.P9054881732863179166
 
-`A318886(A346088((∏{p}[n+1, #]-1)%(n+1)+1))+A253560(n+1)`
+`A318886(A346088(∏{p}[n+1, #]-1+1))+A253560(n+1)`
 -/
 
-namespace A129598.P10042081161230089363
+namespace A129598.P9054881732863179166
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318886 (A346088 (Int.tmod (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1) (n + 1 : ℤ) + 1).toNat).toNat + A253560 (n + 1)
+  A318886 (A346088 (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1 + 1).toNat).toNat + A253560 (n + 1)
 
 end
 
-end A129598.P10042081161230089363
+end A129598.P9054881732863179166
 
 namespace A129598
 
-/-- `A318886(A346088((∏{p}[n+1, #]-1)%(n+1)+1))+A253560(n+1)` -/
-def P10042081161230089363.Spec : Prop :=
-  ∀ n, P10042081161230089363.a n = A129598 (n + 1)
+/-- `A318886(A346088(∏{p}[n+1, #]-1+1))+A253560(n+1)` -/
+def P9054881732863179166.Spec : Prop :=
+  ∀ n, P9054881732863179166.a n = A129598 (n + 1)
 
 end A129598
 

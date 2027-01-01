@@ -95,7 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -558,21 +558,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242706.P8076937893237160688
-
-/-! ## A242706.P14022966217770696823
-
-`A075160(A243288(n+1)%A327431(3*n+2))`
--/
-
-namespace A242706.P14022966217770696823
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075160 (Int.tmod (A243288 (n + 1)) (A327431 (3 * n + 2))).toNat
-
-end
-
-end A242706.P14022966217770696823
 
 /-!
 # A242708: Primes p such that p^2 + p + 41 is semiprime.
@@ -1910,6 +1895,10 @@ namespace A242725
 def P17350704347707420088.Spec : Prop :=
   ∀ n, P17350704347707420088.a n = A242725 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17350704347707420088.correct : P17350704347707420088.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A242725] [A242725.P17350704347707420088.a, A242725.P18321730813122203618.a] []
+
 end A242725
 
 /-! ## A242725.P8689905439075099463
@@ -1932,6 +1921,10 @@ namespace A242725
 /-- `4*a(n-1)-and(1, n)-a(n-2)` -/
 def P8689905439075099463.Spec : Prop :=
   ∀ n, P8689905439075099463.a n = A242725 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8689905439075099463.correct : P8689905439075099463.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A242725] [A242725.P8689905439075099463.a, A242725.P18321730813122203618.a] []
 
 end A242725
 
@@ -2545,6 +2538,10 @@ namespace A242728
 def P16487802349939367118.Spec : Prop :=
   ∀ n, P16487802349939367118.a n = A242728 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16487802349939367118.correct : P16487802349939367118.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A242728] [A242728.P16487802349939367118.a, A242728.P12767161275133194092.a] []
+
 end A242728
 
 /-! ## A242728.P14269483835139927503
@@ -2567,6 +2564,10 @@ namespace A242728
 /-- `4*a(n-1)-and(1, n)-a(n-2)` -/
 def P14269483835139927503.Spec : Prop :=
   ∀ n, P14269483835139927503.a n = A242728 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14269483835139927503.correct : P14269483835139927503.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A242728] [A242728.P14269483835139927503.a, A242728.P12767161275133194092.a] []
 
 end A242728
 
@@ -4447,21 +4448,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242753.P3246598885085242659
-
-/-! ## A242753.P6854826958969982676
-
-`A098418(A067539(n+1)%A098420(3*n+1))`
--/
-
-namespace A242753.P6854826958969982676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098418 (Int.tmod (A067539 (n + 1)) (A098420 (3 * n + 1))).toNat
-
-end
-
-end A242753.P6854826958969982676
 
 /-! ## A242753.P14209490449750001198
 
@@ -8097,24 +8083,6 @@ end A242774
 
 The programs for A242776, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242776.P11395062606190658751
-
-`p?[A074306(3*n+1)%A074266(3*(n+1))]`
--/
-
-namespace A242776.P11395062606190658751
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074306 (3 * n + 1)) (A074266 (3 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A242776.P11395062606190658751
 
 /-! ## A242776.P1325378703098086101
 

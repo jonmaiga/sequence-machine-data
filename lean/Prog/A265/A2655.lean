@@ -58,7 +58,6 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
-import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -79,6 +78,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -769,21 +769,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265508.P11333340138682134911
-
-/-! ## A265508.P9765035101136453189
-
-`A366317(n)%(A265506(n)%A034472(n))`
--/
-
-namespace A265508.P9765035101136453189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366317 n) (Int.tmod (A265506 n) (A034472 n))
-
-end
-
-end A265508.P9765035101136453189
 
 /-!
 # A265509: a(n) = largest base-2 palindrome m <= 2n+1 such that every base-2 digit of m is <= the corresponding digit of 2n+1; m is written in base 10.
@@ -1517,21 +1502,6 @@ end
 
 end A265512.P6729940241931555535
 
-/-! ## A265512.P15131927776880176749
-
-`A265545(A265511(n)%A265509(n))`
--/
-
-namespace A265512.P15131927776880176749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265545 (Int.tmod (A265511 n) (A265509 n)).toNat
-
-end
-
-end A265512.P15131927776880176749
-
 /-! ## A265512.P15456956094092555700
 
 `A265561(2*A265511(n)-A265511(n))`
@@ -2077,21 +2047,6 @@ end
 
 end A265518.P13998820919455878313
 
-/-! ## A265518.P11716611095822571457
-
-`A265551(A265517(n)%A265509(n))`
--/
-
-namespace A265518.P11716611095822571457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265551 (Int.tmod (A265517 n) (A265509 n)).toNat
-
-end
-
-end A265518.P11716611095822571457
-
 /-! ## A265518.P8124531640565168833
 
 `A265567(2*A265517(n)-A265517(n))`
@@ -2489,21 +2444,6 @@ end
 
 end A265524.P6427098812057067932
 
-/-! ## A265524.P13783085362574043354
-
-`A265542(A265523(n)%A265509(n))`
--/
-
-namespace A265524.P13783085362574043354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265542 (Int.tmod (A265523 n) (A265509 n)).toNat
-
-end
-
-end A265524.P13783085362574043354
-
 /-! ## A265524.P4226623083472793073
 
 `A265525(A007095(n))`
@@ -2645,21 +2585,6 @@ end
 
 end A265525.P14430871970371790812
 
-/-! ## A265525.P13555186099094855761
-
-`A355223(A355221(n)%A326083(n))`
--/
-
-namespace A265525.P13555186099094855761
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355223 (Int.tmod (A355221 n) (A326083 n)).toNat
-
-end
-
-end A265525.P13555186099094855761
-
 /-! ## A265525.P1603630322728278888
 
 `A004086(n)-A283001(A056142(n))`
@@ -2674,21 +2599,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265525.P1603630322728278888
-
-/-! ## A265525.P15445588625497250285
-
-`A261423(A355223(n)%A298223(n+1))`
--/
-
-namespace A265525.P15445588625497250285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261423 (Int.tmod (A355223 n) (A298223 (n + 1))).toNat
-
-end
-
-end A265525.P15445588625497250285
 
 /-! ## A265525.P16624887335541151275
 
@@ -4243,21 +4153,6 @@ end
 
 end A265538.P10603376163522176183
 
-/-! ## A265538.P6871040147226367777
-
-`A265569(A265537(n)%(n+1))`
--/
-
-namespace A265538.P6871040147226367777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265569 (Int.tmod (A265537 n) (n + 1 : ℤ)).toNat
-
-end
-
-end A265538.P6871040147226367777
-
 /-! ## A265538.P3227535113002208339
 
 `A118598(∑[char[A029954(n+1)]])`
@@ -5025,21 +4920,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265544.P16133586322549948486
-
-/-! ## A265544.P11452115386814571724
-
-`-(A001057(A338828(n)+A055946(n))%A000040(n+1))`
--/
-
-namespace A265544.P11452115386814571724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A001057 (A338828 n + A055946 n).toNat) (A000040 (n + 1))
-
-end
-
-end A265544.P11452115386814571724
 
 /-!
 # A265545: a(n) = smallest base-3 palindrome m >= n such that every base-3 digit of n is <= the corresponding digit of m; m is written in base 3.
@@ -5966,21 +5846,6 @@ end
 
 end A265558.P9101241393690680587
 
-/-! ## A265558.P18094462026356378638
-
-`A262038(A004186(n)%A033863(n))`
--/
-
-namespace A265558.P18094462026356378638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262038 (Int.tmod (A004186 n) (A033863 n)).toNat
-
-end
-
-end A265558.P18094462026356378638
-
 /-! ## A265558.P17898514186945060925
 
 `A283001(A056142(n))+n`
@@ -6728,21 +6593,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A265569.P6136623796450467007
-
-/-! ## A265569.P15874764141420442933
-
-`A265520(A265568(n)%A005408(n))`
--/
-
-namespace A265569.P15874764141420442933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265520 (Int.tmod (A265568 n) (A005408 n)).toNat
-
-end
-
-end A265569.P15874764141420442933
 
 /-!
 # A265570: Smallest base-8 palindrome m >= n, written in base 10.
@@ -7693,21 +7543,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A265576.P402252525114982630
-
-/-! ## A265576.P8668003978153354404
-
-`A377898(A383284(n+1)%A145043(3*n+5))`
--/
-
-namespace A265576.P8668003978153354404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377898 (Int.tmod (A383284 (n + 1)) (A145043 (3 * n + 5))).toNat
-
-end
-
-end A265576.P8668003978153354404
 
 /-!
 # A265577: LCM-transform of Yellowstone permutation A098550.

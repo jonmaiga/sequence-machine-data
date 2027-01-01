@@ -1099,32 +1099,6 @@ def P7815123456320474109.Spec : Prop :=
 
 end A128203
 
-/-! ## A128203.P14138682344479188589
-
-`∑{digits}[n²+n, #]%(n+1)²`
--/
-
-namespace A128203.P14138682344479188589
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2 + n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum % (n + 1) ^ 2
-
-end
-
-end A128203.P14138682344479188589
-
-namespace A128203
-
-/-- `∑{digits}[n²+n, #]%(n+1)²` -/
-def P14138682344479188589.Spec : Prop :=
-  ∀ n, (P14138682344479188589.a n : ℤ) = A128203 n
-
-end A128203
-
 /-! ## A128203.P9909397107788454405
 
 `abs(∑{digits}[n*(n+1)+1, #]-1)`
@@ -11897,21 +11871,6 @@ end A128249.P8526443559421201096
 
 The programs for A128250, there is no canonical definition to state claims against.
 -/
-
-/-! ## A128250.P2998125141806577526
-
-`A086145(n+1)%19`
--/
-
-namespace A128250.P2998125141806577526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A086145 (n + 1)) 19
-
-end
-
-end A128250.P2998125141806577526
 
 /-! ## A128250.P11061184411063046106
 

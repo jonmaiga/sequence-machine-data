@@ -735,29 +735,6 @@ def P7599808071482327919.Spec : Prop :=
 
 end A202304
 
-/-! ## A202304.P10640978002440285750
-
-`(ceil(sqrt(3*n+1))-1)%(n+1)`
--/
-
-namespace A202304.P10640978002440285750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈Real.sqrt (3 * n + 1 : ℝ)⌉ - 1) (n + 1 : ℤ)
-
-end
-
-end A202304.P10640978002440285750
-
-namespace A202304
-
-/-- `(ceil(sqrt(3*n+1))-1)%(n+1)` -/
-def P10640978002440285750.Spec : Prop :=
-  ∀ n, P10640978002440285750.a n = A202304 n
-
-end A202304
-
 /-! ## A202304.P15367453471095836170
 
 `A278814(n)-1`
@@ -1165,29 +1142,6 @@ namespace A202305
 /-- `round(sqrt(5*n-a(n-1)))` -/
 def P10392874113082963569.Spec : Prop :=
   ∀ n, P10392874113082963569.a n = A202305 n
-
-end A202305
-
-/-! ## A202305.P3689924747658881373
-
-`floor((5*n)^(2/4))%(n+2)`
--/
-
-namespace A202305.P3689924747658881373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(5 * n : ℝ) ^ ((2 : ℚ) / 4 : ℝ)⌋ (n + 2 : ℤ)
-
-end
-
-end A202305.P3689924747658881373
-
-namespace A202305
-
-/-- `floor((5*n)^(2/4))%(n+2)` -/
-def P3689924747658881373.Spec : Prop :=
-  ∀ n, P3689924747658881373.a n = A202305 n
 
 end A202305
 

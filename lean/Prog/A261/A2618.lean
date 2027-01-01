@@ -6014,21 +6014,6 @@ end
 
 end A261892.P8834322761165951345
 
-/-! ## A261892.P8472730983379880212
-
-`(n+1)*A253719(A157951(n+1))%A264618(A045849(n))`
--/
-
-namespace A261892.P8472730983379880212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * Int.tmod (A253719 (A157951 (n + 1)).toNat) (A264618 (A045849 n).toNat)
-
-end
-
-end A261892.P8472730983379880212
-
 /-!
 # A261893: a(n) = (n+1)^3 - n^2.
 

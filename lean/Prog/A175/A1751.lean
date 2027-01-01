@@ -110,6 +110,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -468,21 +470,6 @@ end
 
 end A175105.P15065510069733310650
 
-/-! ## A175105.P3837483977239345099
-
-`A065108(A104559(n)%A089317(n))`
--/
-
-namespace A175105.P3837483977239345099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065108 (Int.tmod (A104559 n) (A089317 n)).toNat
-
-end
-
-end A175105.P3837483977239345099
-
 /-! ## A175105.P4717295591113657953
 
 `A001222(A004248(n)!)+A007318(n)`
@@ -620,27 +607,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175106.P4291610790644973499
-
-/-!
-# A175107: a(1)=1. For n >= 2, if A025474(n) is the exponent of the n-th prime-power (1 is considered the first prime-power here), then a(n) = the A025474(n)th integer from among those positive integers not yet in the sequence.
-
-The programs for A175107, there is no canonical definition to state claims against.
--/
-
-/-! ## A175107.P15512732564209009429
-
-`A073287(A316669(n+1)%A048940(n+1))`
--/
-
-namespace A175107.P15512732564209009429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073287 (Int.tmod (A316669 (n + 1)) (A048940 (n + 1))).toNat
-
-end
-
-end A175107.P15512732564209009429
 
 /-!
 # A175109: a(n) = ((2*n+1)^3+(-1)^n)/2.
@@ -7497,6 +7463,10 @@ namespace A175161
 def P8896541269173858180.Spec : Prop :=
   ∀ n, (P8896541269173858180.a n : ℤ) = A175161 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8896541269173858180.correct : P8896541269173858180.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A175161] [A175161.P8896541269173858180.a, A175161.P2150735603067975038.a] []
+
 end A175161
 
 /-! ## A175161.P17467446293131155293
@@ -7519,6 +7489,10 @@ namespace A175161
 /-- `xor(6, 2^(n+3))+2` -/
 def P17467446293131155293.Spec : Prop :=
   ∀ n, (P17467446293131155293.a n : ℤ) = A175161 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17467446293131155293.correct : P17467446293131155293.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A175161] [A175161.P17467446293131155293.a, A175161.P2150735603067975038.a] []
 
 end A175161
 
@@ -7812,6 +7786,10 @@ namespace A175161
 /-- `A146528(n+3)+4` -/
 def P6223350169153685149.Spec : Prop :=
   ∀ n, P6223350169153685149.a n = A175161 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P6223350169153685149.correct : P6223350169153685149.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A175161] [A175161.P6223350169153685149.a, A175161.P2150735603067975038.a] [A146528, A146528.P13692325072109288007.a]
 
 end A175161
 
@@ -11054,21 +11032,6 @@ end A175173.P13446200869864512246
 
 The programs for A175174, there is no canonical definition to state claims against.
 -/
-
-/-! ## A175174.P3939679229014353266
-
-`A004793(A212953(n+1)%A192292(2*n+5))`
--/
-
-namespace A175174.P3939679229014353266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004793 (Int.tmod (A212953 (n + 1)) (A192292 (2 * n + 5))).toNat
-
-end
-
-end A175174.P3939679229014353266
 
 /-! ## A175174.P8140747447260983418
 

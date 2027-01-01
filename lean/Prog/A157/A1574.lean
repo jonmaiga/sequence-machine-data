@@ -92,7 +92,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -108,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3780,6 +3780,10 @@ namespace A157446
 def P7740632078323236101.Spec : Prop :=
   ∀ n, (P7740632078323236101.a n : ℤ) = A157446 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7740632078323236101.correct : P7740632078323236101.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A157446] [A157446.P7740632078323236101.a, A157446.P6226797554834386845.a] []
+
 end A157446
 
 /-! ## A157446.P12100277941653279992
@@ -3802,6 +3806,10 @@ namespace A157446
 /-- `(n+1)*xor(7, 4*(4*n+2))` -/
 def P12100277941653279992.Spec : Prop :=
   ∀ n, (P12100277941653279992.a n : ℤ) = A157446 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12100277941653279992.correct : P12100277941653279992.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A157446] [A157446.P12100277941653279992.a, A157446.P6226797554834386845.a] []
 
 end A157446
 
@@ -8133,6 +8141,10 @@ namespace A157474
 def P1009110480571163140.Spec : Prop :=
   ∀ n, (P1009110480571163140.a n : ℤ) = A157474 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1009110480571163140.correct : P1009110480571163140.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A157474] [A157474.P1009110480571163140.a, A157474.P9009052472332458401.a] []
+
 end A157474
 
 /-! ## A157474.P3194051648358911814
@@ -8155,6 +8167,10 @@ namespace A157474
 /-- `xor(1, 16*(n+1))*(n+1)` -/
 def P3194051648358911814.Spec : Prop :=
   ∀ n, (P3194051648358911814.a n : ℤ) = A157474 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3194051648358911814.correct : P3194051648358911814.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A157474] [A157474.P3194051648358911814.a, A157474.P9009052472332458401.a] []
 
 end A157474
 

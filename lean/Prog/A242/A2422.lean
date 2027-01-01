@@ -26,7 +26,6 @@ import Seq.B000.C030
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -47,7 +46,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -3285,21 +3284,6 @@ end
 
 end A242249.P17317827362974936356
 
-/-! ## A242249.P78927668951840162
-
-`A026741(A361290(n)%A089007(n+1))`
--/
-
-namespace A242249.P78927668951840162
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026741 (Int.tmod (A361290 n) (A089007 (n + 1))).toNat
-
-end
-
-end A242249.P78927668951840162
-
 /-! ## A242249.P10772230811775605449
 
 `A026741(A361290(n)^A288972(n+3))`
@@ -5447,27 +5431,6 @@ end
 end A242266.P6881884008402728995
 
 /-!
-# A242267: Numbers that can be written as a sum of numbers using all decimal digits in descending order.
-
-The programs for A242267, there is no canonical definition to state claims against.
--/
-
-/-! ## A242267.P13842555613291910176
-
-`A008591(A247064(n+5)%A341764(n+3))`
--/
-
-namespace A242267.P13842555613291910176
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008591 (Int.tmod (A247064 (n + 5)) (A341764 (n + 3))).toNat
-
-end
-
-end A242267.P13842555613291910176
-
-/-!
 # A242268: Squares not ending in 00 that remain squares if prefixed with the digit 1.
 
 The programs for A242268, there is no canonical definition to state claims against.
@@ -6712,29 +6675,6 @@ namespace A242287
 /-- `∑{#}[A242286(n+1), #]` -/
 def P3525066349596735464.Spec : Prop :=
   ∀ n, (P3525066349596735464.a n : ℤ) = A242287 (n + 1)
-
-end A242287
-
-/-! ## A242287.P11019816136261579021
-
-`A007318(A055998(A242286(n+1)%A024408(n+1)))`
--/
-
-namespace A242287.P11019816136261579021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 (A055998 (Int.tmod (A242286 (n + 1)) (A024408 (n + 1))).toNat).toNat
-
-end
-
-end A242287.P11019816136261579021
-
-namespace A242287
-
-/-- `A007318(A055998(A242286(n+1)%A024408(n+1)))` -/
-def P11019816136261579021.Spec : Prop :=
-  ∀ n, P11019816136261579021.a n = A242287 (n + 1)
 
 end A242287
 

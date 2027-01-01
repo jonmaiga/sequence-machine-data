@@ -432,21 +432,6 @@ end
 
 end A141204.P5358507988039020933
 
-/-! ## A141204.P523786708774830538
-
-`A141205(n+1)%(A141207(n+1)%A141205(n+2))`
--/
-
-namespace A141204.P523786708774830538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A141205 (n + 1)) (Int.tmod (A141207 (n + 1)) (A141205 (n + 2)))
-
-end
-
-end A141204.P523786708774830538
-
 /-!
 # A141205: Let sequences X and Y consist of the least positive integers such that 2X+Y is the complement of X and X+Y is the complement of Y, starting with X(1)=1 and Y(1)=1; then this sequence equals 2X+Y, while X=A141204, Y=A141206 and X+Y=A141207.
 

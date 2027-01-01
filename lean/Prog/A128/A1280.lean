@@ -99,7 +99,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -108,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -11504,27 +11504,6 @@ end
 end A128083.P17148981872764323093
 
 /-!
-# A128084: Triangle, read by rows of n^2+1 terms, of coefficients of q in the q-analog of the even double factorials: T(n,k) = [q^k] Product_{j=1..n} (1-q^(2j))/(1-q) for n>0, with T(0,0)=1.
-
-The programs for A128084, there is no canonical definition to state claims against.
--/
-
-/-! ## A128084.P8730139232755925676
-
-`A131823(A247760(n+1))%A001605(3*n+4)`
--/
-
-namespace A128084.P8730139232755925676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131823 (A247760 (n + 1)).toNat) (A001605 (3 * n + 4))
-
-end
-
-end A128084.P8730139232755925676
-
-/-!
 # A128085: Central coefficients of q in the q-analog of the even double factorials: a(n) = [q^([n^2/2])] Product_{j=1..n} (1-q^(2j))/(1-q).
 
 The programs for A128085, there is no canonical definition to state claims against.
@@ -12711,6 +12690,10 @@ namespace A128092
 /-- `-(xor(n, -1)*A000799(n+1))` -/
 def P9445084788341376090.Spec : Prop :=
   ∀ n, P9445084788341376090.a n = A128092 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P9445084788341376090.correct : P9445084788341376090.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A128092] [A128092.P9445084788341376090.a, A128092.P6436350869765391509.a] [A000799, A000799.P3070027340421669471.a]
 
 end A128092
 

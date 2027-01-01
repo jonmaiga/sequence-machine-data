@@ -99,7 +99,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -328,21 +327,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A255601.P3031424359529973699
-
-/-! ## A255601.P17809445250952251757
-
-`A253089(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A255601.P17809445250952251757
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A253089 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A255601.P17809445250952251757
 
 /-!
 # A255602: Numbers k which are odd and squarefree and have the property that k is either a prime number or for every prime p dividing k, p+1 is not divisible by any of the other prime factors of k.
@@ -5408,36 +5392,6 @@ end
 
 end A255649.P9546093517515608185
 
-/-! ## A255649.P2055897646136354069
-
-`a(n-1)+A134661(n)%A031130(n)` with `a(0)=1`
--/
-
-namespace A255649.P2055897646136354069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A134661 n) (A031130 n)
-
-end
-
-end A255649.P2055897646136354069
-
-/-! ## A255649.P17445581265591318374
-
-`(A134661(n)+a(n-1))%A007635(n+1)` with `a(0)=1`
--/
-
-namespace A255649.P17445581265591318374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A134661 n + a (n - 1)) (A007635 (n + 1))
-
-end
-
-end A255649.P17445581265591318374
-
 /-!
 # A255650: Partial sums of A134662.
 
@@ -5525,21 +5479,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A255650.P1012554902216693723
-
-/-! ## A255650.P17535736885696663384
-
-`a(n-1)+A134662(n)%A008458(n)` with `a(0)=1`
--/
-
-namespace A255650.P17535736885696663384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A134662 n) (A008458 n)
-
-end
-
-end A255650.P17535736885696663384
 
 /-!
 # A255651: Partial sums of A255485.
@@ -5669,21 +5608,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A255651.P2293495393192700407
-
-/-! ## A255651.P2379318379314059248
-
-`a(n-1)+A255485(n)%A072103(n+1)` with `a(0)=1`
--/
-
-namespace A255651.P2379318379314059248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A255485 n) (A072103 (n + 1))
-
-end
-
-end A255651.P2379318379314059248
 
 /-! ## A255651.P14523391864522528457
 
@@ -5984,24 +5908,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255654.P10605889027698295696
-
-/-! ## A255654.P4676180081626538949
-
-`∑[root(A247650(n), 2)%A000041(n+4)]`
--/
-
-namespace A255654.P4676180081626538949
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A247650 n : ℝ) ^ (1 / (2 : ℝ)))) (A000041 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A255654.P4676180081626538949
 
 /-!
 # A255655: The sum of the odd terms in row n of A050873.
@@ -7166,29 +7072,29 @@ def P6449956696390004491.Spec : Prop :=
 
 end A255671
 
-/-! ## A255671.P16169667783792387600
+/-! ## A255671.P7910061446585670704
 
-`(val(record[xor(n, ceil(n/2))+1], 2)+1)%(n+4)+1`
+`val(record[xor(n, ceil(n/2))+1], 2)+1+1`
 -/
 
-namespace A255671.P16169667783792387600
+namespace A255671.P7910061446585670704
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.xor (n : ℤ) ⌈(n : ℚ) / 2⌉ + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.valuation (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat 2 + 1) % (n + 4) + 1
+  SequenceMachineLib.valuation (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat 2 + 1 + 1
 
 end
 
-end A255671.P16169667783792387600
+end A255671.P7910061446585670704
 
 namespace A255671
 
-/-- `(val(record[xor(n, ceil(n/2))+1], 2)+1)%(n+4)+1` -/
-def P16169667783792387600.Spec : Prop :=
-  ∀ n, (P16169667783792387600.a n : ℤ) = A255671 (n + 1)
+/-- `val(record[xor(n, ceil(n/2))+1], 2)+1+1` -/
+def P7910061446585670704.Spec : Prop :=
+  ∀ n, (P7910061446585670704.a n : ℤ) = A255671 (n + 1)
 
 end A255671
 
@@ -9208,21 +9114,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255692.P12547587758442960527
-
-/-! ## A255692.P11592583563789110210
-
-`A106608(A255592(n)%A255603(n))`
--/
-
-namespace A255692.P11592583563789110210
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106608 (Int.tmod (A255592 n) (A255603 n)).toNat
-
-end
-
-end A255692.P11592583563789110210
 
 /-!
 # A255693: Convert n to base 8, move the most significant digit to the least significant one and convert back to base 10.

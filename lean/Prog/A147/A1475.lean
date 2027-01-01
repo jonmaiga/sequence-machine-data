@@ -309,21 +309,6 @@ end
 
 end A147503.P6312090323981713367
 
-/-! ## A147503.P18370150882009072961
-
-`A028310(A147479(n+1)%A147523(n+1)-A055277(n+1))`
--/
-
-namespace A147503.P18370150882009072961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (Int.tmod (A147479 (n + 1)) (A147523 (n + 1)) - A055277 (n + 1)).toNat
-
-end
-
-end A147503.P18370150882009072961
-
 /-!
 # A147504: Number of n X n binary arrays symmetric under 180 degree rotation with all ones connected only in a 1110-0110-0111 pattern in any orientation.
 
@@ -1007,21 +992,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147515.P10616886506066473616
-
-/-! ## A147515.P4916126962346897840
-
-`A026741(A125259(n+1)%A145202(n+1))`
--/
-
-namespace A147515.P4916126962346897840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026741 (Int.tmod (A125259 (n + 1)) (A145202 (n + 1))).toNat
-
-end
-
-end A147515.P4916126962346897840
 
 /-! ## A147515.P4962580937355270937
 
@@ -2574,38 +2544,6 @@ namespace A147536
 /-- `lcm(3, a(n-1))+4^(n-1)` -/
 def P5963805638115428310.Spec : Prop :=
   ∀ n, P5963805638115428310.a n = (A147536 n : ℚ)
-
-end A147536
-
-/-! ## A147536.P18365645445164853150
-
-`Δ[Δ[3^n]+∑[4^((n-1)%(n+1))]]`
--/
-
-namespace A147536.P18365645445164853150
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def f3 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (4 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 1 : ℤ) : ℤ)
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((f2 (n + 1) : ℤ) - (f2 n : ℤ) : ℚ) + ∑ j ∈ Finset.range (n + 1), f3 j
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A147536.P18365645445164853150
-
-namespace A147536
-
-/-- `Δ[Δ[3^n]+∑[4^((n-1)%(n+1))]]` -/
-def P18365645445164853150.Spec : Prop :=
-  ∀ n, P18365645445164853150.a n = (A147536 n : ℚ)
 
 end A147536
 

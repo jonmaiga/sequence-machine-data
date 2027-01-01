@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -995,6 +996,10 @@ namespace A240506
 /-- `1-(or(1, 2^n-1)-3^n)` -/
 def P6586645423388541391.Spec : Prop :=
   ∀ n, P6586645423388541391.a n = A240506 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6586645423388541391.correct : P6586645423388541391.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A240506] [A240506.P6586645423388541391.a, A240506.P1371831391560847930.a] []
 
 end A240506
 
@@ -8646,29 +8651,6 @@ def P4306963081732913648.Spec : Prop :=
 
 end A240572
 
-/-! ## A240572.P2484512017754892266
-
-`floor((4-sqrt(8))^n)%A054044(n+2)`
--/
-
-namespace A240572.P2484512017754892266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(4 - Real.sqrt (8 : ℝ)) ^ n⌋ (A054044 (n + 2))
-
-end
-
-end A240572.P2484512017754892266
-
-namespace A240572
-
-/-- `floor((4-sqrt(8))^n)%A054044(n+2)` -/
-def P2484512017754892266.Spec : Prop :=
-  ∀ n, P2484512017754892266.a n = A240572 n
-
-end A240572
-
 /-! ## A240572.P8639845844173380759
 
 `A360010(A293637(n+1))`
@@ -9848,24 +9830,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240590.P305158626921264065
-
-/-! ## A240590.P1812083533167944905
-
-`Δ[A230980(A001694(n+1))%A000041(n+2)]`
--/
-
-namespace A240590.P1812083533167944905
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A230980 (A001694 (n + 1)).toNat) (A000041 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A240590.P1812083533167944905
 
 /-!
 # A240591: The smaller of a pair of successive powerful numbers (A001694) without any prime number between them.

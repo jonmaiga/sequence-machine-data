@@ -107,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -6336,23 +6337,23 @@ end
 
 end A355285.P491646226380019689
 
-/-! ## A355285.P18409072738924011994
+/-! ## A355285.P8322002932424025528
 
-`A339628(∑[A000040(n+1)^(A072670(n)%2)])`
+`A339628(∑[A000040(n+1)^A072670(n)])`
 -/
 
-namespace A355285.P18409072738924011994
+namespace A355285.P8322002932424025528
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000040 (n + 1) : ℚ) ^ (Int.tmod (A072670 n) 2 : ℤ)
+  (A000040 (n + 1) : ℚ) ^ (A072670 n : ℤ)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A339628 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
 
 end
 
-end A355285.P18409072738924011994
+end A355285.P8322002932424025528
 
 /-!
 # A355286: Highly composite numbers that are not a product of two highly composite numbers greater than 1.

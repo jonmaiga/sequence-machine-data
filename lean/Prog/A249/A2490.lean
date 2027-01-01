@@ -113,6 +113,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
@@ -434,24 +435,6 @@ end A249008.P14995243914512984722
 
 The programs for A249009, there is no canonical definition to state claims against.
 -/
-
-/-! ## A249009.P13538681661705345793
-
-`A358851(n)%record[A288776(n)]`
--/
-
-namespace A249009.P13538681661705345793
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288776 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A358851 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A249009.P13538681661705345793
 
 /-! ## A249009.P9085731127145471557
 
@@ -2061,21 +2044,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249027.P17555905326534414886
-
-/-! ## A249027.P749968662563762499
-
-`A132176(A263744(n+1)%A248702(n))`
--/
-
-namespace A249027.P749968662563762499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132176 (Int.tmod (A263744 (n + 1)) (A248702 n)).toNat
-
-end
-
-end A249027.P749968662563762499
 
 /-! ## A249027.P5921763428848132879
 
@@ -8341,21 +8309,6 @@ end
 
 end A249069.P13136040927807223101
 
-/-! ## A249069.P13941636242700329613
-
-`A249070(n)%A002982(n+1)`
--/
-
-namespace A249069.P13941636242700329613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A249070 n) (A002982 (n + 1))
-
-end
-
-end A249069.P13941636242700329613
-
 /-! ## A249069.P817352795396056872
 
 `A249070(n)+val(A324698(2*n+5), 17)`
@@ -8910,21 +8863,6 @@ end
 
 end A249072.P15244001586447055281
 
-/-! ## A249072.P5421048988983899920
-
-`A302039(A249337(n+1)%A251885(n+1))`
--/
-
-namespace A249072.P5421048988983899920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302039 (Int.tmod (A249337 (n + 1)) (A251885 (n + 1))).toNat
-
-end
-
-end A249072.P5421048988983899920
-
 /-!
 # A249073: Ordered union of the sets {h^6, h >=1} and {2*k^6, k >=1}.
 
@@ -9362,6 +9300,10 @@ namespace A249076
 /-- `((n*xor(n, -1))^3)²` -/
 def P9737341726360765403.Spec : Prop :=
   ∀ n, P9737341726360765403.a n = A249076 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9737341726360765403.correct : P9737341726360765403.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A249076] [A249076.P9737341726360765403.a, A249076.P2240679337943034702.a] []
 
 end A249076
 

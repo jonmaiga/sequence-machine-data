@@ -116,6 +116,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1792,6 +1793,10 @@ namespace A277107
 /-- `48*xor(1, 3^n)` -/
 def P1434649517078297340.Spec : Prop :=
   ∀ n, (P1434649517078297340.a n : ℤ) = A277107 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P1434649517078297340.correct : P1434649517078297340.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A277107] [A277107.P1434649517078297340.a, A277107.P1944116890723267704.a] []
 
 end A277107
 
@@ -5777,21 +5782,6 @@ end A277143
 
 The programs for A277144, there is no canonical definition to state claims against.
 -/
-
-/-! ## A277144.P2983437743953342859
-
-`A277158(A014601(n)%A141214(n))`
--/
-
-namespace A277144.P2983437743953342859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277158 (Int.tmod (A014601 n) (A141214 n)).toNat
-
-end
-
-end A277144.P2983437743953342859
 
 /-! ## A277144.P11775002309325058874
 
@@ -10310,27 +10300,6 @@ end
 
 end A277190.P10976581091407979302
 
-/-! ## A277190.P9749711026663089162
-
-`lt[A000196(A277027(n+1)%(n+3)), A001222(n+1)]+1`
--/
-
-namespace A277190.P9749711026663089162
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A277027 (n + 1)) (n + 3 : ℤ)).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
-
-end
-
-end A277190.P9749711026663089162
-
 /-!
 # A277191: Number of integers k in range [n^2, ((n+1)^2)-1] for which the least number of squares that add up to k (A002828) is odd.
 
@@ -10583,21 +10552,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A277192.P12060316095321769711
-
-/-! ## A277192.P14405379546392842431
-
-`n+1-A277191(n%(n+1))+n`
--/
-
-namespace A277192.P14405379546392842431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A277191 (n % (n + 1)) + (n : ℤ)
-
-end
-
-end A277192.P14405379546392842431
 
 /-! ## A277192.P10633756160495508965
 

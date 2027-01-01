@@ -63,7 +63,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C002
+import Seq.B006.C001
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -4267,21 +4267,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197956.P7427523822576548780
-
-/-! ## A197956.P2645986042929695036
-
-`A173075(A325101(n)%A275240(3*n+1))`
--/
-
-namespace A197956.P2645986042929695036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A173075 (Int.tmod (A325101 n) (A275240 (3 * n + 1))).toNat
-
-end
-
-end A197956.P2645986042929695036
 
 /-!
 # A197957: Odd-index Fibonacci partition triangle read by rows.

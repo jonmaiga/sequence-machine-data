@@ -98,7 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -4757,21 +4757,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A290449.P17666051895823110901
-
-/-! ## A290449.P4365554682339204158
-
-`root(A238237(n+1)%(A052268(n+1)+2)², 2)`
--/
-
-namespace A290449.P4365554682339204158
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A238237 (n + 1)) ((A052268 (n + 1) + 2) ^ 2) : ℝ) ^ (1 / (2 : ℝ))
-
-end
-
-end A290449.P4365554682339204158
 
 /-!
 # A290450: Primes with property that the next prime has the same last digit.

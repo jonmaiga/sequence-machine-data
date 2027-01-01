@@ -32,7 +32,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -420,21 +419,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312303.P2297708787642641766
-
-/-! ## A312303.P3436716643113963498
-
-`A312304(n)-A181502(n+4)%A374372(3*n+1)`
--/
-
-namespace A312303.P3436716643113963498
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A312304 n - Int.tmod (A181502 (n + 4)) (A374372 (3 * n + 1))
-
-end
-
-end A312303.P3436716643113963498
 
 /-! ## A312303.P12199015894227136225
 
@@ -2569,21 +2553,6 @@ end
 
 end A312328.P11708609938239813959
 
-/-! ## A312328.P14143077982394632787
-
-`A313951(n)-n%(A314184(n)+A170980(A032559(n+1)))`
--/
-
-namespace A312328.P14143077982394632787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A313951 n - Int.tmod (n : ℤ) (A314184 n + A170980 (A032559 (n + 1)).toNat)
-
-end
-
-end A312328.P14143077982394632787
-
 /-!
 # A312330: Coordination sequence Gal.5.170.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -2757,21 +2726,6 @@ end A312333.P14427766685655430363
 
 The programs for A312334, there is no canonical definition to state claims against.
 -/
-
-/-! ## A312334.P8487546564700655821
-
-`A312335(n)-A181502(n+4)%A374372(3*n+1)`
--/
-
-namespace A312334.P8487546564700655821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A312335 n - Int.tmod (A181502 (n + 4)) (A374372 (3 * n + 1))
-
-end
-
-end A312334.P8487546564700655821
 
 /-! ## A312334.P3352708445288831523
 
@@ -6445,21 +6399,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312389.P18061920690631926977
-
-/-! ## A312389.P16910760543370710472
-
-`A229829(A324849(2*n+1)%A125957(n+2))`
--/
-
-namespace A312389.P16910760543370710472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229829 (Int.tmod (A324849 (2 * n + 1)) (A125957 (n + 2))).toNat
-
-end
-
-end A312389.P16910760543370710472
 
 /-!
 # A312390: Coordination sequence Gal.6.372.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

@@ -285,21 +285,6 @@ end
 
 end A380106.P6257692548915876488
 
-/-! ## A380106.P6034171297371636094
-
-`A029931(A181391(n+1)%A295771(n))`
--/
-
-namespace A380106.P6034171297371636094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029931 (Int.tmod (A181391 (n + 1)) (A295771 n)).toNat
-
-end
-
-end A380106.P6034171297371636094
-
 /-! ## A380106.P13998270780766546404
 
 `A181391(n+1)-A318880(A376678(n+2))`
@@ -380,21 +365,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A380107.P15402254952869611607
-
-/-! ## A380107.P14122030150061862892
-
-`A003002(A181391(n+1)%A079761(n))`
--/
-
-namespace A380107.P14122030150061862892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003002 (Int.tmod (A181391 (n + 1)) (A079761 n)).toNat
-
-end
-
-end A380107.P14122030150061862892
 
 /-!
 # A380108: Number of distinct partitions of length n binary strings into maximal constant substrings up to permutation.

@@ -11088,29 +11088,29 @@ def P7035237470649573458.Spec : Prop :=
 
 end A134295
 
-/-! ## A134295.P9150204426562547181
+/-! ## A134295.P11589349174155720153
 
-`∑[A186374(n+1)]+and(1, 1+n%2)`
+`∑[A186374(n+1)]+and(1, 1+n)`
 -/
 
-namespace A134295.P9150204426562547181
+namespace A134295.P11589349174155720153
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A186374 (n + 1)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + (Nat.land 1 (1 + n % 2) : ℤ)
+  ∑ j ∈ Finset.range (n + 1), f1 j + (Nat.land 1 (1 + n) : ℤ)
 
 end
 
-end A134295.P9150204426562547181
+end A134295.P11589349174155720153
 
 namespace A134295
 
-/-- `∑[A186374(n+1)]+and(1, 1+n%2)` -/
-def P9150204426562547181.Spec : Prop :=
-  ∀ n, P9150204426562547181.a n = A134295 (n + 1)
+/-- `∑[A186374(n+1)]+and(1, 1+n)` -/
+def P11589349174155720153.Spec : Prop :=
+  ∀ n, P11589349174155720153.a n = A134295 (n + 1)
 
 end A134295
 

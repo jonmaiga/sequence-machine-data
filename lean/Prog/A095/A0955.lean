@@ -8,7 +8,7 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C014
-import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C036
 import Seq.B000.C038
@@ -512,21 +512,6 @@ end A095523.P2202109760579519881
 The programs for A095525, there is no canonical definition to state claims against.
 -/
 
-/-! ## A095525.P292851085638648245
-
-`(A095527(n)-1)%A095573(n)`
--/
-
-namespace A095525.P292851085638648245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095527 n - 1) (A095573 n)
-
-end
-
-end A095525.P292851085638648245
-
 /-! ## A095525.P17940897967353038171
 
 `A095527(n)-A339974(n+1)²%4`
@@ -841,21 +826,6 @@ end A095533.P6603891138022388942
 
 The programs for A095535, there is no canonical definition to state claims against.
 -/
-
-/-! ## A095535.P2299591837775089378
-
-`A095533(n)%A095523(n)+1`
--/
-
-namespace A095535.P2299591837775089378
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095533 n) (A095523 n) + 1
-
-end
-
-end A095535.P2299591837775089378
 
 /-! ## A095535.P15970712351489161791
 

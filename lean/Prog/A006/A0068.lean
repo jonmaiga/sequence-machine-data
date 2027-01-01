@@ -2245,21 +2245,6 @@ end
 
 end A006851.P8102238693515663252
 
-/-! ## A006851.P13187679999606015180
-
-`A001615(A027560(n)%A113715(2*(n+1)))`
--/
-
-namespace A006851.P13187679999606015180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001615 (Int.tmod (A027560 n) (A113715 (2 * (n + 1)))).toNat
-
-end
-
-end A006851.P13187679999606015180
-
 /-!
 # A006852: Step at which n is expelled in Kimberling's puzzle (A035486).
 

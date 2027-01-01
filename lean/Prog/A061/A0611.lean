@@ -1868,21 +1868,6 @@ end A061119.P10999646390462140055
 The programs for A061120, there is no canonical definition to state claims against.
 -/
 
-/-! ## A061120.P8110560172977849113
-
-`A000203(A143118(n+2)%A128459(n+1))`
--/
-
-namespace A061120.P8110560172977849113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (Int.tmod (A143118 (n + 2)) (A128459 (n + 1))).toNat
-
-end
-
-end A061120.P8110560172977849113
-
 /-! ## A061120.P5883223314749413932
 
 `∑{d}[A196245(A027379(n)+2), #]`
@@ -5561,32 +5546,6 @@ namespace A061168
 /-- `∑[floor(log2(or(1, n+1)))]` -/
 def P4452935333295139874.Spec : Prop :=
   ∀ n, (P4452935333295139874.a n : ℤ) = A061168 (n + 1)
-
-end A061168
-
-/-! ## A061168.P7629369193452020758
-
-`∑[floor(log2(n+1))%15]`
--/
-
-namespace A061168.P7629369193452020758
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.log 2 (n + 1) % 15
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061168.P7629369193452020758
-
-namespace A061168
-
-/-- `∑[floor(log2(n+1))%15]` -/
-def P7629369193452020758.Spec : Prop :=
-  ∀ n, (P7629369193452020758.a n : ℤ) = A061168 (n + 1)
 
 end A061168
 

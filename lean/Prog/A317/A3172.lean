@@ -101,6 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_norm_num
@@ -1022,27 +1023,6 @@ def P15585264032154662215.Spec : Prop :=
   ∀ n, P15585264032154662215.a n = A317203 (n + 1)
 
 end A317203
-
-/-!
-# A317204: Expansion of n in the p-system based on convergents to sqrt(2).
-
-The programs for A317204, there is no canonical definition to state claims against.
--/
-
-/-! ## A317204.P13536668725589467976
-
-`A014418(A035064(n+1)%A072394(n+1))`
--/
-
-namespace A317204.P13536668725589467976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014418 (Int.tmod (A035064 (n + 1)) (A072394 (n + 1))).toNat
-
-end
-
-end A317204.P13536668725589467976
 
 /-!
 # A317205: Sprague-Grundy values for Wythoff's game.
@@ -6401,24 +6381,6 @@ end
 
 end A317296.P555698952089216879
 
-/-! ## A317296.P5883371235337491009
-
-`record[A299774(A008619(n))%A116570(n)]`
--/
-
-namespace A317296.P5883371235337491009
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299774 (A008619 n).toNat) (A116570 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A317296.P5883371235337491009
-
 /-!
 # A317297: a(n) = (n - 1)*(4*n^2 - 8*n + 5).
 
@@ -6594,6 +6556,10 @@ namespace A317297
 def P3959003571520568473.Spec : Prop :=
   ∀ n, (P3959003571520568473.a n : ℤ) = A317297 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3959003571520568473.correct : P3959003571520568473.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A317297] [A317297.P3959003571520568473.a, A317297.P8241889574889995076.a] []
+
 end A317297
 
 /-! ## A317297.P1740048386110013609
@@ -6616,6 +6582,10 @@ namespace A317297
 /-- `n*xor(1, (2*n)²)` -/
 def P1740048386110013609.Spec : Prop :=
   ∀ n, (P1740048386110013609.a n : ℤ) = A317297 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1740048386110013609.correct : P1740048386110013609.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A317297] [A317297.P1740048386110013609.a, A317297.P8241889574889995076.a] []
 
 end A317297
 

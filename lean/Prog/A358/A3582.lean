@@ -93,6 +93,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1154,29 +1155,6 @@ namespace A358216
 /-- `∑{d}[n+1, A359550(#)*A368336((n+1)/#)]` -/
 def P1326870647552864041.Spec : Prop :=
   ∀ n, P1326870647552864041.a n = A358216 (n + 1)
-
-end A358216
-
-/-! ## A358216.P16327112134135174855
-
-`A005361(A003557(2*(n+1))%A059496(n+1))*A389456(n+1)`
--/
-
-namespace A358216.P16327112134135174855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005361 (Int.tmod (A003557 (2 * (n + 1))) (A059496 (n + 1))).toNat * A389456 (n + 1)
-
-end
-
-end A358216.P16327112134135174855
-
-namespace A358216
-
-/-- `A005361(A003557(2*(n+1))%A059496(n+1))*A389456(n+1)` -/
-def P16327112134135174855.Spec : Prop :=
-  ∀ n, P16327112134135174855.a n = A358216 (n + 1)
 
 end A358216
 
@@ -5948,36 +5926,6 @@ end
 
 end A358250.P7613591878134645552
 
-/-! ## A358250.P2073365612757288337
-
-`A076469(A076437(n+1)%A076448(n+2))`
--/
-
-namespace A358250.P2073365612757288337
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076469 (Int.tmod (A076437 (n + 1)) (A076448 (n + 2))).toNat
-
-end
-
-end A358250.P2073365612757288337
-
-/-! ## A358250.P2776768795808866949
-
-`A069492(A268335(n+1)%A005343(n+1))`
--/
-
-namespace A358250.P2776768795808866949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069492 (Int.tmod (A268335 (n + 1)) (A005343 (n + 1))).toNat
-
-end
-
-end A358250.P2776768795808866949
-
 /-!
 # A358251: a(n) is the minimum number of peeling sequences for a set of n points in the plane, no three of which are collinear.
 
@@ -6034,27 +5982,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358252.P1942832196275428838
-
-/-!
-# A358253: Numbers with a record number of non-unitary square divisors.
-
-The programs for A358253, there is no canonical definition to state claims against.
--/
-
-/-! ## A358253.P16472186688909201473
-
-`A358252(A007095(n))%A045345(n+3)`
--/
-
-namespace A358253.P16472186688909201473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A358252 (A007095 n).toNat) (A045345 (n + 3))
-
-end
-
-end A358253.P16472186688909201473
 
 /-!
 # A358255: Primitive Niven numbers ending with zero.

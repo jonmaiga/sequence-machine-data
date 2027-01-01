@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -60,7 +61,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C012
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -106,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -4011,6 +4013,10 @@ namespace A212739
 def P11940980104615386554.Spec : Prop :=
   ∀ n, P11940980104615386554.a n = A212739 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11940980104615386554.correct : P11940980104615386554.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A212739] [A212739.P11940980104615386554.a, A212739.P7412624870381027946.a] []
+
 end A212739
 
 /-! ## A212739.P6826510734788872198
@@ -4056,6 +4062,10 @@ namespace A212739
 /-- `and(-1, (2^n)^n-1)` -/
 def P10847697119180663968.Spec : Prop :=
   ∀ n, P10847697119180663968.a n = A212739 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10847697119180663968.correct : P10847697119180663968.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A212739] [A212739.P10847697119180663968.a, A212739.P7412624870381027946.a] []
 
 end A212739
 
@@ -10644,35 +10654,6 @@ def P16050658686492584008.Spec : Prop :=
 
 end A212763
 
-/-! ## A212763.P15223499852278540949
-
-`∑[Δ[floor(n/2)^3*n]%(n^3+n²+n+1)]`
--/
-
-namespace A212763.P15223499852278540949
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 2⌋ ^ 3 * (n : ℤ)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (n ^ 3 + n ^ 2 + n + 1 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A212763.P15223499852278540949
-
-namespace A212763
-
-/-- `∑[Δ[floor(n/2)^3*n]%(n^3+n²+n+1)]` -/
-def P15223499852278540949.Spec : Prop :=
-  ∀ n, P15223499852278540949.a n = A212763 n
-
-end A212763
-
 /-! ## A212763.P2218436334824945152
 
 `∑[A245621(n+1)]`
@@ -15564,7 +15545,7 @@ end A212796.P8183501944535380598
 /-!
 # A212797: Number of spanning trees in C_2 X C_n.
 
-The programs for A212797, the canonical program `A212797.P397483104070687871` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212797 has offset 1).
+The programs for A212797, the canonical program `A212797.P397483104070687871` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212797 has offset 1).
 
 The definition of A212797 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15573,7 +15554,7 @@ The definition of A212797 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*(n+1)*A001108(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212797
@@ -16089,7 +16070,7 @@ end A212797
 /-!
 # A212798: Row 3 of array in A212796.
 
-The programs for A212798, the canonical program `A212798.P16356186654533610421` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212798 has offset 1).
+The programs for A212798, the canonical program `A212798.P16356186654533610421` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212798 has offset 1).
 
 The definition of A212798 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16098,7 +16079,7 @@ The definition of A212798 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*(n+1)*A054493(n)²`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212798

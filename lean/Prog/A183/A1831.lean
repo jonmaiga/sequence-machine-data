@@ -35,6 +35,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -97,6 +98,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5105,29 +5107,6 @@ def P9392464095396269124.Spec : Prop :=
 
 end A183126
 
-/-! ## A183126.P15246840991275831304
-
-`a(n-1)+A183127(n)%A001105(n)` with `a(0)=0`
--/
-
-namespace A183126.P15246840991275831304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A183127 n) (A001105 n)
-
-end
-
-end A183126.P15246840991275831304
-
-namespace A183126
-
-/-- `a(n-1)+A183127(n)%A001105(n)` -/
-def P15246840991275831304.Spec : Prop :=
-  ∀ n, P15246840991275831304.a n = A183126 n
-
-end A183126
-
 /-! ## A183126.P8382841288079530507
 
 `A183127(n)+a(A025581(A000124(n)))` with `a(0)=0`
@@ -9863,6 +9842,10 @@ namespace A183155
 /-- `or(1, ∑[2^n]-2*n)` -/
 def P9665413791181483395.Spec : Prop :=
   ∀ n, P9665413791181483395.a n = A183155 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9665413791181483395.correct : P9665413791181483395.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A183155] [A183155.P9665413791181483395.f1, A183155.P9665413791181483395.a, A183155.P5859391603233512906.a] []
 
 end A183155
 

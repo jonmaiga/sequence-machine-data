@@ -82,7 +82,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -90,6 +89,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.generating_function
@@ -6312,6 +6312,10 @@ namespace A085151
 def P1658346555644423239.Spec : Prop :=
   ∀ n, P1658346555644423239.a n = A085151 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1658346555644423239.correct : P1658346555644423239.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085151] [A085151.P1658346555644423239.a, A085151.P7977199148537130674.a] []
+
 end A085151
 
 /-! ## A085151.P6121662334078840021
@@ -8008,24 +8012,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A085162.P15785678721441081903
-
-/-! ## A085162.P2754205412647883998
-
-`A125976(A125985(n)%p?[3*n^3+5])`
--/
-
-namespace A085162.P2754205412647883998
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n ^ 3 + 5
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125976 (Int.tmod (A125985 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)).toNat
-
-end
-
-end A085162.P2754205412647883998
 
 /-!
 # A085163: Permutation of natural numbers induced by the Catalan bijection gma085163 acting on symbolless S-expressions encoded by A014486/A063171.

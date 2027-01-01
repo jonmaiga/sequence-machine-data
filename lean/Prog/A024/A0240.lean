@@ -31,6 +31,7 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B005.C000
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2141,6 +2142,10 @@ namespace A024025
 /-- `-(xor(-2, 3^n)+n²)` -/
 def P12112820143952225805.Spec : Prop :=
   ∀ n, P12112820143952225805.a n = A024025 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12112820143952225805.correct : P12112820143952225805.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A024025] [A024025.P12112820143952225805.a, A024025.P3177298670684259826.a] []
 
 end A024025
 

@@ -43,6 +43,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -54,7 +55,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -103,8 +104,9 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1555,21 +1557,6 @@ end
 
 end A304328.P6212488467701095878
 
-/-! ## A304328.P3991175013631543928
-
-`A304339(n+1)%A004733(n)`
--/
-
-namespace A304328.P3991175013631543928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304339 (n + 1)) (A004733 n)
-
-end
-
-end A304328.P3991175013631543928
-
 /-! ## A304328.P10928148080749024293
 
 `gcd(A014964(n+1), A304339(n+1))`
@@ -1764,21 +1751,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A304328.P11557337894605746677
-
-/-! ## A304328.P14544649698655192961
-
-`A304339(n+1)%A001550(n)`
--/
-
-namespace A304328.P14544649698655192961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304339 (n + 1)) (A001550 n)
-
-end
-
-end A304328.P14544649698655192961
 
 /-! ## A304328.P5951777887216998034
 
@@ -5165,21 +5137,6 @@ end
 
 end A304369.P11123509916147637389
 
-/-! ## A304369.P9339231392119746718
-
-`A391506(A192189(n+1)%A391536(n+1))`
--/
-
-namespace A304369.P9339231392119746718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A391506 (Int.tmod (A192189 (n + 1)) (A391536 (n + 1))).toNat
-
-end
-
-end A304369.P9339231392119746718
-
 /-!
 # A304370: Number of function calls of the first kind required to compute ack(3,n), where ack denotes the Ackermann function.
 
@@ -6755,6 +6712,10 @@ namespace A304378
 def P1641170955663533595.Spec : Prop :=
   ∀ n, P1641170955663533595.a n = A304378 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1641170955663533595.correct : P1641170955663533595.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A304378] [A304378.P1641170955663533595.a, A304378.P6294491038691810618.a] []
+
 end A304378
 
 /-! ## A304378.P4272331054006250054
@@ -8158,6 +8119,10 @@ namespace A304383
 def P7241717785279800633.Spec : Prop :=
   ∀ n, P7241717785279800633.a n = A304383 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7241717785279800633.correct : P7241717785279800633.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A304383] [A304383.P7241717785279800633.a, A304383.P1711746693045815644.a] [A089143, A089143.P6250580932517406891.a]
+
 end A304383
 
 /-! ## A304383.P6767022261887581902
@@ -8180,6 +8145,10 @@ namespace A304383
 /-- `or(3, A048491(n+3))` -/
 def P6767022261887581902.Spec : Prop :=
   ∀ n, P6767022261887581902.a n = A304383 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P6767022261887581902.correct : P6767022261887581902.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A304383] [A304383.P6767022261887581902.a, A304383.P1711746693045815644.a] [A048491, A048491.P7822580525472508904.a]
 
 end A304383
 

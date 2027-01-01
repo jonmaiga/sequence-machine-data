@@ -5190,34 +5190,6 @@ end
 end A354835.P11258994679854003521
 
 /-!
-# A354836: Triangle T(n,k) where, if n-k and n+k are prime, T(n,k) = n+k is the greater term of a Goldbach partition of 2n into two odd primes, or zero otherwise.
-
-The programs for A354836, there is no canonical definition to state claims against.
--/
-
-/-! ## A354836.P14705574443561393563
-
-`A353612(comp[∑[n]]%A352230(n+1))`
--/
-
-namespace A354836.P14705574443561393563
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353612 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A352230 (n + 1))).toNat
-
-end
-
-end A354836.P14705574443561393563
-
-/-!
 # A354837: Odd numbers k such that gcd(k, A007088(k)) != 1.
 
 The programs for A354837, the canonical program `A354837.P13891097066587560124` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A354837 has offset 1).
@@ -7346,12 +7318,12 @@ def P3238675740458915186.Spec : Prop :=
 
 end A354870
 
-/-! ## A354870.P3748520196671032689
+/-! ## A354870.P9293695836507311145
 
-`∏{p}[n+1, 2%#²]-∑{e}[n+1, ceil(1/#)]`
+`∏{p}[n+1, 2]-∑{e}[n+1, ceil(1/#)]`
 -/
 
-namespace A354870.P3748520196671032689
+namespace A354870.P9293695836507311145
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -7361,17 +7333,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℤ) - ∑ p ∈ Nat.primeFactors (f2 n), ⌈1 / (Nat.factorization (f2 n) p : ℚ)⌉
+  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - ∑ p ∈ Nat.primeFactors (f2 n), ⌈1 / (Nat.factorization (f2 n) p : ℚ)⌉
 
 end
 
-end A354870.P3748520196671032689
+end A354870.P9293695836507311145
 
 namespace A354870
 
-/-- `∏{p}[n+1, 2%#²]-∑{e}[n+1, ceil(1/#)]` -/
-def P3748520196671032689.Spec : Prop :=
-  ∀ n, P3748520196671032689.a n = A354870 (n + 1)
+/-- `∏{p}[n+1, 2]-∑{e}[n+1, ceil(1/#)]` -/
+def P9293695836507311145.Spec : Prop :=
+  ∀ n, P9293695836507311145.a n = A354870 (n + 1)
 
 end A354870
 

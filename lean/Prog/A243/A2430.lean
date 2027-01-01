@@ -28,6 +28,7 @@ import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
@@ -105,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -163,6 +165,10 @@ namespace A243004
 /-- `xor(-1, a(n-1))*a(n-2)` -/
 def P417315959082872129.Spec : Prop :=
   ∀ n, P417315959082872129.a n = A243004 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P417315959082872129.correct : P417315959082872129.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A243004] [A243004.P417315959082872129.a, A243004.P12847004344042202065.a] []
 
 end A243004
 
@@ -6767,21 +6773,6 @@ end
 
 end A243070.P8538279246398884523
 
-/-! ## A243070.P4679827250202468731
-
-`A235451(A025581(n)%A272925(n))`
--/
-
-namespace A243070.P4679827250202468731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235451 (Int.tmod (A025581 n) (A272925 n)).toNat
-
-end
-
-end A243070.P4679827250202468731
-
 /-! ## A243070.P2383322256876911699
 
 `A000120(lcm(A054335(n), A134083(n)))`
@@ -8023,6 +8014,32 @@ def P7055469890414999252.Spec : Prop :=
 
 end A243074
 
+/-! ## A243074.P7391790329155604469
+
+`A014963(A346088(∏{p}[n+1, #]-1+1))*A051119(n+1)`
+-/
+
+namespace A243074.P7391790329155604469
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A346088 (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1 + 1).toNat).toNat * A051119 (n + 1)
+
+end
+
+end A243074.P7391790329155604469
+
+namespace A243074
+
+/-- `A014963(A346088(∏{p}[n+1, #]-1+1))*A051119(n+1)` -/
+def P7391790329155604469.Spec : Prop :=
+  ∀ n, P7391790329155604469.a n = A243074 (n + 1)
+
+end A243074
+
 /-! ## A243074.P10663031717175345709
 
 `(n+1)*(A318884(n+1)-A318886(n+1))/A053585(n+1)`
@@ -8043,32 +8060,6 @@ namespace A243074
 /-- `(n+1)*(A318884(n+1)-A318886(n+1))/A053585(n+1)` -/
 def P10663031717175345709.Spec : Prop :=
   ∀ n, P10663031717175345709.a n = (A243074 (n + 1) : ℚ)
-
-end A243074
-
-/-! ## A243074.P14705671461274612755
-
-`A014963(A346088((∏{p}[n+1, #]-1)%(n+1)+1))*A051119(n+1)`
--/
-
-namespace A243074.P14705671461274612755
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014963 (A346088 (Int.tmod (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1) (n + 1 : ℤ) + 1).toNat).toNat * A051119 (n + 1)
-
-end
-
-end A243074.P14705671461274612755
-
-namespace A243074
-
-/-- `A014963(A346088((∏{p}[n+1, #]-1)%(n+1)+1))*A051119(n+1)` -/
-def P14705671461274612755.Spec : Prop :=
-  ∀ n, P14705671461274612755.a n = A243074 (n + 1)
 
 end A243074
 

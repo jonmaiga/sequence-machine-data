@@ -100,9 +100,9 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -19180,32 +19180,6 @@ theorem P7378514744952116202.correct : P7378514744952116202.Spec := by
 
 end A142938
 
-/-! ## A142938.P8238167071186878808
-
-`p?[a(n-1)+64]%A345507(n+1)` with `a(0)=29`
--/
-
-namespace A142938.P8238167071186878808
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [29] fun n f1 =>
-  f1 (n - 1) + 64
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A345507 (n + 1))
-
-end
-
-end A142938.P8238167071186878808
-
-namespace A142938
-
-/-- `p?[a(n-1)+64]%A345507(n+1)` -/
-def P8238167071186878808.Spec : Prop :=
-  ∀ n, P8238167071186878808.a n = A142938 (n + 1)
-
-end A142938
-
 /-! ## A142938.P17819962879261469929
 
 `∩[A003628(n+1), A143032(n+1)-2]`
@@ -25585,6 +25559,10 @@ namespace A142954
 def P1172166909118352146.Spec : Prop :=
   ∀ n, (P1172166909118352146.a n : ℤ) = A142954 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P1172166909118352146.correct : P1172166909118352146.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A142954] [A142954.P1172166909118352146.a, A142954.P14047007990667398489.a] []
+
 end A142954
 
 /-! ## A142954.P8779418903065380600
@@ -25683,6 +25661,10 @@ namespace A142954
 def P8046770023060897511.Spec : Prop :=
   ∀ n, (P8046770023060897511.a n : ℤ) = A142954 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8046770023060897511.correct : P8046770023060897511.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A142954] [A142954.P8046770023060897511.a, A142954.P14047007990667398489.a] []
+
 end A142954
 
 /-! ## A142954.P16127975638212871165
@@ -25732,6 +25714,10 @@ namespace A142954
 /-- `C(7, and(1, n))+2*n+1` -/
 def P2244464655705383092.Spec : Prop :=
   ∀ n, (P2244464655705383092.a n : ℤ) = A142954 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2244464655705383092.correct : P2244464655705383092.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A142954] [A142954.P2244464655705383092.a, A142954.P14047007990667398489.a] []
 
 end A142954
 

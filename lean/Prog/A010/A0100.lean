@@ -96,8 +96,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -8325,35 +8325,6 @@ theorem P12810515243889063638.correct : P12810515243889063638.Spec := by
 
 end A010035
 
-/-! ## A010035.P15116701316300486798
-
-`Δ[round(∑[3^((n-1)%(n+2))])²]`
--/
-
-namespace A010035.P15116701316300486798
-noncomputable section
-
-def f2 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f2 j) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A010035.P15116701316300486798
-
-namespace A010035
-
-/-- `Δ[round(∑[3^((n-1)%(n+2))])²]` -/
-def P15116701316300486798.Spec : Prop :=
-  ∀ n, P15116701316300486798.a n = A010035 n
-
-end A010035
-
 /-! ## A010035.P1446528287316340432
 
 `A255442(2*n)`
@@ -9441,21 +9412,6 @@ end
 
 end A010048.P18124646370024908052
 
-/-! ## A010048.P14975554093624419771
-
-`sqrt(A055870(n)^(2%A007448(n)))`
--/
-
-namespace A010048.P14975554093624419771
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt ((A055870 n : ℚ) ^ (Int.tmod 2 (A007448 n) : ℤ) : ℝ)
-
-end
-
-end A010048.P14975554093624419771
-
 /-! ## A010048.P7660515103524334117
 
 `∑{d}[A055870(n), A000010(#)]`
@@ -10042,6 +9998,10 @@ namespace A010050
 /-- `and((n+n)!, -1)` -/
 def P8180817092779196627.Spec : Prop :=
   ∀ n, P8180817092779196627.a n = A010050 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8180817092779196627.correct : P8180817092779196627.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A010050] [A010050.P8180817092779196627.a, A010050.P16096830225553856271.a] []
 
 end A010050
 

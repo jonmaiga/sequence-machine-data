@@ -113,6 +113,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6704,6 +6706,10 @@ namespace A181762
 def P10306690257861658559.Spec : Prop :=
   ∀ n, (P10306690257861658559.a n : ℤ) = A181762 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10306690257861658559.correct : P10306690257861658559.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A181762] [A181762.P10306690257861658559.a, A181762.P2564560153898048406.a] []
+
 end A181762
 
 /-! ## A181762.P9122194775330637485
@@ -9285,6 +9291,10 @@ namespace A181773
 def P15082079330996034956.Spec : Prop :=
   ∀ n, P15082079330996034956.a n = A181773 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15082079330996034956.correct : P15082079330996034956.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A181773] [A181773.P15082079330996034956.f1, A181773.P15082079330996034956.a, A181773.P17003731437091766161.a] []
+
 end A181773
 
 /-! ## A181773.P1480311928369644235
@@ -9310,6 +9320,10 @@ namespace A181773
 /-- `Δ[xor(1, 2*(n²-1))²]` -/
 def P1480311928369644235.Spec : Prop :=
   ∀ n, P1480311928369644235.a n = A181773 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1480311928369644235.correct : P1480311928369644235.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A181773] [A181773.P1480311928369644235.f1, A181773.P1480311928369644235.a, A181773.P17003731437091766161.a] []
 
 end A181773
 
@@ -11126,21 +11140,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181787.P5235266750586834847
-
-/-! ## A181787.P3113294436750108590
-
-`A110657(A016725(n))%(A181788(n)%A016885(n))`
--/
-
-namespace A181787.P3113294436750108590
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A110657 (A016725 n).toNat) (Int.tmod (A181788 n) (A016885 n))
-
-end
-
-end A181787.P3113294436750108590
 
 /-! ## A181787.P3157418388117956905
 

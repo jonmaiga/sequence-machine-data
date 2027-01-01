@@ -92,6 +92,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -104,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6762,6 +6764,10 @@ namespace A153037
 /-- `or(1, 2*((n+4)²-5))` -/
 def P15085274695844555483.Spec : Prop :=
   ∀ n, P15085274695844555483.a n = A153037 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15085274695844555483.correct : P15085274695844555483.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A153037] [A153037.P15085274695844555483.a, A153037.P14905897567203439016.a] []
 
 end A153037
 

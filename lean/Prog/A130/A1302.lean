@@ -10529,29 +10529,6 @@ def P17136666711565973491.Spec : Prop :=
 
 end A130244
 
-/-! ## A130244.P4877028665192700460
-
-`a(n-1)+A130242(n)%A042948(n)` with `a(0)=0`
--/
-
-namespace A130244.P4877028665192700460
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A130242 n) (A042948 n)
-
-end
-
-end A130244.P4877028665192700460
-
-namespace A130244
-
-/-- `a(n-1)+A130242(n)%A042948(n)` -/
-def P4877028665192700460.Spec : Prop :=
-  ∀ n, P4877028665192700460.a n = A130244 n
-
-end A130244
-
 /-! ## A130244.P8995275676000369556
 
 `∑[A362918(n)%A000041(n)]`
@@ -13935,29 +13912,6 @@ def P10030166255883454940.Spec : Prop :=
 
 end A130253
 
-/-! ## A130253.P1739280087198618657
-
-`(floor(log2(3*n+1))+1)%19`
--/
-
-namespace A130253.P1739280087198618657
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (Nat.log 2 (3 * n + 1) + 1) % 19
-
-end
-
-end A130253.P1739280087198618657
-
-namespace A130253
-
-/-- `(floor(log2(3*n+1))+1)%19` -/
-def P1739280087198618657.Spec : Prop :=
-  ∀ n, (P1739280087198618657.a n : ℤ) = A130253 n
-
-end A130253
-
 /-! ## A130253.P3546632135493836015
 
 `floor(log2(∑[∑[ogf((2+8x+2x^2)/(1+x))]]))`
@@ -14396,26 +14350,26 @@ def P3738143643918554857.Spec : Prop :=
 
 end A130255
 
-/-! ## A130255.P9209051788180736117
+/-! ## A130255.P5700433265112515640
 
-`1+a(floor(floor(n/ϕ)/ϕ))%60` with `a(0)=1`
+`1+a(floor(floor(n/ϕ)/ϕ))` with `a(0)=1`
 -/
 
-namespace A130255.P9209051788180736117
+namespace A130255.P5700433265112515640
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  1 + a ⌊(⌊(n : ℝ) / Real.goldenRatio⌋ : ℝ) / Real.goldenRatio⌋.toNat % 60
+  1 + a ⌊(⌊(n : ℝ) / Real.goldenRatio⌋ : ℝ) / Real.goldenRatio⌋.toNat
 
 end
 
-end A130255.P9209051788180736117
+end A130255.P5700433265112515640
 
 namespace A130255
 
-/-- `1+a(floor(floor(n/ϕ)/ϕ))%60` -/
-def P9209051788180736117.Spec : Prop :=
-  ∀ n, (P9209051788180736117.a n : ℤ) = A130255 (n + 1)
+/-- `1+a(floor(floor(n/ϕ)/ϕ))` -/
+def P5700433265112515640.Spec : Prop :=
+  ∀ n, (P5700433265112515640.a n : ℤ) = A130255 (n + 1)
 
 end A130255
 

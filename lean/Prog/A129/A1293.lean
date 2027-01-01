@@ -107,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3231,6 +3232,10 @@ namespace A129326
 /-- `Δ[xor(n, -1)²]*n!` -/
 def P12704882395001022572.Spec : Prop :=
   ∀ n, P12704882395001022572.a n = A129326 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12704882395001022572.correct : P12704882395001022572.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A129326] [A129326.P12704882395001022572.f1, A129326.P12704882395001022572.a, A129326.P14103141305918529640.a] []
 
 end A129326
 
@@ -11257,21 +11262,6 @@ end
 
 end A129373.P3927184846358848614
 
-/-! ## A129373.P6643657218596763488
-
-`A061070(A007690(2*n)%A331908(2*(n+1)))`
--/
-
-namespace A129373.P6643657218596763488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061070 (Int.tmod (A007690 (2 * n)) (A331908 (2 * (n + 1)))).toNat
-
-end
-
-end A129373.P6643657218596763488
-
 /-!
 # A129374: G.f. satisfies: A(x) = 1/(1-x) * A(x^2)*A(x^3)*A(x^4)*...*A(x^n)*...
 
@@ -13504,21 +13494,6 @@ end
 
 end A129392.P2323997887497424028
 
-/-! ## A129392.P5534215889228559813
-
-`A129396(n)+-A129394(n)%A001845(n)`
--/
-
-namespace A129392.P5534215889228559813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129396 n + Int.tmod (-A129394 n) (A001845 n)
-
-end
-
-end A129392.P5534215889228559813
-
 /-!
 # A129393: Row sums of A129392.
 
@@ -13952,21 +13927,6 @@ end
 
 end A129394.P17265130768493310964
 
-/-! ## A129394.P13725511061125430777
-
-`A129396(n)+-A129392(n)%A017317(n)`
--/
-
-namespace A129394.P13725511061125430777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129396 n + Int.tmod (-A129392 n) (A017317 n)
-
-end
-
-end A129394.P13725511061125430777
-
 /-! ## A129394.P14544318664132093531
 
 `A129396(n)+or(-A129392(n), A320841(n))`
@@ -14159,36 +14119,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A129396.P9080867534097434104
-
-/-! ## A129396.P7535243401971630185
-
-`A129392(n)--A129394(n)%A008861(n)`
--/
-
-namespace A129396.P7535243401971630185
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129392 n - Int.tmod (-A129394 n) (A008861 n)
-
-end
-
-end A129396.P7535243401971630185
-
-/-! ## A129396.P3076179538186519684
-
-`A129394(n)--A129392(n)%A017317(n)`
--/
-
-namespace A129396.P3076179538186519684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129394 n - Int.tmod (-A129392 n) (A017317 n)
-
-end
-
-end A129396.P3076179538186519684
 
 /-!
 # A129397: Row sums of A129396.

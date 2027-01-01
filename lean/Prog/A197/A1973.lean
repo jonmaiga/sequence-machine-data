@@ -18,7 +18,6 @@ import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C046
@@ -2101,21 +2100,6 @@ end A197341.P3300921508214225722
 
 The programs for A197342, there is no canonical definition to state claims against.
 -/
-
-/-! ## A197342.P3242795923459885313
-
-`A225381(A283795(n)%A000978(2*(n+1)))`
--/
-
-namespace A197342.P3242795923459885313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225381 (Int.tmod (A283795 n) (A000978 (2 * (n + 1)))).toNat
-
-end
-
-end A197342.P3242795923459885313
 
 /-! ## A197342.P15219019004915281853
 

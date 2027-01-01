@@ -5000,21 +5000,6 @@ end
 
 end A052041.P11752987102541678695
 
-/-! ## A052041.P6242043936399190497
-
-`A052040(n+1)^(2%A000040(n+1))`
--/
-
-namespace A052041.P6242043936399190497
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A052040 (n + 1) : ℚ) ^ (Int.tmod 2 (A000040 (n + 1)) : ℤ)
-
-end
-
-end A052041.P6242043936399190497
-
 /-! ## A052041.P3754322529276091739
 
 `A052040(A000027(n+1))*A052040(n+1)`
@@ -6012,36 +5997,6 @@ end
 
 end A052045.P2778822777873762443
 
-/-! ## A052045.P12959520652665102555
-
-`(A052044(n+1)%A000040(n+1))²*A052044(n+1)`
--/
-
-namespace A052045.P12959520652665102555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A052044 (n + 1)) (A000040 (n + 1)) ^ 2 * A052044 (n + 1)
-
-end
-
-end A052045.P12959520652665102555
-
-/-! ## A052045.P10232640363601149701
-
-`A052044(n+1)²%A030078(n+1)*A052044(n+1)`
--/
-
-namespace A052045.P10232640363601149701
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A052044 (n + 1) ^ 2) (A030078 (n + 1)) * A052044 (n + 1)
-
-end
-
-end A052045.P10232640363601149701
-
 /-! ## A052045.P18339622495043283598
 
 `eq[0, A269250(n)]^3`
@@ -6676,21 +6631,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052053.P13989738319741884833
-
-/-! ## A052053.P13569045078516272439
-
-`A344585(A330236(n+1)%A147306(n+1))`
--/
-
-namespace A052053.P13569045078516272439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344585 (Int.tmod (A330236 (n + 1)) (A147306 (n + 1))).toNat
-
-end
-
-end A052053.P13569045078516272439
 
 /-!
 # A052055: Positions in both Pi and e indicate a common digit.

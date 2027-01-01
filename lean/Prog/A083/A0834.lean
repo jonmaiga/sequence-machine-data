@@ -88,6 +88,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -572,21 +573,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A083408.P3725347033633285367
-
-/-! ## A083408.P8845020194370294044
-
-`A083406(n+1)%A116643(n+1)`
--/
-
-namespace A083408.P8845020194370294044
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083406 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A083408.P8845020194370294044
 
 /-!
 # A083409: Number of prime k-tuplet constellations; i.e., patterns with minimal diameter A008407.
@@ -2199,6 +2185,10 @@ namespace A083420
 def P15332590567067336338.Spec : Prop :=
   ∀ n, P15332590567067336338.a n = A083420 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15332590567067336338.correct : P15332590567067336338.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083420] [A083420.P15332590567067336338.a, A083420.P7041071117902394658.a] []
+
 end A083420
 
 /-! ## A083420.P2226091955165538331
@@ -2297,6 +2287,10 @@ namespace A083420
 /-- `-or(1, -(2*4^n))` -/
 def P16415196420443616758.Spec : Prop :=
   ∀ n, P16415196420443616758.a n = A083420 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16415196420443616758.correct : P16415196420443616758.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083420] [A083420.P16415196420443616758.a, A083420.P7041071117902394658.a] []
 
 end A083420
 
@@ -6385,25 +6379,25 @@ end A083456
 /-!
 # A083457: Smallest nontrivial k such that k^n - 1 is a palindrome (k >1 for n>1).
 
-The programs for A083457, the canonical program `A083457.P13260089179585694099` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083457 has offset 1).
+The programs for A083457, the canonical program `A083457.P4355752671530419359` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083457 has offset 1).
 
 The definition of A083457 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9749 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A083457.P13260089179585694099
+/-! ## A083457.P4355752671530419359
 
-`a(3%n)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=10, a(4)=3`
+`a(3)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=10, a(4)=3`
 
 The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A083457
 
-/-- `a(3%n)` -/
-def P13260089179585694099.Spec : Prop :=
-  ∀ n, (P13260089179585694099.a n : ℤ) = A083457 (n + 1)
+/-- `a(3)` -/
+def P4355752671530419359.Spec : Prop :=
+  ∀ n, (P4355752671530419359.a n : ℤ) = A083457 (n + 1)
 
-theorem P13260089179585694099.correct : P13260089179585694099.Spec := by
+theorem P4355752671530419359.correct : P4355752671530419359.Spec := by
   intro n
   simp only [A083457, Nat.add_sub_cancel]
 
@@ -8409,6 +8403,29 @@ def P976867519721504479.Spec : Prop :=
 
 end A083482
 
+/-! ## A083482.P12820509009945977250
+
+`lcm(A019554(n+1), A019554(n+2))`
+-/
+
+namespace A083482.P12820509009945977250
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A019554 (n + 1)) (A019554 (n + 2))
+
+end
+
+end A083482.P12820509009945977250
+
+namespace A083482
+
+/-- `lcm(A019554(n+1), A019554(n+2))` -/
+def P12820509009945977250.Spec : Prop :=
+  ∀ n, (P12820509009945977250.a n : ℤ) = A083482 (n + 1)
+
+end A083482
+
 /-! ## A083482.P3832400297588518136
 
 `sqrt(A053143(n+1)*A053143(n+2))`
@@ -8429,32 +8446,6 @@ namespace A083482
 /-- `sqrt(A053143(n+1)*A053143(n+2))` -/
 def P3832400297588518136.Spec : Prop :=
   ∀ n, P3832400297588518136.a n = (A083482 (n + 1) : ℝ)
-
-end A083482
-
-/-! ## A083482.P3629082880628525147
-
-`lcm(Δ[A346597(n+1)], A019554(n+1))`
--/
-
-namespace A083482.P3629082880628525147
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346597 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (f1 (n + 1) - f1 n) (A019554 (n + 1))
-
-end
-
-end A083482.P3629082880628525147
-
-namespace A083482
-
-/-- `lcm(Δ[A346597(n+1)], A019554(n+1))` -/
-def P3629082880628525147.Spec : Prop :=
-  ∀ n, (P3629082880628525147.a n : ℤ) = A083482 (n + 1)
 
 end A083482
 
@@ -8501,29 +8492,6 @@ namespace A083482
 /-- `A002378(n+1)/(A000188(n+1)*A000188(n+2))` -/
 def P13061904535518722902.Spec : Prop :=
   ∀ n, P13061904535518722902.a n = (A083482 (n + 1) : ℚ)
-
-end A083482
-
-/-! ## A083482.P372093708544991039
-
-`lcm(A019554(n+1)%A175885(n+2), A019554(n+2))`
--/
-
-namespace A083482.P372093708544991039
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A019554 (n + 1)) (A175885 (n + 2))) (A019554 (n + 2))
-
-end
-
-end A083482.P372093708544991039
-
-namespace A083482
-
-/-- `lcm(A019554(n+1)%A175885(n+2), A019554(n+2))` -/
-def P372093708544991039.Spec : Prop :=
-  ∀ n, (P372093708544991039.a n : ℤ) = A083482 (n + 1)
 
 end A083482
 

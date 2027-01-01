@@ -108,6 +108,9 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -470,6 +473,10 @@ namespace A083705
 /-- `-xor(9*2^n, -1)` -/
 def P11657211654416955671.Spec : Prop :=
   ∀ n, P11657211654416955671.a n = A083705 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11657211654416955671.correct : P11657211654416955671.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A083705] [A083705.P11657211654416955671.a, A083705.P9593566167320411800.a] []
 
 end A083705
 
@@ -1652,6 +1659,32 @@ The programs for A083709, the canonical program `A083709.P18036757815071533500` 
 The definition of A083709 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A083709.P8145407081756039169
+
+`∑[(n-A028242(n)-n)²]-ceil(n/3)`
+-/
+
+namespace A083709.P8145407081756039169
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((n : ℤ) - A028242 n - (n : ℤ)) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j - ⌈(n : ℚ) / 3⌉
+
+end
+
+end A083709.P8145407081756039169
+
+namespace A083709
+
+/-- `∑[(n-A028242(n)-n)²]-ceil(n/3)` -/
+def P8145407081756039169.Spec : Prop :=
+  ∀ n, P8145407081756039169.a n = A083709 n
+
+end A083709
+
 /-! ## A083709.P18036757815071533500
 
 `∑[Δ[A004396(n)]-A317300(n)]`
@@ -1694,32 +1727,6 @@ namespace A083709
 /-- `A004396(1+n)-∑[A317300(n)]` -/
 def P5365423514182331963.Spec : Prop :=
   ∀ n, P5365423514182331963.a n = A083709 n
-
-end A083709
-
-/-! ## A083709.P17100332645201284407
-
-`∑[((n-A028242(n))%A035336(n+1)-n)²]-ceil(n/3)`
--/
-
-namespace A083709.P17100332645201284407
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Int.tmod ((n : ℤ) - A028242 n) (A035336 (n + 1)) - (n : ℤ)) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - ⌈(n : ℚ) / 3⌉
-
-end
-
-end A083709.P17100332645201284407
-
-namespace A083709
-
-/-- `∑[((n-A028242(n))%A035336(n+1)-n)²]-ceil(n/3)` -/
-def P17100332645201284407.Spec : Prop :=
-  ∀ n, P17100332645201284407.a n = A083709 n
 
 end A083709
 
@@ -2301,6 +2308,10 @@ namespace A083713
 def P1446266673135263196.Spec : Prop :=
   ∀ n, (P1446266673135263196.a n : ℤ) = A083713 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1446266673135263196.correct : P1446266673135263196.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083713] [A083713.P1446266673135263196.a, A083713.P456893015698176146.a] []
+
 end A083713
 
 /-! ## A083713.P18190112287199970962
@@ -2323,6 +2334,10 @@ namespace A083713
 /-- `xor(3, 8*a(n-1))` -/
 def P18190112287199970962.Spec : Prop :=
   ∀ n, (P18190112287199970962.a n : ℤ) = A083713 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18190112287199970962.correct : P18190112287199970962.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A083713] [A083713.P18190112287199970962.a, A083713.P456893015698176146.a] []
 
 end A083713
 
@@ -11913,7 +11928,7 @@ end A083743.P2960935223027108505
 /-!
 # A083744: a(1) = 1; if a(n-1) + n is composite then a(n) = a(n-1) + n, else a(n) = a(n-1).
 
-The programs for A083744, the canonical program `A083744.P1358276560594896718` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083744 has offset 1).
+The programs for A083744, the canonical program `A083744.P1358276560594896718` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083744 has offset 1).
 
 The definition of A083744 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11922,7 +11937,7 @@ The definition of A083744 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n+1+a(n-1)` with `a(0)=1, a(1)=1, a(2)=4, a(3)=8, a(4)=8, a(5)=14, a(6)=21, a(7)=21`
 
-The canonical program, it is in `Seq.B000.C015`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A083744
@@ -15203,6 +15218,10 @@ namespace A083793
 /-- `-xor(A052213(-xor(n, -1)), -1)` -/
 def P6332094478808651011.Spec : Prop :=
   ∀ n, P6332094478808651011.a n = A083793 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P6332094478808651011.correct : P6332094478808651011.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A083793] [A083793.P6332094478808651011.a, A083793.P14510621143350240951.a] [A052213, A052213.P7998642975196925189.f1, A052213.P7998642975196925189.f2, A052213.P7998642975196925189.a, A005237, A005237.P990567420915201369.a, A276553, A276553.P10579405636336948345.f1, A276553.P10579405636336948345.f2, A276553.P10579405636336948345.a, A083795, A083795.P15192930858831022182.f1, A083795.P15192930858831022182.f2, A083795.P15192930858831022182.a, A146564, A146564.P5455940889942169782.a, A000005, A000005.P16091521709108585461.a, A046079, A046079.P15449202977402527081.f1, A046079.P15449202977402527081.a]
 
 end A083793
 

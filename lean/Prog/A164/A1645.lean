@@ -111,6 +111,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -11833,6 +11834,10 @@ namespace A164559
 def P2018229834094412444.Spec : Prop :=
   ∀ n, P2018229834094412444.a n = A164559 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2018229834094412444.correct : P2018229834094412444.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A164559] [A164559.P2018229834094412444.a, A164559.P1184583066081684961.a] []
+
 end A164559
 
 /-! ## A164559.P14533543340066353416
@@ -16433,6 +16438,10 @@ namespace A164583
 def P8131389499481512193.Spec : Prop :=
   ∀ n, (P8131389499481512193.a n : ℤ) = A164583 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8131389499481512193.correct : P8131389499481512193.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A164583] [A164583.P8131389499481512193.a, A164583.P3180638901913928689.a] []
+
 end A164583
 
 /-! ## A164583.P3959320086568741917
@@ -16455,6 +16464,10 @@ namespace A164583
 /-- `(xor(1, 2*n)*2^n)²` -/
 def P3959320086568741917.Spec : Prop :=
   ∀ n, (P3959320086568741917.a n : ℤ) = A164583 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P3959320086568741917.correct : P3959320086568741917.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A164583] [A164583.P3959320086568741917.a, A164583.P3180638901913928689.a] []
 
 end A164583
 
@@ -16504,6 +16517,10 @@ namespace A164583
 /-- `(2^n*xor(1, 2*n))^2` -/
 def P14397621710794482641.Spec : Prop :=
   ∀ n, (P14397621710794482641.a n : ℤ) = A164583 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14397621710794482641.correct : P14397621710794482641.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A164583] [A164583.P14397621710794482641.a, A164583.P3180638901913928689.a] []
 
 end A164583
 

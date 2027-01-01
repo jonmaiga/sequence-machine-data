@@ -97,6 +97,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -903,21 +904,6 @@ end
 
 end A298308.P14081552292457774167
 
-/-! ## A298308.P16660289535184775564
-
-`A382196(n)%A058166(3*n+4)`
--/
-
-namespace A298308.P16660289535184775564
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382196 n) (A058166 (3 * n + 4))
-
-end
-
-end A298308.P16660289535184775564
-
 /-! ## A298308.P1143361180169362463
 
 `A382196(n)^A228712(18*round(n/18))`
@@ -1238,21 +1224,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298320.P9416137713937150083
-
-/-! ## A298320.P3111852275071067807
-
-`A299393(n+1)%A002762(n)`
--/
-
-namespace A298320.P3111852275071067807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299393 (n + 1)) (A002762 n)
-
-end
-
-end A298320.P3111852275071067807
 
 /-!
 # A298321: The Nekrasov-Okounkov sequence.
@@ -1832,21 +1803,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298337.P10740999373247109667
-
-/-! ## A298337.P1456662003535653879
-
-`A299398(n+1)%A001665(n)`
--/
-
-namespace A298337.P1456662003535653879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299398 (n + 1)) (A001665 n)
-
-end
-
-end A298337.P1456662003535653879
 
 /-! ## A298337.P16233904059744941526
 
@@ -4548,6 +4504,10 @@ namespace A298364
 def P3612664732782182449.Spec : Prop :=
   ∀ n, P3612664732782182449.a n = A298364 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P3612664732782182449.correct : P3612664732782182449.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A298364] [A298364.P3612664732782182449.f1, A298364.P3612664732782182449.a, A298364.P13445663528807049196.a] []
+
 end A298364
 
 /-! ## A298364.P1471131442776102532
@@ -6361,21 +6321,6 @@ end A298381.P10143065111590988545
 The programs for A298382, there is no canonical definition to state claims against.
 -/
 
-/-! ## A298382.P16201123815311103286
-
-`A299249(n+1)%A099969(n)`
--/
-
-namespace A298382.P16201123815311103286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299249 (n + 1)) (A099969 n)
-
-end
-
-end A298382.P16201123815311103286
-
 /-! ## A298382.P7690629485255654320
 
 `A299249(A053878(n+2)!+n)`
@@ -6963,21 +6908,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298396.P13786750147360787809
-
-/-! ## A298396.P15773894177529911528
-
-`A299514(n+1)%A290175(n)`
--/
-
-namespace A298396.P15773894177529911528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299514 (n + 1)) (A290175 n)
-
-end
-
-end A298396.P15773894177529911528
 
 /-! ## A298396.P9059384161249345706
 

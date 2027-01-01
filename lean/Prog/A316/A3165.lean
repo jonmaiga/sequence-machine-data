@@ -4405,21 +4405,6 @@ end
 
 end A316555.P282416398876942143
 
-/-! ## A316555.P3388842420887987693
-
-`A049474(A316556(n+1)%A026375(n))`
--/
-
-namespace A316555.P3388842420887987693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049474 (Int.tmod (A316556 (n + 1)) (A026375 n)).toNat
-
-end
-
-end A316555.P3388842420887987693
-
 /-!
 # A316556: Number of distinct LCMs of nonempty submultisets of the integer partition with Heinz number n.
 
@@ -6322,21 +6307,6 @@ end
 
 end A316588.P11730185235007310029
 
-/-! ## A316588.P15947100032001409377
-
-`A323810(n+1)%A027655(n)`
--/
-
-namespace A316588.P15947100032001409377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323810 (n + 1)) (A027655 n)
-
-end
-
-end A316588.P15947100032001409377
-
 /-! ## A316588.P10175734125934221134
 
 `max(A323810(n+1), A326413(n+1))`
@@ -6397,21 +6367,6 @@ end
 
 end A316588.P3133897926482141564
 
-/-! ## A316588.P13628586311198094038
-
-`A323810(n+1)%A005567(n)`
--/
-
-namespace A316588.P13628586311198094038
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323810 (n + 1)) (A005567 n)
-
-end
-
-end A316588.P13628586311198094038
-
 /-! ## A316588.P9950520295370656908
 
 `and(A107953(n), A323810(n+1))`
@@ -6441,21 +6396,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316588.P15157554147579217580
-
-/-! ## A316588.P10431677316689652406
-
-`A323810(n+1)%A001816(n)`
--/
-
-namespace A316588.P10431677316689652406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323810 (n + 1)) (A001816 n)
-
-end
-
-end A316588.P10431677316689652406
 
 /-! ## A316588.P8617301683228808555
 
@@ -6502,21 +6442,6 @@ end
 
 end A316588.P12950412474357908434
 
-/-! ## A316588.P8490084871027152622
-
-`A323810(n+1)%A001551(n)`
--/
-
-namespace A316588.P8490084871027152622
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323810 (n + 1)) (A001551 n)
-
-end
-
-end A316588.P8490084871027152622
-
 /-! ## A316588.P9004092988857934435
 
 `and(A281482(n), A323810(n+1))`
@@ -6531,21 +6456,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316588.P9004092988857934435
-
-/-! ## A316588.P10837021813389944641
-
-`A323810(n+1)%A000917(n)`
--/
-
-namespace A316588.P10837021813389944641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323810 (n + 1)) (A000917 n)
-
-end
-
-end A316588.P10837021813389944641
 
 /-!
 # A316591: a(n) equals the coefficient of x^n in Sum_{m>=0} (x^m + 1 + 1/x^m)^m for n >= 1.

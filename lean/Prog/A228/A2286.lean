@@ -34,7 +34,6 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -90,6 +89,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -2851,21 +2851,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228627.P8703527066370581404
-
-/-! ## A228627.P1682792705008962986
-
-`A154270(n+16)%A263083(n+1)`
--/
-
-namespace A228627.P1682792705008962986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A154270 (n + 16)) (A263083 (n + 1))
-
-end
-
-end A228627.P1682792705008962986
 
 /-!
 # A228628: 9's complement of prime(n).

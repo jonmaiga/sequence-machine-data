@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -13348,21 +13349,6 @@ end A046679.P1701508739678689700
 The programs for A046680, there is no canonical definition to state claims against.
 -/
 
-/-! ## A046680.P1696674772330673378
-
-`A046678(A031980(n+1)%A094144(n+1))`
--/
-
-namespace A046680.P1696674772330673378
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046678 (Int.tmod (A031980 (n + 1)) (A094144 (n + 1))).toNat
-
-end
-
-end A046680.P1696674772330673378
-
 /-! ## A046680.P5465178221759956515
 
 `record[A046678(n+1)%A179386(n+1)]`
@@ -14892,6 +14878,10 @@ namespace A046691
 /-- `-(∑[xor(n+1, -1)]+3)` -/
 def P11976318961601677312.Spec : Prop :=
   ∀ n, P11976318961601677312.a n = A046691 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11976318961601677312.correct : P11976318961601677312.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A046691] [A046691.P11976318961601677312.f1, A046691.P11976318961601677312.a, A046691.P4440521238781218067.a] []
 
 end A046691
 

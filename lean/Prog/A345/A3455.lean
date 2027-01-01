@@ -31,13 +31,13 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -208,21 +208,6 @@ end
 
 end A345507.P1600583643493453345
 
-/-! ## A345507.P2528702978503679529
-
-`A346357(n+1)%A063433(n)`
--/
-
-namespace A345507.P2528702978503679529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A346357 (n + 1)) (A063433 n)
-
-end
-
-end A345507.P2528702978503679529
-
 /-! ## A345507.P13609864323394053031
 
 `lcm(A123271(n+2), A346357(n+1))`
@@ -237,36 +222,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345507.P13609864323394053031
-
-/-! ## A345507.P2853905022959284505
-
-`A346357(n+1)%A054738(n)`
--/
-
-namespace A345507.P2853905022959284505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A346357 (n + 1)) (A054738 n)
-
-end
-
-end A345507.P2853905022959284505
-
-/-! ## A345507.P10602136967538738689
-
-`A346357(n+1)%A034820(n)`
--/
-
-namespace A345507.P10602136967538738689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A346357 (n + 1)) (A034820 n)
-
-end
-
-end A345507.P10602136967538738689
 
 /-!
 # A345508: Numbers that are the sum of ten squares in one or more ways.
@@ -1234,21 +1189,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A345521.P18311310271487220369
-
-/-! ## A345521.P11616126600782295976
-
-`A345775(n+1)%A213301(n)`
--/
-
-namespace A345521.P11616126600782295976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A345775 (n + 1)) (A213301 n)
-
-end
-
-end A345521.P11616126600782295976
 
 /-!
 # A345522: Numbers that are the sum of seven cubes in four or more ways.
@@ -2265,34 +2205,6 @@ end
 end A345541.P5085098393341149373
 
 /-!
-# A345542: Numbers that are the sum of nine positive cubes in three or more ways.
-
-The programs for A345542, there is no canonical definition to state claims against.
--/
-
-/-! ## A345542.P17988637068755674660
-
-`∪[A345795(n+1), A345796(n+1)]%A345795(3*n+1)`
--/
-
-namespace A345542.P17988637068755674660
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345795 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345796 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A345795 (3 * n + 1))
-
-end
-
-end A345542.P17988637068755674660
-
-/-!
 # A345543: Numbers that are the sum of nine cubes in four or more ways.
 
 The programs for A345543, there is no canonical definition to state claims against.
@@ -2335,34 +2247,6 @@ end
 end A345544.P11340468522603861658
 
 /-!
-# A345545: Numbers that are the sum of nine cubes in six or more ways.
-
-The programs for A345545, there is no canonical definition to state claims against.
--/
-
-/-! ## A345545.P15476359884902868139
-
-`∪[A345798(n+1), A345799(n+1)]%A345801(2*(n+2))`
--/
-
-namespace A345545.P15476359884902868139
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345798 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345799 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A345801 (2 * (n + 2)))
-
-end
-
-end A345545.P15476359884902868139
-
-/-!
 # A345546: Numbers that are the sum of nine cubes in seven or more ways.
 
 The programs for A345546, there is no canonical definition to state claims against.
@@ -2382,34 +2266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A345546.P10617319888203407786
-
-/-!
-# A345547: Numbers that are the sum of nine cubes in eight or more ways.
-
-The programs for A345547, there is no canonical definition to state claims against.
--/
-
-/-! ## A345547.P11811959704802398190
-
-`∪[A345800(n+1), A345801(n+1)]%A345801(2*(n+2))`
--/
-
-namespace A345547.P11811959704802398190
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345800 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345801 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A345801 (2 * (n + 2)))
-
-end
-
-end A345547.P11811959704802398190
 
 /-!
 # A345548: Numbers that are the sum of nine cubes in nine or more ways.
@@ -3037,21 +2893,6 @@ end
 
 end A345568.P17940830740151963851
 
-/-! ## A345568.P7756935830106944476
-
-`A345824(n+1)%A059666(n+1)`
--/
-
-namespace A345568.P7756935830106944476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A345824 (n + 1)) (A059666 (n + 1))
-
-end
-
-end A345568.P7756935830106944476
-
 /-! ## A345568.P7248825449622874835
 
 `lcm(A123271(n+2), A345824(n+1))`
@@ -3066,36 +2907,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345568.P7248825449622874835
-
-/-! ## A345568.P7475390474116831471
-
-`A345824(n+1)%A063058(n)`
--/
-
-namespace A345568.P7475390474116831471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A345824 (n + 1)) (A063058 n)
-
-end
-
-end A345568.P7475390474116831471
-
-/-! ## A345568.P11876092028614108054
-
-`A345824(n+1)%A054738(n)`
--/
-
-namespace A345568.P11876092028614108054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A345824 (n + 1)) (A054738 n)
-
-end
-
-end A345568.P11876092028614108054
 
 /-!
 # A345569: Numbers that are the sum of seven fourth powers in three or more ways.

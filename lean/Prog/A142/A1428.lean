@@ -13550,7 +13550,7 @@ end A142881
 /-!
 # A142882: First trisection of A120070.
 
-The programs for A142882, the canonical program `A142882.P5111491194229813841` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142882 has offset 1).
+The programs for A142882, the canonical program `A142882.P5111491194229813841` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142882 has offset 1).
 
 The definition of A142882 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13559,7 +13559,7 @@ The definition of A142882 is `conjectured`: the Lean definition is a formula tha
 
 `A120070(2+3*n)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142882

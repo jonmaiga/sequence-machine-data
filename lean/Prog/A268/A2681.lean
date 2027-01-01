@@ -87,7 +87,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -3719,21 +3718,6 @@ end
 
 end A268154.P16298455883830719216
 
-/-! ## A268154.P14427926036893313133
-
-`A264099(n%A069782(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A268154.P14427926036893313133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A264099 (Int.tmod (n : ℤ) (A069782 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A268154.P14427926036893313133
-
 /-! ## A268154.P6827452624003896828
 
 `∑[∑[A268194(n)]+1-A268194(n)]`
@@ -4459,21 +4443,6 @@ end A268168.P10437223387809991831
 
 The programs for A268169, there is no canonical definition to state claims against.
 -/
-
-/-! ## A268169.P17536610202087222150
-
-`A002265(A267933(n+1))%A153138(n+1)`
--/
-
-namespace A268169.P17536610202087222150
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002265 (A267933 (n + 1)).toNat) (A153138 (n + 1))
-
-end
-
-end A268169.P17536610202087222150
 
 /-! ## A268169.P14564136619676418955
 

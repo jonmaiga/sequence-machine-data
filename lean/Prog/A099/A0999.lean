@@ -111,6 +111,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -10315,6 +10317,10 @@ namespace A099944
 def P3824986255727949778.Spec : Prop :=
   ∀ n, P3824986255727949778.a n = A099944 (n + 3)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3824986255727949778.correct : P3824986255727949778.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A099944] [A099944.P3824986255727949778.a, A099944.P13576811336414881424.a] []
+
 end A099944
 
 /-! ## A099944.P14863369386830995351
@@ -10391,6 +10397,10 @@ namespace A099944
 /-- `xor(1, 11*A000225(n+3))` -/
 def P4047772272647052950.Spec : Prop :=
   ∀ n, P4047772272647052950.a n = A099944 (n + 3)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P4047772272647052950.correct : P4047772272647052950.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A099944] [A099944.P4047772272647052950.a, A099944.P13576811336414881424.a] [A000225, A000225.P6535533121115206393.a]
 
 end A099944
 
@@ -12833,21 +12843,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A099969.P4452306964888009020
-
-/-! ## A099969.P18102767706033475587
-
-`lcm(2, A099970(n%(n+1)))`
--/
-
-namespace A099969.P18102767706033475587
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (A099970 (n % (n + 1)))
-
-end
-
-end A099969.P18102767706033475587
 
 /-! ## A099969.P1769938694450722687
 
@@ -16689,6 +16684,10 @@ namespace A099984
 def P1891688967984324368.Spec : Prop :=
   ∀ n, (P1891688967984324368.a n : ℤ) = A099984 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1891688967984324368.correct : P1891688967984324368.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A099984] [A099984.P1891688967984324368.f1, A099984.P1891688967984324368.a, A099984.P17262912568737395689.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A099984
 
 /-! ## A099984.P11339357571359137822
@@ -18931,32 +18930,6 @@ namespace A099991
 /-- `round(1/∏{e}[2*(n+1), -#²])` -/
 def P2397392592770198137.Spec : Prop :=
   ∀ n, P2397392592770198137.a n = A099991 (n + 1)
-
-end A099991
-
-/-! ## A099991.P10952753464306109650
-
-`∏{e}[n+2+n, -floor(1/#)]%2`
--/
-
-namespace A099991.P10952753464306109650
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-⌊1 / (Nat.factorization (f1 n) p : ℚ)⌋)) 2
-
-end
-
-end A099991.P10952753464306109650
-
-namespace A099991
-
-/-- `∏{e}[n+2+n, -floor(1/#)]%2` -/
-def P10952753464306109650.Spec : Prop :=
-  ∀ n, P10952753464306109650.a n = A099991 (n + 1)
 
 end A099991
 

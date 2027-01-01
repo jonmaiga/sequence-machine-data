@@ -99,6 +99,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -503,21 +504,6 @@ end A082802
 The programs for A082804, there is no canonical definition to state claims against.
 -/
 
-/-! ## A082804.P1213672992541462232
-
-`9*A004719(A052382(n+1)+1)%A026239(A063176(n+1))`
--/
-
-namespace A082804.P1213672992541462232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 * Int.tmod (A004719 (A052382 (n + 1) + 1).toNat) (A026239 (A063176 (n + 1)).toNat)
-
-end
-
-end A082804.P1213672992541462232
-
 /-! ## A082804.P1461204658472587371
 
 `9*A020753(A004185(n+2))`
@@ -532,36 +518,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082804.P1461204658472587371
-
-/-! ## A082804.P16234495343971216542
-
-`A052223(A004185(n+2)%A129338(n+1))`
--/
-
-namespace A082804.P16234495343971216542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052223 (Int.tmod (A004185 (n + 2)) (A129338 (n + 1))).toNat
-
-end
-
-end A082804.P16234495343971216542
-
-/-! ## A082804.P10219530963710597710
-
-`A052223(A004185(n+2)%A008713(n))`
--/
-
-namespace A082804.P10219530963710597710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052223 (Int.tmod (A004185 (n + 2)) (A008713 n)).toNat
-
-end
-
-end A082804.P10219530963710597710
 
 /-! ## A082804.P4234346507169640830
 
@@ -843,27 +799,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A082806.P12111581974631167976
-
-/-!
-# A082807: Palindromic primes p with property that another palindromic prime with as many digits can be obtained by using all the digits of p with a different frequency >=1 (every digit is used at least once).
-
-The programs for A082807, there is no canonical definition to state claims against.
--/
-
-/-! ## A082807.P8840411054893562114
-
-`A052035(A303600(n+2)%A303582(n+3))`
--/
-
-namespace A082807.P8840411054893562114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052035 (Int.tmod (A303600 (n + 2)) (A303582 (n + 3))).toNat
-
-end
-
-end A082807.P8840411054893562114
 
 /-!
 # A082810: Palindromes in which every digit occurs with equal frequency.
@@ -3178,35 +3113,6 @@ namespace A082845
 /-- `comp[floor(n/sqrt(2))+floor(n-atan(n))]` -/
 def P15607750496169962113.Spec : Prop :=
   ∀ n, (P15607750496169962113.a n : ℤ) = A082845 (n + 1)
-
-end A082845
-
-/-! ## A082845.P3493831406630750870
-
-`∑[Δ[ceil((sqrt(2)+1)*(n+1))]%4]`
--/
-
-namespace A082845.P3493831406630750870
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Real.sqrt (2 : ℝ) + 1) * (n + 1 : ℝ)⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A082845.P3493831406630750870
-
-namespace A082845
-
-/-- `∑[Δ[ceil((sqrt(2)+1)*(n+1))]%4]` -/
-def P3493831406630750870.Spec : Prop :=
-  ∀ n, P3493831406630750870.a n = A082845 (n + 1)
 
 end A082845
 

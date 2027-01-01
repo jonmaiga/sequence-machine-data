@@ -41,6 +41,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C010
 import Seq.B001.C012
@@ -2409,28 +2410,6 @@ end
 
 end A243238.P9395732104405460212
 
-/-! ## A243238.P10495925609631565014
-
-`A296612(comp[∑[n-1]]%(A338602(n+1)+1))`
--/
-
-namespace A243238.P10495925609631565014
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A296612 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A338602 (n + 1) + 1)).toNat
-
-end
-
-end A243238.P10495925609631565014
-
 /-! ## A243238.P6575898602838186745
 
 `A001316(2^(n+1))^(row(n)-col(n))*A002260(n+1)`
@@ -3492,24 +3471,6 @@ end A243256
 The programs for A243259, there is no canonical definition to state claims against.
 -/
 
-/-! ## A243259.P11662697083206261012
-
-`9*(A337139(record[A222216(n)%A134496(n+1)])+1)`
--/
-
-namespace A243259.P11662697083206261012
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A222216 n) (A134496 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 * (A337139 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat + 1)
-
-end
-
-end A243259.P11662697083206261012
-
 /-! ## A243259.P16479135767286292985
 
 `9*A236403(A007932(n+1))`
@@ -3524,30 +3485,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A243259.P16479135767286292985
-
-/-!
-# A243260: Numbers n such that n appears in the sequence x(i) = x(i-1) +/ - digitsum(x(i-1)), where even digit sums are subtracted, odd digit sums are added and x(0) = n.
-
-The programs for A243260, there is no canonical definition to state claims against.
--/
-
-/-! ## A243260.P12165021785457656822
-
-`9*(A326178(record[A222216(n)%A134496(n+1)])+1)`
--/
-
-namespace A243260.P12165021785457656822
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A222216 n) (A134496 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 * (A326178 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat + 1)
-
-end
-
-end A243260.P12165021785457656822
 
 /-!
 # A243261: Decimal expansion of a Shapiro-Drinfeld constant, known as Gauchman's constant, related to the difference of cyclic sums (negated).

@@ -116,6 +116,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -6178,28 +6179,6 @@ end A087240.P7434382165433991615
 
 The programs for A087241, there is no canonical definition to state claims against.
 -/
-
-/-! ## A087241.P6560478528356047784
-
-`∪[A038625(n+2), A087235(n+2)]%A038625(3*n+4)`
--/
-
-namespace A087241.P6560478528356047784
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038625 (n + 2)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087235 (n + 2)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A038625 (3 * n + 4))
-
-end
-
-end A087241.P6560478528356047784
 
 /-! ## A087241.P5347028144917521507
 
@@ -15813,6 +15792,10 @@ namespace A087289
 def P13029369973405474943.Spec : Prop :=
   ∀ n, (P13029369973405474943.a n : ℤ) = A087289 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P13029369973405474943.correct : P13029369973405474943.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A087289] [A087289.P13029369973405474943.a, A087289.P15198016429533209097.a] []
+
 end A087289
 
 /-! ## A087289.P10211702057343865392
@@ -15835,6 +15818,10 @@ namespace A087289
 /-- `xor(1, 2*4^n)` -/
 def P10211702057343865392.Spec : Prop :=
   ∀ n, (P10211702057343865392.a n : ℤ) = A087289 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10211702057343865392.correct : P10211702057343865392.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A087289] [A087289.P10211702057343865392.a, A087289.P15198016429533209097.a] []
 
 end A087289
 

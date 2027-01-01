@@ -101,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -432,6 +433,10 @@ namespace A113801
 /-- `5*(and(1, n)+n)+2*n+1` -/
 def P17116436448526161151.Spec : Prop :=
   ∀ n, (P17116436448526161151.a n : ℤ) = A113801 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17116436448526161151.correct : P17116436448526161151.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113801] [A113801.P17116436448526161151.a, A113801.P11387318838671763722.a] []
 
 end A113801
 
@@ -1302,6 +1307,10 @@ namespace A113803
 def P10478643115544914339.Spec : Prop :=
   ∀ n, (P10478643115544914339.a n : ℤ) = A113803 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10478643115544914339.correct : P10478643115544914339.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113803] [A113803.P10478643115544914339.a, A113803.P12102167889894836236.a] []
+
 end A113803
 
 /-! ## A113803.P11773265779643050906
@@ -1575,6 +1584,10 @@ namespace A113803
 /-- `8*n+4-(and(1, n+1)+n)` -/
 def P12920043786563286563.Spec : Prop :=
   ∀ n, P12920043786563286563.a n = A113803 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12920043786563286563.correct : P12920043786563286563.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113803] [A113803.P12920043786563286563.a, A113803.P12102167889894836236.a] []
 
 end A113803
 
@@ -1856,6 +1869,10 @@ namespace A113804
 def P7988260127130391699.Spec : Prop :=
   ∀ n, (P7988260127130391699.a n : ℤ) = A113804 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7988260127130391699.correct : P7988260127130391699.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113804] [A113804.P7988260127130391699.a, A113804.P15060136249329139483.a] []
+
 end A113804
 
 /-! ## A113804.P18134471726286120997
@@ -2128,6 +2145,10 @@ namespace A113804
 /-- `8*n+4-(and(1, n)+n)` -/
 def P18188008979857885238.Spec : Prop :=
   ∀ n, P18188008979857885238.a n = A113804 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18188008979857885238.correct : P18188008979857885238.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113804] [A113804.P18188008979857885238.a, A113804.P15060136249329139483.a] []
 
 end A113804
 
@@ -2999,6 +3020,10 @@ namespace A113806
 /-- `5*or(1, n)+2*n+1` -/
 def P11487643967627533559.Spec : Prop :=
   ∀ n, (P11487643967627533559.a n : ℤ) = A113806 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11487643967627533559.correct : P11487643967627533559.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A113806] [A113806.P11487643967627533559.a, A113806.P520621834384080029.a] []
 
 end A113806
 
@@ -12912,21 +12937,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A113877.P12952345093437674807
-
-/-! ## A113877.P862917036627491802
-
-`A129539(A374633(n+1)%A101573(2*(n+2)))`
--/
-
-namespace A113877.P862917036627491802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129539 (Int.tmod (A374633 (n + 1)) (A101573 (2 * (n + 2)))).toNat
-
-end
-
-end A113877.P862917036627491802
 
 /-! ## A113877.P17246910710744334682
 

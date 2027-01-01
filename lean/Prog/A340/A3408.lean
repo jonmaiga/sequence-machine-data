@@ -105,7 +105,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
 
@@ -663,48 +662,11 @@ end
 
 end A340811.P6507928103934666260
 
-/-! ## A340811.P17488047404838914782
-
-`A073666(A340812(n)%A103500(n+1))`
--/
-
-namespace A340811.P17488047404838914782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073666 (Int.tmod (A340812 n) (A103500 (n + 1))).toNat
-
-end
-
-end A340811.P17488047404838914782
-
 /-!
 # A340812: Array read by antidiagonals: T(n,k) is the number of unlabeled oriented k-gonal 2-trees with n oriented polygons, n >= 0, k >= 2.
 
 The programs for A340812, there is no canonical definition to state claims against.
 -/
-
-/-! ## A340812.P9235963905956413594
-
-`A303694(comp[∑[n-1]]%A303659(n+1))`
--/
-
-namespace A340812.P9235963905956413594
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303694 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A303659 (n + 1))).toNat
-
-end
-
-end A340812.P9235963905956413594
 
 /-! ## A340812.P6669129248737160181
 

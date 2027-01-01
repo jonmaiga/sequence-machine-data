@@ -86,8 +86,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -3623,21 +3623,6 @@ end
 
 end A360875.P8673352644960507257
 
-/-! ## A360875.P7665862829003405470
-
-`A343996(A256890(n)%A099969(2*n+3))`
--/
-
-namespace A360875.P7665862829003405470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343996 (Int.tmod (A256890 n) (A099969 (2 * n + 3))).toNat
-
-end
-
-end A360875.P7665862829003405470
-
 /-!
 # A360876: Number of connected dominating sets in the 2 X n rook graph.
 
@@ -3798,6 +3783,10 @@ namespace A360876
 def P8549607084260493692.Spec : Prop :=
   ∀ n, P8549607084260493692.a n = A360876 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P8549607084260493692.correct : P8549607084260493692.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A360876] [A360876.P8549607084260493692.a, A360876.P16985465090734843350.a] [A155609, A155609.P4227555059231911855.a]
+
 end A360876
 
 /-! ## A360876.P3015851175350889683
@@ -3873,6 +3862,10 @@ namespace A360876
 /-- `or(1, A005061(n+1)+1)` -/
 def P16611837231454917462.Spec : Prop :=
   ∀ n, P16611837231454917462.a n = A360876 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P16611837231454917462.correct : P16611837231454917462.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A360876] [A360876.P16611837231454917462.a, A360876.P16985465090734843350.a] [A005061, A005061.P16496871994776631977.a]
 
 end A360876
 

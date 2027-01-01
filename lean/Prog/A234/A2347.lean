@@ -5239,21 +5239,6 @@ end
 
 end A234783.P6705651504772220783
 
-/-! ## A234783.P7721358617975419078
-
-`lcm(4, A222167(n+2)%A206134(n+1))`
--/
-
-namespace A234783.P7721358617975419078
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 4 (Int.tmod (A222167 (n + 2)) (A206134 (n + 1)))
-
-end
-
-end A234783.P7721358617975419078
-
 /-!
 # A234784: Number of (n+1)X(6+1) 0..3 arrays with no adjacent elements equal and with each 2X2 subblock having the number of clockwise edge increases equal to the number of counterclockwise edge increases.
 

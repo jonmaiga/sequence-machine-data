@@ -111,7 +111,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2079,60 +2078,6 @@ def P889566853987787075.Spec : Prop :=
 
 end A054406
 
-/-! ## A054406.P14457272266710876060
-
-`comp[floor(n*sqrt(3))]%(n²+6)`
--/
-
-namespace A054406.P14457272266710876060
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (3 : ℝ)⌋
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % (n ^ 2 + 6)
-
-end
-
-end A054406.P14457272266710876060
-
-namespace A054406
-
-/-- `comp[floor(n*sqrt(3))]%(n²+6)` -/
-def P14457272266710876060.Spec : Prop :=
-  ∀ n, (P14457272266710876060.a n : ℤ) = A054406 (n + 1)
-
-end A054406
-
-/-! ## A054406.P17754718290486292783
-
-`comp[floor(n*sqrt(3))%(2*n+1)]`
--/
-
-namespace A054406.P17754718290486292783
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) * Real.sqrt (3 : ℝ)⌋ (2 * n + 1 : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A054406.P17754718290486292783
-
-namespace A054406
-
-/-- `comp[floor(n*sqrt(3))%(2*n+1)]` -/
-def P17754718290486292783.Spec : Prop :=
-  ∀ n, (P17754718290486292783.a n : ℤ) = A054406 (n + 1)
-
-end A054406
-
 /-! ## A054406.P14267597443348969557
 
 `∑[Δ[ceil(n/(sqrt(3)-1))]!]+n`
@@ -3529,33 +3474,6 @@ namespace A054414
 /-- `fp[n-n/log2(3)]` -/
 def P14621539244809237637.Spec : Prop :=
   ∀ n, (P14621539244809237637.a n : ℤ) = A054414 n
-
-end A054414
-
-/-! ## A054414.P1387417454357173848
-
-`comp[ceil(n*log2(3))%(10*n+1)]`
--/
-
-namespace A054414.P1387417454357173848
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n : ℝ) * Real.logb 2 (3 : ℝ)⌉ (10 * n + 1 : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A054414.P1387417454357173848
-
-namespace A054414
-
-/-- `comp[ceil(n*log2(3))%(10*n+1)]` -/
-def P1387417454357173848.Spec : Prop :=
-  ∀ n, (P1387417454357173848.a n : ℤ) = A054414 n
 
 end A054414
 
@@ -10644,6 +10562,10 @@ namespace A054455
 def P11283332448710540394.Spec : Prop :=
   ∀ n, P11283332448710540394.a n = A054455 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11283332448710540394.correct : P11283332448710540394.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A054455] [A054455.P11283332448710540394.f1, A054455.P11283332448710540394.a, A054455.P11057358339827526175.a] [A001629, A001629.P5625967319348901745.a, A055243, A055243.P2115284383988251034.a]
+
 end A054455
 
 /-! ## A054455.P4001321220034772423
@@ -10716,6 +10638,10 @@ namespace A054455
 /-- `A001629(n+1)+A055243(n)-A001629(n)` -/
 def P17343230450544381101.Spec : Prop :=
   ∀ n, P17343230450544381101.a n = A054455 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17343230450544381101.correct : P17343230450544381101.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A054455] [A054455.P17343230450544381101.a, A054455.P11057358339827526175.a] [A001629, A001629.P5625967319348901745.a, A055243, A055243.P2115284383988251034.a]
 
 end A054455
 

@@ -4121,21 +4121,6 @@ end
 
 end A323531.P17995457086122394806
 
-/-! ## A323531.P85237047370307559
-
-`A020658(A089299(n)%A050341(3*n+5))`
--/
-
-namespace A323531.P85237047370307559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020658 (Int.tmod (A089299 n) (A050341 (3 * n + 5))).toNat
-
-end
-
-end A323531.P85237047370307559
-
 /-!
 # A323539: Number of distinct sets of lengths of squares that are prefixes of a length-n binary word.
 
@@ -4509,24 +4494,6 @@ end
 
 end A323550.P16396560081646911913
 
-/-! ## A323550.P5998655198023778393
-
-`record[A039649(2*(n+2))%A144730(n+1)]`
--/
-
-namespace A323550.P5998655198023778393
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A039649 (2 * (n + 2))) (A144730 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A323550.P5998655198023778393
-
 /-! ## A323550.P2339803465848267272
 
 `A250090(A049225(n+2))`
@@ -4739,21 +4706,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A323554.P12218520244158657625
-
-/-! ## A323554.P6158857160684293256
-
-`A323556(n+1)%A002907(n)`
--/
-
-namespace A323554.P6158857160684293256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323556 (n + 1)) (A002907 n)
-
-end
-
-end A323554.P6158857160684293256
 
 /-! ## A323554.P3593538951435331742
 
@@ -6582,21 +6534,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A323581.P5107937996472020894
-
-/-! ## A323581.P8262844015874770600
-
-`A322847(A333150(n)%A270613(3*(n+1)))`
--/
-
-namespace A323581.P8262844015874770600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322847 (Int.tmod (A333150 n) (A270613 (3 * (n + 1)))).toNat
-
-end
-
-end A323581.P8262844015874770600
 
 /-!
 # A323582: Number of generalized Young tableaux with constant rows, weakly increasing columns, and entries summing to n.

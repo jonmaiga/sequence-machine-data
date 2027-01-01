@@ -10741,25 +10741,25 @@ end A120172
 /-!
 # A120173: a(n) = 4 + floor((3 + Sum_{j=1..n-1} a(j))/5).
 
-The programs for A120173, the canonical program `A120173.P5816523446729280124` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120173 has offset 1).
+The programs for A120173, the canonical program `A120173.P7457678637075301827` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120173 has offset 1).
 
-The definition of A120173 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1025 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A120173 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1246 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A120173.P5816523446729280124
+/-! ## A120173.P7457678637075301827
 
-`Δ[round(6/5*a(n-1))]%A120164(n+1)` with `a(0)=21`
+`Δ[round(6/5*a(n-1))]` with `a(0)=21`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A120173
 
-/-- `Δ[round(6/5*a(n-1))]%A120164(n+1)` -/
-def P5816523446729280124.Spec : Prop :=
-  ∀ n, P5816523446729280124.a n = A120173 (n + 1)
+/-- `Δ[round(6/5*a(n-1))]` -/
+def P7457678637075301827.Spec : Prop :=
+  ∀ n, P7457678637075301827.a n = A120173 (n + 1)
 
-theorem P5816523446729280124.correct : P5816523446729280124.Spec := by
+theorem P7457678637075301827.correct : P7457678637075301827.Spec := by
   intro n
   simp only [A120173, Nat.add_sub_cancel]
 
@@ -10877,6 +10877,32 @@ The programs for A120174, the canonical program `A120174.P2693200433327950770` i
 The definition of A120174 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1244 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A120174.P10346596990724462323
+
+`Δ[round(6/5*a(n-1))]` with `a(0)=27`
+-/
+
+namespace A120174.P10346596990724462323
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.rec [27] fun n f1 =>
+  SequenceMachineLib.roundAway ((6 : ℚ) / 5 * (f1 (n - 1) : ℚ))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A120174.P10346596990724462323
+
+namespace A120174
+
+/-- `Δ[round(6/5*a(n-1))]` -/
+def P10346596990724462323.Spec : Prop :=
+  ∀ n, P10346596990724462323.a n = A120174 (n + 1)
+
+end A120174
+
 /-! ## A120174.P2693200433327950770
 
 `Δ[ceil(a(n-1)+a(n-1)/5)]` with `a(0)=25`
@@ -10919,32 +10945,6 @@ namespace A120174
 /-- `Δ[floor(a(n-1)+a(n-1)/5)]` -/
 def P15265879362810142841.Spec : Prop :=
   ∀ n, P15265879362810142841.a n = A120174 (n + 1)
-
-end A120174
-
-/-! ## A120174.P342457076769266978
-
-`Δ[round(6/5*a(n-1))]%A283559(2*n+3)` with `a(0)=27`
--/
-
-namespace A120174.P342457076769266978
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [27] fun n f1 =>
-  SequenceMachineLib.roundAway ((6 : ℚ) / 5 * (f1 (n - 1) : ℚ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A283559 (2 * n + 3))
-
-end
-
-end A120174.P342457076769266978
-
-namespace A120174
-
-/-- `Δ[round(6/5*a(n-1))]%A283559(2*n+3)` -/
-def P342457076769266978.Spec : Prop :=
-  ∀ n, P342457076769266978.a n = A120174 (n + 1)
 
 end A120174
 
@@ -12856,6 +12856,32 @@ theorem P12423794023026540880.correct : P12423794023026540880.Spec := by
 
 end A120188
 
+/-! ## A120188.P4156557612804739795
+
+`Δ[floor(8/7*a(n-1))]` with `a(0)=23`
+-/
+
+namespace A120188.P4156557612804739795
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.rec [23] fun n f1 =>
+  ⌊(8 : ℚ) / 7 * (f1 (n - 1) : ℚ)⌋
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A120188.P4156557612804739795
+
+namespace A120188
+
+/-- `Δ[floor(8/7*a(n-1))]` -/
+def P4156557612804739795.Spec : Prop :=
+  ∀ n, P4156557612804739795.a n = A120188 (n + 1)
+
+end A120188
+
 /-! ## A120188.P4685754620825624368
 
 `Δ[ceil(a(n-1)+a(n-1)/7)]` with `a(0)=17`
@@ -12909,32 +12935,6 @@ namespace A120188
 /-- `Δ[round(a(n-1)+a(n-1)/7)]` -/
 def P293032786182487583.Spec : Prop :=
   ∀ n, P293032786182487583.a n = A120188 (n + 1)
-
-end A120188
-
-/-! ## A120188.P13256964855496320785
-
-`Δ[floor(8/7*a(n-1))]%A182305(n)` with `a(0)=23`
--/
-
-namespace A120188.P13256964855496320785
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [23] fun n f1 =>
-  ⌊(8 : ℚ) / 7 * (f1 (n - 1) : ℚ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A182305 n)
-
-end
-
-end A120188.P13256964855496320785
-
-namespace A120188
-
-/-- `Δ[floor(8/7*a(n-1))]%A182305(n)` -/
-def P13256964855496320785.Spec : Prop :=
-  ∀ n, P13256964855496320785.a n = A120188 (n + 1)
 
 end A120188
 

@@ -5074,35 +5074,6 @@ theorem P7416732405921748872.correct : P7416732405921748872.Spec := by
 
 end A242135
 
-/-! ## A242135.P7456329588449435642
-
-`Δ[∑[1-n%(n+1)]²]`
--/
-
-namespace A242135.P7456329588449435642
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - ((n % (n + 1) : ℕ) : ℤ)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f2 j) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A242135.P7456329588449435642
-
-namespace A242135
-
-/-- `Δ[∑[1-n%(n+1)]²]` -/
-def P7456329588449435642.Spec : Prop :=
-  ∀ n, P7456329588449435642.a n = A242135 n
-
-end A242135
-
 /-! ## A242135.P10305662061655957903
 
 `Δ[∑[gcd(n, n+1)-n]²]`
@@ -8499,36 +8470,6 @@ end A242182
 The programs for A242183, there is no canonical definition to state claims against.
 -/
 
-/-! ## A242183.P11952682030843049120
-
-`A300564(A178787(n)%A269499(n+1))`
--/
-
-namespace A242183.P11952682030843049120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300564 (Int.tmod (A178787 n) (A269499 (n + 1))).toNat
-
-end
-
-end A242183.P11952682030843049120
-
-/-! ## A242183.P16009549054102196566
-
-`A300564(A178787(n))%A080200(3*n+1)`
--/
-
-namespace A242183.P16009549054102196566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300564 (A178787 n).toNat) (A080200 (3 * n + 1))
-
-end
-
-end A242183.P16009549054102196566
-
 /-! ## A242183.P18035544097172199577
 
 `A300564(A178787(or(n, A184955(n))))`
@@ -8543,21 +8484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242183.P18035544097172199577
-
-/-! ## A242183.P4360929060269182339
-
-`A300564(A178787(n))%A300565(n+1)`
--/
-
-namespace A242183.P4360929060269182339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300564 (A178787 n).toNat) (A300565 (n + 1))
-
-end
-
-end A242183.P4360929060269182339
 
 /-! ## A242183.P12524163751686634446
 

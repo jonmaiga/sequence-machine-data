@@ -57,13 +57,13 @@ import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -4848,21 +4848,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183474.P5037767020486748609
-
-/-! ## A183474.P1071995883210115661
-
-`A331162(A296320(n+1)%A053926(n+1))`
--/
-
-namespace A183474.P1071995883210115661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331162 (Int.tmod (A296320 (n + 1)) (A053926 (n + 1))).toNat
-
-end
-
-end A183474.P1071995883210115661
 
 /-!
 # A183475: Number of n X n 0..2 arrays with every element equal to either the sum mod 3 of its vertical neighbors or the sum mod 3 of its horizontal neighbors.

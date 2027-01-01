@@ -10307,21 +10307,6 @@ end A349492.P9166409413700052734
 The programs for A349494, there is no canonical definition to state claims against.
 -/
 
-/-! ## A349494.P558787540893270935
-
-`A072084(A007948(n+1)%A356709(2*n+5))`
--/
-
-namespace A349494.P558787540893270935
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072084 (Int.tmod (A007948 (n + 1)) (A356709 (2 * n + 5))).toNat
-
-end
-
-end A349494.P558787540893270935
-
 /-! ## A349494.P15467932481879933041
 
 `gcd(A072084(n+1), A355228(n+1))`

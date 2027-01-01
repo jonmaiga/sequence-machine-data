@@ -40,7 +40,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -2551,24 +2551,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A261645.P1359296342492003795
-
-/-! ## A261645.P15248834437550864603
-
-`Δ[A080079(A260273(n+1))%A139619(n)]`
--/
-
-namespace A261645.P15248834437550864603
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080079 (A260273 (n + 1)).toNat) (A139619 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A261645.P15248834437550864603
 
 /-! ## A261645.P4065982586297663415
 
@@ -5744,21 +5726,6 @@ end A261683.P18009794993266625745
 The programs for A261685, there is no canonical definition to state claims against.
 -/
 
-/-! ## A261685.P12498451536333787021
-
-`A329790(A329780(n+2)%A329815(3*(n+1)))`
--/
-
-namespace A261685.P12498451536333787021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329790 (Int.tmod (A329780 (n + 2)) (A329815 (3 * (n + 1)))).toNat
-
-end
-
-end A261685.P12498451536333787021
-
 /-! ## A261685.P8024811727822544446
 
 `A047996(n)*A213623(A099040(n))`
@@ -5803,21 +5770,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A261685.P1787808184977138796
-
-/-! ## A261685.P16483107034404934600
-
-`A329790(A329780(n+2)%A329777(n+3))`
--/
-
-namespace A261685.P16483107034404934600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329790 (Int.tmod (A329780 (n + 2)) (A329777 (n + 3))).toNat
-
-end
-
-end A261685.P16483107034404934600
 
 /-!
 # A261686: Values of |F-hat_4(n)|, a sum involving Stirling numbers of the second kind.

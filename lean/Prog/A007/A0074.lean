@@ -119,6 +119,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -6995,12 +6996,12 @@ The programs for A007428, the canonical program `A007428.P12532017655611739201` 
 The definition of A007428 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A007428.P14161421355924797924
+/-! ## A007428.P955802383169154797
 
-`∏{e}[n+1, (-C(3, #))^#]%2*∏{e}[n+1, C(3, #%4)]`
+`∏{e}[n+1, (-C(3, #))^#]%2*∏{e}[n+1, C(3, #)]`
 -/
 
-namespace A007428.P14161421355924797924
+namespace A007428.P955802383169154797
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -7010,17 +7011,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-(Nat.choose 3 (Nat.factorization (f1 n) p) : ℤ)) ^ Nat.factorization (f1 n) p) 2 * ((∏ p ∈ Nat.primeFactors (f2 n), Nat.choose 3 (Nat.factorization (f2 n) p % 4) : ℕ) : ℤ)
+  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-(Nat.choose 3 (Nat.factorization (f1 n) p) : ℤ)) ^ Nat.factorization (f1 n) p) 2 * ((∏ p ∈ Nat.primeFactors (f2 n), Nat.choose 3 (Nat.factorization (f2 n) p) : ℕ) : ℤ)
 
 end
 
-end A007428.P14161421355924797924
+end A007428.P955802383169154797
 
 namespace A007428
 
-/-- `∏{e}[n+1, (-C(3, #))^#]%2*∏{e}[n+1, C(3, #%4)]` -/
-def P14161421355924797924.Spec : Prop :=
-  ∀ n, P14161421355924797924.a n = A007428 (n + 1)
+/-- `∏{e}[n+1, (-C(3, #))^#]%2*∏{e}[n+1, C(3, #)]` -/
+def P955802383169154797.Spec : Prop :=
+  ∀ n, P955802383169154797.a n = A007428 (n + 1)
 
 end A007428
 
@@ -19655,6 +19656,10 @@ namespace A007489
 def P14495401297654524094.Spec : Prop :=
   ∀ n, P14495401297654524094.a n = A007489 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14495401297654524094.correct : P14495401297654524094.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A007489] [A007489.P14495401297654524094.f1, A007489.P14495401297654524094.a, A007489.P15792115020538832421.a] []
+
 end A007489
 
 /-! ## A007489.P13056175532408739235
@@ -21932,29 +21937,6 @@ namespace A007497
 /-- `record[A000203(T(n-1,k)+T(1, T(n-1,k)))]` -/
 def P207423925837259256.Spec : Prop :=
   ∀ n, P207423925837259256.a n = A007497 (n + 1)
-
-end A007497
-
-/-! ## A007497.P3572923107749643102
-
-`A000203(a(xor(-1, -n)))%(6^n)` with `a(0)=2`
--/
-
-namespace A007497.P3572923107749643102
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (A000203 (a (Int.xor (-1) (-(n : ℤ))).toNat).toNat) (6 ^ n : ℤ)
-
-end
-
-end A007497.P3572923107749643102
-
-namespace A007497
-
-/-- `A000203(a(xor(-1, -n)))%(6^n)` -/
-def P3572923107749643102.Spec : Prop :=
-  ∀ n, P3572923107749643102.a n = A007497 (n + 1)
 
 end A007497
 

@@ -52,7 +52,6 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B003.C006
-import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
@@ -2681,29 +2680,6 @@ def P7007062163875014505.Spec : Prop :=
 
 end A390665
 
-/-! ## A390665.P10094839936084347913
-
-`A369718(A053149(n+1)%A153894(n+4))`
--/
-
-namespace A390665.P10094839936084347913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A369718 (Int.tmod (A053149 (n + 1)) (A153894 (n + 4))).toNat
-
-end
-
-end A390665.P10094839936084347913
-
-namespace A390665
-
-/-- `A369718(A053149(n+1)%A153894(n+4))` -/
-def P10094839936084347913.Spec : Prop :=
-  ∀ n, P10094839936084347913.a n = A390665 (n + 1)
-
-end A390665
-
 /-!
 # A390666: The sum of the unitary divisors of the smallest number whose cube is divisible by n.
 
@@ -2751,29 +2727,6 @@ namespace A390666
 /-- `A365481(A019555((n+1)²))` -/
 def P8302906041198760583.Spec : Prop :=
   ∀ n, P8302906041198760583.a n = A390666 (n + 1)
-
-end A390666
-
-/-! ## A390666.P7906811092899192710
-
-`A399836(A019555(n+1)%A036786(n+1))`
--/
-
-namespace A390666.P7906811092899192710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A399836 (Int.tmod (A019555 (n + 1)) (A036786 (n + 1))).toNat
-
-end
-
-end A390666.P7906811092899192710
-
-namespace A390666
-
-/-- `A399836(A019555(n+1)%A036786(n+1))` -/
-def P7906811092899192710.Spec : Prop :=
-  ∀ n, P7906811092899192710.a n = A390666 (n + 1)
 
 end A390666
 
@@ -2930,21 +2883,6 @@ end A390670.P11784321950865959258
 
 The programs for A390672, there is no canonical definition to state claims against.
 -/
-
-/-! ## A390672.P14575420168963261811
-
-`A063171(A133097(n+3))%A202780(2*n+3)`
--/
-
-namespace A390672.P14575420168963261811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A063171 (A133097 (n + 3)).toNat) (A202780 (2 * n + 3))
-
-end
-
-end A390672.P14575420168963261811
 
 /-! ## A390672.P10770011742877316416
 
@@ -4624,22 +4562,4 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A390697.P13246049115745494888
-
-/-! ## A390697.P14911162267609822646
-
-`A391021(n+1)%A068654(∑[A045850(n)])`
--/
-
-namespace A390697.P14911162267609822646
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045850 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391021 (n + 1)) (A068654 (∑ j ∈ Finset.range (n + 1), f1 j).toNat)
-
-end
-
-end A390697.P14911162267609822646
 

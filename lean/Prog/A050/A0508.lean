@@ -311,21 +311,6 @@ end
 
 end A050801.P16341196923714363046
 
-/-! ## A050801.P17429124339840569181
-
-`A051394(n+1)%A002764(n)`
--/
-
-namespace A050801.P17429124339840569181
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051394 (n + 1)) (A002764 n)
-
-end
-
-end A050801.P17429124339840569181
-
 /-!
 # A050802: Squares expressible as the sum of two positive cubes in at least one way.
 
@@ -3132,29 +3117,6 @@ namespace A050827
 /-- `A004275(A039729(1+n)+1)` -/
 def P16959007207912325153.Spec : Prop :=
   ∀ n, P16959007207912325153.a n = A050827 (n + 1)
-
-end A050827
-
-/-! ## A050827.P9849973172406459532
-
-`A005843(A039729(n+1)%(n+2))`
--/
-
-namespace A050827.P9849973172406459532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A039729 (n + 1)) (n + 2 : ℤ)).toNat
-
-end
-
-end A050827.P9849973172406459532
-
-namespace A050827
-
-/-- `A005843(A039729(n+1)%(n+2))` -/
-def P9849973172406459532.Spec : Prop :=
-  ∀ n, P9849973172406459532.a n = A050827 (n + 1)
 
 end A050827
 

@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -285,6 +286,10 @@ namespace A293502
 def P11339817789417338871.Spec : Prop :=
   ∀ n, P11339817789417338871.a n = A293502 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11339817789417338871.correct : P11339817789417338871.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A293502] [A293502.P11339817789417338871.a, A293502.P3839236656667818.a] []
+
 end A293502
 
 /-! ## A293502.P8356818760572549182
@@ -387,29 +392,6 @@ def P731201327063964684.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P731201327063964684.correct : P731201327063964684.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A293502] [A293502.P731201327063964684.a, A293502.P3839236656667818.a] [A000290, A000290.P12206242496348924484.a]
-
-end A293502
-
-/-! ## A293502.P8200543636188954409
-
-`floor(n*sqrt(2)*n)%A005897(n)`
--/
-
-namespace A293502.P8200543636188954409
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) * Real.sqrt (2 : ℝ) * (n : ℝ)⌋ (A005897 n)
-
-end
-
-end A293502.P8200543636188954409
-
-namespace A293502
-
-/-- `floor(n*sqrt(2)*n)%A005897(n)` -/
-def P8200543636188954409.Spec : Prop :=
-  ∀ n, P8200543636188954409.a n = A293502 n
 
 end A293502
 
@@ -826,29 +808,6 @@ def P4799703813248233466.Spec : Prop :=
 /-- Found by the tactic `floor_residues_references`. -/
 theorem P4799703813248233466.correct : P4799703813248233466.Spec := by
   sequence_tactic Tactics.floor_residues_references [A293503] [A293503.P4799703813248233466.a, A293503.P9014828092973038109.a] [A001489, A001489.P15233530513763566776.a]
-
-end A293503
-
-/-! ## A293503.P11814886627424262051
-
-`ceil(n*sqrt(2)*n)%A016936(n)`
--/
-
-namespace A293503.P11814886627424262051
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n : ℝ) * Real.sqrt (2 : ℝ) * (n : ℝ)⌉ (A016936 n)
-
-end
-
-end A293503.P11814886627424262051
-
-namespace A293503
-
-/-- `ceil(n*sqrt(2)*n)%A016936(n)` -/
-def P11814886627424262051.Spec : Prop :=
-  ∀ n, P11814886627424262051.a n = A293503 n
 
 end A293503
 
@@ -1274,29 +1233,6 @@ namespace A293504
 /-- `ceil(and(-1, floor(2*n²*sqrt(2)))/2)` -/
 def P13390251892983947843.Spec : Prop :=
   ∀ n, P13390251892983947843.a n = A293504 n
-
-end A293504
-
-/-! ## A293504.P17358579737429969310
-
-`round(n*sqrt(2)*n)%A016936(n)`
--/
-
-namespace A293504.P17358579737429969310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) * Real.sqrt (2 : ℝ) * (n : ℝ))) (A016936 n)
-
-end
-
-end A293504.P17358579737429969310
-
-namespace A293504
-
-/-- `round(n*sqrt(2)*n)%A016936(n)` -/
-def P17358579737429969310.Spec : Prop :=
-  ∀ n, P17358579737429969310.a n = A293504 n
 
 end A293504
 

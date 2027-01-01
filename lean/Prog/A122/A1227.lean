@@ -95,7 +95,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -7221,6 +7220,21 @@ end
 
 end A122757.P5900091576393629398
 
+/-! ## A122757.P16879255678917595126
+
+`A003056(n)²*A163241(A059268(n))`
+-/
+
+namespace A122757.P16879255678917595126
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 n ^ 2 * A163241 (A059268 n).toNat
+
+end
+
+end A122757.P16879255678917595126
+
 /-! ## A122757.P12452241580204253559
 
 `A003056(n)²*A122756(A002262(n)+1)/2`
@@ -7235,21 +7249,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A122757.P12452241580204253559
-
-/-! ## A122757.P11994341497937896589
-
-`A003056(n)²*A163241(A059268(n))%(n+2)²`
--/
-
-namespace A122757.P11994341497937896589
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 n ^ 2 * Int.tmod (A163241 (A059268 n).toNat) ((n + 2) ^ 2 : ℤ)
-
-end
-
-end A122757.P11994341497937896589
 
 /-!
 # A122758: Triangle read by rows: T(n,m) = 2*n^2*A084221(n) (n>=0, 0 <= m <= n).
@@ -7436,29 +7435,6 @@ namespace A122758
 /-- `A122757(n+1)+A122757(A130446(n+1))` -/
 def P10038203297556041219.Spec : Prop :=
   ∀ n, P10038203297556041219.a n = A122758 (n + 1)
-
-end A122758
-
-/-! ## A122758.P9085786540466585173
-
-`A122757(n+1)+A122757(n+1)%A072074(n)`
--/
-
-namespace A122758.P9085786540466585173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122757 (n + 1) + Int.tmod (A122757 (n + 1)) (A072074 n)
-
-end
-
-end A122758.P9085786540466585173
-
-namespace A122758
-
-/-- `A122757(n+1)+A122757(n+1)%A072074(n)` -/
-def P9085786540466585173.Spec : Prop :=
-  ∀ n, P9085786540466585173.a n = A122758 (n + 1)
 
 end A122758
 

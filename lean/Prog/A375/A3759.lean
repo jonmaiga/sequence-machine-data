@@ -45,7 +45,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C012
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -100,6 +99,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -2824,29 +2824,6 @@ def P9268038406517843270.Spec : Prop :=
 
 end A375932
 
-/-! ## A375932.P1962802519000781734
-
-`A006530(A066636(n+1)%A184399(n+1))`
--/
-
-namespace A375932.P1962802519000781734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (Int.tmod (A066636 (n + 1)) (A184399 (n + 1))).toNat
-
-end
-
-end A375932.P1962802519000781734
-
-namespace A375932
-
-/-- `A006530(A066636(n+1)%A184399(n+1))` -/
-def P1962802519000781734.Spec : Prop :=
-  ∀ n, P1962802519000781734.a n = A375932 (n + 1)
-
-end A375932
-
 /-! ## A375932.P12015392810926758029
 
 `gcd(A066636(n+1), A106741(A166247(n+1)))`
@@ -5209,6 +5186,10 @@ namespace A375966
 /-- `(and(1, n)+3)*a(n-2)` -/
 def P12928860146328209526.Spec : Prop :=
   ∀ n, (P12928860146328209526.a n : ℤ) = A375966 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12928860146328209526.correct : P12928860146328209526.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A375966] [A375966.P12928860146328209526.a, A375966.P5315892783615141827.a] []
 
 end A375966
 

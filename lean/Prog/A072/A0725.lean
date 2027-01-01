@@ -4442,23 +4442,23 @@ end
 
 end A072545.P8748803504487091435
 
-/-! ## A072545.P17375804582419412632
+/-! ## A072545.P4323910023506080691
 
-`∑[A332941(floor(1/(n+1))%2+n)]`
+`∑[A332941(floor(1/(n+1))+n)]`
 -/
 
-namespace A072545.P17375804582419412632
+namespace A072545.P4323910023506080691
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332941 (Int.tmod ⌊1 / (n + 1 : ℚ)⌋ 2 + (n : ℤ)).toNat
+  A332941 (⌊1 / (n + 1 : ℚ)⌋ + (n : ℤ)).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A072545.P17375804582419412632
+end A072545.P4323910023506080691
 
 /-! ## A072545.P16158673947060108570
 
@@ -4574,24 +4574,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A072545.P7301237805358917765
-
-/-! ## A072545.P2176181050254297213
-
-`∑[A332941(A003056(A000124(n)))]`
--/
-
-namespace A072545.P2176181050254297213
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332941 (A003056 (A000124 n).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A072545.P2176181050254297213
 
 /-!
 # A072546: Sequence related to Fibonacci and "tribonacci" sequences : let f(1)=1, f(2)=n, f(k+2)=f(k+1)+f(k), t(1)=t(2)=t(3)=1, t(k+3)=t(k+2)+t(k+1)+t(k) (t(k)=A000213(k-1)); sequence gives the smallest value k = a(n) such that t(k)>f(k).
@@ -5526,14 +5508,12 @@ theorem P12193368760261981115.correct : P12193368760261981115.Spec := by
 
 end A072557
 
-/-! ## A072557.P2449731169526032448
+/-! ## A072557.P6231571264255152674
 
-`∑[floor(a(n-5))]` with `a(0)=5, a(1)=6, a(2)=5, a(3)=1, a(4)=1`
-
-`floor` is left out, it is the identity on integers.
+`∑[a(n-5)]` with `a(0)=5, a(1)=6, a(2)=5, a(3)=1, a(4)=1`
 -/
 
-namespace A072557.P2449731169526032448
+namespace A072557.P6231571264255152674
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [5, 6, 5, 1, 1] fun n f1 =>
@@ -5544,49 +5524,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A072557.P2449731169526032448
+end A072557.P6231571264255152674
 
 namespace A072557
 
-/-- `∑[floor(a(n-5))]` -/
-def P2449731169526032448.Spec : Prop :=
-  ∀ n, (P2449731169526032448.a n : ℤ) = A072557 (n + 1)
+/-- `∑[a(n-5)]` -/
+def P6231571264255152674.Spec : Prop :=
+  ∀ n, (P6231571264255152674.a n : ℤ) = A072557 (n + 1)
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P2449731169526032448.correct : P2449731169526032448.Spec := by
-  sequence_tactic Tactics.keepers_merged [A072557] [A072557.P2449731169526032448.f1, A072557.P2449731169526032448.a, A072557.P12193368760261981115.a] []
-
-end A072557
-
-/-! ## A072557.P17134392371855517834
-
-`∑[ceil(a(n-5))]` with `a(0)=5, a(1)=6, a(2)=5, a(3)=1, a(4)=1`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A072557.P17134392371855517834
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [5, 6, 5, 1, 1] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A072557.P17134392371855517834
-
-namespace A072557
-
-/-- `∑[ceil(a(n-5))]` -/
-def P17134392371855517834.Spec : Prop :=
-  ∀ n, (P17134392371855517834.a n : ℤ) = A072557 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17134392371855517834.correct : P17134392371855517834.Spec := by
-  sequence_tactic Tactics.keepers_merged [A072557] [A072557.P17134392371855517834.f1, A072557.P17134392371855517834.a, A072557.P12193368760261981115.a] []
+theorem P6231571264255152674.correct : P6231571264255152674.Spec := by
+  sequence_tactic Tactics.keepers_merged [A072557] [A072557.P6231571264255152674.f1, A072557.P6231571264255152674.a, A072557.P12193368760261981115.a] []
 
 end A072557
 
@@ -5616,36 +5564,6 @@ namespace A072557
 /-- `∑[(5^(∑[n+1]%5))%7]` -/
 def P11918563566066133448.Spec : Prop :=
   ∀ n, (P11918563566066133448.a n : ℤ) = A072557 (n + 1)
-
-end A072557
-
-/-! ## A072557.P8701484627813973209
-
-`∑[a(n-5)%7]` with `a(0)=5, a(1)=6, a(2)=5, a(3)=1, a(4)=1`
--/
-
-namespace A072557.P8701484627813973209
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [5, 6, 5, 1, 1] fun n f1 =>
-  f1 (n - 5) % 7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A072557.P8701484627813973209
-
-namespace A072557
-
-/-- `∑[a(n-5)%7]` -/
-def P8701484627813973209.Spec : Prop :=
-  ∀ n, (P8701484627813973209.a n : ℤ) = A072557 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8701484627813973209.correct : P8701484627813973209.Spec := by
-  sequence_tactic Tactics.keepers_merged [A072557] [A072557.P8701484627813973209.f1, A072557.P8701484627813973209.a, A072557.P12193368760261981115.a] []
 
 end A072557
 
@@ -13009,21 +12927,6 @@ end
 
 end A072591.P14364168341040058329
 
-/-! ## A072591.P8147705883068946109
-
-`and(A006530(n+1), A020639((n+1)%A145266(n+2)))`
--/
-
-namespace A072591.P8147705883068946109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A006530 (n + 1)) (A020639 (Int.tmod (n + 1 : ℤ) (A145266 (n + 2))).toNat)
-
-end
-
-end A072591.P8147705883068946109
-
 /-!
 # A072592: Even numbers with at least one prime factor of form 4*k+1.
 
@@ -13620,29 +13523,6 @@ namespace A072593
 /-- `or(A079879(n+1), A328177(A066048(n+1)))` -/
 def P3154203176124084176.Spec : Prop :=
   ∀ n, P3154203176124084176.a n = A072593 (n + 1)
-
-end A072593
-
-/-! ## A072593.P9724190288700708571
-
-`or(A006530(n+1)%A097942(n+1), A020639(n+1))`
--/
-
-namespace A072593.P9724190288700708571
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A006530 (n + 1)) (A097942 (n + 1))) (A020639 (n + 1))
-
-end
-
-end A072593.P9724190288700708571
-
-namespace A072593
-
-/-- `or(A006530(n+1)%A097942(n+1), A020639(n+1))` -/
-def P9724190288700708571.Spec : Prop :=
-  ∀ n, P9724190288700708571.a n = A072593 (n + 1)
 
 end A072593
 

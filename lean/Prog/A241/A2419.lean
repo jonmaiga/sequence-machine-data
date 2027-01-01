@@ -91,8 +91,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5059,6 +5059,10 @@ namespace A241955
 def P9878652873268989645.Spec : Prop :=
   ∀ n, P9878652873268989645.a n = A241955 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9878652873268989645.correct : P9878652873268989645.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A241955] [A241955.P9878652873268989645.a, A241955.P4615725418822313160.a] []
+
 end A241955
 
 /-! ## A241955.P4249621584390997839
@@ -7258,21 +7262,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A241988.P11937368241794719772
-
-/-! ## A241988.P7121543468803400655
-
-`a(n-1)+A241987(n)%A017209(n)` with `a(0)=1`
--/
-
-namespace A241988.P7121543468803400655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A241987 n) (A017209 n)
-
-end
-
-end A241988.P7121543468803400655
 
 /-! ## A241988.P5237995071910065261
 

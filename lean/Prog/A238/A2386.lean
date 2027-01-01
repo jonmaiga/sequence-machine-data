@@ -94,7 +94,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -4946,21 +4945,6 @@ end A238653.P17227766073112705923
 
 The programs for A238654, there is no canonical definition to state claims against.
 -/
-
-/-! ## A238654.P13025567585844209586
-
-`(A207808(n+1)/2)%A097271(3*n+4)`
--/
-
-namespace A238654.P13025567585844209586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A207808 (n + 1) : ℚ) / 2)) (A097271 (3 * n + 4))
-
-end
-
-end A238654.P13025567585844209586
 
 /-! ## A238654.P445808666043669838
 

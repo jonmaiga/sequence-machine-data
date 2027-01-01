@@ -407,21 +407,6 @@ end A329507
 The programs for A329508, there is no canonical definition to state claims against.
 -/
 
-/-! ## A329508.P2996578241881474118
-
-`A002384(A194959(n+1)%A004061(n+1))`
--/
-
-namespace A329508.P2996578241881474118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002384 (Int.tmod (A194959 (n + 1)) (A004061 (n + 1))).toNat
-
-end
-
-end A329508.P2996578241881474118
-
 /-! ## A329508.P7250460982248246708
 
 `A185284(2*n+1)+A026453(A194959(n+1))`
@@ -568,21 +553,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A329512.P11971443491868936329
-
-/-! ## A329512.P10744738986956433630
-
-`A022297(A195082(n+1)%A136684(n+1))`
--/
-
-namespace A329512.P10744738986956433630
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022297 (Int.tmod (A195082 (n + 1)) (A136684 (n + 1))).toNat
-
-end
-
-end A329512.P10744738986956433630
 
 /-! ## A329512.P3302145261127876193
 
@@ -7588,42 +7558,6 @@ namespace A329598
 /-- `∑[char[∑[n]]+1]+a(n-1)` -/
 def P7773871678379337247.Spec : Prop :=
   ∀ n, (P7773871678379337247.a n : ℤ) = A329598 (n + 1)
-
-end A329598
-
-/-! ## A329598.P13890319506195485577
-
-`∑[∑[char[∑[n]]+1]]%(n+2)²`
--/
-
-namespace A329598.P13890319506195485577
-noncomputable section
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j
-
-open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (if ∃ j, f3 j = n then 1 else 0) + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 2) ^ 2
-
-end
-
-end A329598.P13890319506195485577
-
-namespace A329598
-
-/-- `∑[∑[char[∑[n]]+1]]%(n+2)²` -/
-def P13890319506195485577.Spec : Prop :=
-  ∀ n, (P13890319506195485577.a n : ℤ) = A329598 (n + 1)
 
 end A329598
 

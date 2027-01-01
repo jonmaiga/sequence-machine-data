@@ -10496,6 +10496,34 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A093873, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A093875.provenance : SequenceMachineLib.Provenance := .conditional
 
+/-! ## A093882.P1171904797105100978
+
+`A053392(A118759(n))%23`
+-/
+
+namespace A093882.P1171904797105100978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A053392 (A118759 n).toNat) 23
+
+end
+
+end A093882.P1171904797105100978
+
+noncomputable section
+
+/-- A093882: Sum of all the numbers formed by deleting one digit from n.
+
+Offset 0, canonical program `A093882.P1171904797105100978`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. -/
+def A093882 (n : ℕ) : ℤ :=
+  A093882.P1171904797105100978.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. -/
+def A093882.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A094051.P17874121840297430644
 
 `A008330(n+3)/2`
@@ -16775,37 +16803,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A111774.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A111852.P4779796041568234353
-
-`fp[A034098(n+1)-1]`
--/
-
-namespace A111852.P4779796041568234353
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034098 (n + 1) - 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℤ) < f1 j) 0
-
-end
-
-end A111852.P4779796041568234353
-
-noncomputable section
-
-/-- A111852: Number of numbers m <= n such that 2 equals the first digit after decimal point of square root of n in decimal representation.
-
-Offset 1, canonical program `A111852.P4779796041568234353`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A111852 (n : ℕ) : ℤ :=
-  (A111852.P4779796041568234353.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A111852.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A111853.P14613896458133294378
 

@@ -52,7 +52,6 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -2185,21 +2184,6 @@ end
 
 end A329832.P9473186174882447778
 
-/-! ## A329832.P18429141666828108336
-
-`A329939(n+1)%A002762(n)`
--/
-
-namespace A329832.P18429141666828108336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329939 (n + 1)) (A002762 n)
-
-end
-
-end A329832.P18429141666828108336
-
 /-! ## A329832.P13423818201264250214
 
 `and(A329939(n+1), A359085(n+1))`
@@ -2632,21 +2616,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A329837.P13278236281490214543
-
-/-! ## A329837.P16231926534142601254
-
-`floor(abs((n+1)/log(γ)))%A114874(n+1)`
--/
-
-namespace A329837.P16231926534142601254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊|(n + 1 : ℝ) / Real.log Real.eulerMascheroniConstant|⌋ (A114874 (n + 1))
-
-end
-
-end A329837.P16231926534142601254
 
 /-! ## A329837.P16943228125831681499
 
@@ -3158,21 +3127,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A329841.P8561986594639709091
-
-/-! ## A329841.P10083193985188883821
-
-`A047329(n+1)%A002762(n)`
--/
-
-namespace A329841.P10083193985188883821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047329 (n + 1)) (A002762 n)
-
-end
-
-end A329841.P10083193985188883821
 
 /-! ## A329841.P16986336308319414431
 
@@ -5832,21 +5786,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A329873.P3851111578721192649
-
-/-! ## A329873.P2235095457134658248
-
-`A001221(A332030(n)%A052508(n))`
--/
-
-namespace A329873.P2235095457134658248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Int.tmod (A332030 n) (A052508 n)).toNat
-
-end
-
-end A329873.P2235095457134658248
 
 /-!
 # A329875: a(1) = 1, for n > 0, a(n+1) is the least prime number > a(n) whose binary expansion ends with the binary expansion of a(n).

@@ -108,6 +108,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6898,6 +6899,10 @@ namespace A173041
 def P4234792666428872577.Spec : Prop :=
   ∀ n, (P4234792666428872577.a n : ℤ) = A173041 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4234792666428872577.correct : P4234792666428872577.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173041] [A173041.P4234792666428872577.a, A173041.P2098755369761441248.a] []
+
 end A173041
 
 /-! ## A173041.P17456856703458786413
@@ -12417,27 +12422,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173084.P17278661112849184186
-
-/-!
-# A173085: Numbers k such that k, k^2 - 5, and k^2 + 5 are semiprime.
-
-The programs for A173085, there is no canonical definition to state claims against.
--/
-
-/-! ## A173085.P336817470548089130
-
-`A004277(A075238(2*n+5))%A078520(A075238(n+1))`
--/
-
-namespace A173085.P336817470548089130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004277 (A075238 (2 * n + 5)).toNat) (A078520 (A075238 (n + 1)).toNat)
-
-end
-
-end A173085.P336817470548089130
 
 /-!
 # A173086: Numbers k such that k, k^2 - 6, and k^2 + 6 are semiprime.

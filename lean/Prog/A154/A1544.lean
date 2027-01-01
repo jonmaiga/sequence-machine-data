@@ -416,24 +416,6 @@ end
 
 end A154403.P10552766630483520599
 
-/-! ## A154403.P8684478630804370150
-
-`∑[A025430(n)%A213373(n+1)]+1`
--/
-
-namespace A154403.P8684478630804370150
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025430 n) (A213373 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 1
-
-end
-
-end A154403.P8684478630804370150
-
 /-!
 # A154404: Number of ways to express n as the sum of an odd prime, a positive Fibonacci number and a Catalan number.
 
@@ -2644,24 +2626,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154412.P7692685152868904693
-
-/-! ## A154412.P552355836076215216
-
-`record[A014442(A017353(n))%A001505(n)]`
--/
-
-namespace A154412.P552355836076215216
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014442 (A017353 n).toNat) (A001505 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A154412.P552355836076215216
 
 /-! ## A154412.P4558920517977852695
 
@@ -7589,21 +7553,6 @@ end
 
 end A154450.P622508461043864797
 
-/-! ## A154450.P2910882918713122118
-
-`A154449(A154449(A154449(n))%A218206(n+1))`
--/
-
-namespace A154450.P2910882918713122118
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154449 (Int.tmod (A154449 (A154449 n).toNat) (A218206 (n + 1))).toNat
-
-end
-
-end A154450.P2910882918713122118
-
 /-!
 # A154451: Signature permutation of a Catalan bijection induced by generator "b" of the rightward recursing instance of Basilica group wreath recursion: a = (1,b), b = s(1,a).
 
@@ -7963,36 +7912,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154455.P2631269611685040437
-
-/-! ## A154455.P13214427813309740357
-
-`A129612(n)%A000117(n)`
--/
-
-namespace A154455.P13214427813309740357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A129612 n) (A000117 n)
-
-end
-
-end A154455.P13214427813309740357
-
-/-! ## A154455.P8603255950414428429
-
-`A129612(n)%A000116(n)`
--/
-
-namespace A154455.P8603255950414428429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A129612 n) (A000116 n)
-
-end
-
-end A154455.P8603255950414428429
 
 /-! ## A154455.P15269664952387336290
 

@@ -71,7 +71,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -522,24 +521,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320608.P12559614332434470254
-
-/-! ## A320608.P18289364918978283020
-
-`∑[A115104(n+1)%A198277(A092110(n+1))]-n`
--/
-
-namespace A320608.P18289364918978283020
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A115104 (n + 1)) (A198277 (A092110 (n + 1)).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - (n : ℤ)
-
-end
-
-end A320608.P18289364918978283020
 
 /-!
 # A320611: Number of parts in all partitions of n in which no part occurs more than eight times.
@@ -5054,21 +5035,6 @@ end
 
 end A320647.P11835295023401531904
 
-/-! ## A320647.P15579104399537472679
-
-`(A152175(n+1)%A008277(n+1))%A152176(n+1)`
--/
-
-namespace A320647.P15579104399537472679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A152175 (n + 1)) (A008277 (n + 1))) (A152176 (n + 1))
-
-end
-
-end A320647.P15579104399537472679
-
 /-! ## A320647.P12246784963335283542
 
 `A014682(A152175(n+1)-A304972(n+1))`
@@ -5191,21 +5157,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320650.P9104213633449139214
-
-/-! ## A320650.P11114154108893104009
-
-`floor(sqrt(A150641(n)%A066723(2*(n+1))))`
--/
-
-namespace A320650.P11114154108893104009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A150641 n) (A066723 (2 * (n + 1))))
-
-end
-
-end A320650.P11114154108893104009
 
 /-! ## A320650.P10424595662969159021
 
@@ -5668,21 +5619,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320656.P8543358036119468709
-
-/-! ## A320656.P51054554129242074
-
-`A304820(A096826(n+1)%A110835(3*n+1))`
--/
-
-namespace A320656.P51054554129242074
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304820 (Int.tmod (A096826 (n + 1)) (A110835 (3 * n + 1))).toNat
-
-end
-
-end A320656.P51054554129242074
 
 /-! ## A320656.P372546393778973896
 
@@ -7149,21 +7085,6 @@ end A320668.P11224330138679861176
 The programs for A320672, there is no canonical definition to state claims against.
 -/
 
-/-! ## A320672.P2862081176610397666
-
-`A153152(n)%A378140(n)+1`
--/
-
-namespace A320672.P2862081176610397666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153152 n) (A378140 n) + 1
-
-end
-
-end A320672.P2862081176610397666
-
 /-! ## A320672.P17837620634338216514
 
 `A153152(n)-(A243310(2*(n+2))-1)`
@@ -7193,21 +7114,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320672.P13518478352552374388
-
-/-! ## A320672.P13191383582191913127
-
-`(A153152(n)+1)%A002894(2*n+3)`
--/
-
-namespace A320672.P13191383582191913127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153152 n + 1) (A002894 (2 * n + 3))
-
-end
-
-end A320672.P13191383582191913127
 
 /-!
 # A320673: Positive integers m with binary expansion (b_1, ..., b_k) (where k = A070939(m)) such that b_i = [m == 0 (mod i)] for i = 1..k (where [] is an Iverson bracket).

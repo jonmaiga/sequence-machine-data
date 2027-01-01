@@ -44,6 +44,7 @@ import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -104,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -3013,42 +3015,6 @@ end
 end A139330.P12364219581580355420
 
 /-!
-# A139331: Triangle read by rows: ConvOffsStoT transform of A103505.
-
-The programs for A139331, there is no canonical definition to state claims against.
--/
-
-/-! ## A139331.P15182589403368960730
-
-`A304961(A048720(n)%A287390(2*n+3))`
--/
-
-namespace A139331.P15182589403368960730
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304961 (Int.tmod (A048720 n) (A287390 (2 * n + 3))).toNat
-
-end
-
-end A139331.P15182589403368960730
-
-/-! ## A139331.P12303956889807907039
-
-`A304961(A048720(n)%A353942(n+1))`
--/
-
-namespace A139331.P12303956889807907039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304961 (Int.tmod (A048720 n) (A353942 (n + 1))).toNat
-
-end
-
-end A139331.P12303956889807907039
-
-/-!
 # A139333: Floor of entry (2,1) of [0,1; 1,phi]^n.
 
 The programs for A139333, the canonical program `A139333.P6431755698224016243` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139333 has offset 1).
@@ -3609,6 +3575,10 @@ namespace A139351
 /-- `a(floor(n/4))+and(1, n)` -/
 def P6429169414727102704.Spec : Prop :=
   ∀ n, (P6429169414727102704.a n : ℤ) = A139351 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6429169414727102704.correct : P6429169414727102704.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A139351] [A139351.P6429169414727102704.a, A139351.P13370593459202110274.a] []
 
 end A139351
 
@@ -5907,21 +5877,6 @@ end A139364.P17022486696027479768
 The programs for A139365, there is no canonical definition to state claims against.
 -/
 
-/-! ## A139365.P1057958644197955877
-
-`A366386(A043547(n+1)%A232434(2*(n+1)))`
--/
-
-namespace A139365.P1057958644197955877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366386 (Int.tmod (A043547 (n + 1)) (A232434 (2 * (n + 1)))).toNat
-
-end
-
-end A139365.P1057958644197955877
-
 /-! ## A139365.P5099339168878962088
 
 `A005087(A332495(A236858(n)²))`
@@ -5936,21 +5891,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139365.P5099339168878962088
-
-/-! ## A139365.P8588019523246727364
-
-`A366386(A043547(n+1)%A004061(n+1))`
--/
-
-namespace A139365.P8588019523246727364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366386 (Int.tmod (A043547 (n + 1)) (A004061 (n + 1))).toNat
-
-end
-
-end A139365.P8588019523246727364
 
 /-!
 # A139366: Table with the order r=r(N,n) of n modulo N, for given N and n, with gcd(N,n)=1.
@@ -8216,7 +8156,7 @@ end A139373
 /-!
 # A139374: Digit sum of Lucas numbers.
 
-The programs for A139374, the canonical program `A139374.P15184791697190815955` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139374 has offset 0).
+The programs for A139374, the canonical program `A139374.P15184791697190815955` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139374 has offset 0).
 
 The definition of A139374 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8225,7 +8165,7 @@ The definition of A139374 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A007953(A000032(n))`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139374
@@ -8965,7 +8905,7 @@ end A139377.P18135076626944630522
 /-!
 # A139379: A Jacobsthal Catalan convolution.
 
-The programs for A139379, the canonical program `A139379.P15890021872242137643` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139379 has offset 0).
+The programs for A139379, the canonical program `A139379.P15890021872242137643` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139379 has offset 0).
 
 The definition of A139379 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 173 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8974,7 +8914,7 @@ The definition of A139379 is `conjectured`: the Lean definition is a formula tha
 
 `A014318(n-1)-a(n-1)` with `a(0)=0, a(1)=1`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139379

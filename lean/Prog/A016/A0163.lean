@@ -5020,21 +5020,6 @@ end
 
 end A016331.P13863574403663453854
 
-/-! ## A016331.P8902783708726462564
-
-`round(sin(C(n+3, 2)%(n+2)))%2`
--/
-
-namespace A016331.P8902783708726462564
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sin ((Nat.choose (n + 3) 2 % (n + 2) : ℕ) : ℝ))) 2
-
-end
-
-end A016331.P8902783708726462564
-
 /-!
 # A016332: 133rd cyclotomic polynomial.
 
@@ -5211,21 +5196,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A016333.P4156117229607649493
-
-/-! ## A016333.P7802126547138337304
-
-`round(cos(n%25))`
--/
-
-namespace A016333.P7802126547138337304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.cos ((n % 25 : ℕ) : ℝ))
-
-end
-
-end A016333.P7802126547138337304
 
 /-! ## A016333.P6675711550435508809
 

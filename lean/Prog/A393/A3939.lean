@@ -5356,18 +5356,3 @@ end
 
 end A393998.P12062979387934701844
 
-/-! ## A393998.P5010371774568108584
-
-`A394001(n+1)%A097464(n+1)`
--/
-
-namespace A393998.P5010371774568108584
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394001 (n + 1)) (A097464 (n + 1))
-
-end
-
-end A393998.P5010371774568108584
-

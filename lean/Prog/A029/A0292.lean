@@ -11,7 +11,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C026
@@ -43,7 +42,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
-import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B008.C000
@@ -53,7 +51,6 @@ import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
-import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -62,11 +59,10 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C014
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C022
+import Seq.Opaque.C021
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
@@ -12058,29 +12054,6 @@ def P1022344512769293345.Spec : Prop :=
 
 end A029273
 
-/-! ## A029273.P11282747234561783850
-
-`A357621(A079957(n)%A271269(2*(n+1)))`
--/
-
-namespace A029273.P11282747234561783850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357621 (Int.tmod (A079957 n) (A271269 (2 * (n + 1)))).toNat
-
-end
-
-end A029273.P11282747234561783850
-
-namespace A029273
-
-/-- `A357621(A079957(n)%A271269(2*(n+1)))` -/
-def P11282747234561783850.Spec : Prop :=
-  ∀ n, P11282747234561783850.a n = A029273 n
-
-end A029273
-
 /-! ## A029273.P18036810108640682855
 
 `A045917(A255235(A179309(n+1)))`
@@ -14346,29 +14319,6 @@ namespace A029288
 /-- `A029277(n+3)+A029277(n)-A029274(n+3)` -/
 def P6599947613598527189.Spec : Prop :=
   ∀ n, P6599947613598527189.a n = A029288 n
-
-end A029288
-
-/-! ## A029288.P4308436937644283887
-
-`A005206(A029274(n)%A057282(n+1))`
--/
-
-namespace A029288.P4308436937644283887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005206 (Int.tmod (A029274 n) (A057282 (n + 1))).toNat
-
-end
-
-end A029288.P4308436937644283887
-
-namespace A029288
-
-/-- `A005206(A029274(n)%A057282(n+1))` -/
-def P4308436937644283887.Spec : Prop :=
-  ∀ n, P4308436937644283887.a n = A029288 n
 
 end A029288
 

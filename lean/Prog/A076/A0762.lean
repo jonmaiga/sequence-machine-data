@@ -20,6 +20,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
@@ -7328,21 +7329,6 @@ end A076265.P4396393094618279829
 
 The programs for A076266, there is no canonical definition to state claims against.
 -/
-
-/-! ## A076266.P739568543816794175
-
-`(n*floor(3*n/2))%(6%A129124(n+1))`
--/
-
-namespace A076266.P739568543816794175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) * ⌊3 * ((n : ℚ) / 2)⌋) (Int.tmod 6 (A129124 (n + 1)))
-
-end
-
-end A076266.P739568543816794175
 
 /-! ## A076266.P8022114379854181788
 

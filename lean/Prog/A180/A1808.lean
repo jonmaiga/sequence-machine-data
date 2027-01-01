@@ -34,7 +34,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -88,6 +87,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_norm_num
@@ -4194,6 +4194,10 @@ namespace A180863
 def P3691905181000031065.Spec : Prop :=
   ∀ n, P3691905181000031065.a n = A180863 (n + 2)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3691905181000031065.correct : P3691905181000031065.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A180863] [A180863.P3691905181000031065.a, A180863.P2140346056879836369.a] []
+
 end A180863
 
 /-! ## A180863.P11916222993533924482
@@ -4216,6 +4220,10 @@ namespace A180863
 /-- `xor(1, n+2+n)²-(n+3)` -/
 def P11916222993533924482.Spec : Prop :=
   ∀ n, P11916222993533924482.a n = A180863 (n + 2)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11916222993533924482.correct : P11916222993533924482.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A180863] [A180863.P11916222993533924482.a, A180863.P2140346056879836369.a] []
 
 end A180863
 

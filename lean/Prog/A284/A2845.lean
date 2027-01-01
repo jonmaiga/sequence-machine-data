@@ -5513,24 +5513,6 @@ end
 
 end A284535.P6046792917544172901
 
-/-! ## A284535.P10103023200807335620
-
-`∑[(A285142(2*n+1)+1)%3]`
--/
-
-namespace A284535.P10103023200807335620
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A285142 (2 * n + 1) + 1) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A284535.P10103023200807335620
-
 /-! ## A284535.P15439821940860864706
 
 `A284589(2*n+1)+n-4*n`
@@ -6519,21 +6501,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284550.P11205625431799057557
-
-/-! ## A284550.P5413566875288466017
-
-`A395653(A390930(n+1)%A250632(n+1))`
--/
-
-namespace A284550.P5413566875288466017
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A395653 (Int.tmod (A390930 (n + 1)) (A250632 (n + 1))).toNat
-
-end
-
-end A284550.P5413566875288466017
 
 /-! ## A284550.P4928647827070079739
 
@@ -11827,7 +11794,7 @@ end A284574
 /-!
 # A284575: a(n) = A048725(n) mod 3.
 
-The programs for A284575, the canonical program `A284575.P3758436185996907725` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284575 has offset 0).
+The programs for A284575, the canonical program `A284575.P3758436185996907725` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284575 has offset 0).
 
 The definition of A284575 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11836,7 +11803,7 @@ The definition of A284575 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A048725(n)%3`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284575
@@ -14342,21 +14309,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284592.P12826422121754677439
-
-/-! ## A284592.P1874452653151229647
-
-`A000045(A233558(n+2)%A062572(n+1))`
--/
-
-namespace A284592.P1874452653151229647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (Int.tmod (A233558 (n + 2)) (A062572 (n + 1))).toNat
-
-end
-
-end A284592.P1874452653151229647
 
 /-!
 # A284593: Square array read by antidiagonals: T(n,k) = the number of pairs of partitions of n and k respectively, such that each partition is composed of distinct parts and the pair of partitions have no part in common.

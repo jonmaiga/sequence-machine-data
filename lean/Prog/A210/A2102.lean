@@ -85,7 +85,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2129,21 +2128,6 @@ end
 
 end A210217.P9353494043805254048
 
-/-! ## A210217.P15889827999535029194
-
-`A237831(A210215(n+1)%A113827(2*n+3))`
--/
-
-namespace A210217.P15889827999535029194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237831 (Int.tmod (A210215 (n + 1)) (A113827 (2 * n + 3))).toNat
-
-end
-
-end A210217.P15889827999535029194
-
 /-! ## A210217.P12477657747208610652
 
 `gcd(A032446(A373434(2*n+3)), A210562(n+1))`
@@ -3591,36 +3575,6 @@ theorem P14854725126716960656.correct : P14854725126716960656.Spec := by
 
 end A210231
 
-/-! ## A210231.P4003244790351425882
-
-`A092422(comp[∑[n]]%A160724(n+1))`
--/
-
-namespace A210231.P4003244790351425882
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092422 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A160724 (n + 1))).toNat
-
-end
-
-end A210231.P4003244790351425882
-
-namespace A210231
-
-/-- `A092422(comp[∑[n]]%A160724(n+1))` -/
-def P4003244790351425882.Spec : Prop :=
-  ∀ n, P4003244790351425882.a n = A210231 (n + 1)
-
-end A210231
-
 /-! ## A210231.P11180323870540517538
 
 `A260999(A218592(n+1))`
@@ -4403,42 +4357,6 @@ def P7090714618505055574.Spec : Prop :=
   ∀ n, P7090714618505055574.a n = A210236 (n + 1)
 
 end A210236
-
-/-!
-# A210237: Triangle of distinct values M(n) of multinomial coefficients for partitions of n in increasing order of n and M(n).
-
-The programs for A210237, there is no canonical definition to state claims against.
--/
-
-/-! ## A210237.P6370086402797698450
-
-`A036038(A178772(n+1)%A129470(n+1))`
--/
-
-namespace A210237.P6370086402797698450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036038 (Int.tmod (A178772 (n + 1)) (A129470 (n + 1))).toNat
-
-end
-
-end A210237.P6370086402797698450
-
-/-! ## A210237.P1080721481338435449
-
-`A036038(A178772(n+1))%A129471(n+1)`
--/
-
-namespace A210237.P1080721481338435449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A036038 (A178772 (n + 1)).toNat) (A129471 (n + 1))
-
-end
-
-end A210237.P1080721481338435449
 
 /-!
 # A210238: Triangle of multiplicities D(n) of multinomial coefficients corresponding to sequence A210237.

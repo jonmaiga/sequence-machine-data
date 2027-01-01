@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4240,21 +4241,6 @@ end
 
 end A286042.P3041101602797923638
 
-/-! ## A286042.P17716481314011983901
-
-`A000040(A145397(n+4)%A102805(n+1))`
--/
-
-namespace A286042.P17716481314011983901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A145397 (n + 4)) (A102805 (n + 1))).toNat
-
-end
-
-end A286042.P17716481314011983901
-
 /-! ## A286042.P9602643940289722182
 
 `filter[A102348(n+1), A377191(#)]`
@@ -7615,6 +7601,10 @@ namespace A286051
 /-- `(A005408(n)+A005408(n)²)/A286050(n+1)` -/
 def P17311865032930885949.Spec : Prop :=
   ∀ n, P17311865032930885949.a n = (A286051 (n + 1) : ℚ)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17311865032930885949.correct : P17311865032930885949.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A286051] [A286051.P17311865032930885949.a, A286051.P476367087230181801.a] [A005408, A005408.P17437947328870227736.a, A285957, A285957.P5385720613516881164.f1, A285957.P5385720613516881164.f2, A285957.P5385720613516881164.a, A286050, A286050.P8135975773119972528.f1, A286050.P8135975773119972528.a, A254655, A254655.P16126583742751402593.f2, A254655.P16126583742751402593.f3, A254655.P16126583742751402593.f1, A254655.P16126583742751402593.a, A001285, A001285.P11616636227895161122.a, A040001, A040001.P3736219326973752799.a, A010060, A010060.P3080921269106500717.a]
 
 end A286051
 
@@ -13890,21 +13880,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286085.P453179794757068446
-
-/-! ## A286085.P9160600700787996741
-
-`A286119(n)%A358887(n+1)`
--/
-
-namespace A286085.P9160600700787996741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A286119 n) (A358887 (n + 1))
-
-end
-
-end A286085.P9160600700787996741
 
 /-!
 # A286086: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 150", based on the 5-celled von Neumann neighborhood.

@@ -749,24 +749,6 @@ end A385415.P15795418134517924520
 The programs for A385416, there is no canonical definition to state claims against.
 -/
 
-/-! ## A385416.P14736741383421259615
-
-`A034836(((n+1)/∏{p}[n+1, #^val(n+1, #²)])%A322679(n+4))`
--/
-
-namespace A385416.P14736741383421259615
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034836 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℚ))) (A322679 (n + 4))).toNat
-
-end
-
-end A385416.P14736741383421259615
-
 /-! ## A385416.P11433510680367711352
 
 `A172008(A069626(n+1))`
@@ -850,51 +832,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385418.P3622181091969582213
-
-/-! ## A385418.P3453372601904835909
-
-`A000929(A051903(n+1)%A322002(2*n+3))`
--/
-
-namespace A385418.P3453372601904835909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000929 (Int.tmod (A051903 (n + 1)) (A322002 (2 * n + 3))).toNat
-
-end
-
-end A385418.P3453372601904835909
-
-/-! ## A385418.P9869756062685244140
-
-`A077564(A051903(n+1)%A077564(n))`
--/
-
-namespace A385418.P9869756062685244140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077564 (Int.tmod (A051903 (n + 1)) (A077564 n)).toNat
-
-end
-
-end A385418.P9869756062685244140
-
-/-! ## A385418.P7349108532526933251
-
-`A317533(A050361(n+1)%A146295(n+2))`
--/
-
-namespace A385418.P7349108532526933251
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317533 (Int.tmod (A050361 (n + 1)) (A146295 (n + 2))).toNat
-
-end
-
-end A385418.P7349108532526933251
 
 /-! ## A385418.P12323558449116812547
 
@@ -3492,6 +3429,24 @@ end
 
 end A385466.P9511752790435366123
 
+/-! ## A385466.P15418134850261190684
+
+`A008578(∑[A308261(n+1)]+2)`
+-/
+
+namespace A385466.P15418134850261190684
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308261 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008578 (∑ j ∈ Finset.range (n + 1), f1 j + 2).toNat
+
+end
+
+end A385466.P15418134850261190684
+
 /-! ## A385466.P1686656569530661288
 
 `A006093(A198696(1+n)+1)+1`
@@ -3506,24 +3461,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385466.P1686656569530661288
-
-/-! ## A385466.P12893363914581018678
-
-`A008578(∑[A308261(n+1)%10]+2)`
--/
-
-namespace A385466.P12893363914581018678
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A308261 (n + 1)) 10
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008578 (∑ j ∈ Finset.range (n + 1), f1 j + 2).toNat
-
-end
-
-end A385466.P12893363914581018678
 
 /-!
 # A385467: a(n) is the number of divisors of sigma(n) that have not yet been counted in the sequence.

@@ -91,6 +91,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1241,21 +1243,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105315.P2084372486577889057
-
-/-! ## A105315.P7928764442263353382
-
-`A000120(A302778(3*n+2)%A115697(3*(n+1)))`
--/
-
-namespace A105315.P7928764442263353382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 (Int.tmod (A302778 (3 * n + 2)) (A115697 (3 * (n + 1)))).toNat
-
-end
-
-end A105315.P7928764442263353382
 
 /-! ## A105315.P2446059387941508505
 
@@ -2913,6 +2900,10 @@ namespace A105343
 def P337428280049137838.Spec : Prop :=
   ∀ n, P337428280049137838.a n = A105343 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P337428280049137838.correct : P337428280049137838.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A105343] [A105343.P337428280049137838.a, A105343.P8549059243923286326.a] [A333574, A333574.P2117337091251710815.a]
+
 end A105343
 
 /-! ## A105343.P2094671850945145165
@@ -3572,12 +3563,12 @@ def P2433702095678138140.Spec : Prop :=
 
 end A105348
 
-/-! ## A105348.P15311204868100338733
+/-! ## A105348.P2412301409894956217
 
-`and((2*n+a(n-1)-1)%(2*n), char[round(2^n/3)])` with `a(0)=1, a(1)=2`
+`and(2*n+a(n-1)-1, char[round(2^n/3)])` with `a(0)=1, a(1)=2`
 -/
 
-namespace A105348.P15311204868100338733
+namespace A105348.P2412301409894956217
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -3585,17 +3576,17 @@ def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  Int.land (Int.tmod ((2 * n : ℤ) + (a (n - 1) - 1)) (2 * n : ℤ)) ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+  Int.land ((2 * n : ℤ) + (a (n - 1) - 1)) ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
 
 end
 
-end A105348.P15311204868100338733
+end A105348.P2412301409894956217
 
 namespace A105348
 
-/-- `and((2*n+a(n-1)-1)%(2*n), char[round(2^n/3)])` -/
-def P15311204868100338733.Spec : Prop :=
-  ∀ n, P15311204868100338733.a n = A105348 n
+/-- `and(2*n+a(n-1)-1, char[round(2^n/3)])` -/
+def P2412301409894956217.Spec : Prop :=
+  ∀ n, P2412301409894956217.a n = A105348 n
 
 end A105348
 
@@ -5290,21 +5281,6 @@ end
 
 end A105359.P12336940174894620764
 
-/-! ## A105359.P1518880513241702515
-
-`A105355(n+1)%A002762(n)`
--/
-
-namespace A105359.P1518880513241702515
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A105355 (n + 1)) (A002762 n)
-
-end
-
-end A105359.P1518880513241702515
-
 /-! ## A105359.P12894944861428772502
 
 `record[A105354(n+1)]`
@@ -5443,6 +5419,27 @@ end
 
 end A105363.P14639997098386831698
 
+/-! ## A105363.P14972193128601513404
+
+`∑[Δ[A332805(n+1)]]`
+-/
+
+namespace A105363.P14972193128601513404
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332805 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A105363.P14972193128601513404
+
 /-! ## A105363.P9134010316112548233
 
 `fo[A332807(n+1)-2]`
@@ -5493,27 +5490,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A105363.P6396470464298282476
-
-/-! ## A105363.P16816575570462203362
-
-`∑[Δ[A332805(n+1)]%10]`
--/
-
-namespace A105363.P16816575570462203362
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332805 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 10
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A105363.P16816575570462203362
 
 /-! ## A105363.P8788664236057828048
 
@@ -7161,6 +7137,10 @@ namespace A105374
 def P9780235990263153344.Spec : Prop :=
   ∀ n, (P9780235990263153344.a n : ℤ) = A105374 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9780235990263153344.correct : P9780235990263153344.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A105374] [A105374.P9780235990263153344.a, A105374.P15227727533401661173.a] []
+
 end A105374
 
 /-! ## A105374.P11892220403416017410
@@ -7183,6 +7163,10 @@ namespace A105374
 /-- `n*(xor(1, (2*n)²)+3)` -/
 def P11892220403416017410.Spec : Prop :=
   ∀ n, (P11892220403416017410.a n : ℤ) = A105374 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P11892220403416017410.correct : P11892220403416017410.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A105374] [A105374.P11892220403416017410.a, A105374.P15227727533401661173.a] []
 
 end A105374
 
@@ -7207,6 +7191,10 @@ namespace A105374
 def P6541128905932757024.Spec : Prop :=
   ∀ n, P6541128905932757024.a n = A105374 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6541128905932757024.correct : P6541128905932757024.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A105374] [A105374.P6541128905932757024.a, A105374.P15227727533401661173.a] []
+
 end A105374
 
 /-! ## A105374.P10100356955426820955
@@ -7229,6 +7217,10 @@ namespace A105374
 /-- `-(n*xor(-4, (2*n)²))` -/
 def P10100356955426820955.Spec : Prop :=
   ∀ n, P10100356955426820955.a n = A105374 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10100356955426820955.correct : P10100356955426820955.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A105374] [A105374.P10100356955426820955.a, A105374.P15227727533401661173.a] []
 
 end A105374
 

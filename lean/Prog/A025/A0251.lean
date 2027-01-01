@@ -1225,21 +1225,6 @@ end
 
 end A025115.P1059254435447742759
 
-/-! ## A025115.P6771670562652640787
-
-`A004273(A024865(n+2)%A162357(n+1))`
--/
-
-namespace A025115.P6771670562652640787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004273 (Int.tmod (A024865 (n + 2)) (A162357 (n + 1))).toNat
-
-end
-
-end A025115.P6771670562652640787
-
 /-!
 # A025116: s(1)t(n) + s(2)t(n-1) + ... + s(k)t(n-k+1), where k = [ n/2 ], s = (odd natural numbers), t = A014306.
 
@@ -2599,24 +2584,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025130.P14369184262241492570
-
-/-! ## A025130.P8850941288979389208
-
-`A020984(n%∑{d}[n+1, #])+a(n-1)` with `a(0)=1`
--/
-
-namespace A025130.P8850941288979389208
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A020984 (n % (∑ d ∈ Nat.divisors (f1 n), d)) + a (n - 1)
-
-end
-
-end A025130.P8850941288979389208
 
 /-! ## A025130.P517671579092361559
 
@@ -10752,32 +10719,6 @@ def P12844036406270447073.Spec : Prop :=
 /-- Found by the tactic `offset_window_closers`. -/
 theorem P12844036406270447073.correct : P12844036406270447073.Spec := by
   sequence_tactic Tactics.offset_window_closers [A025192] [A025192.P12844036406270447073.a, A025192.P8781029619259186440.a] []
-
-end A025192
-
-/-! ## A025192.P11317484754219330755
-
-`ceil(Δ[3^((n-1)%(n+2))])`
--/
-
-namespace A025192.P11317484754219330755
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈f1 (n + 1) - f1 n⌉
-
-end
-
-end A025192.P11317484754219330755
-
-namespace A025192
-
-/-- `ceil(Δ[3^((n-1)%(n+2))])` -/
-def P11317484754219330755.Spec : Prop :=
-  ∀ n, P11317484754219330755.a n = A025192 n
 
 end A025192
 

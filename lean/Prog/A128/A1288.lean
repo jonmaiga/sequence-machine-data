@@ -90,6 +90,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -102,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -1593,6 +1595,10 @@ namespace A128810
 /-- `and(1, T(n-1,k+1)+T(n-1,k)+T(n-1,k-1))` -/
 def P3853559577608755576.Spec : Prop :=
   ∀ n, (P3853559577608755576.a n : ℤ) = A128810 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3853559577608755576.correct : P3853559577608755576.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A128810] [A128810.P3853559577608755576.a, A128810.P4258148442027995822.a] []
 
 end A128810
 
@@ -5094,6 +5100,10 @@ namespace A128832
 def P770579623625402426.Spec : Prop :=
   ∀ n, P770579623625402426.a n = A128832 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P770579623625402426.correct : P770579623625402426.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A128832] [A128832.P770579623625402426.a, A128832.P798746701448933616.a] []
+
 end A128832
 
 /-!
@@ -6004,21 +6014,6 @@ end A128849.P15495086172842466255
 
 The programs for A128850, there is no canonical definition to state claims against.
 -/
-
-/-! ## A128850.P15290661141288464131
-
-`A128844(n)%A128885(n)`
--/
-
-namespace A128850.P15290661141288464131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A128844 n) (A128885 n)
-
-end
-
-end A128850.P15290661141288464131
 
 /-! ## A128850.P2689071992482819000
 
@@ -7336,32 +7331,6 @@ namespace A128865
 /-- `∑[2*a(n-1)]^3/2` -/
 def P1732984536587607716.Spec : Prop :=
   ∀ n, P1732984536587607716.a n = (A128865 (n + 1) : ℚ)
-
-end A128865
-
-/-! ## A128865.P15994283845033383150
-
-`∑[2^(n%(n+1)+1)]^3/2`
--/
-
-namespace A128865.P15994283845033383150
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n % (n + 1) + 1)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((∑ j ∈ Finset.range (n + 1), f1 j) ^ 3 : ℕ) : ℚ) / 2
-
-end
-
-end A128865.P15994283845033383150
-
-namespace A128865
-
-/-- `∑[2^(n%(n+1)+1)]^3/2` -/
-def P15994283845033383150.Spec : Prop :=
-  ∀ n, P15994283845033383150.a n = (A128865 (n + 1) : ℚ)
 
 end A128865
 

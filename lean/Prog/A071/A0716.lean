@@ -104,6 +104,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.generating_function
@@ -6830,6 +6831,10 @@ namespace A071649
 def P18302879202006798134.Spec : Prop :=
   ∀ n, (P18302879202006798134.a n : ℤ) = A071649 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18302879202006798134.correct : P18302879202006798134.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A071649] [A071649.P18302879202006798134.f1, A071649.P18302879202006798134.a, A071649.P2246431493803002777.f1, A071649.P2246431493803002777.a] []
+
 end A071649
 
 /-! ## A071649.P15135392581667471632
@@ -7575,21 +7580,6 @@ end
 
 end A071652.P12074643766576319342
 
-/-! ## A071652.P8318707206314367870
-
-`A071654(A071651(A071654(n)%A000302(n)))`
--/
-
-namespace A071652.P8318707206314367870
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071654 (A071651 (Int.tmod (A071654 n) (A000302 n)).toNat).toNat
-
-end
-
-end A071652.P8318707206314367870
-
 /-!
 # A071653: Permutation of natural numbers induced by reranking plane binary trees given in the standard lexicographic order (A014486) with an "arithmetic global ranking algorithm", using the bivariate form of A001477 as the packing bijection N x N -> N.
 
@@ -7683,21 +7673,6 @@ end
 
 end A071654.P10605092949056812217
 
-/-! ## A071654.P3636060482826238173
-
-`A071652(A071653(A071652(n)%A000302(n)))`
--/
-
-namespace A071654.P3636060482826238173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071652 (A071653 (Int.tmod (A071652 n) (A000302 n)).toNat).toNat
-
-end
-
-end A071654.P3636060482826238173
-
 /-!
 # A071655: Permutation of natural numbers induced by the automorphism robr_car_cdr! acting on the parenthesizations encoded by A014486.
 
@@ -7790,21 +7765,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071656.P11892330138100484116
-
-/-! ## A071656.P16616986055362257988
-
-`A089868(A057502(n)%A155489(n+1))`
--/
-
-namespace A071656.P16616986055362257988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089868 (Int.tmod (A057502 n) (A155489 (n + 1))).toNat
-
-end
-
-end A071656.P16616986055362257988
 
 /-!
 # A071657: Permutation of natural numbers induced by the automorphism car_robr_cdr! acting on the parenthesizations encoded by A014486.

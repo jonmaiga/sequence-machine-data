@@ -2745,27 +2745,6 @@ end
 end A044744.P5975960196811011619
 
 /-!
-# A044745: Numbers n such that string 3,2 occurs in the base 10 representation of n but not of n+1.
-
-The programs for A044745, there is no canonical definition to state claims against.
--/
-
-/-! ## A044745.P7413227480104039179
-
-`A044743(n+1)+A044743(n+1)-(A044361(n+1)-1)%A105654(n+1)`
--/
-
-namespace A044745.P7413227480104039179
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A044743 (n + 1) + A044743 (n + 1) - Int.tmod (A044361 (n + 1) - 1) (A105654 (n + 1))
-
-end
-
-end A044745.P7413227480104039179
-
-/-!
 # A044746: Numbers n such that string 3,3 occurs in the base 10 representation of n but not of n+1.
 
 The programs for A044746, there is no canonical definition to state claims against.

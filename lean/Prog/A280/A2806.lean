@@ -386,21 +386,6 @@ end
 
 end A280604.P14232074503918063880
 
-/-! ## A280604.P182188046410140621
-
-`A301323(n+1)%A002762(n)`
--/
-
-namespace A280604.P182188046410140621
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A301323 (n + 1)) (A002762 n)
-
-end
-
-end A280604.P182188046410140621
-
 /-!
 # A280605: Expansion of 1/(1 - Sum_{p prime, k>=2} x^(p^k)).
 
@@ -421,21 +406,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280605.P4581651610388193683
-
-/-! ## A280605.P14421815731938751119
-
-`A362427(n)%A002764(n)`
--/
-
-namespace A280605.P14421815731938751119
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362427 n) (A002764 n)
-
-end
-
-end A280605.P14421815731938751119
 
 /-! ## A280605.P15554677179286309236
 

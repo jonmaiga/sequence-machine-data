@@ -1833,21 +1833,6 @@ end
 
 end A308928.P17665701904874081493
 
-/-! ## A308928.P2124723693178792966
-
-`A007095(A308927(n)%A090573(n))`
--/
-
-namespace A308928.P2124723693178792966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A308927 n) (A090573 n)).toNat
-
-end
-
-end A308928.P2124723693178792966
-
 /-!
 # A308929: Sum of the fifth largest parts in the partitions of n into 7 parts.
 
@@ -3501,21 +3486,6 @@ end
 
 end A308964.P6857635397360346824
 
-/-! ## A308964.P17493000418082205965
-
-`A213251(A181776(n+1)%A192497(n))`
--/
-
-namespace A308964.P17493000418082205965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A213251 (Int.tmod (A181776 (n + 1)) (A192497 n)).toNat
-
-end
-
-end A308964.P17493000418082205965
-
 /-! ## A308964.P16358955819284798877
 
 `A043535(A126069(n+1))`
@@ -3670,29 +3640,6 @@ namespace A308966
 /-- `∩[A088450(n+1), A335284(n+1)]` -/
 def P12119185040010114630.Spec : Prop :=
   ∀ n, (P12119185040010114630.a n : ℤ) = A308966 (n + 1)
-
-end A308966
-
-/-! ## A308966.P2771395914364496262
-
-`A335284(n+1)%A002762(n)`
--/
-
-namespace A308966.P2771395914364496262
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335284 (n + 1)) (A002762 n)
-
-end
-
-end A308966.P2771395914364496262
-
-namespace A308966
-
-/-- `A335284(n+1)%A002762(n)` -/
-def P2771395914364496262.Spec : Prop :=
-  ∀ n, P2771395914364496262.a n = A308966 (n + 1)
 
 end A308966
 
@@ -5091,21 +5038,6 @@ end
 
 end A308992.P1656636083606607789
 
-/-! ## A308992.P2379278174218262024
-
-`A007095(A308991(n)%A155949(n+1))`
--/
-
-namespace A308992.P2379278174218262024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A308991 n) (A155949 (n + 1))).toNat
-
-end
-
-end A308992.P2379278174218262024
-
 /-! ## A308992.P6558129541137838656
 
 `A055572(A308991(n))`
@@ -5436,21 +5368,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308994.P12242961981290371550
-
-/-! ## A308994.P5694296449910364813
-
-`A007095(A308991(n)%A155949(n+1))+A002265(A326466(n))`
--/
-
-namespace A308994.P5694296449910364813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A308991 n) (A155949 (n + 1))).toNat + A002265 (A326466 n).toNat
-
-end
-
-end A308994.P5694296449910364813
 
 /-!
 # A308995: Sum of the fourth largest parts in the partitions of n into 8 parts.

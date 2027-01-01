@@ -85,6 +85,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -96,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -4029,6 +4031,10 @@ namespace A258439
 def P3898630960339331786.Spec : Prop :=
   ∀ n, P3898630960339331786.a n = A258439 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P3898630960339331786.correct : P3898630960339331786.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A258439] [A258439.P3898630960339331786.a, A258439.P2147734874711288670.a] []
+
 end A258439
 
 /-! ## A258439.P2016940846010381573
@@ -5212,21 +5218,6 @@ end A258454.P4564936634372166861
 
 The programs for A258455, there is no canonical definition to state claims against.
 -/
-
-/-! ## A258455.P7754301457978758257
-
-`A062459(A325361(n+1)%A020994(n+1))`
--/
-
-namespace A258455.P7754301457978758257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062459 (Int.tmod (A325361 (n + 1)) (A020994 (n + 1))).toNat
-
-end
-
-end A258455.P7754301457978758257
 
 /-! ## A258455.P14986605282011962214
 

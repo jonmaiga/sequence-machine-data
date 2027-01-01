@@ -84,9 +84,11 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -96,6 +98,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -3994,29 +3997,29 @@ theorem P4185043111984930882.correct : P4185043111984930882.Spec := by
 
 end A143642
 
-/-! ## A143642.P13543415337158431189
+/-! ## A143642.P890284861899119288
 
-`∑[A002531(n-ceil(n/3))]`
+`∑[A002531(floor(2*n/3))]`
 -/
 
-namespace A143642.P13543415337158431189
+namespace A143642.P890284861899119288
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002531 ((n : ℤ) - ⌈(n : ℚ) / 3⌉).toNat
+  A002531 ⌊2 * ((n : ℚ) / 3)⌋.toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A143642.P13543415337158431189
+end A143642.P890284861899119288
 
 namespace A143642
 
-/-- `∑[A002531(n-ceil(n/3))]` -/
-def P13543415337158431189.Spec : Prop :=
-  ∀ n, P13543415337158431189.a n = A143642 (n + 1)
+/-- `∑[A002531(floor(2*n/3))]` -/
+def P890284861899119288.Spec : Prop :=
+  ∀ n, P890284861899119288.a n = A143642 (n + 1)
 
 end A143642
 
@@ -4134,32 +4137,6 @@ namespace A143642
 /-- `∪[A143643(n+1), A259593(n)]` -/
 def P1755564147270083274.Spec : Prop :=
   ∀ n, (P1755564147270083274.a n : ℤ) = A143642 (n + 1)
-
-end A143642
-
-/-! ## A143642.P12167819791520733892
-
-`∑[A002531(floor(2*n/3))%A000051(n)]`
--/
-
-namespace A143642.P12167819791520733892
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002531 ⌊2 * ((n : ℚ) / 3)⌋.toNat) (A000051 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A143642.P12167819791520733892
-
-namespace A143642
-
-/-- `∑[A002531(floor(2*n/3))%A000051(n)]` -/
-def P12167819791520733892.Spec : Prop :=
-  ∀ n, P12167819791520733892.a n = A143642 (n + 1)
 
 end A143642
 
@@ -5258,21 +5235,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143649.P11912647419908013365
-
-/-! ## A143649.P16296913314485641466
-
-`A143650(n+1)%A143650(2*n+3)`
--/
-
-namespace A143649.P16296913314485641466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A143650 (n + 1)) (A143650 (2 * n + 3))
-
-end
-
-end A143649.P16296913314485641466
 
 /-! ## A143649.P16150226866030963579
 
@@ -7872,6 +7834,10 @@ namespace A143684
 def P6155020921269223745.Spec : Prop :=
   ∀ n, (P6155020921269223745.a n : ℤ) = A143684 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6155020921269223745.correct : P6155020921269223745.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A143684] [A143684.P6155020921269223745.a, A143684.P12425716329374048392.a] []
+
 end A143684
 
 /-! ## A143684.P7073661206053642760
@@ -7944,52 +7910,6 @@ def P5051098904799179831.Spec : Prop :=
 theorem P5051098904799179831.correct : P5051098904799179831.Spec := by
   intro n
   simp only [A143685]
-
-end A143685
-
-/-! ## A143685.P14338116547245338499
-
-`A007095(A143683(n)%A236371(n+1))`
--/
-
-namespace A143685.P14338116547245338499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A143683 n) (A236371 (n + 1))).toNat
-
-end
-
-end A143685.P14338116547245338499
-
-namespace A143685
-
-/-- `A007095(A143683(n)%A236371(n+1))` -/
-def P14338116547245338499.Spec : Prop :=
-  ∀ n, P14338116547245338499.a n = A143685 n
-
-end A143685
-
-/-! ## A143685.P4751907094330214902
-
-`A007093(A081581(n)%A369333(3*n+4))`
--/
-
-namespace A143685.P4751907094330214902
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007093 (Int.tmod (A081581 n) (A369333 (3 * n + 4))).toNat
-
-end
-
-end A143685.P4751907094330214902
-
-namespace A143685
-
-/-- `A007093(A081581(n)%A369333(3*n+4))` -/
-def P4751907094330214902.Spec : Prop :=
-  ∀ n, P4751907094330214902.a n = A143685 n
 
 end A143685
 

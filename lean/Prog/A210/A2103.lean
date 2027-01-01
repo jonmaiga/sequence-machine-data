@@ -67,7 +67,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B009.C000
 import Seq.B010.C000
@@ -4532,21 +4531,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A210372.P10447410721429556152
-
-/-! ## A210372.P11811670708168888146
-
-`A210369(n)%(A210371(n)%A183761(n+1))`
--/
-
-namespace A210372.P11811670708168888146
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A210369 n) (Int.tmod (A210371 n) (A183761 (n + 1)))
-
-end
-
-end A210372.P11811670708168888146
 
 /-!
 # A210373: Number of 2 X 2 matrices with all elements in {0,1,...,n} and positive odd determinant.

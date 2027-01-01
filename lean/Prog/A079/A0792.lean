@@ -114,6 +114,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -771,21 +772,6 @@ end A079209.P13033187632743585399
 The programs for A079210, there is no canonical definition to state claims against.
 -/
 
-/-! ## A079210.P2949669034517166546
-
-`A070861(n)%A034302(3*n+4)`
--/
-
-namespace A079210.P2949669034517166546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070861 n) (A034302 (3 * n + 4))
-
-end
-
-end A079210.P2949669034517166546
-
 /-! ## A079210.P8785504068891085671
 
 `A070861(n)+A000007(A175773(n))`
@@ -801,21 +787,6 @@ end
 
 end A079210.P8785504068891085671
 
-/-! ## A079210.P2345026317926903754
-
-`A070861(n)%A004767(A000292(n))`
--/
-
-namespace A079210.P2345026317926903754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070861 n) (A004767 (A000292 n).toNat)
-
-end
-
-end A079210.P2345026317926903754
-
 /-! ## A079210.P5898182125988660772
 
 `A214264(A325004(n+1))+A070861(n)`
@@ -830,21 +801,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A079210.P5898182125988660772
-
-/-! ## A079210.P7381967922313867383
-
-`A070861(n)%A002762(n)`
--/
-
-namespace A079210.P7381967922313867383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070861 n) (A002762 n)
-
-end
-
-end A079210.P7381967922313867383
 
 /-!
 # A079212: Numbers n in which the last k digits of n form an integer divisible by the k-th prime, for k = 1, 2, ..., m, where m is the number of digits in n.
@@ -1145,21 +1101,6 @@ end A079216.P18111399270417762295
 
 The programs for A079217, there is no canonical definition to state claims against.
 -/
-
-/-! ## A079217.P9113965078251112231
-
-`A214576(n+1)%A002907(n)`
--/
-
-namespace A079217.P9113965078251112231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A214576 (n + 1)) (A002907 n)
-
-end
-
-end A079217.P9113965078251112231
 
 /-! ## A079217.P7975694439853350371
 
@@ -7718,6 +7659,10 @@ namespace A079273
 def P7823952292111595473.Spec : Prop :=
   ∀ n, (P7823952292111595473.a n : ℤ) = A079273 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7823952292111595473.correct : P7823952292111595473.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A079273] [A079273.P7823952292111595473.a, A079273.P5421003371963778323.a] []
+
 end A079273
 
 /-! ## A079273.P4368472921348536893
@@ -7740,6 +7685,10 @@ namespace A079273
 /-- `xor(1, 2*n)²+n²` -/
 def P4368472921348536893.Spec : Prop :=
   ∀ n, (P4368472921348536893.a n : ℤ) = A079273 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4368472921348536893.correct : P4368472921348536893.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A079273] [A079273.P4368472921348536893.a, A079273.P5421003371963778323.a] []
 
 end A079273
 

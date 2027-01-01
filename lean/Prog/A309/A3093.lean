@@ -826,55 +826,29 @@ def P13864046447909717517.Spec : Prop :=
 
 end A309307
 
-/-! ## A309307.P3341794133323643375
+/-! ## A309307.P2182067901702819292
 
-`∏{p}[n+1, 2%#²]-1`
+`∏{p}[n+1, 2]-1`
 -/
 
-namespace A309307.P3341794133323643375
+namespace A309307.P2182067901702819292
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℤ) - 1
+  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - 1
 
 end
 
-end A309307.P3341794133323643375
+end A309307.P2182067901702819292
 
 namespace A309307
 
-/-- `∏{p}[n+1, 2%#²]-1` -/
-def P3341794133323643375.Spec : Prop :=
-  ∀ n, P3341794133323643375.a n = A309307 (n + 1)
-
-end A309307
-
-/-! ## A309307.P11175786438072501549
-
-`∏{p}[n+1, ceil(root(2, #))]-1`
--/
-
-namespace A309307.P11175786438072501549
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), ⌈(2 : ℝ) ^ (1 / (p : ℝ))⌉ - 1
-
-end
-
-end A309307.P11175786438072501549
-
-namespace A309307
-
-/-- `∏{p}[n+1, ceil(root(2, #))]-1` -/
-def P11175786438072501549.Spec : Prop :=
-  ∀ n, P11175786438072501549.a n = A309307 (n + 1)
+/-- `∏{p}[n+1, 2]-1` -/
+def P2182067901702819292.Spec : Prop :=
+  ∀ n, P2182067901702819292.a n = A309307 (n + 1)
 
 end A309307
 
@@ -927,35 +901,6 @@ namespace A309307
 /-- `2^∑{p}[n+1, gcd(n, #)]-1` -/
 def P5134923175559126925.Spec : Prop :=
   ∀ n, P5134923175559126925.a n = A309307 (n + 1)
-
-end A309307
-
-/-! ## A309307.P12809541348414076551
-
-`2^∑{e}[∏{p}[n+1, #], #]-1`
--/
-
-namespace A309307.P12809541348414076551
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℤ) - 1
-
-end
-
-end A309307.P12809541348414076551
-
-namespace A309307
-
-/-- `2^∑{e}[∏{p}[n+1, #], #]-1` -/
-def P12809541348414076551.Spec : Prop :=
-  ∀ n, P12809541348414076551.a n = A309307 (n + 1)
 
 end A309307
 
@@ -3517,21 +3462,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309326.P8789860142444006686
-
-/-! ## A309326.P17592988778486140885
-
-`A309314(n+1)%A001668(n)`
--/
-
-namespace A309326.P17592988778486140885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A309314 (n + 1)) (A001668 n)
-
-end
-
-end A309326.P17592988778486140885
 
 /-! ## A309326.P18120233257075507177
 
@@ -8543,21 +8473,6 @@ end A309363.P8431328864442086473
 
 The programs for A309365, there is no canonical definition to state claims against.
 -/
-
-/-! ## A309365.P3509718330573887444
-
-`A022307(A196020(n+2)%A097371(n+1))`
--/
-
-namespace A309365.P3509718330573887444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022307 (Int.tmod (A196020 (n + 2)) (A097371 (n + 1))).toNat
-
-end
-
-end A309365.P3509718330573887444
 
 /-! ## A309365.P10100830995254651909
 

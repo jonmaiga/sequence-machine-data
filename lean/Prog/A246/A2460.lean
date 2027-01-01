@@ -7580,21 +7580,6 @@ end
 
 end A246052.P15177492178694086738
 
-/-! ## A246052.P4302681306279564048
-
-`A246053(A113983(n)%A358927(3*n))`
--/
-
-namespace A246052.P4302681306279564048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246053 (Int.tmod (A113983 n) (A358927 (3 * n))).toNat
-
-end
-
-end A246052.P4302681306279564048
-
 /-!
 # A246053: The denominator of h(n-k)*h(k)/h(n) where h(x) = zeta(2*x)*(4^x-2) and k = floor(n/2).
 

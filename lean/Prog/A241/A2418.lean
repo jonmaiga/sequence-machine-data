@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -393,21 +392,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A241808.P866580964022531511
-
-/-! ## A241808.P4306693266177665248
-
-`A278537(A153974(n+1)%A016768(n+1))`
--/
-
-namespace A241808.P4306693266177665248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278537 (Int.tmod (A153974 (n + 1)) (A016768 (n + 1))).toNat
-
-end
-
-end A241808.P4306693266177665248
 
 /-! ## A241808.P13818535930183201519
 
@@ -3814,21 +3798,6 @@ end
 
 end A241834.P8130207425345365031
 
-/-! ## A241834.P801398071999401588
-
-`A238949(A320195(3*n+1)%A214504(3*(n+2)))`
--/
-
-namespace A241834.P801398071999401588
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238949 (Int.tmod (A320195 (3 * n + 1)) (A214504 (3 * (n + 2)))).toNat
-
-end
-
-end A241834.P801398071999401588
-
 /-! ## A241834.P7407699012917809115
 
 `A278293(A293364(n+1))`
@@ -3969,21 +3938,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A241835.P7652633958957620161
-
-/-! ## A241835.P2327127612312619132
-
-`A329888(A241836(n+2)%A016971(n))`
--/
-
-namespace A241835.P2327127612312619132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329888 (Int.tmod (A241836 (n + 2)) (A016971 n)).toNat
-
-end
-
-end A241835.P2327127612312619132
 
 /-!
 # A241836: Squares-greedy summable squares.
@@ -4126,21 +4080,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A241838.P1201059181384027039
-
-/-! ## A241838.P2429617568538462433
-
-`A241559(n+1)%A002762(n)`
--/
-
-namespace A241838.P2429617568538462433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A241559 (n + 1)) (A002762 n)
-
-end
-
-end A241838.P2429617568538462433
 
 /-! ## A241838.P3562107853401068968
 

@@ -99,6 +99,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -114,6 +115,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1878,36 +1880,6 @@ end A065110.P5712448360083793097
 The programs for A065112, there is no canonical definition to state claims against.
 -/
 
-/-! ## A065112.P9512250537541357762
-
-`A256480(A000040(n+1))%A000040(A166136(2*n+5))`
--/
-
-namespace A065112.P9512250537541357762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A256480 (A000040 (n + 1)).toNat) (A000040 (A166136 (2 * n + 5)).toNat)
-
-end
-
-end A065112.P9512250537541357762
-
-/-! ## A065112.P11689715379258952507
-
-`A256480(A000040(1+n)%A000413(n))`
--/
-
-namespace A065112.P11689715379258952507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256480 (Int.tmod (A000040 (1 + n)) (A000413 n)).toNat
-
-end
-
-end A065112.P11689715379258952507
-
 /-! ## A065112.P8650120616160796159
 
 `A256480(A160656(n+1))`
@@ -1922,39 +1894,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A065112.P8650120616160796159
-
-/-! ## A065112.P2886611244969676480
-
-`A256480(A000040(n+1))%record[A250942(n+1)]`
--/
-
-namespace A065112.P2886611244969676480
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250942 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A256480 (A000040 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A065112.P2886611244969676480
-
-/-! ## A065112.P8644375616193106297
-
-`A256480(A000040(n+1))%A256472(n+3)`
--/
-
-namespace A065112.P8644375616193106297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A256480 (A000040 (n + 1)).toNat) (A256472 (n + 3))
-
-end
-
-end A065112.P8644375616193106297
 
 /-!
 # A065113: Sum of the squares of the a(n)-th and the (a(n)+1)st triangular numbers (A000217) is a perfect square.
@@ -6619,21 +6558,6 @@ end
 
 end A065148.P18270160588666021366
 
-/-! ## A065148.P14546011367522932863
-
-`A294149(A005100(n+1)%A212302(n+1))`
--/
-
-namespace A065148.P14546011367522932863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294149 (Int.tmod (A005100 (n + 1)) (A212302 (n + 1))).toNat
-
-end
-
-end A065148.P14546011367522932863
-
 /-!
 # A065151: a(n) = prime(1 + A064722(n)).
 
@@ -8677,6 +8601,10 @@ namespace A065164
 /-- `xor(1, A014681(n))+1` -/
 def P4020969842649467122.Spec : Prop :=
   ∀ n, P4020969842649467122.a n = A065164 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4020969842649467122.correct : P4020969842649467122.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A065164] [A065164.P4020969842649467122.a, A065164.P11898003082546795665.a] [A014681, A014681.P5993139036264792398.a]
 
 end A065164
 
@@ -12818,21 +12746,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A065183.P5988108063455497926
-
-/-! ## A065183.P12011097193979907568
-
-`A060127(A060127(n)%A255502(n))`
--/
-
-namespace A065183.P12011097193979907568
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060127 (Int.tmod (A060127 n) (A255502 n)).toNat
-
-end
-
-end A065183.P12011097193979907568
 
 /-!
 # A065184: Permutation of nonnegative integers produced when the finite permutations listed by A060117 are subjected to the left-right maxima variant of Foata's transformation. Inverse of A065183.

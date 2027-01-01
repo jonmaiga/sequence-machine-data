@@ -100,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -2304,6 +2305,10 @@ namespace A108413
 def P12643363239364244078.Spec : Prop :=
   ∀ n, P12643363239364244078.a n = A108413 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12643363239364244078.correct : P12643363239364244078.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A108413] [A108413.P12643363239364244078.a, A108413.P5960869483060626997.a] []
+
 end A108413
 
 /-! ## A108413.P5960869483060626997
@@ -2871,21 +2876,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108418.P777192230091687453
-
-/-! ## A108418.P14940389804449654350
-
-`A232447(n+1)%A014889(n+1)`
--/
-
-namespace A108418.P14940389804449654350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A232447 (n + 1)) (A014889 (n + 1))
-
-end
-
-end A108418.P14940389804449654350
 
 /-! ## A108418.P10440769213479555667
 

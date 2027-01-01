@@ -7017,21 +7017,6 @@ end
 
 end A157274.P7766352432397105050
 
-/-! ## A157274.P11342936044151175989
-
-`A239667(A007318(n)%A322643(n+2))`
--/
-
-namespace A157274.P11342936044151175989
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239667 (Int.tmod (A007318 n) (A322643 (n + 2))).toNat
-
-end
-
-end A157274.P11342936044151175989
-
 /-!
 # A157276: a(n) = A157107(n) - 220*n.
 
@@ -7166,36 +7151,6 @@ def P11324402340348740727.Spec : Prop :=
 theorem P11324402340348740727.correct : P11324402340348740727.Spec := by
   intro n
   simp only [A157279, Nat.add_sub_cancel]
-
-end A157279
-
-/-! ## A157279.P4516902376139218396
-
-`(∑[char[n²-1]]!%(n+1))%(n+1)`
--/
-
-namespace A157279.P4516902376139218396
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 : ℤ) - 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1) % (n + 1)
-
-end
-
-end A157279.P4516902376139218396
-
-namespace A157279
-
-/-- `(∑[char[n²-1]]!%(n+1))%(n+1)` -/
-def P4516902376139218396.Spec : Prop :=
-  ∀ n, (P4516902376139218396.a n : ℤ) = A157279 (n + 1)
 
 end A157279
 
@@ -7509,27 +7464,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A157282.P4402624922731989489
-
-/-!
-# A157284: Triangle T(n, k, m) = (m+1)^n*binomial(n,k)*f(n,m)*f(k,n-m)/n!, with T(n, 0, m) = 1, where f(n, k) = Product_{j=1..n} ( (1 - (k+1)^J)/(-k)^j ), f(n, 0) = n!, and m = 0, read by rows.
-
-The programs for A157284, there is no canonical definition to state claims against.
--/
-
-/-! ## A157284.P2488081226588577053
-
-`A245809(A128570(n)%A230054(n+1))`
--/
-
-namespace A157284.P2488081226588577053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245809 (Int.tmod (A128570 n) (A230054 (n + 1))).toNat
-
-end
-
-end A157284.P2488081226588577053
 
 /-!
 # A157286: a(n) = 36*n^2 - n.

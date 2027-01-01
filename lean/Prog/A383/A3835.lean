@@ -20,6 +20,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C034
@@ -28,7 +29,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -882,21 +882,6 @@ end
 
 end A383515.P11519467565156851481
 
-/-! ## A383515.P18167097404583362475
-
-`A383520(n+1)%A004733(n)`
--/
-
-namespace A383515.P18167097404583362475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383520 (n + 1)) (A004733 n)
-
-end
-
-end A383515.P18167097404583362475
-
 /-! ## A383515.P18192322962784800001
 
 `and(A003261(n+1), A383520(n+1))`
@@ -1032,21 +1017,6 @@ end
 
 end A383515.P7018831259440533402
 
-/-! ## A383515.P11986681003937668759
-
-`A383520(n+1)%A001550(n)`
--/
-
-namespace A383515.P11986681003937668759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383520 (n + 1)) (A001550 n)
-
-end
-
-end A383515.P11986681003937668759
-
 /-! ## A383515.P1203171878359581992
 
 `and(A018886(n+1), A383520(n+1))`
@@ -1091,21 +1061,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A383515.P14014932222980589526
-
-/-! ## A383515.P13921838394557076052
-
-`A383520(n+1)%A000980(n)`
--/
-
-namespace A383515.P13921838394557076052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383520 (n + 1)) (A000980 n)
-
-end
-
-end A383515.P13921838394557076052
 
 /-! ## A383515.P12295107570618651724
 
@@ -2219,21 +2174,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A383534.P1601546484591207695
-
-/-! ## A383534.P6352557695538545593
-
-`A331181(A291719(n+1)%A319913(3*n+5))`
--/
-
-namespace A383534.P6352557695538545593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331181 (Int.tmod (A291719 (n + 1)) (A319913 (3 * n + 5))).toNat
-
-end
-
-end A383534.P6352557695538545593
 
 /-! ## A383534.P2790206331772809122
 

@@ -27,7 +27,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
@@ -99,7 +98,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged_references
@@ -1883,21 +1881,6 @@ end
 
 end A226919.P5886675811084382893
 
-/-! ## A226919.P14948586680703589811
-
-`A307316(n)%350`
--/
-
-namespace A226919.P14948586680703589811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A307316 n) 350
-
-end
-
-end A226919.P14948586680703589811
-
 /-! ## A226919.P11630688863014035272
 
 `A106608(A307316(n))`
@@ -1948,21 +1931,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226920.P14373883893152901386
-
-/-! ## A226920.P8767230522755139095
-
-`A000700(A216274(n)%A358927(n))`
--/
-
-namespace A226920.P8767230522755139095
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000700 (Int.tmod (A216274 n) (A358927 n)).toNat
-
-end
-
-end A226920.P8767230522755139095
 
 /-! ## A226920.P11401716483156751123
 
@@ -2865,34 +2833,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226935.P6300497196748085241
-
-/-!
-# A226936: Number T(n,k) of squares of size k^2 in all tilings of an n X n square using integer-sided square tiles; triangle T(n,k), n >= 1, 1 <= k <= n, read by rows.
-
-The programs for A226936, there is no canonical definition to state claims against.
--/
-
-/-! ## A226936.P9623383752997518798
-
-`A201627((C(comp[∑[n]]-n, 2)-n)%A112799(n+1))`
--/
-
-namespace A226936.P9623383752997518798
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201627 (Int.tmod ((Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)).toNat 2 : ℤ) - (n : ℤ)) (A112799 (n + 1))).toNat
-
-end
-
-end A226936.P9623383752997518798
 
 /-!
 # A226937: Number of different numbers of square parts in the set of partitions of an n X n square lattice into squares, considering only the list of parts.

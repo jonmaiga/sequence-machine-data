@@ -59,6 +59,7 @@ import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -2232,31 +2233,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A336112.P7629916696955316498
-
-/-! ## A336112.P9509817129497627992
-
-`∑[char[floor(∑[n^(1/2)])%(n+1)²+1]]`
--/
-
-namespace A336112.P9509817129497627992
-noncomputable section
-
-def f3 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (n : ℝ) ^ ((1 : ℚ) / 2 : ℝ)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊∑ j ∈ Finset.range (n + 1), f3 j⌋ ((n + 1) ^ 2 : ℤ) + 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A336112.P9509817129497627992
 
 /-! ## A336112.P17824967758495444106
 
@@ -6185,42 +6161,6 @@ def P8459920103829427267.Spec : Prop :=
   ∀ n, (P8459920103829427267.a n : ℤ) = A336146 (n + 1)
 
 end A336146
-
-/-!
-# A336151: Lexicographically earliest infinite sequence such that a(i) = a(j) => A001221(i) = A001221(j) and A006530(i) = A006530(j), for all i, j >= 1.
-
-The programs for A336151, there is no canonical definition to state claims against.
--/
-
-/-! ## A336151.P17747818194004014706
-
-`A331297(A007947(n+1)%A218655(n))`
--/
-
-namespace A336151.P17747818194004014706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A331297 (Int.tmod (A007947 (n + 1)) (A218655 n)).toNat
-
-end
-
-end A336151.P17747818194004014706
-
-/-! ## A336151.P12640069924159590724
-
-`A331297(A007947(n+1))%A344862(n+1)`
--/
-
-namespace A336151.P12640069924159590724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331297 (A007947 (n + 1)).toNat) (A344862 (n + 1))
-
-end
-
-end A336151.P12640069924159590724
 
 /-!
 # A336152: Lexicographically earliest infinite sequence such that a(i) = a(j) => A001221(i) = A001221(j) and A007814(1+i) = A007814(1+j), for all i, j >= 1.

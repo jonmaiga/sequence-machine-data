@@ -32,6 +32,7 @@ import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1436,55 +1437,30 @@ def P12693191943485196022.Spec : Prop :=
 
 end A034008
 
-/-! ## A034008.P7499785009211630984
+/-! ## A034008.P14888045528036805813
 
-`1-floor(1-a(n-1)-a(n-1))` with `a(0)=1, a(1)=0, a(2)=1`
-
-`floor` is left out, it is the identity on integers.
+`2-(2-a(n-1)-a(n-1))` with `a(0)=1, a(1)=0, a(2)=1`
 -/
 
-namespace A034008.P7499785009211630984
+namespace A034008.P14888045528036805813
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1] fun n a =>
-  1 - (1 - a (n - 1) - a (n - 1))
+  2 - (2 - a (n - 1) - a (n - 1))
 
 end
 
-end A034008.P7499785009211630984
+end A034008.P14888045528036805813
 
 namespace A034008
 
-/-- `1-floor(1-a(n-1)-a(n-1))` -/
-def P7499785009211630984.Spec : Prop :=
-  ∀ n, P7499785009211630984.a n = A034008 n
+/-- `2-(2-a(n-1)-a(n-1))` -/
+def P14888045528036805813.Spec : Prop :=
+  ∀ n, P14888045528036805813.a n = A034008 n
 
 /-- Found by the tactic `generating_function`. -/
-theorem P7499785009211630984.correct : P7499785009211630984.Spec := by
-  sequence_tactic Tactics.generating_function [A034008] [A034008.P7499785009211630984.a, A034008.P3865077651518371232.a] [] {numerator := [1, -2, 1], denominator := [1, -2], expansion := "canonical", seeds := 3, shifts := [1], features := []}
-
-end A034008
-
-/-! ## A034008.P13181083220339217249
-
-`2-(2%n-a(n-1)-a(n-1))` with `a(0)=1, a(1)=0, a(2)=1`
--/
-
-namespace A034008.P13181083220339217249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1] fun n a =>
-  2 - (((2 % n : ℕ) : ℤ) - a (n - 1) - a (n - 1))
-
-end
-
-end A034008.P13181083220339217249
-
-namespace A034008
-
-/-- `2-(2%n-a(n-1)-a(n-1))` -/
-def P13181083220339217249.Spec : Prop :=
-  ∀ n, P13181083220339217249.a n = A034008 n
+theorem P14888045528036805813.correct : P14888045528036805813.Spec := by
+  sequence_tactic Tactics.generating_function [A034008] [A034008.P14888045528036805813.a, A034008.P3865077651518371232.a] [] {numerator := [1, -2, 1], denominator := [1, -2], expansion := "canonical", seeds := 3, shifts := [1], features := []}
 
 end A034008
 
@@ -12372,21 +12348,6 @@ end
 
 end A034066.P10389835060415339319
 
-/-! ## A034066.P5686233775914614755
-
-`A034076(A004086(n))%A224063(n+1)`
--/
-
-namespace A034066.P5686233775914614755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034076 (A004086 n).toNat) (A224063 (n + 1))
-
-end
-
-end A034066.P5686233775914614755
-
 /-! ## A034066.P9178221722563081970
 
 `A034076(A002998(n))`
@@ -12450,54 +12411,6 @@ end A034069.P17151478142916352084
 The programs for A034076, there is no canonical definition to state claims against.
 -/
 
-/-! ## A034076.P8560482815502224833
-
-`A034066(A008592(n))%A034085(n+5)`
--/
-
-namespace A034076.P8560482815502224833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034066 (A008592 n).toNat) (A034085 (n + 5))
-
-end
-
-end A034076.P8560482815502224833
-
-/-! ## A034076.P11936447886404641841
-
-`A034066(10*n)%record[A034086(n+2)]`
--/
-
-namespace A034076.P11936447886404641841
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034086 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034066 (10 * n)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A034076.P11936447886404641841
-
-/-! ## A034076.P3763729683016712473
-
-`A034066(A008592(n))%A339535(n+1)`
--/
-
-namespace A034076.P3763729683016712473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034066 (A008592 n).toNat) (A339535 (n + 1))
-
-end
-
-end A034076.P3763729683016712473
-
 /-! ## A034076.P12282311066552493008
 
 `A007913(A017438(n))*A034066(A008592(n))`
@@ -12512,21 +12425,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034076.P12282311066552493008
-
-/-! ## A034076.P531817504585209560
-
-`A034066(A008592(n))%A052353(A060829(n))`
--/
-
-namespace A034076.P531817504585209560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034066 (A008592 n).toNat) (A052353 (A060829 n).toNat)
-
-end
-
-end A034076.P531817504585209560
 
 /-!
 # A034081: Decimal part of n-th root of a(n) starts with digit 4.
@@ -13818,7 +13716,7 @@ end A034097
 /-!
 # A034098: Fractional part of square root of a(n) starts with digit 2.
 
-The programs for A034098, the canonical program `A034098.P3877898319086273828` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034098 has offset 1).
+The programs for A034098, the canonical program `A034098.P3877898319086273828` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034098 has offset 1).
 
 The definition of A034098 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1010 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13827,7 +13725,7 @@ The definition of A034098 is `conjectured`: the Lean definition is a formula tha
 
 `A000037(A034103(1+n))`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B002.C000`.
 -/
 
 namespace A034098

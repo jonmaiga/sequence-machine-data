@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3367,21 +3366,6 @@ end
 
 end A282133.P11654321232595681221
 
-/-! ## A282133.P8185270924560086877
-
-`A286270(n+1)+A286270(n%(n+1)+1)`
--/
-
-namespace A282133.P8185270924560086877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286270 (n + 1) + A286270 (n % (n + 1) + 1)
-
-end
-
-end A282133.P8185270924560086877
-
 /-! ## A282133.P5770491878260034564
 
 `A286270(A000027(n+1))+A286270(n+1)`
@@ -5901,21 +5885,6 @@ end
 
 end A282166.P17564111627396949744
 
-/-! ## A282166.P12507292799135723850
-
-`A263977(A011371(2*n+3)%A380130(n+5))`
--/
-
-namespace A282166.P12507292799135723850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263977 (Int.tmod (A011371 (2 * n + 3)) (A380130 (n + 5))).toNat
-
-end
-
-end A282166.P12507292799135723850
-
 /-! ## A282166.P16302774464024532880
 
 `A358700(A081204(n))`
@@ -7627,21 +7596,6 @@ end A282197.P17949355090713838520
 
 The programs for A282198, there is no canonical definition to state claims against.
 -/
-
-/-! ## A282198.P8154840697279701702
-
-`A280295(n+1)%A284119(A058959(n+1)+1)+n`
--/
-
-namespace A282198.P8154840697279701702
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A280295 (n + 1)) (A284119 (A058959 (n + 1) + 1).toNat) + (n : ℤ)
-
-end
-
-end A282198.P8154840697279701702
 
 /-! ## A282198.P7054591977275022376
 

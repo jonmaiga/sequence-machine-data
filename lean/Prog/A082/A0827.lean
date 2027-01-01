@@ -22,6 +22,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -1938,26 +1939,26 @@ def P2586254452485110752.Spec : Prop :=
 
 end A082727
 
-/-! ## A082727.P8483574150447522550
+/-! ## A082727.P2936746944138907285
 
-`gcd(a(n-1)-(n-a(n-1)), (2%n)%2)` with `a(0)=1`
+`gcd(a(n-1)-(n-a(n-1)), 2%2)` with `a(0)=1`
 -/
 
-namespace A082727.P8483574150447522550
+namespace A082727.P2936746944138907285
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Int.gcd ((a (n - 1) : ℤ) - ((n : ℤ) - (a (n - 1) : ℤ))) ((2 % n % 2 : ℕ) : ℤ)
+  Int.gcd ((a (n - 1) : ℤ) - ((n : ℤ) - (a (n - 1) : ℤ))) ((2 % 2 : ℕ) : ℤ)
 
 end
 
-end A082727.P8483574150447522550
+end A082727.P2936746944138907285
 
 namespace A082727
 
-/-- `gcd(a(n-1)-(n-a(n-1)), (2%n)%2)` -/
-def P8483574150447522550.Spec : Prop :=
-  ∀ n, (P8483574150447522550.a n : ℤ) = A082727 n
+/-- `gcd(a(n-1)-(n-a(n-1)), 2%2)` -/
+def P2936746944138907285.Spec : Prop :=
+  ∀ n, (P2936746944138907285.a n : ℤ) = A082727 n
 
 end A082727
 
@@ -7326,27 +7327,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082769.P13483436433966961546
-
-/-!
-# A082770: a(n) = smallest palindromic prime that begins with A082768(n) and contains more than twice the number of digits in A082768(n), or 0 if no such number exists.
-
-The programs for A082770, there is no canonical definition to state claims against.
--/
-
-/-! ## A082770.P1764758094155601617
-
-`A229107(A057716(2*n+3)%A099969(3*n+4))`
--/
-
-namespace A082770.P1764758094155601617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229107 (Int.tmod (A057716 (2 * n + 3)) (A099969 (3 * n + 4))).toNat
-
-end
-
-end A082770.P1764758094155601617
 
 /-!
 # A082771: Triangular array, read by rows: T(n,k) = Sum_{d|n} d^k, 0 <= k < n.

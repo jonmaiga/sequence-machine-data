@@ -2652,57 +2652,6 @@ end A338335.P7593254975804635986
 The programs for A338336, there is no canonical definition to state claims against.
 -/
 
-/-! ## A338336.P1176450829211598181
-
-`A285007(n+1)+A002264(A028242(n))%A164903(2*n+3)`
--/
-
-namespace A338336.P1176450829211598181
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285007 (n + 1) + Int.tmod (A002264 (A028242 n).toNat) (A164903 (2 * n + 3))
-
-end
-
-end A338336.P1176450829211598181
-
-/-! ## A338336.P15506302276476567244
-
-`Δ[round((2-n)²/12)%A261117(n)]`
--/
-
-namespace A338336.P15506302276476567244
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((2 - (n : ℤ)) ^ 2 : ℚ) / 12)) (A261117 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A338336.P15506302276476567244
-
-/-! ## A338336.P3038590704228762026
-
-`Δ[round((n-2)²/12)%A057708(n+4)]`
--/
-
-namespace A338336.P3038590704228762026
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((((n : ℤ) - 2) ^ 2 : ℚ) / 12)) (A057708 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A338336.P3038590704228762026
-
 /-! ## A338336.P14964857153310876442
 
 `A062241(n)%A320536(n+1)`

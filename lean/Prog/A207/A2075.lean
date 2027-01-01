@@ -21,6 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -797,42 +798,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207513.P17856373758795185899
-
-/-!
-# A207514: T(n,k)=Number of nXk 0..1 arrays avoiding 0 0 0 and 0 1 1 horizontally and 0 0 1 and 1 1 1 vertically.
-
-The programs for A207514, there is no canonical definition to state claims against.
--/
-
-/-! ## A207514.P596615348987671873
-
-`A207682(A038722(n+1)%A075953(n))`
--/
-
-namespace A207514.P596615348987671873
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A207682 (Int.tmod (A038722 (n + 1)) (A075953 n)).toNat
-
-end
-
-end A207514.P596615348987671873
-
-/-! ## A207514.P153307061885022227
-
-`A207682(A038722(n+1))%A057973(n+3)`
--/
-
-namespace A207514.P153307061885022227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A207682 (A038722 (n + 1)).toNat) (A057973 (n + 3))
-
-end
-
-end A207514.P153307061885022227
 
 /-!
 # A207515: Number of n X n 0..1 arrays avoiding 0 0 1 and 0 1 0 horizontally and 0 1 0 and 1 0 1 vertically.
@@ -3166,21 +3131,6 @@ end
 
 end A207564.P18049278666168039641
 
-/-! ## A207564.P8840611483579034863
-
-`A207419(n+1)%A014603(n+1)`
--/
-
-namespace A207564.P8840611483579034863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A207419 (n + 1)) (A014603 (n + 1))
-
-end
-
-end A207564.P8840611483579034863
-
 /-! ## A207564.P9459485722841886198
 
 `A207419(n+1)+A000007(A003229(n))`
@@ -5059,29 +5009,6 @@ namespace A207597
 /-- `and(-5, (5*((n+1)²+n))²)` -/
 def P10528908489268300216.Spec : Prop :=
   ∀ n, P10528908489268300216.a n = A207597 (n + 1)
-
-end A207597
-
-/-! ## A207597.P13120508160948217169
-
-`25*(n%(n+1)+(n+1)²)²`
--/
-
-namespace A207597.P13120508160948217169
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  25 * (n % (n + 1) + (n + 1) ^ 2) ^ 2
-
-end
-
-end A207597.P13120508160948217169
-
-namespace A207597
-
-/-- `25*(n%(n+1)+(n+1)²)²` -/
-def P13120508160948217169.Spec : Prop :=
-  ∀ n, (P13120508160948217169.a n : ℤ) = A207597 (n + 1)
 
 end A207597
 

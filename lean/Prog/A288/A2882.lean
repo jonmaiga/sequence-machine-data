@@ -8911,27 +8911,6 @@ end
 end A288261.P12715889168918224363
 
 /-!
-# A288265: Triangle read by rows: T(n,k) is the number of labeled connected planar graphs on n vertices and k edges.
-
-The programs for A288265, there is no canonical definition to state claims against.
--/
-
-/-! ## A288265.P13008162355623061411
-
-`A123527(A324109(n+1))%A166945(2*n+3)`
--/
-
-namespace A288265.P13008162355623061411
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A123527 (A324109 (n + 1)).toNat) (A166945 (2 * n + 3))
-
-end
-
-end A288265.P13008162355623061411
-
-/-!
 # A288268: Expansion of e.g.f.: exp(Sum_{k>=1} (k-1)*x^k/k).
 
 The programs for A288268, the canonical program `A288268.P12964980729197749223` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288268 has offset 0).

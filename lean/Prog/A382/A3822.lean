@@ -78,7 +78,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -89,6 +88,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1467,21 +1467,6 @@ end
 
 end A382239.P8018298444150127621
 
-/-! ## A382239.P5174744899114514569
-
-`A382237(n+1)%A034820(n)`
--/
-
-namespace A382239.P5174744899114514569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382237 (n + 1)) (A034820 n)
-
-end
-
-end A382239.P5174744899114514569
-
 /-!
 # A382240: a(n) = Sum_{k=0..n} 3^((n+k-1)*(n-k)/2) * n! / (n-k)!.
 
@@ -1977,6 +1962,10 @@ namespace A382251
 /-- `(or(1, 6*n)+n)*(n+1)*(n+1)` -/
 def P12208319363202001025.Spec : Prop :=
   ∀ n, (P12208319363202001025.a n : ℤ) = A382251 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12208319363202001025.correct : P12208319363202001025.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A382251] [A382251.P12208319363202001025.a, A382251.P12350763960256523374.a] []
 
 end A382251
 
@@ -2499,27 +2488,6 @@ def P7417750567469103271.Spec : Prop :=
   ∀ n, P7417750567469103271.a n = A382255 n
 
 end A382255
-
-/-!
-# A382256: Smallest binary number whose run lengths of bits correspond to a partition with Heinz number n.
-
-The programs for A382256, there is no canonical definition to state claims against.
--/
-
-/-! ## A382256.P1181997309613510203
-
-`A341916((A233249(n+1)+1)%A080854(n+1)-1)`
--/
-
-namespace A382256.P1181997309613510203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341916 (Int.tmod (A233249 (n + 1) + 1) (A080854 (n + 1)) - 1).toNat
-
-end
-
-end A382256.P1181997309613510203
 
 /-!
 # A382257: a(n) is the numerator of tanh(Sum_{k=1..n-1} artanh(k/n)), where artanh is the inverse hyperbolic tangent function.
@@ -3279,21 +3247,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382278.P15181494571738031953
-
-/-! ## A382278.P16425948398493458018
-
-`A048673(A240755(n+1)%A134846(n+1))`
--/
-
-namespace A382278.P16425948398493458018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048673 (Int.tmod (A240755 (n + 1)) (A134846 (n + 1))).toNat
-
-end
-
-end A382278.P16425948398493458018
 
 /-! ## A382278.P3038612711147572709
 

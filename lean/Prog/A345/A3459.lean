@@ -6816,29 +6816,6 @@ def P13812385097625473852.Spec : Prop :=
 
 end A345937
 
-/-! ## A345937.P10251431589938213653
-
-`gcd(1-A323410(n+1), n%(n+1))`
--/
-
-namespace A345937.P10251431589938213653
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (1 - A323410 (n + 1)) ((n % (n + 1) : ℕ) : ℤ)
-
-end
-
-end A345937.P10251431589938213653
-
-namespace A345937
-
-/-- `gcd(1-A323410(n+1), n%(n+1))` -/
-def P10251431589938213653.Spec : Prop :=
-  ∀ n, (P10251431589938213653.a n : ℤ) = A345937 (n + 1)
-
-end A345937
-
 /-! ## A345937.P17406330344799757150
 
 `(1-A323410(n+1)+n)/A345938(n+1)`
@@ -7481,29 +7458,6 @@ namespace A345939
 /-- `∑[n]/gcd(∑[n], A333576(n+1))` -/
 def P13347541857732719110.Spec : Prop :=
   ∀ n, P13347541857732719110.a n = (A345939 (n + 1) : ℚ)
-
-end A345939
-
-/-! ## A345939.P6687696761139101562
-
-`n/gcd(1-A323410(n+1), n%(n+1))`
--/
-
-namespace A345939.P6687696761139101562
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) / (Int.gcd (1 - A323410 (n + 1)) ((n % (n + 1) : ℕ) : ℤ) : ℚ)
-
-end
-
-end A345939.P6687696761139101562
-
-namespace A345939
-
-/-- `n/gcd(1-A323410(n+1), n%(n+1))` -/
-def P6687696761139101562.Spec : Prop :=
-  ∀ n, P6687696761139101562.a n = (A345939 (n + 1) : ℚ)
 
 end A345939
 
@@ -13001,42 +12955,6 @@ end
 end A345965.P6859651111287306548
 
 /-!
-# A345966: The succession of nonprime and prime terms is kept when you consider the sequence formed by the successive sums a(n) + a(n+1). This is the lexicographically earliest sequence of distinct positive terms with this property.
-
-The programs for A345966, there is no canonical definition to state claims against.
--/
-
-/-! ## A345966.P17921005926078420496
-
-`A072794(A084493(n+1)%A050682(n+1))`
--/
-
-namespace A345966.P17921005926078420496
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072794 (Int.tmod (A084493 (n + 1)) (A050682 (n + 1))).toNat
-
-end
-
-end A345966.P17921005926078420496
-
-/-! ## A345966.P16914914268948180220
-
-`A072794(A084493(n+1))%A005496(3*n+4)`
--/
-
-namespace A345966.P16914914268948180220
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A072794 (A084493 (n + 1)).toNat) (A005496 (3 * n + 4))
-
-end
-
-end A345966.P16914914268948180220
-
-/-!
 # A345967: Lexicographically first sequence of distinct positive integers such that the alternating partial sums p(n) = Sum_{k=1..n} -(-1)^k a(k), n >= 1, are distinct positive integers.
 
 The programs for A345967, there is no canonical definition to state claims against.
@@ -14540,21 +14458,6 @@ end A345984.P7650356489712343075
 
 The programs for A345985, there is no canonical definition to state claims against.
 -/
-
-/-! ## A345985.P11201293846999651639
-
-`A055642(A335301(n+1)%A112841(n))`
--/
-
-namespace A345985.P11201293846999651639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055642 (Int.tmod (A335301 (n + 1)) (A112841 n)).toNat
-
-end
-
-end A345985.P11201293846999651639
 
 /-! ## A345985.P3467347124260738413
 

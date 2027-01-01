@@ -38,7 +38,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -102,6 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2614,7 +2615,7 @@ end A284620
 /-!
 # A284621: Positions of 0 in A284620.
 
-The programs for A284621, the canonical program `A284621.P14588018230324982726` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284621 has offset 1).
+The programs for A284621, the canonical program `A284621.P14588018230324982726` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284621 has offset 1).
 
 The definition of A284621 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2819,7 +2820,7 @@ end A284621
 
 `abs(1-2*A004957(n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284621
@@ -5156,49 +5157,26 @@ def P6249642181398378881.Spec : Prop :=
 
 end A284630
 
-/-! ## A284630.P15144244099091582761
+/-! ## A284630.P5395216597740703018
 
-`n-(n-a(n-2)-n²)%n` with `a(0)=1, a(1)=2`
+`n-(1-a(n-2)-1)%n` with `a(0)=1, a(1)=2`
 -/
 
-namespace A284630.P15144244099091582761
+namespace A284630.P5395216597740703018
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  (n : ℤ) - Int.tmod ((n : ℤ) - a (n - 2) - (n ^ 2 : ℤ)) (n : ℤ)
+  (n : ℤ) - Int.tmod (1 - a (n - 2) - 1) (n : ℤ)
 
 end
 
-end A284630.P15144244099091582761
+end A284630.P5395216597740703018
 
 namespace A284630
 
-/-- `n-(n-a(n-2)-n²)%n` -/
-def P15144244099091582761.Spec : Prop :=
-  ∀ n, P15144244099091582761.a n = A284630 (n + 1)
-
-end A284630
-
-/-! ## A284630.P13994202158452085663
-
-`n-((1-a(n-2))%n-1)%n` with `a(0)=1, a(1)=2`
--/
-
-namespace A284630.P13994202158452085663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  (n : ℤ) - Int.tmod (Int.tmod (1 - a (n - 2)) (n : ℤ) - 1) (n : ℤ)
-
-end
-
-end A284630.P13994202158452085663
-
-namespace A284630
-
-/-- `n-((1-a(n-2))%n-1)%n` -/
-def P13994202158452085663.Spec : Prop :=
-  ∀ n, P13994202158452085663.a n = A284630 (n + 1)
+/-- `n-(1-a(n-2)-1)%n` -/
+def P5395216597740703018.Spec : Prop :=
+  ∀ n, P5395216597740703018.a n = A284630 (n + 1)
 
 end A284630
 
@@ -10550,7 +10528,7 @@ end A284673.P13912996385934007474
 /-!
 # A284674: 0-limiting word of the morphism 0->1, 1-> 0111.
 
-The programs for A284674, the canonical program `A284674.P628854564557840126` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284674 has offset 1).
+The programs for A284674, the canonical program `A284674.P628854564557840126` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284674 has offset 1).
 
 The definition of A284674 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10559,7 +10537,7 @@ The definition of A284674 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[fp[A284676(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284674
@@ -10777,7 +10755,7 @@ end A284674
 /-!
 # A284675: Positions of 0 in A284674; complement of A284676.
 
-The programs for A284675, the canonical program `A284675.P1976696385077952614` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284675 has offset 1).
+The programs for A284675, the canonical program `A284675.P1976696385077952614` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284675 has offset 1).
 
 The definition of A284675 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10809,7 +10787,7 @@ end A284675
 
 `n+A080600(n)+1`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284675
@@ -11999,7 +11977,7 @@ end A284677
 /-!
 # A284678: Positions of 0 in A284677; complement of A284679.
 
-The programs for A284678, the canonical program `A284678.P13700835878893103956` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284678 has offset 1).
+The programs for A284678, the canonical program `A284678.P13700835878893103956` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284678 has offset 1).
 
 The definition of A284678 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12031,7 +12009,7 @@ end A284678
 
 `A284676(n+1)+3*n`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284678
@@ -12771,7 +12749,7 @@ end A284679
 /-!
 # A284680: Fixed point of the morphism 0->1, 1->1000.
 
-The programs for A284680, the canonical program `A284680.P7224159931066384792` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284680 has offset 1).
+The programs for A284680, the canonical program `A284680.P7224159931066384792` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284680 has offset 1).
 
 The definition of A284680 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12809,7 +12787,7 @@ end A284680
 
 `char[fp[A078474(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284680

@@ -99,7 +99,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -3284,21 +3283,6 @@ end
 
 end A247431.P13239511901392226148
 
-/-! ## A247431.P13765263473357119511
-
-`round((1-n)/ϕ)%45+n+n`
--/
-
-namespace A247431.P13765263473357119511
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((1 - (n : ℤ) : ℝ) / Real.goldenRatio)) 45 + (n : ℤ) + (n : ℤ)
-
-end
-
-end A247431.P13765263473357119511
-
 /-! ## A247431.P9491869298663353889
 
 `comp[∑[runs[round(n/(ϕ+1))]+1]]+1`
@@ -3323,21 +3307,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A247431.P9491869298663353889
-
-/-! ## A247431.P7175240697317253587
-
-`abs(round((n-1)/ϕ)%45-n-n)`
--/
-
-namespace A247431.P7175240697317253587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (SequenceMachineLib.roundAway (((n : ℤ) - 1 : ℝ) / Real.goldenRatio)) 45 - (n : ℤ) - (n : ℤ)|
-
-end
-
-end A247431.P7175240697317253587
 
 /-! ## A247431.P10353326503342592974
 
@@ -7466,21 +7435,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247493.P11626397259928697790
-
-/-! ## A247493.P7266906515070335662
-
-`A057354(A127673(n)%A197549(n+1))`
--/
-
-namespace A247493.P7266906515070335662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057354 (Int.tmod (A127673 n) (A197549 (n + 1))).toNat
-
-end
-
-end A247493.P7266906515070335662
 
 /-!
 # A247494: Number of crossing partitions of {1,2,...,n} that contain singletons.

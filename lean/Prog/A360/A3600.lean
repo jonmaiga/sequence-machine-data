@@ -1121,21 +1121,6 @@ end A360011.P16415881246524842094
 The programs for A360012, there is no canonical definition to state claims against.
 -/
 
-/-! ## A360012.P7145412192021662927
-
-`A000005(A322020(n+1)%A267497(n+1))-1`
--/
-
-namespace A360012.P7145412192021662927
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (Int.tmod (A322020 (n + 1)) (A267497 (n + 1))).toNat - 1
-
-end
-
-end A360012.P7145412192021662927
-
 /-! ## A360012.P2753747446801439351
 
 `A229942(A294897(n+1))`

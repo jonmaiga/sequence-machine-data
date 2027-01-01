@@ -24,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -5264,35 +5265,6 @@ def P5842967224994814511.Spec : Prop :=
 
 end A221944
 
-/-! ## A221944.P4947378442582295757
-
-`floor(sqrt(Δ[3^n]))%Δ[3^n]`
--/
-
-namespace A221944.P4947378442582295757
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.sqrt ((f1 (n + 1) : ℤ) - (f1 n : ℤ))) ((f2 (n + 1) : ℤ) - (f2 n : ℤ))
-
-end
-
-end A221944.P4947378442582295757
-
-namespace A221944
-
-/-- `floor(sqrt(Δ[3^n]))%Δ[3^n]` -/
-def P4947378442582295757.Spec : Prop :=
-  ∀ n, P4947378442582295757.a n = A221944 n
-
-end A221944
-
 /-! ## A221944.P16712845505179052639
 
 `ceil(sqrt(and(2*3^n, -2)))-1`
@@ -5313,29 +5285,6 @@ namespace A221944
 /-- `ceil(sqrt(and(2*3^n, -2)))-1` -/
 def P16712845505179052639.Spec : Prop :=
   ∀ n, P16712845505179052639.a n = A221944 n
-
-end A221944
-
-/-! ## A221944.P8309381794060868674
-
-`ceil(sqrt(2*3^(n%(n+1))))-1`
--/
-
-namespace A221944.P8309381794060868674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sqrt (2 * 3 ^ (n % (n + 1)) : ℝ)⌉ - 1
-
-end
-
-end A221944.P8309381794060868674
-
-namespace A221944
-
-/-- `ceil(sqrt(2*3^(n%(n+1))))-1` -/
-def P8309381794060868674.Spec : Prop :=
-  ∀ n, P8309381794060868674.a n = A221944 n
 
 end A221944
 

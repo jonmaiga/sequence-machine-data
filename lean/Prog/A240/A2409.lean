@@ -86,6 +86,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -95,7 +96,9 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -2751,6 +2754,10 @@ namespace A240930
 /-- `xor(-((n*n²)²*(n-1)+1), -1)` -/
 def P12537219322902023195.Spec : Prop :=
   ∀ n, P12537219322902023195.a n = A240930 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12537219322902023195.correct : P12537219322902023195.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A240930] [A240930.P12537219322902023195.a, A240930.P4459008851257504207.a] []
 
 end A240930
 
@@ -7056,29 +7063,6 @@ def P15434385055763482571.Spec : Prop :=
 theorem P15434385055763482571.correct : P15434385055763482571.Spec := by
   intro n
   simp only [A240977]
-
-end A240977
-
-/-! ## A240977.P8401094588429367429
-
-`floor(n*root(π, 3))%(n+1)²`
--/
-
-namespace A240977.P8401094588429367429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) * Real.pi ^ (1 / (3 : ℝ))⌋ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A240977.P8401094588429367429
-
-namespace A240977
-
-/-- `floor(n*root(π, 3))%(n+1)²` -/
-def P8401094588429367429.Spec : Prop :=
-  ∀ n, P8401094588429367429.a n = A240977 n
 
 end A240977
 

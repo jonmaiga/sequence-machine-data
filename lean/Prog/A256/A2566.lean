@@ -31,6 +31,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
@@ -9423,29 +9424,6 @@ def P9264033637650450595.Spec : Prop :=
 
 end A256688
 
-/-! ## A256688.P12847628809689071575
-
-`A004117(A005361(n+1)%A141214(n))`
--/
-
-namespace A256688.P12847628809689071575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004117 (Int.tmod (A005361 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A256688.P12847628809689071575
-
-namespace A256688
-
-/-- `A004117(A005361(n+1)%A141214(n))` -/
-def P12847628809689071575.Spec : Prop :=
-  ∀ n, P12847628809689071575.a n = A256688 (n + 1)
-
-end A256688
-
 /-!
 # A256689: From third root of Riemann zeta function: form Dirichlet series Sum b(n)/n^x whose cube is zeta function; sequence gives denominator of b(n).
 
@@ -9635,29 +9613,6 @@ def P7189043007694418398.Spec : Prop :=
 theorem P7189043007694418398.correct : P7189043007694418398.Spec := by
   intro n
   simp only [A256690, Nat.add_sub_cancel]
-
-end A256690
-
-/-! ## A256690.P8593586908412234879
-
-`A004130(A005361(n+1)%A141214(n))`
--/
-
-namespace A256690.P8593586908412234879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004130 (Int.tmod (A005361 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A256690.P8593586908412234879
-
-namespace A256690
-
-/-- `A004130(A005361(n+1)%A141214(n))` -/
-def P8593586908412234879.Spec : Prop :=
-  ∀ n, P8593586908412234879.a n = A256690 (n + 1)
 
 end A256690
 

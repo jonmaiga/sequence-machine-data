@@ -108,7 +108,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2138,24 +2137,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320018.P11240931935685110293
-
-/-! ## A320018.P7255763335337557451
-
-`A327162(∏{p}[n+1, #]%A319902(n+1))`
--/
-
-namespace A320018.P7255763335337557451
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327162 (Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) (A319902 (n + 1))).toNat
-
-end
-
-end A320018.P7255763335337557451
 
 /-!
 # A320019: Coefficients of polynomials related to the number of divisors, triangle read by rows, T(n,k) for 0 <= k <= n.
@@ -7238,21 +7219,6 @@ end A320066.P7612589597733476213
 
 The programs for A320067, there is no canonical definition to state claims against.
 -/
-
-/-! ## A320067.P15163608419382814697
-
-`A320248(n)%A075932(n)`
--/
-
-namespace A320067.P15163608419382814697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A320248 n) (A075932 n)
-
-end
-
-end A320067.P15163608419382814697
 
 /-! ## A320067.P10677548963393592309
 

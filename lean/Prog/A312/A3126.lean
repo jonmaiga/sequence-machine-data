@@ -101,7 +101,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
@@ -3749,24 +3748,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A312642.P11050265246117365615
-
-/-! ## A312642.P5700995494993959922
-
-`∑[A287655(A001615(n+1)%A398971(2*n+3))]`
--/
-
-namespace A312642.P5700995494993959922
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287655 (Int.tmod (A001615 (n + 1)) (A398971 (2 * n + 3))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A312642.P5700995494993959922
 
 /-!
 # A312643: Coordination sequence Gal.6.238.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -7484,21 +7465,6 @@ end
 
 end A312676.P6473926334812647799
 
-/-! ## A312676.P4382353167552926482
-
-`A312677(n)%A267563(n+3)²`
--/
-
-namespace A312676.P4382353167552926482
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A312677 n) (A267563 (n + 3) ^ 2)
-
-end
-
-end A312676.P4382353167552926482
-
 /-!
 # A312677: Coordination sequence Gal.5.188.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
@@ -10516,21 +10482,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312694.P3987936509936560796
-
-/-! ## A312694.P7966349604862351519
-
-`A312695(n)%A117612(n)`
--/
-
-namespace A312694.P7966349604862351519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A312695 n) (A117612 n)
-
-end
-
-end A312694.P7966349604862351519
 
 /-! ## A312694.P13006791842516093986
 

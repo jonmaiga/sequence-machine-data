@@ -3775,36 +3775,6 @@ end
 
 end A119321.P12830823067498786888
 
-/-! ## A119321.P11865357972114987525
-
-`A196394(n+1)-A196393(n+1)%A001844(A304489(n+1))`
--/
-
-namespace A119321.P11865357972114987525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196394 (n + 1) - Int.tmod (A196393 (n + 1)) (A001844 (A304489 (n + 1)).toNat)
-
-end
-
-end A119321.P11865357972114987525
-
-/-! ## A119321.P17934949989008001421
-
-`A196394(n+1)-A196393(n+1)%A196372(2*n+3)`
--/
-
-namespace A119321.P17934949989008001421
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196394 (n + 1) - Int.tmod (A196393 (n + 1)) (A196372 (2 * n + 3))
-
-end
-
-end A119321.P17934949989008001421
-
 /-!
 # A119322: Inradius of primitive Pythagorean triangles sorted on hypotenuse (A020882), then on inradius.
 
@@ -4581,21 +4551,6 @@ end
 
 end A119329.P14225548753757636869
 
-/-! ## A119329.P8884633177465698262
-
-`(A098593(n)+A007318(n))%(A269303(n+3)+n+1)-1`
--/
-
-namespace A119329.P8884633177465698262
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A098593 n + A007318 n) (A269303 (n + 3) + (n + 1 : ℤ)) - 1
-
-end
-
-end A119329.P8884633177465698262
-
 /-! ## A119329.P9889784038814577628
 
 `A272269(A119326(n))+A119326(n)`
@@ -4625,21 +4580,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A119329.P5948203981671644156
-
-/-! ## A119329.P9339084873534555240
-
-`A004273(A119326(n)%A347850(2*n+5))`
--/
-
-namespace A119329.P9339084873534555240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004273 (Int.tmod (A119326 n) (A347850 (2 * n + 5))).toNat
-
-end
-
-end A119329.P9339084873534555240
 
 /-!
 # A119330: Expansion of (1-x)^2/((1-x)^4-2x^4).
@@ -7314,24 +7254,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A119350.P4805340920751163686
-
-/-! ## A119350.P17490928833378952217
-
-`Δ[A118374(-xor(n, -1))%A017497(n)]`
--/
-
-namespace A119350.P17490928833378952217
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118374 (-Int.xor (n : ℤ) (-1)).toNat) (A017497 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A119350.P17490928833378952217
 
 /-!
 # A119351: Indices k of prime palindromic numbers formed by taking k digits in the decimal expansion of Pi and reflecting about the last digit.

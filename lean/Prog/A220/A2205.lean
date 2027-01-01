@@ -63,7 +63,6 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C002
-import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -157,21 +156,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A220500.P7221328909300964864
-
-/-! ## A220500.P7337794330763028892
-
-`a(n-1)+A220501(n)%A083597(n)` with `a(0)=0, a(1)=1`
--/
-
-namespace A220500.P7337794330763028892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 1) + Int.tmod (A220501 n) (A083597 n)
-
-end
-
-end A220500.P7337794330763028892
 
 /-!
 # A220501: Number of toothpicks or D-toothpicks added at n-th stage in the structure of A220500.
@@ -2541,21 +2525,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A220522.P11227319447298344578
-
-/-! ## A220522.P14571698304228698885
-
-`A220523(n)%A035336(n+1)+a(n-1)` with `a(0)=0`
--/
-
-namespace A220522.P14571698304228698885
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A220523 n) (A035336 (n + 1)) + a (n - 1)
-
-end
-
-end A220522.P14571698304228698885
 
 /-! ## A220522.P11408104573230775532
 
@@ -5800,24 +5769,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220570.P7810850315117459301
-
-/-! ## A220570.P4009505538945879464
-
-`record[(n+1)/A290527(A220136(n+1)%(n+1))]`
--/
-
-namespace A220570.P4009505538945879464
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (A290527 (Int.tmod (A220136 (n + 1)) (n + 1 : ℤ)).toNat : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A220570.P4009505538945879464
 
 /-! ## A220570.P17430343791013882882
 

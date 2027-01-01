@@ -37,6 +37,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
@@ -75,7 +76,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5616,6 +5616,10 @@ namespace A254884
 /-- `2*A049601(n)-A000045(n)` -/
 def P11407186394386843655.Spec : Prop :=
   ∀ n, P11407186394386843655.a n = A254884 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11407186394386843655.correct : P11407186394386843655.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A254884] [A254884.P11407186394386843655.a, A254884.P9789992173439780441.a] [A000045, A000045.P1633355882836688186.a, A049601, A049601.P4055395622596288355.a]
 
 end A254884
 

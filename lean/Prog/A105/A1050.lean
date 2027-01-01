@@ -115,6 +115,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1579,21 +1580,6 @@ end
 
 end A105027.P9385085043457859584
 
-/-! ## A105027.P14690304282735064200
-
-`A214417(A214417(A214417(n)%A078862(n+1)))`
--/
-
-namespace A105027.P14690304282735064200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214417 (A214417 (Int.tmod (A214417 n) (A078862 (n + 1))).toNat).toNat
-
-end
-
-end A105027.P14690304282735064200
-
 /-! ## A105027.P9192717783230358276
 
 `A028897(A105028(n))`
@@ -1644,21 +1630,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105028.P15670497345828599603
-
-/-! ## A105028.P17690075937350542353
-
-`A105026(A214416(A105027(n)%A000079(n)))`
--/
-
-namespace A105028.P17690075937350542353
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105026 (A214416 (Int.tmod (A105027 n) (A000079 n)).toNat).toNat
-
-end
-
-end A105028.P17690075937350542353
 
 /-!
 # A105030: Binary equivalents of A105029.
@@ -8121,6 +8092,10 @@ namespace A105077
 def P4508849379297732197.Spec : Prop :=
   ∀ n, P4508849379297732197.a n = A105077 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4508849379297732197.correct : P4508849379297732197.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A105077] [A105077.P4508849379297732197.f1, A105077.P4508849379297732197.a, A105077.P10000187030813426907.a] []
+
 end A105077
 
 /-! ## A105077.P12839119493155888876
@@ -9422,7 +9397,7 @@ end A105082
 /-!
 # A105083: Trajectory of 1 under the morphism 1 -> 12, 2 -> 3, 3 -> 1.
 
-The programs for A105083, the canonical program `A105083.P6544863876120215470` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105083 has offset 0).
+The programs for A105083, the canonical program `A105083.P6544863876120215470` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105083 has offset 0).
 
 The definition of A105083 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A202340, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -9431,7 +9406,7 @@ The definition of A105083 is `conditional`: the Lean definition is an OEIS formu
 
 `A005374(n+1)-A005374(n)-2*(A202340(n+1)-2)`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A105083
@@ -10617,21 +10592,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105087.P15230476895300339719
-
-/-! ## A105087.P7747592421232562550
-
-`abs(A110854(1+2*n)%45)`
--/
-
-namespace A105087.P7747592421232562550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A110854 (1 + 2 * n)) 45|
-
-end
-
-end A105087.P7747592421232562550
 
 /-! ## A105087.P383036025320479811
 

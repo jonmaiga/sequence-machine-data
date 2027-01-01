@@ -58,6 +58,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -251,21 +252,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080501.P252733209016623724
-
-/-! ## A080501.P6526616006839503296
-
-`A309631(n+1)%A006352(A007662(n))/(n+1)`
--/
-
-namespace A080501.P6526616006839503296
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A309631 (n + 1)) (A006352 (A007662 n).toNat) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A080501.P6526616006839503296
 
 /-! ## A080501.P4154747142430393366
 
@@ -5627,27 +5613,6 @@ end A080545
 
 The programs for A080546, there is no canonical definition to state claims against.
 -/
-
-/-! ## A080546.P4945337942810075404
-
-`A080554(n)%p?[or(1, ∑[2^n]-n)]`
--/
-
-namespace A080546.P4945337942810075404
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - (n : ℤ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080554 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A080546.P4945337942810075404
 
 /-! ## A080546.P6406812227658854281
 

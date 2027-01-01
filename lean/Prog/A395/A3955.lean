@@ -911,36 +911,6 @@ end
 
 end A395530.P7103985104827192424
 
-/-! ## A395530.P600021380577767950
-
-`A361328(A366643(n+1)%A348385(n+2))`
--/
-
-namespace A395530.P600021380577767950
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361328 (Int.tmod (A366643 (n + 1)) (A348385 (n + 2))).toNat
-
-end
-
-end A395530.P600021380577767950
-
-/-! ## A395530.P4619913340081145444
-
-`A000010(1+A366643((n+1)²)%A348385(n+2))`
--/
-
-namespace A395530.P4619913340081145444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (1 + Int.tmod (A366643 ((n + 1) ^ 2)) (A348385 (n + 2))).toNat
-
-end
-
-end A395530.P4619913340081145444
-
 /-! ## A395530.P14995992812422438307
 
 `∏{p}[A118967(1+n), A154325(#)]`
@@ -958,21 +928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395530.P14995992812422438307
-
-/-! ## A395530.P17262568130649486824
-
-`A154325(A006530(n+1)%A137292(n+1))`
--/
-
-namespace A395530.P17262568130649486824
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154325 (Int.tmod (A006530 (n + 1)) (A137292 (n + 1))).toNat
-
-end
-
-end A395530.P17262568130649486824
 
 /-!
 # A395531: Lay down bricks of length 1, 2, 3, ... on the top-right quadrant of the x-y plane. Place a brick as close to x=0 as possible, and on the highest row with bricks directly underneath where the new brick does not overhang. a(n) is the length of the leftmost brick on each row.

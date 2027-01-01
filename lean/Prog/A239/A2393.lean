@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -101,8 +100,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2638,6 +2637,10 @@ namespace A239325
 /-- `or(1, Δ[(2*n+1)*(n+1)*(n-1)])` -/
 def P403339955626902184.Spec : Prop :=
   ∀ n, P403339955626902184.a n = A239325 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P403339955626902184.correct : P403339955626902184.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A239325] [A239325.P403339955626902184.f1, A239325.P403339955626902184.a, A239325.P6773887657320007265.a] []
 
 end A239325
 

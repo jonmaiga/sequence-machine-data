@@ -97,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3305,6 +3306,10 @@ namespace A248825
 def P678932490358675363.Spec : Prop :=
   ∀ n, (P678932490358675363.a n : ℤ) = A248825 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P678932490358675363.correct : P678932490358675363.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A248825] [A248825.P678932490358675363.a, A248825.P1139879501485310162.a] []
+
 end A248825
 
 /-! ## A248825.P7584908617207254493
@@ -5530,21 +5535,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A248857.P14773761399333246607
-
-/-! ## A248857.P12401905700139544631
-
-`A066663(A047227(n+1)%A280102(n))`
--/
-
-namespace A248857.P12401905700139544631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066663 (Int.tmod (A047227 (n + 1)) (A280102 n)).toNat
-
-end
-
-end A248857.P12401905700139544631
 
 /-!
 # A248860: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 483", based on the 5-celled von Neumann neighborhood.

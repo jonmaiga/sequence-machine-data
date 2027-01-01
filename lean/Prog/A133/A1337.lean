@@ -1518,21 +1518,6 @@ end
 
 end A133713.P14224212052629330556
 
-/-! ## A133713.P7579742238790483021
-
-`A382225(n)%A003367(A003242(n))`
--/
-
-namespace A133713.P7579742238790483021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382225 n) (A003367 (A003242 n).toNat)
-
-end
-
-end A133713.P7579742238790483021
-
 /-! ## A133713.P9751472730165747081
 
 `A382225(n)+A319330(A007821(n+1))`
@@ -8579,21 +8564,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A133774.P12626037225433863022
-
-/-! ## A133774.P6693273317285938094
-
-`dr(A130601(n+1)%A125649(n+1))`
--/
-
-namespace A133774.P6693273317285938094
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A130601 (n + 1)) (A125649 (n + 1)))
-
-end
-
-end A133774.P6693273317285938094
 
 /-!
 # A133775: Number of 0's in the minimal "phinary" (A130600) representation of n.

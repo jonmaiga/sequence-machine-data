@@ -5831,21 +5831,6 @@ end
 
 end A309662.P3664723356859893498
 
-/-! ## A309662.P5968005113988611362
-
-`A309658(abs(1-n))%A000037(A000032(n))`
--/
-
-namespace A309662.P5968005113988611362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A309658 |1 - (n : ℤ)|.toNat) (A000037 (A000032 n).toNat)
-
-end
-
-end A309662.P5968005113988611362
-
 /-!
 # A309663: Primes that begin a run of consecutive primes whose first differences are nondecreasing.
 
@@ -6761,23 +6746,23 @@ end
 
 end A309677.P15021404436286775009
 
-/-! ## A309677.P2331940257894038754
+/-! ## A309677.P587501073798223773
 
-`∑[A111333(A075324(ceil((n+1)/3)^(2%(n+1))))]`
+`∑[A111333(A075324(ceil((n+1)/3)^2))]`
 -/
 
-namespace A309677.P2331940257894038754
+namespace A309677.P587501073798223773
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111333 (A075324 (⌈(n + 1 : ℚ) / 3⌉ ^ (2 % (n + 1))).toNat).toNat
+  A111333 (A075324 (⌈(n + 1 : ℚ) / 3⌉ ^ 2).toNat).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A309677.P2331940257894038754
+end A309677.P587501073798223773
 
 /-! ## A309677.P1084058631643447052
 

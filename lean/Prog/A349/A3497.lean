@@ -6974,21 +6974,6 @@ end
 
 end A349780.P8636917987022822935
 
-/-! ## A349780.P7842431636826806792
-
-`A232751(A293961(n)%A233374(3*n+2))`
--/
-
-namespace A349780.P7842431636826806792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A232751 (Int.tmod (A293961 n) (A233374 (3 * n + 2))).toNat
-
-end
-
-end A349780.P7842431636826806792
-
 /-!
 # A349781: a(n) = n! * (hypergeom([1 - n], [2], -1) - 1) for n >= 1 and a(0) = 0.
 

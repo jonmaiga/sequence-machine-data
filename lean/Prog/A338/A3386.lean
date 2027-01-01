@@ -68,7 +68,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -374,21 +373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338610.P10915505410568715031
-
-/-! ## A338610.P14318833016285760272
-
-`lcm((A111251(n+1)%A000040(n+1))², A002504(n+1))`
--/
-
-namespace A338610.P14318833016285760272
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A111251 (n + 1)) (A000040 (n + 1)) ^ 2) (A002504 (n + 1))
-
-end
-
-end A338610.P14318833016285760272
 
 /-! ## A338610.P6630792224765832462
 
@@ -989,6 +973,35 @@ The programs for A338623, the canonical program `A338623.P15101146364006255465` 
 The definition of A338623 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A338623.P6035799507870532948
+
+`∑[a(floor(∑[n%3]/2))]` with `a(0)=0, a(1)=0, a(2)=1`
+-/
+
+namespace A338623.P6035799507870532948
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n % 3
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
+  f1 ⌊((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℚ) / 2⌋.toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A338623.P6035799507870532948
+
+namespace A338623
+
+/-- `∑[a(floor(∑[n%3]/2))]` -/
+def P6035799507870532948.Spec : Prop :=
+  ∀ n, (P6035799507870532948.a n : ℤ) = A338623 (n + 1)
+
+end A338623
+
 /-! ## A338623.P15101146364006255465
 
 `∑[a(floor(n/2))²]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0, a(4)=1, a(5)=0`
@@ -1005,35 +1018,6 @@ def P15101146364006255465.Spec : Prop :=
 theorem P15101146364006255465.correct : P15101146364006255465.Spec := by
   intro n
   simp only [A338623, Nat.add_sub_cancel]
-
-end A338623
-
-/-! ## A338623.P7194731907199448738
-
-`∑[a(floor(∑[n%3]/2))%3]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A338623.P7194731907199448738
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 3
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  f1 ⌊((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℚ) / 2⌋.toNat % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A338623.P7194731907199448738
-
-namespace A338623
-
-/-- `∑[a(floor(∑[n%3]/2))%3]` -/
-def P7194731907199448738.Spec : Prop :=
-  ∀ n, (P7194731907199448738.a n : ℤ) = A338623 (n + 1)
 
 end A338623
 
@@ -2386,7 +2370,7 @@ end A338647
 /-!
 # A338648: Number of divisors of n which are greater than 4.
 
-The programs for A338648, the canonical program `A338648.P5515648176150518427` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338648 has offset 1).
+The programs for A338648, the canonical program `A338648.P5515648176150518427` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338648 has offset 1).
 
 The definition of A338648 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2395,7 +2379,7 @@ The definition of A338648 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000005(n+1)-A083040(n+1)`
 
-The canonical program, it is in `Seq.B004.C004`.
+The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A338648

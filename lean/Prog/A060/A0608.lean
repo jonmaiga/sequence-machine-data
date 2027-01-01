@@ -113,6 +113,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -2763,7 +2765,7 @@ end A060817.P13499458922122938356
 /-!
 # A060818: a(n) = 2^(n - HammingWeight(n)) = 2^(n - BitCount(n)) = 2^(n - A000120(n)).
 
-The programs for A060818, the canonical program `A060818.P15252789731358603356` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060818 has offset 0).
+The programs for A060818, the canonical program `A060818.P15252789731358603356` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060818 has offset 0).
 
 The definition of A060818 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2772,7 +2774,7 @@ The definition of A060818 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^A011371(n)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A060818
@@ -4125,6 +4127,10 @@ namespace A060820
 /-- `xor(1, (2*n+1)*4*(n+1))` -/
 def P2838546302898405915.Spec : Prop :=
   ∀ n, (P2838546302898405915.a n : ℤ) = A060820 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2838546302898405915.correct : P2838546302898405915.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A060820] [A060820.P2838546302898405915.a, A060820.P10858429723471655281.a] []
 
 end A060820
 
@@ -8058,6 +8064,10 @@ namespace A060834
 def P18410184686356458749.Spec : Prop :=
   ∀ n, P18410184686356458749.a n = A060834 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P18410184686356458749.correct : P18410184686356458749.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A060834] [A060834.P18410184686356458749.a, A060834.P16478362893019520902.a] [A027689, A027689.P1842390006618827741.a]
+
 end A060834
 
 /-! ## A060834.P10305795645546095373
@@ -8080,6 +8090,10 @@ namespace A060834
 /-- `xor(1, 6*(A027688(n)+2))` -/
 def P10305795645546095373.Spec : Prop :=
   ∀ n, P10305795645546095373.a n = A060834 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10305795645546095373.correct : P10305795645546095373.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A060834] [A060834.P10305795645546095373.a, A060834.P16478362893019520902.a] [A027688, A027688.P8661981911705810589.a]
 
 end A060834
 
@@ -8549,21 +8563,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060838.P12470500269299285115
-
-/-! ## A060838.P14887225100048640469
-
-`A194591(A091242(3*n+1)%A000043(2*(n+2)))`
--/
-
-namespace A060838.P14887225100048640469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194591 (Int.tmod (A091242 (3 * n + 1)) (A000043 (2 * (n + 2)))).toNat
-
-end
-
-end A060838.P14887225100048640469
 
 /-! ## A060838.P1830074488885682374
 
@@ -10173,21 +10172,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060847.P11076542059460229938
-
-/-! ## A060847.P16741774871241629643
-
-`A025475(n+2)%(A060845(n+1)%A067194(n+1))`
--/
-
-namespace A060847.P16741774871241629643
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025475 (n + 2)) (Int.tmod (A060845 (n + 1)) (A067194 (n + 1)))
-
-end
-
-end A060847.P16741774871241629643
 
 /-! ## A060847.P13009811955434910485
 
@@ -13969,32 +13953,6 @@ def P6984807407767529035.Spec : Prop :=
 
 end A060867
 
-/-! ## A060867.P10890955284382896134
-
-`∑[2^n]^(2%(n+2))`
--/
-
-namespace A060867.P10890955284382896134
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ (2 % (n + 2))
-
-end
-
-end A060867.P10890955284382896134
-
-namespace A060867
-
-/-- `∑[2^n]^(2%(n+2))` -/
-def P10890955284382896134.Spec : Prop :=
-  ∀ n, (P10890955284382896134.a n : ℤ) = A060867 (n + 1)
-
-end A060867
-
 /-! ## A060867.P6778520666564548502
 
 `∑[2^n]^gcd(2, 2*n)`
@@ -14154,32 +14112,6 @@ namespace A060868
 /-- `2*∑[xor(1, -(3^n+1))]²` -/
 def P16839926581560131428.Spec : Prop :=
   ∀ n, P16839926581560131428.a n = A060868 (n + 1)
-
-end A060868
-
-/-! ## A060868.P17624671871072646448
-
-`∑[3^n]²*2%(n+2)²`
--/
-
-namespace A060868.P17624671871072646448
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2 * (2 % (n + 2) ^ 2)
-
-end
-
-end A060868.P17624671871072646448
-
-namespace A060868
-
-/-- `∑[3^n]²*2%(n+2)²` -/
-def P17624671871072646448.Spec : Prop :=
-  ∀ n, (P17624671871072646448.a n : ℤ) = A060868 (n + 1)
 
 end A060868
 
@@ -17376,6 +17308,10 @@ namespace A060884
 /-- `-((n^5+1)/xor(n, -1))` -/
 def P12982866199821947621.Spec : Prop :=
   ∀ n, P12982866199821947621.a n = (A060884 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12982866199821947621.correct : P12982866199821947621.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A060884] [A060884.P12982866199821947621.a, A060884.P17835107360669808419.a] []
 
 end A060884
 

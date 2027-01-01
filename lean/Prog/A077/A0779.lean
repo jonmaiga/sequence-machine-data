@@ -52,7 +52,6 @@ import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -75,7 +74,6 @@ import Seq.B005.C000
 import Seq.B009.C000
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -85,6 +83,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3692,29 +3691,6 @@ def P13730330484976030875.Spec : Prop :=
 
 end A077910
 
-/-! ## A077910.P4494970868643427931
-
-`A077977(n%A102696(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A077910.P4494970868643427931
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A077977 (Int.tmod (n : ℤ) (A102696 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A077910.P4494970868643427931
-
-namespace A077910
-
-/-- `A077977(n%A102696(n+1))+a(n-1)` -/
-def P4494970868643427931.Spec : Prop :=
-  ∀ n, P4494970868643427931.a n = A077910 n
-
-end A077910
-
 /-! ## A077910.P9892507433072430152
 
 `∑[∑[A078048(n)]]`
@@ -3835,29 +3811,6 @@ def P1177021236621651826.Spec : Prop :=
 /-- Found by the tactic `window7_closers_references`. -/
 theorem P1177021236621651826.correct : P1177021236621651826.Spec := by
   sequence_tactic Tactics.window7_closers_references [A077911] [A077911.P1177021236621651826.f2, A077911.P1177021236621651826.f1, A077911.P1177021236621651826.a, A077911.P15467057562577555798.a] [A078049, A078049.P3503394819459727075.a]
-
-end A077911
-
-/-! ## A077911.P813593584749999108
-
-`A077978(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A077911.P813593584749999108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A077978 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A077911.P813593584749999108
-
-namespace A077911
-
-/-- `A077978(n%(n+1))+a(n-1)` -/
-def P813593584749999108.Spec : Prop :=
-  ∀ n, P813593584749999108.a n = A077911 n
 
 end A077911
 
@@ -20915,6 +20868,10 @@ namespace A077963
 def P787280702801295600.Spec : Prop :=
   ∀ n, P787280702801295600.a n = A077963 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P787280702801295600.correct : P787280702801295600.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A077963] [A077963.P787280702801295600.a, A077963.P14190776719442698230.a] []
+
 end A077963
 
 /-! ## A077963.P7801350848425866216
@@ -22576,29 +22533,6 @@ def P4725811221029167620.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P4725811221029167620.correct : P4725811221029167620.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A077968] [A077968.P4725811221029167620.f1, A077968.P4725811221029167620.a, A077968.P3821453421111364404.a] [A033999, A033999.P17703899380244199787.a, A078034, A078034.P2548656513567385751.a]
-
-end A077968
-
-/-! ## A077968.P4448757837845417811
-
-`a(n-1)+A078037(n)%A000051(n)` with `a(0)=1`
--/
-
-namespace A077968.P4448757837845417811
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A078037 n) (A000051 n)
-
-end
-
-end A077968.P4448757837845417811
-
-namespace A077968
-
-/-- `a(n-1)+A078037(n)%A000051(n)` -/
-def P4448757837845417811.Spec : Prop :=
-  ∀ n, P4448757837845417811.a n = A077968 n
 
 end A077968
 
@@ -25967,29 +25901,6 @@ namespace A077978
 /-- `Δ[A077911(abs(1-n))]` -/
 def P2400846733156211935.Spec : Prop :=
   ∀ n, P2400846733156211935.a n = A077978 n
-
-end A077978
-
-/-! ## A077978.P7477025508318483858
-
-`A078049(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A077978.P7477025508318483858
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A078049 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A077978.P7477025508318483858
-
-namespace A077978
-
-/-- `A078049(n%(n+1))+a(n-1)` -/
-def P7477025508318483858.Spec : Prop :=
-  ∀ n, P7477025508318483858.a n = A077978 n
 
 end A077978
 

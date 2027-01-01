@@ -108,9 +108,9 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -1606,6 +1606,10 @@ namespace A129707
 def P6133548190219452692.Spec : Prop :=
   ∀ n, P6133548190219452692.a n = A129707 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6133548190219452692.correct : P6133548190219452692.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A129707] [A129707.P6133548190219452692.a, A129707.P9133317447932434858.a] [A000045, A000045.P1633355882836688186.a, A224227, A224227.P4076201339730805013.a, A245961, A245961.P9851282285763234093.a]
+
 end A129707
 
 /-! ## A129707.P6691558522275818141
@@ -1675,6 +1679,10 @@ namespace A129707
 def P14343516953048597854.Spec : Prop :=
   ∀ n, P14343516953048597854.a n = A129707 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14343516953048597854.correct : P14343516953048597854.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A129707] [A129707.P14343516953048597854.a, A129707.P9133317447932434858.a] [A000045, A000045.P1633355882836688186.a, A055243, A055243.P2115284383988251034.a, A370304, A370304.P13303169769460697403.a]
+
 end A129707
 
 /-! ## A129707.P17723765294927766351
@@ -1723,6 +1731,10 @@ namespace A129707
 /-- `A001628(n)-(A055243(n)+A001629(n+1))` -/
 def P15932105344877929141.Spec : Prop :=
   ∀ n, P15932105344877929141.a n = A129707 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15932105344877929141.correct : P15932105344877929141.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A129707] [A129707.P15932105344877929141.a, A129707.P9133317447932434858.a] [A000045, A000045.P1633355882836688186.a, A001628, A001628.P17722873821089182928.a, A001629, A001629.P5625967319348901745.a, A055243, A055243.P2115284383988251034.a]
 
 end A129707
 
@@ -8321,6 +8333,10 @@ namespace A129756
 def P539909951287524212.Spec : Prop :=
   ∀ n, P539909951287524212.a n = A129756 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P539909951287524212.correct : P539909951287524212.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A129756] [A129756.P539909951287524212.a, A129756.P177371408475453503.a] []
+
 end A129756
 
 /-! ## A129756.P4773780756834334173
@@ -8809,7 +8825,7 @@ end A129759.P1211643982648264298
 /-!
 # A129760: Bitwise AND of binary representation of n-1 and n.
 
-The programs for A129760, the canonical program `A129760.P2320931579254019860` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129760 has offset 1).
+The programs for A129760, the canonical program `A129760.P2320931579254019860` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129760 has offset 1).
 
 The definition of A129760 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8818,7 +8834,7 @@ The definition of A129760 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `and(n+1, n)`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129760
@@ -9883,7 +9899,7 @@ end A129762
 /-!
 # A129763: a(n) = Sum_{k=1..n} binomial(n+k-1, n)^2 / n.
 
-The programs for A129763, the canonical program `A129763.P486106142611647367` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129763 has offset 1).
+The programs for A129763, the canonical program `A129763.P486106142611647367` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129763 has offset 1).
 
 The definition of A129763 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9892,7 +9908,7 @@ The definition of A129763 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+1+#+1-1, n+1)²/(n+1)]`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129763
@@ -9932,7 +9948,7 @@ end A129763
 /-!
 # A129765: Triangle, (1, 1, 2, 2, 2, ...) in every column.
 
-The programs for A129765, the canonical program `A129765.P13375376122711925553` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129765 has offset 1).
+The programs for A129765, the canonical program `A129765.P13375376122711925553` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129765 has offset 1).
 
 The definition of A129765 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9941,7 +9957,7 @@ The definition of A129765 is `conjectured`: the Lean definition is a formula tha
 
 `gcd(2, T(n-1,k-1))` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129765
@@ -11778,7 +11794,7 @@ end A129775.P4702906787871520109
 /-!
 # A129776: Number of maximally-clustered hexagon-avoiding permutations in S_n; the maximally-clustered hexagon-avoiding permutations are those that avoid 3421, 4312, 4321, 46718235, 46781235, 56718234, 56781234.
 
-The programs for A129776, the canonical program `A129776.P7601342111782885716` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129776 has offset 0).
+The programs for A129776, the canonical program `A129776.P7601342111782885716` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129776 has offset 0).
 
 The definition of A129776 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11787,7 +11803,7 @@ The definition of A129776 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-6x+10x^2-7x^3+3x^4+5x^5)/(1-7x+15x^2-14x^3+8x^4+4x^5-3x^6))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129776

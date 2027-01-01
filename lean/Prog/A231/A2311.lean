@@ -11,7 +11,7 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -2652,21 +2652,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231147.P16822955076516936130
-
-/-! ## A231147.P3695988326649950808
-
-`A325588(A140750(n+1)%A128006(3*n+5))`
--/
-
-namespace A231147.P3695988326649950808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325588 (Int.tmod (A140750 (n + 1)) (A128006 (3 * n + 5))).toNat
-
-end
-
-end A231147.P3695988326649950808
 
 /-!
 # A231148: Array of coefficients of numerator polynomials of the rational function p(n, x - 1/x), where p(n,x) = (x^n - 1)/(x - 1).

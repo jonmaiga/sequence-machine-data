@@ -5589,51 +5589,6 @@ end
 
 end A343967.P3810428480055139480
 
-/-! ## A343967.P17368220990546639320
-
-`A343970(n+1)%A201051(n+1)`
--/
-
-namespace A343967.P17368220990546639320
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343970 (n + 1)) (A201051 (n + 1))
-
-end
-
-end A343967.P17368220990546639320
-
-/-! ## A343967.P7779191359090841297
-
-`A343970(n+1)%A014889(n+1)`
--/
-
-namespace A343967.P7779191359090841297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343970 (n + 1)) (A014889 (n + 1))
-
-end
-
-end A343967.P7779191359090841297
-
-/-! ## A343967.P7400839260967259757
-
-`A343970(n+1)%A372708(n)`
--/
-
-namespace A343967.P7400839260967259757
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343970 (n + 1)) (A372708 n)
-
-end
-
-end A343967.P7400839260967259757
-
 /-! ## A343967.P240140084203419052
 
 `A343970(A187829(n+1))`
@@ -5803,27 +5758,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343971.P5224816864206950642
-
-/-!
-# A343972: Numbers that are the sum of four positive cubes in exactly four ways.
-
-The programs for A343972, there is no canonical definition to state claims against.
--/
-
-/-! ## A343972.P12076811290156062178
-
-`A343971(A032846(n+1)%A000668(n+1))`
--/
-
-namespace A343972.P12076811290156062178
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343971 (Int.tmod (A032846 (n + 1)) (A000668 (n + 1))).toNat
-
-end
-
-end A343972.P12076811290156062178
 
 /-!
 # A343974: Even numbers k such that the two sets of primes in the Goldbach representation of k and k+2 as the sum of two odd primes do not intersect.

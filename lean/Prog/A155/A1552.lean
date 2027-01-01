@@ -73,8 +73,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -610,6 +610,10 @@ namespace A155212
 def P6066284228789019173.Spec : Prop :=
   ∀ n, P6066284228789019173.a n = A155212 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6066284228789019173.correct : P6066284228789019173.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A155212] [A155212.P6066284228789019173.f1, A155212.P6066284228789019173.a, A155212.P18289356943293586603.a] []
+
 end A155212
 
 /-! ## A155212.P6082993678012793891
@@ -748,6 +752,10 @@ namespace A155212
 /-- `-(∑[xor(n+3, -1)]+2)` -/
 def P6092757296957288495.Spec : Prop :=
   ∀ n, P6092757296957288495.a n = A155212 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6092757296957288495.correct : P6092757296957288495.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A155212] [A155212.P6092757296957288495.f1, A155212.P6092757296957288495.a, A155212.P18289356943293586603.a] []
 
 end A155212
 
@@ -2220,24 +2228,6 @@ end A155236.P1760827952944386914
 The programs for A155237, there is no canonical definition to state claims against.
 -/
 
-/-! ## A155237.P8046767735802716584
-
-`A155386(n+7)%p?[or(n, 2^n-1)]`
--/
-
-namespace A155237.P8046767735802716584
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (n : ℤ) ((2 ^ n : ℤ) - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155386 (n + 7)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A155237.P8046767735802716584
-
 /-! ## A155237.P13557781475282257140
 
 `A014684(A155278(n+5))`
@@ -2411,27 +2401,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155247.P6581089194206376007
-
-/-!
-# A155248: Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 2,1 3,0 3,1 polyhexes in any orientation on a planar nXnXn triangular grid.
-
-The programs for A155248, there is no canonical definition to state claims against.
--/
-
-/-! ## A155248.P9369877762482587207
-
-`A155367(n+5)%A233393(3^(n+1))`
--/
-
-namespace A155248.P9369877762482587207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155367 (n + 5)) (A233393 (3 ^ (n + 1)))
-
-end
-
-end A155248.P9369877762482587207
 
 /-!
 # A155249: Number of ways to place zero or more nonadjacent 0,0 1,0 1,1 2,0 2,1 2,2 polyhexes in any orientation on a planar nXnXn triangular grid.
@@ -3071,21 +3040,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155278.P2673316404240008596
-
-/-! ## A155278.P12944260730918276828
-
-`A155386(n+7)%A000215(n+1)`
--/
-
-namespace A155278.P12944260730918276828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155386 (n + 7)) (A000215 (n + 1))
-
-end
-
-end A155278.P12944260730918276828
 
 /-!
 # A155279: Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 3,0 4,0 5,1 polyhexes in any orientation on a planar nXnXn triangular grid.

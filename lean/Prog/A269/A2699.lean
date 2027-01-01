@@ -50,12 +50,12 @@ import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -105,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
@@ -3416,6 +3417,10 @@ namespace A269913
 /-- `Δ[4*(n²+n)^and(1, n)]` -/
 def P2404806039234505677.Spec : Prop :=
   ∀ n, P2404806039234505677.a n = A269913 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2404806039234505677.correct : P2404806039234505677.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A269913] [A269913.P2404806039234505677.f1, A269913.P2404806039234505677.a, A269913.P1836565538651151771.f1, A269913.P1836565538651151771.a] []
 
 end A269913
 

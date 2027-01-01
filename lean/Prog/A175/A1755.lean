@@ -2480,6 +2480,21 @@ end
 
 end A175515.P5665285498773319410
 
+/-! ## A175515.P4169805186431253631
+
+`A001358(n-a(2)+1)` with `a(0)=1, a(1)=2, a(2)=3`
+-/
+
+namespace A175515.P4169805186431253631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3] fun n a =>
+  A001358 ((n : ℤ) - a 2 + 1).toNat
+
+end
+
+end A175515.P4169805186431253631
+
 /-! ## A175515.P3227581920662373478
 
 `record[n/a(A001222(n))]` with `a(0)=1, a(1)=2, a(2)=1, a(3)=3`
@@ -2497,21 +2512,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A175515.P3227581920662373478
-
-/-! ## A175515.P2299236972413809148
-
-`A001358(n-a(2%n)+1)` with `a(0)=1, a(1)=2, a(2)=3`
--/
-
-namespace A175515.P2299236972413809148
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3] fun n a =>
-  A001358 ((n : ℤ) - a (2 % n) + 1).toNat
-
-end
-
-end A175515.P2299236972413809148
 
 /-! ## A175515.P17200054221917904837
 

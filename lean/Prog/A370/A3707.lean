@@ -56,7 +56,6 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
@@ -1881,21 +1880,6 @@ end
 
 end A370728.P16432881582446366350
 
-/-! ## A370728.P4695794355347217003
-
-`A252464(A295642(n+1)%A124942(n+1))`
--/
-
-namespace A370728.P4695794355347217003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252464 (Int.tmod (A295642 (n + 1)) (A124942 (n + 1))).toNat
-
-end
-
-end A370728.P4695794355347217003
-
 /-!
 # A370729: a(n) is the number of distinct length-n blocks occurring in the characteristic sequence of A228082.
 
@@ -2213,21 +2197,6 @@ end A370745.P14769384291480499047
 
 The programs for A370747, there is no canonical definition to state claims against.
 -/
-
-/-! ## A370747.P14547636639583903266
-
-`round((3-n)²/12)%A392470(n+2)`
--/
-
-namespace A370747.P14547636639583903266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((3 - (n : ℤ)) ^ 2 : ℚ) / 12)) (A392470 (n + 2))
-
-end
-
-end A370747.P14547636639583903266
 
 /-! ## A370747.P15562558810880087767
 
@@ -3339,21 +3308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A370770.P11031801488186075819
-
-/-! ## A370770.P344979707378616314
-
-`A083710(A092921(n)%A253804(n+3))`
--/
-
-namespace A370770.P344979707378616314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083710 (Int.tmod (A092921 n) (A253804 (n + 3))).toNat
-
-end
-
-end A370770.P344979707378616314
 
 /-!
 # A370771: Triangle read by rows: T(n,k) is the number of k-trees with n unlabeled nodes rooted at a front.
@@ -4898,7 +4852,7 @@ end A370789.P6180921397603254062
 /-!
 # A370790: Lexicographically earliest sequence of distinct nonnegative integers such that for any n >= 0, a(n) AND a(n+1) equals 0, a(n) or a(n+1) (where AND denotes the bitwise AND operator).
 
-The programs for A370790, the canonical program `A370790.P12047700447366551713` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370790 has offset 0).
+The programs for A370790, the canonical program `A370790.P12047700447366551713` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370790 has offset 0).
 
 The definition of A370790 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4907,7 +4861,7 @@ The definition of A370790 is `conjectured`: the Lean definition is a formula tha
 
 `A303767(A153152(n))`
 
-The canonical program, it is in `Seq.B003.C006`.
+The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A370790

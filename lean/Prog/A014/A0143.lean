@@ -94,6 +94,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -6522,27 +6523,6 @@ end
 
 end A014326.P9528997443964432337
 
-/-! ## A014326.P7553721253005508707
-
-`∑[A292745(A008586(∑[n]))%(10^(n+1)-2)]`
--/
-
-namespace A014326.P7553721253005508707
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A292745 (A008586 (∑ j ∈ Finset.range (n + 1), f2 j)).toNat) ((10 ^ (n + 1) : ℤ) - 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014326.P7553721253005508707
-
 /-! ## A014326.P1430389975126027383
 
 `∑[A292745(A001844(n)+n+n)^A178334(n)]`
@@ -8087,6 +8067,10 @@ namespace A014336
 def P6506479204039993501.Spec : Prop :=
   ∀ n, P6506479204039993501.a n = A014336 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P6506479204039993501.correct : P6506479204039993501.Spec := by
+  sequence_tactic Tactics.common_recurrence [A014336] [A014336.P6506479204039993501.a, A014336.P10187445273365455385.a] [A014337, A014337.P13251517319314622290.a] {expansion := "canonical", numerator := [0, 0, 0, 6], denominator := [1, -6, 1, 24, -9], common := [1, -6, 1, 24, -9], part := [1, -6, 1, 24, -9], cofactor := [1], base := 4, partial_sum := 0, terms := [[[0, 0, 0, 1], [1, -6, 1, 24, -9], [1], 0, 0, []]]}
+
 end A014336
 
 /-! ## A014336.P9016764146916550331
@@ -8137,6 +8121,10 @@ namespace A014336
 def P3973408417306540936.Spec : Prop :=
   ∀ n, P3973408417306540936.a n = A014336 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3973408417306540936.correct : P3973408417306540936.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A014336] [A014336.P3973408417306540936.a, A014336.P10187445273365455385.a] [A000045, A000045.P1633355882836688186.a, A001654, A001654.P2587154079132953885.a, A098703, A098703.P2547378600958249690.a]
+
 end A014336
 
 /-! ## A014336.P9981243894207627457
@@ -8160,6 +8148,10 @@ namespace A014336
 def P9981243894207627457.Spec : Prop :=
   ∀ n, P9981243894207627457.a n = A014336 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9981243894207627457.correct : P9981243894207627457.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A014336] [A014336.P9981243894207627457.a, A014336.P10187445273365455385.a] [A000045, A000045.P1633355882836688186.a, A094688, A094688.P7047330486356587838.a, A099159, A099159.P6085806474608484575.a, A098703, A098703.P2547378600958249690.a]
+
 end A014336
 
 /-! ## A014336.P16493638568388406793
@@ -8182,6 +8174,10 @@ namespace A014336
 /-- `(A098703(n)-A000045(n+1))*A000045(n)` -/
 def P16493638568388406793.Spec : Prop :=
   ∀ n, P16493638568388406793.a n = A014336 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16493638568388406793.correct : P16493638568388406793.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A014336] [A014336.P16493638568388406793.a, A014336.P10187445273365455385.a] [A000045, A000045.P1633355882836688186.a, A098703, A098703.P2547378600958249690.a]
 
 end A014336
 
@@ -8285,6 +8281,10 @@ namespace A014337
 /-- `A014336(n)/6` -/
 def P14523043631557928292.Spec : Prop :=
   ∀ n, P14523043631557928292.a n = (A014337 n : ℚ)
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P14523043631557928292.correct : P14523043631557928292.Spec := by
+  sequence_tactic Tactics.common_recurrence [A014337] [A014337.P14523043631557928292.a, A014337.P13251517319314622290.a] [A014336, A014336.P10187445273365455385.a] {expansion := "canonical", numerator := [0, 0, 0, 1], denominator := [1, -6, 1, 24, -9], common := [1, -6, 1, 24, -9], part := [1, -6, 1, 24, -9], cofactor := [1], base := 4, partial_sum := 0, terms := [[[0, 0, 0, 6], [1, -6, 1, 24, -9], [1], 0, 0, []]]}
 
 end A014337
 
@@ -9047,29 +9047,6 @@ def P12851033970534803518.Spec : Prop :=
 
 end A014345
 
-/-! ## A014345.P8697776727602818210
-
-`A014346(n)+A014346(n)%A107953(n)`
--/
-
-namespace A014345.P8697776727602818210
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014346 n + Int.tmod (A014346 n) (A107953 n)
-
-end
-
-end A014345.P8697776727602818210
-
-namespace A014345
-
-/-- `A014346(n)+A014346(n)%A107953(n)` -/
-def P8697776727602818210.Spec : Prop :=
-  ∀ n, P8697776727602818210.a n = A014345 n
-
-end A014345
-
 /-!
 # A014346: Exponential convolution of primes with themselves (divided by 2).
 
@@ -9271,21 +9248,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014347.P11052028985230988665
-
-/-! ## A014347.P14850608338015734475
-
-`A014348(n)+A014348(n)%A014352(n)`
--/
-
-namespace A014347.P14850608338015734475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014348 n + Int.tmod (A014348 n) (A014352 n)
-
-end
-
-end A014347.P14850608338015734475
 
 /-!
 # A014348: Three-fold exponential convolution of primes with themselves (divided by 2).

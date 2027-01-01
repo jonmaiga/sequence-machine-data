@@ -111,7 +111,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3864,24 +3863,6 @@ end A080325.P11701358319322784760
 
 The programs for A080326, there is no canonical definition to state claims against.
 -/
-
-/-! ## A080326.P16764238596589567842
-
-`∏[A089026(n+1)%A057468(n+1)]`
--/
-
-namespace A080326.P16764238596589567842
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A089026 (n + 1)) (A057468 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A080326.P16764238596589567842
 
 /-! ## A080326.P6885744482519793603
 
@@ -9489,32 +9470,6 @@ namespace A080354
 /-- `char[∑[∑[∑[n]%3]]-1]+1` -/
 def P6579660198110827513.Spec : Prop :=
   ∀ n, (P6579660198110827513.a n : ℤ) = A080354 n
-
-end A080354
-
-/-! ## A080354.P15546364171947134020
-
-`Δ[round(sqrt(6*n+3))]%4+1`
--/
-
-namespace A080354.P15546364171947134020
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (6 * n + 3 : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 4 + 1
-
-end
-
-end A080354.P15546364171947134020
-
-namespace A080354
-
-/-- `Δ[round(sqrt(6*n+3))]%4+1` -/
-def P15546364171947134020.Spec : Prop :=
-  ∀ n, P15546364171947134020.a n = A080354 n
 
 end A080354
 

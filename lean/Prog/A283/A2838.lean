@@ -82,7 +82,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -6361,21 +6360,6 @@ end
 
 end A283894.P7424877348016122619
 
-/-! ## A283894.P11997437274106820402
-
-`a(n-2%A255002(n))` with `a(0)=17, a(1)=2`
--/
-
-namespace A283894.P11997437274106820402
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [17, 2] fun n a =>
-  a ((n : ℤ) - Int.tmod 2 (A255002 n)).toNat
-
-end
-
-end A283894.P11997437274106820402
-
 /-! ## A283894.P15249105606960538552
 
 `A118824(n^4+1)^4+1`
@@ -6390,21 +6374,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283894.P15249105606960538552
-
-/-! ## A283894.P10933769053496008542
-
-`a(n-2)%A239978(3*n+2)` with `a(0)=17, a(1)=2`
--/
-
-namespace A283894.P10933769053496008542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [17, 2] fun n a =>
-  Int.tmod (a (n - 2)) (A239978 (3 * n + 2))
-
-end
-
-end A283894.P10933769053496008542
 
 /-! ## A283894.P559972377341324747
 
@@ -6426,21 +6395,6 @@ end A283894.P559972377341324747
 
 The programs for A283895, there is no canonical definition to state claims against.
 -/
-
-/-! ## A283895.P8985375935668798632
-
-`a(n-2)%A119760(n)` with `a(0)=41, a(1)=2`
--/
-
-namespace A283895.P8985375935668798632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [41, 2] fun n a =>
-  Int.tmod (a (n - 2)) (A119760 n)
-
-end
-
-end A283895.P8985375935668798632
 
 /-! ## A283895.P14306106911922666644
 

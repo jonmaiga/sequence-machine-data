@@ -3722,21 +3722,6 @@ end
 
 end A057117.P5336492731173714049
 
-/-! ## A057117.P4255783623840739410
-
-`A082356(n)%A003064(n)`
--/
-
-namespace A057117.P4255783623840739410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A082356 n) (A003064 n)
-
-end
-
-end A057117.P4255783623840739410
-
 /-!
 # A057118: Permutation of natural numbers induced by the automorphism df->bf (switch from the Depth First to the Breadth First coding for the binary trees) acting on the planar binary trees encoded by A014486.
 
@@ -5426,21 +5411,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A057136.P14183966039344814301
-
-/-! ## A057136.P13565085334280970839
-
-`(A057135(n+1)%A222083(n))^2`
--/
-
-namespace A057136.P13565085334280970839
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057135 (n + 1)) (A222083 n) ^ 2
-
-end
-
-end A057136.P13565085334280970839
 
 /-! ## A057136.P13188543597883373184
 
@@ -8941,24 +8911,6 @@ end
 
 end A057165.P1318551247552067404
 
-/-! ## A057165.P15842885275475437535
-
-`record[n*A160357(n%(n+1))]`
--/
-
-namespace A057165.P15842885275475437535
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * A160357 (n % (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A057165.P15842885275475437535
-
 /-! ## A057165.P11938196789093829929
 
 `eq[1, A160357(A028310(n))]`
@@ -10666,29 +10618,6 @@ namespace A057174
 /-- `a(n-2)+2-4%(a(n-1)+n)` -/
 def P14393055923496780107.Spec : Prop :=
   ∀ n, P14393055923496780107.a n = A057174 n
-
-end A057174
-
-/-! ## A057174.P9849463258655908480
-
-`2*(4-a(n-1))-a(n-2)%n` with `a(0)=1, a(1)=2`
--/
-
-namespace A057174.P9849463258655908480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  2 * (4 - a (n - 1)) - Int.tmod (a (n - 2)) (n : ℤ)
-
-end
-
-end A057174.P9849463258655908480
-
-namespace A057174
-
-/-- `2*(4-a(n-1))-a(n-2)%n` -/
-def P9849463258655908480.Spec : Prop :=
-  ∀ n, P9849463258655908480.a n = A057174 n
 
 end A057174
 

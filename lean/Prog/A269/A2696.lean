@@ -37,6 +37,7 @@ import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -88,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -877,29 +879,6 @@ namespace A269607
 /-- `((n+2)²-gcd(n, n+1))²-(n+1)` -/
 def P2017390608165481595.Spec : Prop :=
   ∀ n, P2017390608165481595.a n = A269607 (n + 1)
-
-end A269607
-
-/-! ## A269607.P9950206247232267293
-
-`((n+1)*(n+3))²-(n+1)%(n+3)`
--/
-
-namespace A269607.P9950206247232267293
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (((n + 1) * (n + 3)) ^ 2 : ℤ) - (((n + 1) % (n + 3) : ℕ) : ℤ)
-
-end
-
-end A269607.P9950206247232267293
-
-namespace A269607
-
-/-- `((n+1)*(n+3))²-(n+1)%(n+3)` -/
-def P9950206247232267293.Spec : Prop :=
-  ∀ n, P9950206247232267293.a n = A269607 (n + 1)
 
 end A269607
 
@@ -3956,6 +3935,10 @@ namespace A269657
 def P15641703257554945654.Spec : Prop :=
   ∀ n, P15641703257554945654.a n = A269657 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15641703257554945654.correct : P15641703257554945654.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A269657] [A269657.P15641703257554945654.a, A269657.P9434583702918928993.a] []
+
 end A269657
 
 /-! ## A269657.P8287147279438120087
@@ -3978,6 +3961,10 @@ namespace A269657
 /-- `abs(xor(n, -1)²²-n)` -/
 def P8287147279438120087.Spec : Prop :=
   ∀ n, P8287147279438120087.a n = A269657 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8287147279438120087.correct : P8287147279438120087.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A269657] [A269657.P8287147279438120087.a, A269657.P9434583702918928993.a] []
 
 end A269657
 
@@ -5199,21 +5186,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A269663.P428375442209628029
-
-/-! ## A269663.P14866302546979257449
-
-`A086870(n+1)+A086870(n+1)%A086870(n+2)`
--/
-
-namespace A269663.P14866302546979257449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086870 (n + 1) + Int.tmod (A086870 (n + 1)) (A086870 (n + 2))
-
-end
-
-end A269663.P14866302546979257449
 
 /-! ## A269663.P13781823234818804769
 
@@ -8423,29 +8395,6 @@ namespace A269697
 /-- `∑[A269698(n-1)+a(n-1)]` -/
 def P2397868405669354565.Spec : Prop :=
   ∀ n, P2397868405669354565.a n = A269697 n
-
-end A269697
-
-/-! ## A269697.P6505897633987874547
-
-`A269695(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A269697.P6505897633987874547
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A269695 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A269697.P6505897633987874547
-
-namespace A269697
-
-/-- `A269695(n%(n+1))+a(n-1)` -/
-def P6505897633987874547.Spec : Prop :=
-  ∀ n, P6505897633987874547.a n = A269697 n
 
 end A269697
 

@@ -3173,27 +3173,6 @@ end
 end A327648.P284825866855835370
 
 /-!
-# A327651: Composite numbers k coprime to 8 such that k divides Pell(k - Kronecker(8,k)), Pell = A000129.
-
-The programs for A327651, there is no canonical definition to state claims against.
--/
-
-/-! ## A327651.P18076229111193949443
-
-`A337233(A018825(n+1)%A337737(2*(n+2)))`
--/
-
-namespace A327651.P18076229111193949443
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A337233 (Int.tmod (A018825 (n + 1)) (A337737 (2 * (n + 2)))).toNat
-
-end
-
-end A327651.P18076229111193949443
-
-/-!
 # A327652: Intersection of A099011 and A327651.
 
 The programs for A327652, there is no canonical definition to state claims against.
@@ -4052,12 +4031,12 @@ def P12348804663230693634.Spec : Prop :=
 
 end A327666
 
-/-! ## A327666.P12059337403006335799
+/-! ## A327666.P13863439883891666919
 
-`∑[(-1)^∑{e}[n+1, #]*∏{p}[n+1, -1%#]]`
+`∑[(-1)^∑{e}[n+1, #]*∏{p}[n+1, -1]]`
 -/
 
-namespace A327666.P12059337403006335799
+namespace A327666.P13863439883891666919
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -4067,20 +4046,20 @@ def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ (∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p) * (∏ p ∈ Nat.primeFactors (f3 n), Int.tmod (-1) (p : ℤ))
+  (-1) ^ (∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p) * (∏ p ∈ Nat.primeFactors (f3 n), (-1))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A327666.P12059337403006335799
+end A327666.P13863439883891666919
 
 namespace A327666
 
-/-- `∑[(-1)^∑{e}[n+1, #]*∏{p}[n+1, -1%#]]` -/
-def P12059337403006335799.Spec : Prop :=
-  ∀ n, P12059337403006335799.a n = A327666 (n + 1)
+/-- `∑[(-1)^∑{e}[n+1, #]*∏{p}[n+1, -1]]` -/
+def P13863439883891666919.Spec : Prop :=
+  ∀ n, P13863439883891666919.a n = A327666 (n + 1)
 
 end A327666
 

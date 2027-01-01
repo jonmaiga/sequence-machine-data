@@ -28,7 +28,6 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -5630,27 +5629,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046532.P12019873248384368351
-
-/-!
-# A046533: First denominator and then numerator of 1/2-Pascal triangle (by row), excluding 2's.
-
-The programs for A046533, there is no canonical definition to state claims against.
--/
-
-/-! ## A046533.P10155254437075878505
-
-`A226190(A046582(n+1)%A083184(n+1))`
--/
-
-namespace A046533.P10155254437075878505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226190 (Int.tmod (A046582 (n + 1)) (A083184 (n + 1))).toNat
-
-end
-
-end A046533.P10155254437075878505
 
 /-!
 # A046534: First numerator and then denominator of the 1/3-Pascal triangle (by row). To get a 1/3-Pascal triangle, replace "2" in the third row of the Pascal triangle with "1/3" and calculate all other rows as in the Pascal triangle.

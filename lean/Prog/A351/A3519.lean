@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -63,7 +62,6 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -668,24 +666,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351907.P6991407956539038166
-
-/-! ## A351907.P437374970355471508
-
-`Δ[A351908(A028310(n))%A016900(n)]`
--/
-
-namespace A351907.P437374970355471508
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351908 (A028310 n).toNat) (A016900 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A351907.P437374970355471508
 
 /-! ## A351907.P5906606990886272859
 
@@ -2509,27 +2489,6 @@ end
 end A351938.P13192974272135675713
 
 /-!
-# A351939: Irregular triangle read by rows: the n-th row contains the values 0..2^n-1 sorted first by Hamming weight and then by position in reflected Gray code.
-
-The programs for A351939, there is no canonical definition to state claims against.
--/
-
-/-! ## A351939.P7084897692889739182
-
-`A115352(A276441(n+1))%A118756(n+1)`
--/
-
-namespace A351939.P7084897692889739182
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A115352 (A276441 (n + 1)).toNat) (A118756 (n + 1))
-
-end
-
-end A351939.P7084897692889739182
-
-/-!
 # A351940: a(n) is the number of partitions of the set {1,2,...,n} into lists having a prime number of elements.
 
 The programs for A351940, there is no canonical definition to state claims against.
@@ -4341,29 +4300,6 @@ namespace A351953
 /-- `A342001(A276076(A225901(n)))` -/
 def P12422139757249628977.Spec : Prop :=
   ∀ n, P12422139757249628977.a n = A351953 n
-
-end A351953
-
-/-! ## A351953.P8880540130722578956
-
-`A342002(A225901(n)%A090165(n+4))`
--/
-
-namespace A351953.P8880540130722578956
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342002 (Int.tmod (A225901 n) (A090165 (n + 4))).toNat
-
-end
-
-end A351953.P8880540130722578956
-
-namespace A351953
-
-/-- `A342002(A225901(n)%A090165(n+4))` -/
-def P8880540130722578956.Spec : Prop :=
-  ∀ n, P8880540130722578956.a n = A351953 n
 
 end A351953
 

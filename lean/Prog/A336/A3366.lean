@@ -44,7 +44,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -88,7 +87,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2272,27 +2270,6 @@ theorem P4206441055155205716.correct : P4206441055155205716.Spec := by
 end A336627
 
 /-!
-# A336628: Numbers k that have 3 divisors d1, d2, d3 such that d1 < d2 < d3 < 2*d1 and are pairwise coprime and d1*d2*d3 = k.
-
-The programs for A336628, there is no canonical definition to state claims against.
--/
-
-/-! ## A336628.P3706969261032068640
-
-`A336442(A277599(n+1)%A019061(2*n+5))`
--/
-
-namespace A336628.P3706969261032068640
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336442 (Int.tmod (A277599 (n + 1)) (A019061 (2 * n + 5))).toNat
-
-end
-
-end A336628.P3706969261032068640
-
-/-!
 # A336630: a(n) = 2*F(2*n+1) + 4*F(n+1)*F(n-1) for n > 0, with a(0) = 0 and F(n) = A000045(n).
 
 The programs for A336630, the canonical program `A336630.P2578296160054186430` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A336630 has offset 0).
@@ -2665,66 +2642,6 @@ end A336639.P12601152308077299929
 
 The programs for A336640, there is no canonical definition to state claims against.
 -/
-
-/-! ## A336640.P3861286748618357305
-
-`A056239(A359681(n)%A229241(n+1))`
--/
-
-namespace A336640.P3861286748618357305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A359681 n) (A229241 (n + 1))).toNat
-
-end
-
-end A336640.P3861286748618357305
-
-/-! ## A336640.P8510950685077419807
-
-`A056239(A359681(n))%A229862(n+1)`
--/
-
-namespace A336640.P8510950685077419807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056239 (A359681 n).toNat) (A229862 (n + 1))
-
-end
-
-end A336640.P8510950685077419807
-
-/-! ## A336640.P7436303526041948705
-
-`A056239(A359681(n)%A117458(n+1))`
--/
-
-namespace A336640.P7436303526041948705
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A359681 n) (A117458 (n + 1))).toNat
-
-end
-
-end A336640.P7436303526041948705
-
-/-! ## A336640.P10023235623321284079
-
-`A196050(A359681(n))%A274770(n+1)`
--/
-
-namespace A336640.P10023235623321284079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196050 (A359681 n).toNat) (A274770 (n + 1))
-
-end
-
-end A336640.P10023235623321284079
 
 /-! ## A336640.P7228962456308267800
 
@@ -4727,21 +4644,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A336648.P2064746427054247258
-
-/-! ## A336648.P9299845104866102557
-
-`dr(A336476(n+1)%A084161(n))`
--/
-
-namespace A336648.P9299845104866102557
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A336476 (n + 1)) (A084161 n))
-
-end
-
-end A336648.P9299845104866102557
 
 /-! ## A336648.P12152879406047041015
 
@@ -7878,21 +7780,6 @@ end A336680.P4067597143214722494
 
 The programs for A336682, there is no canonical definition to state claims against.
 -/
-
-/-! ## A336682.P16351298186554294982
-
-`A055640(A079475(n)%A141214(n))`
--/
-
-namespace A336682.P16351298186554294982
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055640 (Int.tmod (A079475 n) (A141214 n)).toNat
-
-end
-
-end A336682.P16351298186554294982
 
 /-! ## A336682.P13960936052350589789
 

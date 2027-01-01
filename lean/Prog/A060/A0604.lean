@@ -38,6 +38,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -101,6 +102,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6384,21 +6387,6 @@ end
 
 end A060450.P12495925563102588482
 
-/-! ## A060450.P13953619582334542438
-
-`ceil((row(n)-col(n))/2)%A334329(n+1)`
--/
-
-namespace A060450.P13953619582334542438
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℚ) / 2⌉ (A334329 (n + 1))
-
-end
-
-end A060450.P13953619582334542438
-
 /-! ## A060450.P18317542910273795054
 
 `A244415(A025626(n+1))`
@@ -6723,21 +6711,6 @@ end A060453
 The programs for A060454, there is no canonical definition to state claims against.
 -/
 
-/-! ## A060454.P13035799987633760763
-
-`A060452(n+2)%(A093472(n)^3)`
--/
-
-namespace A060454.P13035799987633760763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060452 (n + 2)) (A093472 n ^ 3)
-
-end
-
-end A060454.P13035799987633760763
-
 /-! ## A060454.P13722392510190412659
 
 `A060452(n+2)+A000038(A283613(n))`
@@ -6752,21 +6725,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060454.P13722392510190412659
-
-/-! ## A060454.P4946383686849423962
-
-`A060452(n+2)%A005897(A008527(n))`
--/
-
-namespace A060454.P4946383686849423962
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060452 (n + 2)) (A005897 (A008527 n).toNat)
-
-end
-
-end A060454.P4946383686849423962
 
 /-! ## A060454.P15619065558820638433
 
@@ -6895,29 +6853,6 @@ namespace A060455
 /-- `A106609(A106609(ceil(3*2^(n-3)))+1)` -/
 def P16468993058918061508.Spec : Prop :=
   ∀ n, P16468993058918061508.a n = A060455 n
-
-end A060455
-
-/-! ## A060455.P13676272609435803758
-
-`A016921(A009714(n+2)%A339615(3*n+2))`
--/
-
-namespace A060455.P13676272609435803758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016921 (Int.tmod (A009714 (n + 2)) (A339615 (3 * n + 2))).toNat
-
-end
-
-end A060455.P13676272609435803758
-
-namespace A060455
-
-/-- `A016921(A009714(n+2)%A339615(3*n+2))` -/
-def P13676272609435803758.Spec : Prop :=
-  ∀ n, P13676272609435803758.a n = A060455 n
 
 end A060455
 
@@ -8041,6 +7976,10 @@ namespace A060460
 /-- `-xor(5^n+n+5^n, -1)` -/
 def P12834330698564147750.Spec : Prop :=
   ∀ n, P12834330698564147750.a n = A060460 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12834330698564147750.correct : P12834330698564147750.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A060460] [A060460.P12834330698564147750.a, A060460.P1071313539857256782.a] []
 
 end A060460
 
@@ -12807,6 +12746,10 @@ namespace A060488
 /-- `∑[∑[3-xor(n, -1)]]` -/
 def P5115382815640124490.Spec : Prop :=
   ∀ n, P5115382815640124490.a n = A060488 (n + 3)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5115382815640124490.correct : P5115382815640124490.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A060488] [A060488.P5115382815640124490.f2, A060488.P5115382815640124490.f1, A060488.P5115382815640124490.a, A060488.P15699752526811509753.a] []
 
 end A060488
 

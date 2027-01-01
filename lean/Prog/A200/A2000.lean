@@ -78,6 +78,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -1142,6 +1143,10 @@ namespace A200039
 /-- `∑[2*(2*or(1, n)+n-2)]` -/
 def P4080557935119495260.Spec : Prop :=
   ∀ n, P4080557935119495260.a n = A200039 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4080557935119495260.correct : P4080557935119495260.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A200039] [A200039.P4080557935119495260.f1, A200039.P4080557935119495260.a, A200039.P13130355510944201552.f1, A200039.P13130355510944201552.a] []
 
 end A200039
 

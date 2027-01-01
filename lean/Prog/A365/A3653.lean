@@ -87,7 +87,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
@@ -4099,21 +4098,6 @@ end A365341
 The programs for A365344, there is no canonical definition to state claims against.
 -/
 
-/-! ## A365344.P1789518102544222185
-
-`A366543(n)%A003064(n)`
--/
-
-namespace A365344.P1789518102544222185
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366543 n) (A003064 n)
-
-end
-
-end A365344.P1789518102544222185
-
 /-! ## A365344.P10063169715129363195
 
 `lcm(A123271(n+2), A366543(n))`
@@ -7221,21 +7205,6 @@ end
 
 end A365383.P9833582001121292434
 
-/-! ## A365383.P10445377955542971829
-
-`row(A255555(n+1)%A103393(3*n+1))`
--/
-
-namespace A365383.P10445377955542971829
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A255555 (n + 1)) (A103393 (3 * n + 1))).toNat
-
-end
-
-end A365383.P10445377955542971829
-
 /-!
 # A365385: a(n) = A331410(A163511(n)).
 
@@ -7890,21 +7859,6 @@ end
 
 end A365395.P9003422607567889750
 
-/-! ## A365395.P4683416319068727007
-
-`A366792(n)%A045544(n+1)`
--/
-
-namespace A365395.P4683416319068727007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366792 n) (A045544 (n + 1))
-
-end
-
-end A365395.P4683416319068727007
-
 /-! ## A365395.P8551447613200726753
 
 `A366792(n)+A053399(A022166(n))`
@@ -7919,21 +7873,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365395.P8551447613200726753
-
-/-! ## A365395.P6113820976304808503
-
-`A366792(n)%A002907(n)`
--/
-
-namespace A365395.P6113820976304808503
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366792 n) (A002907 n)
-
-end
-
-end A365395.P6113820976304808503
 
 /-! ## A365395.P3368736151751402359
 

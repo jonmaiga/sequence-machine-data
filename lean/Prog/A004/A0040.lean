@@ -159,21 +159,6 @@ end
 
 end A004000.P1486734780422573217
 
-/-! ## A004000.P13804646369368420816
-
-`A036839(a(A023443(n)))%A019687(n)` with `a(0)=1`
--/
-
-namespace A004000.P13804646369368420816
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A036839 (a (A023443 n).toNat).toNat) (A019687 n)
-
-end
-
-end A004000.P13804646369368420816
-
 /-! ## A004000.P1928411273432275434
 
 `A004185(A052008(a(n-1)))` with `a(0)=1`

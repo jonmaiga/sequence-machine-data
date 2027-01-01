@@ -12060,26 +12060,30 @@ theorem P16456801704906945593.correct : P16456801704906945593.Spec := by
 
 end A115099
 
-/-! ## A115099.P3543087900557504448
+/-! ## A115099.P3413381661608163875
 
-`a(n-1)-((4-a(n-1))%a(n-1)-a(n-1))` with `a(0)=4`
+`a(n-1)-(4-a(n-1)-a(n-1))` with `a(0)=4`
 -/
 
-namespace A115099.P3543087900557504448
+namespace A115099.P3413381661608163875
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  a (n - 1) - (Int.tmod (4 - a (n - 1)) (a (n - 1)) - a (n - 1))
+  a (n - 1) - (4 - a (n - 1) - a (n - 1))
 
 end
 
-end A115099.P3543087900557504448
+end A115099.P3413381661608163875
 
 namespace A115099
 
-/-- `a(n-1)-((4-a(n-1))%a(n-1)-a(n-1))` -/
-def P3543087900557504448.Spec : Prop :=
-  ∀ n, P3543087900557504448.a n = A115099 n
+/-- `a(n-1)-(4-a(n-1)-a(n-1))` -/
+def P3413381661608163875.Spec : Prop :=
+  ∀ n, P3413381661608163875.a n = A115099 n
+
+/-- Found by the tactic `unfold_ring`. -/
+theorem P3413381661608163875.correct : P3413381661608163875.Spec := by
+  sequence_tactic Tactics.unfold_ring [A115099] [A115099.P3413381661608163875.a, A115099.P16349918366020435609.a] []
 
 end A115099
 

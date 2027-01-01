@@ -20,6 +20,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -81,7 +82,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -3315,52 +3315,6 @@ def P3611010439213320527.Spec : Prop :=
 
 end A201635
 
-/-! ## A201635.P6160600517359301818
-
-`abs(A112555(A245300(n))%(A048337(n+1)+1))`
--/
-
-namespace A201635.P6160600517359301818
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A112555 (A245300 n).toNat) (A048337 (n + 1) + 1)|
-
-end
-
-end A201635.P6160600517359301818
-
-namespace A201635
-
-/-- `abs(A112555(A245300(n))%(A048337(n+1)+1))` -/
-def P6160600517359301818.Spec : Prop :=
-  ∀ n, P6160600517359301818.a n = A201635 n
-
-end A201635
-
-/-! ## A201635.P13746176951790585423
-
-`abs(A112555(A245300(n))%A245824(n+2))`
--/
-
-namespace A201635.P13746176951790585423
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A112555 (A245300 n).toNat) (A245824 (n + 2))|
-
-end
-
-end A201635.P13746176951790585423
-
-namespace A201635
-
-/-- `abs(A112555(A245300(n))%A245824(n+2))` -/
-def P13746176951790585423.Spec : Prop :=
-  ∀ n, P13746176951790585423.a n = A201635 n
-
-end A201635
-
 /-!
 # A201636: Triangle read by rows, n>=0, k>=0, T(0,0) = 1, T(n,k) = Sum_{j=0..k} (C(n+k,k-j)*(-1)^(k-j)*2^(n-j)*Sum_{i=0..j} (C(n+j,i)*|S(n+j-i,j-i)|)), S = Stirling number of first kind.
 
@@ -6133,23 +6087,23 @@ end A201695
 The programs for A201696, there is no canonical definition to state claims against.
 -/
 
-/-! ## A201696.P8780486537062447577
+/-! ## A201696.P8915134094737208603
 
-`A201700(∑[7-(6-a(n-1))%n])` with `a(0)=1, a(1)=13, a(2)=5`
+`A201700(∑[7-(6-a(n-1))])` with `a(0)=1, a(1)=13, a(2)=5`
 -/
 
-namespace A201696.P8780486537062447577
+namespace A201696.P8915134094737208603
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 13, 5] fun n f1 =>
-  7 - Int.tmod (6 - f1 (n - 1)) (n : ℤ)
+  7 - (6 - f1 (n - 1))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A201700 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
 
 end
 
-end A201696.P8780486537062447577
+end A201696.P8915134094737208603
 
 /-!
 # A201697: Number of nX5 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
@@ -6157,23 +6111,23 @@ end A201696.P8780486537062447577
 The programs for A201697, there is no canonical definition to state claims against.
 -/
 
-/-! ## A201697.P8393466082453708914
+/-! ## A201697.P13329255770555531902
 
-`A201700(∑[7-(6-a(n-1))%n])` with `a(0)=15, a(1)=5`
+`A201700(∑[7-(6-a(n-1))])` with `a(0)=15, a(1)=5`
 -/
 
-namespace A201697.P8393466082453708914
+namespace A201697.P13329255770555531902
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.rec [15, 5] fun n f1 =>
-  7 - Int.tmod (6 - f1 (n - 1)) (n : ℤ)
+  7 - (6 - f1 (n - 1))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A201700 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
 
 end
 
-end A201697.P8393466082453708914
+end A201697.P13329255770555531902
 
 /-!
 # A201698: Number of nX6 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.

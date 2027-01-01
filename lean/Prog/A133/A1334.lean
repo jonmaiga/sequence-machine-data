@@ -103,7 +103,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -12270,24 +12269,6 @@ end A133496
 
 The programs for A133497, there is no canonical definition to state claims against.
 -/
-
-/-! ## A133497.P3457289674858247791
-
-`A098573(n+1)-n%Δ[A098573(n+2)]`
--/
-
-namespace A133497.P3457289674858247791
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098573 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098573 (n + 1) - Int.tmod (n : ℤ) (f1 (n + 1) - f1 n)
-
-end
-
-end A133497.P3457289674858247791
 
 /-! ## A133497.P2076083423223957923
 

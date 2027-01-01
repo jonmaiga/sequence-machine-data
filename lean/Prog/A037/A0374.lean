@@ -39,7 +39,6 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -1543,29 +1542,6 @@ def P9349807985274030255.Spec : Prop :=
 
 end A037414
 
-/-! ## A037414.P7086382610401947471
-
-`A342802(A037409(n+1)%A023545(n+1))`
--/
-
-namespace A037414.P7086382610401947471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342802 (Int.tmod (A037409 (n + 1)) (A023545 (n + 1))).toNat
-
-end
-
-end A037414.P7086382610401947471
-
-namespace A037414
-
-/-- `A342802(A037409(n+1)%A023545(n+1))` -/
-def P7086382610401947471.Spec : Prop :=
-  ∀ n, P7086382610401947471.a n = A037414 (n + 1)
-
-end A037414
-
 /-!
 # A037415: Positive numbers having the same set of digits in base 2 and base 10.
 
@@ -2256,21 +2232,6 @@ end A037428.P14726915507050654828
 
 The programs for A037431, there is no canonical definition to state claims against.
 -/
-
-/-! ## A037431.P8223849281422627987
-
-`A037395(A177913(n+1)%A062666(n+1))`
--/
-
-namespace A037431.P8223849281422627987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037395 (Int.tmod (A177913 (n + 1)) (A062666 (n + 1))).toNat
-
-end
-
-end A037431.P8223849281422627987
 
 /-! ## A037431.P9378594834241657925
 

@@ -1926,21 +1926,6 @@ end
 
 end A117308.P16058973265646666098
 
-/-! ## A117308.P1547596486343783398
-
-`A079310(A029747(n+1)%(A093370(3*n+1)+2))`
--/
-
-namespace A117308.P1547596486343783398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079310 (Int.tmod (A029747 (n + 1)) (A093370 (3 * n + 1) + 2)).toNat
-
-end
-
-end A117308.P1547596486343783398
-
 /-!
 # A117309: Triangular numbers for which the sum of the digits is a hexagonal number.
 

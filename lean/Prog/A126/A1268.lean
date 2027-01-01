@@ -6437,21 +6437,6 @@ end
 
 end A126863.P9085287737293200626
 
-/-! ## A126863.P13157575169883261066
-
-`A105736(A090381(n)%A256055(2*(n+1)))`
--/
-
-namespace A126863.P13157575169883261066
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105736 (Int.tmod (A090381 n) (A256055 (2 * (n + 1)))).toNat
-
-end
-
-end A126863.P13157575169883261066
-
 /-!
 # A126864: a(n) = gcd(n, Product_{p|n} (p-1)), where the product is over the distinct primes, p, that divide n.
 

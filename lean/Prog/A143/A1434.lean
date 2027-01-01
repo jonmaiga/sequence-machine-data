@@ -1218,21 +1218,6 @@ end
 
 end A143414.P9803865123503963827
 
-/-! ## A143414.P12460510843777097969
-
-`A065920(n)+A065920(n)%A001518(n)`
--/
-
-namespace A143414.P12460510843777097969
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065920 n + Int.tmod (A065920 n) (A001518 n)
-
-end
-
-end A143414.P12460510843777097969
-
 /-!
 # A143415: Another sequence of Apery-like numbers for the constant 1/e: a(n) = 1/(n+1)!*Sum_{k = 0..n-1} C(n-1,k)*(2*n-k)!.
 
@@ -2560,36 +2545,6 @@ def P1661098765329732857.Spec : Prop :=
 
 end A143425
 
-/-! ## A143425.P3095123280950515027
-
-`ceil((2^A127093((n+1)%comp[∑[n]])-1)/2)`
--/
-
-namespace A143425.P3095123280950515027
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((2 : ℚ) ^ (A127093 ((n + 1) % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n) : ℤ) - 1) / 2⌉
-
-end
-
-end A143425.P3095123280950515027
-
-namespace A143425
-
-/-- `ceil((2^A127093((n+1)%comp[∑[n]])-1)/2)` -/
-def P3095123280950515027.Spec : Prop :=
-  ∀ n, P3095123280950515027.a n = A143425 (n + 1)
-
-end A143425
-
 /-! ## A143425.P6201374070829980009
 
 `and(-A054522(n+1), 2^(n-C(∑[char[∑[n]]], 2)))`
@@ -2944,21 +2899,6 @@ end
 
 end A143428.P16386564844371717791
 
-/-! ## A143428.P5339365180202126876
-
-`A082466(A002476(n+1)%A245372(n+1))`
--/
-
-namespace A143428.P5339365180202126876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082466 (Int.tmod (A002476 (n + 1)) (A245372 (n + 1))).toNat
-
-end
-
-end A143428.P5339365180202126876
-
 /-! ## A143428.P2145463087093791864
 
 `A082466(A002476(n+1))+A000038(A000125(n))`
@@ -2988,21 +2928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143428.P17632616372882789597
-
-/-! ## A143428.P10542828312819913649
-
-`A082466(A002476(n+1))%A130058(n+5)`
--/
-
-namespace A143428.P10542828312819913649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A082466 (A002476 (n + 1)).toNat) (A130058 (n + 5))
-
-end
-
-end A143428.P10542828312819913649
 
 /-!
 # A143429: Least a(n) prime == 1 mod 6 such that q(n)*(q(n)+a(n))-1 is prime with q(i)=i-th prime == -1 mod 6.
@@ -6545,21 +6470,6 @@ end
 
 end A143453.P362039666532891660
 
-/-! ## A143453.P17239749612381817812
-
-`A064988(A141539(n))%A000040(A002445(n))`
--/
-
-namespace A143453.P17239749612381817812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064988 (A141539 n).toNat) (A000040 (A002445 n).toNat)
-
-end
-
-end A143453.P17239749612381817812
-
 /-!
 # A143454: Expansion of 1/(x^k*(1 - x - 3*x^(k+1))) for k=3.
 
@@ -7232,21 +7142,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143461.P7951056274804427418
-
-/-! ## A143461.P8130347709493230079
-
-`A051049(A292477(n)%A103044(n+1))`
--/
-
-namespace A143461.P8130347709493230079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051049 (Int.tmod (A292477 n) (A103044 (n + 1))).toNat
-
-end
-
-end A143461.P8130347709493230079
 
 /-!
 # A143462: Expansion of 1/(1 + 4*x + 8*x^2).

@@ -44,7 +44,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
@@ -91,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -1613,21 +1611,6 @@ end A331630.P10384053550639520158
 
 The programs for A331631, there is no canonical definition to state claims against.
 -/
-
-/-! ## A331631.P11997748570236707036
-
-`A064614(A101943(n)%A309671(n+1))`
--/
-
-namespace A331631.P11997748570236707036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064614 (Int.tmod (A101943 n) (A309671 (n + 1))).toNat
-
-end
-
-end A331631.P11997748570236707036
 
 /-! ## A331631.P6231173171491833882
 
@@ -5968,21 +5951,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331694.P10843420347789839092
-
-/-! ## A331694.P5396564315868445586
-
-`A187795(n+1)+A284326(n+1)%A109860(A109860(n))`
--/
-
-namespace A331694.P5396564315868445586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187795 (n + 1) + Int.tmod (A284326 (n + 1)) (A109860 (A109860 n).toNat)
-
-end
-
-end A331694.P5396564315868445586
 
 /-! ## A331694.P5552322086272468878
 

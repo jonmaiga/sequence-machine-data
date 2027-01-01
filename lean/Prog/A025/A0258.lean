@@ -33,6 +33,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -59,7 +60,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C006
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
 import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -16408,32 +16408,6 @@ def P7518756655606934578.Spec : Prop :=
 
 end A025861
 
-/-! ## A025861.P10235571852854307125
-
-`Δ[A029236(n+7+n)%A225957(n)]`
--/
-
-namespace A025861.P10235571852854307125
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029236 (n + 7 + n)) (A225957 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A025861.P10235571852854307125
-
-namespace A025861
-
-/-- `Δ[A029236(n+7+n)%A225957(n)]` -/
-def P10235571852854307125.Spec : Prop :=
-  ∀ n, P10235571852854307125.a n = A025861 n
-
-end A025861
-
 /-!
 # A025862: Expansion of 1/((1-x^4)*(1-x^5)*(1-x^10)).
 
@@ -18088,32 +18062,6 @@ namespace A025868
 /-- `Δ[A029359(2*n+5)]` -/
 def P17739871985133295217.Spec : Prop :=
   ∀ n, P17739871985133295217.a n = A025868 n
-
-end A025868
-
-/-! ## A025868.P12909240788819783895
-
-`Δ[A029359(A004273(n+3))%A000447(n+1)]`
--/
-
-namespace A025868.P12909240788819783895
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029359 (A004273 (n + 3)).toNat) (A000447 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A025868.P12909240788819783895
-
-namespace A025868
-
-/-- `Δ[A029359(A004273(n+3))%A000447(n+1)]` -/
-def P12909240788819783895.Spec : Prop :=
-  ∀ n, P12909240788819783895.a n = A025868 n
 
 end A025868
 

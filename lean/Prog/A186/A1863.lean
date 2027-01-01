@@ -111,6 +111,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -9100,29 +9101,6 @@ def P5767654997582807280.Spec : Prop :=
 
 end A186342
 
-/-! ## A186342.P3172200286390446634
-
-`A004526(A288999(n+1)%A252910(n+1))`
--/
-
-namespace A186342.P3172200286390446634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004526 (Int.tmod (A288999 (n + 1)) (A252910 (n + 1))).toNat
-
-end
-
-end A186342.P3172200286390446634
-
-namespace A186342
-
-/-- `A004526(A288999(n+1)%A252910(n+1))` -/
-def P3172200286390446634.Spec : Prop :=
-  ∀ n, P3172200286390446634.a n = A186342 (n + 1)
-
-end A186342
-
 /-!
 # A186343: Adjusted joint rank sequence of (f(i)) and (g(j)) with f(i) before g(j) when f(i)=g(j), where f and g are the pentagonal numbers and the octagonal numbers. Complement of A186342.
 
@@ -10008,29 +9986,6 @@ namespace A186345
 /-- `A136602(n+1)+A000267(A000096(n))` -/
 def P15688669439740638447.Spec : Prop :=
   ∀ n, P15688669439740638447.a n = A186345 (n + 1)
-
-end A186345
-
-/-! ## A186345.P3774134480499414022
-
-`A000267(A000096(n))%A121036(n+1)+n`
--/
-
-namespace A186345.P3774134480499414022
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000267 (A000096 n).toNat) (A121036 (n + 1)) + (n : ℤ)
-
-end
-
-end A186345.P3774134480499414022
-
-namespace A186345
-
-/-- `A000267(A000096(n))%A121036(n+1)+n` -/
-def P3774134480499414022.Spec : Prop :=
-  ∀ n, P3774134480499414022.a n = A186345 (n + 1)
 
 end A186345
 
@@ -14737,6 +14692,10 @@ namespace A186355
 def P8253952532989667347.Spec : Prop :=
   ∀ n, P8253952532989667347.a n = A186355 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8253952532989667347.correct : P8253952532989667347.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A186355] [A186355.P8253952532989667347.f1, A186355.P8253952532989667347.a, A186355.P4572904188380755256.f1, A186355.P4572904188380755256.a] []
+
 end A186355
 
 /-! ## A186355.P9274228639176500487
@@ -19076,32 +19035,6 @@ def P15526848370343105714.Spec : Prop :=
 
 end A186382
 
-/-! ## A186382.P13974888678978801205
-
-`ceil(∑[(n+1)/4]+n%(n+1))`
--/
-
-namespace A186382.P13974888678978801205
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈∑ j ∈ Finset.range (n + 1), f1 j + ((n % (n + 1) : ℕ) : ℚ)⌉
-
-end
-
-end A186382.P13974888678978801205
-
-namespace A186382
-
-/-- `ceil(∑[(n+1)/4]+n%(n+1))` -/
-def P13974888678978801205.Spec : Prop :=
-  ∀ n, P13974888678978801205.a n = A186382 (n + 1)
-
-end A186382
-
 /-! ## A186382.P7840100523162650134
 
 `ceil(A246172(n+1)/4)`
@@ -22778,32 +22711,6 @@ namespace A186390
 /-- `comp[lcm(5, n)]+round(n²/12)` -/
 def P3413609393486150777.Spec : Prop :=
   ∀ n, P3413609393486150777.a n = A186390 (n + 1)
-
-end A186390
-
-/-! ## A186390.P8678975605820513645
-
-`ceil(∑[(n+1)/6]+n%(n+1))`
--/
-
-namespace A186390.P8678975605820513645
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈∑ j ∈ Finset.range (n + 1), f1 j + ((n % (n + 1) : ℕ) : ℚ)⌉
-
-end
-
-end A186390.P8678975605820513645
-
-namespace A186390
-
-/-- `ceil(∑[(n+1)/6]+n%(n+1))` -/
-def P8678975605820513645.Spec : Prop :=
-  ∀ n, P8678975605820513645.a n = A186390 (n + 1)
 
 end A186390
 

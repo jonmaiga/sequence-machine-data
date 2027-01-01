@@ -32,6 +32,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
@@ -85,7 +86,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -644,24 +644,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316014.P17424879766656725853
-
-/-! ## A316014.P12140410949289322697
-
-`∑[A086374(8*n+1)%A262488(10*n+2)]`
--/
-
-namespace A316014.P12140410949289322697
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A086374 (8 * n + 1)) (A262488 (10 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A316014.P12140410949289322697
 
 /-!
 # A316015: Coordination sequence Gal.6.608.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -3091,20 +3073,20 @@ end
 
 end A316058.P13510724956293279476
 
-/-! ## A316058.P703547741009100299
+/-! ## A316058.P16409239114269932906
 
-`A165326(A000041(3*(n+1)))+floor(n/10)+5*n%10`
+`A165326(A000041(3*(n+1)))+floor(n/10)+5*n`
 -/
 
-namespace A316058.P703547741009100299
+namespace A316058.P16409239114269932906
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165326 (A000041 (3 * (n + 1))).toNat + (⌊(n : ℚ) / 10⌋ + ((5 * (n % 10) : ℕ) : ℤ))
+  A165326 (A000041 (3 * (n + 1))).toNat + (⌊(n : ℚ) / 10⌋ + (5 * n : ℤ))
 
 end
 
-end A316058.P703547741009100299
+end A316058.P16409239114269932906
 
 /-! ## A316058.P859667095597350861
 
@@ -5023,27 +5005,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A316094.P10736831136138502745
-
-/-! ## A316094.P13590624878580082174
-
-`eq[0, n%2-a(floor(n/2))]%A084955(n+1)` with `a(0)=1`
--/
-
-namespace A316094.P13590624878580082174
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [1] fun n f2 =>
-  ((n % 2 : ℕ) : ℤ) - f2 ⌊(n : ℚ) / 2⌋.toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ) (A084955 (n + 1))
-
-end
-
-end A316094.P13590624878580082174
 
 /-!
 # A316095: Numbers m such that A(m+1) = A(m) + 3, where A() = A005101() are the abundant numbers.

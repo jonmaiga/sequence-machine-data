@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -2527,24 +2526,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230833.P2869100785837311262
-
-/-! ## A230833.P9636298219754554102
-
-`∑[A000787(A008621(4*n))%A107660(n)]`
--/
-
-namespace A230833.P9636298219754554102
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000787 (A008621 (4 * n)).toNat) (A107660 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A230833.P9636298219754554102
 
 /-!
 # A230834: Loeschian semiprimes: semiprimes of the form x^2 + x*y + y^2.
@@ -6451,21 +6432,6 @@ end
 
 end A230861.P3713139695678037352
 
-/-! ## A230861.P15343936993289982763
-
-`(T(n-1,k)-T(n-1,k-1))%A038119(n+1)` with `a(0)=-1, a(1)=-1`
--/
-
-namespace A230861.P15343936993289982763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [-1, -1] fun n a =>
-  Int.tmod (SequenceMachineLib.triUp a n - SequenceMachineLib.triUpLeft a n) (A038119 (n + 1))
-
-end
-
-end A230861.P15343936993289982763
-
 /-! ## A230861.P5035825967682566169
 
 `A230860(n+1)-A016389(A060637(n))`
@@ -7316,97 +7282,51 @@ end
 
 end A230872.P12331276169604405242
 
-/-! ## A230872.P12545455409324269448
+/-! ## A230872.P1045363484084624857
 
-`comp[comp[A231330(n)]%A364990(n+1)]`
+`comp[comp[A231330(n)]]`
 -/
 
-namespace A230872.P12545455409324269448
+namespace A230872.P1045363484084624857
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A231330 n
 
 open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A364990 (n + 1))
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
 
 end
 
-end A230872.P12545455409324269448
+end A230872.P1045363484084624857
 
-/-! ## A230872.P4512585622651568717
+/-! ## A230872.P5176215217049362948
 
-`comp[comp[A230871(n)]%A144482(n+1)]`
+`comp[comp[A230871(n)]]`
 -/
 
-namespace A230872.P4512585622651568717
+namespace A230872.P5176215217049362948
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A230871 n
 
 open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A144482 (n + 1))
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
 
 end
 
-end A230872.P4512585622651568717
-
-/-! ## A230872.P1339076395753279210
-
-`comp[comp[A231330(n)]%A144482(n+1)]`
--/
-
-namespace A230872.P1339076395753279210
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231330 n
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A144482 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A230872.P1339076395753279210
-
-/-! ## A230872.P7178520833775692111
-
-`comp[comp[A230871(n)]%A057180(n+1)]`
--/
-
-namespace A230872.P7178520833775692111
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230871 n
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A057180 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A230872.P7178520833775692111
+end A230872.P5176215217049362948
 
 /-!
 # A230873: Numbers that do not appear in A230871.

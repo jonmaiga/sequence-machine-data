@@ -47,6 +47,7 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -84,7 +85,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -590,21 +590,6 @@ end
 
 end A384120.P13922674761664439101
 
-/-! ## A384120.P850133546169116457
-
-`A242662(A183342(n+1)%A290689(3*n+5))`
--/
-
-namespace A384120.P850133546169116457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242662 (Int.tmod (A183342 (n + 1)) (A290689 (3 * n + 5))).toNat
-
-end
-
-end A384120.P850133546169116457
-
 /-! ## A384120.P17033067318722933499
 
 `A181672(A184173(n))`
@@ -706,21 +691,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A384124.P14156793818601698902
-
-/-! ## A384124.P9871152366341534542
-
-`A325351(A328887(n)%A155875(3*n+2))`
--/
-
-namespace A384124.P9871152366341534542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325351 (Int.tmod (A328887 n) (A155875 (3 * n + 2))).toNat
-
-end
-
-end A384124.P9871152366341534542
 
 /-!
 # A384125: Array read by antidiagonals: T(n,m) is the number of edges in the n X m rook graph K_n X K_m.
@@ -2789,21 +2759,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A384179.P14083246758803578727
-
-/-! ## A384179.P16042815703532201187
-
-`A323903(A347043(n+1)%A124786(n+1))`
--/
-
-namespace A384179.P16042815703532201187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323903 (Int.tmod (A347043 (n + 1)) (A124786 (n + 1))).toNat
-
-end
-
-end A384179.P16042815703532201187
 
 /-! ## A384179.P5186270005241925435
 

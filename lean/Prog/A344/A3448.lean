@@ -1322,35 +1322,6 @@ def P10104577933560732595.Spec : Prop :=
 
 end A344817
 
-/-! ## A344817.P10814866124377241269
-
-`∑[∑{d}[n+1, A123344(#)]%A098196(n+3)]`
--/
-
-namespace A344817.P10814866124377241269
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ d ∈ Nat.divisors (f2 n), A123344 d) (A098196 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A344817.P10814866124377241269
-
-namespace A344817
-
-/-- `∑[∑{d}[n+1, A123344(#)]%A098196(n+3)]` -/
-def P10814866124377241269.Spec : Prop :=
-  ∀ n, P10814866124377241269.a n = A344817 (n + 1)
-
-end A344817
-
 /-! ## A344817.P10012077034517355863
 
 `A344824(A034856(n+2))`
@@ -1713,29 +1684,6 @@ namespace A344821
 /-- `A325678(A132813(n)+A059268(n))` -/
 def P9499896926414988080.Spec : Prop :=
   ∀ n, P9499896926414988080.a n = A344821 (n + 1)
-
-end A344821
-
-/-! ## A344821.P15242856215423114193
-
-`A051037(A210489(n)%A108330(n+1))`
--/
-
-namespace A344821.P15242856215423114193
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051037 (Int.tmod (A210489 n) (A108330 (n + 1))).toNat
-
-end
-
-end A344821.P15242856215423114193
-
-namespace A344821
-
-/-- `A051037(A210489(n)%A108330(n+1))` -/
-def P15242856215423114193.Spec : Prop :=
-  ∀ n, P15242856215423114193.a n = A344821 (n + 1)
 
 end A344821
 
@@ -2698,21 +2646,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344836.P16867903971505115712
-
-/-! ## A344836.P17051990307068095064
-
-`xor(A344834(n)%A001399(n), A344835(n))`
--/
-
-namespace A344836.P17051990307068095064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A344834 n) (A001399 n)) (A344835 n)
-
-end
-
-end A344836.P17051990307068095064
 
 /-!
 # A344837: Square array T(n, k), n, k >= 0, read by antidiagonals; T(n, k) = min(n * 2^max(0, w(k)-w(n)), k * 2^max(0, w(n)-w(k))) (where w = A070939).

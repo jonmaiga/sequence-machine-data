@@ -21,16 +21,12 @@ import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
@@ -3100,29 +3096,6 @@ def P17326991848364616396.Spec : Prop :=
 
 end A018118
 
-/-! ## A018118.P4255168794756596133
-
-`round(2^(n/5))%A102644(n+1)`
--/
-
-namespace A018118.P4255168794756596133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((2 : ℝ) ^ ((n : ℚ) / 5 : ℝ))) (A102644 (n + 1))
-
-end
-
-end A018118.P4255168794756596133
-
-namespace A018118
-
-/-- `round(2^(n/5))%A102644(n+1)` -/
-def P4255168794756596133.Spec : Prop :=
-  ∀ n, P4255168794756596133.a n = A018118 n
-
-end A018118
-
 /-!
 # A018119: Powers of fifth root of 2 rounded up.
 
@@ -4900,52 +4873,8 @@ end A018129.P232867557139209434
 /-!
 # A018130: Powers of fifth root of 6 rounded to nearest integer.
 
-The programs for A018130, the canonical program `A018130.P11323371319505450073` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018130 has offset 0).
-
-The definition of A018130 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 474 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The programs for A018130, there is no canonical definition to state claims against.
 -/
-
-/-! ## A018130.P11323371319505450073
-
-`round(6^(n/5))%A022382(n+1)`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018130
-
-/-- `round(6^(n/5))%A022382(n+1)` -/
-def P11323371319505450073.Spec : Prop :=
-  ∀ n, P11323371319505450073.a n = A018130 n
-
-theorem P11323371319505450073.correct : P11323371319505450073.Spec := by
-  intro n
-  simp only [A018130]
-
-end A018130
-
-/-! ## A018130.P11729106517461733207
-
-`round(6^(n/5))%A287439(n)`
--/
-
-namespace A018130.P11729106517461733207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((6 : ℝ) ^ ((n : ℚ) / 5 : ℝ))) (A287439 n)
-
-end
-
-end A018130.P11729106517461733207
-
-namespace A018130
-
-/-- `round(6^(n/5))%A287439(n)` -/
-def P11729106517461733207.Spec : Prop :=
-  ∀ n, P11729106517461733207.a n = A018130 n
-
-end A018130
 
 /-! ## A018130.P3282083920905971600
 
@@ -4962,14 +4891,6 @@ end
 
 end A018130.P3282083920905971600
 
-namespace A018130
-
-/-- `round(sqrt(A018129(2*n)))` -/
-def P3282083920905971600.Spec : Prop :=
-  ∀ n, P3282083920905971600.a n = A018130 n
-
-end A018130
-
 /-! ## A018130.P5980754241127822552
 
 `ceil(A018129(2*n)/A018131(n))`
@@ -4985,14 +4906,6 @@ end
 
 end A018130.P5980754241127822552
 
-namespace A018130
-
-/-- `ceil(A018129(2*n)/A018131(n))` -/
-def P5980754241127822552.Spec : Prop :=
-  ∀ n, P5980754241127822552.a n = A018130 n
-
-end A018130
-
 /-! ## A018130.P14327930259405010918
 
 `round(root(6^n, 5))`
@@ -5007,14 +4920,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A018130.P14327930259405010918
-
-namespace A018130
-
-/-- `round(root(6^n, 5))` -/
-def P14327930259405010918.Spec : Prop :=
-  ∀ n, P14327930259405010918.a n = A018130 n
-
-end A018130
 
 /-!
 # A018131: Powers of fifth root of 6 rounded up.
@@ -5282,50 +5187,27 @@ end A018132
 /-!
 # A018133: Powers of fifth root of 7 rounded to nearest integer.
 
-The programs for A018133, the canonical program `A018133.P1935935528495860089` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018133 has offset 0).
+The programs for A018133, the canonical program `A018133.P15097136674713158137` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018133 has offset 0).
 
-The definition of A018133 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 477 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018133 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 296 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A018133.P1935935528495860089
-
-`round(7^(n/5))%A022112(n)`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018133
-
-/-- `round(7^(n/5))%A022112(n)` -/
-def P1935935528495860089.Spec : Prop :=
-  ∀ n, P1935935528495860089.a n = A018133 n
-
-theorem P1935935528495860089.correct : P1935935528495860089.Spec := by
-  intro n
-  simp only [A018133]
-
-end A018133
 
 /-! ## A018133.P15097136674713158137
 
 `round(sqrt(7^(2*n/5)))`
+
+The canonical program, it is in `Seq.B000.C004`.
 -/
-
-namespace A018133.P15097136674713158137
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt ((7 : ℝ) ^ ((2 * n : ℚ) / 5 : ℝ)))
-
-end
-
-end A018133.P15097136674713158137
 
 namespace A018133
 
 /-- `round(sqrt(7^(2*n/5)))` -/
 def P15097136674713158137.Spec : Prop :=
   ∀ n, P15097136674713158137.a n = A018133 n
+
+theorem P15097136674713158137.correct : P15097136674713158137.Spec := by
+  intro n
+  simp only [A018133]
 
 end A018133
 
@@ -6802,29 +6684,6 @@ theorem P16654255527489301174.correct : P16654255527489301174.Spec := by
 
 end A018142
 
-/-! ## A018142.P1356699457951983798
-
-`round(10^(n/5))%A000045(n+6)`
--/
-
-namespace A018142.P1356699457951983798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((10 : ℝ) ^ ((n : ℚ) / 5 : ℝ))) (A000045 (n + 6))
-
-end
-
-end A018142.P1356699457951983798
-
-namespace A018142
-
-/-- `round(10^(n/5))%A000045(n+6)` -/
-def P1356699457951983798.Spec : Prop :=
-  ∀ n, P1356699457951983798.a n = A018142 n
-
-end A018142
-
 /-! ## A018142.P4880829045781609691
 
 `ceil(A018143(2*n)/A018143(n))`
@@ -7273,29 +7132,6 @@ def P3977841845538844577.Spec : Prop :=
 theorem P3977841845538844577.correct : P3977841845538844577.Spec := by
   intro n
   simp only [A018145]
-
-end A018145
-
-/-! ## A018145.P17209949508610240302
-
-`round(11^(n/5))%A206143(n+1)`
--/
-
-namespace A018145.P17209949508610240302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((11 : ℝ) ^ ((n : ℚ) / 5 : ℝ))) (A206143 (n + 1))
-
-end
-
-end A018145.P17209949508610240302
-
-namespace A018145
-
-/-- `round(11^(n/5))%A206143(n+1)` -/
-def P17209949508610240302.Spec : Prop :=
-  ∀ n, P17209949508610240302.a n = A018145 n
 
 end A018145
 
@@ -10465,29 +10301,10 @@ end A018162
 /-!
 # A018163: Powers of fifth root of 17 rounded to nearest integer.
 
-The programs for A018163, the canonical program `A018163.P15061714037692496368` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018163 has offset 0).
+The programs for A018163, the canonical program `A018163.P11622540852241462700` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018163 has offset 0).
 
-The definition of A018163 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 378 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018163 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 204 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A018163.P15061714037692496368
-
-`round(17^(n/5))%∑[A066481(n+3)+A000213(n)]`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018163
-
-/-- `round(17^(n/5))%∑[A066481(n+3)+A000213(n)]` -/
-def P15061714037692496368.Spec : Prop :=
-  ∀ n, P15061714037692496368.a n = A018163 n
-
-theorem P15061714037692496368.correct : P15061714037692496368.Spec := by
-  intro n
-  simp only [A018163]
-
-end A018163
 
 /-! ## A018163.P6252334333358495375
 
@@ -10538,23 +10355,19 @@ end A018163
 /-! ## A018163.P11622540852241462700
 
 `ceil(A018162(2*n)/A018164(n))`
+
+The canonical program, it is in `Seq.B002.C000`.
 -/
-
-namespace A018163.P11622540852241462700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A018162 (2 * n) : ℚ) / (A018164 n : ℚ)⌉
-
-end
-
-end A018163.P11622540852241462700
 
 namespace A018163
 
 /-- `ceil(A018162(2*n)/A018164(n))` -/
 def P11622540852241462700.Spec : Prop :=
   ∀ n, P11622540852241462700.a n = A018163 n
+
+theorem P11622540852241462700.correct : P11622540852241462700.Spec := by
+  intro n
+  simp only [A018163]
 
 end A018163
 
@@ -11287,29 +11100,10 @@ end A018168
 /-!
 # A018169: Powers of fifth root of 19 rounded to nearest integer.
 
-The programs for A018169, the canonical program `A018169.P17188329938784537795` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018169 has offset 0).
+The programs for A018169, the canonical program `A018169.P12093362914122516070` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018169 has offset 0).
 
-The definition of A018169 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018169 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 196 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A018169.P17188329938784537795
-
-`round(19^(n/5))%A000079(n+1)`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018169
-
-/-- `round(19^(n/5))%A000079(n+1)` -/
-def P17188329938784537795.Spec : Prop :=
-  ∀ n, P17188329938784537795.a n = A018169 n
-
-theorem P17188329938784537795.correct : P17188329938784537795.Spec := by
-  intro n
-  simp only [A018169]
-
-end A018169
 
 /-! ## A018169.P12898156268064348274
 
@@ -11360,23 +11154,19 @@ end A018169
 /-! ## A018169.P12093362914122516070
 
 `ceil(A018170(2*n)/A018170(n))`
+
+The canonical program, it is in `Seq.B002.C000`.
 -/
-
-namespace A018169.P12093362914122516070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A018170 (2 * n) : ℚ) / (A018170 n : ℚ)⌉
-
-end
-
-end A018169.P12093362914122516070
 
 namespace A018169
 
 /-- `ceil(A018170(2*n)/A018170(n))` -/
 def P12093362914122516070.Spec : Prop :=
   ∀ n, P12093362914122516070.a n = A018169 n
+
+theorem P12093362914122516070.correct : P12093362914122516070.Spec := by
+  intro n
+  simp only [A018169]
 
 end A018169
 
@@ -13367,52 +13157,10 @@ end A018183
 /-!
 # A018184: Powers of fifth root of 24 rounded to nearest integer.
 
-The programs for A018184, the canonical program `A018184.P13875373849819010364` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018184 has offset 0).
+The programs for A018184, the canonical program `A018184.P9355040382713854389` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018184 has offset 0).
 
-The definition of A018184 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 329 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018184 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 182 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A018184.P13875373849819010364
-
-`round(24^(n/5))%(A048488(n+1)+8)`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A018184
-
-/-- `round(24^(n/5))%(A048488(n+1)+8)` -/
-def P13875373849819010364.Spec : Prop :=
-  ∀ n, P13875373849819010364.a n = A018184 n
-
-theorem P13875373849819010364.correct : P13875373849819010364.Spec := by
-  intro n
-  simp only [A018184]
-
-end A018184
-
-/-! ## A018184.P1552827995331501547
-
-`round(24^(n/5))%A159696(n+1)`
--/
-
-namespace A018184.P1552827995331501547
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((24 : ℝ) ^ ((n : ℚ) / 5 : ℝ))) (A159696 (n + 1))
-
-end
-
-end A018184.P1552827995331501547
-
-namespace A018184
-
-/-- `round(24^(n/5))%A159696(n+1)` -/
-def P1552827995331501547.Spec : Prop :=
-  ∀ n, P1552827995331501547.a n = A018184 n
-
-end A018184
 
 /-! ## A018184.P2317626450586813977
 
@@ -13440,23 +13188,19 @@ end A018184
 /-! ## A018184.P9355040382713854389
 
 `ceil(A018185(2*n)/A018185(n))`
+
+The canonical program, it is in `Seq.B002.C000`.
 -/
-
-namespace A018184.P9355040382713854389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A018185 (2 * n) : ℚ) / (A018185 n : ℚ)⌉
-
-end
-
-end A018184.P9355040382713854389
 
 namespace A018184
 
 /-- `ceil(A018185(2*n)/A018185(n))` -/
 def P9355040382713854389.Spec : Prop :=
   ∀ n, P9355040382713854389.a n = A018184 n
+
+theorem P9355040382713854389.correct : P9355040382713854389.Spec := by
+  intro n
+  simp only [A018184]
 
 end A018184
 

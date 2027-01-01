@@ -38,7 +38,6 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -2891,6 +2890,21 @@ end
 
 end A226835.P766762591939849998
 
+/-! ## A226835.P5398507599851150865
+
+`A005843(A226833(n+1))`
+-/
+
+namespace A226835.P5398507599851150865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005843 (A226833 (n + 1)).toNat
+
+end
+
+end A226835.P5398507599851150865
+
 /-! ## A226835.P12185307990689999669
 
 `A004275(A226833(n+1)+1)`
@@ -2950,21 +2964,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226835.P11549103574229866922
-
-/-! ## A226835.P15273023876685987575
-
-`A005843(A226833(n+1)%A017057(n))`
--/
-
-namespace A226835.P15273023876685987575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A226833 (n + 1)) (A017057 n)).toNat
-
-end
-
-end A226835.P15273023876685987575
 
 /-!
 # A226837: E.g.f.: exp( Sum_{n>=1} x^(2*n) / n^2 ) = Sum_{n>=0} a(n)*x^(2*n)/(2*n)!.
@@ -3950,21 +3949,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226853.P11799073980431209441
-
-/-! ## A226853.P17011973902814997151
-
-`A064987(A356232(n+1)%A380405(n+1))`
--/
-
-namespace A226853.P17011973902814997151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064987 (Int.tmod (A356232 (n + 1)) (A380405 (n + 1))).toNat
-
-end
-
-end A226853.P17011973902814997151
 
 /-!
 # A226854: a(n) = (-5*B(n+2) + (2*n+9)*B(n+1) + (2*n+1)*B(n))/4, where the B(i) are Bell numbers (A000110).

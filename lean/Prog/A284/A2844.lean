@@ -9751,24 +9751,6 @@ end A284495.P12171092364374757023
 The programs for A284499, there is no canonical definition to state claims against.
 -/
 
-/-! ## A284499.P5459931034805204304
-
-`A284585(A145569(n))%p?[(n+1)²+1]`
--/
-
-namespace A284499.P5459931034805204304
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2 + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284585 (A145569 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A284499.P5459931034805204304
-
 /-! ## A284499.P9488686322063218990
 
 `A284585(A145569(n))^A056926(A134506(n))`
@@ -9798,21 +9780,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284499.P16567590156998169805
-
-/-! ## A284499.P14165215653539950057
-
-`A284585(A145569(n))%A255748(A081633(n+1))`
--/
-
-namespace A284499.P14165215653539950057
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284585 (A145569 n).toNat) (A255748 (A081633 (n + 1)).toNat)
-
-end
-
-end A284499.P14165215653539950057
 
 /-! ## A284499.P15375033553303230729
 
@@ -9858,19 +9825,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284499.P3718258240811624374
-
-/-! ## A284499.P10964023899902657344
-
-`A284585(A145569(n))%A000040(A000123(n))`
--/
-
-namespace A284499.P10964023899902657344
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A284585 (A145569 n).toNat) (A000040 (A000123 n).toNat)
-
-end
-
-end A284499.P10964023899902657344
 

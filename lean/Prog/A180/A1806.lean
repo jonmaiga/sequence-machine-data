@@ -1438,24 +1438,6 @@ end
 
 end A180621.P6151269547247697397
 
-/-! ## A180621.P717168906296996556
-
-`∑[A180620(-xor(n, -1))%A017605(n)]`
--/
-
-namespace A180621.P717168906296996556
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A180620 (-Int.xor (n : ℤ) (-1)).toNat) (A017605 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A180621.P717168906296996556
-
 /-!
 # A180622: Number of distinct sums i+j, absolute differences |i-j|, products ij and quotients i/j and j/i with 1 <= i, j <= n.
 
@@ -3757,21 +3739,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A180640.P3062042873804568004
-
-/-! ## A180640.P15756879677117417187
-
-`A089189(A184117(n+1)%A128339(n+1))`
--/
-
-namespace A180640.P15756879677117417187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089189 (Int.tmod (A184117 (n + 1)) (A128339 (n + 1))).toNat
-
-end
-
-end A180640.P15756879677117417187
 
 /-! ## A180640.P5080649532691350387
 

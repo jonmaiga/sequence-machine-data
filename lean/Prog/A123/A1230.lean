@@ -90,11 +90,13 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -5135,24 +5137,6 @@ end
 
 end A123034.P6686740241797977345
 
-/-! ## A123034.P2858580912386078181
-
-`record[A020639(A003350(n+1)%A003362(n+1))]`
--/
-
-namespace A123034.P2858580912386078181
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (Int.tmod (A003350 (n + 1)) (A003362 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A123034.P2858580912386078181
-
 /-! ## A123034.P14859370233975242471
 
 `filter[A003350(n+1), A353817(#)]`
@@ -9361,21 +9345,6 @@ end
 
 end A123063.P11396377182726020620
 
-/-! ## A123063.P12186956905308523285
-
-`A028930(A235200(n)%A272773(n))`
--/
-
-namespace A123063.P12186956905308523285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028930 (Int.tmod (A235200 n) (A272773 n)).toNat
-
-end
-
-end A123063.P12186956905308523285
-
 /-! ## A123063.P8659543903893854102
 
 `A107599(A279510(n+2))`
@@ -9689,25 +9658,25 @@ end A123065.P14947516105662661607
 /-!
 # A123066: (Number of numbers <= n with an odd number of distinct prime factors) - (number of numbers <= n with an even number of distinct prime factors).
 
-The programs for A123066, the canonical program `A123066.P9830648067450100518` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123066 has offset 1).
+The programs for A123066, the canonical program `A123066.P14180337922816220731` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123066 has offset 1).
 
 The definition of A123066 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A123066.P9830648067450100518
+/-! ## A123066.P14180337922816220731
 
-`1-∑[∏{p}[n+1, -1%#]]`
+`1-∑[∏{p}[n+1, -1]]`
 
 The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123066
 
-/-- `1-∑[∏{p}[n+1, -1%#]]` -/
-def P9830648067450100518.Spec : Prop :=
-  ∀ n, P9830648067450100518.a n = A123066 (n + 1)
+/-- `1-∑[∏{p}[n+1, -1]]` -/
+def P14180337922816220731.Spec : Prop :=
+  ∀ n, P14180337922816220731.a n = A123066 (n + 1)
 
-theorem P9830648067450100518.correct : P9830648067450100518.Spec := by
+theorem P14180337922816220731.correct : P14180337922816220731.Spec := by
   intro n
   simp only [A123066, Nat.add_sub_cancel]
 
@@ -9869,35 +9838,6 @@ namespace A123066
 /-- `1-∑[(-1)^A001221(n+1)]` -/
 def P2997020605932695215.Spec : Prop :=
   ∀ n, P2997020605932695215.a n = (A123066 (n + 1) : ℚ)
-
-end A123066
-
-/-! ## A123066.P4438814047400769711
-
-`1-∑[∏{p}[n+1, -A001222(#)]]`
--/
-
-namespace A123066.P4438814047400769711
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), (-A001222 p)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A123066.P4438814047400769711
-
-namespace A123066
-
-/-- `1-∑[∏{p}[n+1, -A001222(#)]]` -/
-def P4438814047400769711.Spec : Prop :=
-  ∀ n, P4438814047400769711.a n = A123066 (n + 1)
 
 end A123066
 
@@ -10317,29 +10257,6 @@ namespace A123070
 /-- `n-fp[a(n-1)+ϕ²]` -/
 def P5111193299619101075.Spec : Prop :=
   ∀ n, P5111193299619101075.a n = A123070 n
-
-end A123070
-
-/-! ## A123070.P5665720741518676162
-
-`(ceil((n-2)/ϕ)+1)%(n+1)`
--/
-
-namespace A123070.P5665720741518676162
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈((n : ℤ) - 2 : ℝ) / Real.goldenRatio⌉ + 1) (n + 1 : ℤ)
-
-end
-
-end A123070.P5665720741518676162
-
-namespace A123070
-
-/-- `(ceil((n-2)/ϕ)+1)%(n+1)` -/
-def P5665720741518676162.Spec : Prop :=
-  ∀ n, P5665720741518676162.a n = A123070 n
 
 end A123070
 

@@ -12,9 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
-import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -33,7 +31,6 @@ import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -913,87 +910,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365719.P10949909049575853130
-
-/-! ## A365719.P206323761068288404
-
-`A324842(A365720(n)%A077775(n+3))`
--/
-
-namespace A365719.P206323761068288404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324842 (Int.tmod (A365720 n) (A077775 (n + 3))).toNat
-
-end
-
-end A365719.P206323761068288404
-
-/-!
-# A365720: Lexicographically earliest infinite sequence such that a(i) = a(j) => A365719(i) = A365719(j) for all i, j >= 0, where A365719(n) = A046523(A356867(1+n)).
-
-The programs for A365720, there is no canonical definition to state claims against.
--/
-
-/-! ## A365720.P6444435945095951829
-
-`A181819(A365717(n)%A082182(n+1))`
--/
-
-namespace A365720.P6444435945095951829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A181819 (Int.tmod (A365717 n) (A082182 (n + 1))).toNat
-
-end
-
-end A365720.P6444435945095951829
-
-/-! ## A365720.P419703660650676627
-
-`A368105(A365717(n)²)%A082182(n+1)`
--/
-
-namespace A365720.P419703660650676627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A368105 (A365717 n ^ 2).toNat) (A082182 (n + 1))
-
-end
-
-end A365720.P419703660650676627
-
-/-! ## A365720.P8191988854088548579
-
-`A181819(A365717(n))%A103391(A158652(2*(n+1)))`
--/
-
-namespace A365720.P8191988854088548579
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A181819 (A365717 n).toNat) (A103391 (A158652 (2 * (n + 1))).toNat)
-
-end
-
-end A365720.P8191988854088548579
-
-/-! ## A365720.P13779113416216893993
-
-`A181819(A356867(n+1))%A103391(A158652(2*(n+1)))`
--/
-
-namespace A365720.P13779113416216893993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A181819 (A356867 (n + 1)).toNat) (A103391 (A158652 (2 * (n + 1))).toNat)
-
-end
-
-end A365720.P13779113416216893993
 
 /-!
 # A365721: The number of distinct prime factors in A356867(1+n), where A356867 is Sycamore's Doudna variant D(3).
@@ -2057,32 +1973,6 @@ def P10407389864168867867.Spec : Prop :=
 
 end A365733
 
-/-! ## A365733.P11675934725479923933
-
-`∑[A369814(3*(n+1))%A121650(2*n+3)]-n`
--/
-
-namespace A365733.P11675934725479923933
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369814 (3 * (n + 1))) (A121650 (2 * n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - (n : ℤ)
-
-end
-
-end A365733.P11675934725479923933
-
-namespace A365733
-
-/-- `∑[A369814(3*(n+1))%A121650(2*n+3)]-n` -/
-def P11675934725479923933.Spec : Prop :=
-  ∀ n, P11675934725479923933.a n = A365733 n
-
-end A365733
-
 /-!
 # A365734: G.f. satisfies A(x) = 1 + x*A(x) / (1 - x^5*A(x)^2).
 
@@ -2106,25 +1996,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365734.P15484189560659685364
-
-/-! ## A365734.P10359068192190543492
-
-`char[11]+A369814(3*(n+1))%A121650(2*n+3)`
--/
-
-namespace A365734.P10359068192190543492
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  11
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + Int.tmod (A369814 (3 * (n + 1))) (A121650 (2 * n + 3))
-
-end
-
-end A365734.P10359068192190543492
 
 /-! ## A365734.P17033096405337254750
 
@@ -2735,21 +2606,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365742.P10284098261960164671
-
-/-! ## A365742.P15367116133608537913
-
-`A094500(A365737(n+1)%A094500(n+4))`
--/
-
-namespace A365742.P15367116133608537913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094500 (Int.tmod (A365737 (n + 1)) (A094500 (n + 4))).toNat
-
-end
-
-end A365742.P15367116133608537913
 
 /-!
 # A365744: Number of perfect matchings on [4n] with n short pairs.

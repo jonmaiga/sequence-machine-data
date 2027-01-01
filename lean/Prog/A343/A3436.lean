@@ -27,7 +27,6 @@ import Seq.B000.C028
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C043
 import Seq.B000.C048
@@ -602,38 +601,6 @@ namespace A343608
 /-- `∑[A130519(A130496(abs(1-n)))]` -/
 def P15439838831419144264.Spec : Prop :=
   ∀ n, P15439838831419144264.a n = A343608 n
-
-end A343608
-
-/-! ## A343608.P13328372472413044592
-
-`∑[C(eq[n, A214394(n)]-n, 2)%(n+1)²]`
--/
-
-namespace A343608.P13328372472413044592
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214394 n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose ((SequenceMachineLib.nth (fun j => (f2 j : ℤ) = f3 j) n : ℤ) - (n : ℤ)).toNat 2 % (n + 1) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A343608.P13328372472413044592
-
-namespace A343608
-
-/-- `∑[C(eq[n, A214394(n)]-n, 2)%(n+1)²]` -/
-def P13328372472413044592.Spec : Prop :=
-  ∀ n, (P13328372472413044592.a n : ℤ) = A343608 n
 
 end A343608
 
@@ -2383,29 +2350,6 @@ theorem P3871904415759735721.correct : P3871904415759735721.Spec := by
 
 end A343646
 
-/-! ## A343646.P6682232943275720991
-
-`A343647(A343647(A343647(n))%A000043(n+1))`
--/
-
-namespace A343646.P6682232943275720991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343647 (Int.tmod (A343647 (A343647 n).toNat) (A000043 (n + 1))).toNat
-
-end
-
-end A343646.P6682232943275720991
-
-namespace A343646
-
-/-- `A343647(A343647(A343647(n))%A000043(n+1))` -/
-def P6682232943275720991.Spec : Prop :=
-  ∀ n, P6682232943275720991.a n = A343646 n
-
-end A343646
-
 /-!
 # A343647: Inverse permutation to A343646.
 
@@ -3395,24 +3339,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343654.P12534589693244836197
-
-/-! ## A343654.P11344930491629085745
-
-`A066620(n+1)%14+2^∑{e}[n+1, log2(#+1)]`
--/
-
-namespace A343654.P11344930491629085745
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A066620 (n + 1)) 14 : ℝ) + (2 : ℝ) ^ (∑ p ∈ Nat.primeFactors (f1 n), Real.logb 2 (Nat.factorization (f1 n) p + 1 : ℝ))
-
-end
-
-end A343654.P11344930491629085745
 
 /-! ## A343654.P18361537805224841133
 

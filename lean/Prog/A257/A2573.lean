@@ -499,21 +499,6 @@ end
 
 end A257303.P4330705994549471504
 
-/-! ## A257303.P5378052047680545384
-
-`(n*A052274((n+1)%A000040(n+1)))%(n+1)`
--/
-
-namespace A257303.P5378052047680545384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) * A052274 (Int.tmod (n + 1 : ℤ) (A000040 (n + 1))).toNat) (n + 1 : ℤ)
-
-end
-
-end A257303.P5378052047680545384
-
 /-! ## A257303.P7415581272851878794
 
 `A000217(n+1)%(A052274(n+1)+A000217(n))`
@@ -1351,24 +1336,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A257339.P7628043521555235523
-
-/-! ## A257339.P4400294586497884857
-
-`∑[A257111(A028310(n))%A000096(n+1)]`
--/
-
-namespace A257339.P4400294586497884857
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A257111 (A028310 n).toNat) (A000096 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A257339.P4400294586497884857
 
 /-! ## A257339.P7121117892676775953
 

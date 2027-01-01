@@ -99,6 +99,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -1935,21 +1936,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A387417.P10481141044185089290
-
-/-! ## A387417.P9769166765280782239
-
-`A289441(A006039(n+1)%A042894(n))`
--/
-
-namespace A387417.P9769166765280782239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289441 (Int.tmod (A006039 (n + 1)) (A042894 n)).toNat
-
-end
-
-end A387417.P9769166765280782239
 
 /-!
 # A387418: Numbers k such that the odd part of (1+k) divides (1 + odd part of A034448(k)), where A034448 is unitary sigma (usigma).
@@ -4807,6 +4793,10 @@ namespace A387470
 def P713801721967555404.Spec : Prop :=
   ∀ n, P713801721967555404.a n = A387470 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P713801721967555404.correct : P713801721967555404.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A387470] [A387470.P713801721967555404.f1, A387470.P713801721967555404.a, A387470.P15457309630766544785.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
+
 end A387470
 
 /-! ## A387470.P10994148192922576835
@@ -4832,6 +4822,10 @@ namespace A387470
 /-- `xor(n, -1)+(n+1)*∑{e}[n+1, #]` -/
 def P10994148192922576835.Spec : Prop :=
   ∀ n, P10994148192922576835.a n = A387470 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10994148192922576835.correct : P10994148192922576835.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A387470] [A387470.P10994148192922576835.f1, A387470.P10994148192922576835.a, A387470.P15457309630766544785.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A387470
 

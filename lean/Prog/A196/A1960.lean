@@ -529,21 +529,6 @@ end A196005.P12464913039473813719
 The programs for A196006, there is no canonical definition to state claims against.
 -/
 
-/-! ## A196006.P7341977388395393082
-
-`A196123(n+1)+A196122(n+1)%A195870(3*(n+1))`
--/
-
-namespace A196006.P7341977388395393082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196123 (n + 1) + Int.tmod (A196122 (n + 1)) (A195870 (3 * (n + 1)))
-
-end
-
-end A196006.P7341977388395393082
-
 /-! ## A196006.P17611204292760690339
 
 `A196123(A188649(n+1))+A196122(n+1)`
@@ -2682,21 +2667,6 @@ end
 
 end A196046.P97517628871020771
 
-/-! ## A196046.P2182923815659738376
-
-`gcd(A196064(n+1)%A090164(n), A196067(n+1))`
--/
-
-namespace A196046.P2182923815659738376
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A196064 (n + 1)) (A090164 n)) (A196067 (n + 1))
-
-end
-
-end A196046.P2182923815659738376
-
 /-! ## A196046.P13543574264700140486
 
 `A206498(A257538(n+1))`
@@ -3400,29 +3370,6 @@ namespace A196050
 /-- `A061395(A008578(A061775(n+1))²)` -/
 def P13166662997936893759.Spec : Prop :=
   ∀ n, P13166662997936893759.a n = A196050 (n + 1)
-
-end A196050
-
-/-! ## A196050.P10251632707294167297
-
-`A258069(A061775(n+1)%A017569(n))`
--/
-
-namespace A196050.P10251632707294167297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258069 (Int.tmod (A061775 (n + 1)) (A017569 n)).toNat
-
-end
-
-end A196050.P10251632707294167297
-
-namespace A196050
-
-/-- `A258069(A061775(n+1)%A017569(n))` -/
-def P10251632707294167297.Spec : Prop :=
-  ∀ n, P10251632707294167297.a n = A196050 (n + 1)
 
 end A196050
 

@@ -59,6 +59,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_ring
@@ -2014,6 +2015,10 @@ namespace A003817
 /-- `xor(1, 2*a(floor(n/2)))` -/
 def P8978544750313334983.Spec : Prop :=
   ∀ n, (P8978544750313334983.a n : ℤ) = A003817 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8978544750313334983.correct : P8978544750313334983.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A003817] [A003817.P8978544750313334983.a, A003817.P16251594020616633079.a] []
 
 end A003817
 
@@ -4543,36 +4548,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A003876.P8106225098701582497
-
-/-! ## A003876.P2959618686349190034
-
-`A003867(A008619(n)%A003913(2*n+3))`
--/
-
-namespace A003876.P2959618686349190034
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003867 (Int.tmod (A008619 n) (A003913 (2 * n + 3))).toNat
-
-end
-
-end A003876.P2959618686349190034
-
-/-! ## A003876.P3626756926652244939
-
-`A003867(A008619(n))%A093790(A060240(n+30))`
--/
-
-namespace A003876.P3626756926652244939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003867 (A008619 n).toNat) (A093790 (A060240 (n + 30)).toNat)
-
-end
-
-end A003876.P3626756926652244939
 
 /-!
 # A003877: Degrees of irreducible representations of symmetric group S_13.

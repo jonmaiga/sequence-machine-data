@@ -89,6 +89,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -102,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
@@ -4339,29 +4341,6 @@ def P1287665059764294177.Spec : Prop :=
 theorem P1287665059764294177.correct : P1287665059764294177.Spec := by
   intro n
   simp only [A075738, Nat.add_sub_cancel]
-
-end A075738
-
-/-! ## A075738.P17100300864704515139
-
-`A000045(A087246(n+1)%A167168(n+1))`
--/
-
-namespace A075738.P17100300864704515139
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (Int.tmod (A087246 (n + 1)) (A167168 (n + 1))).toNat
-
-end
-
-end A075738.P17100300864704515139
-
-namespace A075738
-
-/-- `A000045(A087246(n+1)%A167168(n+1))` -/
-def P17100300864704515139.Spec : Prop :=
-  ∀ n, P17100300864704515139.a n = A075738 (n + 1)
 
 end A075738
 
@@ -8946,6 +8925,10 @@ namespace A075795
 /-- `xor(-1, ∑{e}[n+1, #])+n+1` -/
 def P17398221631937057391.Spec : Prop :=
   ∀ n, P17398221631937057391.a n = A075795 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17398221631937057391.correct : P17398221631937057391.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A075795] [A075795.P17398221631937057391.f1, A075795.P17398221631937057391.a, A075795.P380277726918487259.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A075795
 

@@ -107,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1640,6 +1641,10 @@ namespace A076110
 def P8551142390144728582.Spec : Prop :=
   ∀ n, P8551142390144728582.a n = A076110 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8551142390144728582.correct : P8551142390144728582.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A076110] [A076110.P8551142390144728582.a, A076110.P1795246513683719096.a] []
+
 end A076110
 
 /-! ## A076110.P5792246368675479340
@@ -1662,6 +1667,10 @@ namespace A076110
 /-- `-xor(col(n)*row(n), -1)` -/
 def P5792246368675479340.Spec : Prop :=
   ∀ n, P5792246368675479340.a n = A076110 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5792246368675479340.correct : P5792246368675479340.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A076110] [A076110.P5792246368675479340.a, A076110.P1795246513683719096.a] []
 
 end A076110
 
@@ -2362,29 +2371,6 @@ def P10722515937572767090.Spec : Prop :=
 
 end A076112
 
-/-! ## A076112.P12105602810938302430
-
-`(row(n)+1)^(col(n)%(1+n))`
--/
-
-namespace A076112.P12105602810938302430
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.triRow n + 1) ^ (SequenceMachineLib.triCol n % (1 + n))
-
-end
-
-end A076112.P12105602810938302430
-
-namespace A076112
-
-/-- `(row(n)+1)^(col(n)%(1+n))` -/
-def P12105602810938302430.Spec : Prop :=
-  ∀ n, (P12105602810938302430.a n : ℤ) = A076112 (n + 1)
-
-end A076112
-
 /-! ## A076112.P17308286012451302173
 
 `(row(n)+1)^(col(n)/(char[1]+1))`
@@ -2560,29 +2546,6 @@ namespace A076112
 /-- `A002024(n+1)^(A057555(2*n+1)-1)` -/
 def P13105843730333336194.Spec : Prop :=
   ∀ n, P13105843730333336194.a n = (A076112 (n + 1) : ℚ)
-
-end A076112
-
-/-! ## A076112.P13773235818155967593
-
-`A002024(n+1)^(A057554(2*n+1)%63)`
--/
-
-namespace A076112.P13773235818155967593
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A002024 (n + 1) : ℚ) ^ (Int.tmod (A057554 (2 * n + 1)) 63 : ℤ)
-
-end
-
-end A076112.P13773235818155967593
-
-namespace A076112
-
-/-- `A002024(n+1)^(A057554(2*n+1)%63)` -/
-def P13773235818155967593.Spec : Prop :=
-  ∀ n, P13773235818155967593.a n = (A076112 (n + 1) : ℚ)
 
 end A076112
 
@@ -2826,32 +2789,6 @@ namespace A076113
 /-- `n^(∑[or(n, n)]-n)` -/
 def P7934143687332796299.Spec : Prop :=
   ∀ n, P7934143687332796299.a n = (A076113 n : ℚ)
-
-end A076113
-
-/-! ## A076113.P4956917493715842239
-
-`n^(∑[n]%512-n)`
--/
-
-namespace A076113.P4956917493715842239
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) ^ ((((∑ j ∈ Finset.range (n + 1), f1 j) % 512 : ℕ) : ℤ) - (n : ℤ) : ℤ)
-
-end
-
-end A076113.P4956917493715842239
-
-namespace A076113
-
-/-- `n^(∑[n]%512-n)` -/
-def P4956917493715842239.Spec : Prop :=
-  ∀ n, P4956917493715842239.a n = (A076113 n : ℚ)
 
 end A076113
 
@@ -5511,32 +5448,6 @@ theorem P6283573199368845019.correct : P6283573199368845019.Spec := by
 
 end A076144
 
-/-! ## A076144.P12394301887757111703
-
-`A079228(a(n-1))%∑[A096836(n+1)]` with `a(0)=1, a(1)=1`
--/
-
-namespace A076144.P12394301887757111703
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096836 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (A079228 (a (n - 1)).toNat) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A076144.P12394301887757111703
-
-namespace A076144
-
-/-- `A079228(a(n-1))%∑[A096836(n+1)]` -/
-def P12394301887757111703.Spec : Prop :=
-  ∀ n, P12394301887757111703.a n = A076144 (n + 1)
-
-end A076144
-
 /-! ## A076144.P9496755248786695404
 
 `A088610(or(A004273(n), A089024(n+1)))`
@@ -5603,52 +5514,6 @@ namespace A076144
 /-- `A088610(A175019(n²))` -/
 def P12355060820001139836.Spec : Prop :=
   ∀ n, P12355060820001139836.a n = A076144 (n + 1)
-
-end A076144
-
-/-! ## A076144.P654614950878198833
-
-`A079228(a(n-1))%A064986(n²)` with `a(0)=1, a(1)=1`
--/
-
-namespace A076144.P654614950878198833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (A079228 (a (n - 1)).toNat) (A064986 (n ^ 2))
-
-end
-
-end A076144.P654614950878198833
-
-namespace A076144
-
-/-- `A079228(a(n-1))%A064986(n²)` -/
-def P654614950878198833.Spec : Prop :=
-  ∀ n, P654614950878198833.a n = A076144 (n + 1)
-
-end A076144
-
-/-! ## A076144.P12799592071309331208
-
-`A079114(a(n-1))%A000125(n²-n)` with `a(0)=1, a(1)=1`
--/
-
-namespace A076144.P12799592071309331208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (A079114 (a (n - 1)).toNat) (A000125 (n ^ 2 - n))
-
-end
-
-end A076144.P12799592071309331208
-
-namespace A076144
-
-/-- `A079114(a(n-1))%A000125(n²-n)` -/
-def P12799592071309331208.Spec : Prop :=
-  ∀ n, P12799592071309331208.a n = A076144 (n + 1)
 
 end A076144
 
@@ -9411,6 +9276,21 @@ end
 
 end A076176.P13266992671616469376
 
+/-! ## A076176.P15769131327383820590
+
+`A081672(n)/2+n*a(n-1)` with `a(0)=1`
+-/
+
+namespace A076176.P15769131327383820590
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+  (A081672 n : ℚ) / 2 + (n : ℚ) * a (n - 1)
+
+end
+
+end A076176.P15769131327383820590
+
 /-! ## A076176.P10003024891048024349
 
 `n*a(n-1)+A294175(n)+A001405(n)` with `a(0)=1`
@@ -9440,21 +9320,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A076176.P1263792528524090247
-
-/-! ## A076176.P12264345419765389512
-
-`ceil(A081672(n%A000203(n))/2)+n*a(n-1)` with `a(0)=1`
--/
-
-namespace A076176.P12264345419765389512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  ⌈(A081672 (Int.tmod (n : ℤ) (A000203 n)).toNat : ℚ) / 2⌉ + (n : ℤ) * a (n - 1)
-
-end
-
-end A076176.P12264345419765389512
 
 /-!
 # A076177: a(n) = n! * Sum_{ 0<=i<=j<=k<=n, i+j+k<=n } 1/(i!*j!*k!).

@@ -3304,21 +3304,6 @@ end
 
 end A364036.P3683966204152805114
 
-/-! ## A364036.P4110536796727151619
-
-`A043096(A364027(n+2)%A068418(n+1))`
--/
-
-namespace A364036.P4110536796727151619
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A043096 (Int.tmod (A364027 (n + 2)) (A068418 (n + 1))).toNat
-
-end
-
-end A364036.P4110536796727151619
-
 /-!
 # A364037: Least number k such that the floor of the average of the distinct prime factors of k is n, or -1 if no such number exists.
 
@@ -7423,29 +7408,6 @@ namespace A364096
 /-- `A403257(A364092(n+1))` -/
 def P10417545216195300182.Spec : Prop :=
   ∀ n, P10417545216195300182.a n = A364096 (n + 1)
-
-end A364096
-
-/-! ## A364096.P6926518006455695696
-
-`A100795(A364092(n+1)%A364090(2*n+3))`
--/
-
-namespace A364096.P6926518006455695696
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100795 (Int.tmod (A364092 (n + 1)) (A364090 (2 * n + 3))).toNat
-
-end
-
-end A364096.P6926518006455695696
-
-namespace A364096
-
-/-- `A100795(A364092(n+1)%A364090(2*n+3))` -/
-def P6926518006455695696.Spec : Prop :=
-  ∀ n, P6926518006455695696.a n = A364096 (n + 1)
 
 end A364096
 

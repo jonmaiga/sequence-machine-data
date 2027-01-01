@@ -29,7 +29,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
@@ -7429,29 +7428,6 @@ def P4864123262754426191.Spec : Prop :=
 
 end A217663
 
-/-! ## A217663.P9860992133090373769
-
-`A000265(A356840(n+2)%A373994(3*n+2))`
--/
-
-namespace A217663.P9860992133090373769
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000265 (Int.tmod (A356840 (n + 2)) (A373994 (3 * n + 2))).toNat
-
-end
-
-end A217663.P9860992133090373769
-
-namespace A217663
-
-/-- `A000265(A356840(n+2)%A373994(3*n+2))` -/
-def P9860992133090373769.Spec : Prop :=
-  ∀ n, P9860992133090373769.a n = A217663 (n + 1)
-
-end A217663
-
 /-! ## A217663.P192705452350300288
 
 `A299766(A075554(n+2))`
@@ -8609,21 +8585,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A217693.P3134143784030579404
-
-/-! ## A217693.P2465503027226006581
-
-`round(root(2*(n+1)/3, 3))%(n+6)`
--/
-
-namespace A217693.P2465503027226006581
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((2 * (n + 1) : ℚ) / 3 : ℝ) ^ (1 / (3 : ℝ)))) (n + 6 : ℤ)
-
-end
-
-end A217693.P2465503027226006581
 
 /-! ## A217693.P6401786716560826444
 

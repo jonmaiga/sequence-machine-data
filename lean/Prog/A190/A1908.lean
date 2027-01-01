@@ -8811,6 +8811,27 @@ end
 
 end A190859.P837262808260861832
 
+/-! ## A190859.P8371425949674675321
+
+`∑[Δ[A190850(n+1)]]`
+-/
+
+namespace A190859.P8371425949674675321
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A190850 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A190859.P8371425949674675321
+
 /-! ## A190859.P10350580135260953608
 
 `floor(A190857(2+n)/2)`
@@ -8825,27 +8846,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190859.P10350580135260953608
-
-/-! ## A190859.P1118689768779564689
-
-`∑[abs(Δ[A190850(1+n)])]`
--/
-
-namespace A190859.P1118689768779564689
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A190850 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A190859.P1118689768779564689
 
 /-! ## A190859.P11111975630669762605
 
@@ -8883,27 +8883,6 @@ end
 
 end A190859.P9077117901508797130
 
-/-! ## A190859.P17121677378267010744
-
-`∑[A000027(Δ[A190850(n+1)])]`
--/
-
-namespace A190859.P17121677378267010744
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A190850 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A190859.P17121677378267010744
-
 /-! ## A190859.P8582578220574345182
 
 `∑[A260739(Δ[A190857(n+1)])]`
@@ -8924,27 +8903,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190859.P8582578220574345182
-
-/-! ## A190859.P9145114058522303614
-
-`∑[Δ[A190850(n+1)]%A000040(n+1)]`
--/
-
-namespace A190859.P9145114058522303614
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A190850 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A190859.P9145114058522303614
 
 /-! ## A190859.P2956930010760978662
 
@@ -13555,30 +13513,28 @@ end A190898.P3419679044029753154
 The programs for A190899, there is no canonical definition to state claims against.
 -/
 
-/-! ## A190899.P3097261991967163157
+/-! ## A190899.P14282055573493483491
 
-`eq[1, char[A322457(n+1)]]`
+`comp[comp[A322457(n+1)]]`
 -/
 
-namespace A190899.P3097261991967163157
+namespace A190899.P14282055573493483491
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A322457 (n + 1)
 
 open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f3 j = (n : ℤ) then 1 else 0
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
 
+open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
 
 end
 
-end A190899.P3097261991967163157
+end A190899.P14282055573493483491
 
 /-! ## A190899.P15559947983808641946
 
@@ -13619,29 +13575,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A190899.P11103754369703375761
-
-/-! ## A190899.P5375159310149301768
-
-`comp[comp[A322457(n+1)]%A055099(n)]`
--/
-
-namespace A190899.P5375159310149301768
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322457 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A055099 n)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A190899.P5375159310149301768
 
 /-! ## A190899.P18072606703380551618
 

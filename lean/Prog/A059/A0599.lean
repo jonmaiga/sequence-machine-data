@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5407,39 +5408,6 @@ namespace A059939
 /-- `∑[C(2*n, or(n+2, 2*n))]` -/
 def P8917025114952835267.Spec : Prop :=
   ∀ n, (P8917025114952835267.a n : ℤ) = A059939 (n + 1)
-
-end A059939
-
-/-! ## A059939.P12346776112519290444
-
-`∑[char[∑[2^(n+1)]]]%(n+1)`
--/
-
-namespace A059939.P12346776112519290444
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
-
-end
-
-end A059939.P12346776112519290444
-
-namespace A059939
-
-/-- `∑[char[∑[2^(n+1)]]]%(n+1)` -/
-def P12346776112519290444.Spec : Prop :=
-  ∀ n, (P12346776112519290444.a n : ℤ) = A059939 (n + 1)
 
 end A059939
 
@@ -12532,21 +12500,6 @@ end
 
 end A059987.P13366256654999070264
 
-/-! ## A059987.P2298177150539559447
-
-`A031368(A004144(n+1)%A270339(3*n+4))`
--/
-
-namespace A059987.P2298177150539559447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031368 (Int.tmod (A004144 (n + 1)) (A270339 (3 * n + 4))).toNat
-
-end
-
-end A059987.P2298177150539559447
-
 /-! ## A059987.P12172671317222631443
 
 `record[A000040(2*n+1)%A128364(3*n+4)]`
@@ -13978,6 +13931,10 @@ namespace A059993
 def P16305969770489236798.Spec : Prop :=
   ∀ n, P16305969770489236798.a n = A059993 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16305969770489236798.correct : P16305969770489236798.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A059993] [A059993.P16305969770489236798.a, A059993.P2562257220738069371.a] []
+
 end A059993
 
 /-! ## A059993.P9165692775497712821
@@ -14000,6 +13957,10 @@ namespace A059993
 /-- `-xor((n+3)*2*n, -1)` -/
 def P9165692775497712821.Spec : Prop :=
   ∀ n, P9165692775497712821.a n = A059993 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9165692775497712821.correct : P9165692775497712821.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A059993] [A059993.P9165692775497712821.a, A059993.P2562257220738069371.a] []
 
 end A059993
 
@@ -14759,36 +14720,6 @@ def P4361105063181957513.Spec : Prop :=
 
 end A059995
 
-/-! ## A059995.P2636838841102294792
-
-`∑[char[10*(n+1)]]%(n+1)`
--/
-
-namespace A059995.P2636838841102294792
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  10 * (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
-
-end
-
-end A059995.P2636838841102294792
-
-namespace A059995
-
-/-- `∑[char[10*(n+1)]]%(n+1)` -/
-def P2636838841102294792.Spec : Prop :=
-  ∀ n, (P2636838841102294792.a n : ℤ) = A059995 n
-
-end A059995
-
 /-!
 # A059996: Concatenate Catalan numbers (A000108).
 
@@ -14957,32 +14888,6 @@ namespace A059997
 /-- `∑[∑[11+lcm(3, n+2*n+1)]]` -/
 def P13774116783484269256.Spec : Prop :=
   ∀ n, (P13774116783484269256.a n : ℤ) = A059997 (n + 1)
-
-end A059997
-
-/-! ## A059997.P7066559856413223638
-
-`∑[(n+1)%(n+2)]*(3*n+14)`
--/
-
-namespace A059997.P7066559856413223638
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) % (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * (3 * n + 14)
-
-end
-
-end A059997.P7066559856413223638
-
-namespace A059997
-
-/-- `∑[(n+1)%(n+2)]*(3*n+14)` -/
-def P7066559856413223638.Spec : Prop :=
-  ∀ n, (P7066559856413223638.a n : ℤ) = A059997 (n + 1)
 
 end A059997
 

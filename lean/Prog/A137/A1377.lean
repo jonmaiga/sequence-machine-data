@@ -39,7 +39,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B000.C053
@@ -112,6 +111,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -1805,6 +1806,10 @@ namespace A137709
 def P14717200487879323188.Spec : Prop :=
   ∀ n, P14717200487879323188.a n = A137709 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P14717200487879323188.correct : P14717200487879323188.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A137709] [A137709.P14717200487879323188.a, A137709.P10048687972345600020.a] [A187581, A187581.P17957234280026754368.a, A287775, A287775.P13905753593983467473.a, A000201, A000201.P2935798382643029248.a, A008619, A008619.P16053834178911111118.a]
+
 end A137709
 
 /-! ## A137709.P10048687972345600020
@@ -2204,21 +2209,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A137710.P3852537008586931619
-
-/-! ## A137710.P7744351926095887351
-
-`A068009(A333921(n)%A396636(2*n+5))`
--/
-
-namespace A137710.P7744351926095887351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068009 (Int.tmod (A333921 n) (A396636 (2 * n + 5))).toNat
-
-end
-
-end A137710.P7744351926095887351
 
 /-!
 # A137711: Row sums of triangle A137710.
@@ -5097,29 +5087,6 @@ namespace A137725
 /-- `A137726(n+1)+A137726(A028310(n)+1)` -/
 def P2837562373152443230.Spec : Prop :=
   ∀ n, P2837562373152443230.a n = A137725 (n + 1)
-
-end A137725
-
-/-! ## A137725.P17169892701160494654
-
-`A137726(n+1)+A137726(n+1)%A306447(n+1)`
--/
-
-namespace A137725.P17169892701160494654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137726 (n + 1) + Int.tmod (A137726 (n + 1)) (A306447 (n + 1))
-
-end
-
-end A137725.P17169892701160494654
-
-namespace A137725
-
-/-- `A137726(n+1)+A137726(n+1)%A306447(n+1)` -/
-def P17169892701160494654.Spec : Prop :=
-  ∀ n, P17169892701160494654.a n = A137725 (n + 1)
 
 end A137725
 
@@ -9517,21 +9484,6 @@ end
 
 end A137777.P10679810637793178128
 
-/-! ## A137777.P1751921964883555117
-
-`A048998(n)+A048998(n)%A000032(n+2)`
--/
-
-namespace A137777.P1751921964883555117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048998 n + Int.tmod (A048998 n) (A000032 (n + 2))
-
-end
-
-end A137777.P1751921964883555117
-
 /-! ## A137777.P4546606312987320385
 
 `A048998(A003056(∑[n]))+A048998(n)`
@@ -10687,6 +10639,10 @@ namespace A137786
 def P4300603124447579003.Spec : Prop :=
   ∀ n, P4300603124447579003.a n = A137786 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P4300603124447579003.correct : P4300603124447579003.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A137786] [A137786.P4300603124447579003.a, A137786.P13436273591571490248.a] [A147975, A147975.P1263960409103768383.a]
+
 end A137786
 
 /-! ## A137786.P17983835409038208347
@@ -10926,6 +10882,10 @@ namespace A137787
 def P378427096252520037.Spec : Prop :=
   ∀ n, P378427096252520037.a n = A137787 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P378427096252520037.correct : P378427096252520037.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A137787] [A137787.P378427096252520037.a, A137787.P17173626192039041598.a] [A081684, A081684.P12910063701154216701.a]
+
 end A137787
 
 /-! ## A137787.P4631581186444067176
@@ -11001,6 +10961,10 @@ namespace A137787
 /-- `xor(1, A193052(n)-A000225(n))` -/
 def P9132813007714377604.Spec : Prop :=
   ∀ n, P9132813007714377604.a n = A137787 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P9132813007714377604.correct : P9132813007714377604.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A137787] [A137787.P9132813007714377604.a, A137787.P17173626192039041598.a] [A000225, A000225.P6535533121115206393.a, A193052, A193052.P8142829727168776448.a]
 
 end A137787
 

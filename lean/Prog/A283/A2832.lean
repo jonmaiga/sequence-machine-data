@@ -2974,35 +2974,6 @@ def P3490597577218041838.Spec : Prop :=
 
 end A283233
 
-/-! ## A283233.P13487906622793980268
-
-`abs(2*∑[Δ[floor(ϕ*n)]%3])`
--/
-
-namespace A283233.P13487906622793980268
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.goldenRatio * (n : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |2 * (∑ j ∈ Finset.range (n + 1), f1 j)|
-
-end
-
-end A283233.P13487906622793980268
-
-namespace A283233
-
-/-- `abs(2*∑[Δ[floor(ϕ*n)]%3])` -/
-def P13487906622793980268.Spec : Prop :=
-  ∀ n, P13487906622793980268.a n = A283233 (n + 1)
-
-end A283233
-
 /-! ## A283233.P11140817734784131306
 
 `∑[lcm(2, (Δ[floor(n/ϕ)]+1)²)]`

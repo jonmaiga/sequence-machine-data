@@ -2209,24 +2209,6 @@ end
 
 end A269522.P15523226124999963982
 
-/-! ## A269522.P1393740355009096228
-
-`1-(A269568(n)-∑[A269568(n)])%A056108(n)`
--/
-
-namespace A269522.P1393740355009096228
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269568 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - Int.tmod (A269568 n - ∑ j ∈ Finset.range (n + 1), f1 j) (A056108 n)
-
-end
-
-end A269522.P1393740355009096228
-
 /-! ## A269522.P10944506618226808968
 
 `A005408(n)-(2*n+A269568(n)-∑[A269568(n)])`
@@ -4238,21 +4220,6 @@ end
 
 end A269543.P467604185550950317
 
-/-! ## A269543.P14888820619771925187
-
-`a(n-1)+A269523(n)%A002189(n)` with `a(0)=1`
--/
-
-namespace A269543.P14888820619771925187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A269523 n) (A002189 n)
-
-end
-
-end A269543.P14888820619771925187
-
 /-!
 # A269544: Numbers k such that 7*8^k + 1 is prime.
 
@@ -6100,21 +6067,6 @@ end
 
 end A269567.P11642079718489041508
 
-/-! ## A269567.P16176647848188845153
-
-`A269522(n%A269522(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A269567.P16176647848188845153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A269522 (Int.tmod (n : ℤ) (A269522 n)).toNat + a (n - 1)
-
-end
-
-end A269567.P16176647848188845153
-
 /-! ## A269567.P422083796020914170
 
 `∑[A269568(n-1)+a(n-1)]` with `a(0)=1`
@@ -6186,24 +6138,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A269567.P16474913814975322221
-
-/-! ## A269567.P8045630832578146673
-
-`∑[A273482(A005843(n))%A228381(n+1)]`
--/
-
-namespace A269567.P8045630832578146673
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A273482 (A005843 n).toNat) (A228381 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A269567.P8045630832578146673
 
 /-!
 # A269568: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 622", based on the 5-celled von Neumann neighborhood.

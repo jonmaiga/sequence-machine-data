@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -82,12 +81,10 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -5385,26 +5382,26 @@ def P8332922293183450391.Spec : Prop :=
 
 end A252752
 
-/-! ## A252752.P4388232491606876574
+/-! ## A252752.P16948684200413596084
 
-`A255128(A255407(A249817(n+1)%A016945(n)))`
+`A255128(A255407(A249817(n+1)))`
 -/
 
-namespace A252752.P4388232491606876574
+namespace A252752.P16948684200413596084
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255128 (A255407 (Int.tmod (A249817 (n + 1)) (A016945 n)).toNat).toNat
+  A255128 (A255407 (A249817 (n + 1)).toNat).toNat
 
 end
 
-end A252752.P4388232491606876574
+end A252752.P16948684200413596084
 
 namespace A252752
 
-/-- `A255128(A255407(A249817(n+1)%A016945(n)))` -/
-def P4388232491606876574.Spec : Prop :=
-  ∀ n, P4388232491606876574.a n = A252752 (n + 1)
+/-- `A255128(A255407(A249817(n+1)))` -/
+def P16948684200413596084.Spec : Prop :=
+  ∀ n, P16948684200413596084.a n = A252752 (n + 1)
 
 end A252752
 
@@ -5930,21 +5927,6 @@ end A252756.P7963899942403044005
 
 The programs for A252757, there is no canonical definition to state claims against.
 -/
-
-/-! ## A252757.P5999134396925474156
-
-`A054842(A380856(n)%A061931(2*n+1))`
--/
-
-namespace A252757.P5999134396925474156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054842 (Int.tmod (A380856 n) (A061931 (2 * n + 1))).toNat
-
-end
-
-end A252757.P5999134396925474156
 
 /-! ## A252757.P3423562178515238499
 

@@ -119,6 +119,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3247,6 +3249,32 @@ def P17800944892775618182.Spec : Prop :=
 
 end A135517
 
+/-! ## A135517.P3945319251351086232
+
+`gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#])`
+-/
+
+namespace A135517.P3945319251351086232
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (-Int.xor 1 ((Nat.land n (n + 1) : ℤ) - (n : ℤ))) (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ)))
+
+end
+
+end A135517.P3945319251351086232
+
+namespace A135517
+
+/-- `gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#])` -/
+def P3945319251351086232.Spec : Prop :=
+  ∀ n, (P3945319251351086232.a n : ℤ) = A135517 n
+
+end A135517
+
 /-! ## A135517.P2235453116576701484
 
 `ceil(2^val(n+1, 2)/ceil((n+1)*∏{p}[n+1, #/(n+1)]))`
@@ -3270,32 +3298,6 @@ namespace A135517
 /-- `ceil(2^val(n+1, 2)/ceil((n+1)*∏{p}[n+1, #/(n+1)]))` -/
 def P2235453116576701484.Spec : Prop :=
   ∀ n, P2235453116576701484.a n = A135517 n
-
-end A135517
-
-/-! ## A135517.P8588659546835465700
-
-`gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#]%(n+1))`
--/
-
-namespace A135517.P8588659546835465700
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (-Int.xor 1 ((Nat.land n (n + 1) : ℤ) - (n : ℤ))) (Int.tmod (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) (n + 1 : ℤ))
-
-end
-
-end A135517.P8588659546835465700
-
-namespace A135517
-
-/-- `gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#]%(n+1))` -/
-def P8588659546835465700.Spec : Prop :=
-  ∀ n, (P8588659546835465700.a n : ℤ) = A135517 n
 
 end A135517
 
@@ -3786,32 +3788,6 @@ def P646708668581902253.Spec : Prop :=
 
 end A135518
 
-/-! ## A135518.P3161025240125405127
-
-`∑[15^(n%255)]`
--/
-
-namespace A135518.P3161025240125405127
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  15 ^ (n % 255)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A135518.P3161025240125405127
-
-namespace A135518
-
-/-- `∑[15^(n%255)]` -/
-def P3161025240125405127.Spec : Prop :=
-  ∀ n, (P3161025240125405127.a n : ℤ) = A135518 (n + 1)
-
-end A135518
-
 /-! ## A135518.P2802450797227222292
 
 `∑[15*a(n-1)]` with `a(0)=1`
@@ -4151,6 +4127,10 @@ namespace A135519
 /-- `xor(1, 14*a(n-1))` -/
 def P16478292039118219382.Spec : Prop :=
   ∀ n, (P16478292039118219382.a n : ℤ) = A135519 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16478292039118219382.correct : P16478292039118219382.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A135519] [A135519.P16478292039118219382.a, A135519.P3294554345052010031.a] []
 
 end A135519
 
@@ -15935,6 +15915,10 @@ namespace A135576
 /-- `or(1, A131572(2*n)+A000079(2*n))` -/
 def P5339008663964124866.Spec : Prop :=
   ∀ n, P5339008663964124866.a n = A135576 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P5339008663964124866.correct : P5339008663964124866.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A135576] [A135576.P5339008663964124866.a, A135576.P9373896839360156321.a] [A000079, A000079.P10855139691139572931.a, A131572, A131572.P9577111679709135137.a]
 
 end A135576
 

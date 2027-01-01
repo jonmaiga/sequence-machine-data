@@ -28,7 +28,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -4658,21 +4657,6 @@ end A341867
 The programs for A341868, there is no canonical definition to state claims against.
 -/
 
-/-! ## A341868.P7104610961480283701
-
-`A008620(A359339(n)%A055161(n+3))`
--/
-
-namespace A341868.P7104610961480283701
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008620 (Int.tmod (A359339 n) (A055161 (n + 3))).toNat
-
-end
-
-end A341868.P7104610961480283701
-
 /-! ## A341868.P8381371598972872698
 
 `A178779(A163233(n))+A001400(n)`
@@ -6080,21 +6064,6 @@ end
 
 end A341886.P18369418440161080212
 
-/-! ## A341886.P16316251191729245601
-
-`A341887(n+1)+A341887((n+1)%A228186(n))`
--/
-
-namespace A341886.P16316251191729245601
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341887 (n + 1) + A341887 (Int.tmod (n + 1 : ℤ) (A228186 n)).toNat
-
-end
-
-end A341886.P16316251191729245601
-
 /-! ## A341886.P5133480706547706205
 
 `A341887(n+1)+lcm(A033999(n), A341887(n+1))`
@@ -6109,21 +6078,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A341886.P5133480706547706205
-
-/-! ## A341886.P13455967765177091651
-
-`A341887(n+1)+A341887(n+1)%A287514(n+1)`
--/
-
-namespace A341886.P13455967765177091651
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341887 (n + 1) + Int.tmod (A341887 (n + 1)) (A287514 (n + 1))
-
-end
-
-end A341886.P13455967765177091651
 
 /-!
 # A341887: a(n) = A341886(n)/2; numbers k such that A307437(k) is even.

@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -667,21 +666,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A179408.P3793928212532223371
-
-/-! ## A179408.P13176014199005240700
-
-`A155013(A179407(n+1)%A002975(n+1))`
--/
-
-namespace A179408.P13176014199005240700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155013 (Int.tmod (A179407 (n + 1)) (A002975 (n + 1))).toNat
-
-end
-
-end A179408.P13176014199005240700
 
 /-!
 # A179416: a(n)=1 if (n modulo 65536)+1 is a quadratic residue of 65537, 0 otherwise.

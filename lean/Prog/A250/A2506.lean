@@ -38,6 +38,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C008
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
@@ -61,12 +62,14 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -841,7 +844,7 @@ end A250612.P15175990419143526686
 /-!
 # A250613: Number of (n+1)X(1+1) 0..2 arrays with nondecreasing maximum of every two consecutive values in every row and column.
 
-The programs for A250613, the canonical program `A250613.P2999142405487198393` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250613 has offset 1).
+The programs for A250613, the canonical program `A250613.P2999142405487198393` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250613 has offset 1).
 
 The definition of A250613 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 162 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -850,7 +853,7 @@ The definition of A250613 is `conjectured`: the Lean definition is a formula tha
 
 `(∑[A094687(n+4)]+3)²`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250613
@@ -3536,6 +3539,10 @@ namespace A250653
 def P17593587361014239060.Spec : Prop :=
   ∀ n, P17593587361014239060.a n = A250653 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P17593587361014239060.correct : P17593587361014239060.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250653] [A250653.P17593587361014239060.a, A250653.P15395283541703789085.a] [A182467, A182467.P17951284258517298808.a]
+
 end A250653
 
 /-! ## A250653.P9722887531878665600
@@ -3959,6 +3966,10 @@ namespace A250655
 def P12453731912795599122.Spec : Prop :=
   ∀ n, P12453731912795599122.a n = A250655 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P12453731912795599122.correct : P12453731912795599122.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250655] [A250655.P12453731912795599122.a, A250655.P80028470227986854.a] [A086225, A086225.P10155150668756747458.a]
+
 end A250655
 
 /-! ## A250655.P1810211352287030602
@@ -3982,6 +3993,10 @@ namespace A250655
 def P1810211352287030602.Spec : Prop :=
   ∀ n, P1810211352287030602.a n = A250655 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P1810211352287030602.correct : P1810211352287030602.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250655] [A250655.P1810211352287030602.a, A250655.P80028470227986854.a] [A139635, A139635.P9209159401882610777.a]
+
 end A250655
 
 /-! ## A250655.P3876425590704515833
@@ -4004,6 +4019,10 @@ namespace A250655
 /-- `or(1, A099944(n+3)+4)` -/
 def P3876425590704515833.Spec : Prop :=
   ∀ n, P3876425590704515833.a n = A250655 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P3876425590704515833.correct : P3876425590704515833.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A250655] [A250655.P3876425590704515833.a, A250655.P80028470227986854.a] [A099944, A099944.P13576811336414881424.a]
 
 end A250655
 

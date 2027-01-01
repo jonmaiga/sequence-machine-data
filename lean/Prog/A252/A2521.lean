@@ -29,7 +29,7 @@ import Seq.B006.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C010
+import Seq.Opaque.C009
 import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C021
@@ -1974,16 +1974,16 @@ def P17696850147119620557.Spec : Prop :=
 
 end A252169
 
-/-! ## A252169.P11033910856570109426
+/-! ## A252169.P1621116788212643446
 
-`∑[∑[A114458(A001318(3*n+1))%2+2]%2+2]`
+`∑[∑[A114458(A001318(3*n+1))+2]%2+2]`
 -/
 
-namespace A252169.P11033910856570109426
+namespace A252169.P1621116788212643446
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A114458 (A001318 (3 * n + 1)).toNat) 2 + 2
+  A114458 (A001318 (3 * n + 1)).toNat + 2
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) 2 + 2
@@ -1993,13 +1993,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A252169.P11033910856570109426
+end A252169.P1621116788212643446
 
 namespace A252169
 
-/-- `∑[∑[A114458(A001318(3*n+1))%2+2]%2+2]` -/
-def P11033910856570109426.Spec : Prop :=
-  ∀ n, P11033910856570109426.a n = A252169 (n + 1)
+/-- `∑[∑[A114458(A001318(3*n+1))+2]%2+2]` -/
+def P1621116788212643446.Spec : Prop :=
+  ∀ n, P1621116788212643446.a n = A252169 (n + 1)
 
 end A252169
 

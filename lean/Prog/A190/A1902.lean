@@ -3092,24 +3092,6 @@ end A190218.P4884144245456315337
 The programs for A190219, there is no canonical definition to state claims against.
 -/
 
-/-! ## A190219.P14470420472216289010
-
-`record[A137564(A190220(n+1)%A052015(n+1))]`
--/
-
-namespace A190219.P14470420472216289010
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137564 (Int.tmod (A190220 (n + 1)) (A052015 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A190219.P14470420472216289010
-
 /-! ## A190219.P17418836656861171464
 
 `∩[A032865(n+1), A190220(n+1)]`

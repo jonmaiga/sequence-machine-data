@@ -146,6 +146,27 @@ end
 
 end A191200.P15316655235577972184
 
+/-! ## A191200.P6472834828907814556
+
+`∑[Δ[A191121(n+1)]]`
+-/
+
+namespace A191200.P6472834828907814556
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191121 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A191200.P6472834828907814556
+
 /-! ## A191200.P13205891167273428930
 
 `floor(A191129(2+n)/2)`
@@ -175,27 +196,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191200.P7942527148481306549
-
-/-! ## A191200.P16618212911810114468
-
-`∑[abs(Δ[A191121(1+n)])]`
--/
-
-namespace A191200.P16618212911810114468
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191121 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191200.P16618212911810114468
 
 /-! ## A191200.P13178926657565231720
 
@@ -254,27 +254,6 @@ end
 
 end A191200.P14886121114254945699
 
-/-! ## A191200.P13016756985419418291
-
-`∑[A000027(Δ[A191121(n+1)])]`
--/
-
-namespace A191200.P13016756985419418291
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191121 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191200.P13016756985419418291
-
 /-! ## A191200.P1360496833787560832
 
 `A191113(n+3)/2-1`
@@ -310,27 +289,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A191200.P5214934081350393804
-
-/-! ## A191200.P4136900255139207626
-
-`∑[Δ[A191121(n+1)]%(A000124(n+6)+6)]`
--/
-
-namespace A191200.P4136900255139207626
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191121 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000124 (n + 6) + 6)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191200.P4136900255139207626
 
 /-! ## A191200.P13566435165060273093
 
@@ -13305,21 +13263,6 @@ end
 
 end A191278.P15048495500783669059
 
-/-! ## A191278.P7020636392826431311
-
-`A260708(A081707(n+1)%A101640(n+1))`
--/
-
-namespace A191278.P7020636392826431311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260708 (Int.tmod (A081707 (n + 1)) (A101640 (n + 1))).toNat
-
-end
-
-end A191278.P7020636392826431311
-
 /-! ## A191278.P17112743893729518557
 
 `A152009(lcm(A081707(n+1), A335521(n+1)))`
@@ -13334,36 +13277,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191278.P17112743893729518557
-
-/-! ## A191278.P1694929733390181754
-
-`A054886(A281116(n+1)%A241231(n+4))`
--/
-
-namespace A191278.P1694929733390181754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054886 (Int.tmod (A281116 (n + 1)) (A241231 (n + 4))).toNat
-
-end
-
-end A191278.P1694929733390181754
-
-/-! ## A191278.P15982269308881047151
-
-`A375750(A008480(n+1)%A355911(n+5))`
--/
-
-namespace A191278.P15982269308881047151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375750 (Int.tmod (A008480 (n + 1)) (A355911 (n + 5))).toNat
-
-end
-
-end A191278.P15982269308881047151
 
 /-!
 # A191280: a(0)=1; for n>0, p2(n)+Sum(binomial(2*k,k)*p2(n-k)/2,k=1..n-1) where p2 = A002995, the number of unlabeled planar trees on n nodes.

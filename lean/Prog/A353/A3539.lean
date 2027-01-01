@@ -178,29 +178,6 @@ def P4521307810062629081.Spec : Prop :=
 
 end A353900
 
-/-! ## A353900.P9558920357834316342
-
-`A333926(A353897(n+1)%A033650(n))`
--/
-
-namespace A353900.P9558920357834316342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333926 (Int.tmod (A353897 (n + 1)) (A033650 n)).toNat
-
-end
-
-end A353900.P9558920357834316342
-
-namespace A353900
-
-/-- `A333926(A353897(n+1)%A033650(n))` -/
-def P9558920357834316342.Spec : Prop :=
-  ∀ n, P9558920357834316342.a n = A353900 (n + 1)
-
-end A353900
-
 /-! ## A353900.P18113372682184372948
 
 `and(A366903(n+1), A381707(n+1))`
@@ -244,29 +221,6 @@ namespace A353900
 /-- `and(A058000(n+1), A366903(n+1))` -/
 def P6301085493531366531.Spec : Prop :=
   ∀ n, P6301085493531366531.a n = A353900 (n + 1)
-
-end A353900
-
-/-! ## A353900.P12414206549720971686
-
-`A366903(n+1)%A002189(n)`
--/
-
-namespace A353900.P12414206549720971686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366903 (n + 1)) (A002189 n)
-
-end
-
-end A353900.P12414206549720971686
-
-namespace A353900
-
-/-- `A366903(n+1)%A002189(n)` -/
-def P12414206549720971686.Spec : Prop :=
-  ∀ n, P12414206549720971686.a n = A353900 (n + 1)
 
 end A353900
 
@@ -330,21 +284,6 @@ end
 
 end A353902.P12921536368964644603
 
-/-! ## A353902.P2561884345747914797
-
-`A341154(n)%A331158(A331174(n+1))-A000124(A004526(n))`
--/
-
-namespace A353902.P2561884345747914797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341154 n) (A331158 (A331174 (n + 1)).toNat) - A000124 (A004526 n).toNat
-
-end
-
-end A353902.P2561884345747914797
-
 /-!
 # A353903: Number of partitions of n in which exactly one odd part is repeated and even parts are unrestricted.
 
@@ -365,21 +304,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353903.P8986852991787016666
-
-/-! ## A353903.P1979006075322201422
-
-`A055930(A256248(n+1)%A260777(3*n+5))`
--/
-
-namespace A353903.P1979006075322201422
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055930 (Int.tmod (A256248 (n + 1)) (A260777 (3 * n + 5))).toNat
-
-end
-
-end A353903.P1979006075322201422
 
 /-!
 # A353904: a(1) = 1; for n > 1, a(n) is the smallest positive number that has not yet appeared that is coprime to a(n-1), does not equal a(n-1)+1, and differs from a(n-1) at every digit.
@@ -564,21 +488,6 @@ end A353909
 The programs for A353916, there is no canonical definition to state claims against.
 -/
 
-/-! ## A353916.P5458111626946375845
-
-`A372975(n+1)%A372981(n+3)`
--/
-
-namespace A353916.P5458111626946375845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A372975 (n + 1)) (A372981 (n + 3))
-
-end
-
-end A353916.P5458111626946375845
-
 /-! ## A353916.P9198475773373900450
 
 `A372975(n+1)+A080116(A135896(n))`
@@ -593,21 +502,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353916.P9198475773373900450
-
-/-! ## A353916.P16457020626875997967
-
-`A372975(n+1)%A001001(A000291(n))`
--/
-
-namespace A353916.P16457020626875997967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A372975 (n + 1)) (A001001 (A000291 n).toNat)
-
-end
-
-end A353916.P16457020626875997967
 
 /-! ## A353916.P12460877775004528133
 
@@ -2011,21 +1905,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353953.P8468726025157666755
-
-/-! ## A353953.P12825851446697030015
-
-`A000982(A009998(n)%A177220(n+1))`
--/
-
-namespace A353953.P12825851446697030015
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000982 (Int.tmod (A009998 n) (A177220 (n + 1))).toNat
-
-end
-
-end A353953.P12825851446697030015
 
 /-! ## A353953.P8849772278881723013
 
@@ -3751,32 +3630,6 @@ def P3408249327322735073.Spec : Prop :=
 
 end A353974
 
-/-! ## A353974.P10311249854372332146
-
-`∑[dr(n^8)%10]`
--/
-
-namespace A353974.P10311249854372332146
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (n ^ 8 : ℤ) % 10
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A353974.P10311249854372332146
-
-namespace A353974
-
-/-- `∑[dr(n^8)%10]` -/
-def P10311249854372332146.Spec : Prop :=
-  ∀ n, (P10311249854372332146.a n : ℤ) = A353974 n
-
-end A353974
-
 /-! ## A353974.P3180777732637840393
 
 `∑[(n²-1)%9+1]`
@@ -4942,32 +4795,6 @@ def P833302072008211621.Spec : Prop :=
 theorem P833302072008211621.correct : P833302072008211621.Spec := by
   intro n
   simp only [A353997, Nat.add_sub_cancel]
-
-end A353997
-
-/-! ## A353997.P9048640931183820368
-
-`∑[A031364(n+1)%A085500(3*(n+1))]`
--/
-
-namespace A353997.P9048640931183820368
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A031364 (n + 1)) (A085500 (3 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A353997.P9048640931183820368
-
-namespace A353997
-
-/-- `∑[A031364(n+1)%A085500(3*(n+1))]` -/
-def P9048640931183820368.Spec : Prop :=
-  ∀ n, P9048640931183820368.a n = A353997 (n + 1)
 
 end A353997
 

@@ -2319,7 +2319,7 @@ end A081713.P12057639926479062393
 /-!
 # A081714: a(n) = F(n)*L(n+1) where F=Fibonacci and L=Lucas numbers.
 
-The programs for A081714, the canonical program `A081714.P7362606135924003935` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081714 has offset 0).
+The programs for A081714, the canonical program `A081714.P7362606135924003935` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081714 has offset 0).
 
 The definition of A081714 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2355,7 +2355,7 @@ end A081714
 
 `A122367(n)-(-1)^n`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081714
@@ -3963,7 +3963,7 @@ end A081728.P11282884434197992371
 /-!
 # A081729: Expansion of Sum(k>=0, x^(2^k)) + 1/(1+x). First differences of A007456 (gossip sequence) for n>1.
 
-The programs for A081729, the canonical program `A081729.P13956299838836808291` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081729 has offset 0).
+The programs for A081729, the canonical program `A081729.P13956299838836808291` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081729 has offset 0).
 
 The definition of A081729 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3972,7 +3972,7 @@ The definition of A081729 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A209229(n)+A033999(n)`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081729
@@ -7305,7 +7305,7 @@ end A081757.P5622399829769916125
 /-!
 # A081758: Sum of prime factors (with repetition) of sum of prime factors (with repetition) of n.
 
-The programs for A081758, the canonical program `A081758.P11580896904582557434` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081758 has offset 2).
+The programs for A081758, the canonical program `A081758.P11580896904582557434` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081758 has offset 2).
 
 The definition of A081758 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7314,7 +7314,7 @@ The definition of A081758 is `conjectured`: the Lean definition is a formula tha
 
 `A001414(A001414(2+n))`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081758
@@ -7532,7 +7532,7 @@ end A081758
 /-!
 # A081759: Numbers k such that 5*k+6 is prime.
 
-The programs for A081759, the canonical program `A081759.P5262704237643684243` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081759 has offset 1).
+The programs for A081759, the canonical program `A081759.P5262704237643684243` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081759 has offset 1).
 
 The definition of A081759 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7564,7 +7564,7 @@ end A081759
 
 `A024894(1+n)-1`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081759
@@ -10779,20 +10779,20 @@ end A081775.P5677163498697686419
 The programs for A081776, there is no canonical definition to state claims against.
 -/
 
-/-! ## A081776.P3749422937525166669
+/-! ## A081776.P17201882580544570741
 
-`dr(xor(36, (A006465(n)%19)%10))`
+`dr(xor(36, A006465(n)%19))`
 -/
 
-namespace A081776.P3749422937525166669
+namespace A081776.P17201882580544570741
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.xor 36 (Int.tmod (Int.tmod (A006465 n) 19) 10))
+  SequenceMachineLib.digitalRoot (Int.xor 36 (Int.tmod (A006465 n) 19))
 
 end
 
-end A081776.P3749422937525166669
+end A081776.P17201882580544570741
 
 /-! ## A081776.P9128783118539312043
 

@@ -111,6 +111,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -130,7 +131,7 @@ set_option linter.unreachableTactic false
 /-!
 # A100700: n-th Fibonacci number minus n-th prime number.
 
-The programs for A100700, the canonical program `A100700.P16496511086861207028` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100700 has offset 1).
+The programs for A100700, the canonical program `A100700.P16496511086861207028` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100700 has offset 1).
 
 The definition of A100700 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -139,7 +140,7 @@ The definition of A100700 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000045(n+1)-A000040(n+1)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100700
@@ -4217,7 +4218,7 @@ end A100716
 /-!
 # A100717: Numbers k having a prime divisor p such that p^p is the highest power of p that divides k.
 
-The programs for A100717, the canonical program `A100717.P16628526132421071626` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100717 has offset 1).
+The programs for A100717, the canonical program `A100717.P16628526132421071626` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100717 has offset 1).
 
 The definition of A100717 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1469 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4226,7 +4227,7 @@ The definition of A100717 is `conjectured`: the Lean definition is a formula tha
 
 `eq[0, A203908(n+1)]+1`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100717
@@ -5352,7 +5353,7 @@ end A100722
 /-!
 # A100723: Prime numbers whose binary representations are split into exactly seven runs.
 
-The programs for A100723, the canonical program `A100723.P15974936563613986025` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100723 has offset 1).
+The programs for A100723, the canonical program `A100723.P15974936563613986025` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100723 has offset 1).
 
 The definition of A100723 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2016 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5361,7 +5362,7 @@ The definition of A100723 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A043574(n+1)]`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100723
@@ -10108,7 +10109,7 @@ end A100767.P1744869046129914563
 /-!
 # A100768: a(n) = p * (n^p) - 1 where p = prime(n).
 
-The programs for A100768, the canonical program `A100768.P13514271228231221676` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100768 has offset 1).
+The programs for A100768, the canonical program `A100768.P13514271228231221676` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100768 has offset 1).
 
 The definition of A100768 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10117,7 +10118,7 @@ The definition of A100768 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000040(n+1)*(n+1)^A000040(n+1)-1`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100768
@@ -10540,6 +10541,10 @@ namespace A100774
 /-- `xor(2, Δ[3^n])` -/
 def P15859714856820201846.Spec : Prop :=
   ∀ n, P15859714856820201846.a n = A100774 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15859714856820201846.correct : P15859714856820201846.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A100774] [A100774.P15859714856820201846.f1, A100774.P15859714856820201846.a, A100774.P2437826719099000407.a] []
 
 end A100774
 

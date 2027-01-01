@@ -95,7 +95,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -107,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -7283,24 +7283,6 @@ end A089574
 The programs for A089575, there is no canonical definition to state claims against.
 -/
 
-/-! ## A089575.P14777538445208739683
-
-`∑[A010059(A029318(n)%A059614(n+1))]`
--/
-
-namespace A089575.P14777538445208739683
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010059 (Int.tmod (A029318 n) (A059614 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A089575.P14777538445208739683
-
 /-! ## A089575.P8978875153054339810
 
 `∑[A010059(A029318(n)^5)]`
@@ -9326,6 +9308,10 @@ namespace A089594
 /-- `(-1)^n*∑[xor(n, -1)]` -/
 def P14342955740646271075.Spec : Prop :=
   ∀ n, P14342955740646271075.a n = A089594 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14342955740646271075.correct : P14342955740646271075.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A089594] [A089594.P14342955740646271075.f1, A089594.P14342955740646271075.a, A089594.P11384896157500879908.a] []
 
 end A089594
 

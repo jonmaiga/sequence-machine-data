@@ -5560,21 +5560,6 @@ end A294466.P16875161124365040821
 The programs for A294467, there is no canonical definition to state claims against.
 -/
 
-/-! ## A294467.P11604839006777512873
-
-`A007531(n)+A334157(n)%A002686(n+4)`
--/
-
-namespace A294467.P11604839006777512873
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007531 n + Int.tmod (A334157 n) (A002686 (n + 4))
-
-end
-
-end A294467.P11604839006777512873
-
 /-! ## A294467.P6286276458156898418
 
 `∑[A116921(∑[A076726(n)])]`

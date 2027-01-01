@@ -63,7 +63,7 @@ import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
-import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
@@ -101,8 +101,9 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -4350,32 +4351,6 @@ def P2005828439364975476.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P2005828439364975476.correct : P2005828439364975476.Spec := by
   sequence_tactic Tactics.unfold_references [A168635] [A168635.P2005828439364975476.a, A168635.P17459078224104995455.a] [] {features := ["choose"]}
-
-end A168635
-
-/-! ## A168635.P4076673433871930297
-
-`∑[n%(n+1)]*n^4*n²`
--/
-
-namespace A168635.P4076673433871930297
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * n ^ 4 * n ^ 2
-
-end
-
-end A168635.P4076673433871930297
-
-namespace A168635
-
-/-- `∑[n%(n+1)]*n^4*n²` -/
-def P4076673433871930297.Spec : Prop :=
-  ∀ n, (P4076673433871930297.a n : ℤ) = A168635 n
 
 end A168635
 
@@ -8691,29 +8666,6 @@ namespace A168658
 /-- `and(n^n+1, -2)/2` -/
 def P13508354016720444547.Spec : Prop :=
   ∀ n, P13508354016720444547.a n = (A168658 n : ℚ)
-
-end A168658
-
-/-! ## A168658.P4567528396579696947
-
-`round((n%(n+1))^n/2)`
--/
-
-namespace A168658.P4567528396579696947
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((((n % (n + 1)) ^ n : ℕ) : ℚ) / 2)
-
-end
-
-end A168658.P4567528396579696947
-
-namespace A168658
-
-/-- `round((n%(n+1))^n/2)` -/
-def P4567528396579696947.Spec : Prop :=
-  ∀ n, P4567528396579696947.a n = A168658 n
 
 end A168658
 
@@ -14425,16 +14377,18 @@ namespace A168674
 def P2125176722725491202.Spec : Prop :=
   ∀ n, P2125176722725491202.a n = A168674 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P2125176722725491202.correct : P2125176722725491202.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A168674] [A168674.P2125176722725491202.a, A168674.P4972307837167662134.a] [A001610, A001610.P768124038299274592.a]
+
 end A168674
 
-/-! ## A168674.P3478759329773497588
+/-! ## A168674.P8498889609682125697
 
-`3-floor(1-a(n-1)-a(n-2))` with `a(0)=0, a(1)=4`
-
-`floor` is left out, it is the identity on integers.
+`3-(1-a(n-1)-a(n-2))` with `a(0)=0, a(1)=4`
 -/
 
-namespace A168674.P3478759329773497588
+namespace A168674.P8498889609682125697
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4] fun n a =>
@@ -14442,90 +14396,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4] fun n a =>
 
 end
 
-end A168674.P3478759329773497588
+end A168674.P8498889609682125697
 
 namespace A168674
 
-/-- `3-floor(1-a(n-1)-a(n-2))` -/
-def P3478759329773497588.Spec : Prop :=
-  ∀ n, P3478759329773497588.a n = A168674 n
+/-- `3-(1-a(n-1)-a(n-2))` -/
+def P8498889609682125697.Spec : Prop :=
+  ∀ n, P8498889609682125697.a n = A168674 n
 
 /-- Found by the tactic `keepers_merged_references`. -/
-theorem P3478759329773497588.correct : P3478759329773497588.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A168674] [A168674.P3478759329773497588.a, A168674.P4972307837167662134.a] [A001610, A001610.P768124038299274592.a]
-
-end A168674
-
-/-! ## A168674.P4085625526600045242
-
-`4-(4/2-a(n-1)-a(n-2))` with `a(0)=0, a(1)=4`
--/
-
-namespace A168674.P4085625526600045242
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [0, 4] fun n a =>
-  4 - ((4 : ℚ) / 2 - a (n - 1) - a (n - 2))
-
-end
-
-end A168674.P4085625526600045242
-
-namespace A168674
-
-/-- `4-(4/2-a(n-1)-a(n-2))` -/
-def P4085625526600045242.Spec : Prop :=
-  ∀ n, P4085625526600045242.a n = (A168674 n : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4085625526600045242.correct : P4085625526600045242.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A168674] [A168674.P4085625526600045242.a, A168674.P4972307837167662134.a] [A001610, A001610.P768124038299274592.a]
-
-end A168674
-
-/-! ## A168674.P15996205138934709950
-
-`3-((1-a(n-1))%a(n-1)-a(n-2))` with `a(0)=0, a(1)=4`
--/
-
-namespace A168674.P15996205138934709950
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4] fun n a =>
-  3 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 2))
-
-end
-
-end A168674.P15996205138934709950
-
-namespace A168674
-
-/-- `3-((1-a(n-1))%a(n-1)-a(n-2))` -/
-def P15996205138934709950.Spec : Prop :=
-  ∀ n, P15996205138934709950.a n = A168674 n
-
-end A168674
-
-/-! ## A168674.P9811699004597354056
-
-`a(n-1)-(gcd(2, a(n-1))-4-a(n-2))` with `a(0)=0, a(1)=4`
--/
-
-namespace A168674.P9811699004597354056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4] fun n a =>
-  a (n - 1) - ((Int.gcd 2 (a (n - 1)) : ℤ) - 4 - a (n - 2))
-
-end
-
-end A168674.P9811699004597354056
-
-namespace A168674
-
-/-- `a(n-1)-(gcd(2, a(n-1))-4-a(n-2))` -/
-def P9811699004597354056.Spec : Prop :=
-  ∀ n, P9811699004597354056.a n = A168674 n
+theorem P8498889609682125697.correct : P8498889609682125697.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A168674] [A168674.P8498889609682125697.a, A168674.P4972307837167662134.a] [A001610, A001610.P768124038299274592.a]
 
 end A168674
 
@@ -14962,6 +14843,10 @@ namespace A168675
 /-- `C(-xor(n, -1), 2)*n^5*n²` -/
 def P7246925165224605715.Spec : Prop :=
   ∀ n, (P7246925165224605715.a n : ℤ) = A168675 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7246925165224605715.correct : P7246925165224605715.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A168675] [A168675.P7246925165224605715.a, A168675.P11027949834590521019.a] []
 
 end A168675
 

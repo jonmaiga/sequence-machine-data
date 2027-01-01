@@ -111,6 +111,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -2026,21 +2027,6 @@ end A193514.P9495314062471339430
 The programs for A193515, there is no canonical definition to state claims against.
 -/
 
-/-! ## A193515.P2503756737383088648
-
-`A000523(A131689(n)%A145548(n+1)+2)`
--/
-
-namespace A193515.P2503756737383088648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000523 (Int.tmod (A131689 n) (A145548 (n + 1)) + 2).toNat
-
-end
-
-end A193515.P2503756737383088648
-
 /-! ## A193515.P16348187133805345765
 
 `A072789(A291261(n))`
@@ -2187,27 +2173,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193516.P15438968799341410574
-
-/-!
-# A193517: T(n,k) = number of ways to place any number of 5X1 tiles of k distinguishable colors into an nX1 grid.
-
-The programs for A193517, there is no canonical definition to state claims against.
--/
-
-/-! ## A193517.P17375880922674371514
-
-`A373717(A057428(n)+n)%A048290(n+4)`
--/
-
-namespace A193517.P17375880922674371514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373717 (A057428 n + (n : ℤ)).toNat) (A048290 (n + 4))
-
-end
-
-end A193517.P17375880922674371514
 
 /-!
 # A193518: T(n,k) = number of ways to place any number of 6X1 tiles of k distinguishable colors into an nX1 grid.
@@ -9924,6 +9889,10 @@ namespace A193579
 /-- `or(1, A153972(2*n+1))` -/
 def P14667961761829458667.Spec : Prop :=
   ∀ n, P14667961761829458667.a n = A193579 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P14667961761829458667.correct : P14667961761829458667.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A193579] [A193579.P14667961761829458667.a, A193579.P15852962502631534823.a] [A153972, A153972.P197572763491864962.a]
 
 end A193579
 

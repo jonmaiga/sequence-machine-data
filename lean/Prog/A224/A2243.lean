@@ -93,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -3282,27 +3283,6 @@ def P8098259749220636153.Spec : Prop :=
 end A224332
 
 /-!
-# A224333: T(n,k)=Number of idempotent n X n 0..k matrices of rank n-1.
-
-The programs for A224333, there is no canonical definition to state claims against.
--/
-
-/-! ## A224333.P6729836777327777863
-
-`A238748(A115597(n+2)%A059744(3*n+4))`
--/
-
-namespace A224333.P6729836777327777863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A238748 (Int.tmod (A115597 (n + 2)) (A059744 (3 * n + 4))).toNat
-
-end
-
-end A224333.P6729836777327777863
-
-/-!
 # A224334: Number of idempotent 3 X 3 0..n matrices of rank 2.
 
 The programs for A224334, the canonical program `A224334.P4926650244932830586` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224334 has offset 1).
@@ -3944,6 +3924,10 @@ namespace A224335
 /-- `(n+3-xor(n, -1))^3-4` -/
 def P14328141091969000884.Spec : Prop :=
   ∀ n, P14328141091969000884.a n = A224335 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14328141091969000884.correct : P14328141091969000884.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A224335] [A224335.P14328141091969000884.a, A224335.P17994603952580527836.a] []
 
 end A224335
 
@@ -5616,21 +5600,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A224360.P1947224620893331779
-
-/-! ## A224360.P10930376299386258078
-
-`A023443(A224361(n+1)%(n+4))`
--/
-
-namespace A224360.P10930376299386258078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023443 (Int.tmod (A224361 (n + 1)) (n + 4 : ℤ)).toNat
-
-end
-
-end A224360.P10930376299386258078
 
 /-!
 # A224361: The length of the Collatz (3k+1) sequence for all odd negative fractions and integers.

@@ -93,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
@@ -1182,6 +1183,10 @@ namespace A019303
 def P10521885824377347760.Spec : Prop :=
   ∀ n, (P10521885824377347760.a n : ℤ) = A019303 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P10521885824377347760.correct : P10521885824377347760.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A019303] [A019303.P10521885824377347760.a, A019303.P2064873514930848000.a] []
+
 end A019303
 
 /-! ## A019303.P16621243883824530588
@@ -1279,6 +1284,10 @@ namespace A019303
 /-- `∑[and(1, n)-a(n-1)]` -/
 def P5155992074953572917.Spec : Prop :=
   ∀ n, P5155992074953572917.a n = A019303 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P5155992074953572917.correct : P5155992074953572917.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A019303] [A019303.P5155992074953572917.f1, A019303.P5155992074953572917.a, A019303.P2064873514930848000.a] []
 
 end A019303
 
@@ -10709,21 +10718,6 @@ end
 
 end A019360.P8577047083728851121
 
-/-! ## A019360.P13681468581546571428
-
-`A000040(A296352(n+4)%A277274(n+3))`
--/
-
-namespace A019360.P13681468581546571428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A296352 (n + 4)) (A277274 (n + 3))).toNat
-
-end
-
-end A019360.P13681468581546571428
-
 /-! ## A019360.P13216315769422370738
 
 `A000040(A287869(∑[n+2]+1)+5)`
@@ -11830,21 +11824,6 @@ end A019382.P17883072934178245635
 
 The programs for A019383, there is no canonical definition to state claims against.
 -/
-
-/-! ## A019383.P1746491959501375191
-
-`A038940(n+1)%A075956(n)`
--/
-
-namespace A019383.P1746491959501375191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A038940 (n + 1)) (A075956 n)
-
-end
-
-end A019383.P1746491959501375191
 
 /-! ## A019383.P8150183604126425586
 

@@ -7641,21 +7641,6 @@ end
 
 end A065336.P6662033400435240070
 
-/-! ## A065336.P11657827659364174156
-
-`(gcd(C(n, 2), xor(1, n))²+n)%A093793(n+1)`
--/
-
-namespace A065336.P11657827659364174156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.gcd (Nat.choose n 2) (Nat.xor 1 n) ^ 2 + n : ℤ) (A093793 (n + 1))
-
-end
-
-end A065336.P11657827659364174156
-
 /-! ## A065336.P89784282242154897
 
 `A324287(A051437(n))`
@@ -14753,7 +14738,7 @@ end A065364
 /-!
 # A065365: Replace 3^k with 2^k in balanced ternary expansion of n.
 
-The programs for A065365, the canonical program `A065365.P7263896479732553066` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065365 has offset 1).
+The programs for A065365, the canonical program `A065365.P7263896479732553066` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065365 has offset 1).
 
 The definition of A065365 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14762,7 +14747,7 @@ The definition of A065365 is `conjectured`: the Lean definition is a formula tha
 
 `∑[2-2^val(Δ[n²], 3)]`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A065365

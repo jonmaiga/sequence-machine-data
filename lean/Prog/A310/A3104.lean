@@ -104,7 +104,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -17612,27 +17612,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310489.P13623666085021450300
-
-/-!
-# A310490: Coordination sequence Gal.5.259.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
-
-The programs for A310490, there is no canonical definition to state claims against.
--/
-
-/-! ## A310490.P9510241573738369259
-
-`A315227(n)+A310491(n)-(A159634(6*n+1)-(2*n)%A108777(n+1))`
--/
-
-namespace A310490.P9510241573738369259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A315227 n + A310491 n - (A159634 (6 * n + 1) - Int.tmod (2 * n : ℤ) (A108777 (n + 1)))
-
-end
-
-end A310490.P9510241573738369259
 
 /-!
 # A310491: Coordination sequence Gal.6.154.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

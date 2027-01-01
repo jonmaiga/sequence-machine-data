@@ -34,7 +34,7 @@ import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1336,21 +1336,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330408.P16805496804552929773
-
-/-! ## A330408.P2787351155388620331
-
-`A131818(n+1)%A235441(3*n+1)*A219347(n)`
--/
-
-namespace A330408.P2787351155388620331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A131818 (n + 1)) (A235441 (3 * n + 1)) * A219347 n
-
-end
-
-end A330408.P2787351155388620331
 
 /-! ## A330408.P8281477303606586249
 
@@ -3599,29 +3584,6 @@ def P15467928401835530664.Spec : Prop :=
 
 end A330451
 
-/-! ## A330451.P5459644118607929731
-
-`round(10*(n%(n+1))²/3)`
--/
-
-namespace A330451.P5459644118607929731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (10 * ((((n % (n + 1)) ^ 2 : ℕ) : ℚ) / 3))
-
-end
-
-end A330451.P5459644118607929731
-
-namespace A330451
-
-/-- `round(10*(n%(n+1))²/3)` -/
-def P5459644118607929731.Spec : Prop :=
-  ∀ n, P5459644118607929731.a n = A330451 n
-
-end A330451
-
 /-! ## A330451.P2153685476179517987
 
 `∑[∑[floor(a(n-3))]]` with `a(0)=0, a(1)=3, a(2)=7, a(3)=7, a(4)=6`
@@ -5132,16 +5094,16 @@ end A330474.P14192417243233832689
 The programs for A330475, there is no canonical definition to state claims against.
 -/
 
-/-! ## A330475.P11924025340320544363
+/-! ## A330475.P239348365071014124
 
-`A293957(∑[∑[gcd(6, n%5)%5]-1])+1`
+`A293957(∑[∑[gcd(6, n)%5]-1])+1`
 -/
 
-namespace A330475.P11924025340320544363
+namespace A330475.P239348365071014124
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.gcd 6 (n % 5) % 5
+  Nat.gcd 6 n % 5
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 1
@@ -5151,7 +5113,7 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A330475.P11924025340320544363
+end A330475.P239348365071014124
 
 /-! ## A330475.P10466119302857114210
 

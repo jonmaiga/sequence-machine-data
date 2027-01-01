@@ -111,7 +111,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4238,21 +4238,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A097323.P6447166307808374475
-
-/-! ## A097323.P1852044057346857117
-
-`ceil(A000173(n+1)/6)%A000041(A161680(n+9))`
--/
-
-namespace A097323.P1852044057346857117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(A000173 (n + 1) : ℚ) / 6⌉ (A000041 (A161680 (n + 9)).toNat)
-
-end
-
-end A097323.P1852044057346857117
 
 /-! ## A097323.P9949068792307934080
 
@@ -8870,29 +8855,6 @@ theorem P3447950867476528985.correct : P3447950867476528985.Spec := by
 
 end A097356
 
-/-! ## A097356.P4420193728553767256
-
-`A369218(n)%A002764(n)`
--/
-
-namespace A097356.P4420193728553767256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369218 n) (A002764 n)
-
-end
-
-end A097356.P4420193728553767256
-
-namespace A097356
-
-/-- `A369218(n)%A002764(n)` -/
-def P4420193728553767256.Spec : Prop :=
-  ∀ n, P4420193728553767256.a n = A097356 n
-
-end A097356
-
 /-! ## A097356.P1936518576978247938
 
 `and(A359082(n+1), A369218(n))`
@@ -9744,6 +9706,10 @@ namespace A097362
 /-- `a(n-2)+and(1, n)+1` -/
 def P9217482086813548199.Spec : Prop :=
   ∀ n, (P9217482086813548199.a n : ℤ) = A097362 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P9217482086813548199.correct : P9217482086813548199.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A097362] [A097362.P9217482086813548199.a, A097362.P14811342992169949668.a] []
 
 end A097362
 

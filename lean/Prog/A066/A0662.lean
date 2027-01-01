@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
@@ -153,21 +154,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A066201.P1284040362633316204
-
-/-! ## A066201.P11566120897184561934
-
-`A010887(A087401(n)%A072847(n+1))`
--/
-
-namespace A066201.P11566120897184561934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010887 (Int.tmod (A087401 n) (A072847 (n + 1))).toNat
-
-end
-
-end A066201.P11566120897184561934
 
 /-! ## A066201.P12178587411296709814
 
@@ -2334,21 +2320,6 @@ end
 
 end A066215.P8733397619293426663
 
-/-! ## A066215.P172890967798143680
-
-`A166447(A135572(n+1)%A103008(2*(n+2)))`
--/
-
-namespace A066215.P172890967798143680
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166447 (Int.tmod (A135572 (n + 1)) (A103008 (2 * (n + 2)))).toNat
-
-end
-
-end A066215.P172890967798143680
-
 /-! ## A066215.P14056019894407348456
 
 `A121294(A135572(n+1))`
@@ -4252,6 +4223,10 @@ namespace A066241
 def P3581796800856561134.Spec : Prop :=
   ∀ n, P3581796800856561134.a n = A066241 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3581796800856561134.correct : P3581796800856561134.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A066241] [A066241.P3581796800856561134.a, A066241.P5330669192735100097.a] []
+
 end A066241
 
 /-! ## A066241.P15078761086593940345
@@ -6023,6 +5998,10 @@ namespace A066249
 def P187211659909312499.Spec : Prop :=
   ∀ n, P187211659909312499.a n = A066249 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P187211659909312499.correct : P187211659909312499.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A066249] [A066249.P187211659909312499.a, A066249.P1311895009433369201.a] []
+
 end A066249
 
 /-! ## A066249.P12493079448590929550
@@ -6045,6 +6024,10 @@ namespace A066249
 /-- `A067747(2*or(1, n)-n)-1` -/
 def P12493079448590929550.Spec : Prop :=
   ∀ n, P12493079448590929550.a n = A066249 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12493079448590929550.correct : P12493079448590929550.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A066249] [A066249.P12493079448590929550.a, A066249.P1311895009433369201.a] []
 
 end A066249
 
@@ -6937,6 +6920,35 @@ def P9065068560501068663.Spec : Prop :=
 
 end A066251
 
+/-! ## A066251.P7603823470394796381
+
+`∑[Δ[A073846(n+1)]]`
+-/
+
+namespace A066251.P7603823470394796381
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073846 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A066251.P7603823470394796381
+
+namespace A066251
+
+/-- `∑[Δ[A073846(n+1)]]` -/
+def P7603823470394796381.Spec : Prop :=
+  ∀ n, P7603823470394796381.a n = A066251 (n + 1)
+
+end A066251
+
 /-! ## A066251.P6119874869913294500
 
 `Δ[A088636(n+1)]-1`
@@ -6986,64 +6998,6 @@ namespace A066251
 /-- `abs(Δ[A073892(n+1)])-1` -/
 def P8130453796311384938.Spec : Prop :=
   ∀ n, P8130453796311384938.a n = A066251 (n + 1)
-
-end A066251
-
-/-! ## A066251.P1425998529473803760
-
-`abs(∑[-Δ[A073846(n+1)]])`
--/
-
-namespace A066251.P1425998529473803760
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073846 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -(f2 (n + 1) - f2 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
-
-end
-
-end A066251.P1425998529473803760
-
-namespace A066251
-
-/-- `abs(∑[-Δ[A073846(n+1)]])` -/
-def P1425998529473803760.Spec : Prop :=
-  ∀ n, P1425998529473803760.a n = A066251 (n + 1)
-
-end A066251
-
-/-! ## A066251.P14686917260504672945
-
-`∑[Δ[A073846(n+1)]%A000040(n+1)]`
--/
-
-namespace A066251.P14686917260504672945
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073846 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A066251.P14686917260504672945
-
-namespace A066251
-
-/-- `∑[Δ[A073846(n+1)]%A000040(n+1)]` -/
-def P14686917260504672945.Spec : Prop :=
-  ∀ n, P14686917260504672945.a n = A066251 (n + 1)
 
 end A066251
 
@@ -8246,6 +8200,10 @@ namespace A066259
 def P3806663743552650610.Spec : Prop :=
   ∀ n, P3806663743552650610.a n = A066259 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3806663743552650610.correct : P3806663743552650610.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A066259] [A066259.P3806663743552650610.f1, A066259.P3806663743552650610.a, A066259.P13369271834066853303.a] [A000045, A000045.P1633355882836688186.a, A215038, A215038.P9043669973070711462.f1, A215038.P9043669973070711462.a]
+
 end A066259
 
 /-! ## A066259.P6162771299733749836
@@ -8441,6 +8399,10 @@ namespace A066259
 /-- `A215038(n+1)-A215038(n)` -/
 def P5861411442305716566.Spec : Prop :=
   ∀ n, P5861411442305716566.a n = A066259 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5861411442305716566.correct : P5861411442305716566.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A066259] [A066259.P5861411442305716566.a, A066259.P13369271834066853303.a] [A000045, A000045.P1633355882836688186.a, A215038, A215038.P9043669973070711462.f1, A215038.P9043669973070711462.a]
 
 end A066259
 
@@ -10540,6 +10502,10 @@ namespace A066274
 def P10942389072278573721.Spec : Prop :=
   ∀ n, P10942389072278573721.a n = A066274 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10942389072278573721.correct : P10942389072278573721.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A066274] [A066274.P10942389072278573721.a, A066274.P4127562941293127807.a] []
+
 end A066274
 
 /-! ## A066274.P7428242589187083466
@@ -10568,29 +10534,6 @@ def P7428242589187083466.Spec : Prop :=
 
 end A066274
 
-/-! ## A066274.P15487959434583066981
-
-`(n+1)^((n+1)%(n+1)²)-(n+1)^n`
--/
-
-namespace A066274.P15487959434583066981
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ ((n + 1) % (n + 1) ^ 2) : ℤ) - ((n + 1) ^ n : ℤ)
-
-end
-
-end A066274.P15487959434583066981
-
-namespace A066274
-
-/-- `(n+1)^((n+1)%(n+1)²)-(n+1)^n` -/
-def P15487959434583066981.Spec : Prop :=
-  ∀ n, P15487959434583066981.a n = A066274 (n + 1)
-
-end A066274
-
 /-! ## A066274.P3834685300871446663
 
 `(n+1)^(n+1)+(n+1)^(n+1)/xor(n, -1)`
@@ -10611,6 +10554,10 @@ namespace A066274
 /-- `(n+1)^(n+1)+(n+1)^(n+1)/xor(n, -1)` -/
 def P3834685300871446663.Spec : Prop :=
   ∀ n, P3834685300871446663.a n = (A066274 (n + 1) : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3834685300871446663.correct : P3834685300871446663.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A066274] [A066274.P3834685300871446663.a, A066274.P4127562941293127807.a] []
 
 end A066274
 
@@ -11954,21 +11901,6 @@ end
 
 end A066286.P14465736695147146252
 
-/-! ## A066286.P13405524042402718736
-
-`A155764(n+1)+A155764(n+1)%A000032(n+2)`
--/
-
-namespace A066286.P13405524042402718736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155764 (n + 1) + Int.tmod (A155764 (n + 1)) (A000032 (n + 2))
-
-end
-
-end A066286.P13405524042402718736
-
 /-!
 # A066287: Number of 3-dimensional polyominoes (or polycubes) with n cells and rotational symmetry group of order exactly 8.
 
@@ -11995,21 +11927,6 @@ end A066287.P5143360881583784225
 
 The programs for A066288, there is no canonical definition to state claims against.
 -/
-
-/-! ## A066288.P87136849565646352
-
-`A376971(n+1)%3`
--/
-
-namespace A066288.P87136849565646352
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A376971 (n + 1)) 3
-
-end
-
-end A066288.P87136849565646352
 
 /-! ## A066288.P519506532547215681
 

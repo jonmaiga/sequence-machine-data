@@ -14203,34 +14203,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8104 terms. -/
 def A034044.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A034098.P3877898319086273828
-
-`A000037(A034103(1+n))`
--/
-
-namespace A034098.P3877898319086273828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000037 (A034103 (1 + n)).toNat
-
-end
-
-end A034098.P3877898319086273828
-
-noncomputable section
-
-/-- A034098: Fractional part of square root of a(n) starts with digit 2.
-
-Offset 1, canonical program `A034098.P3877898319086273828`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1010 terms. -/
-def A034098 (n : ℕ) : ℤ :=
-  A034098.P3877898319086273828.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1010 terms. -/
-def A034098.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A034099.P16522247859076894767
 
 `A034097(n+1)+∑[A133100(n)]`
@@ -30086,4 +30058,32 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A060800.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A060818.P15252789731358603356
+
+`2^A011371(n)`
+-/
+
+namespace A060818.P15252789731358603356
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A011371 n : ℤ)
+
+end
+
+end A060818.P15252789731358603356
+
+noncomputable section
+
+/-- A060818: a(n) = 2^(n - HammingWeight(n)) = 2^(n - BitCount(n)) = 2^(n - A000120(n)).
+
+Offset 0, canonical program `A060818.P15252789731358603356`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A060818 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A060818.P15252789731358603356.a n)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A060818.provenance : SequenceMachineLib.Provenance := .assumedProven
 

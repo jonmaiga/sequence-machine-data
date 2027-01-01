@@ -11,7 +11,6 @@ import Seq.B000.C011
 import Seq.B000.C015
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C030
@@ -68,21 +67,6 @@ set_option linter.unreachableTactic false
 
 The programs for A095400, there is no canonical definition to state claims against.
 -/
-
-/-! ## A095400.P16836228965554198583
-
-`A381246(n+1)%A074233(n+4)`
--/
-
-namespace A095400.P16836228965554198583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381246 (n + 1)) (A074233 (n + 4))
-
-end
-
-end A095400.P16836228965554198583
 
 /-! ## A095400.P4378808996363917559
 
@@ -2595,21 +2579,6 @@ end
 
 end A095419.P183315790098132117
 
-/-! ## A095419.P11828221735647487334
-
-`A344616(A095649(n+1)%A005231(n+1))`
--/
-
-namespace A095419.P11828221735647487334
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344616 (Int.tmod (A095649 (n + 1)) (A005231 (n + 1))).toNat
-
-end
-
-end A095419.P11828221735647487334
-
 /-!
 # A095420: Indices of the primes in A095651: A095651(n) = prime(a(n)).
 
@@ -2645,21 +2614,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095420.P16099385970504725003
-
-/-! ## A095420.P6925500659934372331
-
-`A344616(A095651(n+1)%A005231(n+1))`
--/
-
-namespace A095420.P6925500659934372331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344616 (Int.tmod (A095651 (n + 1)) (A005231 (n + 1))).toNat
-
-end
-
-end A095420.P6925500659934372331
 
 /-!
 # A095437: a(n) = 21 written in base 10 - n.
@@ -3938,36 +3892,6 @@ end A095485.P9815310090719553484
 
 The programs for A095487, there is no canonical definition to state claims against.
 -/
-
-/-! ## A095487.P16278227946495558822
-
-`A095485(n)%A095479(n)+1`
--/
-
-namespace A095487.P16278227946495558822
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095485 n) (A095479 n) + 1
-
-end
-
-end A095487.P16278227946495558822
-
-/-! ## A095487.P17625690187440275827
-
-`(A095485(n)+1)%A095501(n)`
--/
-
-namespace A095487.P17625690187440275827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095485 n + 1) (A095501 n)
-
-end
-
-end A095487.P17625690187440275827
 
 /-! ## A095487.P17850370735898590633
 

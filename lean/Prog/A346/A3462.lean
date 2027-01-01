@@ -5339,21 +5339,6 @@ end A346258
 The programs for A346259, there is no canonical definition to state claims against.
 -/
 
-/-! ## A346259.P2613152267370616264
-
-`A345643(A340152(n+1)%A318169(n+1))`
--/
-
-namespace A346259.P2613152267370616264
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345643 (Int.tmod (A340152 (n + 1)) (A318169 (n + 1))).toNat
-
-end
-
-end A346259.P2613152267370616264
-
 /-! ## A346259.P1402958632943287980
 
 `A345643(A332815(n)^A240830(n+1))`
@@ -5895,21 +5880,6 @@ end A346280.P11606667098641824724
 The programs for A346282, there is no canonical definition to state claims against.
 -/
 
-/-! ## A346282.P1476472565853657103
-
-`A345608(A369939(n+1)%A000043(3*(n+1)))`
--/
-
-namespace A346282.P1476472565853657103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345608 (Int.tmod (A369939 (n + 1)) (A000043 (3 * (n + 1)))).toNat
-
-end
-
-end A346282.P1476472565853657103
-
 /-! ## A346282.P4651000431430007467
 
 `A345608(A187829(n+1)%A077168(n+4))`
@@ -5924,27 +5894,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A346282.P4651000431430007467
-
-/-!
-# A346283: Numbers that are the sum of seven fifth powers in exactly six ways.
-
-The programs for A346283, there is no canonical definition to state claims against.
--/
-
-/-! ## A346283.P1056602613414102254
-
-`A345609(A318991(n+1)%A350196(3*n+2))`
--/
-
-namespace A346283.P1056602613414102254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345609 (Int.tmod (A318991 (n + 1)) (A350196 (3 * n + 2))).toNat
-
-end
-
-end A346283.P1056602613414102254
 
 /-!
 # A346284: Numbers that are the sum of seven fifth powers in exactly seven ways.

@@ -2015,24 +2015,6 @@ end A129407.P12215870876812424410
 The programs for A129409, there is no canonical definition to state claims against.
 -/
 
-/-! ## A129409.P17335995916806292774
-
-`ratio[A129661(n)]%A306522(n+1)`
--/
-
-namespace A129409.P17335995916806292774
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129661 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((f1 (n + 1) : ℚ) / (f1 n : ℚ))) (A306522 (n + 1))
-
-end
-
-end A129409.P17335995916806292774
-
 /-! ## A129409.P11375244528099682166
 
 `ratio[A129661(n)^A216645(2*n+1)]`
@@ -9763,21 +9745,6 @@ end
 
 end A129485.P55973053159783393
 
-/-! ## A129485.P2883856729984740332
-
-`A379031(n+1)%A232636(n)`
--/
-
-namespace A129485.P2883856729984740332
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A379031 (n + 1)) (A232636 (n + 30))
-
-end
-
-end A129485.P2883856729984740332
-
 /-! ## A129485.P5988942731499557033
 
 `A285615(1+n)/2`
@@ -10619,21 +10586,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A129498.P6875471799618844320
-
-/-! ## A129498.P5238191588229862710
-
-`A034448(A034683(n+1)%A023197(n+1))%A034683(n+1)`
--/
-
-namespace A129498.P5238191588229862710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034448 (Int.tmod (A034683 (n + 1)) (A023197 (n + 1))).toNat) (A034683 (n + 1))
-
-end
-
-end A129498.P5238191588229862710
 
 /-!
 # A129499: Records for unitary abundant numbers, i.e., those integers which set a record for having a greater unitary abundance than any of their predecessors.

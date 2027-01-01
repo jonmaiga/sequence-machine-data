@@ -84,6 +84,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -97,6 +98,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1469,6 +1471,27 @@ end
 
 end A317303.P16439657277311847445
 
+/-! ## A317303.P17044649451117757367
+
+`lt[T(n,k-1)^T(n-1,k), 1]+1` with `a(0)=1`
+-/
+
+namespace A317303.P17044649451117757367
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
+  SequenceMachineLib.triLeft f1 n ^ SequenceMachineLib.triUp f1 n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A317303.P17044649451117757367
+
 /-! ## A317303.P9947759556662628339
 
 `lt[0, -(T(n-1,k)+T(n-1,k-1))]` with `a(0)=-1, a(1)=0`
@@ -1573,27 +1596,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A317303.P2635823744797265657
-
-/-! ## A317303.P2261673364630226107
-
-`lt[(T(n,k-1)^T(n-1,k))%3, 1]+1` with `a(0)=1`
--/
-
-namespace A317303.P2261673364630226107
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triLeft f1 n ^ SequenceMachineLib.triUp f1 n % 3
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
-
-end
-
-end A317303.P2261673364630226107
 
 /-! ## A317303.P947747852159147455
 
@@ -4029,6 +4031,10 @@ namespace A317312
 def P7946258001883046252.Spec : Prop :=
   ∀ n, (P7946258001883046252.a n : ℤ) = A317312 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7946258001883046252.correct : P7946258001883046252.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A317312] [A317312.P7946258001883046252.a, A317312.P1976828774688156424.a] []
+
 end A317312
 
 /-! ## A317312.P5122932588167930615
@@ -4128,6 +4134,10 @@ namespace A317312
 def P15790173963567619067.Spec : Prop :=
   ∀ n, (P15790173963567619067.a n : ℤ) = A317312 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15790173963567619067.correct : P15790173963567619067.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A317312] [A317312.P15790173963567619067.a, A317312.P1976828774688156424.a] []
+
 end A317312
 
 /-! ## A317312.P3284631102077093172
@@ -4178,6 +4188,10 @@ namespace A317312
 def P7864625954050948606.Spec : Prop :=
   ∀ n, (P7864625954050948606.a n : ℤ) = A317312 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P7864625954050948606.correct : P7864625954050948606.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A317312] [A317312.P7864625954050948606.a, A317312.P1976828774688156424.a] []
+
 end A317312
 
 /-! ## A317312.P16385170817120634307
@@ -4200,6 +4214,10 @@ namespace A317312
 /-- `n*(3*and(1, n+1))!` -/
 def P16385170817120634307.Spec : Prop :=
   ∀ n, (P16385170817120634307.a n : ℤ) = A317312 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16385170817120634307.correct : P16385170817120634307.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A317312] [A317312.P16385170817120634307.a, A317312.P1976828774688156424.a] []
 
 end A317312
 
@@ -5148,6 +5166,10 @@ namespace A317314
 /-- `n*C(7, and(1, n+1))` -/
 def P17891767868011346134.Spec : Prop :=
   ∀ n, (P17891767868011346134.a n : ℤ) = A317314 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17891767868011346134.correct : P17891767868011346134.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A317314] [A317314.P17891767868011346134.a, A317314.P6781213423248898032.a] []
 
 end A317314
 
@@ -7038,6 +7060,10 @@ namespace A317318
 /-- `gcd(3, and(1, n))²*n` -/
 def P415790632377155546.Spec : Prop :=
   ∀ n, (P415790632377155546.a n : ℤ) = A317318 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P415790632377155546.correct : P415790632377155546.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A317318] [A317318.P415790632377155546.a, A317318.P4119249595905022289.a] []
 
 end A317318
 

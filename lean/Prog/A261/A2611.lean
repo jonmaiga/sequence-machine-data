@@ -106,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -347,49 +348,26 @@ def P3328521453771906799.Spec : Prop :=
 
 end A261100
 
-/-! ## A261100.P14251387998486332927
+/-! ## A261100.P7891252282624980647
 
-`A322586(n+1)+a(n-1)%A026491(a(n-1))` with `a(0)=1`
+`A322586(n+1)+a(n-1)` with `a(0)=1`
 -/
 
-namespace A261100.P14251387998486332927
+namespace A261100.P7891252282624980647
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A322586 (n + 1) + Int.tmod (a (n - 1)) (A026491 (a (n - 1)).toNat)
+  A322586 (n + 1) + a (n - 1)
 
 end
 
-end A261100.P14251387998486332927
+end A261100.P7891252282624980647
 
 namespace A261100
 
-/-- `A322586(n+1)+a(n-1)%A026491(a(n-1))` -/
-def P14251387998486332927.Spec : Prop :=
-  ∀ n, P14251387998486332927.a n = A261100 (n + 1)
-
-end A261100
-
-/-! ## A261100.P2414835538045945226
-
-`(A322586(n+1)+a(n-1))%A008995(a(n-1)+1)` with `a(0)=1`
--/
-
-namespace A261100.P2414835538045945226
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A322586 (n + 1) + a (n - 1)) (A008995 (a (n - 1) + 1).toNat)
-
-end
-
-end A261100.P2414835538045945226
-
-namespace A261100
-
-/-- `(A322586(n+1)+a(n-1))%A008995(a(n-1)+1)` -/
-def P2414835538045945226.Spec : Prop :=
-  ∀ n, P2414835538045945226.a n = A261100 (n + 1)
+/-- `A322586(n+1)+a(n-1)` -/
+def P7891252282624980647.Spec : Prop :=
+  ∀ n, P7891252282624980647.a n = A261100 (n + 1)
 
 end A261100
 
@@ -5108,21 +5086,6 @@ end
 
 end A261144.P13057159753498053190
 
-/-! ## A261144.P9604600995348973580
-
-`A019565(A294648(n+1)%A094142(3*n+1))`
--/
-
-namespace A261144.P9604600995348973580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019565 (Int.tmod (A294648 (n + 1)) (A094142 (3 * n + 1))).toNat
-
-end
-
-end A261144.P9604600995348973580
-
 /-!
 # A261148: Prime-Indexed Primes (PIPs) k such that the sum of all PIPs <= k is a prime.
 
@@ -9719,6 +9682,10 @@ namespace A261193
 def P12699007444799093276.Spec : Prop :=
   ∀ n, P12699007444799093276.a n = A261193 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12699007444799093276.correct : P12699007444799093276.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A261193] [A261193.P12699007444799093276.a, A261193.P14577916820562608.a] []
+
 end A261193
 
 /-! ## A261193.P3367064292167766632
@@ -9741,6 +9708,10 @@ namespace A261193
 /-- `or(2*n, -2)+n!` -/
 def P3367064292167766632.Spec : Prop :=
   ∀ n, P3367064292167766632.a n = A261193 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3367064292167766632.correct : P3367064292167766632.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A261193] [A261193.P3367064292167766632.a, A261193.P14577916820562608.a] []
 
 end A261193
 

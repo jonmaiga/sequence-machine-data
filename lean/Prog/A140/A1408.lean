@@ -93,8 +93,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -103,8 +101,10 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -1120,6 +1120,10 @@ namespace A140811
 def P859888373141308826.Spec : Prop :=
   ∀ n, P859888373141308826.a n = A140811 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P859888373141308826.correct : P859888373141308826.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A140811] [A140811.P859888373141308826.a, A140811.P17716776478933671421.a] []
+
 end A140811
 
 /-! ## A140811.P2736670969003979690
@@ -1142,6 +1146,10 @@ namespace A140811
 /-- `-or(1, -(6*n²))` -/
 def P2736670969003979690.Spec : Prop :=
   ∀ n, P2736670969003979690.a n = A140811 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2736670969003979690.correct : P2736670969003979690.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A140811] [A140811.P2736670969003979690.a, A140811.P17716776478933671421.a] []
 
 end A140811
 
@@ -1188,6 +1196,10 @@ namespace A140811
 /-- `-xor(1, -(n*6*n))` -/
 def P13572611596715574473.Spec : Prop :=
   ∀ n, P13572611596715574473.a n = A140811 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13572611596715574473.correct : P13572611596715574473.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A140811] [A140811.P13572611596715574473.a, A140811.P17716776478933671421.a] []
 
 end A140811
 
@@ -1389,6 +1401,10 @@ namespace A140811
 /-- `Δ[(n-1)*(n-1)*xor(1, 2*n)]` -/
 def P13026812566930145118.Spec : Prop :=
   ∀ n, P13026812566930145118.a n = A140811 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13026812566930145118.correct : P13026812566930145118.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A140811] [A140811.P13026812566930145118.f1, A140811.P13026812566930145118.a, A140811.P17716776478933671421.a] []
 
 end A140811
 
@@ -19349,21 +19365,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A140894.P14785678727299348692
-
-/-! ## A140894.P3933579614893823106
-
-`A007740(A217954(n+1)%A239865(2*n+3))`
--/
-
-namespace A140894.P3933579614893823106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007740 (Int.tmod (A217954 (n + 1)) (A239865 (2 * n + 3))).toNat
-
-end
-
-end A140894.P3933579614893823106
 
 /-!
 # A140895: A Lucas-Binet triangle read by rows: t(n,m)=((( 1 + Sqrt[Prime[n]]))^m + (( 1 - Sqrt[Prime[n]]))^m)/2.

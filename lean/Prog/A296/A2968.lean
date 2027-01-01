@@ -3145,36 +3145,6 @@ end
 
 end A296868.P6700543181386588103
 
-/-! ## A296868.P10448863999888199623
-
-`A032860(n+16)%A138254(n+1)`
--/
-
-namespace A296868.P10448863999888199623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032860 (n + 16)) (A138254 (n + 1))
-
-end
-
-end A296868.P10448863999888199623
-
-/-! ## A296868.P11490206042991501083
-
-`A032876(n+11)%A207973(n+8)`
--/
-
-namespace A296868.P11490206042991501083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032876 (n + 11)) (A207973 (n + 8))
-
-end
-
-end A296868.P11490206042991501083
-
 /-! ## A296868.P16175062551692950380
 
 `∩[A032860(n+1), A043603(n+1)]`
@@ -4591,36 +4561,6 @@ end
 
 end A296883.P9473540543390466755
 
-/-! ## A296883.P3308002081059654896
-
-`A183086(n+1)%A006960(n)`
--/
-
-namespace A296883.P3308002081059654896
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A183086 (n + 1)) (A006960 n)
-
-end
-
-end A296883.P3308002081059654896
-
-/-! ## A296883.P1964395742479925539
-
-`A183086(n+1)%A003539(n)`
--/
-
-namespace A296883.P1964395742479925539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A183086 (n + 1)) (A003539 n)
-
-end
-
-end A296883.P1964395742479925539
-
 /-!
 # A296884: Numbers whose base-10 digits d(m), d(m-1), ..., d(0) have #(pits) < #(peaks); see Comments.
 
@@ -4966,21 +4906,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296890.P7992125800992002316
-
-/-! ## A296890.P1577435904713863401
-
-`A171397(A296887(n+1)%A111441(n+4))`
--/
-
-namespace A296890.P1577435904713863401
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171397 (Int.tmod (A296887 (n + 1)) (A111441 (n + 4))).toNat
-
-end
-
-end A296890.P1577435904713863401
 
 /-! ## A296890.P8072473860459087906
 

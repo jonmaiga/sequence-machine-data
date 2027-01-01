@@ -78,7 +78,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -345,21 +344,6 @@ end A043202.P14307095247587844764
 
 The programs for A043203, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043203.P900356693632762544
-
-`A037475(A043148(n+1)%A255093(n+1))`
--/
-
-namespace A043203.P900356693632762544
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037475 (Int.tmod (A043148 (n + 1)) (A255093 (n + 1))).toNat
-
-end
-
-end A043203.P900356693632762544
 
 /-! ## A043203.P7052924160566103058
 
@@ -841,21 +825,6 @@ end A043213.P5660593893711469603
 The programs for A043214, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043214.P1468222052088073367
-
-`A043994(n+1)%A095473(n)²`
--/
-
-namespace A043214.P1468222052088073367
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043994 (n + 1)) (A095473 n ^ 2)
-
-end
-
-end A043214.P1468222052088073367
-
 /-! ## A043214.P11216515909623305038
 
 `A043994(n+1)^A120043(n)!`
@@ -942,39 +911,6 @@ end A043215.P10299822945525750004
 
 The programs for A043216, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043216.P1772231478285736272
-
-`A007095(A043180(n+1)%p?[A083074(n)])`
--/
-
-namespace A043216.P1772231478285736272
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083074 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043180 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A043216.P1772231478285736272
-
-/-! ## A043216.P13740054264026126965
-
-`A007095(A043180(n+1))%A059118(n+1)`
--/
-
-namespace A043216.P13740054264026126965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043180 (n + 1)).toNat) (A059118 (n + 1))
-
-end
-
-end A043216.P13740054264026126965
 
 /-! ## A043216.P5807101537363406303
 
@@ -1181,21 +1117,6 @@ end
 
 end A043219.P5492253197843460805
 
-/-! ## A043219.P16527498389226202444
-
-`A007095(A043183(n+1))%A048455(A011260(n+2))`
--/
-
-namespace A043219.P16527498389226202444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043183 (n + 1)).toNat) (A048455 (A011260 (n + 2)).toNat)
-
-end
-
-end A043219.P16527498389226202444
-
 /-!
 # A043220: Numbers k such that 0 and 5 occur juxtaposed in the base-10 representation of k but not of k-1.
 
@@ -1234,24 +1155,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043220.P17038239182707250807
-
-/-! ## A043220.P9818583136059951577
-
-`record[A235049(A043221(n+1)%A198298(3*n+1))]`
--/
-
-namespace A043220.P9818583136059951577
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235049 (Int.tmod (A043221 (n + 1)) (A198298 (3 * n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A043220.P9818583136059951577
 
 /-!
 # A043221: Numbers k such that 0 and 6 occur juxtaposed in the base-10 representation of k but not of k-1.
@@ -1313,24 +1216,6 @@ end
 
 end A043221.P225999228874957040
 
-/-! ## A043221.P9529517133590966522
-
-`record[A235049(A043222(n+1)%A075954(n))]`
--/
-
-namespace A043221.P9529517133590966522
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235049 (Int.tmod (A043222 (n + 1)) (A075954 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A043221.P9529517133590966522
-
 /-! ## A043221.P3727714197145502504
 
 `record[A235049(A043222(n+1))-A034549(n+1)]`
@@ -1390,24 +1275,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043222.P13630697442866086855
-
-/-! ## A043222.P5711300953851788905
-
-`record[A235049(A043223(n+1)%A075954(n))]`
--/
-
-namespace A043222.P5711300953851788905
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235049 (Int.tmod (A043223 (n + 1)) (A075954 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A043222.P5711300953851788905
 
 /-! ## A043222.P6501718813469185798
 
@@ -1469,21 +1336,6 @@ end
 
 end A043223.P4466437136500986081
 
-/-! ## A043223.P2120898716434784760
-
-`A007095(A043187(n+1))%A285004(n+2)`
--/
-
-namespace A043223.P2120898716434784760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043187 (n + 1)).toNat) (A285004 (n + 2))
-
-end
-
-end A043223.P2120898716434784760
-
 /-! ## A043223.P3193473595271873396
 
 `A185284(A365682(n+1))+A007095(A043187(n+1))`
@@ -1520,66 +1372,6 @@ end A043223.P17551996420725515668
 The programs for A043225, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043225.P404312506953749672
-
-`A007095(A043188(n+1)%A159625(n+1))`
--/
-
-namespace A043225.P404312506953749672
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043188 (n + 1)) (A159625 (n + 1))).toNat
-
-end
-
-end A043225.P404312506953749672
-
-/-! ## A043225.P4375166367475191593
-
-`A007095(A043188(n+1))%A185253(2*(n+1))`
--/
-
-namespace A043225.P4375166367475191593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043188 (n + 1)).toNat) (A185253 (2 * (n + 1)))
-
-end
-
-end A043225.P4375166367475191593
-
-/-! ## A043225.P15114357084877009186
-
-`A007095(A043188(n+1))%A001125(A001115(n))`
--/
-
-namespace A043225.P15114357084877009186
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043188 (n + 1)).toNat) (A001125 (A001115 n).toNat)
-
-end
-
-end A043225.P15114357084877009186
-
-/-! ## A043225.P10389808640141957106
-
-`A007095(A043188(n+1))%A197159(n+4)`
--/
-
-namespace A043225.P10389808640141957106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043188 (n + 1)).toNat) (A197159 (n + 4))
-
-end
-
-end A043225.P10389808640141957106
-
 /-! ## A043225.P2319060801517041063
 
 `A165878(A302680(n+4))+A007095(A043188(n+1))`
@@ -1596,76 +1388,10 @@ end
 end A043225.P2319060801517041063
 
 /-!
-# A043226: Numbers k such that 1 and 3 occur juxtaposed in the base-10 representation of k but not of k-1.
-
-The programs for A043226, there is no canonical definition to state claims against.
--/
-
-/-! ## A043226.P6867292617430133468
-
-`A007094(A043160(n+1)%A091100(n+1))`
--/
-
-namespace A043226.P6867292617430133468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007094 (Int.tmod (A043160 (n + 1)) (A091100 (n + 1))).toNat
-
-end
-
-end A043226.P6867292617430133468
-
-/-!
 # A043227: Numbers k such that 1 and 4 occur juxtaposed in the base-10 representation of k but not of k-1.
 
 The programs for A043227, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043227.P13894625442236693232
-
-`A007095(A043190(n+1)%A186483(n+1))`
--/
-
-namespace A043227.P13894625442236693232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043190 (n + 1)) (A186483 (n + 1))).toNat
-
-end
-
-end A043227.P13894625442236693232
-
-/-! ## A043227.P14666360025850384058
-
-`A007095(A043190(n+1))%A045493(3*n+2)²`
--/
-
-namespace A043227.P14666360025850384058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043190 (n + 1)).toNat) (A045493 (3 * n + 2) ^ 2)
-
-end
-
-end A043227.P14666360025850384058
-
-/-! ## A043227.P15020249665295284666
-
-`A007095(A043190(n+1))%A048455(A011260(n+1))`
--/
-
-namespace A043227.P15020249665295284666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043190 (n + 1)).toNat) (A048455 (A011260 (n + 1)).toNat)
-
-end
-
-end A043227.P15020249665295284666
 
 /-! ## A043227.P2886320743016306974
 
@@ -1682,77 +1408,11 @@ end
 
 end A043227.P2886320743016306974
 
-/-! ## A043227.P14296143955364650839
-
-`A007095(A043190(n+1))%A043183(A305370(n))`
--/
-
-namespace A043227.P14296143955364650839
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043190 (n + 1)).toNat) (A043183 (A305370 n).toNat)
-
-end
-
-end A043227.P14296143955364650839
-
-/-!
-# A043228: Numbers k such that 1 and 5 occur juxtaposed in the base-10 representation of k but not of k-1.
-
-The programs for A043228, there is no canonical definition to state claims against.
--/
-
-/-! ## A043228.P14721309030672471459
-
-`A007095(A043191(n+1)%A134595(n))`
--/
-
-namespace A043228.P14721309030672471459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043191 (n + 1)) (A134595 n)).toNat
-
-end
-
-end A043228.P14721309030672471459
-
 /-!
 # A043229: Numbers k such that 1 and 6 occur juxtaposed in the base-10 representation of k but not of k-1.
 
 The programs for A043229, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043229.P4288473084593004516
-
-`A007095(A043192(n+1)%A159625(n+1))`
--/
-
-namespace A043229.P4288473084593004516
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043192 (n + 1)) (A159625 (n + 1))).toNat
-
-end
-
-end A043229.P4288473084593004516
-
-/-! ## A043229.P3492020306850749355
-
-`A007095(A043192(n+1))%A306308(n+1)`
--/
-
-namespace A043229.P3492020306850749355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043192 (n + 1)).toNat) (A306308 (n + 1))
-
-end
-
-end A043229.P3492020306850749355
 
 /-! ## A043229.P17809875118661606878
 
@@ -1768,36 +1428,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043229.P17809875118661606878
-
-/-! ## A043229.P10406687483684444311
-
-`A007095(A043192(n+1)%A075978(n))`
--/
-
-namespace A043229.P10406687483684444311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043192 (n + 1)) (A075978 n)).toNat
-
-end
-
-end A043229.P10406687483684444311
-
-/-! ## A043229.P9748319136808992001
-
-`A007094(A043163(n+1))%A098683(A007094(n+4))`
--/
-
-namespace A043229.P9748319136808992001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007094 (A043163 (n + 1)).toNat) (A098683 (A007094 (n + 4)).toNat)
-
-end
-
-end A043229.P9748319136808992001
 
 /-!
 # A043230: Numbers k such that 1 and 7 occur juxtaposed in the base-10 representation of k but not of k-1.
@@ -1825,21 +1455,6 @@ end A043230.P4267140060498229180
 
 The programs for A043231, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043231.P9935470422764990331
-
-`A007095(A043194(n+1))%A119209(n+8)`
--/
-
-namespace A043231.P9935470422764990331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043194 (n + 1)).toNat) (A119209 (n + 8))
-
-end
-
-end A043231.P9935470422764990331
 
 /-! ## A043231.P7276113488286915680
 
@@ -1893,76 +1508,10 @@ end
 end A043232.P1446977018478196139
 
 /-!
-# A043233: Numbers k such that 2 and 3 occur juxtaposed in the base-10 representation of k but not of k-1.
-
-The programs for A043233, there is no canonical definition to state claims against.
--/
-
-/-! ## A043233.P18225797078884757594
-
-`A007095(A043195(n+1)%A134595(n))`
--/
-
-namespace A043233.P18225797078884757594
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043195 (n + 1)) (A134595 n)).toNat
-
-end
-
-end A043233.P18225797078884757594
-
-/-! ## A043233.P3960142132722412189
-
-`A007095(A043195(n+1))%A185253(2*(n+1))`
--/
-
-namespace A043233.P3960142132722412189
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043195 (n + 1)).toNat) (A185253 (2 * (n + 1)))
-
-end
-
-end A043233.P3960142132722412189
-
-/-! ## A043233.P11255297139700603813
-
-`A007095(A043195(n+1))%A048455(A011260(n+1))`
--/
-
-namespace A043233.P11255297139700603813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043195 (n + 1)).toNat) (A048455 (A011260 (n + 1)).toNat)
-
-end
-
-end A043233.P11255297139700603813
-
-/-!
 # A043234: Numbers k such that 2 and 4 occur juxtaposed in the base-10 representation of k but not of k-1.
 
 The programs for A043234, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043234.P13612621496144709679
-
-`A007094(A043166(n+1)%A089315(n))`
--/
-
-namespace A043234.P13612621496144709679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007094 (Int.tmod (A043166 (n + 1)) (A089315 n)).toNat
-
-end
-
-end A043234.P13612621496144709679
 
 /-! ## A043234.P14952586205615891927
 
@@ -1984,36 +1533,6 @@ end A043234.P14952586205615891927
 
 The programs for A043235, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043235.P13360625088374637144
-
-`A007094(A043167(n+1)%A202292(n))`
--/
-
-namespace A043235.P13360625088374637144
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007094 (Int.tmod (A043167 (n + 1)) (A202292 n)).toNat
-
-end
-
-end A043235.P13360625088374637144
-
-/-! ## A043235.P13321086338324204794
-
-`A007095(A043197(n+1)%A202292(n))`
--/
-
-namespace A043235.P13321086338324204794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043197 (n + 1)) (A202292 n)).toNat
-
-end
-
-end A043235.P13321086338324204794
 
 /-! ## A043235.P17863157427020735579
 
@@ -2122,36 +1641,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043238.P15434417817186951741
-
-/-! ## A043238.P3488376578885141477
-
-`A007095(A043200(n+1))%A185253(2*(n+1))`
--/
-
-namespace A043238.P3488376578885141477
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043200 (n + 1)).toNat) (A185253 (2 * (n + 1)))
-
-end
-
-end A043238.P3488376578885141477
-
-/-! ## A043238.P15255349193577015693
-
-`A007095(A043200(n+1))%A048455(A011260(n+1))`
--/
-
-namespace A043238.P15255349193577015693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043200 (n + 1)).toNat) (A048455 (A011260 (n + 1)).toNat)
-
-end
-
-end A043238.P15255349193577015693
 
 /-! ## A043238.P6077788093709564153
 
@@ -2272,21 +1761,6 @@ end A043242.P17377719774726569117
 
 The programs for A043243, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043243.P7622327915457363301
-
-`A007095(A043204(n+1)%A134595(n))`
--/
-
-namespace A043243.P7622327915457363301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043204 (n + 1)) (A134595 n)).toNat
-
-end
-
-end A043243.P7622327915457363301
 
 /-! ## A043243.P14615431821907411722
 
@@ -2468,21 +1942,6 @@ end A043247.P13210725103928831940
 The programs for A043248, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043248.P17643658152663983849
-
-`A007095(A043208(n+1)%A048255(n+1))`
--/
-
-namespace A043248.P17643658152663983849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043208 (n + 1)) (A048255 (n + 1))).toNat
-
-end
-
-end A043248.P17643658152663983849
-
 /-! ## A043248.P483940752325302970
 
 `A044028(A032555(n+1))`
@@ -2555,21 +2014,6 @@ end A043250.P12658439427617386856
 The programs for A043251, there is no canonical definition to state claims against.
 -/
 
-/-! ## A043251.P1766980306254376002
-
-`A007094(A043177(n+1)%A153048(n+1))`
--/
-
-namespace A043251.P1766980306254376002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007094 (Int.tmod (A043177 (n + 1)) (A153048 (n + 1))).toNat
-
-end
-
-end A043251.P1766980306254376002
-
 /-! ## A043251.P5887118254311785353
 
 `A007094(A043177(n+1)^A333737(n))`
@@ -2590,51 +2034,6 @@ end A043251.P5887118254311785353
 
 The programs for A043253, there is no canonical definition to state claims against.
 -/
-
-/-! ## A043253.P10810500344281552580
-
-`A007095(A043212(n+1)%A295339(2*(n+2)))`
--/
-
-namespace A043253.P10810500344281552580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043212 (n + 1)) (A295339 (2 * (n + 2)))).toNat
-
-end
-
-end A043253.P10810500344281552580
-
-/-! ## A043253.P7229755225369321639
-
-`A007095(A043212(n+1))%A045493(3*n+2)²`
--/
-
-namespace A043253.P7229755225369321639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043212 (n + 1)).toNat) (A045493 (3 * n + 2) ^ 2)
-
-end
-
-end A043253.P7229755225369321639
-
-/-! ## A043253.P16206603456970101417
-
-`A007095(A043212(n+1)%A153432(n+1))`
--/
-
-namespace A043253.P16206603456970101417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043212 (n + 1)) (A153432 (n + 1))).toNat
-
-end
-
-end A043253.P16206603456970101417
 
 /-! ## A043253.P16296535433952173297
 
@@ -2672,21 +2071,6 @@ end
 
 end A043255.P16204210917713745827
 
-/-! ## A043255.P2574683675397311429
-
-`A007095(A043213(n+1))%A043198(A296562(n+1))`
--/
-
-namespace A043255.P2574683675397311429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007095 (A043213 (n + 1)).toNat) (A043198 (A296562 (n + 1)).toNat)
-
-end
-
-end A043255.P2574683675397311429
-
 /-! ## A043255.P12417486539599615274
 
 `A165878(A165878(n+4))+A007095(A043213(n+1))`
@@ -2716,27 +2100,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043255.P4467726020398368031
-
-/-!
-# A043256: Numbers k such that 6 and 8 occur juxtaposed in the base-10 representation of k but not of k-1.
-
-The programs for A043256, there is no canonical definition to state claims against.
--/
-
-/-! ## A043256.P6746582773161822504
-
-`A007095(A043214(n+1)%A068216(n+3))`
--/
-
-namespace A043256.P6746582773161822504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A043214 (n + 1)) (A068216 (n + 3))).toNat
-
-end
-
-end A043256.P6746582773161822504
 
 /-!
 # A043257: Numbers k such that 6 and 9 occur juxtaposed in the base-10 representation of k but not of k-1.
@@ -2774,21 +2137,6 @@ end
 
 end A043257.P3350212747128466000
 
-/-! ## A043257.P1877164915185198052
-
-`A044037(n+1)%A002997(A045891(n))`
--/
-
-namespace A043257.P1877164915185198052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044037 (n + 1)) (A002997 (A045891 n).toNat)
-
-end
-
-end A043257.P1877164915185198052
-
 /-! ## A043257.P8928351211483915118
 
 `A044037(n+1)+A024155(A054994(n+1))`
@@ -2824,21 +2172,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043258.P8425676135036915828
-
-/-! ## A043258.P8711565161346020925
-
-`A044038(n+1)%A097371(n+3)`
--/
-
-namespace A043258.P8711565161346020925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044038 (n + 1)) (A097371 (n + 3))
-
-end
-
-end A043258.P8711565161346020925
 
 /-! ## A043258.P7403147312618752277
 
@@ -2905,24 +2238,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A043259.P1231567098516990206
-
-/-! ## A043259.P11516021448423834288
-
-`A045807(record[or(2, n)+1]%A268662(n+1))`
--/
-
-namespace A043259.P11516021448423834288
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.lor 2 n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045807 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) : ℤ) (A268662 (n + 1))).toNat
-
-end
-
-end A043259.P11516021448423834288
 
 /-!
 # A043260: Numbers k such that 8 and 9 occur juxtaposed in the base-10 representation of k but not of k-1.
@@ -6797,29 +6112,6 @@ namespace A043286
 /-- `A193723(val(A261216(∑[n+1]), 13))` -/
 def P7537512114357066558.Spec : Prop :=
   ∀ n, P7537512114357066558.a n = A043286 (n + 1)
-
-end A043286
-
-/-! ## A043286.P3278150376223722533
-
-`(val(n+1, 13)+1)%A161863(abs(A130595(n)))`
--/
-
-namespace A043286.P3278150376223722533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.valuation (n + 1) 13 + 1 : ℤ) (A161863 |A130595 n|.toNat)
-
-end
-
-end A043286.P3278150376223722533
-
-namespace A043286
-
-/-- `(val(n+1, 13)+1)%A161863(abs(A130595(n)))` -/
-def P3278150376223722533.Spec : Prop :=
-  ∀ n, P3278150376223722533.a n = A043286 (n + 1)
 
 end A043286
 

@@ -92,7 +92,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -2209,35 +2208,20 @@ end
 
 end A258217.P700761391334479102
 
-/-! ## A258217.P8370043715124438440
+/-! ## A258217.P4634651474713217556
 
-`A258188(A258330(A258334(A258226(A258225(n+1)))))`
+`A258188(A258330(A258334(n+1)))`
 -/
 
-namespace A258217.P8370043715124438440
+namespace A258217.P4634651474713217556
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258188 (A258330 (A258334 (A258226 (A258225 (n + 1)).toNat).toNat).toNat).toNat
+  A258188 (A258330 (A258334 (n + 1)).toNat).toNat
 
 end
 
-end A258217.P8370043715124438440
-
-/-! ## A258217.P13664081983903788893
-
-`A258188(A258330(A258334(n+1)%A007283(n)))`
--/
-
-namespace A258217.P13664081983903788893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258188 (A258330 (Int.tmod (A258334 (n + 1)) (A007283 n)).toNat).toNat
-
-end
-
-end A258217.P13664081983903788893
+end A258217.P4634651474713217556
 
 /-!
 # A258219: A(n,k) is the sum over all Dyck paths of semilength n of products over all peaks p of (x_p+k*y_p)/y_p, where x_p and y_p are the coordinates of peak p; square array A(n,k), n>=0, k>=0, read by antidiagonals.
@@ -3087,24 +3071,6 @@ end A258242.P10970256506603318178
 
 The programs for A258246, there is no canonical definition to state claims against.
 -/
-
-/-! ## A258246.P16016925252083948208
-
-`(A053828(A033033(n+1))-1)%p?[A102363(n)]`
--/
-
-namespace A258246.P16016925252083948208
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102363 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053828 (A033033 (n + 1)).toNat - 1) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A258246.P16016925252083948208
 
 /-! ## A258246.P9108525027560467938
 

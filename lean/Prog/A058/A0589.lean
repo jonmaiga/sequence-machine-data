@@ -104,7 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -520,21 +520,6 @@ end A058907.P7312890308903217140
 
 The programs for A058909, there is no canonical definition to state claims against.
 -/
-
-/-! ## A058909.P3478133226289017078
-
-`A290385(A288819(n+2))%A290385(A067599(3*n+2))`
--/
-
-namespace A058909.P3478133226289017078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A290385 (A288819 (n + 2)).toNat) (A290385 (A067599 (3 * n + 2)).toNat)
-
-end
-
-end A058909.P3478133226289017078
 
 /-! ## A058909.P9799697088271548610
 
@@ -2168,6 +2153,10 @@ namespace A058922
 /-- `and(2*n*2^n, -2)` -/
 def P13061877797613646939.Spec : Prop :=
   ∀ n, P13061877797613646939.a n = A058922 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13061877797613646939.correct : P13061877797613646939.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A058922] [A058922.P13061877797613646939.a, A058922.P3560394704057486784.a] []
 
 end A058922
 
@@ -4079,24 +4068,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A058938.P6741214670872344638
-
-/-! ## A058938.P17857564209124876104
-
-`record[(n+1)%A020639(A046974(n%(n+1)))]`
--/
-
-namespace A058938.P17857564209124876104
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n + 1 : ℤ) (A020639 (A046974 (n % (n + 1))).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A058938.P17857564209124876104
 
 /-! ## A058938.P10026526767184597337
 

@@ -101,7 +101,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -528,66 +527,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161319.P10437007361061400328
-
-/-! ## A161319.P5032494061241551274
-
-`A161038(n+1)%A000105(n)`
--/
-
-namespace A161319.P5032494061241551274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161038 (n + 1)) (A000105 n)
-
-end
-
-end A161319.P5032494061241551274
-
-/-! ## A161319.P9126904516030249388
-
-`A161089(n+1)%A000105(n)`
--/
-
-namespace A161319.P9126904516030249388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161089 (n + 1)) (A000105 n)
-
-end
-
-end A161319.P9126904516030249388
-
-/-! ## A161319.P6480231515384975048
-
-`A161253(n+1)%A000105(n)`
--/
-
-namespace A161319.P6480231515384975048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161253 (n + 1)) (A000105 n)
-
-end
-
-end A161319.P6480231515384975048
-
-/-! ## A161319.P13065162896578119360
-
-`A161305(n+1)%A000105(n)`
--/
-
-namespace A161319.P13065162896578119360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161305 (n + 1)) (A000105 n)
-
-end
-
-end A161319.P13065162896578119360
 
 /-! ## A161319.P7617300297195204742
 
@@ -1496,24 +1435,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A161330.P18106975018246200463
-
-/-! ## A161330.P12274837886020541958
-
-`a(n-1)+A161331(n)%Δ[A056520(n)]` with `a(0)=0`
--/
-
-namespace A161330.P12274837886020541958
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056520 n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod (A161331 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A161330.P12274837886020541958
 
 /-! ## A161330.P11856106215654961902
 
@@ -6651,6 +6572,21 @@ end
 
 end A161358.P10767806877070851711
 
+/-! ## A161358.P3383621076014544235
+
+`A289207(A145288(n+1))`
+-/
+
+namespace A161358.P3383621076014544235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A145288 (n + 1)).toNat
+
+end
+
+end A161358.P3383621076014544235
+
 /-! ## A161358.P1516703509873124155
 
 `A023445(A145288(1+n)+1)`
@@ -6755,21 +6691,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161358.P16244408284754941163
-
-/-! ## A161358.P5084842329325634419
-
-`A289207(A145288(n+1)%(n+30))`
--/
-
-namespace A161358.P5084842329325634419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289207 (Int.tmod (A145288 (n + 1)) (n + 30 : ℤ)).toNat
-
-end
-
-end A161358.P5084842329325634419
 
 /-!
 # A161359: Number of squares in inner rectangle described in A168339.

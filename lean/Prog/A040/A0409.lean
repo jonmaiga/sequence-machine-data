@@ -15,7 +15,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
@@ -65,6 +64,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -76,7 +76,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.unfold_references
@@ -3054,28 +3053,6 @@ end A040989.P11616497158483115339
 The programs for A040990, there is no canonical definition to state claims against.
 -/
 
-/-! ## A040990.P3560429125132497325
-
-`∪[A040171(n+1)%A186635(3*n+4), A141123(n+1)]`
--/
-
-namespace A040990.P3560429125132497325
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A040171 (n + 1)) (A186635 (3 * n + 4))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141123 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A040990.P3560429125132497325
-
 /-! ## A040990.P9237259078512522284
 
 `A000040(lt[A341541(3*n+1), A383183(n)])`
@@ -3687,21 +3664,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A040993.P10622795290964731742
-
-/-! ## A040993.P15584208172937379485
-
-`A212375(n+1)%A002762(n)`
--/
-
-namespace A040993.P15584208172937379485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212375 (n + 1)) (A002762 n)
-
-end
-
-end A040993.P15584208172937379485
 
 /-!
 # A040994: Primes p such that x^6 = 3 has a solution mod p.

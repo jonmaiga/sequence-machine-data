@@ -19,7 +19,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
@@ -6021,36 +6020,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320485.P6101350772363268321
-
-/-! ## A320485.P6142179472443229631
-
-`A321802(n)%A003064(n)`
--/
-
-namespace A320485.P6142179472443229631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321802 n) (A003064 n)
-
-end
-
-end A320485.P6142179472443229631
-
-/-! ## A320485.P18426161392727008574
-
-`A321802(n)%A001668(n)`
--/
-
-namespace A320485.P18426161392727008574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321802 n) (A001668 n)
-
-end
-
-end A320485.P18426161392727008574
 
 /-!
 # A320486: Keep just the digits of n that appear exactly once; write 0 if all digits disappear.

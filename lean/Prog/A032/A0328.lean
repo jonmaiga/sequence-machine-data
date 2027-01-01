@@ -8797,27 +8797,6 @@ end A032855.P8765553000333039991
 The programs for A032856, there is no canonical definition to state claims against.
 -/
 
-/-! ## A032856.P5397614808709396240
-
-`∑[Δ[A304366(n+1)]%A240537(n+1)]`
--/
-
-namespace A032856.P5397614808709396240
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304366 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A240537 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A032856.P5397614808709396240
-
 /-! ## A032856.P10878981316914009782
 
 `eq[A002620(A017877(n)), A267142(n)]`
@@ -9423,21 +9402,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032864.P13540691736806609976
-
-/-! ## A032864.P12862065378830672570
-
-`A023791(n+1)%A001668(n)`
--/
-
-namespace A032864.P12862065378830672570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023791 (n + 1)) (A001668 n)
-
-end
-
-end A032864.P12862065378830672570
 
 /-! ## A032864.P14718299407092991875
 

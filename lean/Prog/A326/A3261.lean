@@ -18,7 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C028
@@ -99,7 +99,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
@@ -1030,26 +1029,26 @@ end
 
 end A326116.P11685718827677319961
 
-/-! ## A326116.P7463264473641895123
+/-! ## A326116.P904745444340539520
 
-`∑[abs(Δ[A326117(n)])]`
+`∑[Δ[A326117(n)]]`
 -/
 
-namespace A326116.P7463264473641895123
+namespace A326116.P904745444340539520
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A326117 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A326116.P7463264473641895123
+end A326116.P904745444340539520
 
 /-! ## A326116.P11647217136129336543
 
@@ -1068,27 +1067,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326116.P11647217136129336543
-
-/-! ## A326116.P5224835632092538040
-
-`∑[Δ[A326117(n)]%A327591(n+2)]`
--/
-
-namespace A326116.P5224835632092538040
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326117 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A327591 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A326116.P5224835632092538040
 
 /-! ## A326116.P276261708549347463
 
@@ -1312,32 +1290,6 @@ namespace A326118
 /-- `abs(A338329(n)-∑[A338329(n)])` -/
 def P11070779108260712047.Spec : Prop :=
   ∀ n, P11070779108260712047.a n = A326118 n
-
-end A326118
-
-/-! ## A326118.P11979908401151326159
-
-`-((A338329(n)-∑[A338329(n)])%(A000217(n+2)+3))`
--/
-
-namespace A326118.P11979908401151326159
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338329 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A338329 n - ∑ j ∈ Finset.range (n + 1), f1 j) (A000217 (n + 2) + 3)
-
-end
-
-end A326118.P11979908401151326159
-
-namespace A326118
-
-/-- `-((A338329(n)-∑[A338329(n)])%(A000217(n+2)+3))` -/
-def P11979908401151326159.Spec : Prop :=
-  ∀ n, P11979908401151326159.a n = A326118 n
 
 end A326118
 

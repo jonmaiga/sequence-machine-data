@@ -4922,36 +4922,6 @@ end
 
 end A293991.P18267385242812450829
 
-/-! ## A293991.P6089454397543047637
-
-`A125790(A056943(n)%A085153(n+1))`
--/
-
-namespace A293991.P6089454397543047637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125790 (Int.tmod (A056943 n) (A085153 (n + 1))).toNat
-
-end
-
-end A293991.P6089454397543047637
-
-/-! ## A293991.P2472855125753240473
-
-`A255582(A084097(n)%A254760(2*(n+2)))`
--/
-
-namespace A293991.P2472855125753240473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255582 (Int.tmod (A084097 n) (A254760 (2 * (n + 2)))).toNat
-
-end
-
-end A293991.P2472855125753240473
-
 /-!
 # A293995: Number of linear chord diagrams having n chords and no chord length larger than three.
 

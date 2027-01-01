@@ -6415,21 +6415,6 @@ end
 
 end A305685.P18404613825273524081
 
-/-! ## A305685.P9329270572444419857
-
-`A317065(n+1)%A002762(n)`
--/
-
-namespace A305685.P9329270572444419857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A317065 (n + 1)) (A002762 n)
-
-end
-
-end A305685.P9329270572444419857
-
 /-!
 # A305686: Number of n X n 0..1 arrays with every element unequal to 1, 2, 3, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
 

@@ -37,6 +37,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -89,6 +90,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1819,29 +1821,6 @@ namespace A220218
 /-- `and(A375155(n+1), A377020(n+1))` -/
 def P13377275803590522643.Spec : Prop :=
   ∀ n, P13377275803590522643.a n = A220218 (n + 1)
-
-end A220218
-
-/-! ## A220218.P16813931446945786365
-
-`A377020(n+1)%A004733(n)`
--/
-
-namespace A220218.P16813931446945786365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377020 (n + 1)) (A004733 n)
-
-end
-
-end A220218.P16813931446945786365
-
-namespace A220218
-
-/-- `A377020(n+1)%A004733(n)` -/
-def P16813931446945786365.Spec : Prop :=
-  ∀ n, P16813931446945786365.a n = A220218 (n + 1)
 
 end A220218
 
@@ -4999,6 +4978,10 @@ namespace A220280
 /-- `-xor(col(col(n)), -1)` -/
 def P8486780216606152330.Spec : Prop :=
   ∀ n, P8486780216606152330.a n = A220280 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P8486780216606152330.correct : P8486780216606152330.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A220280] [A220280.P8486780216606152330.a, A220280.P8469677914056541657.a] [A002260, A002260.P9170571874073898642.a]
 
 end A220280
 

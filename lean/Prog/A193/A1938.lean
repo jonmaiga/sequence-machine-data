@@ -30,7 +30,6 @@ import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -91,12 +90,12 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -10265,6 +10264,10 @@ namespace A193867
 /-- `(2*n+1)*or(1, n+1)-2*n` -/
 def P8801540103771326425.Spec : Prop :=
   ∀ n, P8801540103771326425.a n = A193867 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P8801540103771326425.correct : P8801540103771326425.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A193867] [A193867.P8801540103771326425.a, A193867.P15975463476327367108.a] [A014494, A014494.P4970245120649333827.a]
 
 end A193867
 

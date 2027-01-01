@@ -103,9 +103,9 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -783,6 +783,10 @@ namespace A244802
 def P5283466526998057618.Spec : Prop :=
   ∀ n, P5283466526998057618.a n = A244802 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5283466526998057618.correct : P5283466526998057618.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244802] [A244802.P5283466526998057618.a, A244802.P1468068994303542896.a] []
+
 end A244802
 
 /-! ## A244802.P17192115436122672207
@@ -832,6 +836,10 @@ namespace A244802
 /-- `(xor(1, 12*n)-4)*n+1` -/
 def P5419309394792328688.Spec : Prop :=
   ∀ n, P5419309394792328688.a n = A244802 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5419309394792328688.correct : P5419309394792328688.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244802] [A244802.P5419309394792328688.a, A244802.P1468068994303542896.a] []
 
 end A244802
 
@@ -1139,6 +1147,10 @@ namespace A244803
 def P9758637360510102373.Spec : Prop :=
   ∀ n, P9758637360510102373.a n = A244803 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9758637360510102373.correct : P9758637360510102373.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244803] [A244803.P9758637360510102373.a, A244803.P8350523515693649205.a] []
+
 end A244803
 
 /-! ## A244803.P9350685664854524857
@@ -1161,6 +1173,10 @@ namespace A244803
 /-- `xor(1, 12*n²)-n` -/
 def P9350685664854524857.Spec : Prop :=
   ∀ n, P9350685664854524857.a n = A244803 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P9350685664854524857.correct : P9350685664854524857.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244803] [A244803.P9350685664854524857.a, A244803.P8350523515693649205.a] []
 
 end A244803
 
@@ -1570,6 +1586,10 @@ namespace A244804
 def P1407385373528842369.Spec : Prop :=
   ∀ n, (P1407385373528842369.a n : ℤ) = A244804 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1407385373528842369.correct : P1407385373528842369.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244804] [A244804.P1407385373528842369.a, A244804.P18087651801228786928.a] []
+
 end A244804
 
 /-! ## A244804.P14656344977417916309
@@ -1592,6 +1612,10 @@ namespace A244804
 /-- `xor(1, 12*n²)+n` -/
 def P14656344977417916309.Spec : Prop :=
   ∀ n, (P14656344977417916309.a n : ℤ) = A244804 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14656344977417916309.correct : P14656344977417916309.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244804] [A244804.P14656344977417916309.a, A244804.P18087651801228786928.a] []
 
 end A244804
 
@@ -1668,6 +1692,10 @@ namespace A244804
 /-- `or(1, 12*n)*n+1` -/
 def P16950284648154566792.Spec : Prop :=
   ∀ n, (P16950284648154566792.a n : ℤ) = A244804 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16950284648154566792.correct : P16950284648154566792.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244804] [A244804.P16950284648154566792.a, A244804.P18087651801228786928.a] []
 
 end A244804
 
@@ -2132,6 +2160,10 @@ namespace A244805
 def P1142555228090035766.Spec : Prop :=
   ∀ n, (P1142555228090035766.a n : ℤ) = A244805 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1142555228090035766.correct : P1142555228090035766.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244805] [A244805.P1142555228090035766.a, A244805.P654540247455590507.a] []
+
 end A244805
 
 /-! ## A244805.P8654109868954968680
@@ -2154,6 +2186,10 @@ namespace A244805
 /-- `xor(3, 12*n)*n+1` -/
 def P8654109868954968680.Spec : Prop :=
   ∀ n, (P8654109868954968680.a n : ℤ) = A244805 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8654109868954968680.correct : P8654109868954968680.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244805] [A244805.P8654109868954968680.a, A244805.P654540247455590507.a] []
 
 end A244805
 
@@ -2628,6 +2664,10 @@ namespace A244806
 def P17170285072108055886.Spec : Prop :=
   ∀ n, (P17170285072108055886.a n : ℤ) = A244806 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17170285072108055886.correct : P17170285072108055886.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244806] [A244806.P17170285072108055886.a, A244806.P12540561993492766238.a] []
+
 end A244806
 
 /-! ## A244806.P10039684182679974636
@@ -2650,6 +2690,10 @@ namespace A244806
 /-- `(xor(2, 12*n)+3)*n+1` -/
 def P10039684182679974636.Spec : Prop :=
   ∀ n, (P10039684182679974636.a n : ℤ) = A244806 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10039684182679974636.correct : P10039684182679974636.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A244806] [A244806.P10039684182679974636.a, A244806.P12540561993492766238.a] []
 
 end A244806
 
@@ -3006,24 +3050,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244807.P5635797418590157485
-
-/-! ## A244807.P14708410625471960751
-
-`A007376(∑[a(n-1)+6]+1)%15` with `a(0)=0, a(1)=1`
--/
-
-namespace A244807.P14708410625471960751
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  f1 (n - 1) + 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007376 (∑ j ∈ Finset.range (n + 1), f1 j + 1)) 15
-
-end
-
-end A244807.P14708410625471960751
 
 /-!
 # A244808: The hexagonal spiral of Champernowne, read along the 60-degree ray.
@@ -6084,21 +6110,6 @@ end A244860.P4426284831122268427
 The programs for A244862, there is no canonical definition to state claims against.
 -/
 
-/-! ## A244862.P11687478257664822444
-
-`A373794(n+1)%A065557(A250120(n))`
--/
-
-namespace A244862.P11687478257664822444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373794 (n + 1)) (A065557 (A250120 n).toNat)
-
-end
-
-end A244862.P11687478257664822444
-
 /-! ## A244862.P6485745504226034786
 
 `A373794(n+1)+A098108(A195024(n+1))`
@@ -6203,21 +6214,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244862.P798424360778288272
-
-/-! ## A244862.P12893297116272823493
-
-`A373794(n+1)%A052242(A033638(n))`
--/
-
-namespace A244862.P12893297116272823493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373794 (n + 1)) (A052242 (A033638 n).toNat)
-
-end
-
-end A244862.P12893297116272823493
 
 /-!
 # A244863: Semiprimes whose digit sum is a perfect square.
@@ -7542,32 +7538,6 @@ namespace A244868
 /-- `Δ[A004068(∑[n])]` -/
 def P11143008144684791235.Spec : Prop :=
   ∀ n, P11143008144684791235.a n = A244868 n
-
-end A244868
-
-/-! ## A244868.P1824753970705349705
-
-`Δ[A004068(A000217(n))%A017560(n)]`
--/
-
-namespace A244868.P1824753970705349705
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004068 (A000217 n).toNat) (A017560 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A244868.P1824753970705349705
-
-namespace A244868
-
-/-- `Δ[A004068(A000217(n))%A017560(n)]` -/
-def P1824753970705349705.Spec : Prop :=
-  ∀ n, P1824753970705349705.a n = A244868 n
 
 end A244868
 
@@ -10426,7 +10396,7 @@ end A244890.P14941582715851253231
 /-!
 # A244892: a(n) = a(n-a(n-1)) with initial values 5,2,5,2.
 
-The programs for A244892, the canonical program `A244892.P9673838035700945392` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244892 has offset 0).
+The programs for A244892, the canonical program `A244892.P9673838035700945392` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244892 has offset 0).
 
 The definition of A244892 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-a(n-1))` (program `A244892.P9673838035700945392`, by `A244892.P9673838035700945392.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10435,7 +10405,7 @@ The definition of A244892 is `verified`: the Lean definition is proven equivalen
 
 `a(n-a(n-1))` with `a(0)=5, a(1)=2, a(2)=5, a(3)=2`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A244892
@@ -10453,7 +10423,7 @@ end A244892
 /-!
 # A244893: a(n) = a(n-a(n-1)) with initial values 2,3,2.
 
-The programs for A244893, the canonical program `A244893.P3866079690777160842` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244893 has offset 1).
+The programs for A244893, the canonical program `A244893.P3866079690777160842` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244893 has offset 1).
 
 The definition of A244893 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-a(n-1))` (program `A244893.P3866079690777160842`, by `A244893.P3866079690777160842.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10462,7 +10432,7 @@ The definition of A244893 is `verified`: the Lean definition is proven equivalen
 
 `a(n-a(n-1))` with `a(0)=2, a(1)=3, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A244893
@@ -10627,7 +10597,7 @@ end A244894.P7325869597337612896
 /-!
 # A244895: Period 5: repeat [0, 1, 1, -1, -1].
 
-The programs for A244895, the canonical program `A244895.P3287071687313047282` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244895 has offset 0).
+The programs for A244895, the canonical program `A244895.P3287071687313047282` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244895 has offset 0).
 
 The definition of A244895 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A244895.anchor (n : ℕ) : A244895 n = [0, 1, 1, -1, -1].getD (n % 5) 0` in `Proof.A244.A244895`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10636,7 +10606,7 @@ The definition of A244895 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((x+x^2-x^3-x^4)/(1-x^5))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A244895

@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
 
@@ -4592,6 +4593,10 @@ namespace A285523
 def P13666097239046740771.Spec : Prop :=
   ∀ n, P13666097239046740771.a n = A285523 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P13666097239046740771.correct : P13666097239046740771.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A285523] [A285523.P13666097239046740771.f1, A285523.P13666097239046740771.f2, A285523.P13666097239046740771.a, A285523.P12842749750153228021.f1, A285523.P12842749750153228021.f2, A285523.P12842749750153228021.a] [A014442, A014442.P5459533592084316320.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
+
 end A285523
 
 /-! ## A285523.P1492570556083554005
@@ -7806,6 +7811,10 @@ namespace A285543
 def P1921526445470774944.Spec : Prop :=
   ∀ n, P1921526445470774944.a n = A285543 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1921526445470774944.correct : P1921526445470774944.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A285543] [A285543.P1921526445470774944.a, A285543.P9845314030376834614.a] [A059841, A059841.P7264174615531153985.a, A274638, A274638.P12427839959905943275.a]
+
 end A285543
 
 /-! ## A285543.P8858791581025644338
@@ -8564,21 +8573,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A285554.P6264305816564683452
-
-/-! ## A285554.P12330044378406215693
-
-`A285555(n)-A286509(A000096(n+1)+n+1)%A000051(n)`
--/
-
-namespace A285554.P12330044378406215693
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285555 n - Int.tmod (A286509 (A000096 (n + 1) + (n + 1 : ℤ)).toNat) (A000051 n)
-
-end
-
-end A285554.P12330044378406215693
 
 /-!
 # A285555: Expansion of q^(-2/5) * (r(q^2) + r(q)^2) / 2 in powers of q where r() is the Rogers-Ramanujan continued fraction.

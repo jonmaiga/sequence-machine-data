@@ -627,21 +627,6 @@ end
 
 end A136605.P2356334063595878850
 
-/-! ## A136605.P17401470147467874197
-
-`A155092(A038722(n+1)%A188427(3*n+4))`
--/
-
-namespace A136605.P17401470147467874197
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155092 (Int.tmod (A038722 (n + 1)) (A188427 (3 * n + 4))).toNat
-
-end
-
-end A136605.P17401470147467874197
-
 /-! ## A136605.P7494919897398988019
 
 `A001227(A151897(col(n)*T(n-1,k-1)+T(n-1,k)))` with `a(0)=1`
@@ -1767,29 +1752,6 @@ def P4583029548821343698.Spec : Prop :=
 
 end A136614
 
-/-! ## A136614.P11801677139394893721
-
-`A245627(n)%A006809(n)`
--/
-
-namespace A136614.P11801677139394893721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A245627 n) (A006809 n)
-
-end
-
-end A136614.P11801677139394893721
-
-namespace A136614
-
-/-- `A245627(n)%A006809(n)` -/
-def P11801677139394893721.Spec : Prop :=
-  ∀ n, P11801677139394893721.a n = A136614 n
-
-end A136614
-
 /-!
 # A136615: Fold-switch-fold sequence defined by McFarlane and Withers for m=3: Let A(n) = If[Mod[A(n - 1), 2] == 0, A(n - 1)/2, (m - A(n - 1))2]; a(n)= If[ Mod[A(n - 1), 2] == 0, a(n - 1)/2, (Pi - a(n - 1))/2].
 
@@ -2646,21 +2608,6 @@ end A136622.P12125007959451327277
 
 The programs for A136623, there is no canonical definition to state claims against.
 -/
-
-/-! ## A136623.P14069722828189495384
-
-`A034699((n*a(n-1))%A093182(n+1))` with `a(0)=1`
--/
-
-namespace A136623.P14069722828189495384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A034699 (Int.tmod ((n : ℤ) * a (n - 1)) (A093182 (n + 1))).toNat
-
-end
-
-end A136623.P14069722828189495384
 
 /-! ## A136623.P5577592043311313379
 

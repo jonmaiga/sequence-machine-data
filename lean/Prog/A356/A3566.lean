@@ -68,7 +68,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -2649,27 +2648,6 @@ end A356634
 
 The programs for A356635, there is no canonical definition to state claims against.
 -/
-
-/-! ## A356635.P6314387918007572597
-
-`lt[A166589(n+1)%A128681(n+1), 2]+7`
--/
-
-namespace A356635.P6314387918007572597
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A166589 (n + 1)) (A128681 (n + 1))
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 7
-
-end
-
-end A356635.P6314387918007572597
 
 /-! ## A356635.P3630730933891605125
 

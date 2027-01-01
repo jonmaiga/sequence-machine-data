@@ -715,16 +715,16 @@ def P8327896521116079941.Spec : Prop :=
 
 end A030503
 
-/-! ## A030503.P9249401631064951658
+/-! ## A030503.P17233315696875646469
 
-`∑[∑[a(n-3)!]]` with `a(0)=2, a(1)=0, a(2)=2, a(3)=1`
+`∑[∑[a(n-3)]]` with `a(0)=2, a(1)=0, a(2)=2, a(3)=1, a(4)=1`
 -/
 
-namespace A030503.P9249401631064951658
+namespace A030503.P17233315696875646469
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 0, 2, 1] fun n f2 =>
-  Nat.factorial (f2 (n - 3))
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 0, 2, 1, 1] fun n f2 =>
+  f2 (n - 3)
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f2 j
@@ -734,13 +734,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A030503.P9249401631064951658
+end A030503.P17233315696875646469
 
 namespace A030503
 
-/-- `∑[∑[a(n-3)!]]` -/
-def P9249401631064951658.Spec : Prop :=
-  ∀ n, (P9249401631064951658.a n : ℤ) = A030503 (n + 3)
+/-- `∑[∑[a(n-3)]]` -/
+def P17233315696875646469.Spec : Prop :=
+  ∀ n, (P17233315696875646469.a n : ℤ) = A030503 (n + 3)
 
 end A030503
 
@@ -770,37 +770,6 @@ def P8182556472202957832.Spec : Prop :=
 
 end A030503
 
-/-! ## A030503.P10627833930979477256
-
-`∑[∑[floor(a(n-3))]]` with `a(0)=2, a(1)=0, a(2)=2, a(3)=1, a(4)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A030503.P10627833930979477256
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 0, 2, 1, 1] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A030503.P10627833930979477256
-
-namespace A030503
-
-/-- `∑[∑[floor(a(n-3))]]` -/
-def P10627833930979477256.Spec : Prop :=
-  ∀ n, (P10627833930979477256.a n : ℤ) = A030503 (n + 3)
-
-end A030503
-
 /-! ## A030503.P13402913750278988514
 
 `ceil((C(2*n+3, 2)+2)/3)`
@@ -821,64 +790,6 @@ namespace A030503
 /-- `ceil((C(2*n+3, 2)+2)/3)` -/
 def P13402913750278988514.Spec : Prop :=
   ∀ n, P13402913750278988514.a n = A030503 (n + 3)
-
-end A030503
-
-/-! ## A030503.P2942689628206723171
-
-`∑[∑[gcd(2, a(n-3))]]` with `a(0)=2, a(1)=0, a(2)=2, a(3)=1, a(4)=1`
--/
-
-namespace A030503.P2942689628206723171
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 0, 2, 1, 1] fun n f2 =>
-  Nat.gcd 2 (f2 (n - 3))
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A030503.P2942689628206723171
-
-namespace A030503
-
-/-- `∑[∑[gcd(2, a(n-3))]]` -/
-def P2942689628206723171.Spec : Prop :=
-  ∀ n, (P2942689628206723171.a n : ℤ) = A030503 (n + 3)
-
-end A030503
-
-/-! ## A030503.P16648346493801942406
-
-`∑[∑[a(n-3)%3]]` with `a(0)=2, a(1)=0, a(2)=2, a(3)=1, a(4)=1`
--/
-
-namespace A030503.P16648346493801942406
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 0, 2, 1, 1] fun n f2 =>
-  f2 (n - 3) % 3
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A030503.P16648346493801942406
-
-namespace A030503
-
-/-- `∑[∑[a(n-3)%3]]` -/
-def P16648346493801942406.Spec : Prop :=
-  ∀ n, (P16648346493801942406.a n : ℤ) = A030503 (n + 3)
 
 end A030503
 
@@ -925,35 +836,6 @@ namespace A030503
 /-- `a(n-1)+floor((n+4)/3+n)` -/
 def P14044329649097352551.Spec : Prop :=
   ∀ n, P14044329649097352551.a n = A030503 (n + 3)
-
-end A030503
-
-/-! ## A030503.P15039995037657321536
-
-`∑[∑[a(n-3)^a(n-1)]]` with `a(0)=2, a(1)=0, a(2)=2, a(3)=1, a(4)=1`
--/
-
-namespace A030503.P15039995037657321536
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 0, 2, 1, 1] fun n f2 =>
-  f2 (n - 3) ^ f2 (n - 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A030503.P15039995037657321536
-
-namespace A030503
-
-/-- `∑[∑[a(n-3)^a(n-1)]]` -/
-def P15039995037657321536.Spec : Prop :=
-  ∀ n, (P15039995037657321536.a n : ℤ) = A030503 (n + 3)
 
 end A030503
 

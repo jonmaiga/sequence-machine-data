@@ -23,13 +23,13 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -6115,7 +6115,7 @@ end A097735
 /-!
 # A097736: Pell equation solutions (8*b(n))^2 - 65*a(n)^2 = -1 with b(n) = A097735(n), n >= 0.
 
-The programs for A097736, the canonical program `A097736.P1023776133720185312` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097736 has offset 0).
+The programs for A097736, the canonical program `A097736.P1023776133720185312` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097736 has offset 0).
 
 The definition of A097736 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6151,7 +6151,7 @@ end A097736
 
 `258*a(n-1)-a(n-2)` with `a(0)=1, a(1)=257`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A097736
@@ -6249,7 +6249,7 @@ end A097736
 /-!
 # A097737: Chebyshev U(n,x) polynomial evaluated at x=163.
 
-The programs for A097737, the canonical program `A097737.P3598999891656047480` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097737 has offset 0).
+The programs for A097737, the canonical program `A097737.P3598999891656047480` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097737 has offset 0).
 
 The definition of A097737 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6312,7 +6312,7 @@ end A097737
 
 `2*163*a(n-1)-a(n-2)` with `a(0)=1, a(1)=326`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A097737
@@ -6390,7 +6390,7 @@ end A097737
 /-!
 # A097738: Pell equation solutions (9*a(n))^2 - 82*b(n)^2 = -1 with b(n):=A097739(n), n >= 0.
 
-The programs for A097738, the canonical program `A097738.P13531765774211978018` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097738 has offset 0).
+The programs for A097738, the canonical program `A097738.P13531765774211978018` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097738 has offset 0).
 
 The definition of A097738 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6426,7 +6426,7 @@ end A097738
 
 `326*a(n-1)-a(n-2)` with `a(0)=1, a(1)=327`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A097738
@@ -8083,36 +8083,6 @@ end A097752.P12166490989762314625
 
 The programs for A097753, there is no canonical definition to state claims against.
 -/
-
-/-! ## A097753.P13299036060444840593
-
-`A191702(A038722(n+1)%A210979(3*n+1))`
--/
-
-namespace A097753.P13299036060444840593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191702 (Int.tmod (A038722 (n + 1)) (A210979 (3 * n + 1))).toNat
-
-end
-
-end A097753.P13299036060444840593
-
-/-! ## A097753.P13833127845331853845
-
-`A191702(A038722(n+1)%A185240(n+1))`
--/
-
-namespace A097753.P13833127845331853845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191702 (Int.tmod (A038722 (n + 1)) (A185240 (n + 1))).toNat
-
-end
-
-end A097753.P13833127845331853845
 
 /-! ## A097753.P9397364356502136551
 

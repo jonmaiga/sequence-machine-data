@@ -3595,21 +3595,6 @@ end
 
 end A394692.P14732199424524759201
 
-/-! ## A394692.P5020671663455075729
-
-`A001651(A036969(n+1)%A139028(2*n+1))`
--/
-
-namespace A394692.P5020671663455075729
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001651 (Int.tmod (A036969 (n + 1)) (A139028 (2 * n + 1))).toNat
-
-end
-
-end A394692.P5020671663455075729
-
 /-!
 # A394694: Number of occurrences of n in triangle A081493(i,j) = i + (i-1)*(j-1).
 

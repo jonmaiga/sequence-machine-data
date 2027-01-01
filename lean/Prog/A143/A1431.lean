@@ -34,7 +34,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -107,7 +106,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -3816,69 +3814,6 @@ end A143123.P9457853556501784439
 The programs for A143124, there is no canonical definition to state claims against.
 -/
 
-/-! ## A143124.P11474261760723427066
-
-`A005041(A213500(n+1)%A062241(n))`
--/
-
-namespace A143124.P11474261760723427066
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005041 (Int.tmod (A213500 (n + 1)) (A062241 n)).toNat
-
-end
-
-end A143124.P11474261760723427066
-
-/-! ## A143124.P4139666685152186064
-
-`A080686(A205400(n+1)%A062241(n))`
--/
-
-namespace A143124.P4139666685152186064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080686 (Int.tmod (A205400 (n + 1)) (A062241 n)).toNat
-
-end
-
-end A143124.P4139666685152186064
-
-/-! ## A143124.P16915615649032516681
-
-`A005041(A213500(n+1))%∑[A030545(n)]`
--/
-
-namespace A143124.P16915615649032516681
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030545 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005041 (A213500 (n + 1)).toNat) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A143124.P16915615649032516681
-
-/-! ## A143124.P15781485115806769472
-
-`A080686(A205400(n+1))%A106429(n+1)`
--/
-
-namespace A143124.P15781485115806769472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080686 (A205400 (n + 1)).toNat) (A106429 (n + 1))
-
-end
-
-end A143124.P15781485115806769472
-
 /-! ## A143124.P4432819944249398234
 
 `A000045(A008651(n)^12+1)*A005041(A213500(n+1))`
@@ -4756,61 +4691,32 @@ def P9998338147087646535.Spec : Prop :=
 
 end A143127
 
-/-! ## A143127.P8410036495819153823
+/-! ## A143127.P15151594541694366409
 
-`∑[∑{d}[n+1, lcm(#, n+1)]]`
+`∑[∑{d}[n+1, n+1]]`
 -/
 
-namespace A143127.P8410036495819153823
+namespace A143127.P15151594541694366409
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), Nat.lcm d (n + 1)
+  ∑ d ∈ Nat.divisors (f2 n), (n + 1)
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A143127.P8410036495819153823
+end A143127.P15151594541694366409
 
 namespace A143127
 
-/-- `∑[∑{d}[n+1, lcm(#, n+1)]]` -/
-def P8410036495819153823.Spec : Prop :=
-  ∀ n, (P8410036495819153823.a n : ℤ) = A143127 (n + 1)
-
-end A143127
-
-/-! ## A143127.P5509772573152352959
-
-`∑[∑{d}[n+1, gcd(n, #)+n]]`
--/
-
-namespace A143127.P5509772573152352959
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), (Nat.gcd n d + n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A143127.P5509772573152352959
-
-namespace A143127
-
-/-- `∑[∑{d}[n+1, gcd(n, #)+n]]` -/
-def P5509772573152352959.Spec : Prop :=
-  ∀ n, (P5509772573152352959.a n : ℤ) = A143127 (n + 1)
+/-- `∑[∑{d}[n+1, n+1]]` -/
+def P15151594541694366409.Spec : Prop :=
+  ∀ n, (P15151594541694366409.a n : ℤ) = A143127 (n + 1)
 
 end A143127
 
@@ -4840,64 +4746,6 @@ namespace A143127
 /-- `∑[(1+n)*∏{e}[1+n, #+1]]` -/
 def P5174358729572426277.Spec : Prop :=
   ∀ n, (P5174358729572426277.a n : ℤ) = A143127 (n + 1)
-
-end A143127
-
-/-! ## A143127.P2100135039329636956
-
-`∑[∑{d}[n+1, xor(#, xor(#, n+1))]]`
--/
-
-namespace A143127.P2100135039329636956
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), Nat.xor d (Nat.xor d (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A143127.P2100135039329636956
-
-namespace A143127
-
-/-- `∑[∑{d}[n+1, xor(#, xor(#, n+1))]]` -/
-def P2100135039329636956.Spec : Prop :=
-  ∀ n, (P2100135039329636956.a n : ℤ) = A143127 (n + 1)
-
-end A143127
-
-/-! ## A143127.P3912611493863631898
-
-`∑[∑{d}[n+1, (n+1)%(n+1+#)]]`
--/
-
-namespace A143127.P3912611493863631898
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), (n + 1) % (n + 1 + d)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A143127.P3912611493863631898
-
-namespace A143127
-
-/-- `∑[∑{d}[n+1, (n+1)%(n+1+#)]]` -/
-def P3912611493863631898.Spec : Prop :=
-  ∀ n, (P3912611493863631898.a n : ℤ) = A143127 (n + 1)
 
 end A143127
 

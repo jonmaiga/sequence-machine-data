@@ -5436,21 +5436,6 @@ end
 
 end A371069.P34469480976997078
 
-/-! ## A371069.P8976202994966052517
-
-`A056239(A101045(n+1)%A050278(n+1))`
--/
-
-namespace A371069.P8976202994966052517
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A101045 (n + 1)) (A050278 (n + 1))).toNat
-
-end
-
-end A371069.P8976202994966052517
-
 /-!
 # A371073: a(n)/144 is the maximum squared volume of a tetrahedron with the sum of its integer edge lengths equal to n.
 
@@ -8608,32 +8593,6 @@ def P8625920196172340784.Spec : Prop :=
 theorem P8625920196172340784.correct : P8625920196172340784.Spec := by
   intro n
   simp only [A371093]
-
-end A371093
-
-/-! ## A371093.P3123777429169323420
-
-`val(n+Δ[n²], 2)%19`
--/
-
-namespace A371093.P3123777429169323420
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation ((n : ℤ) + ((f1 (n + 1) : ℤ) - (f1 n : ℤ))).toNat 2 % 19
-
-end
-
-end A371093.P3123777429169323420
-
-namespace A371093
-
-/-- `val(n+Δ[n²], 2)%19` -/
-def P3123777429169323420.Spec : Prop :=
-  ∀ n, (P3123777429169323420.a n : ℤ) = A371093 n
 
 end A371093
 

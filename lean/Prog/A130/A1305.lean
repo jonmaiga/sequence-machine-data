@@ -100,6 +100,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -110,6 +111,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4427,21 +4429,6 @@ end
 
 end A130523.P14913323702164336802
 
-/-! ## A130523.P14541390800373613990
-
-`A360414(A026725(n)%A360399(3*n+5))`
--/
-
-namespace A130523.P14541390800373613990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360414 (Int.tmod (A026725 n) (A360399 (3 * n + 5))).toNat
-
-end
-
-end A130523.P14541390800373613990
-
 /-! ## A130523.P4578933136424065772
 
 `A106161(A147564(n))`
@@ -4648,24 +4635,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130526.P12886610838843334655
-
-/-! ## A130526.P11603700294717900212
-
-`(Δ[n*ceil(n/ϕ)]-(n+1))%(n+1)`
--/
-
-namespace A130526.P11603700294717900212
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * ⌈(n : ℝ) / Real.goldenRatio⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n - (n + 1 : ℤ)) (n + 1 : ℤ)
-
-end
-
-end A130526.P11603700294717900212
 
 /-! ## A130526.P7968002029069744684
 
@@ -8487,6 +8456,10 @@ namespace A130568
 def P13286487068795402968.Spec : Prop :=
   ∀ n, P13286487068795402968.a n = A130568 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13286487068795402968.correct : P13286487068795402968.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A130568] [A130568.P13286487068795402968.a, A130568.P15557830323958427983.a] []
+
 end A130568
 
 /-! ## A130568.P1964776363597327895
@@ -12234,35 +12207,20 @@ end
 
 end A130596.P11518527397258255833
 
-/-! ## A130596.P12435293980780752971
+/-! ## A130596.P3111576233419018777
 
-`a(n-1)+A000038(n)+sqrt(A129967(n+2))` with `a(0)=1`
+`a(n-1)+sqrt(A129967(n+2))` with `a(0)=1`
 -/
 
-namespace A130596.P12435293980780752971
+namespace A130596.P3111576233419018777
 noncomputable section
 
 def a : ℕ → ℝ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + ((A000038 n : ℝ) + Real.sqrt (A129967 (n + 2) : ℝ))
+  a (n - 1) + Real.sqrt (A129967 (n + 2) : ℝ)
 
 end
 
-end A130596.P12435293980780752971
-
-/-! ## A130596.P2189325147926661812
-
-`a(n-1)+sqrt(A129967(n+2))%A000056(n+1)` with `a(0)=1`
--/
-
-namespace A130596.P2189325147926661812
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A129967 (n + 2) : ℝ))) (A000056 (n + 1))
-
-end
-
-end A130596.P2189325147926661812
+end A130596.P3111576233419018777
 
 /-! ## A130596.P4275100569930389538
 

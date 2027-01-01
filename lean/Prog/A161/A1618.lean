@@ -1828,21 +1828,6 @@ end
 
 end A161822.P13299021905350839006
 
-/-! ## A161822.P8590606216088572116
-
-`A090077(A322250(n+2)%A141250(n+1))`
--/
-
-namespace A161822.P8590606216088572116
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090077 (Int.tmod (A322250 (n + 2)) (A141250 (n + 1))).toNat
-
-end
-
-end A161822.P8590606216088572116
-
 /-! ## A161822.P11459989217366045954
 
 `A099246(A219843(n+1))`
@@ -10676,24 +10661,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161889.P7380353227235378030
-
-/-! ## A161889.P2333614588061234911
-
-`∑[A161888(ϕ²-(ϕ-n))%A159694(n)]`
--/
-
-namespace A161889.P2333614588061234911
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161888 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (A159694 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A161889.P2333614588061234911
 
 /-!
 # A161890: Numbers such that A010060(n) = A010060(n+9).

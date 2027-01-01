@@ -30,7 +30,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C035
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -49,7 +48,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
@@ -77,6 +75,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -89,6 +88,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
@@ -1195,6 +1195,10 @@ namespace A250108
 def P6427515349822748709.Spec : Prop :=
   ∀ n, P6427515349822748709.a n = A250108 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P6427515349822748709.correct : P6427515349822748709.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A250108] [A250108.P6427515349822748709.a, A250108.P12082972379278730801.a] []
+
 end A250108
 
 /-! ## A250108.P8353273892786000514
@@ -1217,6 +1221,10 @@ namespace A250108
 /-- `and(C(2-(n%2-n), 2)-n, -2)` -/
 def P8353273892786000514.Spec : Prop :=
   ∀ n, P8353273892786000514.a n = A250108 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8353273892786000514.correct : P8353273892786000514.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A250108] [A250108.P8353273892786000514.a, A250108.P12082972379278730801.a] []
 
 end A250108
 
@@ -1266,6 +1274,10 @@ namespace A250108
 /-- `or(1, C(2-(and(1, n)-n), 2)-n)-1` -/
 def P1381725704805274546.Spec : Prop :=
   ∀ n, P1381725704805274546.a n = A250108 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1381725704805274546.correct : P1381725704805274546.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A250108] [A250108.P1381725704805274546.a, A250108.P12082972379278730801.a] []
 
 end A250108
 
@@ -3882,7 +3894,7 @@ end A250130
 /-!
 # A250131: a(n) is the odd part of the digital sum of 3^n divided by the maximal possible power of 3.
 
-The programs for A250131, the canonical program `A250131.P14556995475224648874` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250131 has offset 1).
+The programs for A250131, the canonical program `A250131.P14556995475224648874` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250131 has offset 1).
 
 The definition of A250131 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4561 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3891,7 +3903,7 @@ The definition of A250131 is `conjectured`: the Lean definition is a formula tha
 
 `A065330(A004166(1+n))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250131

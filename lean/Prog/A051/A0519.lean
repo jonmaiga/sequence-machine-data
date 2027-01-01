@@ -110,6 +110,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6990,6 +6991,10 @@ namespace A051936
 /-- `-(∑[xor(n+3, -1)]+3)` -/
 def P8965931554483816687.Spec : Prop :=
   ∀ n, P8965931554483816687.a n = A051936 (n + 4)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8965931554483816687.correct : P8965931554483816687.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A051936] [A051936.P8965931554483816687.f1, A051936.P8965931554483816687.a, A051936.P86888784931558620.a] []
 
 end A051936
 
@@ -14059,12 +14064,12 @@ def P9294565122830150241.Spec : Prop :=
 
 end A051951
 
-/-! ## A051951.P517909371768020701
+/-! ## A051951.P16700890498600081619
 
-`Δ[Δ[∏{e}[n, #+1]]%(n+1)]%(n+1)`
+`Δ[Δ[∏{e}[n, #+1]]]%(n+1)`
 -/
 
-namespace A051951.P517909371768020701
+namespace A051951.P16700890498600081619
 noncomputable section
 
 def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -14074,20 +14079,20 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∏ p ∈ Nat.primeFactors (f3 n), (Nat.factorization (f3 n) p + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f2 (n + 1) : ℤ) - (f2 n : ℤ)) (n + 1 : ℤ)
+  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.tmod (f1 (n + 1) - f1 n) (n + 1 : ℤ)
 
 end
 
-end A051951.P517909371768020701
+end A051951.P16700890498600081619
 
 namespace A051951
 
-/-- `Δ[Δ[∏{e}[n, #+1]]%(n+1)]%(n+1)` -/
-def P517909371768020701.Spec : Prop :=
-  ∀ n, P517909371768020701.a n = A051951 n
+/-- `Δ[Δ[∏{e}[n, #+1]]]%(n+1)` -/
+def P16700890498600081619.Spec : Prop :=
+  ∀ n, P16700890498600081619.a n = A051951 n
 
 end A051951
 

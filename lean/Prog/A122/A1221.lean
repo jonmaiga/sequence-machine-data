@@ -6307,21 +6307,6 @@ end
 
 end A122154.P17657280539012536353
 
-/-! ## A122154.P7527466284002377751
-
-`A122156(n+1)%A002762(n)`
--/
-
-namespace A122154.P7527466284002377751
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A122156 (n + 1)) (A002762 n)
-
-end
-
-end A122154.P7527466284002377751
-
 /-!
 # A122155: Simple involution of natural numbers: List each block of (2^k)-1 numbers (from (2^k)+1 to 2^(k+1) - 1) in reverse order and fix the powers of 2.
 

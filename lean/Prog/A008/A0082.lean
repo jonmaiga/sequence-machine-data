@@ -7882,16 +7882,16 @@ theorem P4866009821679721444.correct : P4866009821679721444.Spec := by
 
 end A008283
 
-/-! ## A008283.P2518477639834643957
+/-! ## A008283.P4609421607828811277
 
-`A008282(lt[T(n-1,k-1)%2, 1]+1)` with `a(0)=1, a(1)=1`
+`A008282(lt[T(n-1,k-1), 1]+1)` with `a(0)=1, a(1)=1`
 -/
 
-namespace A008283.P2518477639834643957
+namespace A008283.P4609421607828811277
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f1 =>
-  SequenceMachineLib.triUpLeft f1 n % 2
+  SequenceMachineLib.triUpLeft f1 n
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
@@ -7901,13 +7901,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A008283.P2518477639834643957
+end A008283.P4609421607828811277
 
 namespace A008283
 
-/-- `A008282(lt[T(n-1,k-1)%2, 1]+1)` -/
-def P2518477639834643957.Spec : Prop :=
-  ∀ n, P2518477639834643957.a n = A008283 (n + 3)
+/-- `A008282(lt[T(n-1,k-1), 1]+1)` -/
+def P4609421607828811277.Spec : Prop :=
+  ∀ n, P4609421607828811277.a n = A008283 (n + 3)
 
 end A008283
 

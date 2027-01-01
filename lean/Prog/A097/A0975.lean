@@ -100,7 +100,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8307,12 +8306,12 @@ end
 
 end A097599.P2742291548960769598
 
-/-! ## A097599.P6169604338105787014
+/-! ## A097599.P10810110589195187428
 
-`11*9*(dr(val(∑{digits}[n, 5^#], 5)-n)-((n-∑{digits}[n, #])/9)%(2^n))`
+`11*9*(dr(val(∑{digits}[n, 5^#], 5)-n)-(n-∑{digits}[n, #])/9)`
 -/
 
-namespace A097599.P6169604338105787014
+namespace A097599.P10810110589195187428
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -8321,12 +8320,12 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  11 * (9 * ((SequenceMachineLib.digitalRoot ((SequenceMachineLib.valuation ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => 5 ^ x).sum 5 : ℤ) - (n : ℤ)) : ℤ) - Int.tmod (SequenceMachineLib.roundAway (((n : ℤ) - ((((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) : ℚ) / 9)) (2 ^ n : ℤ)))
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  11 * (9 * ((SequenceMachineLib.digitalRoot ((SequenceMachineLib.valuation ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => 5 ^ x).sum 5 : ℤ) - (n : ℤ)) : ℚ) - ((n : ℤ) - ((((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) : ℚ) / 9))
 
 end
 
-end A097599.P6169604338105787014
+end A097599.P10810110589195187428
 
 /-! ## A097599.P8405637095701449809
 

@@ -7042,27 +7042,6 @@ end
 
 end A382464.P4597942891791628106
 
-/-! ## A382464.P13029550243377095066
-
-`A098395(lt[2, A203991(n+1)]%A098395(3*n+4))`
--/
-
-namespace A382464.P13029550243377095066
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203991 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098395 (Int.tmod (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n : ℤ) (A098395 (3 * n + 4))).toNat
-
-end
-
-end A382464.P13029550243377095066
-
 /-!
 # A382465: Positive integers such that every even digit except the first is immediately preceded by a smaller digit.
 
@@ -7665,21 +7644,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382475.P6528646763949130429
-
-/-! ## A382475.P2495897718116592275
-
-`A382476(n+1)%A261089(A382476(n+3))`
--/
-
-namespace A382475.P2495897718116592275
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382476 (n + 1)) (A261089 (A382476 (n + 3)).toNat)
-
-end
-
-end A382475.P2495897718116592275
 
 /-! ## A382475.P6021937564641063884
 

@@ -14605,21 +14605,6 @@ end
 
 end A051085.P3788403672527203664
 
-/-! ## A051085.P4795879387352804803
-
-`A051101(n+1)%A005567(n)`
--/
-
-namespace A051085.P4795879387352804803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051101 (n + 1)) (A005567 n)
-
-end
-
-end A051085.P4795879387352804803
-
 /-! ## A051085.P14355884596772600417
 
 `and(A051101(n+1), A107955(n))`
@@ -14634,21 +14619,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051085.P14355884596772600417
-
-/-! ## A051085.P15439841406292562280
-
-`A051101(n+1)%A001550(n)`
--/
-
-namespace A051085.P15439841406292562280
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051101 (n + 1)) (A001550 n)
-
-end
-
-end A051085.P15439841406292562280
 
 /-! ## A051085.P18049463701952833165
 
@@ -14724,21 +14694,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051085.P1737568143973321127
-
-/-! ## A051085.P14050951037139902375
-
-`A051101(n+1)%A000917(n)`
--/
-
-namespace A051085.P14050951037139902375
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051101 (n + 1)) (A000917 n)
-
-end
-
-end A051085.P14050951037139902375
 
 /-! ## A051085.P12257267494165614688
 
@@ -17458,21 +17413,6 @@ end
 
 end A051095.P661579062989835714
 
-/-! ## A051095.P7792875371501462490
-
-`A051071(A180004(n+1)%A114931(n+1))`
--/
-
-namespace A051095.P7792875371501462490
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051071 (Int.tmod (A180004 (n + 1)) (A114931 (n + 1))).toNat
-
-end
-
-end A051095.P7792875371501462490
-
 /-! ## A051095.P5053825588763697325
 
 `or(A051071(n+1), A066287(A321620(2*(n+2))))`
@@ -17696,21 +17636,6 @@ end
 
 end A051096.P18133940727858219410
 
-/-! ## A051096.P13858656943652736177
-
-`A051078(n+1)%A005567(n)`
--/
-
-namespace A051096.P13858656943652736177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051078 (n + 1)) (A005567 n)
-
-end
-
-end A051096.P13858656943652736177
-
 /-! ## A051096.P9504239729313019401
 
 `and(A051078(n+1), A107955(n))`
@@ -17725,21 +17650,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051096.P9504239729313019401
-
-/-! ## A051096.P15789225181293133569
-
-`A051078(n+1)%A001550(n)`
--/
-
-namespace A051096.P15789225181293133569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051078 (n + 1)) (A001550 n)
-
-end
-
-end A051096.P15789225181293133569
 
 /-! ## A051096.P13893654426209802005
 
@@ -17815,21 +17725,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051096.P6151518525738669384
-
-/-! ## A051096.P11802257333926284536
-
-`A051078(n+1)%A000917(n)`
--/
-
-namespace A051096.P11802257333926284536
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051078 (n + 1)) (A000917 n)
-
-end
-
-end A051096.P11802257333926284536
 
 /-!
 # A051097: Primes p such that x^56 = -2 has a solution mod p.

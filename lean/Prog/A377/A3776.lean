@@ -79,7 +79,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -856,14 +855,12 @@ theorem P13257137093844304459.correct : P13257137093844304459.Spec := by
 
 end A377628
 
-/-! ## A377628.P4590800893924993917
+/-! ## A377628.P17445397907411462377
 
-`2-floor(1-a(n-1)-a(n-2))` with `a(0)=2, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
+`2-(1-a(n-1)-a(n-2))` with `a(0)=2, a(1)=2`
 -/
 
-namespace A377628.P4590800893924993917
+namespace A377628.P17445397907411462377
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
@@ -871,120 +868,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
 
 end
 
-end A377628.P4590800893924993917
+end A377628.P17445397907411462377
 
 namespace A377628
 
-/-- `2-floor(1-a(n-1)-a(n-2))` -/
-def P4590800893924993917.Spec : Prop :=
-  ∀ n, P4590800893924993917.a n = A377628 n
+/-- `2-(1-a(n-1)-a(n-2))` -/
+def P17445397907411462377.Spec : Prop :=
+  ∀ n, P17445397907411462377.a n = A377628 n
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P4590800893924993917.correct : P4590800893924993917.Spec := by
-  sequence_tactic Tactics.keepers_merged [A377628] [A377628.P4590800893924993917.a, A377628.P5901676351159437754.a] []
-
-end A377628
-
-/-! ## A377628.P466729240514797944
-
-`4/2-(1-a(n-1)-a(n-2))` with `a(0)=2, a(1)=2`
--/
-
-namespace A377628.P466729240514797944
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [2, 2] fun n a =>
-  (4 : ℚ) / 2 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A377628.P466729240514797944
-
-namespace A377628
-
-/-- `4/2-(1-a(n-1)-a(n-2))` -/
-def P466729240514797944.Spec : Prop :=
-  ∀ n, P466729240514797944.a n = (A377628 n : ℚ)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P466729240514797944.correct : P466729240514797944.Spec := by
-  sequence_tactic Tactics.keepers_merged [A377628] [A377628.P466729240514797944.a, A377628.P5901676351159437754.a] []
-
-end A377628
-
-/-! ## A377628.P13357816941148529735
-
-`∑[a(n-1)-(a(n-3)-a(n-1))]` with `a(0)=2, a(1)=0, a(2)=3, a(3)=3`
--/
-
-namespace A377628.P13357816941148529735
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [2, 0, 3, 3] fun n f1 =>
-  f1 (n - 1) - (f1 (n - 3) - f1 (n - 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A377628.P13357816941148529735
-
-namespace A377628
-
-/-- `∑[a(n-1)-(a(n-3)-a(n-1))]` -/
-def P13357816941148529735.Spec : Prop :=
-  ∀ n, P13357816941148529735.a n = A377628 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P13357816941148529735.correct : P13357816941148529735.Spec := by
-  sequence_tactic Tactics.keepers_merged [A377628] [A377628.P13357816941148529735.f1, A377628.P13357816941148529735.a, A377628.P5901676351159437754.a] []
-
-end A377628
-
-/-! ## A377628.P6456917554860520458
-
-`2-((1-a(n-1))%a(n-1)-a(n-2))` with `a(0)=2, a(1)=2`
--/
-
-namespace A377628.P6456917554860520458
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
-  2 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 2))
-
-end
-
-end A377628.P6456917554860520458
-
-namespace A377628
-
-/-- `2-((1-a(n-1))%a(n-1)-a(n-2))` -/
-def P6456917554860520458.Spec : Prop :=
-  ∀ n, P6456917554860520458.a n = A377628 n
-
-end A377628
-
-/-! ## A377628.P18017754082518825029
-
-`a(n-1)-(gcd(3, a(n-1))-2-a(n-2))` with `a(0)=2, a(1)=2`
--/
-
-namespace A377628.P18017754082518825029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
-  a (n - 1) - ((Int.gcd 3 (a (n - 1)) : ℤ) - 2 - a (n - 2))
-
-end
-
-end A377628.P18017754082518825029
-
-namespace A377628
-
-/-- `a(n-1)-(gcd(3, a(n-1))-2-a(n-2))` -/
-def P18017754082518825029.Spec : Prop :=
-  ∀ n, P18017754082518825029.a n = A377628 n
+theorem P17445397907411462377.correct : P17445397907411462377.Spec := by
+  sequence_tactic Tactics.keepers_merged [A377628] [A377628.P17445397907411462377.a, A377628.P5901676351159437754.a] []
 
 end A377628
 

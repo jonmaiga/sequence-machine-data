@@ -3635,21 +3635,6 @@ end
 
 end A298259.P9088596717780584242
 
-/-! ## A298259.P13157306922890233435
-
-`A298930(n+1)%A000024(n)`
--/
-
-namespace A298259.P13157306922890233435
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298930 (n + 1)) (A000024 n)
-
-end
-
-end A298259.P13157306922890233435
-
 /-!
 # A298262: Number of integer partitions of n using relatively prime non-divisors of n.
 
@@ -5095,36 +5080,6 @@ end
 
 end A298287.P8196395886529277199
 
-/-! ## A298287.P11276676184598299542
-
-`A299359(n+1)%A213321(n+1)`
--/
-
-namespace A298287.P11276676184598299542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299359 (n + 1)) (A213321 (n + 1))
-
-end
-
-end A298287.P11276676184598299542
-
-/-! ## A298287.P3250219250792913831
-
-`A299359(n+1)%A002762(n)`
--/
-
-namespace A298287.P3250219250792913831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299359 (n + 1)) (A002762 n)
-
-end
-
-end A298287.P3250219250792913831
-
 /-! ## A298287.P17592722369033948417
 
 `A028310(A299359(n+1))`
@@ -5418,21 +5373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298294.P15220686909289346773
-
-/-! ## A298294.P4058186960338376688
-
-`A299388(n+1)%A002762(n)`
--/
-
-namespace A298294.P4058186960338376688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A299388 (n + 1)) (A002762 n)
-
-end
-
-end A298294.P4058186960338376688
 
 /-! ## A298294.P15428777387903480057
 

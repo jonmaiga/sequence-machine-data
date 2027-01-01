@@ -6730,24 +6730,6 @@ end
 
 end A046745.P2156734858992986611
 
-/-! ## A046745.P459254596842586504
-
-`∑[A275421(A000124(n))%A081069(n)]`
--/
-
-namespace A046745.P459254596842586504
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275421 (A000124 n).toNat) (A081069 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A046745.P459254596842586504
-
 /-!
 # A046746: Sum of smallest parts of all partitions of n.
 

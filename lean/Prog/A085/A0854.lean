@@ -113,6 +113,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6669,6 +6670,10 @@ namespace A085439
 /-- `and(∑[∑[1+n]²²], -1)` -/
 def P10970964553696079493.Spec : Prop :=
   ∀ n, P10970964553696079493.a n = A085439 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10970964553696079493.correct : P10970964553696079493.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A085439] [A085439.P10970964553696079493.f2, A085439.P10970964553696079493.f1, A085439.P10970964553696079493.a, A085439.P9477215789265501240.f2, A085439.P9477215789265501240.f1, A085439.P9477215789265501240.a] []
 
 end A085439
 
@@ -16177,68 +16182,26 @@ end
 
 end A085493.P3090855571797286429
 
-/-! ## A085493.P6438775148913348251
+/-! ## A085493.P11497011732094990929
 
-`∑[abs(Δ[A125225(n+1)])]`
+`∑[Δ[A125225(n+1)]]`
 -/
 
-namespace A085493.P6438775148913348251
+namespace A085493.P11497011732094990929
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A125225 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A085493.P6438775148913348251
-
-/-! ## A085493.P17532144083160710743
-
-`∑[A000027(Δ[A125225(n+1)])]`
--/
-
-namespace A085493.P17532144083160710743
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125225 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A085493.P17532144083160710743
-
-/-! ## A085493.P12295121965406854984
-
-`∑[Δ[A125225(n+1)]%A000040(n+1)]`
--/
-
-namespace A085493.P12295121965406854984
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125225 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A085493.P12295121965406854984
+end A085493.P11497011732094990929
 
 /-!
 # A085494: Numbers k having exactly one partition into distinct divisors of k+1.

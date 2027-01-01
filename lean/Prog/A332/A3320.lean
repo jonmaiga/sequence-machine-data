@@ -1974,14 +1974,12 @@ theorem P7235378850286809144.correct : P7235378850286809144.Spec := by
 
 end A332026
 
-/-! ## A332026.P9223523505076928170
+/-! ## A332026.P9977346434739255406
 
-`∑[floor(T(n-1,k))]` with `a(0)=3, a(1)=1, a(2)=-1, a(3)=2`
-
-`floor` is left out, it is the identity on integers.
+`∑[T(n-1,k)]` with `a(0)=3, a(1)=1, a(2)=-1, a(3)=2`
 -/
 
-namespace A332026.P9223523505076928170
+namespace A332026.P9977346434739255406
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.rec [3, 1, -1, 2] fun n f1 =>
@@ -1992,13 +1990,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A332026.P9223523505076928170
+end A332026.P9977346434739255406
 
 namespace A332026
 
-/-- `∑[floor(T(n-1,k))]` -/
-def P9223523505076928170.Spec : Prop :=
-  ∀ n, P9223523505076928170.a n = A332026 (n + 1)
+/-- `∑[T(n-1,k)]` -/
+def P9977346434739255406.Spec : Prop :=
+  ∀ n, P9977346434739255406.a n = A332026 (n + 1)
 
 end A332026
 
@@ -2065,32 +2063,6 @@ namespace A332026
 /-- `char[∑[n]]+comp[∑[n]]-n` -/
 def P10022737078592505565.Spec : Prop :=
   ∀ n, P10022737078592505565.a n = A332026 (n + 1)
-
-end A332026
-
-/-! ## A332026.P1779498057257932127
-
-`∑[T(n-1,k)%(n^6)]` with `a(0)=3, a(1)=1, a(2)=-1, a(3)=2`
--/
-
-namespace A332026.P1779498057257932127
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [3, 1, -1, 2] fun n f1 =>
-  Int.tmod (SequenceMachineLib.triUp f1 n) (n ^ 6 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A332026.P1779498057257932127
-
-namespace A332026
-
-/-- `∑[T(n-1,k)%(n^6)]` -/
-def P1779498057257932127.Spec : Prop :=
-  ∀ n, P1779498057257932127.a n = A332026 (n + 1)
 
 end A332026
 
@@ -5501,29 +5473,6 @@ namespace A332054
 /-- `and(A129810(n+1), A387410(n+1))` -/
 def P4749760954834052684.Spec : Prop :=
   ∀ n, P4749760954834052684.a n = A332054 (n + 1)
-
-end A332054
-
-/-! ## A332054.P77842553035070172
-
-`A129810(n+1)%A001668(n)`
--/
-
-namespace A332054.P77842553035070172
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A129810 (n + 1)) (A001668 n)
-
-end
-
-end A332054.P77842553035070172
-
-namespace A332054
-
-/-- `A129810(n+1)%A001668(n)` -/
-def P77842553035070172.Spec : Prop :=
-  ∀ n, P77842553035070172.a n = A332054 (n + 1)
 
 end A332054
 

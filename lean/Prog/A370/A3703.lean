@@ -86,6 +86,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -103,7 +104,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -301,6 +301,10 @@ namespace A370304
 /-- `A129707(n)+A055243(n)` -/
 def P8445468617132036536.Spec : Prop :=
   ∀ n, P8445468617132036536.a n = A370304 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8445468617132036536.correct : P8445468617132036536.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A370304] [A370304.P8445468617132036536.a, A370304.P13303169769460697403.a] [A055243, A055243.P2115284383988251034.a, A129707, A129707.P9133317447932434858.a, A000045, A000045.P1633355882836688186.a]
 
 end A370304
 

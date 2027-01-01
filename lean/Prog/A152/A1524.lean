@@ -1843,6 +1843,29 @@ def P5828769699419812648.Spec : Prop :=
 
 end A152423
 
+/-! ## A152423.P10213639989699187198
+
+`2-(1-a(n-1)-1)%n` with `a(0)=1`
+-/
+
+namespace A152423.P10213639989699187198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  2 - Int.tmod (1 - a (n - 1) - 1) (n : ℤ)
+
+end
+
+end A152423.P10213639989699187198
+
+namespace A152423
+
+/-- `2-(1-a(n-1)-1)%n` -/
+def P10213639989699187198.Spec : Prop :=
+  ∀ n, P10213639989699187198.a n = A152423 (n + 1)
+
+end A152423
+
 /-! ## A152423.P13926611250914220423
 
 `-xor(-2, and(2*n, a(n-1)))` with `a(0)=1`
@@ -1892,29 +1915,6 @@ def P12864659288739910777.Spec : Prop :=
 
 end A152423
 
-/-! ## A152423.P7806763592740716685
-
-`2-floor(1/2-a(n-1))%n` with `a(0)=1, a(1)=2`
--/
-
-namespace A152423.P7806763592740716685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  2 - Int.tmod ⌊(1 : ℚ) / 2 - (a (n - 1) : ℚ)⌋ (n : ℤ)
-
-end
-
-end A152423.P7806763592740716685
-
-namespace A152423
-
-/-- `2-floor(1/2-a(n-1))%n` -/
-def P7806763592740716685.Spec : Prop :=
-  ∀ n, P7806763592740716685.a n = A152423 (n + 1)
-
-end A152423
-
 /-! ## A152423.P13298514564679317134
 
 `or(n, a(n-1)-2*n)+n+2` with `a(0)=1`
@@ -1935,54 +1935,6 @@ namespace A152423
 /-- `or(n, a(n-1)-2*n)+n+2` -/
 def P13298514564679317134.Spec : Prop :=
   ∀ n, P13298514564679317134.a n = A152423 (n + 1)
-
-end A152423
-
-/-! ## A152423.P15896890417403298365
-
-`2-(floor(n-a(n-1))-n)%n` with `a(0)=1, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A152423.P15896890417403298365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  2 - Int.tmod ((n : ℤ) - a (n - 1) - (n : ℤ)) (n : ℤ)
-
-end
-
-end A152423.P15896890417403298365
-
-namespace A152423
-
-/-- `2-(floor(n-a(n-1))-n)%n` -/
-def P15896890417403298365.Spec : Prop :=
-  ∀ n, P15896890417403298365.a n = A152423 (n + 1)
-
-end A152423
-
-/-! ## A152423.P11518585320607800519
-
-`2-(a(n-1)-2*a(n-1))%n` with `a(0)=1, a(1)=2`
--/
-
-namespace A152423.P11518585320607800519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  2 - Int.tmod (a (n - 1) - 2 * a (n - 1)) (n : ℤ)
-
-end
-
-end A152423.P11518585320607800519
-
-namespace A152423
-
-/-- `2-(a(n-1)-2*a(n-1))%n` -/
-def P11518585320607800519.Spec : Prop :=
-  ∀ n, P11518585320607800519.a n = A152423 (n + 1)
 
 end A152423
 
@@ -2052,55 +2004,6 @@ namespace A152423
 /-- `gcd(a(n-1)+1, floor(a(n-1)/n))+1` -/
 def P14013372822236486633.Spec : Prop :=
   ∀ n, (P14013372822236486633.a n : ℤ) = A152423 (n + 1)
-
-end A152423
-
-/-! ## A152423.P14774254285651849165
-
-`(Δ[n²]-2^ceil(log2(n+1))+1)%(n+2)`
--/
-
-namespace A152423.P14774254285651849165
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((f1 (n + 1) : ℤ) - (f1 n : ℤ) : ℚ) - (2 : ℚ) ^ (⌈Real.logb 2 (n + 1 : ℝ)⌉ : ℤ) + 1)) (n + 2 : ℤ)
-
-end
-
-end A152423.P14774254285651849165
-
-namespace A152423
-
-/-- `(Δ[n²]-2^ceil(log2(n+1))+1)%(n+2)` -/
-def P14774254285651849165.Spec : Prop :=
-  ∀ n, P14774254285651849165.a n = A152423 (n + 1)
-
-end A152423
-
-/-! ## A152423.P14995941020455745305
-
-`2-((1-a(n-1))%a(n-1)-1)%n` with `a(0)=1`
--/
-
-namespace A152423.P14995941020455745305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  2 - Int.tmod (Int.tmod (1 - a (n - 1)) (a (n - 1)) - 1) (n : ℤ)
-
-end
-
-end A152423.P14995941020455745305
-
-namespace A152423
-
-/-- `2-((1-a(n-1))%a(n-1)-1)%n` -/
-def P14995941020455745305.Spec : Prop :=
-  ∀ n, P14995941020455745305.a n = A152423 (n + 1)
 
 end A152423
 

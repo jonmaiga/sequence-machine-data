@@ -19,6 +19,7 @@ import Seq.B000.C018
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -65,10 +66,10 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -12267,26 +12268,26 @@ def P442223223405626062.Spec : Prop :=
 
 end A332182
 
-/-! ## A332182.P9171781662057331034
+/-! ## A332182.P4283999865148602369
 
-`abs(10^(n%(8^(n+3)))-A332183(n))`
+`abs(10^n-A332183(n))`
 -/
 
-namespace A332182.P9171781662057331034
+namespace A332182.P4283999865148602369
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |(10 ^ (n % 8 ^ (n + 3)) : ℤ) - A332183 n|
+  |(10 ^ n : ℤ) - A332183 n|
 
 end
 
-end A332182.P9171781662057331034
+end A332182.P4283999865148602369
 
 namespace A332182
 
-/-- `abs(10^(n%(8^(n+3)))-A332183(n))` -/
-def P9171781662057331034.Spec : Prop :=
-  ∀ n, P9171781662057331034.a n = A332182 n
+/-- `abs(10^n-A332183(n))` -/
+def P4283999865148602369.Spec : Prop :=
+  ∀ n, P4283999865148602369.a n = A332182 n
 
 end A332182
 

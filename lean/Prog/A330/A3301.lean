@@ -85,7 +85,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -445,21 +444,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330110.P13136659555943951619
-
-/-! ## A330110.P12111796014643447010
-
-`A330123(n+1)%A035244(n)`
--/
-
-namespace A330110.P12111796014643447010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A330123 (n + 1)) (A035244 n)
-
-end
-
-end A330110.P12111796014643447010
 
 /-! ## A330110.P9713976253441964131
 
@@ -2637,21 +2621,6 @@ end A330139.P7378242836765409405
 
 The programs for A330140, there is no canonical definition to state claims against.
 -/
-
-/-! ## A330140.P2205620789827012839
-
-`A048715(A056885(n)%A326131(n+1))`
--/
-
-namespace A330140.P2205620789827012839
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048715 (Int.tmod (A056885 n) (A326131 (n + 1))).toNat
-
-end
-
-end A330140.P2205620789827012839
 
 /-! ## A330140.P2285353874213263131
 

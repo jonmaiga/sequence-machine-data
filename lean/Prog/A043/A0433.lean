@@ -5719,39 +5719,6 @@ end
 
 end A043360.P9766266130647145239
 
-/-! ## A043360.P15463099859677529119
-
-`A020654(A045153(n+1)%Δ[A334836(n+2)]+1)`
--/
-
-namespace A043360.P15463099859677529119
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334836 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020654 (Int.tmod (A045153 (n + 1)) (f1 (n + 1) - f1 n) + 1).toNat
-
-end
-
-end A043360.P15463099859677529119
-
-/-! ## A043360.P5091225251793028940
-
-`A020654(A045153(n+1)%A334836(n+4)+1)`
--/
-
-namespace A043360.P5091225251793028940
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020654 (Int.tmod (A045153 (n + 1)) (A334836 (n + 4)) + 1).toNat
-
-end
-
-end A043360.P5091225251793028940
-
 /-!
 # A043364: Numbers having four 3's in base 5.
 
@@ -7074,21 +7041,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A043383.P8149509189884872602
-
-/-! ## A043383.P9979259541244674923
-
-`A037465(A023736(n+1)%A123287(n+2))`
--/
-
-namespace A043383.P9979259541244674923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037465 (Int.tmod (A023736 (n + 1)) (A123287 (n + 2 + 31))).toNat
-
-end
-
-end A043383.P9979259541244674923
 
 /-! ## A043383.P6630256221416346992
 

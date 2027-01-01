@@ -21,7 +21,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -1091,21 +1091,6 @@ end A236411.P17726768875529953285
 The programs for A236412, there is no canonical definition to state claims against.
 -/
 
-/-! ## A236412.P8333909856946056336
-
-`A236263(n+1)%A329574(3*n+1)`
--/
-
-namespace A236412.P8333909856946056336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236263 (n + 1)) (A329574 (3 * n + 1))
-
-end
-
-end A236412.P8333909856946056336
-
 /-! ## A236412.P565976454342882634
 
 `A236263(n+1)*A318983(A118185(n))`
@@ -1135,21 +1120,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A236412.P4848922926470832389
-
-/-! ## A236412.P14480649961445908107
-
-`A236263(n+1)%A017439(A006128(n))`
--/
-
-namespace A236412.P14480649961445908107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236263 (n + 1)) (A017439 (A006128 n).toNat)
-
-end
-
-end A236412.P14480649961445908107
 
 /-!
 # A236413: Positive integers m with p(m)^2 + q(m)^2 prime, where p(.) is the partition function (A000041) and q(.) is the strict partition function (A000009).
@@ -6524,29 +6494,6 @@ theorem P11643259365836198105.correct : P11643259365836198105.Spec := by
 
 end A236471
 
-/-! ## A236471.P14461948145304265123
-
-`A179308(A181332(n)%A241899(n))`
--/
-
-namespace A236471.P14461948145304265123
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179308 (Int.tmod (A181332 n) (A241899 (n + 10))).toNat
-
-end
-
-end A236471.P14461948145304265123
-
-namespace A236471
-
-/-- `A179308(A181332(n)%A241899(n))` -/
-def P14461948145304265123.Spec : Prop :=
-  ∀ n, P14461948145304265123.a n = A236471 n
-
-end A236471
-
 /-!
 # A236472: a(n) = |{0 < k < n: p = prime(k) + phi(n-k), prime(p) + 2 and prime(p) + 6 are all prime}|, where phi(.) is Euler's totient function.
 
@@ -7724,21 +7671,6 @@ end
 
 end A236480.P14052040894412243360
 
-/-! ## A236480.P18135752565212632152
-
-`A236508(n+1)%A016885(A003586(n+1))`
--/
-
-namespace A236480.P18135752565212632152
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236508 (n + 1)) (A016885 (A003586 (n + 1)).toNat)
-
-end
-
-end A236480.P18135752565212632152
-
 /-! ## A236480.P8755763368762614398
 
 `A236508(n+1)+A000007(A343389(n+1))`
@@ -7753,36 +7685,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A236480.P8755763368762614398
-
-/-! ## A236480.P15910966512246224053
-
-`A236508(n+1)%A000664(n)`
--/
-
-namespace A236480.P15910966512246224053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236508 (n + 1)) (A000664 n)
-
-end
-
-end A236480.P15910966512246224053
-
-/-! ## A236480.P5238704364888067026
-
-`A236508(n+1)%A000105(n)`
--/
-
-namespace A236480.P5238704364888067026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236508 (n + 1)) (A000105 n)
-
-end
-
-end A236480.P5238704364888067026
 
 /-!
 # A236481: Primes p with p + 2, prime(p) + 2 and prime(prime(p)) + 2 all prime.

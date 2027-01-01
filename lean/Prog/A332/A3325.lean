@@ -88,8 +88,9 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2673,6 +2674,10 @@ namespace A332519
 def P15800815424062909095.Spec : Prop :=
   ∀ n, P15800815424062909095.a n = A332519 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15800815424062909095.correct : P15800815424062909095.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A332519] [A332519.P15800815424062909095.a, A332519.P9314449579044910661.a] []
+
 end A332519
 
 /-! ## A332519.P13077103963063428245
@@ -5060,26 +5065,26 @@ end
 
 end A332558.P3672408295406172681
 
-/-! ## A332558.P3225186448777322980
+/-! ## A332558.P11676820133596154007
 
-`Δ[∑[A061836(n)]-n]`
+`∑[Δ[A061836(n)]]`
 -/
 
-namespace A332558.P3225186448777322980
+namespace A332558.P11676820133596154007
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A061836 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j - (n : ℤ)
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A332558.P3225186448777322980
+end A332558.P11676820133596154007
 
 /-! ## A332558.P7326869256613393988
 
@@ -5110,48 +5115,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A332558.P1467490858884101918
-
-/-! ## A332558.P4660589352090091263
-
-`∑[Δ[A061836(n)]%A061836(n+1)]`
--/
-
-namespace A332558.P4660589352090091263
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061836 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A061836 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A332558.P4660589352090091263
-
-/-! ## A332558.P5642181139309294334
-
-`Δ[A001489(n)+∑[A061836(n)]]`
--/
-
-namespace A332558.P5642181139309294334
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061836 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001489 n + ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A332558.P5642181139309294334
 
 /-! ## A332558.P4873014063118300397
 

@@ -5535,20 +5535,20 @@ end A104376
 The programs for A104377, there is no canonical definition to state claims against.
 -/
 
-/-! ## A104377.P13820348190370083212
+/-! ## A104377.P3820900462600952690
 
-`val(A240620(3*n+2)+A211343(n+1), 2)%3+2`
+`val(A240620(3*n+2)+A211343(n+1), 2)+2`
 -/
 
-namespace A104377.P13820348190370083212
+namespace A104377.P3820900462600952690
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A240620 (3 * n + 2) + A211343 (n + 1)).toNat 2 % 3 + 2
+  SequenceMachineLib.valuation (A240620 (3 * n + 2) + A211343 (n + 1)).toNat 2 + 2
 
 end
 
-end A104377.P13820348190370083212
+end A104377.P3820900462600952690
 
 /-! ## A104377.P14637852786992285230
 
@@ -5846,24 +5846,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104378.P7070629887221757650
-
-/-! ## A104378.P15536235611672417769
-
-`Δ[(A005843(A103185(n))+n)%A000290(n+1)]`
--/
-
-namespace A104378.P15536235611672417769
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005843 (A103185 n).toNat + (n : ℤ)) (A000290 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A104378.P15536235611672417769
 
 /-!
 # A104379: a(n) = square root of digital reversal of A102859(n)^2.

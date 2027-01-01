@@ -91,7 +91,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -102,6 +101,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2659,6 +2659,10 @@ namespace A176711
 def P12374473321040791694.Spec : Prop :=
   ∀ n, P12374473321040791694.a n = A176711 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12374473321040791694.correct : P12374473321040791694.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A176711] [A176711.P12374473321040791694.a, A176711.P5722118915718365723.a] []
+
 end A176711
 
 /-! ## A176711.P13346099886813759090
@@ -3207,32 +3211,6 @@ theorem P5309239962572454952.correct : P5309239962572454952.Spec := by
 
 end A176718
 
-/-! ## A176718.P2802945853363652065
-
-`a(n-1)+A004207(n)%Δ[64*A005586(n)]` with `a(0)=1, a(1)=2`
--/
-
-namespace A176718.P2802945853363652065
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  64 * A005586 n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) + Int.tmod (A004207 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A176718.P2802945853363652065
-
-namespace A176718
-
-/-- `a(n-1)+A004207(n)%Δ[64*A005586(n)]` -/
-def P2802945853363652065.Spec : Prop :=
-  ∀ n, P2802945853363652065.a n = A176718 n
-
-end A176718
-
 /-! ## A176718.P7319608409896781972
 
 `∑[A219675(gcd(n, ∏{d}[n, #]))]`
@@ -3319,29 +3297,6 @@ def P1259082673490185948.Spec : Prop :=
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P1259082673490185948.correct : P1259082673490185948.Spec := by
   sequence_tactic Tactics.unfold_grind_references [A176718] [A176718.P1259082673490185948.f1, A176718.P1259082673490185948.a, A176718.P17709274811728577594.f1, A176718.P17709274811728577594.a] [A004207, A004207.P9379893475422078749.a, A160939, A160939.P10335950988782502839.a, A062028, A062028.P8420805724104474199.a, A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
-
-end A176718
-
-/-! ## A176718.P7406222990146225421
-
-`a(n-1)+A004207(n)%A022121(n)` with `a(0)=1, a(1)=2`
--/
-
-namespace A176718.P7406222990146225421
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) + Int.tmod (A004207 n) (A022121 n)
-
-end
-
-end A176718.P7406222990146225421
-
-namespace A176718
-
-/-- `a(n-1)+A004207(n)%A022121(n)` -/
-def P7406222990146225421.Spec : Prop :=
-  ∀ n, P7406222990146225421.a n = A176718 n
 
 end A176718
 
@@ -3907,21 +3862,6 @@ end A176726.P11718997917632816382
 
 The programs for A176727, there is no canonical definition to state claims against.
 -/
-
-/-! ## A176727.P13862008579206218005
-
-`gcd(A227540(n)%A326890(n+4), A071968(n))`
--/
-
-namespace A176727.P13862008579206218005
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A227540 n) (A326890 (n + 4))) (A071968 n)
-
-end
-
-end A176727.P13862008579206218005
 
 /-! ## A176727.P4355340870725527880
 

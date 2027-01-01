@@ -43,6 +43,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -367,30 +368,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011615.P3022099769440381595
-
-/-!
-# A011616: Legendre symbol (n,167).
-
-The programs for A011616, there is no canonical definition to state claims against.
--/
-
-/-! ## A011616.P8211614350979805352
-
-`A011620(A235201(n))%p?[A226056(n)]`
--/
-
-namespace A011616.P8211614350979805352
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226056 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A011620 (A235201 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A011616.P8211614350979805352
 
 /-!
 # A011617: Legendre symbol (n,173).
@@ -1097,21 +1074,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A011639.P5691634972614944182
-
-/-! ## A011639.P4717923850175410269
-
-`A016024(n)%A322348(n)`
--/
-
-namespace A011639.P4717923850175410269
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016024 n) (A322348 n)
-
-end
-
-end A011639.P4717923850175410269
 
 /-!
 # A011640: 66th cyclotomic polynomial.

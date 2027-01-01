@@ -72,7 +72,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -80,6 +79,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -1595,7 +1595,7 @@ end A271215.P14698689836271449654
 /-!
 # A271216: a(n) = 2^n * floor(n/2)!
 
-The programs for A271216, the canonical program `A271216.P5674590348362660801` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271216 has offset 0).
+The programs for A271216, the canonical program `A271216.P5674590348362660801` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271216 has offset 0).
 
 The definition of A271216 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^n*floor(n/2)!` (program `A271216.P5674590348362660801`, by `A271216.P5674590348362660801.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1604,7 +1604,7 @@ The definition of A271216 is `verified`: the Lean definition is proven equivalen
 
 `2^n*floor(n/2)!`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271216
@@ -4036,21 +4036,6 @@ end
 
 end A271248.P7158284493092815196
 
-/-! ## A271248.P9801645062392626960
-
-`A266206(n%A001358(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271248.P9801645062392626960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A266206 (Int.tmod (n : ℤ) (A001358 n)).toNat + a (n - 1)
-
-end
-
-end A271248.P9801645062392626960
-
 /-!
 # A271249: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 315", based on the 5-celled von Neumann neighborhood.
 
@@ -4480,7 +4465,7 @@ end A271253.P14737680635379484232
 /-!
 # A271254: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 323", based on the 5-celled von Neumann neighborhood.
 
-The programs for A271254, the canonical program `A271254.P11090294633181622773` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271254 has offset 0).
+The programs for A271254, the canonical program `A271254.P11090294633181622773` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271254 has offset 0).
 
 The definition of A271254 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4516,7 +4501,7 @@ end A271254
 
 `7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=36, a(3)=188, a(4)=876`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271254
@@ -5264,7 +5249,7 @@ end A271255
 /-!
 # A271256: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 323", based on the 5-celled von Neumann neighborhood.
 
-The programs for A271256, the canonical program `A271256.P3896619751354101185` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271256 has offset 0).
+The programs for A271256, the canonical program `A271256.P3896619751354101185` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271256 has offset 0).
 
 The definition of A271256 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5273,7 +5258,7 @@ The definition of A271256 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((4+4x+23x^2-4x^3+2x^4+4x^5+3x^6-8x^7+4x^9)/(1+x-2x^2-2x^3+x^4+x^5))`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271256
@@ -5756,21 +5741,6 @@ end
 
 end A271257.P13461441795009299434
 
-/-! ## A271257.P5836131453919422691
-
-`a(n-1)+A246316(n)%A135453(n)` with `a(0)=1`
--/
-
-namespace A271257.P5836131453919422691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A246316 n) (A135453 n)
-
-end
-
-end A271257.P5836131453919422691
-
 /-! ## A271257.P5135999797747541105
 
 `∑[(2*n+3)²-A273602(n+1)]`
@@ -6175,21 +6145,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A271261.P1825374453784818855
-
-/-! ## A271261.P11502158236217443461
-
-`a(n-1)+A271259(n)%A010002(n)` with `a(0)=1`
--/
-
-namespace A271261.P11502158236217443461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271259 n) (A010002 n)
-
-end
-
-end A271261.P11502158236217443461
 
 /-! ## A271261.P3783760725000946548
 
@@ -6946,21 +6901,6 @@ end
 
 end A271275.P17119816388319088615
 
-/-! ## A271275.P5369777634341593002
-
-`A265689(n%(1+n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271275.P5369777634341593002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A265689 (n % (1 + n)) + a (n - 1)
-
-end
-
-end A271275.P5369777634341593002
-
 /-! ## A271275.P14084063533411714731
 
 `a(n-1)+A265689(n)+A000007(n)` with `a(0)=1`
@@ -6975,21 +6915,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271275.P14084063533411714731
-
-/-! ## A271275.P209962195674712238
-
-`a(n-1)+A265689(n)%A005901(n)` with `a(0)=1`
--/
-
-namespace A271275.P209962195674712238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A265689 n) (A005901 n)
-
-end
-
-end A271275.P209962195674712238
 
 /-! ## A271275.P6423117369986160220
 
@@ -8023,7 +7948,7 @@ end A271285.P17000092588302621649
 /-!
 # A271286: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 337", based on the 5-celled von Neumann neighborhood.
 
-The programs for A271286, the canonical program `A271286.P466430080262577780` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271286 has offset 0).
+The programs for A271286, the canonical program `A271286.P466430080262577780` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271286 has offset 0).
 
 The definition of A271286 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8059,7 +7984,7 @@ end A271286
 
 `7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=4, a(2)=40, a(3)=200`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271286
@@ -8440,21 +8365,6 @@ end
 
 end A271287.P14975028976599320844
 
-/-! ## A271287.P11563053644000092400
-
-`a(n-1)+A271285(n)%A017152(n)` with `a(0)=1`
--/
-
-namespace A271287.P11563053644000092400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271285 n) (A017152 n)
-
-end
-
-end A271287.P11563053644000092400
-
 /-!
 # A271288: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 337", based on the 5-celled von Neumann neighborhood.
 
@@ -8821,21 +8731,6 @@ end
 
 end A271291.P12740560291946599702
 
-/-! ## A271291.P13907058669495523341
-
-`(A271289(n)+a(n-1))%A099370(n)` with `a(0)=1`
--/
-
-namespace A271291.P13907058669495523341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A271289 n + a (n - 1)) (A099370 n)
-
-end
-
-end A271291.P13907058669495523341
-
 /-!
 # A271292: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 339", based on the 5-celled von Neumann neighborhood.
 
@@ -8946,21 +8841,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A271293.P1709957836937367201
-
-/-! ## A271293.P9300834616970486988
-
-`A271296(n-1)--a(n-1)%A000244(n)` with `a(0)=1`
--/
-
-namespace A271293.P9300834616970486988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271296 (n - 1) - Int.tmod (-a (n - 1)) (A000244 n)
-
-end
-
-end A271293.P9300834616970486988
 
 /-!
 # A271294: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 345", based on the 5-celled von Neumann neighborhood.

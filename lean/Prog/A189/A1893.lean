@@ -81,7 +81,6 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -5169,24 +5168,6 @@ end A189342.P6860882495925459426
 The programs for A189343, there is no canonical definition to state claims against.
 -/
 
-/-! ## A189343.P3857972180652236589
-
-`A189779(n+1)%p?[n^3+n+91]`
--/
-
-namespace A189343.P3857972180652236589
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3 + n + 91
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A189779 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A189343.P3857972180652236589
-
 /-! ## A189343.P8861188209217009404
 
 `A302042(2*A189779(n+1))`
@@ -7517,29 +7498,6 @@ namespace A189366
 /-- `A002265(A101865(n+1)+A004526(n))` -/
 def P18141981854437173700.Spec : Prop :=
   ∀ n, P18141981854437173700.a n = A189366 (n + 1)
-
-end A189366
-
-/-! ## A189366.P14634467690875493224
-
-`A140100(A000201(n+1)%A268448(n+3))`
--/
-
-namespace A189366.P14634467690875493224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140100 (Int.tmod (A000201 (n + 1)) (A268448 (n + 3))).toNat
-
-end
-
-end A189366.P14634467690875493224
-
-namespace A189366
-
-/-- `A140100(A000201(n+1)%A268448(n+3))` -/
-def P14634467690875493224.Spec : Prop :=
-  ∀ n, P14634467690875493224.a n = A189366 (n + 1)
 
 end A189366
 

@@ -112,6 +112,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2314,32 +2315,6 @@ def P3114045152892773078.Spec : Prop :=
 
 end A061316
 
-/-! ## A061316.P5919385458782489544
-
-`∑[n*((n%(n+1))²+2)]`
--/
-
-namespace A061316.P5919385458782489544
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * ((n % (n + 1)) ^ 2 + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061316.P5919385458782489544
-
-namespace A061316
-
-/-- `∑[n*((n%(n+1))²+2)]` -/
-def P5919385458782489544.Spec : Prop :=
-  ∀ n, (P5919385458782489544.a n : ℤ) = A061316 n
-
-end A061316
-
 /-! ## A061316.P8170682301017931402
 
 `∑[n*(gcd(2, 2*n)+n²)]`
@@ -2448,32 +2423,6 @@ def P7324906481104256966.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P7324906481104256966.correct : P7324906481104256966.Spec := by
   sequence_tactic Tactics.keepers_merged [A061316] [A061316.P7324906481104256966.a, A061316.P10788089235195443183.a] []
-
-end A061316
-
-/-! ## A061316.P13030520230196391064
-
-`∑[n*(n^(2%(n+1))+2)]`
--/
-
-namespace A061316.P13030520230196391064
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n ^ (2 % (n + 1)) + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061316.P13030520230196391064
-
-namespace A061316
-
-/-- `∑[n*(n^(2%(n+1))+2)]` -/
-def P13030520230196391064.Spec : Prop :=
-  ∀ n, (P13030520230196391064.a n : ℤ) = A061316 n
 
 end A061316
 
@@ -2722,6 +2671,10 @@ namespace A061317
 def P4254162447484654118.Spec : Prop :=
   ∀ n, (P4254162447484654118.a n : ℤ) = A061317 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P4254162447484654118.correct : P4254162447484654118.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A061317] [A061317.P4254162447484654118.a, A061317.P8488168899613189018.a] []
+
 end A061317
 
 /-! ## A061317.P8050518427181056944
@@ -2744,6 +2697,10 @@ namespace A061317
 /-- `n*xor(1, 2*n²)` -/
 def P8050518427181056944.Spec : Prop :=
   ∀ n, (P8050518427181056944.a n : ℤ) = A061317 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8050518427181056944.correct : P8050518427181056944.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A061317] [A061317.P8050518427181056944.a, A061317.P8488168899613189018.a] []
 
 end A061317
 

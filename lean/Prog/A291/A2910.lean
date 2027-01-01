@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2178,29 +2179,6 @@ def P8248524243384990005.Spec : Prop :=
 
 end A291005
 
-/-! ## A291005.P4787346172645281514
-
-`A291337(n)+A291337(n%A291337(n))`
--/
-
-namespace A291005.P4787346172645281514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291337 n + A291337 (Int.tmod (n : ℤ) (A291337 n)).toNat
-
-end
-
-end A291005.P4787346172645281514
-
-namespace A291005
-
-/-- `A291337(n)+A291337(n%A291337(n))` -/
-def P4787346172645281514.Spec : Prop :=
-  ∀ n, P4787346172645281514.a n = A291005 n
-
-end A291005
-
 /-! ## A291005.P14659425746376266758
 
 `A291337(A028242(n+1+n))+A291337(n)`
@@ -3554,6 +3532,10 @@ namespace A291010
 /-- `Δ[Δ[-xor(4^n-3^n, -1)]]` -/
 def P16717374979147528639.Spec : Prop :=
   ∀ n, P16717374979147528639.a n = A291010 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16717374979147528639.correct : P16717374979147528639.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A291010] [A291010.P16717374979147528639.f2, A291010.P16717374979147528639.f1, A291010.P16717374979147528639.a, A291010.P17764415568857091039.a] []
 
 end A291010
 
@@ -8722,29 +8704,6 @@ theorem P3165861713220884262.correct : P3165861713220884262.Spec := by
 
 end A291036
 
-/-! ## A291036.P10305072515924784848
-
-`A291037(n)+A291037(n%(n+1))`
--/
-
-namespace A291036.P10305072515924784848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291037 n + A291037 (n % (n + 1))
-
-end
-
-end A291036.P10305072515924784848
-
-namespace A291036
-
-/-- `A291037(n)+A291037(n%(n+1))` -/
-def P10305072515924784848.Spec : Prop :=
-  ∀ n, P10305072515924784848.a n = A291036 n
-
-end A291036
-
 /-! ## A291036.P5610389093169612533
 
 `A291037(A005843(n)/2)+A291037(n)`
@@ -8811,29 +8770,6 @@ namespace A291036
 /-- `A291037(n)+or(A000007(n), A291037(n))` -/
 def P10405866693003760565.Spec : Prop :=
   ∀ n, P10405866693003760565.a n = A291036 n
-
-end A291036
-
-/-! ## A291036.P13868281665500833904
-
-`A291037(n)+A291037(n)%A291025(n)`
--/
-
-namespace A291036.P13868281665500833904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291037 n + Int.tmod (A291037 n) (A291025 n)
-
-end
-
-end A291036.P13868281665500833904
-
-namespace A291036
-
-/-- `A291037(n)+A291037(n)%A291025(n)` -/
-def P13868281665500833904.Spec : Prop :=
-  ∀ n, P13868281665500833904.a n = A291036 n
 
 end A291036
 

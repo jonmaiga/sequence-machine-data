@@ -107,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
 import Tactics.generating_function
@@ -1779,21 +1780,6 @@ end A129224.P4713049228110645481
 The programs for A129227, there is no canonical definition to state claims against.
 -/
 
-/-! ## A129227.P657749878837005338
-
-`A000040(A274457(2*(n+2))%A274449(3*n+4))`
--/
-
-namespace A129227.P657749878837005338
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A274457 (2 * (n + 2))) (A274449 (3 * n + 4))).toNat
-
-end
-
-end A129227.P657749878837005338
-
 /-! ## A129227.P1054662655101216196
 
 `A121373(A265806(n+4))+A000040(A088444(2*n+4))`
@@ -2175,6 +2161,10 @@ namespace A129230
 /-- `a(n-2)-1-xor(-1, floor(ϕ*n))` -/
 def P2430899192100574194.Spec : Prop :=
   ∀ n, P2430899192100574194.a n = A129230 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2430899192100574194.correct : P2430899192100574194.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A129230] [A129230.P2430899192100574194.a, A129230.P18275009944300148424.a] []
 
 end A129230
 

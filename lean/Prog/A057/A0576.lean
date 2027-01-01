@@ -10005,21 +10005,6 @@ end
 
 end A057696.P8080833265345966295
 
-/-! ## A057696.P9515030374000996775
-
-`A057697(n)%A057702(3*n)`
--/
-
-namespace A057696.P9515030374000996775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057697 n) (A057702 (3 * n))
-
-end
-
-end A057696.P9515030374000996775
-
 /-! ## A057696.P13143697601716468803
 
 `A057697(n)*A057979(A118658(n))`
@@ -10034,21 +10019,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A057696.P13143697601716468803
-
-/-! ## A057696.P16474280984086729325
-
-`A057697(n)%A031292(A007865(n))`
--/
-
-namespace A057696.P16474280984086729325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057697 n) (A031292 (A007865 n).toNat)
-
-end
-
-end A057696.P16474280984086729325
 
 /-! ## A057696.P4675125741637622474
 

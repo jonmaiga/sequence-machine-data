@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3638,21 +3639,6 @@ end
 
 end A073335.P7511545684091627678
 
-/-! ## A073335.P9230837367379917527
-
-`A281611(n+1)+A006128(n+1)%A144119((n+1)%A000070(n+1))`
--/
-
-namespace A073335.P9230837367379917527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A281611 (n + 1) + Int.tmod (A006128 (n + 1)) (A144119 (Int.tmod (n + 1 : ℤ) (A000070 (n + 1))).toNat)
-
-end
-
-end A073335.P9230837367379917527
-
 /-!
 # A073336: Total number of square parts in all partitions of n.
 
@@ -5857,6 +5843,10 @@ namespace A073353
 /-- `∏{p}[xor(n, -1), #]-xor(n, -1)` -/
 def P9562567813876113778.Spec : Prop :=
   ∀ n, P9562567813876113778.a n = A073353 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P9562567813876113778.correct : P9562567813876113778.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A073353] [A073353.P9562567813876113778.f1, A073353.P9562567813876113778.a, A073353.P4516188460080726977.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A073353
 

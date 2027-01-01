@@ -65,6 +65,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -4100,21 +4101,6 @@ end
 
 end A297858.P105122040422332786
 
-/-! ## A297858.P5220224254908914166
-
-`A298093(n+1)%A001665(n)`
--/
-
-namespace A297858.P5220224254908914166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298093 (n + 1)) (A001665 n)
-
-end
-
-end A297858.P5220224254908914166
-
 /-!
 # A297859: Number of n X n 0..1 arrays with every element equal to 2, 3 or 4 king-move adjacent elements, with upper left element zero.
 
@@ -5439,21 +5425,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A297876.P16974359312233566036
-
-/-! ## A297876.P8061649552877702518
-
-`A298139(n+1)%A000024(n)`
--/
-
-namespace A297876.P8061649552877702518
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298139 (n + 1)) (A000024 n)
-
-end
-
-end A297876.P8061649552877702518
 
 /-! ## A297876.P2007862659750719834
 

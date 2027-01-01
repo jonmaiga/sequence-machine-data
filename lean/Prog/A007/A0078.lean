@@ -8867,6 +8867,32 @@ theorem P17107468277189144993.correct : P17107468277189144993.Spec := by
 
 end A007875
 
+/-! ## A007875.P10525769471571331379
+
+`ceil(∏{p}[n+1, 2]/2)`
+-/
+
+namespace A007875.P10525769471571331379
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2⌉
+
+end
+
+end A007875.P10525769471571331379
+
+namespace A007875
+
+/-- `ceil(∏{p}[n+1, 2]/2)` -/
+def P10525769471571331379.Spec : Prop :=
+  ∀ n, P10525769471571331379.a n = A007875 (n + 1)
+
+end A007875
+
 /-! ## A007875.P4915032372055744702
 
 `2^floor(∑{p}[1+n, root(γ, #)])`
@@ -8890,58 +8916,6 @@ namespace A007875
 /-- `2^floor(∑{p}[1+n, root(γ, #)])` -/
 def P4915032372055744702.Spec : Prop :=
   ∀ n, P4915032372055744702.a n = (A007875 (n + 1) : ℚ)
-
-end A007875
-
-/-! ## A007875.P16488434646432457039
-
-`ceil(∏{p}[n+1, 2%#²]/2)`
--/
-
-namespace A007875.P16488434646432457039
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((∏ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℚ) / 2⌉
-
-end
-
-end A007875.P16488434646432457039
-
-namespace A007875
-
-/-- `ceil(∏{p}[n+1, 2%#²]/2)` -/
-def P16488434646432457039.Spec : Prop :=
-  ∀ n, P16488434646432457039.a n = A007875 (n + 1)
-
-end A007875
-
-/-! ## A007875.P2278492840425291370
-
-`ceil(∏{p}[n+1, ceil(root(2, #))]/2)`
--/
-
-namespace A007875.P2278492840425291370
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((∏ p ∈ Nat.primeFactors (f1 n), ⌈(2 : ℝ) ^ (1 / (p : ℝ))⌉ : ℤ) : ℚ) / 2⌉
-
-end
-
-end A007875.P2278492840425291370
-
-namespace A007875
-
-/-- `ceil(∏{p}[n+1, ceil(root(2, #))]/2)` -/
-def P2278492840425291370.Spec : Prop :=
-  ∀ n, P2278492840425291370.a n = A007875 (n + 1)
 
 end A007875
 
@@ -8994,35 +8968,6 @@ namespace A007875
 /-- `ceil(2^(∑{p}[n+1, gcd(n, #)]-1))` -/
 def P16304932897182406769.Spec : Prop :=
   ∀ n, P16304932897182406769.a n = A007875 (n + 1)
-
-end A007875
-
-/-! ## A007875.P15746085012182638889
-
-`ceil(2^∑{e}[∏{p}[n+1, #], #]/2)`
--/
-
-namespace A007875.P15746085012182638889
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(2 ^ (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / 2⌉
-
-end
-
-end A007875.P15746085012182638889
-
-namespace A007875
-
-/-- `ceil(2^∑{e}[∏{p}[n+1, #], #]/2)` -/
-def P15746085012182638889.Spec : Prop :=
-  ∀ n, P15746085012182638889.a n = A007875 (n + 1)
 
 end A007875
 

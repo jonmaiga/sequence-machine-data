@@ -2598,27 +2598,6 @@ end
 
 end A347527.P3046892727812181869
 
-/-! ## A347527.P2024331043353539260
-
-`∑[A347526(Δ[n²]-n)%10]`
--/
-
-namespace A347527.P2024331043353539260
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347526 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) 10
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A347527.P2024331043353539260
-
 /-! ## A347527.P6404055931547253179
 
 `A347526(n+1)+a(n-1)` with `a(0)=1`
@@ -3028,28 +3007,6 @@ end A347532.P5701963465339693932
 The programs for A347533, there is no canonical definition to state claims against.
 -/
 
-/-! ## A347533.P2018732567602174700
-
-`A209567(comp[∑[n]]%A128675(n+1))`
--/
-
-namespace A347533.P2018732567602174700
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209567 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A128675 (n + 1))).toNat
-
-end
-
-end A347533.P2018732567602174700
-
 /-! ## A347533.P11566304869513485842
 
 `A250351(n+1)-A083919(A108951(n+1))-A289192(n)`
@@ -3189,6 +3146,32 @@ theorem P11889930076650989657.correct : P11889930076650989657.Spec := by
 
 end A347535
 
+/-! ## A347535.P13090690206892458355
+
+`record[n^a(2)]` with `a(0)=2, a(1)=6, a(2)=2`
+-/
+
+namespace A347535.P13090690206892458355
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 6, 2] fun n f1 =>
+  n ^ f1 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A347535.P13090690206892458355
+
+namespace A347535
+
+/-- `record[n^a(2)]` -/
+def P13090690206892458355.Spec : Prop :=
+  ∀ n, (P13090690206892458355.a n : ℤ) = A347535 (n + 1)
+
+end A347535
+
 /-! ## A347535.P18394600877428245191
 
 `C(2, n²)+(n+1)²`
@@ -3209,58 +3192,6 @@ namespace A347535
 /-- `C(2, n²)+(n+1)²` -/
 def P18394600877428245191.Spec : Prop :=
   ∀ n, (P18394600877428245191.a n : ℤ) = A347535 (n + 1)
-
-end A347535
-
-/-! ## A347535.P6216441242186132460
-
-`record[n^a(floor(acot(n)))]` with `a(0)=2, a(1)=6`
--/
-
-namespace A347535.P6216441242186132460
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 6] fun n f1 =>
-  n ^ f1 ⌊SequenceMachineLib.acot (n : ℝ)⌋.toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A347535.P6216441242186132460
-
-namespace A347535
-
-/-- `record[n^a(floor(acot(n)))]` -/
-def P6216441242186132460.Spec : Prop :=
-  ∀ n, (P6216441242186132460.a n : ℤ) = A347535 (n + 1)
-
-end A347535
-
-/-! ## A347535.P9775960815397604855
-
-`record[n^a(2%n)]` with `a(0)=2, a(1)=6, a(2)=2`
--/
-
-namespace A347535.P9775960815397604855
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 6, 2] fun n f1 =>
-  n ^ f1 (2 % n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A347535.P9775960815397604855
-
-namespace A347535
-
-/-- `record[n^a(2%n)]` -/
-def P9775960815397604855.Spec : Prop :=
-  ∀ n, (P9775960815397604855.a n : ℤ) = A347535 (n + 1)
 
 end A347535
 

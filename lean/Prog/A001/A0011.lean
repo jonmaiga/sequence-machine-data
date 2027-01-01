@@ -110,6 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1500,6 +1501,10 @@ namespace A001107
 def P648649235412037610.Spec : Prop :=
   ∀ n, P648649235412037610.a n = A001107 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P648649235412037610.correct : P648649235412037610.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A001107] [A001107.P648649235412037610.a, A001107.P15766833630772781234.a] []
+
 end A001107
 
 /-! ## A001107.P17595703266509641788
@@ -1548,6 +1553,10 @@ namespace A001107
 /-- `or(1, (n-1+n)²)+n-1` -/
 def P15100966207962808287.Spec : Prop :=
   ∀ n, P15100966207962808287.a n = A001107 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15100966207962808287.correct : P15100966207962808287.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A001107] [A001107.P15100966207962808287.a, A001107.P15766833630772781234.a] []
 
 end A001107
 
@@ -11721,21 +11730,6 @@ end
 
 end A001172.P10111455073046153248
 
-/-! ## A001172.P16658124911200894767
-
-`A258713(n)+A258713(n%A219615(n))`
--/
-
-namespace A001172.P16658124911200894767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258713 n + A258713 (Int.tmod (n : ℤ) (A219615 n)).toNat
-
-end
-
-end A001172.P16658124911200894767
-
 /-! ## A001172.P17308712294506221578
 
 `A258713(A004526(n+n))+A258713(n)`
@@ -12605,21 +12599,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A001177.P8234494531579588733
-
-/-! ## A001177.P13880249952661766463
-
-`A001175(n+1)/A128924(A000124(n))%A027434(n+1)`
--/
-
-namespace A001177.P13880249952661766463
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001175 (n + 1) : ℚ) / (Int.tmod (A128924 (A000124 n).toNat) (A027434 (n + 1)) : ℚ)
-
-end
-
-end A001177.P13880249952661766463
 
 /-!
 # A001179: Leonardo logarithm of n.

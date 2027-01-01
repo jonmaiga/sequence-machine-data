@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1602,6 +1603,32 @@ theorem P846510486778670021.correct : P846510486778670021.Spec := by
 
 end A027313
 
+/-! ## A027313.P399251098605235913
+
+`record[a(2)^n]` with `a(0)=1, a(1)=6, a(2)=3`
+-/
+
+namespace A027313.P399251098605235913
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 6, 3] fun n f1 =>
+  f1 2 ^ n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A027313.P399251098605235913
+
+namespace A027313
+
+/-- `record[a(2)^n]` -/
+def P399251098605235913.Spec : Prop :=
+  ∀ n, (P399251098605235913.a n : ℤ) = A027313 n
+
+end A027313
+
 /-! ## A027313.P6916641238350207889
 
 `3*a(n-1)` with `a(0)=1, a(1)=6, a(2)=27`
@@ -1641,32 +1668,6 @@ namespace A027313
 /-- `(ceil(atan(n))+1)*3^n` -/
 def P2868772537552506244.Spec : Prop :=
   ∀ n, P2868772537552506244.a n = A027313 n
-
-end A027313
-
-/-! ## A027313.P12637939554096341197
-
-`record[a(2%n)^n]` with `a(0)=1, a(1)=6, a(2)=3`
--/
-
-namespace A027313.P12637939554096341197
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 6, 3] fun n f1 =>
-  f1 (2 % n) ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A027313.P12637939554096341197
-
-namespace A027313
-
-/-- `record[a(2%n)^n]` -/
-def P12637939554096341197.Spec : Prop :=
-  ∀ n, (P12637939554096341197.a n : ℤ) = A027313 n
 
 end A027313
 
@@ -8124,29 +8125,6 @@ def P17756622814821443534.Spec : Prop :=
 
 end A027375
 
-/-! ## A027375.P1676313816165110972
-
-`n*A123223(A000217(n))%A251704(n+4)`
--/
-
-namespace A027375.P1676313816165110972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * Int.tmod (A123223 (A000217 n).toNat) (A251704 (n + 4))
-
-end
-
-end A027375.P1676313816165110972
-
-namespace A027375
-
-/-- `n*A123223(A000217(n))%A251704(n+4)` -/
-def P1676313816165110972.Spec : Prop :=
-  ∀ n, P1676313816165110972.a n = A027375 n
-
-end A027375
-
 /-!
 # A027376: Number of ternary irreducible monic polynomials of degree n; dimensions of free Lie algebras.
 
@@ -10282,6 +10260,10 @@ namespace A027383
 def P16620676925212795300.Spec : Prop :=
   ∀ n, (P16620676925212795300.a n : ℤ) = A027383 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16620676925212795300.correct : P16620676925212795300.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A027383] [A027383.P16620676925212795300.a, A027383.P10469167402787846246.a] []
+
 end A027383
 
 /-! ## A027383.P14908078399993152288
@@ -10304,6 +10286,10 @@ namespace A027383
 /-- `2*xor(1, a(n-2))` -/
 def P14908078399993152288.Spec : Prop :=
   ∀ n, (P14908078399993152288.a n : ℤ) = A027383 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14908078399993152288.correct : P14908078399993152288.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A027383] [A027383.P14908078399993152288.a, A027383.P10469167402787846246.a] []
 
 end A027383
 

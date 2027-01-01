@@ -22,9 +22,7 @@ import Seq.B000.C031
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C044
-import Seq.B000.C047
 import Seq.B001.C000
-import Seq.B001.C002
 import Seq.B001.C006
 import Seq.B001.C010
 import Seq.B001.C012
@@ -32,7 +30,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B003.C000
 import Seq.B004.C002
-import Seq.B005.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -48,9 +45,8 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
-import Seq.Opaque.C016
+import Seq.Opaque.C015
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -752,21 +748,6 @@ end
 
 end A013322.P2764267026825700817
 
-/-! ## A013322.P14273587580392819683
-
-`A057944(A163831(n+1)%A340662(n+1))`
--/
-
-namespace A013322.P14273587580392819683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057944 (Int.tmod (A163831 (n + 1)) (A340662 (n + 1))).toNat
-
-end
-
-end A013322.P14273587580392819683
-
 /-!
 # A013324: Numerator of [x^n] of the Taylor series arccosh(exp(x)-tanh(x)).
 
@@ -936,21 +917,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A013327.P251135424071519645
-
-/-! ## A013327.P16242104464230546997
-
-`A013337(n)--A013333(n)%A332168(n)`
--/
-
-namespace A013327.P16242104464230546997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013337 n - Int.tmod (-A013333 n) (A332168 n)
-
-end
-
-end A013327.P16242104464230546997
 
 /-!
 # A013329: Expansion of e.g.f.: arcsin(exp(x) - sec(x)).

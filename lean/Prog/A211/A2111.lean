@@ -42,6 +42,7 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
@@ -72,7 +73,6 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -98,6 +98,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
@@ -2212,21 +2213,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A211134.P17719000054712624524
-
-/-! ## A211134.P3844198523043213984
-
-`A018736(A002473(n+2)%A211132(n+2))`
--/
-
-namespace A211134.P3844198523043213984
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018736 (Int.tmod (A002473 (n + 2)) (A211132 (n + 2))).toNat
-
-end
-
-end A211134.P3844198523043213984
 
 /-! ## A211134.P16262402583330487554
 
@@ -5107,6 +5093,10 @@ namespace A211173
 def P1586931985439180914.Spec : Prop :=
   ∀ n, P1586931985439180914.a n = A211173 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1586931985439180914.correct : P1586931985439180914.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A211173] [A211173.P1586931985439180914.a, A211173.P7488017100782827256.a] [A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A101264, A101264.P9977125953316836564.a, A266303, A266303.P5800240441254703235.a]
+
 end A211173
 
 /-! ## A211173.P7488017100782827256
@@ -5813,21 +5803,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A211183.P17387148630988371323
-
-/-! ## A211183.P9439212879949047745
-
-`A228370(A264428(n)%A093795(n+1))`
--/
-
-namespace A211183.P9439212879949047745
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228370 (Int.tmod (A264428 n) (A093795 (n + 1))).toNat
-
-end
-
-end A211183.P9439212879949047745
 
 /-! ## A211183.P2891595861283661776
 

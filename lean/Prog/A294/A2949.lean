@@ -2010,24 +2010,6 @@ end
 
 end A294912.P16562385635874473639
 
-/-! ## A294912.P14121208250437674787
-
-`p?[8*n+3]%((8/2)^6)`
--/
-
-namespace A294912.P14121208250437674787
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8 * n + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (SequenceMachineLib.roundAway (((8 : ℚ) / 2) ^ 6))
-
-end
-
-end A294912.P14121208250437674787
-
 /-! ## A294912.P13532094261227153750
 
 `p?[floor(n*log(20))+5*n-4]`
@@ -2294,24 +2276,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294919.P16337839845473039829
-
-/-! ## A294919.P675198209762515874
-
-`p?[8*n-3]%(72/2)²`
--/
-
-namespace A294919.P675198209762515874
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (8 * n : ℤ) - 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (SequenceMachineLib.roundAway (((72 : ℚ) / 2) ^ 2))
-
-end
-
-end A294919.P675198209762515874
 
 /-! ## A294919.P9682954992913313758
 

@@ -797,21 +797,6 @@ end
 
 end A353709.P13513962253869253522
 
-/-! ## A353709.P11141098054682988088
-
-`A285330(A353955(n)%(n+2)²)`
--/
-
-namespace A353709.P11141098054682988088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285330 (Int.tmod (A353955 n) ((n + 2) ^ 2 : ℤ)).toNat
-
-end
-
-end A353709.P11141098054682988088
-
 /-!
 # A353710: Smallest missing number when A353709(n) is being calculated.
 
@@ -1081,21 +1066,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353715.P8180165573602226795
-
-/-! ## A353715.P16810695909158050297
-
-`A285330(A353955(n)%(n+2)²)+A248663(A353955(n+1))`
--/
-
-namespace A353715.P16810695909158050297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285330 (Int.tmod (A353955 n) ((n + 2) ^ 2 : ℤ)).toNat + A248663 (A353955 (n + 1)).toNat
-
-end
-
-end A353715.P16810695909158050297
 
 /-!
 # A353716: The values of b(k)+b(k+1), k >= 0, sorted into increasing order, where b is A353709.
@@ -8309,21 +8279,6 @@ end A353777.P3647355245698730682
 
 The programs for A353778, there is no canonical definition to state claims against.
 -/
-
-/-! ## A353778.P2715976642948427119
-
-`A328096(n+1)%A005894(A005894(n))`
--/
-
-namespace A353778.P2715976642948427119
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328096 (n + 1)) (A005894 (A005894 n).toNat)
-
-end
-
-end A353778.P2715976642948427119
 
 /-! ## A353778.P4988894890062585917
 

@@ -839,24 +839,6 @@ end A150926.P3181470651376265460
 The programs for A150927, there is no canonical definition to state claims against.
 -/
 
-/-! ## A150927.P14420721712651126357
-
-`A150928(n)%p?[2^n-3]`
--/
-
-namespace A150927.P14420721712651126357
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A150928 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A150927.P14420721712651126357
-
 /-! ## A150927.P16445611978863619801
 
 `A004182(A150928(n))`

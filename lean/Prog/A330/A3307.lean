@@ -4295,42 +4295,6 @@ end
 
 end A330744.P15744595668182376151
 
-/-! ## A330744.P14048818147467773701
-
-`record[A330745(n+1)%A054036(n+1)]`
--/
-
-namespace A330744.P14048818147467773701
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A330745 (n + 1)) (A054036 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A330744.P14048818147467773701
-
-/-! ## A330744.P5482105359711761212
-
-`record[A330745(n+1)]%A091637(n+1)`
--/
-
-namespace A330744.P5482105359711761212
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330745 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A091637 (n + 1))
-
-end
-
-end A330744.P5482105359711761212
-
 /-!
 # A330745: Primorial deflation of A019505(n), where A019505(n) is smallest number with same number of divisors as 2*A019505(n-1), starting from A019505(1) = 1.
 
@@ -5071,21 +5035,6 @@ end
 
 end A330753.P741211363766224159
 
-/-! ## A330753.P15005014572719978029
-
-`A330754(n+1)%A127821(n+1)`
--/
-
-namespace A330753.P15005014572719978029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A330754 (n + 1)) (A127821 (n + 1))
-
-end
-
-end A330753.P15005014572719978029
-
 /-! ## A330753.P14128868792752334412
 
 `A330754(and(1, A117060(n+1))+n)`
@@ -5151,21 +5100,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330755.P17619823334453164578
-
-/-! ## A330755.P6073762740369780019
-
-`A070939(A322995(n+1)%A075308(n+1))`
--/
-
-namespace A330755.P6073762740369780019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070939 (Int.tmod (A322995 (n + 1)) (A075308 (n + 1))).toNat
-
-end
-
-end A330755.P6073762740369780019
 
 /-! ## A330755.P9992152253920533549
 

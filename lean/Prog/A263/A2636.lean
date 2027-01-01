@@ -1078,26 +1078,26 @@ def P10813060565147028609.Spec : Prop :=
 
 end A263615
 
-/-! ## A263615.P14588653624241049276
+/-! ## A263615.P17060274208766107362
 
-`a(n-1)+A263614(n+3)%A000583(n)` with `a(0)=2, a(1)=4`
+`a(n-1)+A263614(n+3)` with `a(0)=2, a(1)=4`
 -/
 
-namespace A263615.P14588653624241049276
+namespace A263615.P17060274208766107362
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4] fun n a =>
-  a (n - 1) + Int.tmod (A263614 (n + 3)) (A000583 n)
+  a (n - 1) + A263614 (n + 3)
 
 end
 
-end A263615.P14588653624241049276
+end A263615.P17060274208766107362
 
 namespace A263615
 
-/-- `a(n-1)+A263614(n+3)%A000583(n)` -/
-def P14588653624241049276.Spec : Prop :=
-  ∀ n, P14588653624241049276.a n = A263615 (n + 2)
+/-- `a(n-1)+A263614(n+3)` -/
+def P17060274208766107362.Spec : Prop :=
+  ∀ n, P17060274208766107362.a n = A263615 (n + 2)
 
 end A263615
 
@@ -1124,21 +1124,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263617.P15340746722287471424
-
-/-! ## A263617.P1507831007342778120
-
-`a(n-1)+A263616(n+1)%A062320(n)` with `a(0)=4`
--/
-
-namespace A263617.P1507831007342778120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  a (n - 1) + Int.tmod (A263616 (n + 1)) (A062320 n)
-
-end
-
-end A263617.P1507831007342778120
 
 /-! ## A263617.P8216441154804735889
 
@@ -3153,42 +3138,6 @@ def P13749428246269137478.Spec : Prop :=
   ∀ n, P13749428246269137478.a n = (A263647 (n + 1) : ℚ)
 
 end A263647
-
-/-!
-# A263648: a(1)=4, a(2)=9: a(n) is the smallest semiprime not yet appearing in the sequence which is coprime to a(n-1) and not coprime to a(n-2).
-
-The programs for A263648, there is no canonical definition to state claims against.
--/
-
-/-! ## A263648.P17992861040909809222
-
-`A119718(A115060(n+1)%A270831(3*n+4))`
--/
-
-namespace A263648.P17992861040909809222
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119718 (Int.tmod (A115060 (n + 1)) (A270831 (3 * n + 4))).toNat
-
-end
-
-end A263648.P17992861040909809222
-
-/-! ## A263648.P6864533113938856884
-
-`A119718(A115060(n+1)%A006804(n))`
--/
-
-namespace A263648.P6864533113938856884
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119718 (Int.tmod (A115060 (n + 1)) (A006804 n)).toNat
-
-end
-
-end A263648.P6864533113938856884
 
 /-!
 # A263649: a(n) is multiplicative with a(2^e) = (-1)^e, a(3^e) = -2*(-1)^e if e>0, a(p^e) = e+1 if p == 1, 7 (mod 24), a(p^e) = (e+1) * (-1)^e if p == 5, 11 (mod 24), a(p^e) = (1 + (-1)^e) / 2 if p == 13, 17, 19, 23 (mod 24).

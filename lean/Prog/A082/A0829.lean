@@ -5305,110 +5305,20 @@ end
 
 end A082925.P3292886237709313575
 
-/-! ## A082925.P16774337934010293078
+/-! ## A082925.P770576489004198038
 
-`A082924(1+n)+a(A023443(n))` with `a(0)=3`
+`A082924(n+1)+a(n-1)` with `a(0)=3`
 -/
 
-namespace A082925.P16774337934010293078
+namespace A082925.P770576489004198038
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A082924 (1 + n) + a (A023443 n).toNat
+  A082924 (n + 1) + a (n - 1)
 
 end
 
-end A082925.P16774337934010293078
-
-/-! ## A082925.P13868097406826986740
-
-`A082924(n+1)+a(A028310(n)-1)` with `a(0)=3`
--/
-
-namespace A082925.P13868097406826986740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A082924 (n + 1) + a (A028310 n - 1).toNat
-
-end
-
-end A082925.P13868097406826986740
-
-/-! ## A082925.P17815550506283387718
-
-`A082924(n+1)+a(n-A054977(n))` with `a(0)=3`
--/
-
-namespace A082925.P17815550506283387718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A082924 (n + 1) + a ((n : ℤ) - A054977 n).toNat
-
-end
-
-end A082925.P17815550506283387718
-
-/-! ## A082925.P17162525338725020052
-
-`A082924(n+1)-(A000038(n)-a(n-1))` with `a(0)=3`
--/
-
-namespace A082925.P17162525338725020052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A082924 (n + 1) - (A000038 n - a (n - 1))
-
-end
-
-end A082925.P17162525338725020052
-
-/-! ## A082925.P10088254490095585344
-
-`A082924(n+1)+a(n%A000040(n+1)-1)` with `a(0)=3`
--/
-
-namespace A082925.P10088254490095585344
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A082924 (n + 1) + a (Int.tmod (n : ℤ) (A000040 (n + 1)) - 1).toNat
-
-end
-
-end A082925.P10088254490095585344
-
-/-! ## A082925.P10160704216048471053
-
-`A082924(n+1)+a(log2(A011782(n)))` with `a(0)=3`
--/
-
-namespace A082925.P10160704216048471053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  A082924 (n + 1) + a (SequenceMachineLib.roundAway (Real.logb 2 (A011782 n : ℝ))).toNat
-
-end
-
-end A082925.P10160704216048471053
-
-/-! ## A082925.P13378928266734193366
-
-`A082924(n+1)+sqrt(A253909(a(n-1)))` with `a(0)=3`
--/
-
-namespace A082925.P13378928266734193366
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.rec [3] fun n a =>
-  (A082924 (n + 1) : ℝ) + Real.sqrt (A253909 (SequenceMachineLib.roundAway (a (n - 1))).toNat : ℝ)
-
-end
-
-end A082925.P13378928266734193366
+end A082925.P770576489004198038
 
 /-!
 # A082926: Difference between the number of primes equal to or less than n and (1 + the number of nonsquarefree numbers equal to or less than n).
@@ -6132,27 +6042,6 @@ def P9622126764603522280.Spec : Prop :=
   ∀ n, (P9622126764603522280.a n : ℤ) = A082928 (n + 1)
 
 end A082928
-
-/-!
-# A082929: Primes not of form A080435(i)+A080435(j).
-
-The programs for A082929, there is no canonical definition to state claims against.
--/
-
-/-! ## A082929.P8912522095557117531
-
-`A106989(A187713(n+1))%A014960(A139832(n+1))`
--/
-
-namespace A082929.P8912522095557117531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106989 (A187713 (n + 1)).toNat) (A014960 (A139832 (n + 1)).toNat)
-
-end
-
-end A082929.P8912522095557117531
 
 /-!
 # A082930: Even elements of A080435.

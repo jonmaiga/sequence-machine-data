@@ -8957,6 +8957,10 @@ namespace A055243
 def P18046049221184681077.Spec : Prop :=
   ∀ n, P18046049221184681077.a n = A055243 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P18046049221184681077.correct : P18046049221184681077.Spec := by
+  sequence_tactic Tactics.common_recurrence [A055243] [A055243.P18046049221184681077.f1, A055243.P18046049221184681077.a, A055243.P2115284383988251034.a] [A001629, A001629.P5625967319348901745.a, A054455, A054455.P11057358339827526175.a] {expansion := "canonical", numerator := [1, -1], denominator := [1, -3, 0, 5, 0, -3, -1], common := [1, -3, 0, 5, 0, -3, -1], part := [1, -3, 0, 5, 0, -3, -1], cofactor := [1], base := 6, partial_sum := 0, terms := [[[0, 0, 0, 0], [1, -2, -1, 2, 1], [1, -1, -1], 0, 0, [4, 1, 2, 3, 4]], [[0, 0, 0, 0], [1, -2, -1, 2, 1], [1, -1, -1], 1, 0, [4, 1, 2, 3, 4]], [[0, 0, 0, 0, 0, 0], [1, -3, 0, 5, 0, -3, -1], [1], 0, 0, [6, 1, 3, 5, 6]]]}
+
 end A055243
 
 /-! ## A055243.P5787391564527173489
@@ -9006,6 +9010,10 @@ namespace A055243
 def P4042648456093199845.Spec : Prop :=
   ∀ n, P4042648456093199845.a n = A055243 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P4042648456093199845.correct : P4042648456093199845.Spec := by
+  sequence_tactic Tactics.common_recurrence [A055243] [A055243.P4042648456093199845.a, A055243.P2115284383988251034.a] [A001629, A001629.P5625967319348901745.a, A054455, A054455.P11057358339827526175.a] {expansion := "canonical", numerator := [1, -1], denominator := [1, -3, 0, 5, 0, -3, -1], common := [1, -3, 0, 5, 0, -3, -1], part := [1, -3, 0, 5, 0, -3, -1], cofactor := [1], base := 6, partial_sum := 0, terms := [[[0, 0, 0, 0], [1, -2, -1, 2, 1], [1, -1, -1], 0, 0, [4, 1, 2, 3, 4]], [[0, 0, 0, 0], [1, -2, -1, 2, 1], [1, -1, -1], 1, 0, [4, 1, 2, 3, 4]], [[0, 0, 0, 0, 0, 0], [1, -3, 0, 5, 0, -3, -1], [1], 0, 0, [6, 1, 3, 5, 6]]]}
+
 end A055243
 
 /-! ## A055243.P15667156720452332852
@@ -9029,6 +9037,10 @@ namespace A055243
 def P15667156720452332852.Spec : Prop :=
   ∀ n, P15667156720452332852.a n = A055243 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15667156720452332852.correct : P15667156720452332852.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A055243] [A055243.P15667156720452332852.a, A055243.P2115284383988251034.a] [A129707, A129707.P9133317447932434858.a, A370304, A370304.P13303169769460697403.a, A000045, A000045.P1633355882836688186.a]
+
 end A055243
 
 /-! ## A055243.P10431172284673387257
@@ -9051,6 +9063,10 @@ namespace A055243
 /-- `A001628(n)-(A129707(n)+A001629(n+1))` -/
 def P10431172284673387257.Spec : Prop :=
   ∀ n, P10431172284673387257.a n = A055243 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10431172284673387257.correct : P10431172284673387257.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A055243] [A055243.P10431172284673387257.a, A055243.P2115284383988251034.a] [A001628, A001628.P17722873821089182928.a, A001629, A001629.P5625967319348901745.a, A129707, A129707.P9133317447932434858.a, A000045, A000045.P1633355882836688186.a]
 
 end A055243
 
@@ -9120,6 +9136,10 @@ namespace A055243
 /-- `A001628(n+1)+A001628(n)-A067988(n+1)` -/
 def P12731534566952416807.Spec : Prop :=
   ∀ n, P12731534566952416807.a n = A055243 n
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P12731534566952416807.correct : P12731534566952416807.Spec := by
+  sequence_tactic Tactics.common_recurrence [A055243] [A055243.P12731534566952416807.a, A055243.P2115284383988251034.a] [A001628, A001628.P17722873821089182928.a, A067988, A067988.P6150745379177058550.a] {expansion := "canonical", numerator := [1, -1], denominator := [1, -3, 0, 5, 0, -3, -1], common := [1, -3, 0, 5, 0, -3, -1], part := [1, -3, 0, 5, 0, -3, -1], cofactor := [1], base := 6, partial_sum := 0, terms := [[[0, 0, 0, 0, 0, 0], [1, -3, 0, 5, 0, -3, -1], [1], 0, 0, [6, 1, 3, 5, 6]], [[0, 0, 0, 0, 0, 0], [1, -3, 0, 5, 0, -3, -1], [1], 1, 0, [6, 1, 3, 5, 6]], [[1, 0, 1], [1, -3, 0, 5, 0, -3, -1], [1], 1, 0, []]]}
 
 end A055243
 
@@ -12477,21 +12497,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A055256.P3274990834353318606
-
-/-! ## A055256.P8511145169794365431
-
-`A034888(n)-A055255(n)%A107980(n)`
--/
-
-namespace A055256.P8511145169794365431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034888 n - Int.tmod (A055255 n) (A107980 n)
-
-end
-
-end A055256.P8511145169794365431
 
 /-! ## A055256.P16402283551827156854
 
@@ -17489,32 +17494,6 @@ def P8656111072893345059.Spec : Prop :=
 
 end A055272
 
-/-! ## A055272.P13894257951954017585
-
-`ceil(Δ[7^((n-1)%(n+2))])`
--/
-
-namespace A055272.P13894257951954017585
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (7 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈f1 (n + 1) - f1 n⌉
-
-end
-
-end A055272.P13894257951954017585
-
-namespace A055272
-
-/-- `ceil(Δ[7^((n-1)%(n+2))])` -/
-def P13894257951954017585.Spec : Prop :=
-  ∀ n, P13894257951954017585.a n = A055272 n
-
-end A055272
-
 /-! ## A055272.P11508583475961554369
 
 `a(n-1)/(1-6/7)` with `a(0)=1, a(1)=6`
@@ -18402,32 +18381,6 @@ def P14033936631768200710.Spec : Prop :=
 
 end A055274
 
-/-! ## A055274.P5990247636532467270
-
-`ceil(Δ[8^((n-1)%(n+2))])`
--/
-
-namespace A055274.P5990247636532467270
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (8 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈f1 (n + 1) - f1 n⌉
-
-end
-
-end A055274.P5990247636532467270
-
-namespace A055274
-
-/-- `ceil(Δ[8^((n-1)%(n+2))])` -/
-def P5990247636532467270.Spec : Prop :=
-  ∀ n, P5990247636532467270.a n = A055274 n
-
-end A055274
-
 /-! ## A055274.P2512591111004883238
 
 `(floor(acot(n))+7)*8^(n-1)`
@@ -18959,32 +18912,6 @@ def P7606112119070516079.Spec : Prop :=
 /-- Found by the tactic `offset_window_closers`. -/
 theorem P7606112119070516079.correct : P7606112119070516079.Spec := by
   sequence_tactic Tactics.offset_window_closers [A055275] [A055275.P7606112119070516079.a, A055275.P11138119028232895077.a] []
-
-end A055275
-
-/-! ## A055275.P7135671303956569601
-
-`ceil(Δ[9^((n-1)%(n+2))])`
--/
-
-namespace A055275.P7135671303956569601
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (9 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈f1 (n + 1) - f1 n⌉
-
-end
-
-end A055275.P7135671303956569601
-
-namespace A055275
-
-/-- `ceil(Δ[9^((n-1)%(n+2))])` -/
-def P7135671303956569601.Spec : Prop :=
-  ∀ n, P7135671303956569601.a n = A055275 n
 
 end A055275
 
@@ -20637,21 +20564,6 @@ end A055289.P14921862058718831480
 
 The programs for A055290, there is no canonical definition to state claims against.
 -/
-
-/-! ## A055290.P7422810118657549127
-
-`A244225(A055277(n+1)%A065322(n))`
--/
-
-namespace A055290.P7422810118657549127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244225 (Int.tmod (A055277 (n + 1)) (A065322 n)).toNat
-
-end
-
-end A055290.P7422810118657549127
 
 /-! ## A055290.P9432645155994388580
 

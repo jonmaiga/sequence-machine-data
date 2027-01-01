@@ -9,27 +9,6 @@ import Seq.Opaque.C009
 The programs for A170012, there is no canonical definition to state claims against.
 -/
 
-/-! ## A170012.P1581012667193667158
-
-`Δ[Δ[A170108(n)]%A170365(2*(n+2))]`
--/
-
-namespace A170012.P1581012667193667158
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A170108 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A170365 (2 * (n + 2)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A170012.P1581012667193667158
-
 /-! ## A170012.P17279731077578968951
 
 `floor(3*2^(n-1))-A169585(A031285(n))`

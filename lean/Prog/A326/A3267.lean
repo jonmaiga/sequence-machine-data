@@ -97,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -7416,29 +7417,6 @@ def P12840226101359372740.Spec : Prop :=
 
 end A326746
 
-/-! ## A326746.P12098019372529933426
-
-`A080463(n)%A080463((n+1)%A307129(n+2))`
--/
-
-namespace A326746.P12098019372529933426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080463 n) (A080463 (Int.tmod (n + 1 : ℤ) (A307129 (n + 2))).toNat)
-
-end
-
-end A326746.P12098019372529933426
-
-namespace A326746
-
-/-- `A080463(n)%A080463((n+1)%A307129(n+2))` -/
-def P12098019372529933426.Spec : Prop :=
-  ∀ n, P12098019372529933426.a n = A326746 n
-
-end A326746
-
 /-!
 # A326749: BII-numbers of connected set-systems.
 
@@ -8890,21 +8868,6 @@ end
 
 end A326775.P2379653845782428581
 
-/-! ## A326775.P3106141235459974299
-
-`A001221(A326935(n+1)%A183802(n+1))`
--/
-
-namespace A326775.P3106141235459974299
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Int.tmod (A326935 (n + 1)) (A183802 (n + 1))).toNat
-
-end
-
-end A326775.P3106141235459974299
-
 /-! ## A326775.P4716346479844268688
 
 `gcd(n^6, A001222(A167188(n+1)))`
@@ -9237,6 +9200,10 @@ namespace A326781
 /-- `record[4*(n-and(34, n))]` -/
 def P3873401014817474316.Spec : Prop :=
   ∀ n, P3873401014817474316.a n = A326781 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3873401014817474316.correct : P3873401014817474316.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A326781] [A326781.P3873401014817474316.f1, A326781.P3873401014817474316.a, A326781.P12865584155483009950.f1, A326781.P12865584155483009950.a] []
 
 end A326781
 

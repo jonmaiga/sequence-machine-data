@@ -20,7 +20,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -556,27 +555,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075614.P6668928715877776965
-
-/-!
-# A075617: Rearrangement of natural numbers so that starting with a(n) the concatenation of n numbers gives a composite number.
-
-The programs for A075617, there is no canonical definition to state claims against.
--/
-
-/-! ## A075617.P16905843195158538240
-
-`A077172(n+3)-2%A077174(n+6)`
--/
-
-namespace A075617.P16905843195158538240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077172 (n + 3) - Int.tmod 2 (A077174 (n + 6))
-
-end
-
-end A075617.P16905843195158538240
 
 /-!
 # A075618: Rearrangement of natural numbers so that starting with a(n) the concatenation of n numbers is divisible by n. Choose the smallest number that has not already appeared if there is a choice.
@@ -3955,21 +3933,6 @@ end
 
 end A075661.P1247459445040726524
 
-/-! ## A075661.P5026398816002312882
-
-`A328624(floor(A329345(n+1)%A007511(n+1)/4))`
--/
-
-namespace A075661.P5026398816002312882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328624 ⌊(Int.tmod (A329345 (n + 1)) (A007511 (n + 1)) : ℚ) / 4⌋.toNat
-
-end
-
-end A075661.P5026398816002312882
-
 /-! ## A075661.P13202856870370116748
 
 `A093921(A050521(n+1))`
@@ -7335,21 +7298,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075696.P362059339569252357
-
-/-! ## A075696.P11349457136744954308
-
-`A056239(A075698(n+1)%A075698(2*(n+1)))`
--/
-
-namespace A075696.P11349457136744954308
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A075698 (n + 1)) (A075698 (2 * (n + 1)))).toNat
-
-end
-
-end A075696.P11349457136744954308
 
 /-! ## A075696.P3366817991542146000
 

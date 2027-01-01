@@ -102,7 +102,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -11879,32 +11878,6 @@ def P16619200744877074521.Spec : Prop :=
 
 end A246374
 
-/-! ## A246374.P6487064104549381239
-
-`record[A020639(A246371(n+1)%A137188(n+1))]`
--/
-
-namespace A246374.P6487064104549381239
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (Int.tmod (A246371 (n + 1)) (A137188 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A246374.P6487064104549381239
-
-namespace A246374
-
-/-- `record[A020639(A246371(n+1)%A137188(n+1))]` -/
-def P6487064104549381239.Spec : Prop :=
-  ∀ n, P6487064104549381239.a n = A246374 (n + 1)
-
-end A246374
-
 /-! ## A246374.P13047490104138648781
 
 `filter[A246371(n+1), A080339(#)]`
@@ -12008,21 +11981,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A246376.P18219150263672659303
-
-/-! ## A246376.P17338835798159306635
-
-`A269866(A249817(n+1)%A134385(n+1))`
--/
-
-namespace A246376.P17338835798159306635
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269866 (Int.tmod (A249817 (n + 1)) (A134385 (n + 1))).toNat
-
-end
-
-end A246376.P17338835798159306635
 
 /-! ## A246376.P9547313708624414800
 

@@ -87,6 +87,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -220,6 +221,10 @@ namespace A380001
 def P10685454734384009140.Spec : Prop :=
   ∀ n, (P10685454734384009140.a n : ℤ) = A380001 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10685454734384009140.correct : P10685454734384009140.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A380001] [A380001.P10685454734384009140.a, A380001.P16133234715623773460.a] []
+
 end A380001
 
 /-! ## A380001.P16316885625689705956
@@ -242,6 +247,10 @@ namespace A380001
 /-- `xor(5, 8*a(n-1))` -/
 def P16316885625689705956.Spec : Prop :=
   ∀ n, (P16316885625689705956.a n : ℤ) = A380001 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16316885625689705956.correct : P16316885625689705956.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A380001] [A380001.P16316885625689705956.a, A380001.P16133234715623773460.a] []
 
 end A380001
 
@@ -3596,29 +3605,6 @@ def P16856934902874221356.Spec : Prop :=
 
 end A380085
 
-/-! ## A380085.P10252643213465768972
-
-`A389455(n+1)%A004733(n)`
--/
-
-namespace A380085.P10252643213465768972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389455 (n + 1)) (A004733 n)
-
-end
-
-end A380085.P10252643213465768972
-
-namespace A380085
-
-/-- `A389455(n+1)%A004733(n)` -/
-def P10252643213465768972.Spec : Prop :=
-  ∀ n, P10252643213465768972.a n = A380085 (n + 1)
-
-end A380085
-
 /-! ## A380085.P4749798517753029388
 
 `and(A003261(n+1), A389455(n+1))`
@@ -3964,29 +3950,6 @@ def P13341716192041865087.Spec : Prop :=
 
 end A380085
 
-/-! ## A380085.P2799276470875011431
-
-`A389455(n+1)%A001550(n)`
--/
-
-namespace A380085.P2799276470875011431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389455 (n + 1)) (A001550 n)
-
-end
-
-end A380085.P2799276470875011431
-
-namespace A380085
-
-/-- `A389455(n+1)%A001550(n)` -/
-def P2799276470875011431.Spec : Prop :=
-  ∀ n, P2799276470875011431.a n = A380085 (n + 1)
-
-end A380085
-
 /-! ## A380085.P4622573812292270543
 
 `and(A018886(n+1), A389455(n+1))`
@@ -4320,29 +4283,6 @@ def P3070315043774644902.Spec : Prop :=
 
 end A380087
 
-/-! ## A380087.P9017919694910303831
-
-`A389450(n+1)%A004733(n)`
--/
-
-namespace A380087.P9017919694910303831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389450 (n + 1)) (A004733 n)
-
-end
-
-end A380087.P9017919694910303831
-
-namespace A380087
-
-/-- `A389450(n+1)%A004733(n)` -/
-def P9017919694910303831.Spec : Prop :=
-  ∀ n, P9017919694910303831.a n = A380087 (n + 1)
-
-end A380087
-
 /-! ## A380087.P15376818716583948386
 
 `and(A003261(n+1), A389450(n+1))`
@@ -4596,29 +4536,6 @@ def P2770390864110654614.Spec : Prop :=
 
 end A380087
 
-/-! ## A380087.P8910270980868284894
-
-`A389450(n+1)%A001550(n)`
--/
-
-namespace A380087.P8910270980868284894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389450 (n + 1)) (A001550 n)
-
-end
-
-end A380087.P8910270980868284894
-
-namespace A380087
-
-/-- `A389450(n+1)%A001550(n)` -/
-def P8910270980868284894.Spec : Prop :=
-  ∀ n, P8910270980868284894.a n = A380087 (n + 1)
-
-end A380087
-
 /-! ## A380087.P567090942672027666
 
 `and(A018886(n+1), A389450(n+1))`
@@ -4662,29 +4579,6 @@ namespace A380087
 /-- `and(A060160(n+1), A389450(n+1))` -/
 def P10192014467598131093.Spec : Prop :=
   ∀ n, P10192014467598131093.a n = A380087 (n + 1)
-
-end A380087
-
-/-! ## A380087.P13877371860007544393
-
-`A389450(n+1)%A000980(n)`
--/
-
-namespace A380087.P13877371860007544393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389450 (n + 1)) (A000980 n)
-
-end
-
-end A380087.P13877371860007544393
-
-namespace A380087
-
-/-- `A389450(n+1)%A000980(n)` -/
-def P13877371860007544393.Spec : Prop :=
-  ∀ n, P13877371860007544393.a n = A380087 (n + 1)
 
 end A380087
 

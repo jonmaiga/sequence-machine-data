@@ -1021,21 +1021,6 @@ end
 
 end A324713.P18021951616297240721
 
-/-! ## A324713.P16229037650102309954
-
-`xor(A324815(n+1)%A000225(n+1), A324819(n+1))`
--/
-
-namespace A324713.P16229037650102309954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A324815 (n + 1)) (A000225 (n + 1))) (A324819 (n + 1))
-
-end
-
-end A324713.P16229037650102309954
-
 /-! ## A324713.P1749201152834101241
 
 `xor(A156552(A003961(n+1)), A323243(n+1))`
@@ -6281,32 +6266,6 @@ def P12079829617334677834.Spec : Prop :=
 
 end A324758
 
-/-! ## A324758.P12782271848959315439
-
-`record[A324932(A005378(n))%or(7, n)]`
--/
-
-namespace A324758.P12782271848959315439
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A324932 (A005378 n).toNat) (Nat.lor 7 n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A324758.P12782271848959315439
-
-namespace A324758
-
-/-- `record[A324932(A005378(n))%or(7, n)]` -/
-def P12782271848959315439.Spec : Prop :=
-  ∀ n, P12782271848959315439.a n = A324758 (n + 1)
-
-end A324758
-
 /-! ## A324758.P12625976991255953696
 
 `record[A324932(A005378(n))-A063524(n)]`
@@ -7974,33 +7933,6 @@ namespace A324772
 /-- `C(2, Δ[(round(n/sqrt(2))+1)²])` -/
 def P3785630123951685529.Spec : Prop :=
   ∀ n, (P3785630123951685529.a n : ℤ) = A324772 n
-
-end A324772
-
-/-! ## A324772.P297414042563877964
-
-`char[floor((n+1/2)*(2+sqrt(2)))%(3+4*n)]`
--/
-
-namespace A324772.P297414042563877964
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n : ℚ) + (1 : ℚ) / 2 : ℝ) * (2 + Real.sqrt (2 : ℝ))⌋ (3 + 4 * n : ℤ)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A324772.P297414042563877964
-
-namespace A324772
-
-/-- `char[floor((n+1/2)*(2+sqrt(2)))%(3+4*n)]` -/
-def P297414042563877964.Spec : Prop :=
-  ∀ n, (P297414042563877964.a n : ℤ) = A324772 n
 
 end A324772
 
@@ -9737,24 +9669,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A324786.P9247848158178684744
-
-/-! ## A324786.P8625153504682328868
-
-`Δ[A324784(ϕ²-(ϕ-n))%A000145(n)]`
--/
-
-namespace A324786.P8625153504682328868
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A324784 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (A000145 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A324786.P8625153504682328868
 
 /-! ## A324786.P2655683932284596820
 

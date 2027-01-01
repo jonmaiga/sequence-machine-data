@@ -111,7 +111,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_norm_num
@@ -2562,39 +2561,6 @@ def P11807474696085017837.Spec : Prop :=
 theorem P11807474696085017837.correct : P11807474696085017837.Spec := by
   intro n
   simp only [A351319, Nat.add_sub_cancel]
-
-end A351319
-
-/-! ## A351319.P15490598660183747454
-
-`floor((n+1)/∑[char[∑[2*n]]]²)%7`
--/
-
-namespace A351319.P15490598660183747454
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 1 : ℚ) / (((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2 : ℕ) : ℚ)⌋ 7
-
-end
-
-end A351319.P15490598660183747454
-
-namespace A351319
-
-/-- `floor((n+1)/∑[char[∑[2*n]]]²)%7` -/
-def P15490598660183747454.Spec : Prop :=
-  ∀ n, P15490598660183747454.a n = A351319 (n + 1)
 
 end A351319
 
@@ -9279,21 +9245,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A351396.P4901319864286242856
-
-/-! ## A351396.P6510703801097911361
-
-`A350598(n+1)%A034820(n)`
--/
-
-namespace A351396.P6510703801097911361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A350598 (n + 1)) (A034820 n)
-
-end
-
-end A351396.P6510703801097911361
 
 /-! ## A351396.P145994579322615999
 

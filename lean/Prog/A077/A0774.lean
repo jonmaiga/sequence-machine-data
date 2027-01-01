@@ -14378,21 +14378,6 @@ end A077466.P3032081710446604855
 The programs for A077467, there is no canonical definition to state claims against.
 -/
 
-/-! ## A077467.P2696898054099469657
-
-`A008619(A109234(n+1)%A121269(2*n+3))`
--/
-
-namespace A077467.P2696898054099469657
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A109234 (n + 1)) (A121269 (2 * n + 3))).toNat
-
-end
-
-end A077467.P2696898054099469657
-
 /-! ## A077467.P6536046929041097712
 
 `A134914(A274008(n))`
@@ -15954,29 +15939,6 @@ def P12896354898162694448.Spec : Prop :=
 
 end A077481
 
-/-! ## A077481.P14280036288903160112
-
-`A088529(A067340(n+1)%(3*(n+1)))`
--/
-
-namespace A077481.P14280036288903160112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A088529 (Int.tmod (A067340 (n + 1)) (3 * (n + 1) : ℤ)).toNat
-
-end
-
-end A077481.P14280036288903160112
-
-namespace A077481
-
-/-- `A088529(A067340(n+1)%(3*(n+1)))` -/
-def P14280036288903160112.Spec : Prop :=
-  ∀ n, P14280036288903160112.a n = A077481 (n + 1)
-
-end A077481
-
 /-!
 # A077483: Numerator of the probability P(n) of the occurrence of a 2D self-trapping walk of length n.
 
@@ -16374,21 +16336,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A077489.P6387169503880653872
-
-/-! ## A077489.P14736867481650521754
-
-`A008586(A077490(n+1)%A125646(n+1))`
--/
-
-namespace A077489.P14736867481650521754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008586 (Int.tmod (A077490 (n + 1)) (A125646 (n + 1))).toNat
-
-end
-
-end A077489.P14736867481650521754
 
 /-!
 # A077490: a(n) = smallest k such that 4k has a digit sum = n.

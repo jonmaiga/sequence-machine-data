@@ -108,6 +108,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
@@ -721,36 +722,6 @@ end
 
 end A335316.P806757404095110244
 
-/-! ## A335316.P457744993341610998
-
-`A001599(A102363(n)%A057624(3*(n+1)))`
--/
-
-namespace A335316.P457744993341610998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001599 (Int.tmod (A102363 n) (A057624 (3 * (n + 1)))).toNat
-
-end
-
-end A335316.P457744993341610998
-
-/-! ## A335316.P10636765069823920876
-
-`A001599(A102363(n)%A348922(n+1))`
--/
-
-namespace A335316.P10636765069823920876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001599 (Int.tmod (A102363 n) (A348922 (n + 1))).toNat
-
-end
-
-end A335316.P10636765069823920876
-
 /-! ## A335316.P2202381101831989839
 
 `filter[A001599(n+1), A333922(#)]`
@@ -849,24 +820,6 @@ end A335317.P2633371903725658032
 
 The programs for A335318, there is no canonical definition to state claims against.
 -/
-
-/-! ## A335318.P14502921459914697295
-
-`A335317(∑[A001222(2*n+5)%A107083(2*n+3)])`
--/
-
-namespace A335318.P14502921459914697295
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001222 (2 * n + 5)) (A107083 (2 * n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335317 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A335318.P14502921459914697295
 
 /-! ## A335318.P3327241583356480953
 
@@ -1997,52 +1950,6 @@ def P7677359025208827791.Spec : Prop :=
 
 end A335324
 
-/-! ## A335324.P1656532699827266085
-
-`A366245(n+1)%A005522(n)`
--/
-
-namespace A335324.P1656532699827266085
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366245 (n + 1)) (A005522 n)
-
-end
-
-end A335324.P1656532699827266085
-
-namespace A335324
-
-/-- `A366245(n+1)%A005522(n)` -/
-def P1656532699827266085.Spec : Prop :=
-  ∀ n, P1656532699827266085.a n = A335324 (n + 1)
-
-end A335324
-
-/-! ## A335324.P2375003887897793121
-
-`A366245(n+1)%A005248(n)`
--/
-
-namespace A335324.P2375003887897793121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A366245 (n + 1)) (A005248 n)
-
-end
-
-end A335324.P2375003887897793121
-
-namespace A335324
-
-/-- `A366245(n+1)%A005248(n)` -/
-def P2375003887897793121.Spec : Prop :=
-  ∀ n, P2375003887897793121.a n = A335324 (n + 1)
-
-end A335324
-
 /-! ## A335324.P9150482360038129056
 
 `and(A159229(n+2), A366245(n+1))`
@@ -2144,24 +2051,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A335325.P11695974693732210173
-
-/-! ## A335325.P3565002818820824477
-
-`p?[A347192(n+1)%A331948(2*n+3)]`
--/
-
-namespace A335325.P3565002818820824477
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347192 (n + 1)) (A331948 (2 * n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A335325.P3565002818820824477
 
 /-!
 # A335327: Numbers k such that iphi(k) divides k, where iphi is an infinitary analog of Euler's phi function (A091732).
@@ -2400,21 +2289,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A335330.P17295213497980107649
-
-/-! ## A335330.P8936014971761363596
-
-`A059590(A131689(n)%A058993(n+2))`
--/
-
-namespace A335330.P8936014971761363596
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059590 (Int.tmod (A131689 n) (A058993 (n + 2))).toNat
-
-end
-
-end A335330.P8936014971761363596
 
 /-! ## A335330.P10518785976514517983
 

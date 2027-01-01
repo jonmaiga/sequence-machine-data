@@ -15951,32 +15951,6 @@ def P12740979723664296013.Spec : Prop :=
 
 end A141948
 
-/-! ## A141948.P17234804200649530125
-
-`p?[a(n-1)+54]%A244918(n+1)` with `a(0)=1`
--/
-
-namespace A141948.P17234804200649530125
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  f1 (n - 1) + 54
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A244918 (n + 1))
-
-end
-
-end A141948.P17234804200649530125
-
-namespace A141948
-
-/-- `p?[a(n-1)+54]%A244918(n+1)` -/
-def P17234804200649530125.Spec : Prop :=
-  ∀ n, P17234804200649530125.a n = A141948 (n + 1)
-
-end A141948
-
 /-! ## A141948.P3153088598863613242
 
 `∩[A002476(n+1), A056081(n+1)]`

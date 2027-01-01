@@ -96,7 +96,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -2483,21 +2482,6 @@ end
 
 end A361838.P3609674581230547968
 
-/-! ## A361838.P6275655216909553160
-
-`A056239(A096111(2*n+1)%A244421(n+4))`
--/
-
-namespace A361838.P6275655216909553160
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A096111 (2 * n + 1)) (A244421 (n + 4))).toNat
-
-end
-
-end A361838.P6275655216909553160
-
 /-! ## A361838.P884805441709966608
 
 `A003434(A339821(n+1))`
@@ -3784,21 +3768,6 @@ end A361865.P13534249200901535240
 
 The programs for A361867, there is no canonical definition to state claims against.
 -/
-
-/-! ## A361867.P15359020187629922228
-
-`2*A253785(n+1)%A277274(n+3)`
--/
-
-namespace A361867.P15359020187629922228
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (A253785 (n + 1)) (A277274 (n + 3))
-
-end
-
-end A361867.P15359020187629922228
 
 /-! ## A361867.P10071626358440892502
 

@@ -957,25 +957,25 @@ end A377812.P17951870603367687715
 /-!
 # A377816: Numbers that have a single even exponent in their prime factorization.
 
-The programs for A377816, the canonical program `A377816.P4596076651778180258` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377816 has offset 1).
+The programs for A377816, the canonical program `A377816.P9470914197720424204` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377816 has offset 1).
 
 The definition of A377816 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A377816.P4596076651778180258
+/-! ## A377816.P9470914197720424204
 
-`eq[2, A000005(A336643(n+1))%4]+1`
+`eq[2, A000005(A336643(n+1))]+1`
 
 The canonical program, it is in `Seq.B004.C004`.
 -/
 
 namespace A377816
 
-/-- `eq[2, A000005(A336643(n+1))%4]+1` -/
-def P4596076651778180258.Spec : Prop :=
-  ∀ n, (P4596076651778180258.a n : ℤ) = A377816 (n + 1)
+/-- `eq[2, A000005(A336643(n+1))]+1` -/
+def P9470914197720424204.Spec : Prop :=
+  ∀ n, (P9470914197720424204.a n : ℤ) = A377816 (n + 1)
 
-theorem P4596076651778180258.correct : P4596076651778180258.Spec := by
+theorem P9470914197720424204.correct : P9470914197720424204.Spec := by
   intro n
   simp only [A377816, Nat.add_sub_cancel]
 
@@ -1265,75 +1265,6 @@ def P17196061021374562566.Spec : Prop :=
 
 end A377816
 
-/-! ## A377816.P15868225702332511791
-
-`A162645(n+1)%A006960(n)`
--/
-
-namespace A377816.P15868225702332511791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162645 (n + 1)) (A006960 n)
-
-end
-
-end A377816.P15868225702332511791
-
-namespace A377816
-
-/-- `A162645(n+1)%A006960(n)` -/
-def P15868225702332511791.Spec : Prop :=
-  ∀ n, P15868225702332511791.a n = A377816 (n + 1)
-
-end A377816
-
-/-! ## A377816.P3356902296836583918
-
-`A162645(n+1)%A005030(n)`
--/
-
-namespace A377816.P3356902296836583918
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162645 (n + 1)) (A005030 n)
-
-end
-
-end A377816.P3356902296836583918
-
-namespace A377816
-
-/-- `A162645(n+1)%A005030(n)` -/
-def P3356902296836583918.Spec : Prop :=
-  ∀ n, P3356902296836583918.a n = A377816 (n + 1)
-
-end A377816
-
-/-! ## A377816.P4225474826624451595
-
-`A162645(n+1)%A003539(n)`
--/
-
-namespace A377816.P4225474826624451595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162645 (n + 1)) (A003539 n)
-
-end
-
-end A377816.P4225474826624451595
-
-namespace A377816
-
-/-- `A162645(n+1)%A003539(n)` -/
-def P4225474826624451595.Spec : Prop :=
-  ∀ n, P4225474826624451595.a n = A377816 (n + 1)
-
-end A377816
-
 /-! ## A377816.P703025606169335342
 
 `and(A162645(n+1), A389172(n+1))`
@@ -1354,29 +1285,6 @@ namespace A377816
 /-- `and(A162645(n+1), A389172(n+1))` -/
 def P703025606169335342.Spec : Prop :=
   ∀ n, P703025606169335342.a n = A377816 (n + 1)
-
-end A377816
-
-/-! ## A377816.P1953502745525435993
-
-`A162645(n+1)%A002023(n)`
--/
-
-namespace A377816.P1953502745525435993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162645 (n + 1)) (A002023 n)
-
-end
-
-end A377816.P1953502745525435993
-
-namespace A377816
-
-/-- `A162645(n+1)%A002023(n)` -/
-def P1953502745525435993.Spec : Prop :=
-  ∀ n, P1953502745525435993.a n = A377816 (n + 1)
 
 end A377816
 
@@ -3224,21 +3132,6 @@ end
 
 end A377836.P14860428368638836761
 
-/-! ## A377836.P12881265106963695486
-
-`A166166(A377834(n+1)%A010348(2*(n+2)))`
--/
-
-namespace A377836.P12881265106963695486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166166 (Int.tmod (A377834 (n + 1)) (A010348 (2 * (n + 2)))).toNat
-
-end
-
-end A377836.P12881265106963695486
-
 /-!
 # A377837: Inverse of bijection A377836.
 
@@ -3705,21 +3598,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377845.P3230915740478895893
-
-/-! ## A377845.P9847346793985147692
-
-`A391504(n+1)%A384701(n+4)²`
--/
-
-namespace A377845.P9847346793985147692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391504 (n + 1)) (A384701 (n + 4) ^ 2)
-
-end
-
-end A377845.P9847346793985147692
 
 /-! ## A377845.P12574589363285885771
 

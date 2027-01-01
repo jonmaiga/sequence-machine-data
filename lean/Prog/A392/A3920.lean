@@ -103,7 +103,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2449,29 +2448,6 @@ def P6479412810532886064.Spec : Prop :=
 
 end A392012
 
-/-! ## A392012.P17277595026507564615
-
-`A323309(A004709(n+1)%(6*C(n+7, 7)))`
--/
-
-namespace A392012.P17277595026507564615
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323309 (Int.tmod (A004709 (n + 1)) (6 * Nat.choose (n + 7) 7 : ℤ)).toNat
-
-end
-
-end A392012.P17277595026507564615
-
-namespace A392012
-
-/-- `A323309(A004709(n+1)%(6*C(n+7, 7)))` -/
-def P17277595026507564615.Spec : Prop :=
-  ∀ n, P17277595026507564615.a n = A392012 (n + 1)
-
-end A392012
-
 /-!
 # A392013: The number of exponential divisors of the exponentially-2^n numbers.
 
@@ -2733,29 +2709,6 @@ def P669041236190304276.Spec : Prop :=
 
 end A392013
 
-/-! ## A392013.P5195428241367267110
-
-`A046951(A270428(n+1)%A257364(n+1))`
--/
-
-namespace A392013.P5195428241367267110
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046951 (Int.tmod (A270428 (n + 1)) (A257364 (n + 1))).toNat
-
-end
-
-end A392013.P5195428241367267110
-
-namespace A392013
-
-/-- `A046951(A270428(n+1)%A257364(n+1))` -/
-def P5195428241367267110.Spec : Prop :=
-  ∀ n, P5195428241367267110.a n = A392013 (n + 1)
-
-end A392013
-
 /-!
 # A392014: The number of exponential unitary divisors of the exponentially-2^n numbers.
 
@@ -3008,29 +2961,6 @@ def P16799889724194531658.Spec : Prop :=
 
 end A392014
 
-/-! ## A392014.P17182519768542729140
-
-`A059015(A392013(n+1)%A143823(n))`
--/
-
-namespace A392014.P17182519768542729140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059015 (Int.tmod (A392013 (n + 1)) (A143823 n)).toNat
-
-end
-
-end A392014.P17182519768542729140
-
-namespace A392014
-
-/-- `A059015(A392013(n+1)%A143823(n))` -/
-def P17182519768542729140.Spec : Prop :=
-  ∀ n, P17182519768542729140.a n = A392014 (n + 1)
-
-end A392014
-
 /-!
 # A392015: The sum of the exponential divisors of the exponentially-2^n numbers.
 
@@ -3144,29 +3074,6 @@ def P10047191097261441295.Spec : Prop :=
 theorem P10047191097261441295.correct : P10047191097261441295.Spec := by
   intro n
   simp only [A392016, Nat.add_sub_cancel]
-
-end A392016
-
-/-! ## A392016.P16070485986240030457
-
-`A361175(A138302(n+1)%A000984(n+1))`
--/
-
-namespace A392016.P16070485986240030457
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361175 (Int.tmod (A138302 (n + 1)) (A000984 (n + 1))).toNat
-
-end
-
-end A392016.P16070485986240030457
-
-namespace A392016
-
-/-- `A361175(A138302(n+1)%A000984(n+1))` -/
-def P16070485986240030457.Spec : Prop :=
-  ∀ n, P16070485986240030457.a n = A392016 (n + 1)
 
 end A392016
 
@@ -8176,29 +8083,6 @@ def P15363149068825540318.Spec : Prop :=
 
 end A392086
 
-/-! ## A392086.P9452505979812465056
-
-`A193024(A019555(n+1)%A292558(n+1))`
--/
-
-namespace A392086.P9452505979812465056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A193024 (Int.tmod (A019555 (n + 1)) (A292558 (n + 1))).toNat
-
-end
-
-end A392086.P9452505979812465056
-
-namespace A392086
-
-/-- `A193024(A019555(n+1)%A292558(n+1))` -/
-def P9452505979812465056.Spec : Prop :=
-  ∀ n, P9452505979812465056.a n = A392086 (n + 1)
-
-end A392086
-
 /-! ## A392086.P8870110545166351685
 
 `A290107(A069654(n+1))`
@@ -8391,29 +8275,6 @@ namespace A392088
 /-- `A392090(A350390(n+1)^A062379(n+1))` -/
 def P16967023101748912103.Spec : Prop :=
   ∀ n, P16967023101748912103.a n = A392088 (n + 1)
-
-end A392088
-
-/-! ## A392088.P8339824833066222357
-
-`A385197(A053149(n+1)%A086977(n+1))`
--/
-
-namespace A392088.P8339824833066222357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A385197 (Int.tmod (A053149 (n + 1)) (A086977 (n + 1))).toNat
-
-end
-
-end A392088.P8339824833066222357
-
-namespace A392088
-
-/-- `A385197(A053149(n+1)%A086977(n+1))` -/
-def P8339824833066222357.Spec : Prop :=
-  ∀ n, P8339824833066222357.a n = A392088 (n + 1)
 
 end A392088
 
@@ -8743,29 +8604,6 @@ namespace A392090
 /-- `A384049((n+1)*A360541(n+1))` -/
 def P10443878506769232725.Spec : Prop :=
   ∀ n, P10443878506769232725.a n = A392090 (n + 1)
-
-end A392090
-
-/-! ## A392090.P385685675649907273
-
-`A392089(A356193(n+1)%A162479(n+1))`
--/
-
-namespace A392090.P385685675649907273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A392089 (Int.tmod (A356193 (n + 1)) (A162479 (n + 1))).toNat
-
-end
-
-end A392090.P385685675649907273
-
-namespace A392090
-
-/-- `A392089(A356193(n+1)%A162479(n+1))` -/
-def P385685675649907273.Spec : Prop :=
-  ∀ n, P385685675649907273.a n = A392090 (n + 1)
 
 end A392090
 

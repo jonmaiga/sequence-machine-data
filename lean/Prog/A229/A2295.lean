@@ -82,7 +82,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -214,24 +213,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229502.P17107742050643279984
-
-/-! ## A229502.P13718737122044955634
-
-`-(A227618(Δ[A002378(n)])%A157485(n+1))`
--/
-
-namespace A229502.P13718737122044955634
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002378 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A227618 (f1 (n + 1) - f1 n).toNat) (A157485 (n + 1))
-
-end
-
-end A229502.P13718737122044955634
 
 /-!
 # A229503: Number of defective 3-colorings of an n X n 0..2 array connected diagonally and antidiagonally with exactly one mistake, and colors introduced in row-major 0..2 order.

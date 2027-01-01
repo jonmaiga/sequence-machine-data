@@ -5,7 +5,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C013
@@ -648,36 +648,6 @@ end A401106
 
 The programs for A401107, there is no canonical definition to state claims against.
 -/
-
-/-! ## A401107.P13563213687804803554
-
-`A054431(n+1)+A002024(n+1)%A119034(n+5)`
--/
-
-namespace A401107.P13563213687804803554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054431 (n + 1) + Int.tmod (A002024 (n + 1)) (A119034 (n + 5))
-
-end
-
-end A401107.P13563213687804803554
-
-/-! ## A401107.P3288365783641046720
-
-`A054431(n+1)+A002024(n+1)%A119225(n+1)`
--/
-
-namespace A401107.P3288365783641046720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054431 (n + 1) + Int.tmod (A002024 (n + 1)) (A119225 (n + 1))
-
-end
-
-end A401107.P3288365783641046720
 
 /-! ## A401107.P9641524847447280059
 

@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2403,29 +2404,26 @@ def P2891744618567930420.Spec : Prop :=
 
 end A166920
 
-/-! ## A166920.P4070197722564389196
+/-! ## A166920.P1779759456831856760
 
-`∑[a(n-2)+a(n-1)+a(n-2)]` with `a(0)=0, a(1)=2, a(2)=1`
+`a(n-2)+a(n-1)+a(n-2)+1` with `a(0)=0, a(1)=2`
 -/
 
-namespace A166920.P4070197722564389196
+namespace A166920.P1779759456831856760
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2, 1] fun n f1 =>
-  f1 (n - 2) + (f1 (n - 1) + f1 (n - 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n a =>
+  a (n - 2) + a (n - 1) + a (n - 2) + 1
 
 end
 
-end A166920.P4070197722564389196
+end A166920.P1779759456831856760
 
 namespace A166920
 
-/-- `∑[a(n-2)+a(n-1)+a(n-2)]` -/
-def P4070197722564389196.Spec : Prop :=
-  ∀ n, (P4070197722564389196.a n : ℤ) = A166920 n
+/-- `a(n-2)+a(n-1)+a(n-2)+1` -/
+def P1779759456831856760.Spec : Prop :=
+  ∀ n, (P1779759456831856760.a n : ℤ) = A166920 n
 
 end A166920
 
@@ -2449,54 +2447,6 @@ namespace A166920
 /-- `a(n-2)-2*(a(n-3)-a(n-1))` -/
 def P3706572430633006911.Spec : Prop :=
   ∀ n, P3706572430633006911.a n = A166920 n
-
-end A166920
-
-/-! ## A166920.P9244284662030137690
-
-`floor(a(n-1)+a(n-2)+a(n-2)+1)` with `a(0)=0, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A166920.P9244284662030137690
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n a =>
-  a (n - 1) + (a (n - 2) + (a (n - 2) + 1))
-
-end
-
-end A166920.P9244284662030137690
-
-namespace A166920
-
-/-- `floor(a(n-1)+a(n-2)+a(n-2)+1)` -/
-def P9244284662030137690.Spec : Prop :=
-  ∀ n, (P9244284662030137690.a n : ℤ) = A166920 n
-
-end A166920
-
-/-! ## A166920.P8680753673414057670
-
-`a(n-2)+a(n-1)+a(n-2)%a(n-1)+1` with `a(0)=0, a(1)=2`
--/
-
-namespace A166920.P8680753673414057670
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n a =>
-  a (n - 2) + a (n - 1) + a (n - 2) % a (n - 1) + 1
-
-end
-
-end A166920.P8680753673414057670
-
-namespace A166920
-
-/-- `a(n-2)+a(n-1)+a(n-2)%a(n-1)+1` -/
-def P8680753673414057670.Spec : Prop :=
-  ∀ n, (P8680753673414057670.a n : ℤ) = A166920 n
 
 end A166920
 
@@ -7146,6 +7096,10 @@ namespace A166959
 /-- `2*or(1, n)+10*(2*n+1)` -/
 def P8196450686961606467.Spec : Prop :=
   ∀ n, (P8196450686961606467.a n : ℤ) = A166959 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P8196450686961606467.correct : P8196450686961606467.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A166959] [A166959.P8196450686961606467.a, A166959.P12923728238228176290.a] []
 
 end A166959
 

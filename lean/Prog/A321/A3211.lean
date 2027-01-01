@@ -65,7 +65,6 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -74,7 +73,6 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
@@ -95,6 +93,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -105,6 +104,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -2227,6 +2228,10 @@ namespace A321123
 def P4872653288132299883.Spec : Prop :=
   ∀ n, P4872653288132299883.a n = A321123 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4872653288132299883.correct : P4872653288132299883.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A321123] [A321123.P4872653288132299883.f1, A321123.P4872653288132299883.a, A321123.P14839465274714158412.a] []
+
 end A321123
 
 /-! ## A321123.P3612601875180449500
@@ -2278,6 +2283,10 @@ namespace A321123
 /-- `2^n+xor(3, Δ[n²]²)/2` -/
 def P17568107118391355180.Spec : Prop :=
   ∀ n, P17568107118391355180.a n = (A321123 n : ℚ)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17568107118391355180.correct : P17568107118391355180.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A321123] [A321123.P17568107118391355180.f1, A321123.P17568107118391355180.a, A321123.P14839465274714158412.a] []
 
 end A321123
 
@@ -5940,52 +5949,6 @@ def P15561767138766465680.Spec : Prop :=
 
 end A321167
 
-/-! ## A321167.P10967400285462453821
-
-`A206369(A072411(n+1)%A000984(n+1))`
--/
-
-namespace A321167.P10967400285462453821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206369 (Int.tmod (A072411 (n + 1)) (A000984 (n + 1))).toNat
-
-end
-
-end A321167.P10967400285462453821
-
-namespace A321167
-
-/-- `A206369(A072411(n+1)%A000984(n+1))` -/
-def P10967400285462453821.Spec : Prop :=
-  ∀ n, P10967400285462453821.a n = A321167 (n + 1)
-
-end A321167
-
-/-! ## A321167.P5308017926928967863
-
-`A295908(A295879(n+1)%A295915(n+1))`
--/
-
-namespace A321167.P5308017926928967863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A295908 (Int.tmod (A295879 (n + 1)) (A295915 (n + 1))).toNat
-
-end
-
-end A321167.P5308017926928967863
-
-namespace A321167
-
-/-- `A295908(A295879(n+1)%A295915(n+1))` -/
-def P5308017926928967863.Spec : Prop :=
-  ∀ n, P5308017926928967863.a n = A321167 (n + 1)
-
-end A321167
-
 /-! ## A321167.P5868824245379584108
 
 `A081603(∏{e}[n+1, 2^#-1]²)+1`
@@ -7454,6 +7417,10 @@ namespace A321180
 def P8942035377317135782.Spec : Prop :=
   ∀ n, P8942035377317135782.a n = A321180 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8942035377317135782.correct : P8942035377317135782.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A321180] [A321180.P8942035377317135782.a, A321180.P9288936456031094822.a] []
+
 end A321180
 
 /-! ## A321180.P16832386149694831107
@@ -8588,32 +8555,6 @@ namespace A321195
 /-- `round((gcd(n, n+1)-n)²/11)` -/
 def P14407309414975399492.Spec : Prop :=
   ∀ n, P14407309414975399492.a n = A321195 (n + 1)
-
-end A321195
-
-/-! ## A321195.P12753165321151997825
-
-`round((1-n)²/11)%∑[n+1]`
--/
-
-namespace A321195.P12753165321151997825
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((1 - (n : ℤ)) ^ 2 : ℚ) / 11)) ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A321195.P12753165321151997825
-
-namespace A321195
-
-/-- `round((1-n)²/11)%∑[n+1]` -/
-def P12753165321151997825.Spec : Prop :=
-  ∀ n, P12753165321151997825.a n = A321195 (n + 1)
 
 end A321195
 

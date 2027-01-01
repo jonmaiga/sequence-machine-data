@@ -72,7 +72,6 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
@@ -102,6 +101,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4034,6 +4034,10 @@ namespace A069473
 def P12795779517551918684.Spec : Prop :=
   ∀ n, P12795779517551918684.a n = A069473 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12795779517551918684.correct : P12795779517551918684.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A069473] [A069473.P12795779517551918684.f2, A069473.P12795779517551918684.f1, A069473.P12795779517551918684.a, A069473.P14246622697866425335.a] []
+
 end A069473
 
 /-! ## A069473.P7971389103707858156
@@ -4062,6 +4066,10 @@ namespace A069473
 /-- `Δ[xor(1, Δ[n^6])]` -/
 def P7971389103707858156.Spec : Prop :=
   ∀ n, P7971389103707858156.a n = A069473 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7971389103707858156.correct : P7971389103707858156.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A069473] [A069473.P7971389103707858156.f2, A069473.P7971389103707858156.f1, A069473.P7971389103707858156.a, A069473.P14246622697866425335.a] []
 
 end A069473
 
@@ -4537,6 +4545,10 @@ namespace A069474
 /-- `Δ[xor(1, Δ[Δ[(n*n²)²]])]` -/
 def P7321247875293632259.Spec : Prop :=
   ∀ n, P7321247875293632259.a n = A069474 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7321247875293632259.correct : P7321247875293632259.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A069474] [A069474.P7321247875293632259.f3, A069474.P7321247875293632259.f2, A069474.P7321247875293632259.f1, A069474.P7321247875293632259.a, A069474.P3030932707550304372.a] []
 
 end A069474
 
@@ -5107,6 +5119,10 @@ namespace A069477
 /-- `or(2, Δ[Δ[Δ[(n+1)^5]]])` -/
 def P13777829919747367397.Spec : Prop :=
   ∀ n, P13777829919747367397.a n = A069477 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P13777829919747367397.correct : P13777829919747367397.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A069477] [A069477.P13777829919747367397.f3, A069477.P13777829919747367397.f2, A069477.P13777829919747367397.f1, A069477.P13777829919747367397.a, A069477.P5873570272558288466.a] []
 
 end A069477
 
@@ -8533,36 +8549,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069495.P8417059092134167259
-
-/-! ## A069495.P6323202196634775914
-
-`A075190(n+1)*A075190((n+1)%A024675(n+1))`
--/
-
-namespace A069495.P6323202196634775914
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075190 (n + 1) * A075190 (Int.tmod (n + 1 : ℤ) (A024675 (n + 1))).toNat
-
-end
-
-end A069495.P6323202196634775914
-
-/-! ## A069495.P3695292776498155026
-
-`A075190(n+1)%A072569(n+1)*A075190(n+1)`
--/
-
-namespace A069495.P3695292776498155026
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A075190 (n + 1)) (A072569 (n + 1)) * A075190 (n + 1)
-
-end
-
-end A069495.P3695292776498155026
 
 /-! ## A069495.P18350331732811172757
 

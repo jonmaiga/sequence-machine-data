@@ -6896,21 +6896,6 @@ end A092648.P8606053740044471237
 The programs for A092649, there is no canonical definition to state claims against.
 -/
 
-/-! ## A092649.P13926974528112390108
-
-`A092650(n+1)+A092648(n+1)%A092651(n+5)`
--/
-
-namespace A092649.P13926974528112390108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092650 (n + 1) + Int.tmod (A092648 (n + 1)) (A092651 (n + 5))
-
-end
-
-end A092649.P13926974528112390108
-
 /-! ## A092649.P7925186283600431605
 
 `A092648(n+1)+A092650(n+1)^A092666(2*n+1)`
@@ -7129,21 +7114,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092655.P10124848759933293510
-
-/-! ## A092655.P11472692033628340214
-
-`A092654(n+1)+A092656(n+1)%A092656(n+4)`
--/
-
-namespace A092655.P11472692033628340214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092654 (n + 1) + Int.tmod (A092656 (n + 1)) (A092656 (n + 4))
-
-end
-
-end A092655.P11472692033628340214
 
 /-! ## A092655.P17612236894440971886
 
@@ -10460,58 +10430,6 @@ namespace A092690
 /-- `A132894(n+1)-2*A132894(n)` -/
 def P1053244596524072227.Spec : Prop :=
   ∀ n, P1053244596524072227.a n = A092690 n
-
-end A092690
-
-/-! ## A092690.P12319976836399710426
-
-`Δ[A132894(n)]-A132894(n)%A001803(n)`
--/
-
-namespace A092690.P12319976836399710426
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132894 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n - Int.tmod (A132894 n) (A001803 n)
-
-end
-
-end A092690.P12319976836399710426
-
-namespace A092690
-
-/-- `Δ[A132894(n)]-A132894(n)%A001803(n)` -/
-def P12319976836399710426.Spec : Prop :=
-  ∀ n, P12319976836399710426.a n = A092690 n
-
-end A092690
-
-/-! ## A092690.P6691033814216422898
-
-`Δ[A132894(n)]%A002011(n)-A132894(n)`
--/
-
-namespace A092690.P6691033814216422898
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132894 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A002011 n) - A132894 n
-
-end
-
-end A092690.P6691033814216422898
-
-namespace A092690
-
-/-- `Δ[A132894(n)]%A002011(n)-A132894(n)` -/
-def P6691033814216422898.Spec : Prop :=
-  ∀ n, P6691033814216422898.a n = A092690 n
 
 end A092690
 

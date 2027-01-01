@@ -93,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1999,21 +2000,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249545.P12088499165776920512
-
-/-! ## A249545.P7808518831175213096
-
-`A007318(A347917(2*n)%A268448(n+1))`
--/
-
-namespace A249545.P7808518831175213096
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 (Int.tmod (A347917 (2 * n)) (A268448 (n + 1))).toNat
-
-end
-
-end A249545.P7808518831175213096
 
 /-!
 # A249547: a(n) = (10*n^2+8*n-1+(-1)^n)/8.
@@ -3965,6 +3951,10 @@ namespace A249572
 def P544457317557815702.Spec : Prop :=
   ∀ n, P544457317557815702.a n = A249572 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P544457317557815702.correct : P544457317557815702.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A249572] [A249572.P544457317557815702.a, A249572.P13286484054172677858.a] []
+
 end A249572
 
 /-! ## A249572.P15130405596305096218
@@ -3987,6 +3977,10 @@ namespace A249572
 /-- `10*xor(1, a(n-2))-2` -/
 def P15130405596305096218.Spec : Prop :=
   ∀ n, P15130405596305096218.a n = A249572 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P15130405596305096218.correct : P15130405596305096218.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A249572] [A249572.P15130405596305096218.a, A249572.P13286484054172677858.a] []
 
 end A249572
 
@@ -5393,21 +5387,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249589.P18395725567869267344
-
-/-! ## A249589.P15009793010150411927
-
-`A019554(A225873(n+1)%A104850(n+1))`
--/
-
-namespace A249589.P15009793010150411927
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019554 (Int.tmod (A225873 (n + 1)) (A104850 (n + 1))).toNat
-
-end
-
-end A249589.P15009793010150411927
 
 /-! ## A249589.P7153570340190240989
 

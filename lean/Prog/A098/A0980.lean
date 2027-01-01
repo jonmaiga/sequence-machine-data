@@ -9368,21 +9368,6 @@ end
 
 end A098063.P14208297601730179969
 
-/-! ## A098063.P11317566915663966171
-
-`A273014(A098050(n)%A273016(n+1))`
--/
-
-namespace A098063.P11317566915663966171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273014 (Int.tmod (A098050 n) (A273016 (n + 1))).toNat
-
-end
-
-end A098063.P11317566915663966171
-
 /-!
 # A098065: Minimal span for an absolute difference triangle of distinct entries whose base consists of a sequence of n positive integers.
 

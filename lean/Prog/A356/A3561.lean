@@ -694,16 +694,16 @@ theorem P879455615759908010.correct : P879455615759908010.Spec := by
 
 end A356103
 
-/-! ## A356103.P9268154457182264825
+/-! ## A356103.P15892645510938429335
 
-`∩[floor(ϕ²*(n+1)%(n+2)), round(A054770(n+1)/2)]`
+`∩[floor(ϕ²*(n+1)), round(A054770(n+1)/2)]`
 -/
 
-namespace A356103.P9268154457182264825
+namespace A356103.P15892645510938429335
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.goldenRatio ^ 2 * (((n + 1) % (n + 2) : ℕ) : ℝ)⌋
+  ⌊Real.goldenRatio ^ 2 * (n + 1 : ℝ)⌋
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.roundAway ((A054770 (n + 1) : ℚ) / 2)
@@ -714,13 +714,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A356103.P9268154457182264825
+end A356103.P15892645510938429335
 
 namespace A356103
 
-/-- `∩[floor(ϕ²*(n+1)%(n+2)), round(A054770(n+1)/2)]` -/
-def P9268154457182264825.Spec : Prop :=
-  ∀ n, (P9268154457182264825.a n : ℤ) = A356103 (n + 1)
+/-- `∩[floor(ϕ²*(n+1)), round(A054770(n+1)/2)]` -/
+def P15892645510938429335.Spec : Prop :=
+  ∀ n, (P15892645510938429335.a n : ℤ) = A356103 (n + 1)
 
 end A356103
 

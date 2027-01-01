@@ -3470,21 +3470,6 @@ end
 
 end A119932.P13395893952048053307
 
-/-! ## A119932.P3800363250897994571
-
-`(A128090(n+1)%A128072(n+1))²/A002024(n+1)`
--/
-
-namespace A119932.P3800363250897994571
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A128090 (n + 1)) (A128072 (n + 1)) ^ 2 : ℚ) / (A002024 (n + 1) : ℚ)
-
-end
-
-end A119932.P3800363250897994571
-
 /-! ## A119932.P7982225689717106472
 
 `lcm(A014963(n!), A128090(n+1))²/A002024(n+1)`
@@ -4672,27 +4657,6 @@ def P15398359289006660055.Spec : Prop :=
   ∀ n, P15398359289006660055.a n = A119944 n
 
 end A119944
-
-/-!
-# A119946: Final digit sum of numerical values of German names of the nonnegative numbers.
-
-The programs for A119946, there is no canonical definition to state claims against.
--/
-
-/-! ## A119946.P5565729741401711578
-
-`dr(A119945(n)%A352229(n+4))`
--/
-
-namespace A119946.P5565729741401711578
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A119945 n) (A352229 (n + 4)))
-
-end
-
-end A119946.P5565729741401711578
 
 /-!
 # A119947: Triangle of numerators in the square of the matrix A[i,j] = 1/i for j <= i, 0 otherwise.
@@ -7353,29 +7317,29 @@ def P18081186545084557265.Spec : Prop :=
 
 end A119972
 
-/-! ## A119972.P755903826207125524
+/-! ## A119972.P13724092437934216389
 
-`Δ[xor(n, floor(n/2))]/((n+1)/2^val(n+1, 2))^(1-2%(n+2))`
+`Δ[xor(n, floor(n/2))]/((n+1)/2^val(n+1, 2))^(1-2)`
 -/
 
-namespace A119972.P755903826207125524
+namespace A119972.P13724092437934216389
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.xor (n : ℤ) ⌊(n : ℚ) / 2⌋
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) - f1 n : ℚ) / ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ)) ^ (1 - ((2 % (n + 2) : ℕ) : ℤ) : ℤ)
+  (f1 (n + 1) - f1 n : ℚ) / ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ)) ^ ((1 : ℤ) - 2 : ℤ)
 
 end
 
-end A119972.P755903826207125524
+end A119972.P13724092437934216389
 
 namespace A119972
 
-/-- `Δ[xor(n, floor(n/2))]/((n+1)/2^val(n+1, 2))^(1-2%(n+2))` -/
-def P755903826207125524.Spec : Prop :=
-  ∀ n, P755903826207125524.a n = (A119972 (n + 1) : ℚ)
+/-- `Δ[xor(n, floor(n/2))]/((n+1)/2^val(n+1, 2))^(1-2)` -/
+def P13724092437934216389.Spec : Prop :=
+  ∀ n, P13724092437934216389.a n = (A119972 (n + 1) : ℚ)
 
 end A119972
 

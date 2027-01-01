@@ -102,7 +102,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3205,21 +3204,6 @@ end
 
 end A177849.P14596486121559806798
 
-/-! ## A177849.P14617468204264828659
-
-`A307739(A138471(n)%A298981(n+1))`
--/
-
-namespace A177849.P14617468204264828659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307739 (Int.tmod (A138471 n) (A298981 (n + 1))).toNat
-
-end
-
-end A177849.P14617468204264828659
-
 /-! ## A177849.P1487762174204780552
 
 `A055641(A103181(2*n)*A167677(n))`
@@ -3234,21 +3218,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177849.P1487762174204780552
-
-/-! ## A177849.P15412733578157962273
-
-`(A045887(2*n+1)%A084192(n))!`
--/
-
-namespace A177849.P15412733578157962273
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (Int.tmod (A045887 (2 * n + 1)) (A084192 n)).toNat
-
-end
-
-end A177849.P15412733578157962273
 
 /-! ## A177849.P11694266530201746530
 
@@ -6115,32 +6084,32 @@ def P9943994428868129129.Spec : Prop :=
 
 end A177880
 
-/-! ## A177880.P5028813418632689482
+/-! ## A177880.P1310466492431323055
 
-`eq[2, (A097558(n+1)%3)%2+2]+1`
+`eq[2, A097558(n+1)%3+2]+1`
 -/
 
-namespace A177880.P5028813418632689482
+namespace A177880.P1310466492431323055
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   2
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A097558 (n + 1)) 3) 2 + 2
+  Int.tmod (A097558 (n + 1)) 3 + 2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
 
 end
 
-end A177880.P5028813418632689482
+end A177880.P1310466492431323055
 
 namespace A177880
 
-/-- `eq[2, (A097558(n+1)%3)%2+2]+1` -/
-def P5028813418632689482.Spec : Prop :=
-  ∀ n, (P5028813418632689482.a n : ℤ) = A177880 (n + 1)
+/-- `eq[2, A097558(n+1)%3+2]+1` -/
+def P1310466492431323055.Spec : Prop :=
+  ∀ n, (P1310466492431323055.a n : ℤ) = A177880 (n + 1)
 
 end A177880
 

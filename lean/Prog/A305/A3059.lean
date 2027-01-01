@@ -99,21 +99,6 @@ import SequenceMachineLib.Triangle
 The programs for A305900, there is no canonical definition to state claims against.
 -/
 
-/-! ## A305900.P5781431738980624154
-
-`A374478(n+1)%A186983(2*n)`
--/
-
-namespace A305900.P5781431738980624154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374478 (n + 1)) (A186983 (2 * n + 13))
-
-end
-
-end A305900.P5781431738980624154
-
 /-! ## A305900.P1556663836087178211
 
 `A344438(A001013(n+1))*A374478(n+1)`
@@ -218,21 +203,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305900.P2336143731991840332
-
-/-! ## A305900.P8291713080580581875
-
-`A374478(n+1)%A087788(A374443(n))`
--/
-
-namespace A305900.P8291713080580581875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374478 (n + 1)) (A087788 (A374443 n).toNat)
-
-end
-
-end A305900.P8291713080580581875
 
 /-! ## A305900.P5507122048733352517
 
@@ -2039,21 +2009,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A305954.P9136015099373241981
-
-/-! ## A305954.P9324896819490933647
-
-`A317215(n+1)%(A384330(n+2)*(n+2))`
--/
-
-namespace A305954.P9324896819490933647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A317215 (n + 1)) (A384330 (n + 2) * (n + 2 : ℤ))
-
-end
-
-end A305954.P9324896819490933647
 
 /-! ## A305954.P1410141428106540601
 

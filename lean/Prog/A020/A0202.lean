@@ -7,7 +7,6 @@ import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C006
-import Seq.B001.C009
 import Seq.B002.C001
 import Seq.B002.C004
 import Seq.B002.C006
@@ -20,7 +19,6 @@ import Seq.Opaque.C002
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -805,21 +803,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A020235.P11400500039850563285
-
-/-! ## A020235.P6989377180178157221
-
-`A005935(A189633(n+1)%A125310(n+1))`
--/
-
-namespace A020235.P6989377180178157221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005935 (Int.tmod (A189633 (n + 1)) (A125310 (n + 1))).toNat
-
-end
-
-end A020235.P6989377180178157221
 
 /-!
 # A020238: Strong pseudoprimes to base 12.

@@ -90,7 +90,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 /-!
@@ -3563,12 +3562,12 @@ end
 
 end A015148.P14433114526005502600
 
-/-! ## A015148.P11523152638662427416
+/-! ## A015148.P139482933551808516
 
-`1-∑[char[A129227(A005179(3+4^n))]]%3`
+`1-∑[char[A129227(A005179(3+4^n))]]`
 -/
 
-namespace A015148.P11523152638662427416
+namespace A015148.P139482933551808516
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -3579,11 +3578,11 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - (((∑ j ∈ Finset.range (n + 1), f1 j) % 3 : ℕ) : ℤ)
+  1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
 
 end
 
-end A015148.P11523152638662427416
+end A015148.P139482933551808516
 
 /-!
 # A015149: Inverse of 1140th cyclotomic polynomial.
@@ -3651,21 +3650,6 @@ end
 
 end A015149.P17616975491855120331
 
-/-! ## A015149.P2515921757359608876
-
-`A015389(n)%A260651(n+2)`
--/
-
-namespace A015149.P2515921757359608876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015389 n) (A260651 (n + 2))
-
-end
-
-end A015149.P2515921757359608876
-
 /-!
 # A015152: Sum of (Gaussian) q-binomial coefficients for q=-2.
 
@@ -3725,51 +3709,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015153.P2736792608606665100
-
-/-! ## A015153.P11986086700293791444
-
-`A015505(n)%A157439(n)`
--/
-
-namespace A015153.P11986086700293791444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015505 n) (A157439 n)
-
-end
-
-end A015153.P11986086700293791444
-
-/-! ## A015153.P7205318275388300413
-
-`A015681(n)%A157439(n)`
--/
-
-namespace A015153.P7205318275388300413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015681 n) (A157439 n)
-
-end
-
-end A015153.P7205318275388300413
-
-/-! ## A015153.P16669511309767123222
-
-`A016033(n)%A157439(n)`
--/
-
-namespace A015153.P16669511309767123222
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016033 n) (A157439 n)
-
-end
-
-end A015153.P16669511309767123222
 
 /-! ## A015153.P8060271359336727130
 

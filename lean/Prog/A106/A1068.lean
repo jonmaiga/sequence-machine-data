@@ -115,6 +115,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2166,25 +2167,25 @@ end A106824.P6354705943183200228
 /-!
 # A106825: Trajectory of 1 under the morphism 1->1222, 2->2111.
 
-The programs for A106825, the canonical program `A106825.P13793316867207324139` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A106825 has offset 0).
+The programs for A106825, the canonical program `A106825.P10098927423892282633` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A106825 has offset 0).
 
 The definition of A106825 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A106825.P13793316867207324139
+/-! ## A106825.P10098927423892282633
 
-`gcd(2, n%2+a(floor(n/4))+and(4, n²)/4)` with `a(0)=1`
+`gcd(2, n+a(floor(n/4))+and(4, n²)/4)` with `a(0)=1`
 
 The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A106825
 
-/-- `gcd(2, n%2+a(floor(n/4))+and(4, n²)/4)` -/
-def P13793316867207324139.Spec : Prop :=
-  ∀ n, (P13793316867207324139.a n : ℤ) = A106825 n
+/-- `gcd(2, n+a(floor(n/4))+and(4, n²)/4)` -/
+def P10098927423892282633.Spec : Prop :=
+  ∀ n, (P10098927423892282633.a n : ℤ) = A106825 n
 
-theorem P13793316867207324139.correct : P13793316867207324139.Spec := by
+theorem P10098927423892282633.correct : P10098927423892282633.Spec := by
   intro n
   simp only [A106825]
 
@@ -3623,6 +3624,10 @@ namespace A106832
 def P17954102023816074090.Spec : Prop :=
   ∀ n, (P17954102023816074090.a n : ℤ) = A106832 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P17954102023816074090.correct : P17954102023816074090.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A106832] [A106832.P17954102023816074090.a, A106832.P9330382667277418725.a] []
+
 end A106832
 
 /-! ## A106832.P17114137770028241958
@@ -4153,6 +4158,10 @@ namespace A106833
 def P6861371351138929646.Spec : Prop :=
   ∀ n, P6861371351138929646.a n = A106833 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6861371351138929646.correct : P6861371351138929646.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A106833] [A106833.P6861371351138929646.a, A106833.P4992866352199161158.a] []
+
 end A106833
 
 /-! ## A106833.P12724711346640413290
@@ -4227,6 +4236,10 @@ namespace A106833
 /-- `xor(1, a(n-2)+5)` -/
 def P14285892160634126570.Spec : Prop :=
   ∀ n, (P14285892160634126570.a n : ℤ) = A106833 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P14285892160634126570.correct : P14285892160634126570.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A106833] [A106833.P14285892160634126570.a, A106833.P4992866352199161158.a] []
 
 end A106833
 
@@ -4333,6 +4346,10 @@ namespace A106833
 def P13260582617405924830.Spec : Prop :=
   ∀ n, P13260582617405924830.a n = A106833 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P13260582617405924830.correct : P13260582617405924830.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A106833] [A106833.P13260582617405924830.a, A106833.P4992866352199161158.a] []
+
 end A106833
 
 /-! ## A106833.P12459974789402108033
@@ -4355,6 +4372,10 @@ namespace A106833
 /-- `(n+1)*(or(1, n+2)-n)` -/
 def P12459974789402108033.Spec : Prop :=
   ∀ n, P12459974789402108033.a n = A106833 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12459974789402108033.correct : P12459974789402108033.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A106833] [A106833.P12459974789402108033.a, A106833.P4992866352199161158.a] []
 
 end A106833
 

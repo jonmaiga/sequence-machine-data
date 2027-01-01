@@ -110,6 +110,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold
@@ -8257,21 +8258,6 @@ end
 
 end A226569.P2173703332812067690
 
-/-! ## A226569.P15417637967579379491
-
-`lcm(A334990(n+1)%A017005(n), A053585(n+1))`
--/
-
-namespace A226569.P15417637967579379491
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A334990 (n + 1)) (A017005 n)) (A053585 (n + 1))
-
-end
-
-end A226569.P15417637967579379491
-
 /-!
 # A226570: a(n) = Sum_{k=1..n} (k+1)! mod n.
 
@@ -8726,6 +8712,10 @@ namespace A226576
 /-- `-xor(-1, a(n-3))` -/
 def P4005280810733734743.Spec : Prop :=
   ∀ n, P4005280810733734743.a n = A226576 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P4005280810733734743.correct : P4005280810733734743.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A226576] [A226576.P4005280810733734743.a, A226576.P11703242237510139500.a] []
 
 end A226576
 

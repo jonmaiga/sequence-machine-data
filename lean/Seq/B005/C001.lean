@@ -28,6 +28,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C051
@@ -19468,34 +19469,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5050 terms. -/
 def A185728.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A185784.P16112622413165029801
-
-`A185874(1+n)+T(n-1,k)` with `a(0)=1`
--/
-
-namespace A185784.P16112622413165029801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A185874 (1 + n) + SequenceMachineLib.triUp a n
-
-end
-
-end A185784.P16112622413165029801
-
-noncomputable section
-
-/-- A185784: Accumulation array of A107985, by antidiagonals.
-
-Offset 1, canonical program `A185784.P16112622413165029801`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. -/
-def A185784 (n : ℕ) : ℤ :=
-  A185784.P16112622413165029801.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. -/
-def A185784.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A185916.P655898616161062102
 
 `A115359((n-1)%(n+1))`
@@ -30061,4 +30034,32 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A246920.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A247283.P16049492277005752924
+
+`A064216(A247284(n+1))`
+-/
+
+namespace A247283.P16049492277005752924
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064216 (A247284 (n + 1)).toNat
+
+end
+
+end A247283.P16049492277005752924
+
+noncomputable section
+
+/-- A247283: Positions of subrecords in A048673.
+
+Offset 1, canonical program `A247283.P16049492277005752924`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A247284, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A247283 (n : ℕ) : ℤ :=
+  A247283.P16049492277005752924.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A247284, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A247283.provenance : SequenceMachineLib.Provenance := .conditional
 

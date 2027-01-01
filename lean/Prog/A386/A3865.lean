@@ -30,7 +30,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -3582,21 +3581,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A386585.P13521517157613226705
-
-/-! ## A386585.P8149340084785801042
-
-`A319453(n)%A001986(n+1)-A386586(n)`
--/
-
-namespace A386585.P8149340084785801042
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319453 n) (A001986 (n + 1)) - A386586 n
-
-end
-
-end A386585.P8149340084785801042
 
 /-!
 # A386586: Triangle read by rows where T(n,k) is the number of integer partitions y of n into k parts such that any multiset whose multiplicities are the parts of y is inseparable.

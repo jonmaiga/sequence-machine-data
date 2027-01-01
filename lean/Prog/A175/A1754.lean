@@ -108,7 +108,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
@@ -818,24 +817,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175409.P4133483823280038087
-
-/-! ## A175409.P7408740877093058142
-
-`Δ[floor(e*(n+1)/2)]%A309033(n+1)`
--/
-
-namespace A175409.P7408740877093058142
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.exp 1 * ((n + 1 : ℚ) / 2 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A309033 (n + 1))
-
-end
-
-end A175409.P7408740877093058142
 
 /-! ## A175409.P16811795460446972646
 
@@ -3342,23 +3323,20 @@ end
 
 end A175439.P4922068433561476517
 
-/-! ## A175439.P3179666401060921070
+/-! ## A175439.P14356833942606027379
 
-`∑{d}[A175438(n+1), A056239(#)]`
+`A056239(A175438(n+1))`
 -/
 
-namespace A175439.P3179666401060921070
+namespace A175439.P14356833942606027379
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175438 (n + 1)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A056239 d
+  A056239 (A175438 (n + 1)).toNat
 
 end
 
-end A175439.P3179666401060921070
+end A175439.P14356833942606027379
 
 /-! ## A175439.P1246846790574397145
 
@@ -3374,21 +3352,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175439.P1246846790574397145
-
-/-! ## A175439.P16873390189857166100
-
-`A056239(A175438(n+1)%A000412(n))`
--/
-
-namespace A175439.P16873390189857166100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A175438 (n + 1)) (A000412 n)).toNat
-
-end
-
-end A175439.P16873390189857166100
 
 /-! ## A175439.P7453191031802789702
 

@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
@@ -107,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5272,21 +5272,6 @@ end
 
 end A344446.P14480566429989125990
 
-/-! ## A344446.P17301309769356548626
-
-`A282290(A029177(n)%A282277(n+1))`
--/
-
-namespace A344446.P17301309769356548626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282290 (Int.tmod (A029177 n) (A282277 (n + 1))).toNat
-
-end
-
-end A344446.P17301309769356548626
-
 /-!
 # A344447: Number T(n,k) of partitions of n into k semiprimes; triangle T(n,k), n>=0, read by rows.
 
@@ -9107,6 +9092,10 @@ namespace A344495
 /-- `(a(n-1)+n^and(1, n))*n` -/
 def P534570865361705646.Spec : Prop :=
   ∀ n, (P534570865361705646.a n : ℤ) = A344495 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P534570865361705646.correct : P534570865361705646.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A344495] [A344495.P534570865361705646.a, A344495.P15833680273979983908.a] []
 
 end A344495
 

@@ -26,7 +26,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
@@ -1122,21 +1121,6 @@ end
 
 end A362829.P11431654107171810186
 
-/-! ## A362829.P13445689600058259713
-
-`A375497(A030477(2*(n+1))%A224774(n+1))`
--/
-
-namespace A362829.P13445689600058259713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A375497 (Int.tmod (A030477 (2 * (n + 1))) (A224774 (n + 1))).toNat
-
-end
-
-end A362829.P13445689600058259713
-
 /-!
 # A362830: Number of bases b with 2 <= b < n such that n written in base b is a strictly increasing sequence of digits.
 
@@ -2036,29 +2020,6 @@ def P15611746345415752339.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P15611746345415752339.correct : P15611746345415752339.Spec := by
   sequence_tactic Tactics.unfold_references [A362845] [A362845.P15611746345415752339.a, A362845.P17536639591038917226.a] [A279061, A279061.P5329778650763394169.f1, A279061.P5329778650763394169.a, A363854, A363854.P10747963757695572000.a, A375150, A375150.P910805378827683235.a, A082784, A082784.P13357688651719004354.a, A363808, A363808.P3028635677623268450.f1, A363808.P3028635677623268450.a] {features := ["choose"]}
-
-end A362845
-
-/-! ## A362845.P14361752383889770277
-
-`A063014(A122311(n)%A329306(2*(n+2)))`
--/
-
-namespace A362845.P14361752383889770277
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063014 (Int.tmod (A122311 n) (A329306 (2 * (n + 2)))).toNat
-
-end
-
-end A362845.P14361752383889770277
-
-namespace A362845
-
-/-- `A063014(A122311(n)%A329306(2*(n+2)))` -/
-def P14361752383889770277.Spec : Prop :=
-  ∀ n, P14361752383889770277.a n = A362845 (n + 1)
 
 end A362845
 
@@ -4745,21 +4706,6 @@ end A362887.P11797008135364009033
 The programs for A362889, there is no canonical definition to state claims against.
 -/
 
-/-! ## A362889.P17114851036517143856
-
-`A374379(n+1)%A007622(A084139(3*n+1))`
--/
-
-namespace A362889.P17114851036517143856
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374379 (n + 1)) (A007622 (A084139 (3 * n + 1)).toNat)
-
-end
-
-end A362889.P17114851036517143856
-
 /-! ## A362889.P7014395187206349649
 
 `A037291(A160014(n))*A374379(n+1)`
@@ -5140,21 +5086,6 @@ end A362898.P4636572500472931802
 
 The programs for A362899, there is no canonical definition to state claims against.
 -/
-
-/-! ## A362899.P16390854481357476061
-
-`A187069(A152977(n)%A032644(3*n+2))`
--/
-
-namespace A362899.P16390854481357476061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187069 (Int.tmod (A152977 n) (A032644 (3 * n + 2))).toNat
-
-end
-
-end A362899.P16390854481357476061
 
 /-! ## A362899.P3796956217870130110
 

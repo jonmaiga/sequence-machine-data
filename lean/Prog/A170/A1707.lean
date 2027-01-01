@@ -18,7 +18,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C029
@@ -57,7 +56,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C022
@@ -11496,32 +11494,6 @@ def P17230014046293823813.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P17230014046293823813.correct : P17230014046293823813.Spec := by
   sequence_tactic Tactics.unfold_references [A170793] [A170793.P17230014046293823813.a, A170793.P14523399657221093251.a] [] {features := ["choose"]}
-
-end A170793
-
-/-! ## A170793.P18360519394721118597
-
-`n^9*∑[n%(n+1)]`
--/
-
-namespace A170793.P18360519394721118597
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 9 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A170793.P18360519394721118597
-
-namespace A170793
-
-/-- `n^9*∑[n%(n+1)]` -/
-def P18360519394721118597.Spec : Prop :=
-  ∀ n, (P18360519394721118597.a n : ℤ) = A170793 n
 
 end A170793
 

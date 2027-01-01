@@ -96,7 +96,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2353,29 +2352,6 @@ def P15043716846375118988.Spec : Prop :=
 
 end A138714
 
-/-! ## A138714.P355923097062329962
-
-`(A001355(n+2+n)%17+1)%10`
--/
-
-namespace A138714.P355923097062329962
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A001355 (n + 2 + n)) 17 + 1) 10
-
-end
-
-end A138714.P355923097062329962
-
-namespace A138714
-
-/-- `(A001355(n+2+n)%17+1)%10` -/
-def P355923097062329962.Spec : Prop :=
-  ∀ n, P355923097062329962.a n = A138714 (n + 1)
-
-end A138714
-
 /-! ## A138714.P16398934624297973953
 
 `(A091131(n)+A054977(n))%10`
@@ -2897,24 +2873,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A138725.P15394876027355082512
-
-/-! ## A138725.P7681695155582130894
-
-`(∑[(or(1, n)+1)²/2]-1)%A000040(3^n)`
--/
-
-namespace A138725.P7681695155582130894
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((Nat.lor 1 n + 1) ^ 2 : ℚ) / 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j - 1)) (A000040 (3 ^ n))
-
-end
-
-end A138725.P7681695155582130894
 
 /-! ## A138725.P3516456291426698853
 
@@ -5878,32 +5836,6 @@ def P1478227217930756890.Spec : Prop :=
 
 end A138754
 
-/-! ## A138754.P16620978183377669641
-
-`A003963(A138751(n+1)%(∑[n+3]+7))`
--/
-
-namespace A138754.P16620978183377669641
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003963 (Int.tmod (A138751 (n + 1)) ((∑ j ∈ Finset.range (n + 1), f1 j + 7 : ℕ) : ℤ)).toNat
-
-end
-
-end A138754.P16620978183377669641
-
-namespace A138754
-
-/-- `A003963(A138751(n+1)%(∑[n+3]+7))` -/
-def P16620978183377669641.Spec : Prop :=
-  ∀ n, P16620978183377669641.a n = A138754 (n + 1)
-
-end A138754
-
 /-! ## A138754.P16408663161645771168
 
 `A003963(2*A138751(n+1))`
@@ -6287,27 +6219,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138759.P14664708399199160432
-
-/-! ## A138759.P14288535920255705963
-
-`eq[1, A010051(A001203(n))]%A200459(n+1)+1`
--/
-
-namespace A138759.P14288535920255705963
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010051 (A001203 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ) (A200459 (n + 1)) + 1
-
-end
-
-end A138759.P14288535920255705963
 
 /-!
 # A138764: E.g.f. A(x) equals the inverse function of log(x)/(x + x^2).

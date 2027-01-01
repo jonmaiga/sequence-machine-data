@@ -115,6 +115,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -182,21 +183,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172101.P8330010015048936817
-
-/-! ## A172101.P17904694027630119514
-
-`A029922(A097805(n)%A096707(3*n+2))`
--/
-
-namespace A172101.P17904694027630119514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029922 (Int.tmod (A097805 n) (A096707 (3 * n + 2))).toNat
-
-end
-
-end A172101.P17904694027630119514
 
 /-! ## A172101.P17099838367811140864
 
@@ -3938,36 +3924,6 @@ end A172118
 The programs for A172119, there is no canonical definition to state claims against.
 -/
 
-/-! ## A172119.P18218429961994739058
-
-`A063938(A052509(n)%A271269(n+4))`
--/
-
-namespace A172119.P18218429961994739058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063938 (Int.tmod (A052509 n) (A271269 (n + 4))).toNat
-
-end
-
-end A172119.P18218429961994739058
-
-/-! ## A172119.P7332888099066517826
-
-`(A033621(A052509(n))%A038013(n+1))%(n+2)`
--/
-
-namespace A172119.P7332888099066517826
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A033621 (A052509 n).toNat) (A038013 (n + 1))) (n + 2 : ℤ)
-
-end
-
-end A172119.P7332888099066517826
-
 /-! ## A172119.P8557116358459222229
 
 `A033621(A052509(n))%A251546(A037276(n+1))`
@@ -5340,32 +5296,6 @@ def P4398349872952410861.Spec : Prop :=
 
 end A172131
 
-/-! ## A172131.P6266074539839156943
-
-`∑[floor(n*n/9)]%(n^3-(n+1))`
--/
-
-namespace A172131.P6266074539839156943
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) * ((n : ℚ) / 9)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) ((n ^ 3 : ℤ) - (n + 1 : ℤ))
-
-end
-
-end A172131.P6266074539839156943
-
-namespace A172131
-
-/-- `∑[floor(n*n/9)]%(n^3-(n+1))` -/
-def P6266074539839156943.Spec : Prop :=
-  ∀ n, P6266074539839156943.a n = A172131 n
-
-end A172131
-
 /-! ## A172131.P13693499323516322775
 
 `∑[A056838(n)]`
@@ -6067,21 +5997,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172133.P14735457077048005067
-
-/-! ## A172133.P4422834298785599058
-
-`xor(n, -1)+(A231901(n)+1)%A126700(n+n+1)`
--/
-
-namespace A172133.P4422834298785599058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (n : ℤ) (-1) + Int.tmod (A231901 n + 1) (A126700 (n + n + 1))
-
-end
-
-end A172133.P4422834298785599058
 
 /-!
 # A172134: Number of ways to place 3 nonattacking knights on an n X n board.
@@ -10013,6 +9928,10 @@ namespace A172174
 /-- `xor(1, 90*a(n-1))` -/
 def P16330671476016526785.Spec : Prop :=
   ∀ n, (P16330671476016526785.a n : ℤ) = A172174 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16330671476016526785.correct : P16330671476016526785.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A172174] [A172174.P16330671476016526785.a, A172174.P15120699162824637930.a] []
 
 end A172174
 

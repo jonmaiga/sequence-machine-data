@@ -89,6 +89,7 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -5880,29 +5881,6 @@ namespace A213541
 /-- `or(and(n, n^2), char[1])` -/
 def P5276162354533538390.Spec : Prop :=
   ∀ n, (P5276162354533538390.a n : ℤ) = A213541 n
-
-end A213541
-
-/-! ## A213541.P9599114569748754867
-
-`and(n, n^2)%(n+1)`
--/
-
-namespace A213541.P9599114569748754867
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.land n (n ^ 2) % (n + 1)
-
-end
-
-end A213541.P9599114569748754867
-
-namespace A213541
-
-/-- `and(n, n^2)%(n+1)` -/
-def P9599114569748754867.Spec : Prop :=
-  ∀ n, (P9599114569748754867.a n : ℤ) = A213541 n
 
 end A213541
 
@@ -19102,6 +19080,10 @@ namespace A213589
 def P6817254256059769917.Spec : Prop :=
   ∀ n, P6817254256059769917.a n = A213589 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6817254256059769917.correct : P6817254256059769917.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213589] [A213589.P6817254256059769917.a, A213589.P3575669210265953932.a] [A152881, A152881.P17251037129773782981.a, A001629, A001629.P5625967319348901745.a, A067988, A067988.P6150745379177058550.a]
+
 end A213589
 
 /-! ## A213589.P9081928900114912449
@@ -19174,6 +19156,10 @@ namespace A213589
 /-- `A067988(n+1)+A067988(n)-A023610(n+1)` -/
 def P5004531659351128507.Spec : Prop :=
   ∀ n, P5004531659351128507.a n = A213589 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5004531659351128507.correct : P5004531659351128507.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213589] [A213589.P5004531659351128507.a, A213589.P3575669210265953932.a] [A023610, A023610.P5614618559082529944.a, A067988, A067988.P6150745379177058550.a, A001629, A001629.P5625967319348901745.a]
 
 end A213589
 

@@ -10566,36 +10566,6 @@ end
 
 end A193992.P14902284289474561845
 
-/-! ## A193992.P2092773806740943146
-
-`A194232(n+1)%A000079(n+2)+a(A023443(n))` with `a(0)=2`
--/
-
-namespace A193992.P2092773806740943146
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (A194232 (n + 1)) (A000079 (n + 2)) + a (A023443 n).toNat
-
-end
-
-end A193992.P2092773806740943146
-
-/-! ## A193992.P6818104811101962126
-
-`(A194232(n+1)+a(A023443(n)))%A125341(n)` with `a(0)=2`
--/
-
-namespace A193992.P6818104811101962126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (A194232 (n + 1) + a (A023443 n).toNat) (A125341 n)
-
-end
-
-end A193992.P6818104811101962126
-
 /-!
 # A193994: Number of zeros in the period of Fibonacci 5-step sequence A001591 mod n.
 

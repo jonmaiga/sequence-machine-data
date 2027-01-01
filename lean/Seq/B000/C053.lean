@@ -7,6 +7,156 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A392334.P11732313417423934299
+
+`ogf((1+x+6x^3-x^4+x^5)/(1-3x^2+3x^4-x^6))`
+-/
+
+namespace A392334.P11732313417423934299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 0, 6, -1, 1] [1, 0, -3, 0, 3, 0, -1] n
+
+end
+
+end A392334.P11732313417423934299
+
+noncomputable section
+
+/-- A392334: a(2*n) = 2*n+1, a(2*n+1) = (2*n+1)^2.
+
+Offset 0, canonical program `A392334.P11732313417423934299`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A392334 (n : ℕ) : ℤ :=
+  A392334.P11732313417423934299.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A392334.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A392336.P8704834034968667777
+
+`3*a(n-1)+8*a(n-2)+4*a(n-3)` with `a(0)=3, a(1)=25, a(2)=111`
+-/
+
+namespace A392336.P8704834034968667777
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [3, 25, 111] fun n a =>
+  3 * a (n - 1) + 8 * a (n - 2) + 4 * a (n - 3)
+
+end
+
+end A392336.P8704834034968667777
+
+noncomputable section
+
+/-- A392336: Number of maximal matchings in the n-necklace graph.
+
+Offset 1, canonical program `A392336.P8704834034968667777`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A392336 (n : ℕ) : ℤ :=
+  (A392336.P8704834034968667777.a (n - 1) : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A392336.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A392346.P7367142588368345697
+
+`ogf((1+2x-5x^2+4x^3+4x^4-2x^5-2x^6+2x^7)/(1-x-2x^2+2x^3+x^4-x^5))`
+-/
+
+namespace A392346.P7367142588368345697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, -5, 4, 4, -2, -2, 2] [1, -1, -2, 2, 1, -1] n
+
+end
+
+end A392346.P7367142588368345697
+
+noncomputable section
+
+/-- A392346: The smallest k >= 0 that can be represented as a linear combination of 1, 2, ..., n with coefficients +-1 and that cannot be represented using 1, 2, ..., m with 1<=m<n.
+
+Offset 1, canonical program `A392346.P7367142588368345697`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A392346 (n : ℕ) : ℤ :=
+  A392346.P7367142588368345697.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A392346.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A392349.P4367967415769594739
+
+`∑{#}[floor(3*n/8), C(3*n-7*#, #)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A392349.P4367967415769594739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(3 * n : ℚ) / 8⌋
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose ((3 * n : ℤ) - (7 * k : ℤ)).toNat k
+
+end
+
+end A392349.P4367967415769594739
+
+noncomputable section
+
+/-- A392349: a(n) = Sum_{k=0..floor(3*n/8)} binomial(3*n-7*k,k).
+
+Offset 0, canonical program `A392349.P4367967415769594739`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/8), C(3*n-7*#, #)]` (program `A392349.P4367967415769594739`, by `A392349.P4367967415769594739.correct`). Lean does not check the parsing of the name. -/
+def A392349 (n : ℕ) : ℤ :=
+  (A392349.P4367967415769594739.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/8), C(3*n-7*#, #)]` (program `A392349.P4367967415769594739`, by `A392349.P4367967415769594739.correct`). Lean does not check the parsing of the name. -/
+def A392349.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A392350.P3364913799169666414
+
+`∑{#}[floor(3*n/11), C(3*n-10*#, #)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A392350.P3364913799169666414
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(3 * n : ℚ) / 11⌋
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose ((3 * n : ℤ) - (10 * k : ℤ)).toNat k
+
+end
+
+end A392350.P3364913799169666414
+
+noncomputable section
+
+/-- A392350: a(n) = Sum_{k=0..floor(3*n/11)} binomial(3*n-10*k,k).
+
+Offset 0, canonical program `A392350.P3364913799169666414`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/11), C(3*n-10*#, #)]` (program `A392350.P3364913799169666414`, by `A392350.P3364913799169666414.correct`). Lean does not check the parsing of the name. -/
+def A392350 (n : ℕ) : ℤ :=
+  (A392350.P3364913799169666414.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[floor(3*n/11), C(3*n-10*#, #)]` (program `A392350.P3364913799169666414`, by `A392350.P3364913799169666414.correct`). Lean does not check the parsing of the name. -/
+def A392350.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A392351.P12068563116020304135
 
 `∑{#}[floor(3*n/14), C(3*n-13*#, #)]`

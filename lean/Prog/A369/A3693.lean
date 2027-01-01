@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
@@ -2478,21 +2477,6 @@ end A369318.P13837469310937362796
 The programs for A369320, there is no canonical definition to state claims against.
 -/
 
-/-! ## A369320.P18076153670118889056
-
-`A329313(A316476(n+1)%A378082(3*n+5))`
--/
-
-namespace A369320.P18076153670118889056
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329313 (Int.tmod (A316476 (n + 1)) (A378082 (3 * n + 5))).toNat
-
-end
-
-end A369320.P18076153670118889056
-
 /-! ## A369320.P9570115628186290042
 
 `A107573(n+1)-A000035(A318391(n+4))`
@@ -2507,21 +2491,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369320.P9570115628186290042
-
-/-! ## A369320.P11072544783764278691
-
-`A124768(A325394(n+1)%A394816(2*n+5))`
--/
-
-namespace A369320.P11072544783764278691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124768 (Int.tmod (A325394 (n + 1)) (A394816 (2 * n + 5))).toNat
-
-end
-
-end A369320.P11072544783764278691
 
 /-! ## A369320.P9286156238254598838
 

@@ -100,7 +100,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -3277,32 +3277,6 @@ def P2790804193132883554.Spec : Prop :=
 
 end A033438
 
-/-! ## A033438.P152712690076868213
-
-`∑[floor(5*n/6)%(n+1)]`
--/
-
-namespace A033438.P152712690076868213
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(5 * n : ℚ) / 6⌋ (n + 1 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A033438.P152712690076868213
-
-namespace A033438
-
-/-- `∑[floor(5*n/6)%(n+1)]` -/
-def P152712690076868213.Spec : Prop :=
-  ∀ n, P152712690076868213.a n = A033438 n
-
-end A033438
-
 /-! ## A033438.P6411762630563242150
 
 `C(n+1, 2)-∑[ceil(n/6)]`
@@ -4825,35 +4799,6 @@ namespace A033441
 /-- `n²-∑[record[A004086(A004086(n))]]` -/
 def P9394318544518860193.Spec : Prop :=
   ∀ n, P9394318544518860193.a n = A033441 n
-
-end A033441
-
-/-! ## A033441.P8207206760953413829
-
-`∑[n]%A263345(n+1)-∑[ceil(n/9)]`
--/
-
-namespace A033441.P8207206760953413829
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℚ) / 9⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A263345 (n + 1)) - ∑ j ∈ Finset.range (n + 1), f2 j
-
-end
-
-end A033441.P8207206760953413829
-
-namespace A033441
-
-/-- `∑[n]%A263345(n+1)-∑[ceil(n/9)]` -/
-def P8207206760953413829.Spec : Prop :=
-  ∀ n, P8207206760953413829.a n = A033441 n
 
 end A033441
 
@@ -9501,21 +9446,6 @@ end
 
 end A033473.P1144426175540938902
 
-/-! ## A033473.P12248304964152135725
-
-`A238163(n)%A238163(n+2)²`
--/
-
-namespace A033473.P12248304964152135725
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238163 n) (A238163 (n + 2) ^ 2)
-
-end
-
-end A033473.P12248304964152135725
-
 /-! ## A033473.P9230770937631820901
 
 `A238163(n)*A322820(A072828(n+1))`
@@ -10904,26 +10834,30 @@ theorem P17346510221991733169.correct : P17346510221991733169.Spec := by
 
 end A033484
 
-/-! ## A033484.P11173396308989195368
+/-! ## A033484.P3840017295417862396
 
-`3-((1-a(n-1))%a(n-1)-a(n-1))` with `a(0)=1`
+`3-(1-a(n-1)-a(n-1))` with `a(0)=1`
 -/
 
-namespace A033484.P11173396308989195368
+namespace A033484.P3840017295417862396
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  3 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 1))
+  3 - (1 - a (n - 1) - a (n - 1))
 
 end
 
-end A033484.P11173396308989195368
+end A033484.P3840017295417862396
 
 namespace A033484
 
-/-- `3-((1-a(n-1))%a(n-1)-a(n-1))` -/
-def P11173396308989195368.Spec : Prop :=
-  ∀ n, P11173396308989195368.a n = A033484 n
+/-- `3-(1-a(n-1)-a(n-1))` -/
+def P3840017295417862396.Spec : Prop :=
+  ∀ n, P3840017295417862396.a n = A033484 n
+
+/-- Found by the tactic `recursion_induction`. -/
+theorem P3840017295417862396.correct : P3840017295417862396.Spec := by
+  sequence_tactic Tactics.recursion_induction [A033484] [A033484.P3840017295417862396.a, A033484.P10856640375789116383.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A033484
 
@@ -14008,24 +13942,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033495.P16757835909680808571
-
-/-! ## A033495.P11482679098816371632
-
-`A261702(record[A261715(n+1)]%A261414(2*(n+2)))`
--/
-
-namespace A033495.P11482679098816371632
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261715 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261702 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A261414 (2 * (n + 2)))).toNat
-
-end
-
-end A033495.P11482679098816371632
 
 /-!
 # A033496: Numbers m that are the largest number in their Collatz (3x+1) trajectory.

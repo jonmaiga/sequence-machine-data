@@ -122,6 +122,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -7921,29 +7922,6 @@ def P3323387736599927154.Spec : Prop :=
 
 end A075836
 
-/-! ## A075836.P1784080127150552625
-
-`A075873(n+1)+A075873(n+1)%A075841(n+1)`
--/
-
-namespace A075836.P1784080127150552625
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075873 (n + 1) + Int.tmod (A075873 (n + 1)) (A075841 (n + 1))
-
-end
-
-end A075836.P1784080127150552625
-
-namespace A075836
-
-/-- `A075873(n+1)+A075873(n+1)%A075841(n+1)` -/
-def P1784080127150552625.Spec : Prop :=
-  ∀ n, P1784080127150552625.a n = A075836 (n + 1)
-
-end A075836
-
 /-!
 # A075837: Triangle T(n,k) = f(n,k,n-2), n >= 0, 0 <= k <= n, where f is given below.
 
@@ -9587,6 +9565,29 @@ theorem P12306880056325021754.correct : P12306880056325021754.Spec := by
 
 end A075847
 
+/-! ## A075847.P7999327895108142148
+
+`-(A048762(n²)-n²)`
+-/
+
+namespace A075847.P7999327895108142148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  -(A048762 (n ^ 2) - (n ^ 2 : ℤ))
+
+end
+
+end A075847.P7999327895108142148
+
+namespace A075847
+
+/-- `-(A048762(n²)-n²)` -/
+def P7999327895108142148.Spec : Prop :=
+  ∀ n, P7999327895108142148.a n = A075847 n
+
+end A075847
+
 /-! ## A075847.P411070209585574103
 
 `A092282(A400197(n+1))`
@@ -9656,29 +9657,6 @@ def P14086262563228948631.Spec : Prop :=
 
 end A075847
 
-/-! ## A075847.P14926996205802511743
-
-`-((A048762(n²)-n²)*A178334(n))`
--/
-
-namespace A075847.P14926996205802511743
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -((A048762 (n ^ 2) - (n ^ 2 : ℤ)) * A178334 n)
-
-end
-
-end A075847.P14926996205802511743
-
-namespace A075847
-
-/-- `-((A048762(n²)-n²)*A178334(n))` -/
-def P14926996205802511743.Spec : Prop :=
-  ∀ n, P14926996205802511743.a n = A075847 n
-
-end A075847
-
 /-! ## A075847.P12223000360975542930
 
 `lcm(A000007(n)+1, A048762(n²)-n²)`
@@ -9699,29 +9677,6 @@ namespace A075847
 /-- `lcm(A000007(n)+1, A048762(n²)-n²)` -/
 def P12223000360975542930.Spec : Prop :=
   ∀ n, (P12223000360975542930.a n : ℤ) = A075847 n
-
-end A075847
-
-/-! ## A075847.P11237692266273464328
-
-`-((A048762(n²)-n²)%A006094(n+1))`
--/
-
-namespace A075847.P11237692266273464328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A048762 (n ^ 2) - (n ^ 2 : ℤ)) (A006094 (n + 1))
-
-end
-
-end A075847.P11237692266273464328
-
-namespace A075847
-
-/-- `-((A048762(n²)-n²)%A006094(n+1))` -/
-def P11237692266273464328.Spec : Prop :=
-  ∀ n, P11237692266273464328.a n = A075847 n
 
 end A075847
 
@@ -10712,6 +10667,10 @@ namespace A075855
 /-- `-xor(-1, n*ceil(n/2))` -/
 def P14804792356508014572.Spec : Prop :=
   ∀ n, P14804792356508014572.a n = A075855 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14804792356508014572.correct : P14804792356508014572.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A075855] [A075855.P14804792356508014572.a, A075855.P12372021429780826060.a] []
 
 end A075855
 
@@ -13388,7 +13347,7 @@ end A075871
 /-!
 # A075872: a(n) = binomial(prime(n),n)/prime(n) where prime(n) = n-th prime.
 
-The programs for A075872, the canonical program `A075872.P5560417521258274242` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075872 has offset 1).
+The programs for A075872, the canonical program `A075872.P5560417521258274242` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075872 has offset 1).
 
 The definition of A075872 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -13397,7 +13356,7 @@ The definition of A075872 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A060604(n+1)/A000040(n+1)`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A075872
@@ -15358,7 +15317,7 @@ end A075887.P11828873264537869473
 /-!
 # A075888: Difference of successive primes squared divided by 24, (prime(n+1)^2 - prime(n)^2)/24.
 
-The programs for A075888, the canonical program `A075888.P13966252635621325754` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075888 has offset 3).
+The programs for A075888, the canonical program `A075888.P13966252635621325754` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075888 has offset 3).
 
 The definition of A075888 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15367,7 +15326,7 @@ The definition of A075888 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A069482(n+3)/24`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A075888
@@ -17301,7 +17260,7 @@ end A075896.P16271881894560619067
 /-!
 # A075897: 1 if binary weight of n is 1 or 2, otherwise 0.
 
-The programs for A075897, the canonical program `A075897.P8597218280166842261` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075897 has offset 0).
+The programs for A075897, the canonical program `A075897.P8597218280166842261` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075897 has offset 0).
 
 The definition of A075897 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -17578,7 +17537,7 @@ end A075897
 
 `C(C(3, A000120(n)), 3)`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A075897

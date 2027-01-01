@@ -83,11 +83,11 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -4045,27 +4045,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231472.P11507368095334753527
-
-/-!
-# A231473: Number T(n,k) of equivalence classes of ways of placing k 3 X 3 tiles in an n X 5 rectangle under all symmetry operations of the rectangle; irregular triangle T(n,k), n>=3, 0<=k<=floor(n/3), read by rows.
-
-The programs for A231473, there is no canonical definition to state claims against.
--/
-
-/-! ## A231473.P1010323526551081071
-
-`A008642(A052509(2*(n+1))%A003022(2*n+5))`
--/
-
-namespace A231473.P1010323526551081071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008642 (Int.tmod (A052509 (2 * (n + 1))) (A003022 (2 * n + 5))).toNat
-
-end
-
-end A231473.P1010323526551081071
 
 /-!
 # A231474: Primes whose base-3 representation is also the base-5 representation of a prime.

@@ -7,6 +7,148 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A290112.P2119104842207020937
+
+`ogf((1-10x^2+10x^3)/(1-11x+10x^2))`
+-/
+
+namespace A290112.P2119104842207020937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -10, 10] [1, -11, 10] n
+
+end
+
+end A290112.P2119104842207020937
+
+noncomputable section
+
+/-- A290112: Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
+
+Offset 0, canonical program `A290112.P2119104842207020937`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290112 (n : ℕ) : ℤ :=
+  A290112.P2119104842207020937.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290112.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A290113.P12940986176026262881
+
+`3*a(n-1)-2*a(n-2)` with `a(0)=1, a(1)=3, a(2)=5, a(3)=13`
+-/
+
+namespace A290113.P12940986176026262881
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 5, 13] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2)
+
+end
+
+end A290113.P12940986176026262881
+
+noncomputable section
+
+/-- A290113: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
+
+Offset 0, canonical program `A290113.P12940986176026262881`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290113 (n : ℕ) : ℤ :=
+  A290113.P12940986176026262881.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290113.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A290114.P18261043994628863072
+
+`2*a(n-1)+1` with `a(0)=1, a(1)=3, a(2)=5`
+-/
+
+namespace A290114.P18261043994628863072
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 5] fun n a =>
+  2 * a (n - 1) + 1
+
+end
+
+end A290114.P18261043994628863072
+
+noncomputable section
+
+/-- A290114: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 643", based on the 5-celled von Neumann neighborhood.
+
+Offset 0, canonical program `A290114.P18261043994628863072`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290114 (n : ℕ) : ℤ :=
+  (A290114.P18261043994628863072.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290114.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A290124.P7662643301865949452
+
+`a(n-1)+12*a(n-2)` with `a(0)=1, a(1)=2`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A290124.P7662643301865949452
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
+  a (n - 1) + 12 * a (n - 2)
+
+end
+
+end A290124.P7662643301865949452
+
+noncomputable section
+
+/-- A290124: a(n) = a(n-1) + 12*a(n-2) with a(1) = 1 and a(2) = 2.
+
+Offset 1, canonical program `A290124.P7662643301865949452`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+12*a(n-2)` (program `A290124.P7662643301865949452`, by `A290124.P7662643301865949452.correct`). Lean does not check the parsing of the name. -/
+def A290124 (n : ℕ) : ℤ :=
+  (A290124.P7662643301865949452.a (n - 1) : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+12*a(n-2)` (program `A290124.P7662643301865949452`, by `A290124.P7662643301865949452.correct`). Lean does not check the parsing of the name. -/
+def A290124.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A290140.P17750765533903182694
+
+`3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=9, a(4)=13, a(5)=19`
+-/
+
+namespace A290140.P17750765533903182694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5, 9, 13, 19] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + a (n - 4)
+
+end
+
+end A290140.P17750765533903182694
+
+noncomputable section
+
+/-- A290140: The number of maximal subsemigroups of the Jones monoid on the set [1..n].
+
+Offset 1, canonical program `A290140.P17750765533903182694`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290140 (n : ℕ) : ℤ :=
+  A290140.P17750765533903182694.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A290140.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A290158.P368856206487503733
 
 `∑{#}[n, (-n)^(n-#)*#^#*C(n, #)]`
@@ -28604,144 +28746,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+16*a(n-3)-16*a(n-4)` (program `A297556.P5625780856379587844`, by `A297556.P5625780856379587844.correct`). Lean does not check the parsing of the name. -/
 def A297556.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A297577.P12828897829185604383
-
-`ogf((3+8x+19x^2-13x^3-25x^4-8x^5)/(1-x-2x^2-19x^3-4x^4+17x^5+8x^6))`
--/
-
-namespace A297577.P12828897829185604383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 8, 19, -13, -25, -8] [1, -1, -2, -19, -4, 17, 8] n
-
-end
-
-end A297577.P12828897829185604383
-
-noncomputable section
-
-/-- A297577: Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
-
-Offset 1, canonical program `A297577.P12828897829185604383`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 192 terms. -/
-def A297577 (n : ℕ) : ℤ :=
-  A297577.P12828897829185604383.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 192 terms. -/
-def A297577.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A297583.P17213916977199837631
-
-`a(n-1)+4*a(n-3)+2*a(n-4)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=17`
--/
-
-namespace A297583.P17213916977199837631
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 5, 11, 17] fun n a =>
-  a (n - 1) + 4 * a (n - 3) + 2 * a (n - 4)
-
-end
-
-end A297583.P17213916977199837631
-
-noncomputable section
-
-/-- A297583: Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
-
-Offset 1, canonical program `A297583.P17213916977199837631`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 308 terms. -/
-def A297583 (n : ℕ) : ℤ :=
-  (A297583.P17213916977199837631.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 308 terms. -/
-def A297583.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A297584.P5825181811726887904
-
-`ogf((1+8x+26x^2+19x^3-10x^4-23x^5-13x^6-x^7)/(1-x-x^2-8x^3-18x^4-x^5+11x^6+12x^7+x^8))`
--/
-
-namespace A297584.P5825181811726887904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 8, 26, 19, -10, -23, -13, -1] [1, -1, -1, -8, -18, -1, 11, 12, 1] n
-
-end
-
-end A297584.P5825181811726887904
-
-noncomputable section
-
-/-- A297584: Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1's.
-
-Offset 1, canonical program `A297584.P5825181811726887904`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 213 terms. -/
-def A297584 (n : ℕ) : ℤ :=
-  A297584.P5825181811726887904.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 213 terms. -/
-def A297584.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A297590.P3451501224092702226
-
-`ogf((1+2x+4x^2-8x^4-8x^5)/(1-x-2x^2-10x^3-4x^4+8x^5+8x^6))`
--/
-
-namespace A297590.P3451501224092702226
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2, 4, 0, -8, -8] [1, -1, -2, -10, -4, 8, 8] n
-
-end
-
-end A297590.P3451501224092702226
-
-noncomputable section
-
-/-- A297590: Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
-
-Offset 0, canonical program `A297590.P3451501224092702226`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 217 terms. -/
-def A297590 (n : ℕ) : ℤ :=
-  A297590.P3451501224092702226.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 217 terms. -/
-def A297590.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A297591.P2715894768592421558
-
-`ogf((1+3x+3x^2+2x^3-16x^4-4x^6-4x^7-x^8)/(1-x-6x^2-10x^3-3x^4+13x^5-3x^6+3x^7+4x^8+x^9))`
--/
-
-namespace A297591.P2715894768592421558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 3, 2, -16, 0, -4, -4, -1] [1, -1, -6, -10, -3, 13, -3, 3, 4, 1] n
-
-end
-
-end A297591.P2715894768592421558
-
-noncomputable section
-
-/-- A297591: Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
-
-Offset 0, canonical program `A297591.P2715894768592421558`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. -/
-def A297591 (n : ℕ) : ℤ :=
-  A297591.P2715894768592421558.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. -/
-def A297591.provenance : SequenceMachineLib.Provenance := .conjectured
 

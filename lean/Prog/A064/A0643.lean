@@ -90,6 +90,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -8507,21 +8508,6 @@ end
 
 end A064388.P92022805338003381
 
-/-! ## A064388.P8013657138537105410
-
-`A064389(2*n-(n-1))%A017449(n)-A185245(A185215(n))`
--/
-
-namespace A064388.P8013657138537105410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064389 ((2 * n : ℤ) - ((n : ℤ) - 1)).toNat) (A017449 n) - A185245 (A185215 n).toNat
-
-end
-
-end A064388.P8013657138537105410
-
 /-!
 # A064389: Variation (4) on Recamán's sequence (A005132): to get a(n), we first try to subtract n from a(n-1): a(n) = a(n-1) - n if positive and not already in the sequence; if not then we try to add n: a(n) = a(n-1) + n if not already in the sequence; if this fails we try to subtract n+1 from a(n-1), or to add n+1 to a(n-1), or to subtract n+2, or to add n+2, etc., until one of these produces a positive number not already in the sequence - this is a(n).
 
@@ -8545,51 +8531,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A064389.P6500891429113133648
-
-/-! ## A064389.P7485355622085615384
-
-`A064387(n+1)%A007484(n)`
--/
-
-namespace A064389.P7485355622085615384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064387 (n + 1)) (A007484 n)
-
-end
-
-end A064389.P7485355622085615384
-
-/-! ## A064389.P3901345664887031875
-
-`A064387(n+1)%A002317(n)`
--/
-
-namespace A064389.P3901345664887031875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064387 (n + 1)) (A002317 n)
-
-end
-
-end A064389.P3901345664887031875
-
-/-! ## A064389.P16105577564950634995
-
-`A064387(n+1)%A000980(n)`
--/
-
-namespace A064389.P16105577564950634995
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064387 (n + 1)) (A000980 n)
-
-end
-
-end A064389.P16105577564950634995
 
 /-! ## A064389.P13098075504987120444
 
@@ -8800,21 +8741,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A064389.P16139983974704615023
-
-/-! ## A064389.P7448319096084032205
-
-`A064387(n+1)%A000917(n)`
--/
-
-namespace A064389.P7448319096084032205
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064387 (n + 1)) (A000917 n)
-
-end
-
-end A064389.P7448319096084032205
 
 /-! ## A064389.P17896724657432478644
 

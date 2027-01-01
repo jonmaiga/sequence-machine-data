@@ -927,21 +927,6 @@ end
 
 end A342514.P11473053368866555676
 
-/-! ## A342514.P10750471421833089326
-
-`A080197(A062436(n+2)%A252494(3*(n+1)))`
--/
-
-namespace A342514.P10750471421833089326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080197 (Int.tmod (A062436 (n + 2)) (A252494 (3 * (n + 1)))).toNat
-
-end
-
-end A342514.P10750471421833089326
-
 /-!
 # A342515: Number of strict partitions of n with constant (equal) first-quotients.
 
@@ -1406,36 +1391,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A342520.P9167146665640567993
-
-/-! ## A342520.P13005214853876695355
-
-`A330954(A306805(n+1)%A181141(n+1))+A325854(n)`
--/
-
-namespace A342520.P13005214853876695355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330954 (Int.tmod (A306805 (n + 1)) (A181141 (n + 1))).toNat + A325854 n
-
-end
-
-end A342520.P13005214853876695355
-
-/-! ## A342520.P12783431122823069557
-
-`A330954(A306806(n+1)%A181141(n+1))+A325854(n)`
--/
-
-namespace A342520.P12783431122823069557
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330954 (Int.tmod (A306806 (n + 1)) (A181141 (n + 1))).toNat + A325854 n
-
-end
-
-end A342520.P12783431122823069557
 
 /-!
 # A342522: Heinz numbers of integer partitions with constant (equal) first quotients.
@@ -3232,21 +3187,6 @@ end A342547.P9750664359184586676
 The programs for A342550, there is no canonical definition to state claims against.
 -/
 
-/-! ## A342550.P15482615875759398965
-
-`A007674(A176775(n+3)%A122529(n+1))`
--/
-
-namespace A342550.P15482615875759398965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007674 (Int.tmod (A176775 (n + 3)) (A122529 (n + 1))).toNat
-
-end
-
-end A342550.P15482615875759398965
-
 /-! ## A342550.P12901971888367464067
 
 `A336137(n)+A046072(∏{d}[(p?[2*n+1]-3)/2, #])²`
@@ -3267,45 +3207,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A342550.P12901971888367464067
-
-/-!
-# A342551: a(n) is the smallest m such that A008477(m) is the n-th powerful number (A001694).
-
-The programs for A342551, there is no canonical definition to state claims against.
--/
-
-/-! ## A342551.P690741247273665687
-
-`A304481(A001694(n+1))%A056781(3*n+5)`
--/
-
-namespace A342551.P690741247273665687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304481 (A001694 (n + 1)).toNat) (A056781 (3 * n + 5))
-
-end
-
-end A342551.P690741247273665687
-
-/-! ## A342551.P17188365761452594609
-
-`A304481(record[(n+1)*A075802(n+1)]%A267491(n+1))`
--/
-
-namespace A342551.P17188365761452594609
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A075802 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304481 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A267491 (n + 1))).toNat
-
-end
-
-end A342551.P17188365761452594609
 
 /-!
 # A342553: Least integer m > 2*n such that m-2*n and m+2*n are both squares, for n>1.
@@ -3550,36 +3451,6 @@ end
 
 end A342561.P12659055301264884351
 
-/-! ## A342561.P1568023531994192376
-
-`A343631(n)%A158086(n+2)`
--/
-
-namespace A342561.P1568023531994192376
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343631 n) (A158086 (n + 2))
-
-end
-
-end A342561.P1568023531994192376
-
-/-! ## A342561.P16386937260130461339
-
-`A343631(n)%A073261(n)`
--/
-
-namespace A342561.P16386937260130461339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343631 n) (A073261 n)
-
-end
-
-end A342561.P16386937260130461339
-
 /-! ## A342561.P15016298326248536291
 
 `A343630(3*n)`
@@ -3616,36 +3487,6 @@ end
 
 end A342562.P10736860526332879013
 
-/-! ## A342562.P837139360041984508
-
-`A343632(n)%A158086(n+2)`
--/
-
-namespace A342562.P837139360041984508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343632 n) (A158086 (n + 2))
-
-end
-
-end A342562.P837139360041984508
-
-/-! ## A342562.P1439896132349998640
-
-`A343632(n)%A073261(n)`
--/
-
-namespace A342562.P1439896132349998640
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343632 n) (A073261 n)
-
-end
-
-end A342562.P1439896132349998640
-
 /-! ## A342562.P8264345381569970341
 
 `A343630(3*n+1)`
@@ -3660,21 +3501,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A342562.P8264345381569970341
-
-/-! ## A342562.P6511561938691612161
-
-`A343632(n)%A037300(n)`
--/
-
-namespace A342562.P6511561938691612161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343632 n) (A037300 n)
-
-end
-
-end A342562.P6511561938691612161
 
 /-!
 # A342564: Numbers k such that 6*k + 1 is a prime that can be written as p*q + 2, with p and q being consecutive primes.

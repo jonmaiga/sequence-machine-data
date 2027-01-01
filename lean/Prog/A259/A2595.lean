@@ -6922,39 +6922,6 @@ end A259564.P10988457572470571238
 The programs for A259565, there is no canonical definition to state claims against.
 -/
 
-/-! ## A259565.P2869237707695203779
-
-`A267299(2*n+1)%record[A136034(2*n+3)]`
--/
-
-namespace A259565.P2869237707695203779
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136034 (2 * n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267299 (2 * n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A259565.P2869237707695203779
-
-/-! ## A259565.P3975321441897207020
-
-`A267299(2*n+1)%A002623(A024537(n))`
--/
-
-namespace A259565.P3975321441897207020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267299 (2 * n + 1)) (A002623 (A024537 n).toNat)
-
-end
-
-end A259565.P3975321441897207020
-
 /-! ## A259565.P15003869177627451772
 
 `A267299(2*n+1)+A045763(A138960(n+1))`
@@ -8118,24 +8085,6 @@ end A259568
 
 The programs for A259570, there is no canonical definition to state claims against.
 -/
-
-/-! ## A259570.P6139048522609697138
-
-`A133256(A127288(n+1)%p?[A127288(n)])`
--/
-
-namespace A259570.P6139048522609697138
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127288 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133256 (Int.tmod (A127288 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A259570.P6139048522609697138
 
 /-! ## A259570.P1026138070571297291
 

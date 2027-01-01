@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1733,21 +1734,6 @@ end A101917.P17475298369497354052
 
 The programs for A101918, there is no canonical definition to state claims against.
 -/
-
-/-! ## A101918.P17855027386735120067
-
-`A291169(n)%A002764(n)`
--/
-
-namespace A101918.P17855027386735120067
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291169 n) (A002764 n)
-
-end
-
-end A101918.P17855027386735120067
 
 /-! ## A101918.P7287068441822013083
 
@@ -3806,6 +3792,10 @@ namespace A101932
 def P12809839480161853195.Spec : Prop :=
   ∀ n, P12809839480161853195.a n = A101932 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P12809839480161853195.correct : P12809839480161853195.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A101932] [A101932.P12809839480161853195.a, A101932.P4792660964210424134.a] [A006073, A006073.P326677615052813534.f1, A006073.P326677615052813534.f3, A006073.P326677615052813534.f2, A006073.P326677615052813534.a, A006049, A006049.P14504587564879316839.f1, A006049.P14504587564879316839.f2, A006049.P14504587564879316839.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a]
+
 end A101932
 
 /-! ## A101932.P1100023863126619263
@@ -4003,21 +3993,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A101933.P13275905307860225035
-
-/-! ## A101933.P13797952974829543669
-
-`A187752(n+1)%A187750(n+1)+1-A054908(A054908(n))`
--/
-
-namespace A101933.P13797952974829543669
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187752 (n + 1)) (A187750 (n + 1)) + 1 - A054908 (A054908 n).toNat
-
-end
-
-end A101933.P13797952974829543669
 
 /-!
 # A101934: Numbers n with omega(n) smaller than omega(n-1) and omega(n+1).
@@ -10485,21 +10460,6 @@ end A101990
 
 The programs for A101991, there is no canonical definition to state claims against.
 -/
-
-/-! ## A101991.P10237268804006955827
-
-`A047814(A068637(n+1)%A047830(n))`
--/
-
-namespace A101991.P10237268804006955827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047814 (Int.tmod (A068637 (n + 1)) (A047830 n)).toNat
-
-end
-
-end A101991.P10237268804006955827
 
 /-! ## A101991.P11300957749740982191
 

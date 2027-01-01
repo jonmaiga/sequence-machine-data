@@ -48,7 +48,6 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -513,21 +512,6 @@ end A377208.P1615856982598800468
 
 The programs for A377209, there is no canonical definition to state claims against.
 -/
-
-/-! ## A377209.P11745115301666285655
-
-`A377210(n+1)%A352233(n+1)`
--/
-
-namespace A377209.P11745115301666285655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377210 (n + 1)) (A352233 (n + 1))
-
-end
-
-end A377209.P11745115301666285655
 
 /-! ## A377209.P2476966648837946565
 
@@ -1520,36 +1504,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377247.P8075213027755081129
-
-/-! ## A377247.P13564803893923366115
-
-`A072649(A319149(n+1)%A354399(2*n+3))`
--/
-
-namespace A377247.P13564803893923366115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072649 (Int.tmod (A319149 (n + 1)) (A354399 (2 * n + 3))).toNat
-
-end
-
-end A377247.P13564803893923366115
-
-/-! ## A377247.P14773664708487259799
-
-`A005206(A181819(n+1)%A073459(n+1))`
--/
-
-namespace A377247.P14773664708487259799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005206 (Int.tmod (A181819 (n + 1)) (A073459 (n + 1))).toNat
-
-end
-
-end A377247.P14773664708487259799
 
 /-!
 # A377249: G.f. A(x) satisfies 1 - x = Sum_{n=-oo..+oo} (x^(2*n) - A(x))^n.

@@ -3797,21 +3797,6 @@ end A349920.P11518387403826830592
 The programs for A349923, there is no canonical definition to state claims against.
 -/
 
-/-! ## A349923.P11123130338953472714
-
-`A055895(A056924(n+1)%A116077(n))`
--/
-
-namespace A349923.P11123130338953472714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055895 (Int.tmod (A056924 (n + 1)) (A116077 n)).toNat
-
-end
-
-end A349923.P11123130338953472714
-
 /-! ## A349923.P2282772595500790082
 
 `A100144(A349924(n+1))`
@@ -3961,21 +3946,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349925.P10736571084859202920
-
-/-! ## A349925.P4379015043750781475
-
-`A114005(A000005(n+1)%A371463(3*(n+1)))`
--/
-
-namespace A349925.P4379015043750781475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A114005 (Int.tmod (A000005 (n + 1)) (A371463 (3 * (n + 1)))).toNat
-
-end
-
-end A349925.P4379015043750781475
 
 /-!
 # A349926: Dirichlet g.f.: Product_{k>=2} (1 - 3 * k^(-s)).
@@ -5739,27 +5709,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349946.P1510433137226805153
-
-/-!
-# A349947: Triangular array: row n gives the positions of n+1 in A349946.
-
-The programs for A349947, there is no canonical definition to state claims against.
--/
-
-/-! ## A349947.P16963576605589969476
-
-`A163253(A194910(n+1))%A067698(2*n+5)`
--/
-
-namespace A349947.P16963576605589969476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A163253 (A194910 (n + 1)).toNat) (A067698 (2 * n + 5))
-
-end
-
-end A349947.P16963576605589969476
 
 /-!
 # A349948: Tetrahedral-sided isosceles Heron triangle pairs.

@@ -105,6 +105,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -1265,6 +1266,10 @@ namespace A066503
 /-- `xor(-1, ∏{p}[n+1, #])+n+2` -/
 def P7602977190447215477.Spec : Prop :=
   ∀ n, P7602977190447215477.a n = A066503 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7602977190447215477.correct : P7602977190447215477.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A066503] [A066503.P7602977190447215477.f1, A066503.P7602977190447215477.a, A066503.P17588364347287804265.a] [A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A066503
 
@@ -7361,36 +7366,6 @@ end A066539.P7726942605988367393
 The programs for A066540, there is no canonical definition to state claims against.
 -/
 
-/-! ## A066540.P2682259749228962610
-
-`A209875(n+1)%A063064(n)`
--/
-
-namespace A066540.P2682259749228962610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209875 (n + 1)) (A063064 n)
-
-end
-
-end A066540.P2682259749228962610
-
-/-! ## A066540.P17054207719131761252
-
-`A209875(n+1)%A034820(n)`
--/
-
-namespace A066540.P17054207719131761252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209875 (n + 1)) (A034820 n)
-
-end
-
-end A066540.P17054207719131761252
-
 /-! ## A066540.P9483888583714777150
 
 `A270418(A209875(n+1))`
@@ -8068,24 +8043,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A066548.P954623177844256771
-
-/-! ## A066548.P1198153247716209341
-
-`Δ[A054632(C(n+1, 2))%A000040(n+1)²]`
--/
-
-namespace A066548.P1198153247716209341
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A054632 (Nat.choose (n + 1) 2)) (A000040 (n + 1) ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A066548.P1198153247716209341
 
 /-! ## A066548.P17028829082176334935
 
@@ -10471,6 +10428,10 @@ namespace A066568
 def P10268125187874881620.Spec : Prop :=
   ∀ n, P10268125187874881620.a n = A066568 n
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P10268125187874881620.correct : P10268125187874881620.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A066568] [A066568.P10268125187874881620.f1, A066568.P10268125187874881620.a, A066568.P9469533663660008085.a] [A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
+
 end A066568
 
 /-! ## A066568.P5091955631542585090
@@ -12044,28 +12005,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A066591.P6603567947894125017
-
-/-! ## A066591.P7136356447771848448
-
-`∪[A167535(n+1)%A106808(n+1), A061246(n+2)]`
--/
-
-namespace A066591.P7136356447771848448
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A167535 (n + 1)) (A106808 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061246 (n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A066591.P7136356447771848448
 
 /-! ## A066591.P16682835076023255684
 

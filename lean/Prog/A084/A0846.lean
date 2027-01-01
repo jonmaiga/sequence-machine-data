@@ -9937,21 +9937,6 @@ end
 
 end A084670.P3772835131961300260
 
-/-! ## A084670.P7033590844565662579
-
-`A316524(A084671(n+1)%A017607(n))`
--/
-
-namespace A084670.P7033590844565662579
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A316524 (Int.tmod (A084671 (n + 1)) (A017607 n)).toNat
-
-end
-
-end A084670.P7033590844565662579
-
 /-!
 # A084671: Primes such that the decimal concatenation of prime(n) and n is prime.
 
@@ -10629,24 +10614,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A084674.P3718791015134856984
-
-/-! ## A084674.P15444008244272360709
-
-`∏[(A073212(n)-A000796(n))%A261235(3*n+2)]`
--/
-
-namespace A084674.P15444008244272360709
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A073212 n - A000796 (n + 1)) (A261235 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A084674.P15444008244272360709
 
 /-!
 # A084675: Product of the first n digits of the Golden Ratio phi = 1.6180339... (treating 0's as if they were 1's).

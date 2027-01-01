@@ -15,7 +15,7 @@ import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C022
-import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -69,6 +69,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -1430,32 +1431,6 @@ namespace A177339
 /-- `∑[round(∑[A004526(n)]/11)]` -/
 def P16848769382272529955.Spec : Prop :=
   ∀ n, P16848769382272529955.a n = A177339 n
-
-end A177339
-
-/-! ## A177339.P8433244652232429058
-
-`∑[round(n²/44)%A028387(n)]`
--/
-
-namespace A177339.P8433244652232429058
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n ^ 2 : ℚ) / 44)) (A028387 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A177339.P8433244652232429058
-
-namespace A177339
-
-/-- `∑[round(n²/44)%A028387(n)]` -/
-def P8433244652232429058.Spec : Prop :=
-  ∀ n, P8433244652232429058.a n = A177339 n
 
 end A177339
 

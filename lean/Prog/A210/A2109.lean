@@ -2400,21 +2400,6 @@ end A210942.P10891350142003083199
 The programs for A210943, there is no canonical definition to state claims against.
 -/
 
-/-! ## A210943.P15628797236563430158
-
-`A051801(A193870(n+1)%A114134(n+1))`
--/
-
-namespace A210943.P15628797236563430158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051801 (Int.tmod (A193870 (n + 1)) (A114134 (n + 1))).toNat
-
-end
-
-end A210943.P15628797236563430158
-
 /-! ## A210943.P17756616225563616923
 
 `A204016(A193870(n+1)+A000217(3*(n+1)))`
@@ -3318,27 +3303,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A210961.P16538733025758950076
-
-/-!
-# A210964: Column 10 of square array A195825. Also column 1 of triangle A210954. Also 1 together with the row sums of triangle A210954.
-
-The programs for A210964, there is no canonical definition to state claims against.
--/
-
-/-! ## A210964.P5544740365322172343
-
-`A196933(A081600(n)%A355514(n+1))`
--/
-
-namespace A210964.P5544740365322172343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196933 (Int.tmod (A081600 n) (A355514 (n + 1))).toNat
-
-end
-
-end A210964.P5544740365322172343
 
 /-!
 # A210966: Sum of all region numbers of all parts of the n-th region of the modular table of partitions.
@@ -7334,21 +7298,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A210992.P14243461943642750974
-
-/-! ## A210992.P6632274872495810994
-
-`A004736(n+1)%A002981(n+3)-A004197(n)`
--/
-
-namespace A210992.P6632274872495810994
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004736 (n + 1)) (A002981 (n + 3)) - A004197 n
-
-end
-
-end A210992.P6632274872495810994
 
 /-!
 # A210993: Fermat pseudoprimes to base 2 of the form (6*k - 1)*((6*k - 2)*n + 1), where k and n are positive integers.

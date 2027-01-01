@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -5859,21 +5858,6 @@ end A055374
 The programs for A055375, there is no canonical definition to state claims against.
 -/
 
-/-! ## A055375.P6163367908820499948
-
-`A008621(A141402(n)%A141405(n+1))`
--/
-
-namespace A055375.P6163367908820499948
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008621 (Int.tmod (A141402 n) (A141405 (n + 1))).toNat
-
-end
-
-end A055375.P6163367908820499948
-
 /-! ## A055375.P17572419076001200200
 
 `or(A079025(n), A393054(A398429(n+1)))`
@@ -7162,21 +7146,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A055388.P10140520362679102953
-
-/-! ## A055388.P6450746472973736404
-
-`2*A054705(2*n+1)%(n+2)`
--/
-
-namespace A055388.P6450746472973736404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (A054705 (2 * n + 1)) (n + 2 : ℤ)
-
-end
-
-end A055388.P6450746472973736404
 
 /-! ## A055388.P3694369598008142372
 

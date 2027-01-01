@@ -3423,36 +3423,6 @@ end A377960.P866767850529215300
 The programs for A377961, there is no canonical definition to state claims against.
 -/
 
-/-! ## A377961.P632701286612332715
-
-`A130571(n+1)%A062294(A177907(n+1))`
--/
-
-namespace A377961.P632701286612332715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130571 (n + 1)) (A062294 (A177907 (n + 1)).toNat)
-
-end
-
-end A377961.P632701286612332715
-
-/-! ## A377961.P18112609619513409532
-
-`A130571(n+1)%A245824(n+3)`
--/
-
-namespace A377961.P18112609619513409532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130571 (n + 1)) (A245824 (n + 3))
-
-end
-
-end A377961.P18112609619513409532
-
 /-! ## A377961.P12518398382941339826
 
 `A002033(A151878(n))*A130571(n+1)`

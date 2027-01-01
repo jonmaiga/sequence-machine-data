@@ -3422,29 +3422,6 @@ def P9450226317718691572.Spec : Prop :=
 
 end A240370
 
-/-! ## A240370.P5275459448786889764
-
-`A193304(n+1)%A002189(n)`
--/
-
-namespace A240370.P5275459448786889764
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A193304 (n + 1)) (A002189 n)
-
-end
-
-end A240370.P5275459448786889764
-
-namespace A240370
-
-/-- `A193304(n+1)%A002189(n)` -/
-def P5275459448786889764.Spec : Prop :=
-  ∀ n, P5275459448786889764.a n = A240370 (n + 1)
-
-end A240370
-
 /-!
 # A240371: Number of nX2 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest, modulo 4.
 

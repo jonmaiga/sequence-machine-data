@@ -92,7 +92,6 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -110,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2613,21 +2613,6 @@ end
 
 end A191410.P6822577927625592184
 
-/-! ## A191410.P8187691027542006016
-
-`A058305(A107603(n+1)%A196923(n+1))`
--/
-
-namespace A191410.P8187691027542006016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058305 (Int.tmod (A107603 (n + 1)) (A196923 (n + 1))).toNat
-
-end
-
-end A191410.P8187691027542006016
-
 /-!
 # A191411: Class number, k, of n; i.e., imaginary quadratic fields negated Q(sqrt(-n))=k, or 0 if n is not squarefree (A005117).
 
@@ -4157,27 +4142,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A191422.P9671894094684324596
-
-/-!
-# A191427: Dispersion of ([n*r+3/2]), where r=(golden ratio)=(1+sqrt(5))/2 and [ ]=floor, by antidiagonals.
-
-The programs for A191427, there is no canonical definition to state claims against.
--/
-
-/-! ## A191427.P10361784539737435408
-
-`A191734(A191672(n+1)%A162694(n+1))`
--/
-
-namespace A191427.P10361784539737435408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191734 (Int.tmod (A191672 (n + 1)) (A162694 (n + 1))).toNat
-
-end
-
-end A191427.P10361784539737435408
 
 /-!
 # A191428: Dispersion of ([n*r+r]), where r=(golden ratio)=(1+sqrt(5))/2 and [ ]=floor, by antidiagonals.
@@ -6062,6 +6026,10 @@ namespace A191466
 /-- `xor(1, A155642(n))` -/
 def P7006574179157125763.Spec : Prop :=
   ∀ n, P7006574179157125763.a n = A191466 n
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P7006574179157125763.correct : P7006574179157125763.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A191466] [A191466.P7006574179157125763.a, A191466.P15497266519023705501.a] [A155642, A155642.P13388363139029635438.a]
 
 end A191466
 

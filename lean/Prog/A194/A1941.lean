@@ -103,7 +103,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6547,32 +6547,6 @@ namespace A194139
 /-- `lcm((-1)^n, ∑[floor((n+1)*(2+sqrt(2)))])` -/
 def P14884458012030287546.Spec : Prop :=
   ∀ n, (P14884458012030287546.a n : ℤ) = A194139 n
-
-end A194139
-
-/-! ## A194139.P7351001643292042131
-
-`∑[floor((n+1)*(2+sqrt(2)))]%((8*n+1)*(8*n+3)*(8*n+5)*(8*n+7))`
--/
-
-namespace A194139.P7351001643292042131
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) * (2 + Real.sqrt (2 : ℝ))⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) ((8 * n + 1) * (8 * n + 3) * (8 * n + 5) * (8 * n + 7) : ℤ)
-
-end
-
-end A194139.P7351001643292042131
-
-namespace A194139
-
-/-- `∑[floor((n+1)*(2+sqrt(2)))]%((8*n+1)*(8*n+3)*(8*n+5)*(8*n+7))` -/
-def P7351001643292042131.Spec : Prop :=
-  ∀ n, P7351001643292042131.a n = A194139 n
 
 end A194139
 
@@ -13326,24 +13300,6 @@ end
 
 end A194173.P13085649329034656737
 
-/-! ## A194173.P9146261325517123677
-
-`Δ[A194174(A123108(2*n))%A000143(n)]`
--/
-
-namespace A194173.P9146261325517123677
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A194174 (A123108 (2 * n)).toNat) (A000143 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A194173.P9146261325517123677
-
 /-! ## A194173.P13548975224639799878
 
 `A194174(n+1)-A194174(A123108(2*n))`
@@ -13908,6 +13864,21 @@ end
 
 end A194177.P17368747706111154818
 
+/-! ## A194177.P11979292656557073485
+
+`(A194251(n+1)+A001489(n))*-1`
+-/
+
+namespace A194177.P11979292656557073485
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A194251 (n + 1) + A001489 n) * (-1)
+
+end
+
+end A194177.P11979292656557073485
+
 /-! ## A194177.P2095719221011317451
 
 `∑{d}[A194251(n+1)+A001489(n), A000010(#)]`
@@ -13958,21 +13929,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194177.P13283767501915719522
-
-/-! ## A194177.P9813653267271584833
-
-`(A194251(n+1)+A001489(n))*-1%A000032(n+1)`
--/
-
-namespace A194177.P9813653267271584833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A194251 (n + 1) + A001489 n) * Int.tmod (-1) (A000032 (n + 1))
-
-end
-
-end A194177.P9813653267271584833
 
 /-! ## A194177.P4116460450844422420
 

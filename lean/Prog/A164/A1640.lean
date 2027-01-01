@@ -111,6 +111,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3547,21 +3548,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164018.P2985978436856007676
-
-/-! ## A164018.P8338049709489348734
-
-`A131138(A274406(n+1)%A293863(2*n+1))`
--/
-
-namespace A164018.P8338049709489348734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131138 (Int.tmod (A274406 (n + 1)) (A293863 (2 * n + 1))).toNat
-
-end
-
-end A164018.P8338049709489348734
 
 /-!
 # A164019: Irregular table read by rows: row n contains the primes between n and 2n.
@@ -12861,21 +12847,6 @@ end
 
 end A164066.P15048851151914694199
 
-/-! ## A164066.P11892914110520487801
-
-`A272437(A053265(n+3)%A064358(2*n+5))`
--/
-
-namespace A164066.P11892914110520487801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272437 (Int.tmod (A053265 (n + 3)) (A064358 (2 * n + 5))).toNat
-
-end
-
-end A164066.P11892914110520487801
-
 /-!
 # A164067: Number of partitions of n into distinct Sophie Germain primes.
 
@@ -15596,26 +15567,26 @@ theorem P8184573235241225232.correct : P8184573235241225232.Spec := by
 
 end A164090
 
-/-! ## A164090.P12247933647420503753
+/-! ## A164090.P2585450988215368599
 
-`a(n-1)-(a(n-1)%a(n-2)-a(n-2))%a(n-1)` with `a(0)=2, a(1)=3`
+`a(n-1)-(a(n-1)%a(n-2)-a(n-2))` with `a(0)=2, a(1)=3`
 -/
 
-namespace A164090.P12247933647420503753
+namespace A164090.P2585450988215368599
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3] fun n a =>
-  a (n - 1) - Int.tmod (Int.tmod (a (n - 1)) (a (n - 2)) - a (n - 2)) (a (n - 1))
+  a (n - 1) - (Int.tmod (a (n - 1)) (a (n - 2)) - a (n - 2))
 
 end
 
-end A164090.P12247933647420503753
+end A164090.P2585450988215368599
 
 namespace A164090
 
-/-- `a(n-1)-(a(n-1)%a(n-2)-a(n-2))%a(n-1)` -/
-def P12247933647420503753.Spec : Prop :=
-  ∀ n, P12247933647420503753.a n = A164090 (n + 1)
+/-- `a(n-1)-(a(n-1)%a(n-2)-a(n-2))` -/
+def P2585450988215368599.Spec : Prop :=
+  ∀ n, P2585450988215368599.a n = A164090 (n + 1)
 
 end A164090
 
@@ -15940,6 +15911,10 @@ namespace A164093
 /-- `or(2, 36*4^n)` -/
 def P242996532388237918.Spec : Prop :=
   ∀ n, (P242996532388237918.a n : ℤ) = A164093 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P242996532388237918.correct : P242996532388237918.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A164093] [A164093.P242996532388237918.a, A164093.P4546873687502798517.a] []
 
 end A164093
 

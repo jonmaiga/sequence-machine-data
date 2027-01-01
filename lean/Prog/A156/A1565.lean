@@ -76,6 +76,7 @@ import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -96,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -8993,6 +8995,10 @@ namespace A156595
 /-- `and(1, Δ[A061436(n+1)])` -/
 def P12133114224207364661.Spec : Prop :=
   ∀ n, P12133114224207364661.a n = A156595 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P12133114224207364661.correct : P12133114224207364661.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A156595] [A156595.P12133114224207364661.f1, A156595.P12133114224207364661.a, A156595.P4549591963331449160.f1, A156595.P4549591963331449160.a] [A061436, A061436.P8951258914533288784.a, A081603, A081603.P9418366050176887204.a, A053735, A053735.P3640341592284089632.a, A062756, A062756.P3953090966624310992.a, A081604, A081604.P18292398813705475602.a, A054861, A054861.P6137810495506521191.a]
 
 end A156595
 

@@ -20,6 +20,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
@@ -524,66 +525,6 @@ end A355811.P557250976469225412
 
 The programs for A355813, there is no canonical definition to state claims against.
 -/
-
-/-! ## A355813.P6229073215818959637
-
-`A379895(1+n)%A333490(n+1)`
--/
-
-namespace A355813.P6229073215818959637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A379895 (1 + n)) (A333490 (n + 1))
-
-end
-
-end A355813.P6229073215818959637
-
-/-! ## A355813.P8536438683829726027
-
-`A379895(n+1)%A227165(2*n+1)`
--/
-
-namespace A355813.P8536438683829726027
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A379895 (n + 1)) (A227165 (2 * n + 1))
-
-end
-
-end A355813.P8536438683829726027
-
-/-! ## A355813.P17102113787834838260
-
-`A379895(1+n)%A001567(A304405(n))`
--/
-
-namespace A355813.P17102113787834838260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A379895 (1 + n)) (A001567 (A304405 n).toNat)
-
-end
-
-end A355813.P17102113787834838260
-
-/-! ## A355813.P2245114641161321917
-
-`A379895(n+1)%A001567(A122387(n+1))`
--/
-
-namespace A355813.P2245114641161321917
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A379895 (n + 1)) (A001567 (A122387 (n + 1)).toNat)
-
-end
-
-end A355813.P2245114641161321917
 
 /-! ## A355813.P12363799446418960032
 
@@ -2345,37 +2286,6 @@ def P11783169343925283242.Spec : Prop :=
 
 end A355822
 
-/-! ## A355822.P15262173212172521124
-
-`comp[comp[A355820(n+1)+n]%A072055(n+1)]+1`
--/
-
-namespace A355822.P15262173212172521124
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355820 (n + 1) + (n : ℤ)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A072055 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1
-
-end
-
-end A355822.P15262173212172521124
-
-namespace A355822
-
-/-- `comp[comp[A355820(n+1)+n]%A072055(n+1)]+1` -/
-def P15262173212172521124.Spec : Prop :=
-  ∀ n, (P15262173212172521124.a n : ℤ) = A355822 (n + 1)
-
-end A355822
-
 /-! ## A355822.P9616971494902801804
 
 `lt[1, A355442(1+n)]+1`
@@ -3578,21 +3488,6 @@ end A355825
 The programs for A355826, there is no canonical definition to state claims against.
 -/
 
-/-! ## A355826.P7999289285712404194
-
-`A355824(n+1)%A002189(n)`
--/
-
-namespace A355826.P7999289285712404194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A355824 (n + 1)) (A002189 n)
-
-end
-
-end A355826.P7999289285712404194
-
 /-! ## A355826.P7881451113090349201
 
 `A355824(A353397(n+1))`
@@ -3689,21 +3584,6 @@ end
 
 end A355827.P10329767284604763973
 
-/-! ## A355827.P17164786572765023186
-
-`A166589(A018892(n+1)%A074468(n+3))`
--/
-
-namespace A355827.P17164786572765023186
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166589 (Int.tmod (A018892 (n + 1)) (A074468 (n + 3))).toNat
-
-end
-
-end A355827.P17164786572765023186
-
 /-!
 # A355830: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j) and A345000(i) = A345000(j) for all i, j >= 1.
 
@@ -3727,21 +3607,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A355830.P4252416916743512009
-
-/-! ## A355830.P1530531770606815636
-
-`A355831(n+1)%A000978(n+1)`
--/
-
-namespace A355830.P1530531770606815636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A355831 (n + 1)) (A000978 (n + 1))
-
-end
-
-end A355830.P1530531770606815636
 
 /-! ## A355830.P8255240003345199213
 
@@ -3991,27 +3856,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355834.P13178998328633711399
-
-/-!
-# A355835: Lexicographically earliest infinite sequence such that a(i) = a(j) => A348717(i) = A348717(j) and A355442(i) = A355442(j) for all i, j >= 1.
-
-The programs for A355835, there is no canonical definition to state claims against.
--/
-
-/-! ## A355835.P15366414518440071242
-
-`A305810(A305801(n+1)%A118936(n+1))`
--/
-
-namespace A355835.P15366414518440071242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305810 (Int.tmod (A305801 (n + 1)) (A118936 (n + 1))).toNat
-
-end
-
-end A355835.P15366414518440071242
 
 /-!
 # A355836: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j) and A355442(i) = A355442(j) for all i, j >= 1.

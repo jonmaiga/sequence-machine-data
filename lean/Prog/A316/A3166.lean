@@ -81,7 +81,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -669,21 +669,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316624.P9473023497969059647
-
-/-! ## A316624.P4151375628895324268
-
-`A358140(A120803(n+1)%A096763(n+3))`
--/
-
-namespace A316624.P4151375628895324268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A358140 (Int.tmod (A120803 (n + 1)) (A096763 (n + 3))).toNat
-
-end
-
-end A316624.P4151375628895324268
 
 /-!
 # A316625: Terms in A259663, in ascending order.
@@ -4086,51 +4071,6 @@ end
 
 end A316667.P8748323774637431166
 
-/-! ## A316667.P12642402646777561678
-
-`A323808(n+1)%A027655(n)`
--/
-
-namespace A316667.P12642402646777561678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323808 (n + 1)) (A027655 n)
-
-end
-
-end A316667.P12642402646777561678
-
-/-! ## A316667.P15271460898277462337
-
-`A329518(n+1)%A027655(n)`
--/
-
-namespace A316667.P15271460898277462337
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329518 (n + 1)) (A027655 n)
-
-end
-
-end A316667.P15271460898277462337
-
-/-! ## A316667.P5282129844161986356
-
-`A377015(n+1)%A027655(n)`
--/
-
-namespace A316667.P5282129844161986356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377015 (n + 1)) (A027655 n)
-
-end
-
-end A316667.P5282129844161986356
-
 /-! ## A316667.P12566882106418199578
 
 `min(A329518(n+1), A331452(n+1))`
@@ -4265,66 +4205,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316667.P14205025218162640910
-
-/-! ## A316667.P4458853834359571247
-
-`A323808(n+1)%A005567(n)`
--/
-
-namespace A316667.P4458853834359571247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A323808 (n + 1)) (A005567 n)
-
-end
-
-end A316667.P4458853834359571247
-
-/-! ## A316667.P2447008867099841756
-
-`A329518(n+1)%A005567(n)`
--/
-
-namespace A316667.P2447008867099841756
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329518 (n + 1)) (A005567 n)
-
-end
-
-end A316667.P2447008867099841756
-
-/-! ## A316667.P10342633103660145538
-
-`A329519(n+1)%A005567(n)`
--/
-
-namespace A316667.P10342633103660145538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329519 (n + 1)) (A005567 n)
-
-end
-
-end A316667.P10342633103660145538
-
-/-! ## A316667.P16371324010469463773
-
-`A377015(n+1)%A005567(n)`
--/
-
-namespace A316667.P16371324010469463773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377015 (n + 1)) (A005567 n)
-
-end
-
-end A316667.P16371324010469463773
 
 /-! ## A316667.P10906269481461977901
 
@@ -6880,21 +6760,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316695.P13885232907735913011
-
-/-! ## A316695.P12907589707794267906
-
-`A316767(n+1)%A003064(n)`
--/
-
-namespace A316695.P12907589707794267906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316767 (n + 1)) (A003064 n)
-
-end
-
-end A316695.P12907589707794267906
 
 /-!
 # A316696: Number of lone-child-avoiding locally disjoint rooted trees whose leaves form an integer partition of n.

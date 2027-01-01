@@ -107,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2250,6 +2251,10 @@ namespace A247620
 def P18354118767307906342.Spec : Prop :=
   ∀ n, P18354118767307906342.a n = A247620 n
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P18354118767307906342.correct : P18354118767307906342.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A247620] [A247620.P18354118767307906342.f1, A247620.P18354118767307906342.a, A247620.P3501996909612434225.a] []
+
 end A247620
 
 /-! ## A247620.P2400900071371853339
@@ -2275,6 +2280,10 @@ namespace A247620
 /-- `xor(1, ∑[6*(2^n-1)])` -/
 def P2400900071371853339.Spec : Prop :=
   ∀ n, P2400900071371853339.a n = A247620 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2400900071371853339.correct : P2400900071371853339.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A247620] [A247620.P2400900071371853339.f1, A247620.P2400900071371853339.a, A247620.P3501996909612434225.a] []
 
 end A247620
 
@@ -7589,21 +7598,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247658.P3066855087494475604
-
-/-! ## A247658.P6370329145983515882
-
-`A109653(n+2)%A054257(n)`
--/
-
-namespace A247658.P6370329145983515882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A109653 (n + 2)) (A054257 n)
-
-end
-
-end A247658.P6370329145983515882
 
 /-!
 # A247659: Number of down-arrow-indecomposable topologies on n labeled points.

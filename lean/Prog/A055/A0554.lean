@@ -97,6 +97,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1555,6 +1557,10 @@ namespace A055417
 /-- `∑[C(n, 3)-xor(n, -1)]` -/
 def P11083531311277555063.Spec : Prop :=
   ∀ n, P11083531311277555063.a n = A055417 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P11083531311277555063.correct : P11083531311277555063.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A055417] [A055417.P11083531311277555063.f1, A055417.P11083531311277555063.a, A055417.P16799381053937575519.a] []
 
 end A055417
 
@@ -3104,6 +3110,10 @@ namespace A055437
 def P10115137565280034785.Spec : Prop :=
   ∀ n, (P10115137565280034785.a n : ℤ) = A055437 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10115137565280034785.correct : P10115137565280034785.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A055437] [A055437.P10115137565280034785.a, A055437.P16755880590362993193.a] []
+
 end A055437
 
 /-! ## A055437.P5110868264489766212
@@ -3126,6 +3136,10 @@ namespace A055437
 /-- `(n+1)*xor(1, 10*(n+1))` -/
 def P5110868264489766212.Spec : Prop :=
   ∀ n, (P5110868264489766212.a n : ℤ) = A055437 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5110868264489766212.correct : P5110868264489766212.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A055437] [A055437.P5110868264489766212.a, A055437.P16755880590362993193.a] []
 
 end A055437
 
@@ -3824,21 +3838,6 @@ end A055438
 The programs for A055440, there is no canonical definition to state claims against.
 -/
 
-/-! ## A055440.P15269890434857475190
-
-`A395154(n+1)%A395162(2*(n+1))`
--/
-
-namespace A055440.P15269890434857475190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395154 (n + 1)) (A395162 (2 * (n + 1)))
-
-end
-
-end A055440.P15269890434857475190
-
 /-! ## A055440.P2985359385360388020
 
 `A395154(n+1)^A131239(A008290(n))`
@@ -3853,21 +3852,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A055440.P2985359385360388020
-
-/-! ## A055440.P6403430490773109605
-
-`A395154(n+1)%A008443(A000032(n))`
--/
-
-namespace A055440.P6403430490773109605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395154 (n + 1)) (A008443 (A000032 n).toNat)
-
-end
-
-end A055440.P6403430490773109605
 
 /-! ## A055440.P11253488153446957886
 
@@ -4392,21 +4376,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A055449.P3832355332223183284
-
-/-! ## A055449.P7210348641955156983
-
-`A055442(A004437(n+1)%A024779(n+1))`
--/
-
-namespace A055449.P7210348641955156983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055442 (Int.tmod (A004437 (n + 1)) (A024779 (n + 1))).toNat
-
-end
-
-end A055449.P7210348641955156983
 
 /-!
 # A055451: Row sums of array in A055450.

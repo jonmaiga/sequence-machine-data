@@ -4956,21 +4956,6 @@ end
 
 end A235478.P2927168167402831113
 
-/-! ## A235478.P272370022566303845
-
-`A008578(A054010(n+4)%A018831(3*n+5))`
--/
-
-namespace A235478.P272370022566303845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008578 (Int.tmod (A054010 (n + 4)) (A018831 (3 * n + 5))).toNat
-
-end
-
-end A235478.P272370022566303845
-
 /-!
 # A235479: Primes whose base-2 representation also is the base-9 representation of a prime.
 
@@ -5712,21 +5697,6 @@ end
 
 end A235485.P13568345903307045519
 
-/-! ## A235485.P13772837758925735503
-
-`A235487(A235486(A235487(n)%A000040(n+1)))`
--/
-
-namespace A235485.P13772837758925735503
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235487 (A235486 (Int.tmod (A235487 n) (A000040 (n + 1))).toNat).toNat
-
-end
-
-end A235485.P13772837758925735503
-
 /-! ## A235485.P10325070835083295382
 
 `fo[A235486(n)]`
@@ -5815,21 +5785,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A235486.P7039245709824371638
-
-/-! ## A235486.P17648706041109176719
-
-`A235201(A235485(A235201(n)%A000040(n+1)))`
--/
-
-namespace A235486.P17648706041109176719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235201 (A235485 (Int.tmod (A235201 n) (A000040 (n + 1))).toNat).toNat
-
-end
-
-end A235486.P17648706041109176719
 
 /-! ## A235486.P2272001716987795736
 
@@ -5926,21 +5881,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A235487.P15123245624593759890
-
-/-! ## A235487.P5725769190174887400
-
-`A235493(A235489(A235485(n)%A000040(n+1)))`
--/
-
-namespace A235487.P5725769190174887400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235493 (A235489 (Int.tmod (A235485 n) (A000040 (n + 1))).toNat).toNat
-
-end
-
-end A235487.P5725769190174887400
 
 /-!
 # A235488: Squarefree numbers which yield zero when their prime factors are xored together.

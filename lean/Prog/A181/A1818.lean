@@ -627,21 +627,6 @@ end A181802.P2263800571173259416
 The programs for A181803, there is no canonical definition to state claims against.
 -/
 
-/-! ## A181803.P9916650501618675033
-
-`A071797(A257997(n+1)%A342064(2*(n+2)))`
--/
-
-namespace A181803.P9916650501618675033
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071797 (Int.tmod (A257997 (n + 1)) (A342064 (2 * (n + 2)))).toNat
-
-end
-
-end A181803.P9916650501618675033
-
 /-! ## A181803.P10868947183128707179
 
 `A003602(xor(A187829(n+1), A327219(n)))`
@@ -5638,21 +5623,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181842.P18339640338262053149
-
-/-! ## A181842.P4410268050730498819
-
-`A364869(A364842(n+1)%A364860(n+1))`
--/
-
-namespace A181842.P4410268050730498819
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A364869 (Int.tmod (A364842 (n + 1)) (A364860 (n + 1))).toNat
-
-end
-
-end A181842.P4410268050730498819
 
 /-! ## A181842.P253863658530037649
 

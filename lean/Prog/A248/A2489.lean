@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
@@ -90,6 +91,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -1673,6 +1675,10 @@ namespace A248917
 def P10727295302038247981.Spec : Prop :=
   ∀ n, P10727295302038247981.a n = A248917 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10727295302038247981.correct : P10727295302038247981.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A248917] [A248917.P10727295302038247981.a, A248917.P11121051063052159615.a] []
+
 end A248917
 
 /-! ## A248917.P3047912283164895491
@@ -3047,21 +3053,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248942.P459333359693182736
-
-/-! ## A248942.P4354821611650979023
-
-`A248941(n)%A177736(2*n+3)+3`
--/
-
-namespace A248942.P4354821611650979023
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248941 n) (A177736 (2 * n + 3)) + 3
-
-end
-
-end A248942.P4354821611650979023
 
 /-!
 # A248943: Sum of squares of diagonals of a parallelogram (but not rectangle or rhombus) with integer sides and diagonals and their GCD is 1.
@@ -4665,28 +4656,9 @@ namespace A248974
 def P17061250284919024320.Spec : Prop :=
   ∀ n, P17061250284919024320.a n = A248974 (n + 1)
 
-end A248974
-
-/-! ## A248974.P9452283641769992655
-
-`(60*(n+1)²²-1)%(60*(n+1)²²)`
--/
-
-namespace A248974.P9452283641769992655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((60 * ((n + 1) ^ 2) ^ 2 : ℤ) - 1) (60 * ((n + 1) ^ 2) ^ 2 : ℤ)
-
-end
-
-end A248974.P9452283641769992655
-
-namespace A248974
-
-/-- `(60*(n+1)²²-1)%(60*(n+1)²²)` -/
-def P9452283641769992655.Spec : Prop :=
-  ∀ n, P9452283641769992655.a n = A248974 (n + 1)
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P17061250284919024320.correct : P17061250284919024320.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A248974] [A248974.P17061250284919024320.a, A248974.P1695471185607134810.a] []
 
 end A248974
 
@@ -4947,21 +4919,6 @@ end A248986.P16034178071914605685
 
 The programs for A248987, there is no canonical definition to state claims against.
 -/
-
-/-! ## A248987.P4400732112280990245
-
-`A248988(A004736(n+1)%A263579(n))`
--/
-
-namespace A248987.P4400732112280990245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248988 (Int.tmod (A004736 (n + 1)) (A263579 n)).toNat
-
-end
-
-end A248987.P4400732112280990245
 
 /-! ## A248987.P14724832726374495653
 

@@ -113,11 +113,12 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
-import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -2358,6 +2359,10 @@ namespace A213820
 def P7673250474617470286.Spec : Prop :=
   ∀ n, (P7673250474617470286.a n : ℤ) = A213820 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7673250474617470286.correct : P7673250474617470286.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A213820] [A213820.P7673250474617470286.a, A213820.P17130310643522109018.a] []
+
 end A213820
 
 /-! ## A213820.P3148510980918345183
@@ -4473,6 +4478,10 @@ namespace A213826
 def P2985577063331232397.Spec : Prop :=
   ∀ n, P2985577063331232397.a n = A213826 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P2985577063331232397.correct : P2985577063331232397.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A213826] [A213826.P2985577063331232397.f1, A213826.P2985577063331232397.a, A213826.P11685760472531328806.a] []
+
 end A213826
 
 /-! ## A213826.P730449703497060172
@@ -4684,59 +4693,6 @@ def P10200027574493391071.Spec : Prop :=
 /-- Found by the tactic `induction_first_order`. -/
 theorem P10200027574493391071.correct : P10200027574493391071.Spec := by
   sequence_tactic Tactics.induction_first_order [A213826] [A213826.P10200027574493391071.a, A213826.P11685760472531328806.a] []
-
-end A213826
-
-/-! ## A213826.P6073763324758884228
-
-`2*∑[(2*n+1+n)^(2%(n+2))]`
--/
-
-namespace A213826.P6073763324758884228
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (2 * n + 1 + n) ^ (2 % (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A213826.P6073763324758884228
-
-namespace A213826
-
-/-- `2*∑[(2*n+1+n)^(2%(n+2))]` -/
-def P6073763324758884228.Spec : Prop :=
-  ∀ n, (P6073763324758884228.a n : ℤ) = A213826 (n + 1)
-
-end A213826
-
-/-! ## A213826.P6079264029369284276
-
-`((6*n+9)*n%(n+1)+2)*(n+1)`
--/
-
-namespace A213826.P6079264029369284276
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((6 * n + 9) * (n % (n + 1)) + 2) * (n + 1)
-
-end
-
-end A213826.P6079264029369284276
-
-namespace A213826
-
-/-- `((6*n+9)*n%(n+1)+2)*(n+1)` -/
-def P6079264029369284276.Spec : Prop :=
-  ∀ n, (P6079264029369284276.a n : ℤ) = A213826 (n + 1)
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P6079264029369284276.correct : P6079264029369284276.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A213826] [A213826.P6079264029369284276.a, A213826.P11685760472531328806.a] []
 
 end A213826
 
@@ -16879,32 +16835,6 @@ def P10688014019858428827.Spec : Prop :=
 theorem P10688014019858428827.correct : P10688014019858428827.Spec := by
   intro n
   simp only [A213858, Nat.add_sub_cancel]
-
-end A213858
-
-/-! ## A213858.P15261989158337054431
-
-`ceil(∑[log2(n+1)]/2)%(n+1)²`
--/
-
-namespace A213858.P15261989158337054431
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (n + 1 : ℝ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(∑ j ∈ Finset.range (n + 1), f1 j) / 2⌉ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A213858.P15261989158337054431
-
-namespace A213858
-
-/-- `ceil(∑[log2(n+1)]/2)%(n+1)²` -/
-def P15261989158337054431.Spec : Prop :=
-  ∀ n, P15261989158337054431.a n = A213858 (n + 1)
 
 end A213858
 

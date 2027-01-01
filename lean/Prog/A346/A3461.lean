@@ -521,21 +521,6 @@ end
 
 end A346102.P1047870029233027502
 
-/-! ## A346102.P14109887209923452710
-
-`A328627(A328625(A328622(n)%A000040(n+1)))`
--/
-
-namespace A346102.P14109887209923452710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328627 (A328625 (Int.tmod (A328622 n) (A000040 (n + 1))).toNat).toNat
-
-end
-
-end A346102.P14109887209923452710
-
 /-! ## A346102.P16819173268016754880
 
 `A328618(A276086(n))`
@@ -3294,29 +3279,6 @@ def P4294384552531622755.Spec : Prop :=
 theorem P4294384552531622755.correct : P4294384552531622755.Spec := by
   intro n
   simp only [A346152, Nat.add_sub_cancel]
-
-end A346152
-
-/-! ## A346152.P15311062477183618596
-
-`A006530(A354933(n+1)%A236710(n+1))`
--/
-
-namespace A346152.P15311062477183618596
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (Int.tmod (A354933 (n + 1)) (A236710 (n + 1))).toNat
-
-end
-
-end A346152.P15311062477183618596
-
-namespace A346152
-
-/-- `A006530(A354933(n+1)%A236710(n+1))` -/
-def P15311062477183618596.Spec : Prop :=
-  ∀ n, P15311062477183618596.a n = A346152 (n + 1)
 
 end A346152
 

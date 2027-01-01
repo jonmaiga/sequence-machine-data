@@ -50,7 +50,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -1934,21 +1933,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339914.P13522050005512116039
-
-/-! ## A339914.P10744687269460122153
-
-`A344771(n+1)%A002762(n)`
--/
-
-namespace A339914.P10744687269460122153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344771 (n + 1)) (A002762 n)
-
-end
-
-end A339914.P10744687269460122153
 
 /-! ## A339914.P15680339942018998850
 
@@ -9825,21 +9809,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339994.P18112223733057231125
-
-/-! ## A339994.P11348152230814989041
-
-`A022144(A024670(n+1)%A057847(n+1))`
--/
-
-namespace A339994.P11348152230814989041
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022144 (Int.tmod (A024670 (n + 1)) (A057847 (n + 1))).toNat
-
-end
-
-end A339994.P11348152230814989041
 
 /-!
 # A339995: Numbers that are the sum of an odd cube and a nonzero even cube.

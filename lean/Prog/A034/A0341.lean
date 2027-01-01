@@ -92,6 +92,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -463,29 +465,6 @@ def P10661453986088979412.Spec : Prop :=
 
 end A034101
 
-/-! ## A034101.P2397745224794755448
-
-`A056847(A034096(n+1)%A197905(n+1))`
--/
-
-namespace A034101.P2397745224794755448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056847 (Int.tmod (A034096 (n + 1)) (A197905 (n + 1))).toNat
-
-end
-
-end A034101.P2397745224794755448
-
-namespace A034101
-
-/-- `A056847(A034096(n+1)%A197905(n+1))` -/
-def P2397745224794755448.Spec : Prop :=
-  ∀ n, P2397745224794755448.a n = A034101 (n + 1)
-
-end A034101
-
 /-!
 # A034102: Fractional part of square root of a(n) starts with digit 6.
 
@@ -708,28 +687,17 @@ end A034102
 /-!
 # A034103: Fractional part of square root of a(n) starts with digit 7.
 
-The programs for A034103, the canonical program `A034103.P13525611423669296742` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034103 has offset 1).
+The programs for A034103, the canonical program `A034103.P11758507857625773911` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034103 has offset 1).
 
-The definition of A034103 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1010 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A034103 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A034103.anchor (n : ℕ) (hn : 1 ≤ n) : A034103 n = (Nat.nth (fun m : ℕ => ⌊10 * Real.sqrt (m : ℝ)⌋ % 10 = 7) (n - 1) : ℤ)` in `Proof.A034.A034103`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A034103.P11758507857625773911
 
 `fp[A111857(n+1)]+1`
+
+The canonical program, it is in `Seq.B001.C001`.
 -/
-
-namespace A034103.P11758507857625773911
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111857 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℤ) < f1 j) 0 + 1
-
-end
-
-end A034103.P11758507857625773911
 
 namespace A034103
 
@@ -737,24 +705,38 @@ namespace A034103
 def P11758507857625773911.Spec : Prop :=
   ∀ n, (P11758507857625773911.a n : ℤ) = A034103 (n + 1)
 
+theorem P11758507857625773911.correct : P11758507857625773911.Spec := by
+  intro n
+  simp only [A034103, Nat.add_sub_cancel]
+
 end A034103
 
 /-! ## A034103.P13525611423669296742
 
 `A153152(eq[7, A023961(n+1)])`
-
-The canonical program, it is in `Seq.B002.C000`.
 -/
+
+namespace A034103.P13525611423669296742
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023961 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153152 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)
+
+end
+
+end A034103.P13525611423669296742
 
 namespace A034103
 
 /-- `A153152(eq[7, A023961(n+1)])` -/
 def P13525611423669296742.Spec : Prop :=
   ∀ n, P13525611423669296742.a n = A034103 (n + 1)
-
-theorem P13525611423669296742.correct : P13525611423669296742.Spec := by
-  intro n
-  simp only [A034103, Nat.add_sub_cancel]
 
 end A034103
 
@@ -1477,6 +1459,10 @@ namespace A034106
 def P15838424853490068740.Spec : Prop :=
   ∀ n, P15838424853490068740.a n = A034106 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15838424853490068740.correct : P15838424853490068740.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A034106] [A034106.P15838424853490068740.a, A034106.P9103252289858305536.a] []
+
 end A034106
 
 /-! ## A034106.P3705742190753479942
@@ -1529,6 +1515,10 @@ namespace A034106
 /-- `-xor((n+5)*(n+5), -1)` -/
 def P7686447382460944154.Spec : Prop :=
   ∀ n, P7686447382460944154.a n = A034106 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7686447382460944154.correct : P7686447382460944154.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A034106] [A034106.P7686447382460944154.a, A034106.P9103252289858305536.a] []
 
 end A034106
 
@@ -6525,6 +6515,10 @@ namespace A034126
 def P16074040940144687467.Spec : Prop :=
   ∀ n, P16074040940144687467.a n = A034126 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P16074040940144687467.correct : P16074040940144687467.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A034126] [A034126.P16074040940144687467.f2, A034126.P16074040940144687467.f1, A034126.P16074040940144687467.a, A034126.P5696431555187497959.a] []
+
 end A034126
 
 /-! ## A034126.P8986666709794599410
@@ -6972,35 +6966,6 @@ namespace A034126
 /-- `lcm(n+3, Δ[∑[n+1]²]+1)` -/
 def P16033931952434706051.Spec : Prop :=
   ∀ n, (P16033931952434706051.a n : ℤ) = A034126 (n + 1)
-
-end A034126
-
-/-! ## A034126.P4153683591125205197
-
-`Δ[n%(n+1)+∑[n+1]²]`
--/
-
-namespace A034126.P4153683591125205197
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) + (∑ j ∈ Finset.range (n + 1), f2 j) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ)
-
-end
-
-end A034126.P4153683591125205197
-
-namespace A034126
-
-/-- `Δ[n%(n+1)+∑[n+1]²]` -/
-def P4153683591125205197.Spec : Prop :=
-  ∀ n, P4153683591125205197.a n = A034126 (n + 1)
 
 end A034126
 

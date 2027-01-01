@@ -79,9 +79,9 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -884,12 +884,12 @@ def P12847349373595133276.Spec : Prop :=
 
 end A393435
 
-/-! ## A393435.P920633334632723482
+/-! ## A393435.P16087654714610503392
 
-`(-1)^(floor(∑[Δ[xor(n, 2*n-1)]%2]/2)-n%2)`
+`(-1)^(floor(∑[Δ[xor(n, 2*n-1)]%2]/2)-n)`
 -/
 
-namespace A393435.P920633334632723482
+namespace A393435.P16087654714610503392
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -899,17 +899,17 @@ def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.tmod (f2 (n + 1) - f2 n) 2
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (⌊((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 2⌋ - ((n % 2 : ℕ) : ℤ) : ℤ)
+  (-1 : ℚ) ^ (⌊((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) / 2⌋ - (n : ℤ) : ℤ)
 
 end
 
-end A393435.P920633334632723482
+end A393435.P16087654714610503392
 
 namespace A393435
 
-/-- `(-1)^(floor(∑[Δ[xor(n, 2*n-1)]%2]/2)-n%2)` -/
-def P920633334632723482.Spec : Prop :=
-  ∀ n, P920633334632723482.a n = (A393435 n : ℚ)
+/-- `(-1)^(floor(∑[Δ[xor(n, 2*n-1)]%2]/2)-n)` -/
+def P16087654714610503392.Spec : Prop :=
+  ∀ n, P16087654714610503392.a n = (A393435 n : ℚ)
 
 end A393435
 

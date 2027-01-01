@@ -56,7 +56,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -107,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1006,21 +1006,6 @@ end A036605
 
 The programs for A036607, there is no canonical definition to state claims against.
 -/
-
-/-! ## A036607.P13852156551918849889
-
-`A170974(A016813(n))%A005879(A017818(n))`
--/
-
-namespace A036607.P13852156551918849889
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A170974 (A016813 n).toNat) (A005879 (A017818 n).toNat)
-
-end
-
-end A036607.P13852156551918849889
 
 /-! ## A036607.P5389475439059384337
 
@@ -8344,6 +8329,10 @@ namespace A036679
 /-- `xor(n!, -1)+n^n+1` -/
 def P14671667872068139601.Spec : Prop :=
   ∀ n, P14671667872068139601.a n = A036679 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P14671667872068139601.correct : P14671667872068139601.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A036679] [A036679.P14671667872068139601.a, A036679.P12226400419972912467.a] []
 
 end A036679
 

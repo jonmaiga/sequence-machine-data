@@ -2205,21 +2205,6 @@ end
 
 end A394235.P16286182365271769263
 
-/-! ## A394235.P391783853649423558
-
-`A341520(A264428(n)%A063769(n+1))`
--/
-
-namespace A394235.P391783853649423558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341520 (Int.tmod (A264428 n) (A063769 (n + 1))).toNat
-
-end
-
-end A394235.P391783853649423558
-
 /-!
 # A394236: Number of circular parking functions of length n avoiding the pattern 123.
 
@@ -5121,36 +5106,6 @@ end A394281.P13265420303352684275
 
 The programs for A394282, there is no canonical definition to state claims against.
 -/
-
-/-! ## A394282.P9638312907241940121
-
-`A067629(A067629(n+2)%A262253(n+2))`
--/
-
-namespace A394282.P9638312907241940121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067629 (Int.tmod (A067629 (n + 2)) (A262253 (n + 2))).toNat
-
-end
-
-end A394282.P9638312907241940121
-
-/-! ## A394282.P11560506760513634757
-
-`A067629(A067629(n+2)%A054859(n+2))`
--/
-
-namespace A394282.P11560506760513634757
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067629 (Int.tmod (A067629 (n + 2)) (A054859 (n + 2))).toNat
-
-end
-
-end A394282.P11560506760513634757
 
 /-! ## A394282.P12548130660066197874
 

@@ -6483,32 +6483,6 @@ def P12705142318067972691.Spec : Prop :=
 
 end A085741
 
-/-! ## A085741.P6647186672077649096
-
-`∑[n%37]^n`
--/
-
-namespace A085741.P6647186672077649096
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 37
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ n
-
-end
-
-end A085741.P6647186672077649096
-
-namespace A085741
-
-/-- `∑[n%37]^n` -/
-def P6647186672077649096.Spec : Prop :=
-  ∀ n, (P6647186672077649096.a n : ℤ) = A085741 n
-
-end A085741
-
 /-! ## A085741.P18268824256503942266
 
 `∑[gcd(n, n)]^n`
@@ -12797,32 +12771,6 @@ namespace A085786
 /-- `(n+2)*C(n+1, n)²-∑[n]` -/
 def P4979594830777042377.Spec : Prop :=
   ∀ n, P4979594830777042377.a n = A085786 (n + 1)
-
-end A085786
-
-/-! ## A085786.P15688568124854578296
-
-`∑[n+1]+((n+1)%(n+2))^3`
--/
-
-namespace A085786.P15688568124854578296
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + ((n + 1) % (n + 2)) ^ 3
-
-end
-
-end A085786.P15688568124854578296
-
-namespace A085786
-
-/-- `∑[n+1]+((n+1)%(n+2))^3` -/
-def P15688568124854578296.Spec : Prop :=
-  ∀ n, (P15688568124854578296.a n : ℤ) = A085786 (n + 1)
 
 end A085786
 

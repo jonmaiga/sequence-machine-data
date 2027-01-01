@@ -4576,21 +4576,6 @@ end A333077.P16384022619256554186
 The programs for A333079, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333079.P16734920779435382240
-
-`A247079(A080036(n)%A247080(n+1))`
--/
-
-namespace A333079.P16734920779435382240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247079 (Int.tmod (A080036 n) (A247080 (n + 1))).toNat
-
-end
-
-end A333079.P16734920779435382240
-
 /-! ## A333079.P16295321535120550973
 
 `filter[A247079(n+1), A353638(#)]`
@@ -4977,21 +4962,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333087.P7738027145459543019
-
-/-! ## A333087.P580811544072104959
-
-`A056239(A333086(n+1)%A047841(n+1))`
--/
-
-namespace A333087.P580811544072104959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A333086 (n + 1)) (A047841 (n + 1))).toNat
-
-end
-
-end A333087.P580811544072104959
 
 /-!
 # A333090: a(n) is equal to the n-th order Taylor polynomial (centered at 0) of S(x)^n evaluated at x = 1, where S(x) = (1 - x - sqrt(1 - 6*x + x^2))/(2*x) is the o.g.f. of the Schröder numbers A006318.

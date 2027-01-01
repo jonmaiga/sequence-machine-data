@@ -23,7 +23,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
@@ -2768,21 +2768,6 @@ end
 
 end A373428.P18353116881217881037
 
-/-! ## A373428.P15536623623207492936
-
-`(A355755(n+1)%A084438(2*(n+1)))²`
--/
-
-namespace A373428.P15536623623207492936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A355755 (n + 1)) (A084438 (2 * (n + 1))) ^ 2
-
-end
-
-end A373428.P15536623623207492936
-
 /-!
 # A373430: Row sums of A373431.
 
@@ -4022,21 +4007,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A373451.P16020711188247425435
-
-/-! ## A373451.P8616890896305727395
-
-`A000196(A256117(n)%A134930(3*n+5))`
--/
-
-namespace A373451.P8616890896305727395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A256117 n) (A134930 (3 * n + 5))).toNat
-
-end
-
-end A373451.P8616890896305727395
 
 /-! ## A373451.P8143133552349221863
 

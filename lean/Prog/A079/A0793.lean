@@ -7100,24 +7100,6 @@ end
 
 end A079352.P7122891003434844656
 
-/-! ## A079352.P13120562278333585490
-
-`∏[A100549(A109802(n+1)%A143718(3*n+1))]`
--/
-
-namespace A079352.P13120562278333585490
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100549 (Int.tmod (A109802 (n + 1)) (A143718 (3 * n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A079352.P13120562278333585490
-
 /-! ## A079352.P7355058756127527054
 
 `∏[Δ[A359613(n+2)-n]]/2`

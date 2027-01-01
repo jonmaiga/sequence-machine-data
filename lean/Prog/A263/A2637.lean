@@ -6328,21 +6328,6 @@ end A263786.P6488724263155352090
 The programs for A263787, there is no canonical definition to state claims against.
 -/
 
-/-! ## A263787.P5312042783124333153
-
-`A161262(A263666(n+1)%A020634(n+1))`
--/
-
-namespace A263787.P5312042783124333153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161262 (Int.tmod (A263666 (n + 1)) (A020634 (n + 1))).toNat
-
-end
-
-end A263787.P5312042783124333153
-
 /-! ## A263787.P12346801705263599615
 
 `A133144(A382100(n))`
@@ -7102,21 +7087,6 @@ end A263798.P17894582769721611454
 
 The programs for A263799, there is no canonical definition to state claims against.
 -/
-
-/-! ## A263799.P9550225140479215289
-
-`A037144(A263873(n+1)%A339453(2*n+5))`
--/
-
-namespace A263799.P9550225140479215289
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037144 (Int.tmod (A263873 (n + 1)) (A339453 (2 * n + 5))).toNat
-
-end
-
-end A263799.P9550225140479215289
 
 /-! ## A263799.P9176681404421235008
 

@@ -27,7 +27,6 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C043
 import Seq.B000.C048
-import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -69,7 +68,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -81,11 +79,11 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
@@ -909,27 +907,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A132624.P12215832120035015787
-
-/-!
-# A132625: Triangle T, read by rows, where row n+1 of T = row n of T^(2^n) with appended '1' for n>=0 with T(0,0)=1.
-
-The programs for A132625, there is no canonical definition to state claims against.
--/
-
-/-! ## A132625.P14459192767221275529
-
-`A305800(A156889(n+2)%A253303(3*n+2))`
--/
-
-namespace A132625.P14459192767221275529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305800 (Int.tmod (A156889 (n + 2)) (A253303 (3 * n + 2))).toNat
-
-end
-
-end A132625.P14459192767221275529
 
 /-!
 # A132626: Column 0 of triangle A132625.
@@ -2592,21 +2569,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A132649.P11718240998493347182
-
-/-! ## A132649.P12316345111492469416
-
-`A000959(n+1)^(A000959(n+1)%A400630(n+4))`
--/
-
-namespace A132649.P12316345111492469416
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000959 (n + 1) : ℚ) ^ (Int.tmod (A000959 (n + 1)) (A400630 (n + 4)) : ℤ)
-
-end
-
-end A132649.P12316345111492469416
 
 /-! ## A132649.P18271663259065724397
 
@@ -5052,6 +5014,10 @@ namespace A132681
 /-- `Δ[n-col(-xor(n, -1))]` -/
 def P15977210820766866138.Spec : Prop :=
   ∀ n, P15977210820766866138.a n = A132681 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P15977210820766866138.correct : P15977210820766866138.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A132681] [A132681.P15977210820766866138.f1, A132681.P15977210820766866138.a, A132681.P1020153752142941773.a] [A127648, A127648.P8874098324867951016.f1, A127648.P8874098324867951016.a]
 
 end A132681
 

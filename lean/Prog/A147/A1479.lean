@@ -90,8 +90,10 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -143,21 +145,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147900.P1080172032882446700
-
-/-! ## A147900.P7405212110952750534
-
-`A147908(n+1)%A129220(n)²`
--/
-
-namespace A147900.P7405212110952750534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147908 (n + 1)) (A129220 n ^ 2)
-
-end
-
-end A147900.P7405212110952750534
 
 /-!
 # A147901: Number of permutations of floor(i*5/2), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
@@ -264,21 +251,6 @@ end
 
 end A147903.P3549597103941157813
 
-/-! ## A147903.P18444269901342607603
-
-`A147912(n+1)%A129220(n)²`
--/
-
-namespace A147903.P18444269901342607603
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147912 (n + 1)) (A129220 n ^ 2)
-
-end
-
-end A147903.P18444269901342607603
-
 /-!
 # A147904: Number of permutations of floor(i*7/6), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
 
@@ -318,21 +290,6 @@ end
 
 end A147904.P7092690387028949767
 
-/-! ## A147904.P2203883350113717924
-
-`A147913(n+1)%A129220(n)²`
--/
-
-namespace A147904.P2203883350113717924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147913 (n + 1)) (A129220 n ^ 2)
-
-end
-
-end A147904.P2203883350113717924
-
 /-!
 # A147905: Number of permutations of floor(i*8/5), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
 
@@ -359,27 +316,6 @@ end A147905.P1686569115564858617
 
 The programs for A147906, there is no canonical definition to state claims against.
 -/
-
-/-! ## A147906.P5680920500523305573
-
-`A147915(n+1)%p?[p?[n²+2]+n+1]`
--/
-
-namespace A147906.P5680920500523305573
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2 + 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => (f2 j).Prime) n) + (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147915 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A147906.P5680920500523305573
 
 /-! ## A147906.P12634946814479087289
 
@@ -759,24 +695,6 @@ end A147928.P15205397929191607553
 The programs for A147929, there is no canonical definition to state claims against.
 -/
 
-/-! ## A147929.P16636206999426796381
-
-`A147947(n+1)%p?[2^n-1]`
--/
-
-namespace A147929.P16636206999426796381
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147947 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A147929.P16636206999426796381
-
 /-! ## A147929.P5784303461386194960
 
 `A147938(A065639(n+1))`
@@ -878,45 +796,6 @@ end A147931.P15522937599938454775
 
 The programs for A147932, there is no canonical definition to state claims against.
 -/
-
-/-! ## A147932.P4458313409760971105
-
-`A147941(n+1)%p?[∑[2^n]]`
--/
-
-namespace A147932.P4458313409760971105
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147941 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A147932.P4458313409760971105
-
-/-! ## A147932.P6783537119871912739
-
-`A147950(n+1)%p?[2^n-1]`
--/
-
-namespace A147932.P6783537119871912739
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147950 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A147932.P6783537119871912739
 
 /-! ## A147932.P1933573188780741972
 
@@ -1121,24 +1000,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147938.P4439174588400205605
-
-/-! ## A147938.P154556605861926553
-
-`A147947(n+1)%∑[n+2]!`
--/
-
-namespace A147938.P154556605861926553
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147947 (n + 1)) (Nat.factorial (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ)
-
-end
-
-end A147938.P154556605861926553
 
 /-! ## A147938.P8409826459749512792
 
@@ -5303,6 +5164,10 @@ namespace A147975
 def P14948515884163208456.Spec : Prop :=
   ∀ n, P14948515884163208456.a n = A147975 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P14948515884163208456.correct : P14948515884163208456.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A147975] [A147975.P14948515884163208456.a, A147975.P1263960409103768383.a] [A137786, A137786.P13436273591571490248.a]
+
 end A147975
 
 /-! ## A147975.P3092136893466751131
@@ -5429,6 +5294,10 @@ namespace A147975
 def P10684241974905024625.Spec : Prop :=
   ∀ n, P10684241974905024625.a n = A147975 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P10684241974905024625.correct : P10684241974905024625.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A147975] [A147975.P10684241974905024625.a, A147975.P1263960409103768383.a] [A000079, A000079.P10855139691139572931.a, A005061, A005061.P16496871994776631977.a]
+
 end A147975
 
 /-! ## A147975.P7812598963969764711
@@ -5451,6 +5320,10 @@ namespace A147975
 /-- `xor(1, A000302(n)-A007689(n))` -/
 def P7812598963969764711.Spec : Prop :=
   ∀ n, P7812598963969764711.a n = A147975 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P7812598963969764711.correct : P7812598963969764711.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A147975] [A147975.P7812598963969764711.a, A147975.P1263960409103768383.a] [A000302, A000302.P5166485833484575275.a, A007689, A007689.P5844437503402331617.a]
 
 end A147975
 

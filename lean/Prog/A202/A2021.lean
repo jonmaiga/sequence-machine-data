@@ -100,7 +100,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3802,21 +3801,6 @@ end
 
 end A202124.P6612058551543754154
 
-/-! ## A202124.P15205000487672471365
-
-`or(A008834(n+2)%A324010(3*n), A202664(n+1))`
--/
-
-namespace A202124.P15205000487672471365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A008834 (n + 2)) (A324010 (3 * n))) (A202664 (n + 1))
-
-end
-
-end A202124.P15205000487672471365
-
 /-! ## A202124.P5326151360821434834
 
 `or(A000188(A250287(n)), A202664(n+1))`
@@ -5129,36 +5113,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A202146.P1137318946610909136
-
-/-! ## A202146.P15698183060277906907
-
-`(A202145(n)+a(n-1))%A333980(n)` with `a(0)=1`
--/
-
-namespace A202146.P15698183060277906907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A202145 n + a (n - 1)) (A333980 n)
-
-end
-
-end A202146.P15698183060277906907
-
-/-! ## A202146.P5862263408667669260
-
-`(A202145(n)+a(n-1))%A057219(n)` with `a(0)=1`
--/
-
-namespace A202146.P5862263408667669260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A202145 n + a (n - 1)) (A057219 n)
-
-end
-
-end A202146.P5862263408667669260
 
 /-! ## A202146.P15451741730327015515
 
@@ -6732,21 +6686,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202176.P14152237090985433201
-
-/-! ## A202176.P6510755330436614996
-
-`A001462(A112564(n)%A291166(3*(n+1)))`
--/
-
-namespace A202176.P6510755330436614996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001462 (Int.tmod (A112564 n) (A291166 (3 * (n + 1)))).toNat
-
-end
-
-end A202176.P6510755330436614996
 
 /-!
 # A202177: Number of partitions p of n such that each part of p is prime and each part of the conjugate partition of p is also prime.

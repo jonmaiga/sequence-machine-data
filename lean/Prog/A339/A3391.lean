@@ -3111,24 +3111,6 @@ end
 
 end A339132.P8101744704859766182
 
-/-! ## A339132.P17713304005538125907
-
-`A053645(record[or(2, n)]%A352230(n+1))`
--/
-
-namespace A339132.P17713304005538125907
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.lor 2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053645 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) : ℤ) (A352230 (n + 1))).toNat
-
-end
-
-end A339132.P17713304005538125907
-
 /-! ## A339132.P669770910457538466
 
 `A007814(A010015(n))+A006257(n)`
@@ -3608,24 +3590,6 @@ end A339137
 
 The programs for A339138, there is no canonical definition to state claims against.
 -/
-
-/-! ## A339138.P2479690126149503611
-
-`(∑[11-a(n-1)]-a(n-1))%A069324(n+1)` with `a(0)=0, a(1)=1`
--/
-
-namespace A339138.P2479690126149503611
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  11 - f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j - a (n - 1)) (A069324 (n + 1))
-
-end
-
-end A339138.P2479690126149503611
 
 /-! ## A339138.P17423753877451218882
 
@@ -5796,12 +5760,12 @@ theorem P12626979591801992929.correct : P12626979591801992929.Spec := by
 
 end A339183
 
-/-! ## A339183.P13629991977538290277
+/-! ## A339183.P12917511955804328158
 
-`∑[abs(T(n-2,k-1))]` with `a(0)=0, a(1)=0, a(2)=1`
+`∑[T(n-2,k-1)]` with `a(0)=0, a(1)=0, a(2)=1`
 -/
 
-namespace A339183.P13629991977538290277
+namespace A339183.P12917511955804328158
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
@@ -5812,147 +5776,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A339183.P13629991977538290277
+end A339183.P12917511955804328158
 
 namespace A339183
 
-/-- `∑[abs(T(n-2,k-1))]` -/
-def P13629991977538290277.Spec : Prop :=
-  ∀ n, (P13629991977538290277.a n : ℤ) = A339183 n
-
-end A339183
-
-/-! ## A339183.P8118042552901982526
-
-`∑[T(n-2,k-1)²]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P8118042552901982526
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P8118042552901982526
-
-namespace A339183
-
-/-- `∑[T(n-2,k-1)²]` -/
-def P8118042552901982526.Spec : Prop :=
-  ∀ n, (P8118042552901982526.a n : ℤ) = A339183 n
-
-end A339183
-
-/-! ## A339183.P16622568710217757506
-
-`∑[sqrt(T(n-2,k-1))]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P16622568710217757506
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  Real.sqrt (SequenceMachineLib.triUp2Left f1 n)
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P16622568710217757506
-
-namespace A339183
-
-/-- `∑[sqrt(T(n-2,k-1))]` -/
-def P16622568710217757506.Spec : Prop :=
-  ∀ n, P16622568710217757506.a n = (A339183 n : ℝ)
-
-end A339183
-
-/-! ## A339183.P12197166256015744388
-
-`∑[dr(T(n-2,k-1))]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P12197166256015744388
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.digitalRoot ((SequenceMachineLib.triUp2Left f1 n : ℕ) : ℤ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P12197166256015744388
-
-namespace A339183
-
-/-- `∑[dr(T(n-2,k-1))]` -/
-def P12197166256015744388.Spec : Prop :=
-  ∀ n, (P12197166256015744388.a n : ℤ) = A339183 n
-
-end A339183
-
-/-! ## A339183.P18133646768505874218
-
-`∑[floor(T(n-2,k-1))]` with `a(0)=0, a(1)=0, a(2)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A339183.P18133646768505874218
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P18133646768505874218
-
-namespace A339183
-
-/-- `∑[floor(T(n-2,k-1))]` -/
-def P18133646768505874218.Spec : Prop :=
-  ∀ n, (P18133646768505874218.a n : ℤ) = A339183 n
-
-end A339183
-
-/-! ## A339183.P14667580463498883212
-
-`∑[ceil(T(n-2,k-1))]` with `a(0)=0, a(1)=0, a(2)=1`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A339183.P14667580463498883212
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P14667580463498883212
-
-namespace A339183
-
-/-- `∑[ceil(T(n-2,k-1))]` -/
-def P14667580463498883212.Spec : Prop :=
-  ∀ n, (P14667580463498883212.a n : ℤ) = A339183 n
+/-- `∑[T(n-2,k-1)]` -/
+def P12917511955804328158.Spec : Prop :=
+  ∀ n, (P12917511955804328158.a n : ℤ) = A339183 n
 
 end A339183
 
@@ -6008,112 +5838,6 @@ def P12922849049345897474.Spec : Prop :=
 
 end A339183
 
-/-! ## A339183.P3790601411986070157
-
-`∑[root(T(n-2,k-1), 3)]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P3790601411986070157
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n ^ (1 / (3 : ℝ))
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P3790601411986070157
-
-namespace A339183
-
-/-- `∑[root(T(n-2,k-1), 3)]` -/
-def P3790601411986070157.Spec : Prop :=
-  ∀ n, P3790601411986070157.a n = (A339183 n : ℝ)
-
-end A339183
-
-/-! ## A339183.P10213689634814529382
-
-`∑[T(n-2,k-1)%2]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P10213689634814529382
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n % 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P10213689634814529382
-
-namespace A339183
-
-/-- `∑[T(n-2,k-1)%2]` -/
-def P10213689634814529382.Spec : Prop :=
-  ∀ n, (P10213689634814529382.a n : ℤ) = A339183 n
-
-end A339183
-
-/-! ## A339183.P9701043791816809285
-
-`∑[round(T(n-2,k-1))]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A339183.P9701043791816809285
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P9701043791816809285
-
-namespace A339183
-
-/-- `∑[round(T(n-2,k-1))]` -/
-def P9701043791816809285.Spec : Prop :=
-  ∀ n, (P9701043791816809285.a n : ℤ) = A339183 n
-
-end A339183
-
-/-! ## A339183.P11132313253403829118
-
-`∑[T(n-2,k-1)^n]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P11132313253403829118
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P11132313253403829118
-
-namespace A339183
-
-/-- `∑[T(n-2,k-1)^n]` -/
-def P11132313253403829118.Spec : Prop :=
-  ∀ n, (P11132313253403829118.a n : ℤ) = A339183 n
-
-end A339183
-
 /-! ## A339183.P7245287721732012460
 
 `round(n/(2+row(n)))`
@@ -6134,32 +5858,6 @@ namespace A339183
 /-- `round(n/(2+row(n)))` -/
 def P7245287721732012460.Spec : Prop :=
   ∀ n, P7245287721732012460.a n = A339183 n
-
-end A339183
-
-/-! ## A339183.P12979087710931527290
-
-`∑[T(n-2,k-1)*T(n-2,k-1)]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P12979087710931527290
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n * SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P12979087710931527290
-
-namespace A339183
-
-/-- `∑[T(n-2,k-1)*T(n-2,k-1)]` -/
-def P12979087710931527290.Spec : Prop :=
-  ∀ n, (P12979087710931527290.a n : ℤ) = A339183 n
 
 end A339183
 
@@ -6717,27 +6415,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339187.P647851382781591538
-
-/-!
-# A339188: Highly insulated primes (see Comments for definition).
-
-The programs for A339188, there is no canonical definition to state claims against.
--/
-
-/-! ## A339188.P13335198150189509019
-
-`A063643(A076610(n+1)%A374425(n+1))`
--/
-
-namespace A339188.P13335198150189509019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063643 (Int.tmod (A076610 (n + 1)) (A374425 (n + 1))).toNat
-
-end
-
-end A339188.P13335198150189509019
 
 /-!
 # A339190: Square array T(n,k), n >= 2, k >= 2, read by antidiagonals, where T(n,k) is the number of (undirected) Hamiltonian cycles on the n X k king graph.

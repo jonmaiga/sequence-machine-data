@@ -63,6 +63,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
 import Tactics.Generated.window7_closers_references
@@ -4867,6 +4868,10 @@ namespace A041147
 def P5965322095427168433.Spec : Prop :=
   ∀ n, P5965322095427168433.a n = A041147 n
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P5965322095427168433.correct : P5965322095427168433.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A041147] [A041147.P5965322095427168433.a, A041147.P10439889987743572102.a] [A042439, A042439.P4252490679780071286.a]
+
 end A041147
 
 /-! ## A041147.P4395254419743411989
@@ -6773,21 +6778,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 6] fun n a =>
 end
 
 end A041175.P3530483363864394499
-
-/-! ## A041175.P4424436869195492315
-
-`(a(n-1)+a(n-2))%A030044(n)` with `a(0)=1, a(1)=1, a(2)=6`
--/
-
-namespace A041175.P4424436869195492315
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 6] fun n a =>
-  Int.tmod (a (n - 1) + a (n - 2)) (A030044 n)
-
-end
-
-end A041175.P4424436869195492315
 
 /-! ## A041175.P12662160732839422720
 

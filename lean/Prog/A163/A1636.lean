@@ -96,7 +96,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -10918,21 +10917,6 @@ end
 
 end A163646.P18018302427415472731
 
-/-! ## A163646.P14469533415949421966
-
-`A117243(A167514(n+1)%A273497(n+1))`
--/
-
-namespace A163646.P14469533415949421966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A117243 (Int.tmod (A167514 (n + 1)) (A273497 (n + 1))).toNat
-
-end
-
-end A163646.P14469533415949421966
-
 /-! ## A163646.P13404975335250875714
 
 `A006530(record[lcm(6, A085516(n+1))])`
@@ -18230,21 +18214,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A163678.P16772401172146460082
-
-/-! ## A163678.P17749423801619051554
-
-`A069567(A005100(n+1)%A224774(n+1))`
--/
-
-namespace A163678.P17749423801619051554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069567 (Int.tmod (A005100 (n + 1)) (A224774 (n + 1))).toNat
-
-end
-
-end A163678.P17749423801619051554
 
 /-!
 # A163679: Smaller prime p in Ormiston pairs (p, q) with q - p = 36.

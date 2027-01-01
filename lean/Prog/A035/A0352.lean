@@ -38,7 +38,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -389,21 +388,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035201.P9998999378957014563
-
-/-! ## A035201.P6020625780941130268
-
-`A035159(A003961(n+1)%A233552(2*n+5))`
--/
-
-namespace A035201.P6020625780941130268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035159 (Int.tmod (A003961 (n + 1)) (A233552 (2 * n + 5))).toNat
-
-end
-
-end A035201.P6020625780941130268
 
 /-!
 # A035202: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s)+Kronecker(m,p)*p^(-2s))^(-1) for m = 20.
@@ -3673,36 +3657,6 @@ end A035219.P14958481772377692743
 The programs for A035220, there is no canonical definition to state claims against.
 -/
 
-/-! ## A035220.P1372650982320664
-
-`A035147(A162742(n+1)%A139539(n+4))`
--/
-
-namespace A035220.P1372650982320664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035147 (Int.tmod (A162742 (n + 1)) (A139539 (n + 4))).toNat
-
-end
-
-end A035220.P1372650982320664
-
-/-! ## A035220.P3656648708077619827
-
-`A292323(A292377(n+1)%A139539(2*n+1))`
--/
-
-namespace A035220.P3656648708077619827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292323 (Int.tmod (A292377 (n + 1)) (A139539 (2 * n + 1))).toNat
-
-end
-
-end A035220.P3656648708077619827
-
 /-! ## A035220.P7492723662052999917
 
 `A067742(A306831(A292583(A306831(A292583(n+1)))))`
@@ -4068,21 +4022,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035225.P7881964358982442435
-
-/-! ## A035225.P16708613813387398285
-
-`A035193(A297002(n+1)%A095811(n+1))`
--/
-
-namespace A035225.P16708613813387398285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035193 (Int.tmod (A297002 (n + 1)) (A095811 (n + 1))).toNat
-
-end
-
-end A035225.P16708613813387398285
 
 /-! ## A035225.P12750075901529030779
 

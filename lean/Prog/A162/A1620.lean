@@ -21,6 +21,7 @@ import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002

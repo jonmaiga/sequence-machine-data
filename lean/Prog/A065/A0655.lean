@@ -100,6 +100,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -7048,6 +7050,10 @@ namespace A065532
 def P10043928354851796220.Spec : Prop :=
   ∀ n, P10043928354851796220.a n = A065532 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P10043928354851796220.correct : P10043928354851796220.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A065532] [A065532.P10043928354851796220.a, A065532.P11573010565156108803.a] []
+
 end A065532
 
 /-! ## A065532.P8176887227495632969
@@ -7070,6 +7076,10 @@ namespace A065532
 /-- `or(3, 6*n*8*n-1)` -/
 def P8176887227495632969.Spec : Prop :=
   ∀ n, P8176887227495632969.a n = A065532 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P8176887227495632969.correct : P8176887227495632969.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A065532] [A065532.P8176887227495632969.a, A065532.P11573010565156108803.a] []
 
 end A065532
 
@@ -7123,6 +7133,10 @@ namespace A065532
 /-- `xor(1, A158638(n)-3)` -/
 def P7856803412257344023.Spec : Prop :=
   ∀ n, P7856803412257344023.a n = A065532 n
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7856803412257344023.correct : P7856803412257344023.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A065532] [A065532.P7856803412257344023.a, A065532.P11573010565156108803.a] [A158638, A158638.P7332495969947453421.a]
 
 end A065532
 
@@ -7723,21 +7737,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A065548.P10483429948428229442
-
-/-! ## A065548.P17327090249445027558
-
-`A008620(A325966(n+1)%A202240(n+2))`
--/
-
-namespace A065548.P17327090249445027558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008620 (Int.tmod (A325966 (n + 1)) (A202240 (n + 2))).toNat
-
-end
-
-end A065548.P17327090249445027558
 
 /-! ## A065548.P13363891629434158316
 
@@ -9816,24 +9815,6 @@ end A065572.P12672196793618677881
 
 The programs for A065574, there is no canonical definition to state claims against.
 -/
-
-/-! ## A065574.P15808629855018376931
-
-`record[A144150(3*n+2)%A216824(n+1)]`
--/
-
-namespace A065574.P15808629855018376931
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A144150 (3 * n + 2)) (A216824 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A065574.P15808629855018376931
 
 /-! ## A065574.P17014490107137114486
 

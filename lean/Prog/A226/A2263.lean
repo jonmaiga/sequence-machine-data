@@ -103,7 +103,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -7698,21 +7697,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226398.P9597029708026313431
-
-/-! ## A226398.P14289704192211730711
-
-`A226399(A193592(n)%A202463(n+1))`
--/
-
-namespace A226398.P14289704192211730711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226399 (Int.tmod (A193592 n) (A202463 (n + 1))).toNat
-
-end
-
-end A226398.P14289704192211730711
 
 /-!
 # A226399: Number of nondecreasing -n..n vectors of length 2 whose dot product with some nonincreasing -n..n vector equals 2.

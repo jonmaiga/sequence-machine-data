@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -108,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3865,6 +3865,10 @@ namespace A096941
 /-- `∑[∑[4-xor(n, -1)]]` -/
 def P12620152111435495848.Spec : Prop :=
   ∀ n, P12620152111435495848.a n = A096941 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P12620152111435495848.correct : P12620152111435495848.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A096941] [A096941.P12620152111435495848.f2, A096941.P12620152111435495848.f1, A096941.P12620152111435495848.a, A096941.P2913443636160933883.a] []
 
 end A096941
 
@@ -16395,24 +16399,6 @@ end A096997.P1083937933094398128
 
 The programs for A096998, there is no canonical definition to state claims against.
 -/
-
-/-! ## A096998.P12064477728422971311
-
-`∑{d}[A096850(n+1), #%A351890(n+1)]`
--/
-
-namespace A096998.P12064477728422971311
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096850 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, Int.tmod (d : ℤ) (A351890 (n + 1))
-
-end
-
-end A096998.P12064477728422971311
 
 /-! ## A096998.P10359528490129789828
 

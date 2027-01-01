@@ -3941,21 +3941,6 @@ end
 
 end A337766.P10636034821934723639
 
-/-! ## A337766.P16529375725327405963
-
-`ceil((n+3)²/24)%A075275(n+4)`
--/
-
-namespace A337766.P16529375725327405963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈((n + 3) ^ 2 : ℚ) / 24⌉ (A075275 (n + 4))
-
-end
-
-end A337766.P16529375725327405963
-
 /-! ## A337766.P2680807416895513700
 
 `A048766(A196087(n+2))`
@@ -5469,21 +5454,6 @@ end A337786.P4169810864616074085
 
 The programs for A337787, there is no canonical definition to state claims against.
 -/
-
-/-! ## A337787.P2798235282342358862
-
-`A017980(A260437(n+1)%A005849(n+1))`
--/
-
-namespace A337787.P2798235282342358862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017980 (Int.tmod (A260437 (n + 1)) (A005849 (n + 1))).toNat
-
-end
-
-end A337787.P2798235282342358862
 
 /-! ## A337787.P13720700703185013500
 

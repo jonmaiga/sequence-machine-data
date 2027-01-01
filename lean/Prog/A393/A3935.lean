@@ -270,21 +270,6 @@ end
 
 end A393509.P15125717659790344520
 
-/-! ## A393509.P18189932118405278342
-
-`A393515(n)%A079873(n+1)`
--/
-
-namespace A393509.P18189932118405278342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A393515 n) (A079873 (n + 1))
-
-end
-
-end A393509.P18189932118405278342
-
 /-!
 # A393510: Number of partitions of n having four times as many even parts as odd.
 
@@ -507,21 +492,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A393514.P9272015729701708081
-
-/-! ## A393514.P16495480927982185399
-
-`A038718(n+1)%A325886(n+1)-n`
--/
-
-namespace A393514.P16495480927982185399
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A038718 (n + 1)) (A325886 (n + 1)) - (n : ℤ)
-
-end
-
-end A393514.P16495480927982185399
 
 /-! ## A393514.P18385158294093778200
 
@@ -1965,42 +1935,6 @@ end A393557.P10897084184626299493
 The programs for A393558, there is no canonical definition to state claims against.
 -/
 
-/-! ## A393558.P7841261457785613023
-
-`record[A262966(n%A130428(3*(n+1)))]`
--/
-
-namespace A393558.P7841261457785613023
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262966 (Int.tmod (n : ℤ) (A130428 (3 * (n + 1)))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A393558.P7841261457785613023
-
-/-! ## A393558.P13529616424413219231
-
-`record[A262938(3*n)%A130428(3*(n+1))]`
--/
-
-namespace A393558.P13529616424413219231
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A262938 (3 * n)) (A130428 (3 * (n + 1)))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A393558.P13529616424413219231
-
 /-! ## A393558.P16765570222356582607
 
 `record[A262966(n)+A000007(A262968(n))]`
@@ -2036,24 +1970,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A393558.P15222647264876847699
-
-/-! ## A393558.P3157959393030942779
-
-`record[A262966(n)%A259306(A172179(n+1))]`
--/
-
-namespace A393558.P3157959393030942779
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A262966 n) (A259306 (A172179 (n + 1)).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A393558.P3157959393030942779
 
 /-!
 # A393559: Expansion of Product_{i>=1, j>=0} (1 + x^(i * 7^j)) / (1 - x^(i * 7^j)).

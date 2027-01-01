@@ -70,7 +70,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -5239,50 +5238,20 @@ end
 
 end A234287.P5600148229611894274
 
-/-! ## A234287.P3355993265050255959
+/-! ## A234287.P618673932133853607
 
-`A001221(A234002(n+1))+dr(A223708(n+2+n))`
+`A001221(A234002(n+1))+A223708(n+2+n)`
 -/
 
-namespace A234287.P3355993265050255959
+namespace A234287.P618673932133853607
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (A234002 (n + 1)).toNat + (SequenceMachineLib.digitalRoot (A223708 (n + 2 + n)) : ℤ)
+  A001221 (A234002 (n + 1)).toNat + A223708 (n + 2 + n)
 
 end
 
-end A234287.P3355993265050255959
-
-/-! ## A234287.P17455978274014925730
-
-`A001221(A234002(n+1))+A001222(2^A223708(n+2+n))`
--/
-
-namespace A234287.P17455978274014925730
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (A234002 (n + 1)).toNat + A001222 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A223708 (n + 2 + n) : ℤ))).toNat
-
-end
-
-end A234287.P17455978274014925730
-
-/-! ## A234287.P8635196816382790148
-
-`A001221(A234002(n+1))+A223708(n+2+n)%A000041(n+2)`
--/
-
-namespace A234287.P8635196816382790148
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (A234002 (n + 1)).toNat + Int.tmod (A223708 (n + 2 + n)) (A000041 (n + 2))
-
-end
-
-end A234287.P8635196816382790148
+end A234287.P618673932133853607
 
 /-!
 # A234289: E.g.f. satisfies: A(x) = 1 + A(x)^2 * Integral 1/A(x) dx.

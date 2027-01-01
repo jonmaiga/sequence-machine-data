@@ -112,6 +112,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6820,21 +6821,6 @@ end
 
 end A190161.P13956538952640779973
 
-/-! ## A190161.P11387375416878228558
-
-`A187257(n)+A187257(n)%A167539(n+1)`
--/
-
-namespace A190161.P11387375416878228558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187257 n + Int.tmod (A187257 n) (A167539 (n + 1))
-
-end
-
-end A190161.P11387375416878228558
-
 /-!
 # A190162: Number of peakless Motzkin paths of length n containing no subwords of type dh^ju (j>=1), where u=(1,1), h=(1,0), and d=(1,-1) (can be easily expressed using RNA secondary structure terminology).
 
@@ -6957,21 +6943,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190163.P2944201347945573024
-
-/-! ## A190163.P12614155029826288062
-
-`A187259(n)-(A187257(n)+A187257(n)%A167539(n+1))`
--/
-
-namespace A190163.P12614155029826288062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187259 n - (A187257 n + Int.tmod (A187257 n) (A167539 (n + 1)))
-
-end
-
-end A190163.P12614155029826288062
 
 /-! ## A190163.P13785712879043173930
 
@@ -8178,6 +8149,10 @@ namespace A190176
 /-- `2*(3+xor(-1, n)²)²` -/
 def P3777265883838470067.Spec : Prop :=
   ∀ n, P3777265883838470067.a n = A190176 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3777265883838470067.correct : P3777265883838470067.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A190176] [A190176.P3777265883838470067.a, A190176.P12471237421065287561.a] []
 
 end A190176
 

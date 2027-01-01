@@ -22,7 +22,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -109,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -6395,6 +6395,10 @@ namespace A048861
 def P15547800220303192964.Spec : Prop :=
   ∀ n, P15547800220303192964.a n = A048861 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P15547800220303192964.correct : P15547800220303192964.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A048861] [A048861.P15547800220303192964.a, A048861.P10845564465953315184.a] []
+
 end A048861
 
 /-! ## A048861.P16091758911048480695
@@ -7315,6 +7319,38 @@ def P15541426400022115275.Spec : Prop :=
 
 end A048865
 
+/-! ## A048865.P16405856828879396940
+
+`∑[∑{p}[n+1, floor(#/(n+1))]]-∑{p}[n+1, 2]/2`
+-/
+
+namespace A048865.P16405856828879396940
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f2 n), ⌊(p : ℚ) / (n + 1 : ℚ)⌋
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) - ((∑ p ∈ Nat.primeFactors (f3 n), 2 : ℕ) : ℚ) / 2
+
+end
+
+end A048865.P16405856828879396940
+
+namespace A048865
+
+/-- `∑[∑{p}[n+1, floor(#/(n+1))]]-∑{p}[n+1, 2]/2` -/
+def P16405856828879396940.Spec : Prop :=
+  ∀ n, P16405856828879396940.a n = (A048865 (n + 1) : ℚ)
+
+end A048865
+
 /-! ## A048865.P16527659980235951166
 
 `∑[∑{e}[1+n, #]!%2]-(∑{p}[n+1, gcd(n, #)]+1)`
@@ -7344,38 +7380,6 @@ namespace A048865
 /-- `∑[∑{e}[1+n, #]!%2]-(∑{p}[n+1, gcd(n, #)]+1)` -/
 def P16527659980235951166.Spec : Prop :=
   ∀ n, P16527659980235951166.a n = A048865 (n + 1)
-
-end A048865
-
-/-! ## A048865.P2944075777168318241
-
-`∑[∑{p}[n+1, floor(#/(n+1))]]-∑{p}[n+1, 2%#²]/2`
--/
-
-namespace A048865.P2944075777168318241
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), ⌊(p : ℚ) / (n + 1 : ℚ)⌋
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) - ((∑ p ∈ Nat.primeFactors (f3 n), 2 % p ^ 2 : ℕ) : ℚ) / 2
-
-end
-
-end A048865.P2944075777168318241
-
-namespace A048865
-
-/-- `∑[∑{p}[n+1, floor(#/(n+1))]]-∑{p}[n+1, 2%#²]/2` -/
-def P2944075777168318241.Spec : Prop :=
-  ∀ n, P2944075777168318241.a n = (A048865 (n + 1) : ℚ)
 
 end A048865
 

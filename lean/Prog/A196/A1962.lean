@@ -705,21 +705,6 @@ end A196209.P8229165505618433455
 The programs for A196210, there is no canonical definition to state claims against.
 -/
 
-/-! ## A196210.P2147620726956680500
-
-`A196477(n+1)%A138667(n+1)`
--/
-
-namespace A196210.P2147620726956680500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196477 (n + 1)) (A138667 (n + 1))
-
-end
-
-end A196210.P2147620726956680500
-
 /-! ## A196210.P17759929863873204532
 
 `A196477(n+1)+A000007(A207845(n+1))`
@@ -2673,21 +2658,6 @@ end
 
 end A196228.P2450330773251786591
 
-/-! ## A196228.P6505930841037211141
-
-`A133364(n+1)%A000664(n)`
--/
-
-namespace A196228.P6505930841037211141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A133364 (n + 1)) (A000664 n)
-
-end
-
-end A196228.P6505930841037211141
-
 /-! ## A196228.P622855546871924327
 
 `and(A002223(n+1), A133364(n+1))`
@@ -2821,21 +2791,6 @@ end A196230.P3391365921240033909
 
 The programs for A196231, there is no canonical definition to state claims against.
 -/
-
-/-! ## A196231.P5594297258341026468
-
-`A161700(A248112(n+1)%A221792(2*(n+1)))`
--/
-
-namespace A196231.P5594297258341026468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161700 (Int.tmod (A248112 (n + 1)) (A221792 (2 * (n + 1)))).toNat
-
-end
-
-end A196231.P5594297258341026468
 
 /-! ## A196231.P11756418570208912893
 
@@ -3757,24 +3712,6 @@ end A196264.P3673055086133571854
 
 The programs for A196265, there is no canonical definition to state claims against.
 -/
-
-/-! ## A196265.P183919687407317933
-
-`∑[A064723(n+1)%A096695(n)]`
--/
-
-namespace A196265.P183919687407317933
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A064723 (n + 1)) (A096695 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A196265.P183919687407317933
 
 /-! ## A196265.P7398612921868135578
 
@@ -6442,42 +6379,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196287.P15630575056827247822
-
-/-! ## A196287.P16142958935548717522
-
-`A196314(n+1)%∑[A174111(n)]`
--/
-
-namespace A196287.P16142958935548717522
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174111 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196314 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A196287.P16142958935548717522
-
-/-! ## A196287.P4136720075681296663
-
-`A196337(n+1)%∑[A174111(n)]`
--/
-
-namespace A196287.P4136720075681296663
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174111 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196337 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A196287.P4136720075681296663
 
 /-! ## A196287.P12646567702049442956
 

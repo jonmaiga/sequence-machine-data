@@ -106,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -4038,6 +4039,10 @@ namespace A059722
 def P16466330944386910457.Spec : Prop :=
   ∀ n, P16466330944386910457.a n = A059722 n
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16466330944386910457.correct : P16466330944386910457.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A059722] [A059722.P16466330944386910457.a, A059722.P11059442351168334169.a] []
+
 end A059722
 
 /-! ## A059722.P5316487693381987774
@@ -4060,6 +4065,10 @@ namespace A059722
 /-- `n*xor(1, (n-1)*2*n)` -/
 def P5316487693381987774.Spec : Prop :=
   ∀ n, P5316487693381987774.a n = A059722 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P5316487693381987774.correct : P5316487693381987774.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A059722] [A059722.P5316487693381987774.a, A059722.P11059442351168334169.a] []
 
 end A059722
 
@@ -12062,21 +12071,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059796.P3515409429860347083
-
-/-! ## A059796.P5542692481757537988
-
-`A060717(A008619(n))%A008619(A060717(n+3))`
--/
-
-namespace A059796.P5542692481757537988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060717 (A008619 n).toNat) (A008619 (A060717 (n + 3)).toNat)
-
-end
-
-end A059796.P5542692481757537988
 
 /-!
 # A059797: Second in a series of arrays counting standard tableaux by partition type.

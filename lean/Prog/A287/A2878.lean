@@ -36,6 +36,7 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -65,7 +66,6 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
@@ -5446,20 +5446,20 @@ end A287854.P8356237529309047138
 The programs for A287855, there is no canonical definition to state claims against.
 -/
 
-/-! ## A287855.P694362067018776208
+/-! ## A287855.P9224204730956984773
 
-`and(ceil(2^or(1, n-1)), A166956(2^n+n%2+1))`
+`and(ceil(2^or(1, n-1)), A166956(2^n+n+1))`
 -/
 
-namespace A287855.P694362067018776208
+namespace A287855.P9224204730956984773
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land ⌈(2 : ℚ) ^ (Int.lor 1 ((n : ℤ) - 1) : ℤ)⌉ (A166956 (2 ^ n + (n % 2 + 1)))
+  Int.land ⌈(2 : ℚ) ^ (Int.lor 1 ((n : ℤ) - 1) : ℤ)⌉ (A166956 (2 ^ n + (n + 1)))
 
 end
 
-end A287855.P694362067018776208
+end A287855.P9224204730956984773
 
 /-!
 # A287856: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 369", based on the 5-celled von Neumann neighborhood.
@@ -6832,21 +6832,6 @@ end
 
 end A287874.P4173623083573689179
 
-/-! ## A287874.P18347250416179895235
-
-`A230625(n+1)+A228071(A230625(n+1)%A031451(n+1))`
--/
-
-namespace A287874.P18347250416179895235
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230625 (n + 1) + A228071 (Int.tmod (A230625 (n + 1)) (A031451 (n + 1))).toNat
-
-end
-
-end A287874.P18347250416179895235
-
 /-! ## A287874.P9568360078006840481
 
 `A185544(2*A230625(n+1))`
@@ -7129,24 +7114,6 @@ end
 
 end A287881.P13215425900738973473
 
-/-! ## A287881.P12531203494282801783
-
-`∑[A080670(n-log2(1/2))%A103206(n)]`
--/
-
-namespace A287881.P12531203494282801783
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080670 (SequenceMachineLib.roundAway ((n : ℝ) - Real.logb 2 ((1 : ℚ) / 2 : ℝ))).toNat) (A103206 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A287881.P12531203494282801783
-
 /-!
 # A287882: a(n) = Sum_{ i <= n, i squarefree} A080670(i).
 
@@ -7299,24 +7266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A287883.P7126437255241288888
-
-/-! ## A287883.P1940184857749586208
-
-`∑[A037276(n-log2(1/2))%A167498(n)]`
--/
-
-namespace A287883.P1940184857749586208
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A037276 (SequenceMachineLib.roundAway ((n : ℝ) - Real.logb 2 ((1 : ℚ) / 2 : ℝ))).toNat) (A167498 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A287883.P1940184857749586208
 
 /-! ## A287883.P13776636303988957669
 

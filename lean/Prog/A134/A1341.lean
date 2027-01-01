@@ -56,7 +56,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -107,7 +106,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -10766,29 +10764,6 @@ namespace A134183
 /-- `lcm(2, n*2^n²)/2` -/
 def P1245374070608343540.Spec : Prop :=
   ∀ n, P1245374070608343540.a n = (A134183 n : ℚ)
-
-end A134183
-
-/-! ## A134183.P8335982586566934516
-
-`n*2^(n%(n+1))²/2`
--/
-
-namespace A134183.P8335982586566934516
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n * 2 ^ (n % (n + 1)) ^ 2 : ℚ) / 2
-
-end
-
-end A134183.P8335982586566934516
-
-namespace A134183
-
-/-- `n*2^(n%(n+1))²/2` -/
-def P8335982586566934516.Spec : Prop :=
-  ∀ n, P8335982586566934516.a n = (A134183 n : ℚ)
 
 end A134183
 

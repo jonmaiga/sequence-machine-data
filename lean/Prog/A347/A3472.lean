@@ -107,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
@@ -942,21 +943,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347221.P2746548175529352869
-
-/-! ## A347221.P7823828392557702278
-
-`A022905(A002260(n+1)%A242323(n))`
--/
-
-namespace A347221.P7823828392557702278
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022905 (Int.tmod (A002260 (n + 1)) (A242323 (n + 36))).toNat
-
-end
-
-end A347221.P7823828392557702278
 
 /-!
 # A347222: Numbers k for which sigma(k)/k = 12/5.
@@ -6459,21 +6445,6 @@ end
 
 end A347266.P18392717105547930424
 
-/-! ## A347266.P13637469358894034610
-
-`A080719(A347765(n+1)%A115798(n+3))`
--/
-
-namespace A347266.P13637469358894034610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080719 (Int.tmod (A347765 (n + 1)) (A115798 (n + 3))).toNat
-
-end
-
-end A347266.P13637469358894034610
-
 /-!
 # A347267: a(n) is the first term of the n-th 3x+1 sequence that shares infinitely many 1's with the 3x+1 sequence that starts at 1.
 
@@ -8568,6 +8539,10 @@ namespace A347286
 /-- `n+1-∑{d}[n+1, or(#, -2)+2]` -/
 def P7513940243565842836.Spec : Prop :=
   ∀ n, P7513940243565842836.a n = A347286 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P7513940243565842836.correct : P7513940243565842836.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A347286] [A347286.P7513940243565842836.f1, A347286.P7513940243565842836.a, A347286.P5792309838125408870.a] [A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a]
 
 end A347286
 

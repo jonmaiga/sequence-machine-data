@@ -2845,21 +2845,6 @@ end
 
 end A318933.P17179192880986611798
 
-/-! ## A318933.P11674686649158372808
-
-`A134108(A318932(1+n))%A155933(A151707(n))`
--/
-
-namespace A318933.P11674686649158372808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A134108 (A318932 (1 + n)).toNat) (A155933 (A151707 n).toNat)
-
-end
-
-end A318933.P11674686649158372808
-
 /-! ## A318933.P5148078685866186862
 
 `A134108(A318932(n+1)^A178334(n))`
@@ -5870,7 +5855,7 @@ end A318951.P1662075344254737257
 /-!
 # A318952: a(n) = Sum_{d|n} (sigma(n) mod sigma(d)).
 
-The programs for A318952, the canonical program `A318952.P11663603652040292718` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A318952 has offset 1).
+The programs for A318952, the canonical program `A318952.P11663603652040292718` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A318952 has offset 1).
 
 The definition of A318952 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000203(n+1)%A000203(#)]` (program `A318952.P11663603652040292718`, by `A318952.P11663603652040292718.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5879,7 +5864,7 @@ The definition of A318952 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, A000203(n+1)%A000203(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A318952
@@ -10043,21 +10028,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A318991.P3733894747232459558
-
-/-! ## A318991.P3392938400573333805
-
-`A347457(n+1)%A002762(n)`
--/
-
-namespace A318991.P3392938400573333805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347457 (n + 1)) (A002762 n)
-
-end
-
-end A318991.P3392938400573333805
 
 /-!
 # A318992: Numbers whose consecutive prime indices are not all divisible.

@@ -100,8 +100,9 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -160,21 +161,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173800.P17898125087828714881
-
-/-! ## A173800.P9332823877258100008
-
-`A003278(A059912(n+1)%A329318(2*(n+2)))`
--/
-
-namespace A173800.P9332823877258100008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003278 (Int.tmod (A059912 (n + 1)) (A329318 (2 * (n + 2)))).toNat
-
-end
-
-end A173800.P9332823877258100008
 
 /-! ## A173800.P817178096251616840
 
@@ -256,21 +242,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173801.P11879914500133026368
-
-/-! ## A173801.P1924481578317374959
-
-`A164336(A002033(n)%A087356(n))`
--/
-
-namespace A173801.P1924481578317374959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A164336 (Int.tmod (A002033 n) (A087356 n)).toNat
-
-end
-
-end A173801.P1924481578317374959
 
 /-!
 # A173802: a(n) = (5*10^n - 23)/9.
@@ -1228,6 +1199,10 @@ namespace A173804
 def P12174889396832081029.Spec : Prop :=
   ∀ n, P12174889396832081029.a n = A173804 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P12174889396832081029.correct : P12174889396832081029.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A173804] [A173804.P12174889396832081029.a, A173804.P12375916628944862168.a] [A002279, A002279.P353217221656750870.a]
+
 end A173804
 
 /-! ## A173804.P4103717508317570585
@@ -1809,6 +1784,10 @@ namespace A173805
 /-- `or(1, 10*A002280(n))` -/
 def P8448804795261275650.Spec : Prop :=
   ∀ n, P8448804795261275650.a n = A173805 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P8448804795261275650.correct : P8448804795261275650.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A173805] [A173805.P8448804795261275650.a, A173805.P10966824229454968784.a] [A002280, A002280.P16042412326128935504.a]
 
 end A173805
 
@@ -2971,6 +2950,10 @@ namespace A173808
 /-- `xor(1, 7*A002275(n+1)+1)` -/
 def P2313931247947267319.Spec : Prop :=
   ∀ n, P2313931247947267319.a n = A173808 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_window_references`. -/
+theorem P2313931247947267319.correct : P2313931247947267319.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window_references [A173808] [A173808.P2313931247947267319.a, A173808.P859974266253433326.a] [A002275, A002275.P11331712682657475845.a]
 
 end A173808
 
@@ -5120,6 +5103,10 @@ namespace A173813
 def P2066636585159293006.Spec : Prop :=
   ∀ n, P2066636585159293006.a n = A173813 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P2066636585159293006.correct : P2066636585159293006.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173813] [A173813.P2066636585159293006.a, A173813.P6758449640873830313.a] []
+
 end A173813
 
 /-! ## A173813.P4021679287355624040
@@ -5808,21 +5795,6 @@ end A173819.P4255919677966367275
 
 The programs for A173821, there is no canonical definition to state claims against.
 -/
-
-/-! ## A173821.P8794315663003609790
-
-`A107408(A181440(n+1))%A258700(n)`
--/
-
-namespace A173821.P8794315663003609790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A107408 (A181440 (n + 1)).toNat) (A258700 n)
-
-end
-
-end A173821.P8794315663003609790
 
 /-! ## A173821.P12670005483013637485
 
@@ -8013,6 +7985,10 @@ namespace A173835
 /-- `and(-1, 10^n+n+n)` -/
 def P3354598282827067089.Spec : Prop :=
   ∀ n, P3354598282827067089.a n = A173835 n
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P3354598282827067089.correct : P3354598282827067089.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A173835] [A173835.P3354598282827067089.a, A173835.P3826996972973810885.a] []
 
 end A173835
 
@@ -11932,21 +11908,6 @@ end A173882
 The programs for A173884, there is no canonical definition to state claims against.
 -/
 
-/-! ## A173884.P8912698087800649219
-
-`A262401(A342891(n)%A234517(3*n+5))`
--/
-
-namespace A173884.P8912698087800649219
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262401 (Int.tmod (A342891 n) (A234517 (3 * n + 5))).toNat
-
-end
-
-end A173884.P8912698087800649219
-
 /-! ## A173884.P4858092362951692100
 
 `A004525(A176791(n)%A011554(n+1))*A022166(n)`
@@ -12162,21 +12123,6 @@ end A173887.P8476944562246904080
 
 The programs for A173889, there is no canonical definition to state claims against.
 -/
-
-/-! ## A173889.P2262831202627437573
-
-`A005179(A322620(n)%A135790(3*n+1))`
--/
-
-namespace A173889.P2262831202627437573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005179 (Int.tmod (A322620 n) (A135790 (3 * n + 1))).toNat
-
-end
-
-end A173889.P2262831202627437573
 
 /-! ## A173889.P3362489166155253591
 

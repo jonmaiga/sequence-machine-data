@@ -90,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5830,21 +5829,6 @@ end
 
 end A317090.P8987611056053094404
 
-/-! ## A317090.P16881646255114227940
-
-`A361393(n+1)%A002189(n)`
--/
-
-namespace A317090.P16881646255114227940
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A361393 (n + 1)) (A002189 n)
-
-end
-
-end A317090.P16881646255114227940
-
 /-! ## A317090.P8947739171715794330
 
 `lcm(A123271(n+2), A361393(n+1))`
@@ -6097,21 +6081,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A317092.P13801430998613996905
-
-/-! ## A317092.P1079235502996937135
-
-`A349810(n+1)%A002762(n)`
--/
-
-namespace A317092.P1079235502996937135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349810 (n + 1)) (A002762 n)
-
-end
-
-end A317092.P1079235502996937135
 
 /-!
 # A317094: a(n) = (n + 1)^2 + n!*L_n(-1), where L_n(x) is the Laguerre polynomial.

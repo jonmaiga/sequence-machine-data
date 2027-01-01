@@ -3557,6 +3557,21 @@ end
 
 end A117726.P2651668939360173878
 
+/-! ## A117726.P8046236961776196836
+
+`A005843(A117728(n+1))`
+-/
+
+namespace A117726.P8046236961776196836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005843 (A117728 (n + 1)).toNat
+
+end
+
+end A117726.P8046236961776196836
+
 /-! ## A117726.P1277211921857765579
 
 `A000267(A117728(1+n)²)`
@@ -3661,21 +3676,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A117726.P11758557997911727274
-
-/-! ## A117726.P9353162790459560108
-
-`A005843(A117728(n+1)%(n+2))`
--/
-
-namespace A117726.P9353162790459560108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A117728 (n + 1)) (n + 2 : ℤ)).toNat
-
-end
-
-end A117726.P9353162790459560108
 
 /-!
 # A117727: Partial sums of A051109.
@@ -9514,21 +9514,6 @@ end
 
 end A117775.P11585267779055306356
 
-/-! ## A117775.P3895873662206867910
-
-`a(n-1)+A117776(n+1)%A001792(n)` with `a(0)=1`
--/
-
-namespace A117775.P3895873662206867910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A117776 (n + 1)) (A001792 n)
-
-end
-
-end A117775.P3895873662206867910
-
 /-!
 # A117776: Total number of palindromic primes in base 3 with n digits.
 
@@ -9775,21 +9760,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A117783.P8680477477101302971
-
-/-! ## A117783.P2504401400967119471
-
-`a(n-1)+A117784(n+1)%A117787(n+1)` with `a(0)=3`
--/
-
-namespace A117783.P2504401400967119471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + Int.tmod (A117784 (n + 1)) (A117787 (n + 1))
-
-end
-
-end A117783.P2504401400967119471
 
 /-!
 # A117785: Total number of palindromic primes in base 8 below 8^n.

@@ -574,42 +574,6 @@ end
 
 end A367505.P999638972726624885
 
-/-! ## A367505.P8020019184751730354
-
-`A299478(A007318(n)%A209864(n+4))`
--/
-
-namespace A367505.P8020019184751730354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A299478 (Int.tmod (A007318 n) (A209864 (n + 4))).toNat
-
-end
-
-end A367505.P8020019184751730354
-
-/-! ## A367505.P3859420235034194669
-
-`A268335(A001263(n+1)%(lt[9, A241146(n+1)]+1))`
--/
-
-namespace A367505.P3859420235034194669
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  9
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241146 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A268335 (Int.tmod (A001263 (n + 1)) (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n + 1 : ℤ)).toNat
-
-end
-
-end A367505.P3859420235034194669
-
 /-!
 # A367506: a(n) = Sum_{d|n} (d+n)^n.
 
@@ -2057,6 +2021,29 @@ def P5239153537617971608.Spec : Prop :=
 
 end A367516
 
+/-! ## A367516.P576310087046299353
+
+`A359411(A367513(n+1))`
+-/
+
+namespace A367516.P576310087046299353
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359411 (A367513 (n + 1)).toNat
+
+end
+
+end A367516.P576310087046299353
+
+namespace A367516
+
+/-- `A359411(A367513(n+1))` -/
+def P576310087046299353.Spec : Prop :=
+  ∀ n, P576310087046299353.a n = A367516 (n + 1)
+
+end A367516
+
 /-! ## A367516.P3947232834097842134
 
 `A000005(∏{p}[A270419(n+1), #])`
@@ -2080,29 +2067,6 @@ namespace A367516
 /-- `A000005(∏{p}[A270419(n+1), #])` -/
 def P3947232834097842134.Spec : Prop :=
   ∀ n, P3947232834097842134.a n = A367516 (n + 1)
-
-end A367516
-
-/-! ## A367516.P3682514142732309629
-
-`A359411(A367513(n+1)%A151800(n))`
--/
-
-namespace A367516.P3682514142732309629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359411 (Int.tmod (A367513 (n + 1)) (A151800 n)).toNat
-
-end
-
-end A367516.P3682514142732309629
-
-namespace A367516
-
-/-- `A359411(A367513(n+1)%A151800(n))` -/
-def P3682514142732309629.Spec : Prop :=
-  ∀ n, P3682514142732309629.a n = A367516 (n + 1)
 
 end A367516
 
@@ -4721,21 +4685,6 @@ end
 
 end A367578.P4166799612316566955
 
-/-! ## A367578.P4527307296052141232
-
-`A367646(n)%A367350(2^(n+1))`
--/
-
-namespace A367578.P4527307296052141232
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367646 n) (A367350 (2 ^ (n + 1)))
-
-end
-
-end A367578.P4527307296052141232
-
 /-! ## A367578.P3860466172082125035
 
 `A367646(n)+A000038(A056040(n))`
@@ -4978,21 +4927,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A367581.P15949199948588087600
-
-/-! ## A367581.P1069821833703400257
-
-`A000720(A367580(n+1)%A075929(n))`
--/
-
-namespace A367581.P1069821833703400257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (Int.tmod (A367580 (n + 1)) (A075929 n)).toNat
-
-end
-
-end A367581.P1069821833703400257
 
 /-!
 # A367582: Triangle read by rows where T(n,k) is the number of integer partitions of n whose multiset multiplicity kernel (in which each multiplicity becomes the least element of that multiplicity), sums to k.

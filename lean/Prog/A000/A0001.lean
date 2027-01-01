@@ -117,6 +117,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6979,6 +6980,10 @@ namespace A000124
 /-- `-xor(∑[n], -1)` -/
 def P6090874209466663506.Spec : Prop :=
   ∀ n, P6090874209466663506.a n = A000124 n
+
+/-- Found by the tactic `bitwise_constants_window`. -/
+theorem P6090874209466663506.correct : P6090874209466663506.Spec := by
+  sequence_tactic Tactics.bitwise_constants_window [A000124] [A000124.P6090874209466663506.f1, A000124.P6090874209466663506.a, A000124.P675563980313077261.a] []
 
 end A000124
 
@@ -17441,33 +17446,6 @@ def P3127407177523818155.Spec : Prop :=
 
 end A000184
 
-/-! ## A000184.P13674796509115806374
-
-`A029887(n)+A029887(n%(n+1))`
--/
-
-namespace A000184.P13674796509115806374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029887 n + A029887 (n % (n + 1))
-
-end
-
-end A000184.P13674796509115806374
-
-namespace A000184
-
-/-- `A029887(n)+A029887(n%(n+1))` -/
-def P13674796509115806374.Spec : Prop :=
-  ∀ n, P13674796509115806374.a n = A000184 (n + 2)
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P13674796509115806374.correct : P13674796509115806374.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A000184] [A000184.P13674796509115806374.a, A000184.P18437926326760812806.a] []
-
-end A000184
-
 /-! ## A000184.P4711549080626218315
 
 `A002802(n+1)+A014916(n+1)-A014916(n+2)`
@@ -19793,29 +19771,6 @@ namespace A000194
 /-- `fp[(1/2+n)²]` -/
 def P4175694050710409934.Spec : Prop :=
   ∀ n, (P4175694050710409934.a n : ℤ) = A000194 n
-
-end A000194
-
-/-! ## A000194.P15906393717367284062
-
-`round(sqrt(n))%(n+1)`
--/
-
-namespace A000194.P15906393717367284062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (n : ℝ))) (n + 1 : ℤ)
-
-end
-
-end A000194.P15906393717367284062
-
-namespace A000194
-
-/-- `round(sqrt(n))%(n+1)` -/
-def P15906393717367284062.Spec : Prop :=
-  ∀ n, P15906393717367284062.a n = A000194 n
 
 end A000194
 

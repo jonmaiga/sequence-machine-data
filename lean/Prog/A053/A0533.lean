@@ -90,6 +90,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -103,6 +104,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.bitwise_constants
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
@@ -1345,29 +1348,6 @@ namespace A053309
 /-- `∑[∑[∑[∑[A053739(n)]]]]` -/
 def P12258218839522078933.Spec : Prop :=
   ∀ n, P12258218839522078933.a n = A053309 n
-
-end A053309
-
-/-! ## A053309.P5488968532311201292
-
-`A053308(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A053309.P5488968532311201292
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A053308 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A053309.P5488968532311201292
-
-namespace A053309
-
-/-- `A053308(n%(n+1))+a(n-1)` -/
-def P5488968532311201292.Spec : Prop :=
-  ∀ n, P5488968532311201292.a n = A053309 n
 
 end A053309
 
@@ -7489,7 +7469,7 @@ end A053343
 /-!
 # A053344: Minimal number of coins needed to pay n cents using coins of denominations 1, 5, 10, 25 cents.
 
-The programs for A053344, the canonical program `A053344.P8859789379505194863` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A053344 has offset 1).
+The programs for A053344, the canonical program `A053344.P8859789379505194863` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A053344 has offset 1).
 
 The definition of A053344 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7498,7 +7478,7 @@ The definition of A053344 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)/25)+floor((n+1)%25/10)+floor(((n+1)%25)%10/5)+(((n+1)%25)%10)%5`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A053344
@@ -10562,6 +10542,10 @@ namespace A053384
 def P12538160490361671472.Spec : Prop :=
   ∀ n, (P12538160490361671472.a n : ℤ) = A053384 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12538160490361671472.correct : P12538160490361671472.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053384] [A053384.P12538160490361671472.a, A053384.P17374399155695077430.a] []
+
 end A053384
 
 /-! ## A053384.P1955517732197522786
@@ -10630,6 +10614,10 @@ namespace A053384
 /-- `val(4+n-n%4, 2)` -/
 def P7583482861481202217.Spec : Prop :=
   ∀ n, (P7583482861481202217.a n : ℤ) = A053384 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P7583482861481202217.correct : P7583482861481202217.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053384] [A053384.P7583482861481202217.a, A053384.P17374399155695077430.a] []
 
 end A053384
 
@@ -10966,6 +10954,10 @@ namespace A053384
 def P17806488103252111366.Spec : Prop :=
   ∀ n, P17806488103252111366.a n = A053384 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17806488103252111366.correct : P17806488103252111366.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053384] [A053384.P17806488103252111366.a, A053384.P17374399155695077430.a] [A053399, A053399.P930982892218265280.a]
+
 end A053384
 
 /-!
@@ -11016,6 +11008,10 @@ namespace A053385
 def P524739402977203803.Spec : Prop :=
   ∀ n, (P524739402977203803.a n : ℤ) = A053385 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P524739402977203803.correct : P524739402977203803.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053385] [A053385.P524739402977203803.a, A053385.P3599445768879549425.a] []
+
 end A053385
 
 /-! ## A053385.P3241675384534833602
@@ -11061,6 +11057,10 @@ namespace A053385
 /-- `val(A244586(n)+1, 2)` -/
 def P15240784468632793803.Spec : Prop :=
   ∀ n, (P15240784468632793803.a n : ℤ) = A053385 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P15240784468632793803.correct : P15240784468632793803.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053385] [A053385.P15240784468632793803.a, A053385.P3599445768879549425.a] [A244586, A244586.P7940218175795131863.a]
 
 end A053385
 
@@ -11480,6 +11480,10 @@ namespace A053386
 def P16127014738669217603.Spec : Prop :=
   ∀ n, (P16127014738669217603.a n : ℤ) = A053386 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16127014738669217603.correct : P16127014738669217603.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053386] [A053386.P16127014738669217603.a, A053386.P17139297223713298876.a] []
+
 end A053386
 
 /-! ## A053386.P16498730227794635736
@@ -11502,6 +11506,10 @@ namespace A053386
 /-- `val(1-xor(or(5, n), -2), 2)` -/
 def P16498730227794635736.Spec : Prop :=
   ∀ n, (P16498730227794635736.a n : ℤ) = A053386 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P16498730227794635736.correct : P16498730227794635736.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053386] [A053386.P16498730227794635736.a, A053386.P17139297223713298876.a] []
 
 end A053386
 
@@ -11663,6 +11671,10 @@ namespace A053386
 /-- `A053385(or(1, n)+1)` -/
 def P17196266045080221677.Spec : Prop :=
   ∀ n, P17196266045080221677.a n = A053386 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P17196266045080221677.correct : P17196266045080221677.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053386] [A053386.P17196266045080221677.a, A053386.P17139297223713298876.a] [A053385, A053385.P3599445768879549425.a]
 
 end A053386
 
@@ -11976,6 +11988,10 @@ namespace A053387
 def P3507792018531651852.Spec : Prop :=
   ∀ n, P3507792018531651852.a n = A053387 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3507792018531651852.correct : P3507792018531651852.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053387] [A053387.P3507792018531651852.a, A053387.P14730065024801768932.a] [A053385, A053385.P3599445768879549425.a]
+
 end A053387
 
 /-! ## A053387.P1444198264410663324
@@ -11998,6 +12014,10 @@ namespace A053387
 /-- `A053399(or(4, n)+1)` -/
 def P1444198264410663324.Spec : Prop :=
   ∀ n, P1444198264410663324.a n = A053387 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P1444198264410663324.correct : P1444198264410663324.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053387] [A053387.P1444198264410663324.a, A053387.P14730065024801768932.a] [A053399, A053399.P930982892218265280.a]
 
 end A053387
 
@@ -12417,6 +12437,10 @@ namespace A053388
 def P18328162566029910057.Spec : Prop :=
   ∀ n, (P18328162566029910057.a n : ℤ) = A053388 (n + 1)
 
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P18328162566029910057.correct : P18328162566029910057.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053388] [A053388.P18328162566029910057.a, A053388.P12284105012130445747.a] []
+
 end A053388
 
 /-! ## A053388.P9216405903384422949
@@ -12546,6 +12570,10 @@ namespace A053388
 def P13946774841234501761.Spec : Prop :=
   ∀ n, P13946774841234501761.a n = A053388 (n + 1)
 
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P13946774841234501761.correct : P13946774841234501761.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053388] [A053388.P13946774841234501761.a, A053388.P12284105012130445747.a] [A053386, A053386.P17139297223713298876.a]
+
 end A053388
 
 /-! ## A053388.P16392497202631931088
@@ -12568,6 +12596,10 @@ namespace A053388
 /-- `A053384(or(5, n))` -/
 def P16392497202631931088.Spec : Prop :=
   ∀ n, P16392497202631931088.a n = A053388 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P16392497202631931088.correct : P16392497202631931088.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053388] [A053388.P16392497202631931088.a, A053388.P12284105012130445747.a] [A053384, A053384.P17374399155695077430.a]
 
 end A053388
 
@@ -12752,6 +12784,10 @@ namespace A053388
 /-- `A053387(or(1, n)+1)` -/
 def P3298009398030422250.Spec : Prop :=
   ∀ n, P3298009398030422250.a n = A053388 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P3298009398030422250.correct : P3298009398030422250.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A053388] [A053388.P3298009398030422250.a, A053388.P12284105012130445747.a] [A053387, A053387.P14730065024801768932.a]
 
 end A053388
 
@@ -13338,6 +13374,10 @@ namespace A053390
 /-- `val(10+and(-10, n), 2)` -/
 def P12017945830816768323.Spec : Prop :=
   ∀ n, (P12017945830816768323.a n : ℤ) = A053390 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P12017945830816768323.correct : P12017945830816768323.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053390] [A053390.P12017945830816768323.a, A053390.P15079143314015217546.a] []
 
 end A053390
 
@@ -14157,6 +14197,10 @@ namespace A053399
 /-- `val(3+and(-3, n), 2)` -/
 def P1145665394085885986.Spec : Prop :=
   ∀ n, (P1145665394085885986.a n : ℤ) = A053399 (n + 1)
+
+/-- Found by the tactic `bitwise_constants`. -/
+theorem P1145665394085885986.correct : P1145665394085885986.Spec := by
+  sequence_tactic Tactics.bitwise_constants [A053399] [A053399.P1145665394085885986.a, A053399.P930982892218265280.a] []
 
 end A053399
 

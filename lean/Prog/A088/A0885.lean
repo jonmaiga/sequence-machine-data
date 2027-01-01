@@ -110,6 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2476,21 +2477,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A088516.P13080225868592954845
-
-/-! ## A088516.P1031302363669728738
-
-`A089555(n+1)+A089555((n+1)%A008574(n+1))`
--/
-
-namespace A088516.P1031302363669728738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089555 (n + 1) + A089555 (Int.tmod (n + 1 : ℤ) (A008574 (n + 1))).toNat
-
-end
-
-end A088516.P1031302363669728738
 
 /-! ## A088516.P4646694828640835545
 
@@ -5487,29 +5473,6 @@ namespace A088530
 /-- `gcd(A001221(n+2), A264857(n+2))` -/
 def P8486450523925433799.Spec : Prop :=
   ∀ n, (P8486450523925433799.a n : ℤ) = A088530 (n + 2)
-
-end A088530
-
-/-! ## A088530.P16078695303116052649
-
-`A082061(A317791(n+2)%A037917(3*n+4))`
--/
-
-namespace A088530.P16078695303116052649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A082061 (Int.tmod (A317791 (n + 2)) (A037917 (3 * n + 4))).toNat
-
-end
-
-end A088530.P16078695303116052649
-
-namespace A088530
-
-/-- `A082061(A317791(n+2)%A037917(3*n+4))` -/
-def P16078695303116052649.Spec : Prop :=
-  ∀ n, P16078695303116052649.a n = A088530 (n + 2)
 
 end A088530
 
@@ -13997,6 +13960,10 @@ namespace A088580
 /-- `-xor(∑{d}[-xor(n, -1), #], -1)` -/
 def P9823011695612014399.Spec : Prop :=
   ∀ n, P9823011695612014399.a n = A088580 (n + 1)
+
+/-- Found by the tactic `bitwise_constants_references`. -/
+theorem P9823011695612014399.correct : P9823011695612014399.Spec := by
+  sequence_tactic Tactics.bitwise_constants_references [A088580] [A088580.P9823011695612014399.f1, A088580.P9823011695612014399.a, A088580.P3089093194242277422.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A088580
 

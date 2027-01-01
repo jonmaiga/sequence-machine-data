@@ -5639,32 +5639,32 @@ def P17821619999845518735.Spec : Prop :=
 
 end A191777
 
-/-! ## A191777.P7069940430045720133
+/-! ## A191777.P17863363548194982225
 
-`eq[1, ((2-a(col(n)+1))%3)²]` with `a(0)=-1, a(1)=1, a(2)=19`
+`eq[1, (2-a(col(n)+1))²]` with `a(0)=-1, a(1)=1, a(2)=19`
 -/
 
-namespace A191777.P7069940430045720133
+namespace A191777.P17863363548194982225
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
 
 def f2 : ℕ → ℤ := SequenceMachineLib.rec [-1, 1, 19] fun n f2 =>
-  Int.tmod (2 - f2 (SequenceMachineLib.triCol n + 1)) 3 ^ 2
+  (2 - f2 (SequenceMachineLib.triCol n + 1)) ^ 2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
 
 end
 
-end A191777.P7069940430045720133
+end A191777.P17863363548194982225
 
 namespace A191777
 
-/-- `eq[1, ((2-a(col(n)+1))%3)²]` -/
-def P7069940430045720133.Spec : Prop :=
-  ∀ n, (P7069940430045720133.a n : ℤ) = A191777 (n + 1)
+/-- `eq[1, (2-a(col(n)+1))²]` -/
+def P17863363548194982225.Spec : Prop :=
+  ∀ n, (P17863363548194982225.a n : ℤ) = A191777 (n + 1)
 
 end A191777
 
@@ -6977,21 +6977,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191789.P8561198573843431595
-
-/-! ## A191789.P9066173951469606470
-
-`A210435(A000078(n+2)%A230146(3*n+1))`
--/
-
-namespace A191789.P9066173951469606470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210435 (Int.tmod (A000078 (n + 2)) (A230146 (3 * n + 1))).toNat
-
-end
-
-end A191789.P9066173951469606470
 
 /-! ## A191789.P5311146384981020373
 
