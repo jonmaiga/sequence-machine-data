@@ -95,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -1085,29 +1084,6 @@ def P1696657117413050109.Spec : Prop :=
 
 end A287618
 
-/-! ## A287618.P621717542707971925
-
-`A050430(A338879(n+1)%A303264(n+1))`
--/
-
-namespace A287618.P621717542707971925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050430 (Int.tmod (A338879 (n + 1)) (A303264 (n + 1))).toNat
-
-end
-
-end A287618.P621717542707971925
-
-namespace A287618
-
-/-- `A050430(A338879(n+1)%A303264(n+1))` -/
-def P621717542707971925.Spec : Prop :=
-  ∀ n, P621717542707971925.a n = A287618 (n + 1)
-
-end A287618
-
 /-!
 # A287619: Number of positive odd solutions to equation x^2 + 39y^2 = 8*(n + 5).
 
@@ -1744,21 +1720,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A287629.P515787903418616541
-
-/-! ## A287629.P14866606488458527729
-
-`A257736(A287951(n)%A066722(2*n+1))`
--/
-
-namespace A287629.P14866606488458527729
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257736 (Int.tmod (A287951 n) (A066722 (2 * n + 1))).toNat
-
-end
-
-end A287629.P14866606488458527729
 
 /-!
 # A287630: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 324", based on the 5-celled von Neumann neighborhood.
@@ -4903,35 +4864,6 @@ def P4041254214486221557.Spec : Prop :=
 
 end A287659
 
-/-! ## A287659.P18085765735726724427
-
-`∑[Δ[floor(ϕ*floor((n+1)/ϕ))]%3+1]`
--/
-
-namespace A287659.P18085765735726724427
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.goldenRatio * (⌊(n + 1 : ℝ) / Real.goldenRatio⌋ : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3 + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A287659.P18085765735726724427
-
-namespace A287659
-
-/-- `∑[Δ[floor(ϕ*floor((n+1)/ϕ))]%3+1]` -/
-def P18085765735726724427.Spec : Prop :=
-  ∀ n, P18085765735726724427.a n = A287659 (n + 1)
-
-end A287659
-
 /-! ## A287659.P3532328619532791863
 
 `Δ[floor(ϕ*(n+1))]+and(2*n+1, 2*n)`
@@ -6032,35 +5964,6 @@ namespace A287665
 /-- `∑[dr(Δ[floor(ϕ*n)])^2]` -/
 def P15382990618839113986.Spec : Prop :=
   ∀ n, (P15382990618839113986.a n : ℤ) = A287665 (n + 1)
-
-end A287665
-
-/-! ## A287665.P3667106320199143169
-
-`∑[(Δ[floor(ϕ*n)]%22)²]`
--/
-
-namespace A287665.P3667106320199143169
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.goldenRatio * (n : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 22 ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A287665.P3667106320199143169
-
-namespace A287665
-
-/-- `∑[(Δ[floor(ϕ*n)]%22)²]` -/
-def P3667106320199143169.Spec : Prop :=
-  ∀ n, P3667106320199143169.a n = A287665 (n + 1)
 
 end A287665
 

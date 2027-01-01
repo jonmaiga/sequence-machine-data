@@ -96,7 +96,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
@@ -4044,42 +4043,6 @@ end A188961.P5694945620492052446
 The programs for A188962, there is no canonical definition to state claims against.
 -/
 
-/-! ## A188962.P5335283310412460411
-
-`(A131923(n)%p?[∑[2^n+2]])!`
--/
-
-namespace A188962.P5335283310412460411
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n + 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (Int.tmod (A131923 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)).toNat
-
-end
-
-end A188962.P5335283310412460411
-
-/-! ## A188962.P15077705095593215569
-
-`(((col(n)+1)*(row(n)-col(n)+1))%A128026(n+1))!`
--/
-
-namespace A188962.P15077705095593215569
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (Int.tmod ((SequenceMachineLib.triCol n + 1 : ℤ) * ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1)) (A128026 (n + 1))).toNat
-
-end
-
-end A188962.P15077705095593215569
-
 /-! ## A188962.P11303712008970290229
 
 `A331084(∑[A287211(n)])!`
@@ -4280,36 +4243,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A188966.P5621310871949740285
-
-/-! ## A188966.P1752570029793980721
-
-`A259783(A003991(n+1))%A349739(n)`
--/
-
-namespace A188966.P1752570029793980721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A259783 (A003991 (n + 1)).toNat) (A349739 n)
-
-end
-
-end A188966.P1752570029793980721
-
-/-! ## A188966.P11897892117729837344
-
-`A000166(A003991(n+1))%A391000(n+1)`
--/
-
-namespace A188966.P11897892117729837344
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000166 (A003991 (n + 1)).toNat) (A391000 (n + 1))
-
-end
-
-end A188966.P11897892117729837344
 
 /-!
 # A188967: Zero-one sequence based on (3n-2): a(A016777(k))=a(k); a(A007494(k))=1-a(k); a(1)=0.

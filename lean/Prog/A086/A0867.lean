@@ -8508,21 +8508,6 @@ end
 
 end A086780.P11775168787444757761
 
-/-! ## A086780.P16102818701814964862
-
-`A318884(n+1)-A086765(n+1)%A086779(n+1)`
--/
-
-namespace A086780.P16102818701814964862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A318884 (n + 1) - Int.tmod (A086765 (n + 1)) (A086779 (n + 1))
-
-end
-
-end A086780.P16102818701814964862
-
 /-!
 # A086781: a(n) is the number of nonzero terms in the expansion of (x-y) * (x^2-y^2) * (x^3-y^3) * ... * (x^n-y^n).
 
@@ -9364,36 +9349,6 @@ end A086785.P2571159411115223941
 
 The programs for A086786, there is no canonical definition to state claims against.
 -/
-
-/-! ## A086786.P9337359499846246604
-
-`A113460(n+1)%A080530(n)`
--/
-
-namespace A086786.P9337359499846246604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A113460 (n + 1)) (A080530 n)
-
-end
-
-end A086786.P9337359499846246604
-
-/-! ## A086786.P8986256853861234871
-
-`A113470(n+1)%A080530(n)`
--/
-
-namespace A086786.P8986256853861234871
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A113470 (n + 1)) (A080530 n)
-
-end
-
-end A086786.P8986256853861234871
 
 /-! ## A086786.P10277931850877896394
 

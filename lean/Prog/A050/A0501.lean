@@ -106,6 +106,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -530,24 +531,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A050104.P13812627077498296000
-
-/-! ## A050104.P11340414709011238342
-
-`2*a(n%Δ[A288623(A027228(n)+1)]-3)` with `a(0)=1, a(1)=3, a(2)=9`
--/
-
-namespace A050104.P11340414709011238342
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A288623 (A027228 n + 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 9] fun n a =>
-  2 * a (Int.tmod (n : ℤ) (f1 (n + 1) - f1 n) - 3).toNat
-
-end
-
-end A050104.P11340414709011238342
 
 /-!
 # A050105: a(n)=position of n in A050104.
@@ -12543,21 +12526,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A050195.P9673679493088628152
-
-/-! ## A050195.P5498901977031066533
-
-`A005378(A000204(n+1))-A293544(n+2)%A270929(3*(n+1))`
--/
-
-namespace A050195.P5498901977031066533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005378 (A000204 (n + 1)).toNat - Int.tmod (A293544 (n + 2)) (A270929 (3 * (n + 1)))
-
-end
-
-end A050195.P5498901977031066533
 
 /-! ## A050195.P13805383421415710629
 

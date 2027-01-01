@@ -216,6 +216,33 @@ def P7160300449673630044.Spec : Prop :=
 
 end A280400
 
+/-! ## A280400.P18297996511422010831
+
+`A219755(n+4)-1+A219755(n+4)-1`
+-/
+
+namespace A280400.P18297996511422010831
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A219755 (n + 4) - 1 + (A219755 (n + 4) - 1)
+
+end
+
+end A280400.P18297996511422010831
+
+namespace A280400
+
+/-- `A219755(n+4)-1+A219755(n+4)-1` -/
+def P18297996511422010831.Spec : Prop :=
+  ∀ n, P18297996511422010831.a n = A280400 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18297996511422010831.correct : P18297996511422010831.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A280400] [A280400.P18297996511422010831.a, A280400.P1395747118551970306.a] [A219755, A219755.P810050337168283635.a]
+
+end A280400
+
 /-! ## A280400.P14559454760082818108
 
 `A279896(n+2)-A074828(A140524(n+1))`
@@ -269,29 +296,6 @@ def P771551195732588077.Spec : Prop :=
 /-- Found by the tactic `window7_closers_references`. -/
 theorem P771551195732588077.correct : P771551195732588077.Spec := by
   sequence_tactic Tactics.window7_closers_references [A280400] [A280400.P771551195732588077.f2, A280400.P771551195732588077.f1, A280400.P771551195732588077.a, A280400.P1395747118551970306.a] [A091596, A091596.P7855994053553994657.a, A279851, A279851.P5125187455035503379.a]
-
-end A280400
-
-/-! ## A280400.P17329870029953808098
-
-`(A219755(n+4)-1)%A352706(n)+A219755(n+4)-1`
--/
-
-namespace A280400.P17329870029953808098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A219755 (n + 4) - 1) (A352706 n) + (A219755 (n + 4) - 1)
-
-end
-
-end A280400.P17329870029953808098
-
-namespace A280400
-
-/-- `(A219755(n+4)-1)%A352706(n)+A219755(n+4)-1` -/
-def P17329870029953808098.Spec : Prop :=
-  ∀ n, P17329870029953808098.a n = A280400 (n + 1)
 
 end A280400
 
@@ -2196,27 +2200,6 @@ end
 end A280415.P8755067992552141613
 
 /-!
-# A280416: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 262", based on the 5-celled von Neumann neighborhood.
-
-The programs for A280416, there is no canonical definition to state claims against.
--/
-
-/-! ## A280416.P17295161411748471195
-
-`A281738(n%A133932(2*n+1))`
--/
-
-namespace A280416.P17295161411748471195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A281738 (Int.tmod (n : ℤ) (A133932 (2 * n + 1))).toNat
-
-end
-
-end A280416.P17295161411748471195
-
-/-!
 # A280417: Number of distinct length-n blocks (a.k.a. subword complexity) of the characteristic sequence of the prime numbers A010051.
 
 The programs for A280417, there is no canonical definition to state claims against.
@@ -4106,27 +4089,6 @@ end
 end A280451.P3415724136632314884
 
 /-!
-# A280452: G.f.: Product_{k>=1, j>=1} (1 + x^(j^2*k^2)).
-
-The programs for A280452, there is no canonical definition to state claims against.
--/
-
-/-! ## A280452.P1925169541592137767
-
-`A065361(A281790(n)%A352540(3*(n+1)))`
--/
-
-namespace A280452.P1925169541592137767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065361 (Int.tmod (A281790 n) (A352540 (3 * (n + 1)))).toNat
-
-end
-
-end A280452.P1925169541592137767
-
-/-!
 # A280454: Expansion of Product_{k>=0} (1 + x^(5*k+1)).
 
 The programs for A280454, there is no canonical definition to state claims against.
@@ -4146,21 +4108,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A280454.P13553027647481936877
-
-/-! ## A280454.P2903007399626025138
-
-`abs(A284314(n)%A194368(n+1))`
--/
-
-namespace A280454.P2903007399626025138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284314 n) (A194368 (n + 1))|
-
-end
-
-end A280454.P2903007399626025138
 
 /-! ## A280454.P5619102140775280128
 
@@ -4324,21 +4271,6 @@ end A280456.P13063237421686964330
 The programs for A280457, there is no canonical definition to state claims against.
 -/
 
-/-! ## A280457.P3282338442493365869
-
-`abs(A284499(n)%A272607(n+1))`
--/
-
-namespace A280457.P3282338442493365869
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A284499 n) (A272607 (n + 1))|
-
-end
-
-end A280457.P3282338442493365869
-
 /-! ## A280457.P17505611349034346881
 
 `gcd(A000038(A152998(n)), A284499(n))`
@@ -4353,21 +4285,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A280457.P17505611349034346881
-
-/-! ## A280457.P13149503504126807529
-
-`sqrt(A284499(n)²%A126105(n+1))`
--/
-
-namespace A280457.P13149503504126807529
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A284499 n ^ 2) (A126105 (n + 1)) : ℝ)
-
-end
-
-end A280457.P13149503504126807529
 
 /-! ## A280457.P7957078886385173338
 

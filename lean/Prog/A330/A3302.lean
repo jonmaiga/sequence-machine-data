@@ -101,7 +101,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2557,21 +2556,6 @@ end A330235.P8051384012565917264
 
 The programs for A330236, there is no canonical definition to state claims against.
 -/
-
-/-! ## A330236.P4363662795127818961
-
-`A302593(n+1)%A378082(2*n+1)`
--/
-
-namespace A330236.P4363662795127818961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A302593 (n + 1)) (A378082 (2 * n + 1))
-
-end
-
-end A330236.P4363662795127818961
 
 /-! ## A330236.P18402097354154122670
 

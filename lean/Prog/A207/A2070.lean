@@ -52,7 +52,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B004.C000
@@ -2919,29 +2918,6 @@ def P4748152241525702159.Spec : Prop :=
 
 end A207034
 
-/-! ## A207034.P8161118889863248789
-
-`A061338(A194602(n)%A141759(n))`
--/
-
-namespace A207034.P8161118889863248789
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061338 (Int.tmod (A194602 n) (A141759 n)).toNat
-
-end
-
-end A207034.P8161118889863248789
-
-namespace A207034
-
-/-- `A061338(A194602(n)%A141759(n))` -/
-def P8161118889863248789.Spec : Prop :=
-  ∀ n, P8161118889863248789.a n = A207034 (n + 1)
-
-end A207034
-
 /-!
 # A207035: Sum of all parts minus the total number of parts of the last section of the set of partitions of n.
 
@@ -3500,32 +3476,6 @@ namespace A207038
 /-- `∑[A000120(record[A331856(2*n)])]` -/
 def P2441462882284581395.Spec : Prop :=
   ∀ n, P2441462882284581395.a n = A207038 (n + 1)
-
-end A207038
-
-/-! ## A207038.P9090711722614523879
-
-`∑[A061338(A194602(n))%A000040(n+1)]`
--/
-
-namespace A207038.P9090711722614523879
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061338 (A194602 n).toNat) (A000040 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A207038.P9090711722614523879
-
-namespace A207038
-
-/-- `∑[A061338(A194602(n))%A000040(n+1)]` -/
-def P9090711722614523879.Spec : Prop :=
-  ∀ n, P9090711722614523879.a n = A207038 (n + 1)
 
 end A207038
 

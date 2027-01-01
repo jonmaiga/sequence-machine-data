@@ -3150,21 +3150,6 @@ end
 
 end A233264.P10141385887088360057
 
-/-! ## A233264.P1292760307038074165
-
-`A263297(A233265(n+1)%A024450(n+1))`
--/
-
-namespace A233264.P1292760307038074165
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263297 (Int.tmod (A233265 (n + 1)) (A024450 (n + 1))).toNat
-
-end
-
-end A233264.P1292760307038074165
-
 /-! ## A233264.P10386690553744402185
 
 `A263297(A078315(n+1)*A233265(n+1))`
@@ -6491,24 +6476,6 @@ end A233280
 The programs for A233281, there is no canonical definition to state claims against.
 -/
 
-/-! ## A233281.P14309167439386376167
-
-`A092395(n+1)%Δ[A215612(3*n+4)]`
--/
-
-namespace A233281.P14309167439386376167
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A215612 (3 * n + 4)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A092395 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A233281.P14309167439386376167
-
 /-! ## A233281.P11259076249769872644
 
 `A092395(1+n)+A000007(A161549(n))`
@@ -7178,29 +7145,6 @@ namespace A233285
 /-- `and(A058000(n+1), A233284(n+1))` -/
 def P2759938046470312903.Spec : Prop :=
   ∀ n, P2759938046470312903.a n = A233285 (n + 1)
-
-end A233285
-
-/-! ## A233285.P5633642659561876455
-
-`A233284(n+1)%A002189(n)`
--/
-
-namespace A233285.P5633642659561876455
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A233284 (n + 1)) (A002189 n)
-
-end
-
-end A233285.P5633642659561876455
-
-namespace A233285
-
-/-- `A233284(n+1)%A002189(n)` -/
-def P5633642659561876455.Spec : Prop :=
-  ∀ n, P5633642659561876455.a n = A233285 (n + 1)
 
 end A233285
 

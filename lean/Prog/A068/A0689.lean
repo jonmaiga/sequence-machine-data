@@ -10138,21 +10138,6 @@ end
 
 end A068956.P3021077277402485067
 
-/-! ## A068956.P8016256841250589178
-
-`A099072(A068957(n+2)%A100028(n+1))`
--/
-
-namespace A068956.P8016256841250589178
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A099072 (Int.tmod (A068957 (n + 2)) (A100028 (n + 1))).toNat
-
-end
-
-end A068956.P8016256841250589178
-
 /-!
 # A068957: Number of prime divisors of n^n - (n-1)^(n-1), counted with multiplicity.
 

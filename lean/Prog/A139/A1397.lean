@@ -12544,27 +12544,6 @@ end
 end A139766.P9401108181748038951
 
 /-!
-# A139767: Let e = 2n+1; consider the cyclotomic cosets C_i of 2 mod e; a(n) = maximal value of minimal number of copies of C_1 needed to add together to get any coset C_i.
-
-The programs for A139767, there is no canonical definition to state claims against.
--/
-
-/-! ## A139767.P18408938628758516271
-
-`A056239(A000374(2*n+3)%A082668(n))`
--/
-
-namespace A139767.P18408938628758516271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A000374 (2 * n + 3)) (A082668 n)).toNat
-
-end
-
-end A139767.P18408938628758516271
-
-/-!
 # A139770: Smallest number having at least as many divisors as n.
 
 The programs for A139770, there is no canonical definition to state claims against.

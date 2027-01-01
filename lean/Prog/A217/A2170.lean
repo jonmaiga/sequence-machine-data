@@ -2281,21 +2281,6 @@ end A217026.P6661200329105868606
 The programs for A217028, there is no canonical definition to state claims against.
 -/
 
-/-! ## A217028.P5071950657314070681
-
-`A014190(A135835(n+1)%A117416(3*n+1))`
--/
-
-namespace A217028.P5071950657314070681
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014190 (Int.tmod (A135835 (n + 1)) (A117416 (3 * n + 1))).toNat
-
-end
-
-end A217028.P5071950657314070681
-
 /-! ## A217028.P11070068561101567472
 
 `A281116(A001008(n+3))+A221234(n+1)`

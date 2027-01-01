@@ -83,7 +83,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -855,36 +854,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069322.P6389079062525924114
-
-/-! ## A069322.P13258968839504070586
-
-`A317538(A007318(n)%A352223(n+1))`
--/
-
-namespace A069322.P13258968839504070586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317538 (Int.tmod (A007318 n) (A352223 (n + 1))).toNat
-
-end
-
-end A069322.P13258968839504070586
-
-/-! ## A069322.P9821727288600089388
-
-`A317538(A007318(n)%A049117(n))`
--/
-
-namespace A069322.P9821727288600089388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317538 (Int.tmod (A007318 n) (A049117 n)).toNat
-
-end
-
-end A069322.P9821727288600089388
 
 /-! ## A069322.P101644286955267373
 
@@ -4736,35 +4705,6 @@ namespace A069359
 /-- `∑{p}[n+1, (n+1)²/#]/(n+1)` -/
 def P14608391400951335402.Spec : Prop :=
   ∀ n, P14608391400951335402.a n = (A069359 (n + 1) : ℚ)
-
-end A069359
-
-/-! ## A069359.P8792631446745772981
-
-`∑{p}[n+1, (n+1)/#]%∑[n+1]`
--/
-
-namespace A069359.P8792631446745772981
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (∑ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ)
-
-end
-
-end A069359.P8792631446745772981
-
-namespace A069359
-
-/-- `∑{p}[n+1, (n+1)/#]%∑[n+1]` -/
-def P8792631446745772981.Spec : Prop :=
-  ∀ n, P8792631446745772981.a n = A069359 (n + 1)
 
 end A069359
 

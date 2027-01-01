@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
@@ -5585,21 +5584,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351538.P4284516318554772978
-
-/-! ## A351538.P3593777144125564483
-
-`A004277(A351537(n+1)%A044513(n+1))`
--/
-
-namespace A351538.P3593777144125564483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004277 (Int.tmod (A351537 (n + 1)) (A044513 (n + 1))).toNat
-
-end
-
-end A351538.P3593777144125564483
 
 /-!
 # A351539: Number of odd prime factors p of n such that p^(1+valuation(n,p)) divides sigma(n).

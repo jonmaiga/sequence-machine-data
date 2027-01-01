@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -37,6 +36,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -3190,36 +3190,6 @@ end A300832.P2541330364846439951
 The programs for A300833, there is no canonical definition to state claims against.
 -/
 
-/-! ## A300833.P9265787214688234388
-
-`A373150(n+1)%A003344(A005228(n+1))`
--/
-
-namespace A300833.P9265787214688234388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373150 (n + 1)) (A003344 (A005228 (n + 1)).toNat)
-
-end
-
-end A300833.P9265787214688234388
-
-/-! ## A300833.P12880050555332752269
-
-`A373150(1+n)%A025329(A250120(3*n+4))`
--/
-
-namespace A300833.P12880050555332752269
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373150 (1 + n)) (A025329 (A250120 (3 * n + 4)).toNat)
-
-end
-
-end A300833.P12880050555332752269
-
 /-! ## A300833.P3473852310286829240
 
 `A373150(n+1)+A000007(A165446(n+1))`
@@ -3234,21 +3204,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300833.P3473852310286829240
-
-/-! ## A300833.P15716431921957086997
-
-`A373150(1+n)%A145669(A005897(n))`
--/
-
-namespace A300833.P15716431921957086997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373150 (1 + n)) (A145669 (A005897 n).toNat)
-
-end
-
-end A300833.P15716431921957086997
 
 /-! ## A300833.P12042859258676562076
 
@@ -3414,21 +3369,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300833.P1528598187225125701
-
-/-! ## A300833.P11418252718204741266
-
-`A373150(A014682(2*(n+1)))%A333281(2*(n+1))`
--/
-
-namespace A300833.P11418252718204741266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373150 (A014682 (2 * (n + 1))).toNat) (A333281 (2 * (n + 1)))
-
-end
-
-end A300833.P11418252718204741266
 
 /-!
 # A300834: a(n) = Product_{d|n, d<n} A019565(A003714(d)), where A003714(n) is the n-th Fibbinary number.

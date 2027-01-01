@@ -2954,21 +2954,6 @@ end
 
 end A162820.P13323215317392746168
 
-/-! ## A162820.P5327542202755806180
-
-`A162826(A115180(n+1)%A277317(n+3))`
--/
-
-namespace A162820.P5327542202755806180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162826 (Int.tmod (A115180 (n + 1)) (A277317 (n + 3))).toNat
-
-end
-
-end A162820.P5327542202755806180
-
 /-!
 # A162821: Positive numbers k such that 30*k/(30-k) are integers.
 

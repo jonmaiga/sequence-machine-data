@@ -3543,21 +3543,6 @@ end
 
 end A155548.P10807393687545894671
 
-/-! ## A155548.P13959196999257904267
-
-`A155141(A069149(n+1)%A201647(n+1))`
--/
-
-namespace A155548.P13959196999257904267
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A155141 (Int.tmod (A069149 (n + 1)) (A201647 (n + 1))).toNat
-
-end
-
-end A155548.P13959196999257904267
-
 /-!
 # A155549: EKG exceptional numbers: A064413(n) =/= p and A064413(n) <= n - 1.
 

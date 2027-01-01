@@ -1862,29 +1862,6 @@ def P10610156499299358381.Spec : Prop :=
 
 end A242031
 
-/-! ## A242031.P6027900834340933238
-
-`A317257(n+1)%A007676(n)`
--/
-
-namespace A242031.P6027900834340933238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A317257 (n + 1)) (A007676 n)
-
-end
-
-end A242031.P6027900834340933238
-
-namespace A242031
-
-/-- `A317257(n+1)%A007676(n)` -/
-def P6027900834340933238.Spec : Prop :=
-  ∀ n, P6027900834340933238.a n = A242031 (n + 1)
-
-end A242031
-
 /-! ## A242031.P16033121578516487062
 
 `record[A069799(A085079(n+1))]`
@@ -6329,21 +6306,6 @@ end A242091.P8089228818662386889
 
 The programs for A242093, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242093.P5460477812494077095
-
-`A266409(A034851(n)%A288728(3*(n+1)))`
--/
-
-namespace A242093.P5460477812494077095
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266409 (Int.tmod (A034851 n) (A288728 (3 * (n + 1)))).toNat
-
-end
-
-end A242093.P5460477812494077095
 
 /-! ## A242093.P13152047927624173686
 

@@ -93,7 +93,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -1108,16 +1107,16 @@ def P5985234601828781298.Spec : Prop :=
 
 end A161602
 
-/-! ## A161602.P11249968547008514732
+/-! ## A161602.P16986991826055658430
 
-`lt[(A006257(A145342(n+1)-1)+1-n)%2, 1]`
+`lt[A006257(A145342(n+1)-1)+1-n, 1]`
 -/
 
-namespace A161602.P11249968547008514732
+namespace A161602.P16986991826055658430
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006257 (A145342 (n + 1) - 1).toNat + 1 - (n : ℤ)) 2
+  A006257 (A145342 (n + 1) - 1).toNat + 1 - (n : ℤ)
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
@@ -1127,13 +1126,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A161602.P11249968547008514732
+end A161602.P16986991826055658430
 
 namespace A161602
 
-/-- `lt[(A006257(A145342(n+1)-1)+1-n)%2, 1]` -/
-def P11249968547008514732.Spec : Prop :=
-  ∀ n, (P11249968547008514732.a n : ℤ) = A161602 (n + 1)
+/-- `lt[A006257(A145342(n+1)-1)+1-n, 1]` -/
+def P16986991826055658430.Spec : Prop :=
+  ∀ n, (P16986991826055658430.a n : ℤ) = A161602 (n + 1)
 
 end A161602
 
@@ -11955,25 +11954,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161698.P18192069545507974349
-
-/-!
-# A161699: Number of reduced words of length n in the Weyl group B_6.
-
-The programs for A161699, there is no canonical definition to state claims against.
--/
-
-/-! ## A161699.P3270596359532149463
-
-`A128084(A379096(n+1))%A056119(A266946(n+1))`
--/
-
-namespace A161699.P3270596359532149463
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A128084 (A379096 (n + 1)).toNat) (A056119 (A266946 (n + 1)).toNat)
-
-end
-
-end A161699.P3270596359532149463
 

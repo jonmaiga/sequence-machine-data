@@ -81,6 +81,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3123,21 +3124,6 @@ end
 
 end A258339.P11730838593976828504
 
-/-! ## A258339.P16898904846840254703
-
-`A061395(A258337(n+1)%A017465(n))`
--/
-
-namespace A258339.P16898904846840254703
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A258337 (n + 1)) (A017465 n)).toNat
-
-end
-
-end A258339.P16898904846840254703
-
 /-! ## A258339.P8695218847757738540
 
 `A061395(2*A258337(n+1))`
@@ -4121,24 +4107,6 @@ end
 
 end A258353.P10740987615316614105
 
-/-! ## A258353.P5315412300781332895
-
-`record[(n+1)/A000041(A212306(n+1)%(n+1))]`
--/
-
-namespace A258353.P5315412300781332895
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (A000041 (Int.tmod (A212306 (n + 1)) (n + 1 : ℤ)).toNat : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A258353.P5315412300781332895
-
 /-! ## A258353.P8310727519218943176
 
 `record[A258996(A258996(n+1))/A212306(n+1)]`
@@ -4989,27 +4957,6 @@ end
 end A258373.P11253382024408787373
 
 /-!
-# A258375: Least primitive weird number with n prime divisors, counting multiplicity.
-
-The programs for A258375, there is no canonical definition to state claims against.
--/
-
-/-! ## A258375.P16711167069848069008
-
-`A258882(A275972(3*n)%A322614(n))`
--/
-
-namespace A258375.P16711167069848069008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258882 (Int.tmod (A275972 (3 * n)) (A322614 n)).toNat
-
-end
-
-end A258375.P16711167069848069008
-
-/-!
 # A258376: Number of edges connecting the subgraph on {1, ..., n} with the complement in the minimal graph on positive natural numbers where degree(n) equals n.
 
 The programs for A258376, the canonical program `A258376.P5397532955847838472` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A258376 has offset 1).
@@ -5664,32 +5611,6 @@ namespace A258383
 /-- `runs[A006093(n+1)-Δ[A006093(n+1)]]` -/
 def P3372075442073709744.Spec : Prop :=
   ∀ n, (P3372075442073709744.a n : ℤ) = A258383 (n + 1)
-
-end A258383
-
-/-! ## A258383.P8584331721507688816
-
-`Δ[A258432(A052938(2*n))%A027692(n)]`
--/
-
-namespace A258383.P8584331721507688816
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A258432 (A052938 (2 * n)).toNat) (A027692 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A258383.P8584331721507688816
-
-namespace A258383
-
-/-- `Δ[A258432(A052938(2*n))%A027692(n)]` -/
-def P8584331721507688816.Spec : Prop :=
-  ∀ n, P8584331721507688816.a n = A258383 (n + 1)
 
 end A258383
 

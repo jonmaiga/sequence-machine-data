@@ -2129,7 +2129,7 @@ end A232921
 /-!
 # A232922: Number of 3 X n 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, diagonally or antidiagonally.
 
-The programs for A232922, the canonical program `A232922.P12845057144083581427` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232922 has offset 1).
+The programs for A232922, the canonical program `A232922.P12845057144083581427` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232922 has offset 1).
 
 The definition of A232922 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2165,7 +2165,7 @@ end A232922
 
 `3*a(n-1)+4*a(n-2)-2*a(n-3)` with `a(0)=27, a(1)=54, a(2)=246, a(3)=912`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A232922
@@ -2236,7 +2236,7 @@ end A232922
 /-!
 # A232923: Number of 4 X n 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, diagonally or antidiagonally.
 
-The programs for A232923, the canonical program `A232923.P7785762954786041889` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232923 has offset 1).
+The programs for A232923, the canonical program `A232923.P7785762954786041889` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232923 has offset 1).
 
 The definition of A232923 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 132 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2245,7 +2245,7 @@ The definition of A232923 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((81-81x-660x^2+93x^3+837x^4-60x^5-120x^6)/(1-3x-16x^2+3x^3+25x^4-2x^5-4x^6))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A232923
@@ -2775,7 +2775,7 @@ end A232934.P8846467836650452795
 /-!
 # A232935: Number of n X 2 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, vertically or antidiagonally.
 
-The programs for A232935, the canonical program `A232935.P8560694054302644186` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232935 has offset 1).
+The programs for A232935, the canonical program `A232935.P8560694054302644186` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232935 has offset 1).
 
 The definition of A232935 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 299 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2811,7 +2811,7 @@ end A232935
 
 `a(n-1)+2*a(n-2)+a(n-3)` with `a(0)=6, a(1)=12, a(2)=26`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A232935
@@ -3296,7 +3296,7 @@ end A232935
 /-!
 # A232936: Number of n X 3 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, vertically or antidiagonally.
 
-The programs for A232936, the canonical program `A232936.P13842253539662721403` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232936 has offset 1).
+The programs for A232936, the canonical program `A232936.P13842253539662721403` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232936 has offset 1).
 
 The definition of A232936 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 205 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3305,7 +3305,7 @@ The definition of A232936 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((12+14x-2x^2-10x^3-2x^4+2x^5)/(1-x-5x^2-4x^3+x^5))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A232936

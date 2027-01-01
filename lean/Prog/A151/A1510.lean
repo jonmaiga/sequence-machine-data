@@ -1555,21 +1555,6 @@ end
 
 end A151038.P16153198885102299025
 
-/-! ## A151038.P14111009273713538642
-
-`floor((sqrt(3)+2)*a(n-1))%A087601(n+1)` with `a(0)=1, a(1)=3, a(2)=9`
--/
-
-namespace A151038.P14111009273713538642
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 9] fun n a =>
-  Int.tmod ⌊(Real.sqrt (3 : ℝ) + 2) * (a (n - 1) : ℝ)⌋ (A087601 (n + 1))
-
-end
-
-end A151038.P14111009273713538642
-
 /-!
 # A151039: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 0), (0, 1, 0), (0, 1, 1), (1, 0, 0)}.
 
@@ -1678,24 +1663,6 @@ end A151040.P4293203818692018231
 The programs for A151041, there is no canonical definition to state claims against.
 -/
 
-/-! ## A151041.P8305040662271308206
-
-`A151042(n)%p?[round(3*2^n/5)]`
--/
-
-namespace A151041.P8305040662271308206
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (3 * ((2 ^ n : ℚ) / 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A151042 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A151041.P8305040662271308206
-
 /-! ## A151041.P17901405112832508969
 
 `A151042(A073788(n))`
@@ -1731,24 +1698,6 @@ end A151041.P13610042158826131883
 
 The programs for A151043, there is no canonical definition to state claims against.
 -/
-
-/-! ## A151043.P3729859523521768692
-
-`A151044(n)%p?[2^n-1]`
--/
-
-namespace A151043.P3729859523521768692
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A151044 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A151043.P3729859523521768692
 
 /-! ## A151043.P15952072090865738827
 

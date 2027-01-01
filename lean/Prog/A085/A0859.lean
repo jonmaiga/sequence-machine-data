@@ -1638,6 +1638,21 @@ end
 
 end A085914.P18420263222564411936
 
+/-! ## A085914.P18317392534486712101
+
+`(A129279(n)+n)%2+n`
+-/
+
+namespace A085914.P18317392534486712101
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A129279 n + (n : ℤ)) 2 + (n : ℤ)
+
+end
+
+end A085914.P18317392534486712101
+
 /-! ## A085914.P16568726822425965717
 
 `(A196129(n+1)+1)%2+n`
@@ -1685,21 +1700,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A085914.P3698241877228993551
-
-/-! ## A085914.P6827299235639551905
-
-`((A129279(n)%10+n)%2)%10+n`
--/
-
-namespace A085914.P6827299235639551905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (Int.tmod (A129279 n) 10 + (n : ℤ)) 2) 10 + (n : ℤ)
-
-end
-
-end A085914.P6827299235639551905
 
 /-! ## A085914.P6110775473338101300
 
@@ -2755,21 +2755,6 @@ end A085923
 The programs for A085927, there is no canonical definition to state claims against.
 -/
 
-/-! ## A085927.P2151732400112777146
-
-`A109846(A109872(n+1)%A109854(n+1))`
--/
-
-namespace A085927.P2151732400112777146
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109846 (Int.tmod (A109872 (n + 1)) (A109854 (n + 1))).toNat
-
-end
-
-end A085927.P2151732400112777146
-
 /-! ## A085927.P8433541607756720641
 
 `abs(A062687(n+1)-A061601(A190217(n+1)))`
@@ -2826,24 +2811,6 @@ end A085928.P7507021850840759257
 
 The programs for A085929, there is no canonical definition to state claims against.
 -/
-
-/-! ## A085929.P7224667060448994199
-
-`A091405(record[A091420(n+1)]%A091403(n+1))`
--/
-
-namespace A085929.P7224667060448994199
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091420 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091405 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A091403 (n + 1))).toNat
-
-end
-
-end A085929.P7224667060448994199
 
 /-! ## A085929.P18426001558717534015
 
@@ -4736,36 +4703,6 @@ end A085945
 
 The programs for A085947, there is no canonical definition to state claims against.
 -/
-
-/-! ## A085947.P9382842139721485254
-
-`A328444(n+1)%121`
--/
-
-namespace A085947.P9382842139721485254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328444 (n + 1)) 121
-
-end
-
-end A085947.P9382842139721485254
-
-/-! ## A085947.P4576803154673883987
-
-`A332301(n+1)%121`
--/
-
-namespace A085947.P4576803154673883987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A332301 (n + 1)) 121
-
-end
-
-end A085947.P4576803154673883987
 
 /-! ## A085947.P8380749787770099005
 

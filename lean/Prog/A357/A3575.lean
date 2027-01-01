@@ -4749,21 +4749,6 @@ end
 
 end A357575.P458687748793082813
 
-/-! ## A357575.P8967917629375643224
-
-`A025480(A386538(n)%A128461(2*n+1))`
--/
-
-namespace A357575.P8967917629375643224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025480 (Int.tmod (A386538 n) (A128461 (2 * n + 1))).toNat
-
-end
-
-end A357575.P8967917629375643224
-
 /-! ## A357575.P10249031469275425150
 
 `A386538(n)/A000034(A091938(n+1))`
@@ -4829,27 +4814,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357577.P2213799580249921943
-
-/-! ## A357577.P6290107093914429903
-
-`∑[∑[gcd(12, n+2)]]%A388846(2*n+5)`
--/
-
-namespace A357577.P6290107093914429903
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.gcd 12 (n + 2)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A388846 (2 * n + 5))
-
-end
-
-end A357577.P6290107093914429903
 
 /-!
 # A357580: a(n) = ((1 + sqrt(n))^n - (1 - sqrt(n))^n)/(2*n*sqrt(n)).
@@ -5177,21 +5141,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357585.P3385946857055106860
-
-/-! ## A357585.P13345384052399149298
-
-`A399084(A109971(n)%A324571(3*(n+1)))`
--/
-
-namespace A357585.P13345384052399149298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A399084 (Int.tmod (A109971 n) (A324571 (3 * (n + 1)))).toNat
-
-end
-
-end A357585.P13345384052399149298
 
 /-!
 # A357586: Triangle read by rows. Convolution triangle of A002467 (number of permutations with fixed points).

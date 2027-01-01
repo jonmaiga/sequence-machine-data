@@ -98,6 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -908,21 +909,6 @@ end
 
 end A105204.P5470591684376596755
 
-/-! ## A105204.P1638477358072207474
-
-`A000079(n)-A105205(n+1)%A106424(n+1)`
--/
-
-namespace A105204.P1638477358072207474
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 n - Int.tmod (A105205 (n + 1)) (A106424 (n + 1))
-
-end
-
-end A105204.P1638477358072207474
-
 /-!
 # A105205: Number of compositions of n such that the greatest part occurs with odd multiplicity.
 
@@ -958,21 +944,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105205.P16517700213054068209
-
-/-! ## A105205.P9767481920777972003
-
-`A000079(n)-A105204(n+1)%A106424(n+1)`
--/
-
-namespace A105205.P9767481920777972003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 n - Int.tmod (A105204 (n + 1)) (A106424 (n + 1))
-
-end
-
-end A105205.P9767481920777972003
 
 /-!
 # A105206: Number of edges in a pancyclic graph on n+2 vertices with the fewest possible edges.
@@ -1130,29 +1101,6 @@ def P15258669666792941148.Spec : Prop :=
 theorem P15258669666792941148.correct : P15258669666792941148.Spec := by
   intro n
   simp only [A105209, Nat.add_sub_cancel]
-
-end A105209
-
-/-! ## A105209.P1431330395966547835
-
-`round(root(n+1, 3))%32`
--/
-
-namespace A105209.P1431330395966547835
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℝ) ^ (1 / (3 : ℝ)))) 32
-
-end
-
-end A105209.P1431330395966547835
-
-namespace A105209
-
-/-- `round(root(n+1, 3))%32` -/
-def P1431330395966547835.Spec : Prop :=
-  ∀ n, P1431330395966547835.a n = A105209 (n + 1)
 
 end A105209
 
@@ -5194,29 +5142,29 @@ def P2712235192176258648.Spec : Prop :=
 
 end A105236
 
-/-! ## A105236.P7283381278007691601
+/-! ## A105236.P11997473829142838485
 
-`A233970(∑{p}[n+1, n²%#]%(n+1)*a(n-1))` with `a(0)=1`
+`A233970(∑{p}[n+1, n²%#]*a(n-1))` with `a(0)=1`
 -/
 
-namespace A105236.P7283381278007691601
+namespace A105236.P11997473829142838485
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A233970 ((((∑ p ∈ Nat.primeFactors (f1 n), n ^ 2 % p) % (n + 1) : ℕ) : ℤ) * a (n - 1)).toNat
+  A233970 (((∑ p ∈ Nat.primeFactors (f1 n), n ^ 2 % p : ℕ) : ℤ) * a (n - 1)).toNat
 
 end
 
-end A105236.P7283381278007691601
+end A105236.P11997473829142838485
 
 namespace A105236
 
-/-- `A233970(∑{p}[n+1, n²%#]%(n+1)*a(n-1))` -/
-def P7283381278007691601.Spec : Prop :=
-  ∀ n, P7283381278007691601.a n = A105236 n
+/-- `A233970(∑{p}[n+1, n²%#]*a(n-1))` -/
+def P11997473829142838485.Spec : Prop :=
+  ∀ n, P11997473829142838485.a n = A105236 n
 
 end A105236
 

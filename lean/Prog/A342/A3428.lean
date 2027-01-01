@@ -89,6 +89,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -519,21 +520,6 @@ end A342812.P11211484506508421758
 
 The programs for A342815, there is no canonical definition to state claims against.
 -/
-
-/-! ## A342815.P14675691920262474868
-
-`A172143(A184410(n+1)%A228872(2*(n+1)))`
--/
-
-namespace A342815.P14675691920262474868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A172143 (Int.tmod (A184410 (n + 1)) (A228872 (2 * (n + 1)))).toNat
-
-end
-
-end A342815.P14675691920262474868
 
 /-! ## A342815.P1040513457767418615
 

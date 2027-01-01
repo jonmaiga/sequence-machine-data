@@ -3774,21 +3774,6 @@ end
 
 end A271537.P18111792317053828708
 
-/-! ## A271537.P6751519298646391260
-
-`A265916(n%A064808(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271537.P6751519298646391260
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A265916 (Int.tmod (n : ℤ) (A064808 n)).toNat + a (n - 1)
-
-end
-
-end A271537.P6751519298646391260
-
 /-!
 # A271538: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 379", based on the 5-celled von Neumann neighborhood.
 

@@ -10,7 +10,6 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C019
@@ -40,7 +39,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B005.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -58,7 +56,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2326,42 +2323,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A201980.P11143923112385342640
-
-/-!
-# A201981: T(n,k)=Number of nXk 0..3 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
-
-The programs for A201981, there is no canonical definition to state claims against.
--/
-
-/-! ## A201981.P9770424181434504855
-
-`A014574(A054110(n)%A003684(n+1))`
--/
-
-namespace A201981.P9770424181434504855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014574 (Int.tmod (A054110 n) (A003684 (n + 1))).toNat
-
-end
-
-end A201981.P9770424181434504855
-
-/-! ## A201981.P505536335078814483
-
-`A201975(A077028(n)%A003684(n+1))`
--/
-
-namespace A201981.P505536335078814483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201975 (Int.tmod (A077028 n) (A003684 (n + 1))).toNat
-
-end
-
-end A201981.P505536335078814483
 
 /-!
 # A201982: Consider the numbers 0 <= n <= 999 whose decimal digits are represented by (a,b,c). Look at the cross product of the vectors (u,v,w) = (a,b,c)^(c,b,a) in 3-dimensional Euclidean space. Sequence gives numbers n such that the components u, v, w are > = 0.

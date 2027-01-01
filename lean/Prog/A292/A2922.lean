@@ -102,6 +102,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4940,21 +4941,6 @@ end
 
 end A292254.P11427114785259847209
 
-/-! ## A292254.P12675631115117559395
-
-`xor(A292256(n)%A004754(n+1), A292264(n))`
--/
-
-namespace A292254.P12675631115117559395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (Int.tmod (A292256 n) (A004754 (n + 1))) (A292264 n)
-
-end
-
-end A292254.P12675631115117559395
-
 /-! ## A292254.P12519425350737206214
 
 `xor(A292256(A233583(n+1)), A292264(n))`
@@ -8057,29 +8043,6 @@ namespace A292274
 /-- `xor(n, A292271(xor(1, xor(1, n))))` -/
 def P4615029120271093611.Spec : Prop :=
   ∀ n, P4615029120271093611.a n = A292274 n
-
-end A292274
-
-/-! ## A292274.P12313131665122530007
-
-`(n+1)%(A292271(n%(n+1))+1)`
--/
-
-namespace A292274.P12313131665122530007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n + 1 : ℤ) (A292271 (n % (n + 1)) + 1)
-
-end
-
-end A292274.P12313131665122530007
-
-namespace A292274
-
-/-- `(n+1)%(A292271(n%(n+1))+1)` -/
-def P12313131665122530007.Spec : Prop :=
-  ∀ n, P12313131665122530007.a n = A292274 n
 
 end A292274
 

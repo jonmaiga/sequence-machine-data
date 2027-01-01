@@ -685,24 +685,6 @@ end
 
 end A082011.P10120886567889134739
 
-/-! ## A082011.P1398493664394719283
-
-`p?[A338466(A342441(n+1)%A306788(n+1))]`
--/
-
-namespace A082011.P1398493664394719283
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338466 (Int.tmod (A342441 (n + 1)) (A306788 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A082011.P1398493664394719283
-
 /-! ## A082011.P6328226969065880382
 
 `p?[A269445(A187769(n))]`

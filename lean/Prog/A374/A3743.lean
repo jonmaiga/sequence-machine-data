@@ -4325,21 +4325,6 @@ end A374363
 The programs for A374364, there is no canonical definition to state claims against.
 -/
 
-/-! ## A374364.P5704826369510498775
-
-`A061129(n)-A308648(n)%A202639(n+1)`
--/
-
-namespace A374364.P5704826369510498775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061129 n - Int.tmod (A308648 n) (A202639 (n + 1))
-
-end
-
-end A374364.P5704826369510498775
-
 /-! ## A374364.P6226414996005857975
 
 `A005843(A001472(n)-A061136(n))-A005388(n)`

@@ -66,6 +66,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -688,21 +689,6 @@ end
 
 end A361319.P16203650420488073069
 
-/-! ## A361319.P10137186057755594549
-
-`A361785(n+1)%A361799(n+1)`
--/
-
-namespace A361319.P10137186057755594549
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A361785 (n + 1)) (A361799 (n + 1))
-
-end
-
-end A361319.P10137186057755594549
-
 /-! ## A361319.P4868574169157318165
 
 `A361785(n+1)/A361788(A361822(n+1))`
@@ -783,21 +769,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361321.P1541253221760030354
-
-/-! ## A361321.P7861569810564306607
-
-`A361328(n+1)%A361997(n+1)*A361327(n+1)`
--/
-
-namespace A361321.P7861569810564306607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A361328 (n + 1)) (A361997 (n + 1)) * A361327 (n + 1)
-
-end
-
-end A361321.P7861569810564306607
 
 /-!
 # A361322: The binary expansion of a(n) specifies which primes divide A361321(n).
@@ -1137,36 +1108,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361328.P7591495331180581973
-
-/-! ## A361328.P15457628838908040090
-
-`A034684(A361321(n+1)%A000928(n+1))`
--/
-
-namespace A361328.P15457628838908040090
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034684 (Int.tmod (A361321 (n + 1)) (A000928 (n + 1))).toNat
-
-end
-
-end A361328.P15457628838908040090
-
-/-! ## A361328.P5459544045749697058
-
-`A034684(A361321(n+1)%A002755(n))`
--/
-
-namespace A361328.P5459544045749697058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034684 (Int.tmod (A361321 (n + 1)) (A002755 n)).toNat
-
-end
-
-end A361328.P5459544045749697058
 
 /-! ## A361328.P10023252649172360785
 
@@ -3748,21 +3689,6 @@ end
 
 end A361386.P9111265033062037365
 
-/-! ## A361386.P3906089225196404360
-
-`A361786(n+1)%A004805(A000041(n))`
--/
-
-namespace A361386.P3906089225196404360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A361786 (n + 1)) (A004805 (A000041 n).toNat)
-
-end
-
-end A361386.P3906089225196404360
-
 /-! ## A361386.P11348056811659692348
 
 `and(A359085(n+1), A361786(n+1))`
@@ -3996,21 +3922,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361392.P8318317793866121073
-
-/-! ## A361392.P4688586090300999380
-
-`A360125(n+1)+A026929(n+1)%A334035(3*n+1)`
--/
-
-namespace A361392.P4688586090300999380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360125 (n + 1) + Int.tmod (A026929 (n + 1)) (A334035 (3 * n + 1))
-
-end
-
-end A361392.P4688586090300999380
 
 /-!
 # A361393: Positive integers k such that 2*omega(k) > bigomega(k).

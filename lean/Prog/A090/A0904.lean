@@ -25,6 +25,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -81,7 +82,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C001
-import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -9377,21 +9377,6 @@ end
 
 end A090460.P16028489061740519621
 
-/-! ## A090460.P445764682809752762
-
-`A071983(n)%A246544(n+1)`
--/
-
-namespace A090460.P445764682809752762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A071983 (n + 15)) (A246544 (n + 1))
-
-end
-
-end A090460.P445764682809752762
-
 /-! ## A090460.P4367281577552425110
 
 `A071983(n)+A000038(A005246(n))`
@@ -10784,21 +10769,6 @@ end
 
 end A090477.P10444138741690804448
 
-/-! ## A090477.P12420895219967000928
-
-`floor((A092921(n)%(A129386(n+1)+3)+2)/3)`
--/
-
-namespace A090477.P12420895219967000928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(Int.tmod (A092921 n) (A129386 (n + 1) + 3) + 2 : ℚ) / 3⌋
-
-end
-
-end A090477.P12420895219967000928
-
 /-! ## A090477.P10450154403073446141
 
 `A392275(A193091(n+1))`
@@ -11455,29 +11425,6 @@ def P9988588912930464130.Spec : Prop :=
 
 end A090492
 
-/-! ## A090492.P13378669506771989290
-
-`A029204((2*n-n%2)%A112263(n+1))`
--/
-
-namespace A090492.P13378669506771989290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029204 (Int.tmod ((2 * n : ℤ) - ((n % 2 : ℕ) : ℤ)) (A112263 (n + 1))).toNat
-
-end
-
-end A090492.P13378669506771989290
-
-namespace A090492
-
-/-- `A029204((2*n-n%2)%A112263(n+1))` -/
-def P13378669506771989290.Spec : Prop :=
-  ∀ n, P13378669506771989290.a n = A090492 n
-
-end A090492
-
 /-!
 # A090495: Numbers k such that numerator(Bernoulli(2*k)/(2*k)) is different from numerator(Bernoulli(2*k)/(2*k*(2*k-1))).
 
@@ -11604,32 +11551,6 @@ def P16429585968713607720.Spec : Prop :=
 theorem P16429585968713607720.correct : P16429585968713607720.Spec := by
   intro n
   simp only [A090498, Nat.add_sub_cancel]
-
-end A090498
-
-/-! ## A090498.P10165262461843825008
-
-`Δ[A006218((n+1)*n/2)%A284382(n+1)]`
--/
-
-namespace A090498.P10165262461843825008
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006218 (SequenceMachineLib.roundAway ((n + 1 : ℚ) * ((n : ℚ) / 2))).toNat) (A284382 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A090498.P10165262461843825008
-
-namespace A090498
-
-/-- `Δ[A006218((n+1)*n/2)%A284382(n+1)]` -/
-def P10165262461843825008.Spec : Prop :=
-  ∀ n, P10165262461843825008.a n = A090498 (n + 1)
 
 end A090498
 

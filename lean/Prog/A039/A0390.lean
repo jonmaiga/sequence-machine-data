@@ -5632,25 +5632,6 @@ end A039070.P14731876845533533716
 The programs for A039071, there is no canonical definition to state claims against.
 -/
 
-/-! ## A039071.P8154828056664657601
-
-`comp[or(6, n)-2]%A002982(n+4)`
--/
-
-namespace A039071.P8154828056664657601
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.lor 6 n : ℤ) - 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A002982 (n + 4))
-
-end
-
-end A039071.P8154828056664657601
-
 /-! ## A039071.P16181339701698321733
 
 `lt[floor(n/4), A059253(2^floor(n/2))]`
@@ -6480,21 +6461,6 @@ end A039083.P13360818940510199254
 
 The programs for A039087, there is no canonical definition to state claims against.
 -/
-
-/-! ## A039087.P13904456953612266234
-
-`A057979(A039091(2*(n+1))%A273508(n+1))`
--/
-
-namespace A039087.P13904456953612266234
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057979 (Int.tmod (A039091 (2 * (n + 1))) (A273508 (n + 1))).toNat
-
-end
-
-end A039087.P13904456953612266234
 
 /-! ## A039087.P7350692081524482251
 

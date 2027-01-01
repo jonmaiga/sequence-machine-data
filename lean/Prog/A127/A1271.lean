@@ -33,7 +33,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
@@ -3810,29 +3810,6 @@ def P11962167362411021529.Spec : Prop :=
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P11962167362411021529.correct : P11962167362411021529.Spec := by
   sequence_tactic Tactics.unfold_norm_num [A127146] [A127146.P11962167362411021529.a, A127146.P526860412335781692.a] []
-
-end A127146
-
-/-! ## A127146.P6792107983238993244
-
-`(n*(n-10)+12)%(2*(n*(n-10)+12))`
--/
-
-namespace A127146.P6792107983238993244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) * ((n : ℤ) - 10) + 12) (2 * ((n : ℤ) * ((n : ℤ) - 10) + 12))
-
-end
-
-end A127146.P6792107983238993244
-
-namespace A127146
-
-/-- `(n*(n-10)+12)%(2*(n*(n-10)+12))` -/
-def P6792107983238993244.Spec : Prop :=
-  ∀ n, P6792107983238993244.a n = A127146 n
 
 end A127146
 

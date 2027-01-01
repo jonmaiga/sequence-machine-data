@@ -3493,39 +3493,6 @@ def P4177402604062385327.Spec : Prop :=
 
 end A115639
 
-/-! ## A115639.P10560433815460938970
-
-`(2^(∑[char[∑[2^(n+1)]]]%(n+1)))²`
--/
-
-namespace A115639.P10560433815460938970
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (2 ^ ((∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1))) ^ 2
-
-end
-
-end A115639.P10560433815460938970
-
-namespace A115639
-
-/-- `(2^(∑[char[∑[2^(n+1)]]]%(n+1)))²` -/
-def P10560433815460938970.Spec : Prop :=
-  ∀ n, (P10560433815460938970.a n : ℤ) = A115639 n
-
-end A115639
-
 /-! ## A115639.P16782367660980181574
 
 `fp[A268716(n)]²`
@@ -6058,21 +6025,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115662.P3280320481720675082
-
-/-! ## A115662.P17801741780432169153
-
-`A354746(n+1)%A034820(n)`
--/
-
-namespace A115662.P17801741780432169153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354746 (n + 1)) (A034820 n)
-
-end
-
-end A115662.P17801741780432169153
 
 /-! ## A115662.P4924871785527073336
 

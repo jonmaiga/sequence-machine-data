@@ -634,48 +634,6 @@ end
 end A210413.P11612336369808682676
 
 /-!
-# A210421: List the positions of all digits 7 in the concatenation of all terms, not necessarily in order. This is the lexicographically earliest such sequence.
-
-The programs for A210421, there is no canonical definition to state claims against.
--/
-
-/-! ## A210421.P4275565398927670444
-
-`A222252(A210422(n+1)%A157745(n+1))`
--/
-
-namespace A210421.P4275565398927670444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222252 (Int.tmod (A210422 (n + 1)) (A157745 (n + 1))).toNat
-
-end
-
-end A210421.P4275565398927670444
-
-/-!
-# A210422: List the positions of all digits 8 in the concatenation of all terms, not necessarily in order. This is the lexicographically earliest such sequence.
-
-The programs for A210422, there is no canonical definition to state claims against.
--/
-
-/-! ## A210422.P3205345285749242338
-
-`A222252(A210421(n+1)%A157745(n+1))`
--/
-
-namespace A210422.P3205345285749242338
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222252 (Int.tmod (A210421 (n + 1)) (A157745 (n + 1))).toNat
-
-end
-
-end A210422.P3205345285749242338
-
-/-!
 # A210424: Number of 2-divided words of length n over a 4-letter alphabet.
 
 The programs for A210424, there is no canonical definition to state claims against.

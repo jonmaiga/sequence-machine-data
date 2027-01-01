@@ -54,7 +54,6 @@ import Seq.B002.C005
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.Opaque.C000
-import Seq.Opaque.C001
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -4561,29 +4560,6 @@ namespace A010916
 /-- `round(a(n-1)²/a(n-2))` -/
 def P1220567768108517047.Spec : Prop :=
   ∀ n, P1220567768108517047.a n = A010916 n
-
-end A010916
-
-/-! ## A010916.P9788188595123193613
-
-`A275627(n)%A034820(n)`
--/
-
-namespace A010916.P9788188595123193613
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275627 n) (A034820 n)
-
-end
-
-end A010916.P9788188595123193613
-
-namespace A010916
-
-/-- `A275627(n)%A034820(n)` -/
-def P9788188595123193613.Spec : Prop :=
-  ∀ n, P9788188595123193613.a n = A010916 n
 
 end A010916
 

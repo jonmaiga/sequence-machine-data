@@ -2946,21 +2946,6 @@ end A092925.P2006938560039489522
 The programs for A092926, there is no canonical definition to state claims against.
 -/
 
-/-! ## A092926.P6784517611773979151
-
-`A001221(A243404(n+3)%A075947(n))`
--/
-
-namespace A092926.P6784517611773979151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Int.tmod (A243404 (n + 3)) (A075947 n)).toNat
-
-end
-
-end A092926.P6784517611773979151
-
 /-! ## A092926.P5057925917281639148
 
 `∑{e}[A243404(n+3), A007318(A243411(#))]`
@@ -6222,21 +6207,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092960.P5531839027624361837
-
-/-! ## A092960.P12289271729781457158
-
-`(A070667(A126646(n))%A126646(n+2))²`
--/
-
-namespace A092960.P12289271729781457158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070667 (A126646 n).toNat) (A126646 (n + 2)) ^ 2
-
-end
-
-end A092960.P12289271729781457158
 
 /-!
 # A092961: Least k such that (k-1)/n and k*n + 1 both are primes.

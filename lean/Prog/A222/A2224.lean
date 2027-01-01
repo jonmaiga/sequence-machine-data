@@ -187,21 +187,6 @@ end
 
 end A222402.P8560849919554971949
 
-/-! ## A222402.P1183235463172153572
-
-`A073137(A222522(n+1)%A213249(n+2))`
--/
-
-namespace A222402.P1183235463172153572
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073137 (Int.tmod (A222522 (n + 1)) (A213249 (n + 2))).toNat
-
-end
-
-end A222402.P1183235463172153572
-
 /-! ## A222402.P4707565831365923008
 
 `A073137(∑[A072189(n)]*A222522(n+1))`
@@ -4305,36 +4290,6 @@ end A222437.P11461326893281915871
 The programs for A222438, there is no canonical definition to state claims against.
 -/
 
-/-! ## A222438.P18260674867154646955
-
-`A047203(A222111(n+1)%A050688(n+1))`
--/
-
-namespace A222438.P18260674867154646955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047203 (Int.tmod (A222111 (n + 1)) (A050688 (n + 1))).toNat
-
-end
-
-end A222438.P18260674867154646955
-
-/-! ## A222438.P4811493457335531437
-
-`A047203(A222111(n+1))%A102184(n+1)`
--/
-
-namespace A222438.P4811493457335531437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047203 (A222111 (n + 1)).toNat) (A102184 (n + 1))
-
-end
-
-end A222438.P4811493457335531437
-
 /-! ## A222438.P1373213530527525792
 
 `A000120(A072345(n))*A047203(A222111(n+1))`
@@ -5219,21 +5174,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222456.P17255493284903010937
-
-/-! ## A222456.P7962716317489774534
-
-`A195172(A222666(n+1)%A020610(n+1))`
--/
-
-namespace A222456.P7962716317489774534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195172 (Int.tmod (A222666 (n + 1)) (A020610 (n + 1))).toNat
-
-end
-
-end A222456.P7962716317489774534
 
 /-!
 # A222459: Number of n X 3 0..7 arrays with no entry increasing mod 8 by 7 rightwards or downwards, starting with upper left zero.

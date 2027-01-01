@@ -3,7 +3,7 @@
   "ps": [
     {
       "d": "2022-06-27",
-      "ix": "floor(n-atan(n))!-gcd((n%3)%2, floor(n/3))",
+      "ix": "floor(n-atan(n))!-gcd(n%2, floor(n/3))",
       "mt": 8,
       "px": [
         "n",
@@ -13,8 +13,6 @@
         "floor",
         "!",
         "n",
-        "3",
-        "%",
         "2",
         "%",
         "n",

@@ -10534,32 +10534,6 @@ theorem P4810295622560808693.correct : P4810295622560808693.Spec := by
 
 end A002275
 
-/-! ## A002275.P10539387591360776491
-
-`round(∑[10^((n-1)%(n+2))])`
--/
-
-namespace A002275.P10539387591360776491
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (10 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A002275.P10539387591360776491
-
-namespace A002275
-
-/-- `round(∑[10^((n-1)%(n+2))])` -/
-def P10539387591360776491.Spec : Prop :=
-  ∀ n, P10539387591360776491.a n = A002275 n
-
-end A002275
-
 /-! ## A002275.P14846033965925961204
 
 `∑{#}[n-1, 10^(n-(#+1))]`
@@ -14593,21 +14567,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A002289.P1484403211491352484
-
-/-! ## A002289.P6033296891550770430
-
-`abs(A158078(n)%A091716(n+1))`
--/
-
-namespace A002289.P6033296891550770430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A158078 n) (A091716 (n + 1))|
-
-end
-
-end A002289.P6033296891550770430
 
 /-! ## A002289.P5112814997343673847
 

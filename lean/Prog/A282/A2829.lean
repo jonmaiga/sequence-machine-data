@@ -515,21 +515,6 @@ end
 
 end A282906.P17280581962348015566
 
-/-! ## A282906.P12886341044877072190
-
-`A398833(n)%A326131(n+1)`
--/
-
-namespace A282906.P12886341044877072190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A398833 n) (A326131 (n + 1))
-
-end
-
-end A282906.P12886341044877072190
-
 /-! ## A282906.P10101159636025322798
 
 `gcd(3, A087663(n+5))*A398833(n)`
@@ -793,24 +778,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282910.P11433870510240699480
-
-/-! ## A282910.P15583932406843594763
-
-`and(A282957(n)%p?[(n+1)^3+2], A053573(n+1))`
--/
-
-namespace A282910.P15583932406843594763
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 3 + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (Int.tmod (A282957 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)) (A053573 (n + 1))
-
-end
-
-end A282910.P15583932406843594763
 
 /-!
 # A282911: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 526", based on the 5-celled von Neumann neighborhood.
@@ -2059,24 +2026,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282935.P15354704231645273542
-
-/-! ## A282935.P14909911424608753321
-
-`A144328(((p?[3*n+1]-1)/3)%A194784(n+1))`
--/
-
-namespace A282935.P14909911424608753321
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144328 (Int.tmod (SequenceMachineLib.roundAway (((f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) - 1 : ℚ) / 3)) (A194784 (n + 1))).toNat
-
-end
-
-end A282935.P14909911424608753321
 
 /-! ## A282935.P13990042274492176053
 

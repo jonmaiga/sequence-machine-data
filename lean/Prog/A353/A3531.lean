@@ -1132,24 +1132,6 @@ end
 
 end A353128.P9813556844963395566
 
-/-! ## A353128.P6388347188127308564
-
-`A362072(n)%record[A362114(n)]`
--/
-
-namespace A353128.P6388347188127308564
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A362114 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362072 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A353128.P6388347188127308564
-
 /-!
 # A353129: Expansion of sqrt(Pi) in base Pi.
 
@@ -2326,21 +2308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353150.P975794694962341757
-
-/-! ## A353150.P17894630201705759803
-
-`A088314(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A353150.P17894630201705759803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A088314 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A353150.P17894630201705759803
 
 /-! ## A353150.P5456309655901186358
 

@@ -37,6 +37,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -5725,21 +5726,6 @@ end
 
 end A359342.P12033282750181071551
 
-/-! ## A359342.P3024074012838141735
-
-`A359343(n)^(2%A359345(n))`
--/
-
-namespace A359342.P3024074012838141735
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A359343 (n + 10) : ℚ) ^ (Int.tmod 2 (A359345 (n + 10)) : ℤ)
-
-end
-
-end A359342.P3024074012838141735
-
 /-! ## A359342.P12953944222780166749
 
 `A359343(n)^A020639(2*(n+2))`
@@ -6117,21 +6103,6 @@ end A359349.P5756770806967965926
 
 The programs for A359350, there is no canonical definition to state claims against.
 -/
-
-/-! ## A359350.P11700511244555663442
-
-`A001511(A094694(n+1)%A051681(n+1))`
--/
-
-namespace A359350.P11700511244555663442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001511 (Int.tmod (A094694 (n + 1)) (A051681 (n + 1))).toNat
-
-end
-
-end A359350.P11700511244555663442
 
 /-! ## A359350.P16054420237518986911
 

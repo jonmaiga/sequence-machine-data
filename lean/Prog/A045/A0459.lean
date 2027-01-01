@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -2466,32 +2465,6 @@ namespace A045919
 /-- `∑[A004526(A073610(2*(n+1))+1)]` -/
 def P10120875110179427468.Spec : Prop :=
   ∀ n, P10120875110179427468.a n = A045919 (n + 1)
-
-end A045919
-
-/-! ## A045919.P4959142305112349501
-
-`∑[A061358(A004277(n+1))%A004277(n)]`
--/
-
-namespace A045919.P4959142305112349501
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061358 (A004277 (n + 1)).toNat) (A004277 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A045919.P4959142305112349501
-
-namespace A045919
-
-/-- `∑[A061358(A004277(n+1))%A004277(n)]` -/
-def P4959142305112349501.Spec : Prop :=
-  ∀ n, P4959142305112349501.a n = A045919 (n + 1)
 
 end A045919
 
@@ -12068,21 +12041,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045954.P14895728061191777629
-
-/-! ## A045954.P12789650726209812865
-
-`A005843(A045989(n+1)%A006687(n+1))`
--/
-
-namespace A045954.P12789650726209812865
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A045989 (n + 1)) (A006687 (n + 1))).toNat
-
-end
-
-end A045954.P12789650726209812865
 
 /-! ## A045954.P2334561056745904035
 

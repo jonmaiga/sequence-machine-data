@@ -6424,29 +6424,6 @@ def P16149942458196728857.Spec : Prop :=
 
 end A000227
 
-/-! ## A000227.P3779205667820856715
-
-`round(e^n)%(3^(n+1))`
--/
-
-namespace A000227.P3779205667820856715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.exp 1 ^ n)) (3 ^ (n + 1) : ℤ)
-
-end
-
-end A000227.P3779205667820856715
-
-namespace A000227
-
-/-- `round(e^n)%(3^(n+1))` -/
-def P3779205667820856715.Spec : Prop :=
-  ∀ n, P3779205667820856715.a n = A000227 n
-
-end A000227
-
 /-! ## A000227.P11334022076532483997
 
 `record[Δ[A022765(n+1)]]`

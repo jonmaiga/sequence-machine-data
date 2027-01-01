@@ -1782,24 +1782,6 @@ end
 
 end A326924.P2572712279470575172
 
-/-! ## A326924.P6427237150356462287
-
-`A328908(n)%∑[A351996(n+5)]`
--/
-
-namespace A326924.P6427237150356462287
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351996 (n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328908 n) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A326924.P6427237150356462287
-
 /-! ## A326924.P17827645978363386350
 
 `A003056(A000124(A328908(n))-1)`

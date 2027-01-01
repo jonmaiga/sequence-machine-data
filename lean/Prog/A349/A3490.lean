@@ -2667,32 +2667,6 @@ def P9508954140293485247.Spec : Prop :=
 
 end A349043
 
-/-! ## A349043.P1451158613656320595
-
-`∑{d}[n+n, round(root(13, -#))]%(n+1)`
--/
-
-namespace A349043.P1451158613656320595
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ d ∈ Nat.divisors (f1 n), SequenceMachineLib.roundAway ((13 : ℝ) ^ (1 / (-(d : ℤ) : ℝ)))) (n + 1 : ℤ)
-
-end
-
-end A349043.P1451158613656320595
-
-namespace A349043
-
-/-- `∑{d}[n+n, round(root(13, -#))]%(n+1)` -/
-def P1451158613656320595.Spec : Prop :=
-  ∀ n, P1451158613656320595.a n = A349043 n
-
-end A349043
-
 /-! ## A349043.P13943923001762271496
 
 `A002264(∑{d}[2*n, 3%#])`

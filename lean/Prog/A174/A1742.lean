@@ -1897,21 +1897,6 @@ end A174224.P3870949576020151371
 The programs for A174225, there is no canonical definition to state claims against.
 -/
 
-/-! ## A174225.P13647829776539768873
-
-`A122111(A284457(n+1)%A001562(n+1))`
--/
-
-namespace A174225.P13647829776539768873
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122111 (Int.tmod (A284457 (n + 1)) (A001562 (n + 1))).toNat
-
-end
-
-end A174225.P13647829776539768873
-
 /-! ## A174225.P10855781891208875475
 
 `A277821(A277820(A366263(A277820(n+1))))`

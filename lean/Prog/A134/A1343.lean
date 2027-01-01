@@ -44,6 +44,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C052
 import Seq.B000.C053
@@ -68,7 +69,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -96,7 +96,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -4970,21 +4969,6 @@ end
 
 end A134332.P6719792305315942002
 
-/-! ## A134332.P11274143019577999550
-
-`A079866(n+1)%A002762(n)`
--/
-
-namespace A134332.P11274143019577999550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079866 (n + 1)) (A002762 n)
-
-end
-
-end A134332.P11274143019577999550
-
 /-! ## A134332.P14582604205757762215
 
 `and(A079866(n+1), A362531(n+1))`
@@ -5575,21 +5559,6 @@ end
 
 end A134337.P16948183167041906100
 
-/-! ## A134337.P2450276670837056363
-
-`abs(A261733(n)%A046002(n+1))`
--/
-
-namespace A134337.P2450276670837056363
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A261733 n) (A046002 (n + 1))|
-
-end
-
-end A134337.P2450276670837056363
-
 /-!
 # A134339: a(n) = product of the positive "non-isolated divisors" of (2n). A divisor, k, of n is non-isolated if (k-1) or (k+1) also divides n.
 
@@ -5610,21 +5579,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A134339.P6178344319956269837
-
-/-! ## A134339.P3355296546768595673
-
-`A126342(A115017(n+1)%A291176(n+1))`
--/
-
-namespace A134339.P3355296546768595673
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126342 (Int.tmod (A115017 (n + 1)) (A291176 (n + 1))).toNat
-
-end
-
-end A134339.P3355296546768595673
 
 /-! ## A134339.P6316474283304320106
 
@@ -11914,21 +11868,6 @@ end A134378.P1780091842881230642
 
 The programs for A134379, there is no canonical definition to state claims against.
 -/
-
-/-! ## A134379.P8556794217498067717
-
-`A291784(A033184(n+1)%A002004(n+4))`
--/
-
-namespace A134379.P8556794217498067717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291784 (Int.tmod (A033184 (n + 1)) (A002004 (n + 4))).toNat
-
-end
-
-end A134379.P8556794217498067717
 
 /-! ## A134379.P16712952336521951792
 

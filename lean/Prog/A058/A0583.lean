@@ -2951,24 +2951,6 @@ end
 
 end A058320.P3835684250921970247
 
-/-! ## A058320.P11897874081552528781
-
-`A005843(A014321(n+1)%record[A020639(n+2)])`
--/
-
-namespace A058320.P11897874081552528781
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020639 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A014321 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))).toNat
-
-end
-
-end A058320.P11897874081552528781
-
 /-!
 # A058321: Number of x such that phi(x) = 2^n.
 

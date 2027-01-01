@@ -74,6 +74,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -1229,24 +1230,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A316114.P13630507443724318127
-
-/-! ## A316114.P8541585111879226690
-
-`record[A274016(n+2)%A159000(n+1)]`
--/
-
-namespace A316114.P8541585111879226690
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A274016 (n + 2)) (A159000 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A316114.P8541585111879226690
 
 /-!
 # A316115: Numbers k such that A274016(k) = k - 1.

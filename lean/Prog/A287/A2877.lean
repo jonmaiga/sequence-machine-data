@@ -8256,33 +8256,6 @@ def P12151748077009586690.Spec : Prop :=
 
 end A287770
 
-/-! ## A287770.P12301810367749574741
-
-`comp[floor(n*(7+sqrt(5))/2)]%(3+4*n)`
--/
-
-namespace A287770.P12301810367749574741
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * (7 + Real.sqrt (5 : ℝ)) / 2⌋
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % (3 + 4 * n)
-
-end
-
-end A287770.P12301810367749574741
-
-namespace A287770
-
-/-- `comp[floor(n*(7+sqrt(5))/2)]%(3+4*n)` -/
-def P12301810367749574741.Spec : Prop :=
-  ∀ n, (P12301810367749574741.a n : ℤ) = A287770 (n + 1)
-
-end A287770
-
 /-! ## A287770.P6082588105554350088
 
 `fp[ϕ*(n+1)+2*n+1]+n+1`
@@ -11416,21 +11389,6 @@ end
 
 end A287781.P13308840028304207735
 
-/-! ## A287781.P6312422765043150760
-
-`A287851(n)%A128027(n+2)`
--/
-
-namespace A287781.P6312422765043150760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A287851 n) (A128027 (n + 2))
-
-end
-
-end A287781.P6312422765043150760
-
 /-!
 # A287782: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 358", based on the 5-celled von Neumann neighborhood.
 
@@ -13050,27 +13008,6 @@ def P480656775215750123.Spec : Prop :=
   ∀ n, P480656775215750123.a n = A287795 (n + 1)
 
 end A287795
-
-/-!
-# A287796: Ten steps forward, nine steps back.
-
-The programs for A287796, there is no canonical definition to state claims against.
--/
-
-/-! ## A287796.P6756650654172418212
-
-`A007953(A118758(n))%A112978(A113220(2*(n+2)))`
--/
-
-namespace A287796.P6756650654172418212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007953 (A118758 n).toNat) (A112978 (A113220 (2 * (n + 2))).toNat)
-
-end
-
-end A287796.P6756650654172418212
 
 /-!
 # A287798: Least k such that A006667(k)/A006577(k) = 1/n.

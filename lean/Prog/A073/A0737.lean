@@ -9708,6 +9708,27 @@ end
 
 end A073764.P6876642229923911901
 
+/-! ## A073764.P8505612019625421638
+
+`Δ[∑[A070297(n)]]`
+-/
+
+namespace A073764.P8505612019625421638
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070297 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A073764.P8505612019625421638
+
 /-! ## A073764.P14305161862710939656
 
 `filter[A070297(n), A185116(#)]`
@@ -9725,48 +9746,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A073764.P14305161862710939656
-
-/-! ## A073764.P2006299381809844233
-
-`Δ[A000027(∑[A070297(n)])]`
--/
-
-namespace A073764.P2006299381809844233
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070297 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A073764.P2006299381809844233
-
-/-! ## A073764.P3830450589445493720
-
-`Δ[A242963(∑[A070297(n)])]`
--/
-
-namespace A073764.P3830450589445493720
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070297 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A242963 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A073764.P3830450589445493720
 
 /-!
 # A073765: a(n) = binomial(prime(n), composite(n)).
@@ -12965,29 +12944,6 @@ def P16198354122272576913.Spec : Prop :=
 
 end A073791
 
-/-! ## A073791.P4843791931464687837
-
-`51-xor(51, n%A250320(n+1))`
--/
-
-namespace A073791.P4843791931464687837
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  51 - Int.xor 51 (Int.tmod (n : ℤ) (A250320 (n + 1)))
-
-end
-
-end A073791.P4843791931464687837
-
-namespace A073791
-
-/-- `51-xor(51, n%A250320(n+1))` -/
-def P4843791931464687837.Spec : Prop :=
-  ∀ n, P4843791931464687837.a n = A073791 n
-
-end A073791
-
 /-! ## A073791.P17758136991399482544
 
 `A318439(A062880(n))`
@@ -13075,21 +13031,6 @@ end A073793.P14099374836745485131
 
 The programs for A073794, there is no canonical definition to state claims against.
 -/
-
-/-! ## A073794.P17415905677409830997
-
-`A010876(n)+A010876(n)-n%A115520(n)`
--/
-
-namespace A073794.P17415905677409830997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010876 n + (A010876 n - Int.tmod (n : ℤ) (A115520 n))
-
-end
-
-end A073794.P17415905677409830997
 
 /-! ## A073794.P13253621067527651882
 

@@ -2137,25 +2137,25 @@ end A374640.P13228230168416732041
 /-!
 # A374646: Paradiddle version of Thue-Morse sequence.
 
-The programs for A374646, the canonical program `A374646.P1262386193735930242` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374646 has offset 0).
+The programs for A374646, the canonical program `A374646.P14983100808109275186` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A374646 has offset 0).
 
 The definition of A374646 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A374646.P1262386193735930242
+/-! ## A374646.P14983100808109275186
 
-`(a(floor(n/4))+(C(n+2, 3)^2)%2)%2` with `a(0)=1`
+`(a(floor(n/4))+C(n+2, 3)^2)%2` with `a(0)=1`
 
 The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A374646
 
-/-- `(a(floor(n/4))+(C(n+2, 3)^2)%2)%2` -/
-def P1262386193735930242.Spec : Prop :=
-  ∀ n, (P1262386193735930242.a n : ℤ) = A374646 n
+/-- `(a(floor(n/4))+C(n+2, 3)^2)%2` -/
+def P14983100808109275186.Spec : Prop :=
+  ∀ n, (P14983100808109275186.a n : ℤ) = A374646 n
 
-theorem P1262386193735930242.correct : P1262386193735930242.Spec := by
+theorem P14983100808109275186.correct : P14983100808109275186.Spec := by
   intro n
   simp only [A374646]
 

@@ -109,6 +109,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -1651,21 +1652,6 @@ end
 
 end A294220.P7157395097810751315
 
-/-! ## A294220.P17216940182795915894
-
-`A108947(A061579(n)%A028764(n+1))`
--/
-
-namespace A294220.P17216940182795915894
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108947 (Int.tmod (A061579 n) (A028764 (n + 1))).toNat
-
-end
-
-end A294220.P17216940182795915894
-
 /-! ## A294220.P9628208975005365158
 
 `A117707(A143841(n)*A288942(n))`
@@ -1680,21 +1666,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294220.P9628208975005365158
-
-/-! ## A294220.P12078185992374946740
-
-`A007093(A240608(n)%A239933(3*(n+1)))`
--/
-
-namespace A294220.P12078185992374946740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007093 (Int.tmod (A240608 n) (A239933 (3 * (n + 1)))).toNat
-
-end
-
-end A294220.P12078185992374946740
 
 /-!
 # A294221: Exponential transform of the square pyramidal numbers (A000330).
@@ -4015,25 +3986,25 @@ end A294237
 /-!
 # A294238: Sum of the parts in the partitions of n into two parts with smaller part nonsquarefree.
 
-The programs for A294238, the canonical program `A294238.P15813330204626195893` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294238 has offset 1).
+The programs for A294238, the canonical program `A294238.P4005406964197566576` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294238 has offset 1).
 
 The definition of A294238 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A294238.P15813330204626195893
+/-! ## A294238.P4005406964197566576
 
-`∑[abs(Δ[n*A294234(n)])]`
+`∑[Δ[n*A294234(n)]]`
 
 The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A294238
 
-/-- `∑[abs(Δ[n*A294234(n)])]` -/
-def P15813330204626195893.Spec : Prop :=
-  ∀ n, P15813330204626195893.a n = A294238 (n + 1)
+/-- `∑[Δ[n*A294234(n)]]` -/
+def P4005406964197566576.Spec : Prop :=
+  ∀ n, P4005406964197566576.a n = A294238 (n + 1)
 
-theorem P15813330204626195893.correct : P15813330204626195893.Spec := by
+theorem P4005406964197566576.correct : P4005406964197566576.Spec := by
   intro n
   simp only [A294238, Nat.add_sub_cancel]
 
@@ -4059,6 +4030,10 @@ namespace A294238
 /-- `(1+n)*A294234(1+n)` -/
 def P14426607928353577179.Spec : Prop :=
   ∀ n, P14426607928353577179.a n = A294238 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14426607928353577179.correct : P14426607928353577179.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A294238] [A294238.P14426607928353577179.a, A294238.P4005406964197566576.f2, A294238.P4005406964197566576.f1, A294238.P4005406964197566576.a] []
 
 end A294238
 
@@ -4105,64 +4080,6 @@ namespace A294238
 /-- `A057627(A065033(n))*A065033(2*n+1)` -/
 def P4269502328026052339.Spec : Prop :=
   ∀ n, P4269502328026052339.a n = A294238 (n + 1)
-
-end A294238
-
-/-! ## A294238.P4882337018442407095
-
-`∑[Δ[n*A294234(n)]%A000044(n)]`
--/
-
-namespace A294238.P4882337018442407095
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * A294234 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000044 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A294238.P4882337018442407095
-
-namespace A294238
-
-/-- `∑[Δ[n*A294234(n)]%A000044(n)]` -/
-def P4882337018442407095.Spec : Prop :=
-  ∀ n, P4882337018442407095.a n = A294238 (n + 1)
-
-end A294238
-
-/-! ## A294238.P18103229304702083406
-
-`∑[A000196(Δ[n*A294234(n)]²)]`
--/
-
-namespace A294238.P18103229304702083406
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * A294234 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 ((f2 (n + 1) - f2 n) ^ 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A294238.P18103229304702083406
-
-namespace A294238
-
-/-- `∑[A000196(Δ[n*A294234(n)]²)]` -/
-def P18103229304702083406.Spec : Prop :=
-  ∀ n, P18103229304702083406.a n = A294238 (n + 1)
 
 end A294238
 
@@ -11316,36 +11233,6 @@ end A294279
 
 The programs for A294280, there is no canonical definition to state claims against.
 -/
-
-/-! ## A294280.P13141864216984077717
-
-`A079892(n+1)-(n+1)%A137929(A079892(n+2)+1)`
--/
-
-namespace A294280.P13141864216984077717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079892 (n + 1) - Int.tmod (n + 1 : ℤ) (A137929 (A079892 (n + 2) + 1).toNat)
-
-end
-
-end A294280.P13141864216984077717
-
-/-! ## A294280.P14875146281588257190
-
-`A079892(n+1)-(n+1)%A079889(n+1)`
--/
-
-namespace A294280.P14875146281588257190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079892 (n + 1) - Int.tmod (n + 1 : ℤ) (A079889 (n + 1))
-
-end
-
-end A294280.P14875146281588257190
 
 /-! ## A294280.P8155064231077505199
 

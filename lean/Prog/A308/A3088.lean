@@ -6348,23 +6348,23 @@ end
 
 end A308883.P2576966736767920252
 
-/-! ## A308883.P15513742774218633044
+/-! ## A308883.P13486262005557157869
 
-`∏{d}[A307281(n)-(abs(1-n)-n)%3, A014963(#)]`
+`∏{d}[A307281(n)-(abs(1-n)-n), A014963(#)]`
 -/
 
-namespace A308883.P15513742774218633044
+namespace A308883.P13486262005557157869
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A307281 n - Int.tmod (|1 - (n : ℤ)| - (n : ℤ)) 3
+  A307281 n - (|1 - (n : ℤ)| - (n : ℤ))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∏ d ∈ Nat.divisors (f1 n).natAbs, A014963 d
 
 end
 
-end A308883.P15513742774218633044
+end A308883.P13486262005557157869
 
 /-!
 # A308884: Follow along the squares in the square spiral (as in A274641); in each square write the smallest nonnegative number that a knight placed at that square cannot see.

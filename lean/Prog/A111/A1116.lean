@@ -4251,21 +4251,6 @@ end
 
 end A111646.P3063727689317890327
 
-/-! ## A111646.P10783624009420415624
-
-`A032742(A111667(n+1)%A202421(n+1))`
--/
-
-namespace A111646.P10783624009420415624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032742 (Int.tmod (A111667 (n + 1)) (A202421 (n + 1))).toNat
-
-end
-
-end A111646.P10783624009420415624
-
 /-!
 # A111647: a(n) = A001541(n)*A001653(n+1)*A002315(n).
 
@@ -6439,29 +6424,6 @@ namespace A111652
 /-- `a(n-a(n-1)/3)+3` -/
 def P3576029065037180058.Spec : Prop :=
   ∀ n, (P3576029065037180058.a n : ℤ) = A111652 (n + 1)
-
-end A111652
-
-/-! ## A111652.P6333612880579990381
-
-`3*round(sqrt(2*n+1))%(n+2)`
--/
-
-namespace A111652.P6333612880579990381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (2 * n + 1 : ℝ))) (n + 2 : ℤ)
-
-end
-
-end A111652.P6333612880579990381
-
-namespace A111652
-
-/-- `3*round(sqrt(2*n+1))%(n+2)` -/
-def P6333612880579990381.Spec : Prop :=
-  ∀ n, P6333612880579990381.a n = A111652 (n + 1)
 
 end A111652
 
@@ -9506,26 +9468,26 @@ end A111684.P5442463802119051499
 The programs for A111685, there is no canonical definition to state claims against.
 -/
 
-/-! ## A111685.P4811677602006724889
+/-! ## A111685.P2273999732804769875
 
-`∑[abs(Δ[A123680(n)])]`
+`∑[Δ[A123680(n)]]`
 -/
 
-namespace A111685.P4811677602006724889
+namespace A111685.P2273999732804769875
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A123680 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A111685.P4811677602006724889
+end A111685.P2273999732804769875
 
 /-! ## A111685.P13168055897088433441
 
@@ -9541,27 +9503,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A111685.P13168055897088433441
-
-/-! ## A111685.P1989580213567159332
-
-`∑[Δ[A123680(n)]%A203473(n+1)]`
--/
-
-namespace A111685.P1989580213567159332
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123680 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A203473 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A111685.P1989580213567159332
 
 /-! ## A111685.P17204009565510272956
 

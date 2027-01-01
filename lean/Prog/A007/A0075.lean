@@ -108,6 +108,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -8524,29 +8525,6 @@ def P1178198062782778085.Spec : Prop :=
 
 end A007531
 
-/-! ## A007531.P17048008921570933147
-
-`(n-1)^3-(n-1)%(n+2)`
--/
-
-namespace A007531.P17048008921570933147
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n : ℤ) - 1) ^ 3 - Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ)
-
-end
-
-end A007531.P17048008921570933147
-
-namespace A007531
-
-/-- `(n-1)^3-(n-1)%(n+2)` -/
-def P17048008921570933147.Spec : Prop :=
-  ∀ n, P17048008921570933147.a n = A007531 n
-
-end A007531
-
 /-! ## A007531.P13640008151399878055
 
 `Δ[C((2-n)², 2)-a(n-1)]` with `a(0)=0`
@@ -9621,32 +9599,6 @@ def P15571962893206382982.Spec : Prop :=
 
 end A007538
 
-/-! ## A007538.P7861000716815634758
-
-`Δ[floor(sqrt(3)*n)]%3+1`
--/
-
-namespace A007538.P7861000716815634758
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.sqrt (3 : ℝ) * (n : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3 + 1
-
-end
-
-end A007538.P7861000716815634758
-
-namespace A007538
-
-/-- `Δ[floor(sqrt(3)*n)]%3+1` -/
-def P7861000716815634758.Spec : Prop :=
-  ∀ n, P7861000716815634758.a n = A007538 (n + 1)
-
-end A007538
-
 /-! ## A007538.P15316630270124853956
 
 `3-Δ[floor(n*sqrt(3))]%2`
@@ -10311,29 +10263,6 @@ namespace A007543
 /-- `A005843(lcm((-1)^n, A130762(n+1)))` -/
 def P5737647690999084241.Spec : Prop :=
   ∀ n, P5737647690999084241.a n = A007543 (n + 1)
-
-end A007543
-
-/-! ## A007543.P6341440211457494881
-
-`A130762(n+1)+A130762(n+1)%A000040(n+2)`
--/
-
-namespace A007543.P6341440211457494881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130762 (n + 1) + Int.tmod (A130762 (n + 1)) (A000040 (n + 2))
-
-end
-
-end A007543.P6341440211457494881
-
-namespace A007543
-
-/-- `A130762(n+1)+A130762(n+1)%A000040(n+2)` -/
-def P6341440211457494881.Spec : Prop :=
-  ∀ n, P6341440211457494881.a n = A007543 (n + 1)
 
 end A007543
 

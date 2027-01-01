@@ -7035,6 +7035,32 @@ theorem P12441020106488939654.correct : P12441020106488939654.Spec := by
 
 end A108882
 
+/-! ## A108882.P15873986578344462867
+
+`and(1, -val(∑[gcd(3, n)!], 2)²)`
+-/
+
+namespace A108882.P15873986578344462867
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (Nat.gcd 3 n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land 1 (-(SequenceMachineLib.valuation (∑ j ∈ Finset.range (n + 1), f1 j) 2 ^ 2 : ℤ))
+
+end
+
+end A108882.P15873986578344462867
+
+namespace A108882
+
+/-- `and(1, -val(∑[gcd(3, n)!], 2)²)` -/
+def P15873986578344462867.Spec : Prop :=
+  ∀ n, P15873986578344462867.a n = A108882 (n + 1)
+
+end A108882
+
 /-! ## A108882.P4459921227534580220
 
 `C(xor(n+1, n)%3, (2*n)%3)`
@@ -7055,32 +7081,6 @@ namespace A108882
 /-- `C(xor(n+1, n)%3, (2*n)%3)` -/
 def P4459921227534580220.Spec : Prop :=
   ∀ n, (P4459921227534580220.a n : ℤ) = A108882 (n + 1)
-
-end A108882
-
-/-! ## A108882.P1822720219497498669
-
-`and(1, -val(∑[gcd(3, n)!], 2)²)%2`
--/
-
-namespace A108882.P1822720219497498669
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (Nat.gcd 3 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.land 1 (-(SequenceMachineLib.valuation (∑ j ∈ Finset.range (n + 1), f1 j) 2 ^ 2 : ℤ))) 2
-
-end
-
-end A108882.P1822720219497498669
-
-namespace A108882
-
-/-- `and(1, -val(∑[gcd(3, n)!], 2)²)%2` -/
-def P1822720219497498669.Spec : Prop :=
-  ∀ n, P1822720219497498669.a n = A108882 (n + 1)
 
 end A108882
 
@@ -7160,29 +7160,29 @@ def P5382291976212024809.Spec : Prop :=
 
 end A108882
 
-/-! ## A108882.P8047829241236976630
+/-! ## A108882.P15345337504243252850
 
-`val(val(∑[((2*(n+1)-1)%3)²%5]+n+1, 2)²+1, 2)`
+`val(val(∑[((2*(n+1)-1)%3)²]+n+1, 2)²+1, 2)`
 -/
 
-namespace A108882.P8047829241236976630
+namespace A108882.P15345337504243252850
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod ((2 * (n + 1) : ℤ) - 1) 3 ^ 2) 5
+  Int.tmod ((2 * (n + 1) : ℤ) - 1) 3 ^ 2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.valuation (SequenceMachineLib.valuation (∑ j ∈ Finset.range (n + 1), f1 j + (n : ℤ) + 1).toNat 2 ^ 2 + 1) 2
 
 end
 
-end A108882.P8047829241236976630
+end A108882.P15345337504243252850
 
 namespace A108882
 
-/-- `val(val(∑[((2*(n+1)-1)%3)²%5]+n+1, 2)²+1, 2)` -/
-def P8047829241236976630.Spec : Prop :=
-  ∀ n, (P8047829241236976630.a n : ℤ) = A108882 (n + 1)
+/-- `val(val(∑[((2*(n+1)-1)%3)²]+n+1, 2)²+1, 2)` -/
+def P15345337504243252850.Spec : Prop :=
+  ∀ n, (P15345337504243252850.a n : ℤ) = A108882 (n + 1)
 
 end A108882
 

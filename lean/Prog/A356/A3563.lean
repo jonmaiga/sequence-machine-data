@@ -100,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.window7_closers_references
 
 set_option linter.unusedSimpArgs false
@@ -157,21 +156,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A356300.P12290691966951715609
-
-/-! ## A356300.P10585241594995319607
-
-`(A109004(n)%A089447(n))%A352185(A315721(n))+1`
--/
-
-namespace A356300.P10585241594995319607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A109004 n) (A089447 n)) (A352185 (A315721 n).toNat) + 1
-
-end
-
-end A356300.P10585241594995319607
 
 /-! ## A356300.P8117906910692244834
 
@@ -5096,21 +5080,6 @@ end A356353.P12801647689082667226
 The programs for A356354, there is no canonical definition to state claims against.
 -/
 
-/-! ## A356354.P7110524765928945596
-
-`A356365((n-A175917(n)%A068150(n+1))*A099563(n))`
--/
-
-namespace A356354.P7110524765928945596
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356365 (((n : ℤ) - Int.tmod (A175917 n) (A068150 (n + 1))) * A099563 n).toNat
-
-end
-
-end A356354.P7110524765928945596
-
 /-! ## A356354.P12199367883644562333
 
 `A356365((A001222(2^n)-A175917(n))*A099563(n))`
@@ -6667,21 +6636,6 @@ end A356382
 
 The programs for A356383, there is no canonical definition to state claims against.
 -/
-
-/-! ## A356383.P13463102993764352306
-
-`A000040(A028781(n+3)%A028786(3*n+4))`
--/
-
-namespace A356383.P13463102993764352306
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A028781 (n + 3)) (A028786 (3 * n + 4))).toNat
-
-end
-
-end A356383.P13463102993764352306
 
 /-! ## A356383.P17841540338487871368
 

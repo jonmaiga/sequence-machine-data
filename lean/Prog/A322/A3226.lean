@@ -71,7 +71,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -95,7 +94,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -258,21 +256,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322608.P5586641534103538494
-
-/-! ## A322608.P745694688954572013
-
-`A367801(A347690(n+1)%A348831(n+4))`
--/
-
-namespace A322608.P745694688954572013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A367801 (Int.tmod (A347690 (n + 1)) (A348831 (n + 4))).toNat
-
-end
-
-end A322608.P745694688954572013
 
 /-!
 # A322609: Numbers k such that s(k) = 2*k, where s(k) is the sum of divisors of k that have a square factor (A162296).
@@ -6474,21 +6457,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322689.P10954772849594463056
-
-/-! ## A322689.P11361117704420025096
-
-`A322679(n+1)%A126657(n+3)²`
--/
-
-namespace A322689.P11361117704420025096
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322679 (n + 1)) (A126657 (n + 3) ^ 2)
-
-end
-
-end A322689.P11361117704420025096
 
 /-! ## A322689.P12966419492586375256
 

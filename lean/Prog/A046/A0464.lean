@@ -66,6 +66,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5010,24 +5011,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046447.P6979085868598780911
-
-/-! ## A046447.P1985892027926676994
-
-`filter[A381159(n+1)%A184457(3*n+2), A005171(#)]`
--/
-
-namespace A046447.P1985892027926676994
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381159 (n + 1)) (A184457 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A005171 (f1 j).toNat = 1) n)
-
-end
-
-end A046447.P1985892027926676994
 
 /-! ## A046447.P2555914593586735762
 

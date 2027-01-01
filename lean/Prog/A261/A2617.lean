@@ -511,21 +511,6 @@ end
 
 end A261713.P6865945664603552205
 
-/-! ## A261713.P7187852999476325255
-
-`A046030(n+5)%A003828(n+4)`
--/
-
-namespace A261713.P7187852999476325255
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046030 (n + 5)) (A003828 (n + 4))
-
-end
-
-end A261713.P7187852999476325255
-
 /-! ## A261713.P11491956638596867088
 
 `A189628((4*n)²+Δ[floor((2*n)²/(2*n+1))^3]+n²)+A046030(n+5)`
@@ -603,21 +588,6 @@ end A261715.P6788526225358325148
 
 The programs for A261718, there is no canonical definition to state claims against.
 -/
-
-/-! ## A261718.P5417862118005918297
-
-`A362125(n)%A007749(n+1)`
--/
-
-namespace A261718.P5417862118005918297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362125 n) (A007749 (n + 1))
-
-end
-
-end A261718.P5417862118005918297
 
 /-! ## A261718.P7632412332845411435
 
@@ -2126,21 +2096,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A261735.P2030464603347704266
-
-/-! ## A261735.P2339206863205172736
-
-`A081362(A335835(n)%A052349(n+1))`
--/
-
-namespace A261735.P2339206863205172736
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081362 (Int.tmod (A335835 n) (A052349 (n + 1))).toNat
-
-end
-
-end A261735.P2339206863205172736
 
 /-!
 # A261736: Expansion of Product_{k>=1} (1 + x^(6*k))/(1 + x^k).

@@ -3276,21 +3276,6 @@ end A319645.P16751193814502993900
 The programs for A319646, there is no canonical definition to state claims against.
 -/
 
-/-! ## A319646.P11140066457627796486
-
-`A033613(A069905(n)%A321409(n+1))`
--/
-
-namespace A319646.P11140066457627796486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033613 (Int.tmod (A069905 n) (A321409 (n + 1))).toNat
-
-end
-
-end A319646.P11140066457627796486
-
 /-! ## A319646.P11821436269064822992
 
 `A229300(A308283(n)²)`
@@ -6042,24 +6027,6 @@ end
 
 end A319672.P5267149796577114481
 
-/-! ## A319672.P6019307239295250246
-
-`(Δ[a(n-1)+2*(n-1)*a(n-2)]/2)%A173379(n+1)` with `a(0)=0, a(1)=2`
--/
-
-namespace A319672.P6019307239295250246
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  f1 (n - 1) + 2 * (((n : ℤ) - 1) * f1 (n - 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((f1 (n + 1) - f1 n : ℚ) / 2)) (A173379 (n + 1))
-
-end
-
-end A319672.P6019307239295250246
-
 /-!
 # A319673: Primes that are neither a twin prime nor a Sophie Germain or safe prime.
 
@@ -7617,21 +7584,6 @@ end
 
 end A319682.P15327457089327508645
 
-/-! ## A319682.P17242268317918165356
-
-`A329353(n+1)%A329353(A005563(n+3))`
--/
-
-namespace A319682.P17242268317918165356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329353 (n + 1)) (A329353 (A005563 (n + 3)).toNat)
-
-end
-
-end A319682.P17242268317918165356
-
 /-! ## A319682.P1267392026473338813
 
 `A329353(n+1)+A121373(A000118(2*(n+2)))`
@@ -7646,21 +7598,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319682.P1267392026473338813
-
-/-! ## A319682.P9681021206421062180
-
-`A329353(n+1)%A003656(A329387(n))`
--/
-
-namespace A319682.P9681021206421062180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329353 (n + 1)) (A003656 (A329387 n).toNat)
-
-end
-
-end A319682.P9681021206421062180
 
 /-! ## A319682.P18371553763962064653
 
@@ -7691,36 +7628,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319682.P13144167445633113337
-
-/-! ## A319682.P463350753100760872
-
-`A329353(n+1)%A005522(n)`
--/
-
-namespace A319682.P463350753100760872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329353 (n + 1)) (A005522 n)
-
-end
-
-end A319682.P463350753100760872
-
-/-! ## A319682.P4511411220031997963
-
-`A329353(n+1)%A005248(n)`
--/
-
-namespace A319682.P4511411220031997963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329353 (n + 1)) (A005248 n)
-
-end
-
-end A319682.P4511411220031997963
 
 /-! ## A319682.P15062847831434525180
 

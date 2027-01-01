@@ -109,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
@@ -1581,21 +1580,6 @@ end A212634.P11159091151685854512
 
 The programs for A212637, there is no canonical definition to state claims against.
 -/
-
-/-! ## A212637.P687917875867805960
-
-`ceil(log2(A103512(n+1)%A050848(n+1)))`
--/
-
-namespace A212637.P687917875867805960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.logb 2 (Int.tmod (A103512 (n + 1)) (A050848 (n + 1)) : ℝ)⌉
-
-end
-
-end A212637.P687917875867805960
 
 /-! ## A212637.P14115877045891842449
 
@@ -10085,29 +10069,6 @@ def P15451047116455397453.Spec : Prop :=
 /-- Found by the tactic `common_recurrence`. -/
 theorem P15451047116455397453.correct : P15451047116455397453.Spec := by
   sequence_tactic Tactics.common_recurrence [A212687] [A212687.P15451047116455397453.a, A212687.P14518152029865538518.a] [A212688, A212688.P3697231264459513709.a, A212689, A212689.P11908853218807330823.a, A212690, A212690.P6815783441849213614.a] {expansion := "canonical", numerator := [0, 1, 9, 32, 28, 13, 1], denominator := [1, -3, 1, 5, -5, -1, 3, -1], common := [1, -3, 1, 5, -5, -1, 3, -1], part := [1, -3, 1, 5, -5, -1, 3, -1], cofactor := [1], base := 7, partial_sum := 0, terms := [[[0, 0, 4, 2, 6], [1, -3, 1, 5, -5, -1, 3, -1], [1], 0, 0, []], [[0, 0, 0, 6, 2, 4], [1, -3, 1, 5, -5, -1, 3, -1], [1], 0, 0, []], [[0, 1, 13, 28, 32, 9, 1], [1, -3, 1, 5, -5, -1, 3, -1], [1], 0, 0, []]]}
-
-end A212687
-
-/-! ## A212687.P3222272353511725391
-
-`A000583(n)-A212688(n)%A101099(n+1)`
--/
-
-namespace A212687.P3222272353511725391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000583 n - Int.tmod (A212688 n) (A101099 (n + 1))
-
-end
-
-end A212687.P3222272353511725391
-
-namespace A212687
-
-/-- `A000583(n)-A212688(n)%A101099(n+1)` -/
-def P3222272353511725391.Spec : Prop :=
-  ∀ n, P3222272353511725391.a n = A212687 n
 
 end A212687
 

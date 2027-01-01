@@ -35,7 +35,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C042
-import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -108,7 +108,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -3834,21 +3833,6 @@ end
 
 end A104125.P7872314157740632025
 
-/-! ## A104125.P8733117632955246702
-
-`A064413(n+1)*A064413((n+1)%A002808(n+1))`
--/
-
-namespace A104125.P8733117632955246702
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064413 (n + 1) * A064413 (Int.tmod (n + 1 : ℤ) (A002808 (n + 1))).toNat
-
-end
-
-end A104125.P8733117632955246702
-
 /-! ## A104125.P928343811494181598
 
 `(A064413(n+2)-A064426(n+1))*A064413(n+1)`
@@ -6538,6 +6522,21 @@ end A104149.P14107590902878700783
 The programs for A104150, there is no canonical definition to state claims against.
 -/
 
+/-! ## A104150.P14049029660921562469
+
+`(n-a(2))!` with `a(0)=0, a(1)=1, a(2)=1`
+-/
+
+namespace A104150.P14049029660921562469
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
+  Nat.factorial ((n : ℤ) - (a 2 : ℤ)).toNat
+
+end
+
+end A104150.P14049029660921562469
+
 /-! ## A104150.P16887854441790387638
 
 `abs(1-n)!-floor(acot(n))`
@@ -6583,21 +6582,6 @@ end
 
 end A104150.P1694800772888404390
 
-/-! ## A104150.P10549253409599554862
-
-`(n-a(2%n))!` with `a(0)=0, a(1)=1, a(2)=1`
--/
-
-namespace A104150.P10549253409599554862
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  Nat.factorial ((n : ℤ) - (a (2 % n) : ℤ)).toNat
-
-end
-
-end A104150.P10549253409599554862
-
 /-! ## A104150.P8816385411229360688
 
 `∑{d}[n, (n-1)!*C(#, n)]`
@@ -6616,21 +6600,6 @@ end
 
 end A104150.P8816385411229360688
 
-/-! ## A104150.P4225719724392162268
-
-`lcm((n-1)!, a(n-1))` with `a(0)=0, a(1)=1`
--/
-
-namespace A104150.P4225719724392162268
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
-  Nat.lcm (Nat.factorial ((n : ℤ) - 1).toNat) (a (n - 1))
-
-end
-
-end A104150.P4225719724392162268
-
 /-! ## A104150.P16810486329558388182
 
 `abs(1-n)!-C(2, n+2)`
@@ -6645,51 +6614,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104150.P16810486329558388182
-
-/-! ## A104150.P10028032393916266210
-
-`(or(-1, a(n-1))+n)!` with `a(0)=0`
--/
-
-namespace A104150.P10028032393916266210
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
-  Nat.factorial (Int.lor (-1) (a (n - 1) : ℤ) + (n : ℤ)).toNat
-
-end
-
-end A104150.P10028032393916266210
-
-/-! ## A104150.P4335790581483346738
-
-`(n-and(1, a(n-1))!)!` with `a(0)=0`
--/
-
-namespace A104150.P4335790581483346738
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
-  Nat.factorial ((n : ℤ) - (Nat.factorial (Nat.land 1 (a (n - 1))) : ℤ)).toNat
-
-end
-
-end A104150.P4335790581483346738
-
-/-! ## A104150.P3647061305973663132
-
-`(a(C(2, n+2))+n-1)!` with `a(0)=0`
--/
-
-namespace A104150.P3647061305973663132
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
-  Nat.factorial ((a (Nat.choose 2 (n + 2)) : ℤ) + ((n : ℤ) - 1)).toNat
-
-end
-
-end A104150.P3647061305973663132
 
 /-!
 # A104151: Primes of the form 6^k-4^k+11.

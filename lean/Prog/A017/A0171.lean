@@ -6915,33 +6915,6 @@ theorem P17605825859899265208.correct : P17605825859899265208.Spec := by
 
 end A017116
 
-/-! ## A017116.P18255199196993462256
-
-`(8*n%(n+1)+4)²²`
--/
-
-namespace A017116.P18255199196993462256
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((8 * (n % (n + 1)) + 4) ^ 2) ^ 2
-
-end
-
-end A017116.P18255199196993462256
-
-namespace A017116
-
-/-- `(8*n%(n+1)+4)²²` -/
-def P18255199196993462256.Spec : Prop :=
-  ∀ n, (P18255199196993462256.a n : ℤ) = A017116 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P18255199196993462256.correct : P18255199196993462256.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A017116] [A017116.P18255199196993462256.a, A017116.P17039600374842277978.a] []
-
-end A017116
-
 /-! ## A017116.P15263142137714058152
 
 `((2*n+1)/tan(acot(4)))²²`
@@ -11868,33 +11841,6 @@ namespace A017128
 /-- `record[(lcm(4, n+1)+1)^4]` -/
 def P7261729843324719199.Spec : Prop :=
   ∀ n, (P7261729843324719199.a n : ℤ) = A017128 n
-
-end A017128
-
-/-! ## A017128.P5167619987851663950
-
-`(8*n%(n+1)+5)²²`
--/
-
-namespace A017128.P5167619987851663950
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((8 * (n % (n + 1)) + 5) ^ 2) ^ 2
-
-end
-
-end A017128.P5167619987851663950
-
-namespace A017128
-
-/-- `(8*n%(n+1)+5)²²` -/
-def P5167619987851663950.Spec : Prop :=
-  ∀ n, (P5167619987851663950.a n : ℤ) = A017128 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P5167619987851663950.correct : P5167619987851663950.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A017128] [A017128.P5167619987851663950.a, A017128.P3580533372398413610.a] []
 
 end A017128
 
@@ -17049,33 +16995,6 @@ namespace A017140
 /-- `Δ[lcm(2*n, Δ[n²])]²²` -/
 def P7198801954067508417.Spec : Prop :=
   ∀ n, P7198801954067508417.a n = A017140 n
-
-end A017140
-
-/-! ## A017140.P7349900678947680384
-
-`(8*n%(n+1)+6)²²`
--/
-
-namespace A017140.P7349900678947680384
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((8 * (n % (n + 1)) + 6) ^ 2) ^ 2
-
-end
-
-end A017140.P7349900678947680384
-
-namespace A017140
-
-/-- `(8*n%(n+1)+6)²²` -/
-def P7349900678947680384.Spec : Prop :=
-  ∀ n, (P7349900678947680384.a n : ℤ) = A017140 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P7349900678947680384.correct : P7349900678947680384.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A017140] [A017140.P7349900678947680384.a, A017140.P6808946279125408055.a] []
 
 end A017140
 
@@ -28307,32 +28226,6 @@ namespace A017176
 /-- `record[((n+1)/dr(n+1))^4]` -/
 def P3247031873242069755.Spec : Prop :=
   ∀ n, P3247031873242069755.a n = (A017176 n : ℚ)
-
-end A017176
-
-/-! ## A017176.P5422210975336089328
-
-`(9*n%Δ[n²]+1)²²`
--/
-
-namespace A017176.P5422210975336089328
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((9 * Int.tmod (n : ℤ) ((f1 (n + 1) : ℤ) - (f1 n : ℤ)) + 1) ^ 2) ^ 2
-
-end
-
-end A017176.P5422210975336089328
-
-namespace A017176
-
-/-- `(9*n%Δ[n²]+1)²²` -/
-def P5422210975336089328.Spec : Prop :=
-  ∀ n, P5422210975336089328.a n = A017176 n
 
 end A017176
 

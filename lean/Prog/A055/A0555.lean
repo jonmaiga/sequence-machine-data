@@ -675,24 +675,6 @@ end
 
 end A055507.P11737668833186430342
 
-/-! ## A055507.P17072768477316912208
-
-`Δ[A212151(n-log2(1/4))%A004403(n)]`
--/
-
-namespace A055507.P17072768477316912208
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212151 (SequenceMachineLib.roundAway ((n : ℝ) - Real.logb 2 ((1 : ℚ) / 4 : ℝ))).toNat) (A004403 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A055507.P17072768477316912208
-
 /-! ## A055507.P8466012238772377550
 
 `∑{#}[n, A000005(#+1)*A000005(n+1-#)]`
@@ -6163,32 +6145,6 @@ def P14776877421892006339.Spec : Prop :=
 theorem P14776877421892006339.correct : P14776877421892006339.Spec := by
   intro n
   simp only [A055567]
-
-end A055567
-
-/-! ## A055567.P6128468441315147594
-
-`∑{digits}[(n*n²)², #]%A202018(n)`
--/
-
-namespace A055567.P6128468441315147594
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n * n ^ 2) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) (A202018 n)
-
-end
-
-end A055567.P6128468441315147594
-
-namespace A055567
-
-/-- `∑{digits}[(n*n²)², #]%A202018(n)` -/
-def P6128468441315147594.Spec : Prop :=
-  ∀ n, P6128468441315147594.a n = A055567 n
 
 end A055567
 

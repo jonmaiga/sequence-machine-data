@@ -96,10 +96,10 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -17468,21 +17468,6 @@ end A046184
 
 The programs for A046185, there is no canonical definition to state claims against.
 -/
-
-/-! ## A046185.P3514731689967457917
-
-`A384729(n+1)%A372981(n)`
--/
-
-namespace A046185.P3514731689967457917
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A384729 (n + 1)) (A372981 n)
-
-end
-
-end A046185.P3514731689967457917
 
 /-! ## A046185.P16478085359989070905
 

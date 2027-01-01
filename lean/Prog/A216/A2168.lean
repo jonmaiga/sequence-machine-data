@@ -1272,21 +1272,6 @@ end
 
 end A216820.P6399016354594665283
 
-/-! ## A216820.P12746171268192130034
-
-`A216819(n+4)%A229542(n+1)`
--/
-
-namespace A216820.P12746171268192130034
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216819 (n + 4)) (A229542 (n + 1))
-
-end
-
-end A216820.P12746171268192130034
-
 /-! ## A216820.P15291658042612601656
 
 `A216819(n+4)+A000038(A017928(n))`
@@ -2467,21 +2452,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216833.P15365602532966726587
-
-/-! ## A216833.P9184879163405651138
-
-`A005843(A216829(n+1)%A034821(n))`
--/
-
-namespace A216833.P9184879163405651138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A216829 (n + 1)) (A034821 n)).toNat
-
-end
-
-end A216833.P9184879163405651138
 
 /-! ## A216833.P6362971175404250851
 
@@ -6994,28 +6964,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216882.P5428726301168012661
-
-/-! ## A216882.P3415209549239493563
-
-`∪[A042966(n+1)%A181114(n+1), A040975(n+1)]`
--/
-
-namespace A216882.P3415209549239493563
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A042966 (n + 1)) (A181114 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A040975 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A216882.P3415209549239493563
 
 /-!
 # A216883: Primes p such that x^31 = 2 has a solution mod p.

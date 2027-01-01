@@ -2344,21 +2344,6 @@ end A097221.P3564444009188476248
 The programs for A097225, there is no canonical definition to state claims against.
 -/
 
-/-! ## A097225.P1418670030848058499
-
-`(A097238(n+1)/25)%A124491(n+1)`
--/
-
-namespace A097225.P1418670030848058499
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A097238 (n + 1) : ℚ) / 25)) (A124491 (n + 1))
-
-end
-
-end A097225.P1418670030848058499
-
 /-! ## A097225.P16146762671521168245
 
 `(A097238(n+1)/25)^Δ[A008554(n+1)]`
@@ -3665,21 +3650,6 @@ end
 
 end A097244.P5937914281124748910
 
-/-! ## A097244.P16547873707306915514
-
-`A008607(A097102(n+1))%A345119(n+12)`
--/
-
-namespace A097244.P16547873707306915514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008607 (A097102 (n + 1)).toNat) (A345119 (n + 12))
-
-end
-
-end A097244.P16547873707306915514
-
 /-! ## A097244.P16205111669247910583
 
 `A008607(A097102(n+1))*A195768(A195768(n+1))`
@@ -3760,21 +3730,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097245.P6941807318448299912
-
-/-! ## A097245.P2702487093319959671
-
-`A025292(n+1)%A339537(n+1)`
--/
-
-namespace A097245.P2702487093319959671
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025292 (n + 1)) (A339537 (n + 1))
-
-end
-
-end A097245.P2702487093319959671
 
 /-! ## A097245.P2668916357690185423
 

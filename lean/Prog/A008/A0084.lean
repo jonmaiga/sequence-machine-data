@@ -113,7 +113,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
@@ -5245,20 +5245,20 @@ end A008433.P7465740053209671539
 The programs for A008434, there is no canonical definition to state claims against.
 -/
 
-/-! ## A008434.P3189305407842185360
+/-! ## A008434.P13021246858096520281
 
-`A078898(((n+2)%4)%3*A008425(n))`
+`A078898((n+2)%4*A008425(n))`
 -/
 
-namespace A008434.P3189305407842185360
+namespace A008434.P13021246858096520281
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078898 ((((n + 2) % 4 % 3 : ℕ) : ℤ) * A008425 n).toNat
+  A078898 ((((n + 2) % 4 : ℕ) : ℤ) * A008425 n).toNat
 
 end
 
-end A008434.P3189305407842185360
+end A008434.P13021246858096520281
 
 /-! ## A008434.P8489296072615886641
 
@@ -6047,32 +6047,6 @@ def P412366215372161702.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P412366215372161702.correct : P412366215372161702.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A008438] [A008438.P412366215372161702.f1, A008438.P412366215372161702.a, A008438.P15910146822394179905.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
-
-end A008438
-
-/-! ## A008438.P9612199029148141977
-
-`∑{d}[2*n+1, #]%(n+2)²`
--/
-
-namespace A008438.P9612199029148141977
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ d ∈ Nat.divisors (f1 n), d) % (n + 2) ^ 2
-
-end
-
-end A008438.P9612199029148141977
-
-namespace A008438
-
-/-- `∑{d}[2*n+1, #]%(n+2)²` -/
-def P9612199029148141977.Spec : Prop :=
-  ∀ n, (P9612199029148141977.a n : ℤ) = A008438 n
 
 end A008438
 

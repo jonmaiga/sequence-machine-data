@@ -1634,21 +1634,6 @@ end
 
 end A195522.P546922847691481696
 
-/-! ## A195522.P2567042622011998738
-
-`A195892(n+1)%A321568(n+2)`
--/
-
-namespace A195522.P2567042622011998738
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A195892 (n + 1)) (A321568 (n + 2))
-
-end
-
-end A195522.P2567042622011998738
-
 /-!
 # A195523: Number of lower triangles of a 5 X 5 -n..n array with all row and column sums zero.
 

@@ -89,7 +89,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C012
-import Seq.Opaque.C016
+import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -880,35 +880,6 @@ namespace A110602
 /-- `eq[4, A001222(A007090(A008574(n)))]` -/
 def P3978034732525011945.Spec : Prop :=
   ∀ n, (P3978034732525011945.a n : ℤ) = A110602 (n + 1)
-
-end A110602
-
-/-! ## A110602.P3026289625745644445
-
-`eq[2, A226378(A007090(n))%A008458(n)]`
--/
-
-namespace A110602.P3026289625745644445
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A226378 (A007090 n).toNat) (A008458 n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A110602.P3026289625745644445
-
-namespace A110602
-
-/-- `eq[2, A226378(A007090(n))%A008458(n)]` -/
-def P3026289625745644445.Spec : Prop :=
-  ∀ n, (P3026289625745644445.a n : ℤ) = A110602 (n + 1)
 
 end A110602
 
@@ -11059,26 +11030,26 @@ theorem P4778225065267827668.correct : P4778225065267827668.Spec := by
 
 end A110663
 
-/-! ## A110663.P6728300956924033959
+/-! ## A110663.P7386306824234583153
 
-`A000010(1+A003056(n))%(n+1)+T(n-1,k)` with `a(0)=1`
+`A000010(1+A003056(n))+T(n-1,k)` with `a(0)=1`
 -/
 
-namespace A110663.P6728300956924033959
+namespace A110663.P7386306824234583153
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A000010 (1 + A003056 n).toNat) (n + 1 : ℤ) + SequenceMachineLib.triUp a n
+  A000010 (1 + A003056 n).toNat + SequenceMachineLib.triUp a n
 
 end
 
-end A110663.P6728300956924033959
+end A110663.P7386306824234583153
 
 namespace A110663
 
-/-- `A000010(1+A003056(n))%(n+1)+T(n-1,k)` -/
-def P6728300956924033959.Spec : Prop :=
-  ∀ n, P6728300956924033959.a n = A110663 (n + 1)
+/-- `A000010(1+A003056(n))+T(n-1,k)` -/
+def P7386306824234583153.Spec : Prop :=
+  ∀ n, P7386306824234583153.a n = A110663 (n + 1)
 
 end A110663
 

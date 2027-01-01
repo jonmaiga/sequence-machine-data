@@ -5367,21 +5367,6 @@ end
 
 end A227745.P6673312600599008981
 
-/-! ## A227745.P11051348349296076679
-
-`A056926(A227744(n+1)%A244869(n))`
--/
-
-namespace A227745.P11051348349296076679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056926 (Int.tmod (A227744 (n + 1)) (A244869 n)).toNat
-
-end
-
-end A227745.P11051348349296076679
-
 /-!
 # A227746: Number of n X n 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (n+1) binary array having determinant equal to one.
 

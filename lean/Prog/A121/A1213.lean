@@ -48,6 +48,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
@@ -108,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -208,7 +208,7 @@ end A121300.P6134612115100402038
 /-!
 # A121302: Number of directed column-convex polyominoes having at least one 1-cell column.
 
-The programs for A121302, the canonical program `A121302.P2926939976869836642` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121302 has offset 1).
+The programs for A121302, the canonical program `A121302.P2926939976869836642` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121302 has offset 1).
 
 The definition of A121302 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 240 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -217,7 +217,7 @@ The definition of A121302 is `conjectured`: the Lean definition is a formula tha
 
 `A122367(n)-A106803(n)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121302
@@ -765,21 +765,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121306.P7884899658371111374
-
-/-! ## A121306.P3215393494751679756
-
-`A029656(n+1)%A002762(n)`
--/
-
-namespace A121306.P3215393494751679756
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029656 (n + 1)) (A002762 n)
-
-end
-
-end A121306.P3215393494751679756
 
 /-! ## A121306.P1773233065071536195
 
@@ -5838,7 +5823,7 @@ end A121347.P10098583278252853243
 /-!
 # A121349: a(n) = round(Pi*2^(n-1)) for n >= 1, a(0) = 1.
 
-The programs for A121349, the canonical program `A121349.P15763248953113553043` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121349 has offset 0).
+The programs for A121349, the canonical program `A121349.P15763248953113553043` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121349 has offset 0).
 
 The definition of A121349 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5870,7 +5855,7 @@ end A121349
 
 `A155996((n+1)%(2*n+1))`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121349
@@ -6338,7 +6323,7 @@ end A121356.P24485430933235089
 /-!
 # A121357: Number of different, not necessarily connected, labeled trivalent diagrams of size n.
 
-The programs for A121357, the canonical program `A121357.P16255230545232394079` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121357 has offset 0).
+The programs for A121357, the canonical program `A121357.P16255230545232394079` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121357 has offset 0).
 
 The definition of A121357 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6347,7 +6332,7 @@ The definition of A121357 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000085(n)*A001470(n)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121357
@@ -6588,7 +6573,7 @@ end A121357
 /-!
 # A121358: Least prime factor of pyramidal number A000292(n), a(1) = 1.
 
-The programs for A121358, the canonical program `A121358.P9328287830089126858` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121358 has offset 1).
+The programs for A121358, the canonical program `A121358.P9328287830089126858` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121358 has offset 1).
 
 The definition of A121358 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6597,7 +6582,7 @@ The definition of A121358 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A020639((n+1)*(n+2)*(n+3)/6)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121358
@@ -8266,7 +8251,7 @@ end A121363
 /-!
 # A121364: Convolution of A066983 with the double Fibonacci sequence A103609.
 
-The programs for A121364, the canonical program `A121364.P3533980564977280468` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121364 has offset 1).
+The programs for A121364, the canonical program `A121364.P3533980564977280468` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121364 has offset 1).
 
 The definition of A121364 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8298,7 +8283,7 @@ end A121364
 
 `A000045(n+1)-A000045(floor((n+2)/2))`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121364

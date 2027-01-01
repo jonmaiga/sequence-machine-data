@@ -855,21 +855,6 @@ end
 
 end A091809.P12344558167233750473
 
-/-! ## A091809.P1264678611361055366
-
-`A066069(A105309(n)%A017491(n))`
--/
-
-namespace A091809.P1264678611361055366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066069 (Int.tmod (A105309 n) (A017491 n)).toNat
-
-end
-
-end A091809.P1264678611361055366
-
 /-!
 # A091810: Hankel transform of the sequence A001469 (unsigned), Genocchi numbers of first kind.
 
@@ -3859,27 +3844,6 @@ end
 end A091839.P975854520349682336
 
 /-!
-# A091840: Lengths of suffix blocks associated with A091787.
-
-The programs for A091840, there is no canonical definition to state claims against.
--/
-
-/-! ## A091840.P7192090604680518961
-
-`A061795(A038500(n+1)%A051955(n+1))`
--/
-
-namespace A091840.P7192090604680518961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061795 (Int.tmod (A038500 (n + 1)) (A051955 (n + 1))).toNat
-
-end
-
-end A091840.P7192090604680518961
-
-/-!
 # A091841: Records in A091840.
 
 The programs for A091841, there is no canonical definition to state claims against.
@@ -5479,21 +5443,6 @@ end A091856.P13860062874217150270
 
 The programs for A091857, there is no canonical definition to state claims against.
 -/
-
-/-! ## A091857.P16879996811503021892
-
-`A399681(n+1)%A015880(A381467(n))`
--/
-
-namespace A091857.P16879996811503021892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399681 (n + 1)) (A015880 (A381467 n).toNat)
-
-end
-
-end A091857.P16879996811503021892
 
 /-! ## A091857.P7316379272955887379
 
@@ -7632,21 +7581,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091873.P14153379718053708817
-
-/-! ## A091873.P9021746228478793234
-
-`A018851(A068165(n+1)%A244497(n+1))`
--/
-
-namespace A091873.P9021746228478793234
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018851 (Int.tmod (A068165 (n + 1)) (A244497 (n + 1))).toNat
-
-end
-
-end A091873.P9021746228478793234
 
 /-! ## A091873.P5510604232267051540
 

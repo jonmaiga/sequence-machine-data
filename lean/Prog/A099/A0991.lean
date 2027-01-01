@@ -76,7 +76,6 @@ import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
-import Seq.B006.C001
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -7801,21 +7800,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A099161.P14121412925691821061
-
-/-! ## A099161.P5530967693108828097
-
-`A243056(A099160(n+1)%A104825(n+1))`
--/
-
-namespace A099161.P5530967693108828097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243056 (Int.tmod (A099160 (n + 1)) (A104825 (n + 1))).toNat
-
-end
-
-end A099161.P5530967693108828097
 
 /-!
 # A099163: Expansion of (1-2*x^2)/((1-2*x)*(1+x-x^2)).

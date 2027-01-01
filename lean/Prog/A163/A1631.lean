@@ -1254,32 +1254,6 @@ def P2808471838114299157.Spec : Prop :=
 
 end A163102
 
-/-! ## A163102.P16034501374566526928
-
-`∑[2*(n%(n+1))^3]`
--/
-
-namespace A163102.P16034501374566526928
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n % (n + 1)) ^ 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A163102.P16034501374566526928
-
-namespace A163102
-
-/-- `∑[2*(n%(n+1))^3]` -/
-def P16034501374566526928.Spec : Prop :=
-  ∀ n, (P16034501374566526928.a n : ℤ) = A163102 n
-
-end A163102
-
 /-! ## A163102.P18421343995269822531
 
 `∑[2*gcd(n, 2*n)^3]`
@@ -2948,21 +2922,6 @@ end A163111
 The programs for A163113, there is no canonical definition to state claims against.
 -/
 
-/-! ## A163113.P15638674016740566144
-
-`A000045(A114441(n+2)%A114416(n+1))`
--/
-
-namespace A163113.P15638674016740566144
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (Int.tmod (A114441 (n + 2)) (A114416 (n + 1))).toNat
-
-end
-
-end A163113.P15638674016740566144
-
 /-! ## A163113.P4920127240674863049
 
 `A087172(record[A257221(3*n+4)^A238529(2*n+3)])`
@@ -4065,24 +4024,6 @@ end
 
 end A163117.P14651833343421629469
 
-/-! ## A163117.P7449982013216648804
-
-`Δ[A067112(n+4)]%A194320(A067112(n+4))`
--/
-
-namespace A163117.P7449982013216648804
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067112 (n + 4)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A194320 (A067112 (n + 4)).toNat)
-
-end
-
-end A163117.P7449982013216648804
-
 /-! ## A163117.P4003751353646021465
 
 `A033308(n+4)/A231867(A231867(2*n+3))`
@@ -4121,6 +4062,24 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A163118.P12589480097013788841
+
+/-! ## A163118.P3043858932245766476
+
+`dr(Δ[A163117(n+1)])`
+-/
+
+namespace A163118.P3043858932245766476
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163117 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.digitalRoot (f1 (n + 1) - f1 n)
+
+end
+
+end A163118.P3043858932245766476
 
 /-! ## A163118.P14857917416326613632
 
@@ -4212,24 +4171,6 @@ end
 
 end A163118.P4607391055924402837
 
-/-! ## A163118.P5777095451052458187
-
-`dr(Δ[A163117(A000027(n+1))])`
--/
-
-namespace A163118.P5777095451052458187
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163117 (A000027 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (f1 (n + 1) - f1 n)
-
-end
-
-end A163118.P5777095451052458187
-
 /-! ## A163118.P6256284980497687133
 
 `∑{d}[Δ[A163117(n+1)], A000010(#)]`
@@ -4286,42 +4227,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A163118.P12693614465686299821
-
-/-! ## A163118.P128687570133684347
-
-`sqrt(Δ[A163117(n+1)]²%A001844(n))`
--/
-
-namespace A163118.P128687570133684347
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163117 (n + 1)
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod ((f1 (n + 1) - f1 n) ^ 2) (A001844 n) : ℝ)
-
-end
-
-end A163118.P128687570133684347
-
-/-! ## A163118.P9886255417460361932
-
-`dr(Δ[A163117(n+1)]%A000040(n+1))`
--/
-
-namespace A163118.P9886255417460361932
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163117 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (f1 (n + 1) - f1 n) (A000040 (n + 1)))
-
-end
-
-end A163118.P9886255417460361932
 
 /-!
 # A163119: Absolute values of the first differences in the digit chain of the concatenated primes.
@@ -6531,27 +6436,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A163144.P1281493851604648172
-
-/-!
-# A163145: Number of reduced words of length n in Coxeter group on 21 generators S_i with relations (S_i)^2 = (S_i S_j)^4 = I.
-
-The programs for A163145, there is no canonical definition to state claims against.
--/
-
-/-! ## A163145.P16468646047302769952
-
-`A166603(n)%A019284(n+1)-A067159(A023174(n+1))`
--/
-
-namespace A163145.P16468646047302769952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A166603 n) (A019284 (n + 1)) - A067159 ((A023174 (n + 1)).toNat + 12)
-
-end
-
-end A163145.P16468646047302769952
 
 /-!
 # A163146: a(n) = 12*a(n-1)-31*a(n-2) for n > 1; a(0) = 1, a(1) = 11.

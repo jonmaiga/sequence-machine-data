@@ -50,7 +50,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
+import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -342,21 +342,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009605.P17679491285725783495
-
-/-! ## A009605.P2168485511974954201
-
-`A009284(n)%A009287(n+1)-A009290(n)`
--/
-
-namespace A009605.P2168485511974954201
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A009284 n) (A009287 (n + 1)) - A009290 n
-
-end
-
-end A009605.P2168485511974954201
 
 /-!
 # A009606: Expansion of e.g.f. sinh(tan(x))*sin(x) (even powers only).
@@ -756,21 +741,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009611.P17688558955727052713
-
-/-! ## A009611.P16393844515390278340
-
-`A024263(n)+A024263(n)%A009252(n)`
--/
-
-namespace A009611.P16393844515390278340
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024263 n + Int.tmod (A024263 n) (A009252 n)
-
-end
-
-end A009611.P16393844515390278340
 
 /-! ## A009611.P15221607813523476601
 
@@ -2706,21 +2676,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009667.P7596330952368075639
-
-/-! ## A009667.P2976657260186812424
-
-`A024225(n)+A024225(n)%A096716(n)`
--/
-
-namespace A009667.P2976657260186812424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024225 n + Int.tmod (A024225 n) (A096716 n)
-
-end
-
-end A009667.P2976657260186812424
 
 /-!
 # A009668: Expansion of tan(sin(x))/cos(x).

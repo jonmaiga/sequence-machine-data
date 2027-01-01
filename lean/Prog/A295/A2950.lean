@@ -30,7 +30,6 @@ import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C045
@@ -1686,21 +1685,6 @@ end
 
 end A295018.P9257832915777281565
 
-/-! ## A295018.P14421378860435259956
-
-`A295008(n+1)%A049103(n+1)*A295008(n+1)`
--/
-
-namespace A295018.P14421378860435259956
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A295008 (n + 1)) (A049103 (n + 1)) * A295008 (n + 1)
-
-end
-
-end A295018.P14421378860435259956
-
 /-! ## A295018.P15159020252359925577
 
 `A000290(A295008(A000290(n+1)/(n+1)))`
@@ -2676,42 +2660,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A295026.P85597942753739385
-
-/-! ## A295026.P9911539928977549799
-
-`∑[floor(2*π*n)%A127351(n+1)]`
--/
-
-namespace A295026.P9911539928977549799
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊2 * (Real.pi * (n : ℝ))⌋ (A127351 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A295026.P9911539928977549799
-
-/-! ## A295026.P3077968092824164964
-
-`∑[floor(2*π*n)]%A261791(n+5)`
--/
-
-namespace A295026.P3077968092824164964
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊2 * (Real.pi * (n : ℝ))⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A261791 (n + 5))
-
-end
-
-end A295026.P3077968092824164964
 
 /-!
 # A295027: T(n,k) is (1/n) times the n-th derivative of the difference between the k-th tetration of x (power tower of order k) and its predecessor at x=1; triangle T(n,k), n>=1, 1<=k<=n, read by rows.
@@ -5112,32 +5060,6 @@ end A295075
 
 The programs for A295076, there is no canonical definition to state claims against.
 -/
-
-/-! ## A295076.P8818583690397976814
-
-`(2*comp[∪[2*n², n²]])%210`
--/
-
-namespace A295076.P8818583690397976814
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n ^ 2
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f2 j = x) ∨ ∃ j, f3 j = x) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n % 210
-
-end
-
-end A295076.P8818583690397976814
 
 /-! ## A295076.P13644068921474924207
 

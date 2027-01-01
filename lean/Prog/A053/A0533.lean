@@ -90,6 +90,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -1347,29 +1348,6 @@ namespace A053309
 /-- `∑[∑[∑[∑[A053739(n)]]]]` -/
 def P12258218839522078933.Spec : Prop :=
   ∀ n, P12258218839522078933.a n = A053309 n
-
-end A053309
-
-/-! ## A053309.P5488968532311201292
-
-`A053308(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A053309.P5488968532311201292
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A053308 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A053309.P5488968532311201292
-
-namespace A053309
-
-/-- `A053308(n%(n+1))+a(n-1)` -/
-def P5488968532311201292.Spec : Prop :=
-  ∀ n, P5488968532311201292.a n = A053309 n
 
 end A053309
 
@@ -7491,7 +7469,7 @@ end A053343
 /-!
 # A053344: Minimal number of coins needed to pay n cents using coins of denominations 1, 5, 10, 25 cents.
 
-The programs for A053344, the canonical program `A053344.P8859789379505194863` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A053344 has offset 1).
+The programs for A053344, the canonical program `A053344.P8859789379505194863` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A053344 has offset 1).
 
 The definition of A053344 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7500,7 +7478,7 @@ The definition of A053344 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)/25)+floor((n+1)%25/10)+floor(((n+1)%25)%10/5)+(((n+1)%25)%10)%5`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A053344

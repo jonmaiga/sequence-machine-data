@@ -2835,21 +2835,6 @@ end
 
 end A209928.P14210033699908152819
 
-/-! ## A209928.P2149323590335073983
-
-`(A347471(n+1)%A176084(n+5))%10`
--/
-
-namespace A209928.P2149323590335073983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A347471 (n + 1)) (A176084 (n + 5))) 10
-
-end
-
-end A209928.P2149323590335073983
-
 /-!
 # A209929: Smallest digit of all divisors of n.
 
@@ -9123,29 +9108,6 @@ theorem P4825735826067561831.correct : P4825735826067561831.Spec := by
 
 end A209982
 
-/-! ## A209982.P15762254763272591303
-
-`A209983(n)+A209983(n)%A001567(n+1)`
--/
-
-namespace A209982.P15762254763272591303
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209983 n + Int.tmod (A209983 n) (A001567 (n + 1))
-
-end
-
-end A209982.P15762254763272591303
-
-namespace A209982
-
-/-- `A209983(n)+A209983(n)%A001567(n+1)` -/
-def P15762254763272591303.Spec : Prop :=
-  ∀ n, P15762254763272591303.a n = A209982 n
-
-end A209982
-
 /-! ## A209982.P11966012171911317365
 
 `2*A019427(A171503(n))`
@@ -10222,21 +10184,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A209988.P6170650433994150170
-
-/-! ## A209988.P3244960263147212559
-
-`lcm(4, A209989(n)%A210371(n))`
--/
-
-namespace A209988.P3244960263147212559
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 4 (Int.tmod (A209989 n) (A210371 n))
-
-end
-
-end A209988.P3244960263147212559
 
 /-! ## A209988.P3730714155625513708
 
@@ -11339,21 +11286,6 @@ end
 
 end A209993.P9651837910074075798
 
-/-! ## A209993.P7206256972150672258
-
-`A059306(n)+lcm(2, A171503(n%(n+1)))`
--/
-
-namespace A209993.P7206256972150672258
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059306 n + (Int.lcm 2 (A171503 (n % (n + 1))) : ℤ)
-
-end
-
-end A209993.P7206256972150672258
-
 /-! ## A209993.P17932273101297108222
 
 `2*A171503(n)+A134506(n)+(2*n+1)²`
@@ -11431,21 +11363,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209993.P8686280103405897095
-
-/-! ## A209993.P17234552451186972002
-
-`A059306(n)+A171503(n)+A171503(n)%A001546(n)`
--/
-
-namespace A209993.P17234552451186972002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059306 n + (A171503 n + Int.tmod (A171503 n) (A001546 n))
-
-end
-
-end A209993.P17234552451186972002
 
 /-! ## A209993.P467483458642584432
 

@@ -79,8 +79,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
-import Seq.Opaque.C018
+import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -6115,27 +6114,6 @@ end A200569.P8389026854682856330
 
 The programs for A200570, there is no canonical definition to state claims against.
 -/
-
-/-! ## A200570.P12086145765106288088
-
-`∑[Δ[A200569(n+1)]%A225114(n+9)]`
--/
-
-namespace A200570.P12086145765106288088
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A200569 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A225114 (n + 9))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A200570.P12086145765106288088
 
 /-! ## A200570.P7036130633547893580
 

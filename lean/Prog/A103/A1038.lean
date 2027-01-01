@@ -41,7 +41,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C048
-import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -90,6 +89,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -100,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
@@ -1445,42 +1444,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A103813.P1731254339705050576
-
-/-! ## A103813.P15220787214847046496
-
-`∑[(2*A103185(n)-A001489(n))%A008778(n)]`
--/
-
-namespace A103813.P15220787214847046496
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (2 * A103185 n - A001489 n) (A008778 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A103813.P15220787214847046496
-
-/-! ## A103813.P16177001898010836834
-
-`∑[(A103185(n)+A103185(n)+n)%A017017(n)]`
--/
-
-namespace A103813.P16177001898010836834
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A103185 n + (A103185 n + (n : ℤ))) (A017017 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A103813.P16177001898010836834
 
 /-! ## A103813.P16901601227841453215
 

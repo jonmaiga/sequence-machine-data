@@ -44,6 +44,7 @@ import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
@@ -3910,21 +3911,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258740.P10362818893926848184
-
-/-! ## A258740.P2177300639755256307
-
-`A000204(A258938(n+1)%xor(n, 2^(n+2)))`
--/
-
-namespace A258740.P2177300639755256307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000204 (Int.tmod (A258938 (n + 1)) (Nat.xor n (2 ^ (n + 2)) : ℤ)).toNat
-
-end
-
-end A258740.P2177300639755256307
 
 /-! ## A258740.P6947249560222353548
 

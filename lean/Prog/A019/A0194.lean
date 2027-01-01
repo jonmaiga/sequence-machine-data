@@ -90,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5890,35 +5889,6 @@ def P3987296901777701346.Spec : Prop :=
 
 end A019444
 
-/-! ## A019444.P5975861322979875747
-
-`Δ[n*floor(n/ϕ)]%Δ[n²]+1`
--/
-
-namespace A019444.P5975861322979875747
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * ⌊(n : ℝ) / Real.goldenRatio⌋
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) ((f2 (n + 1) : ℤ) - (f2 n : ℤ)) + 1
-
-end
-
-end A019444.P5975861322979875747
-
-namespace A019444
-
-/-- `Δ[n*floor(n/ϕ)]%Δ[n²]+1` -/
-def P5975861322979875747.Spec : Prop :=
-  ∀ n, P5975861322979875747.a n = A019444 (n + 1)
-
-end A019444
-
 /-! ## A019444.P12111991249881202859
 
 `Δ[n*floor(n/ϕ)]+Δ[floor(n/ϕ)]!`
@@ -7007,35 +6977,6 @@ namespace A019446
 /-- `-floor(xor(n, -1)/ϕ)` -/
 def P8152445428403463490.Spec : Prop :=
   ∀ n, P8152445428403463490.a n = A019446 (n + 1)
-
-end A019446
-
-/-! ## A019446.P7843725474514518307
-
-`∑[Δ[ceil(n/ϕ)]%2]`
--/
-
-namespace A019446.P7843725474514518307
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) / Real.goldenRatio⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A019446.P7843725474514518307
-
-namespace A019446
-
-/-- `∑[Δ[ceil(n/ϕ)]%2]` -/
-def P7843725474514518307.Spec : Prop :=
-  ∀ n, P7843725474514518307.a n = A019446 (n + 1)
 
 end A019446
 

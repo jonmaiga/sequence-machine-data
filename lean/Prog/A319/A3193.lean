@@ -39,7 +39,6 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -151,21 +150,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319300.P9608306097045772712
-
-/-! ## A319300.P3317080760580517513
-
-`A060280(A056538(n+1)%A060263(n+2))`
--/
-
-namespace A319300.P3317080760580517513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060280 (Int.tmod (A056538 (n + 1)) (A060263 (n + 2))).toNat
-
-end
-
-end A319300.P3317080760580517513
 
 /-!
 # A319301: Sum of GCDs of strict integer partitions of n.
@@ -884,21 +868,6 @@ end
 
 end A319315.P3287634303368898109
 
-/-! ## A319315.P11601955028585167845
-
-`A325467(n+1)%A004733(n)`
--/
-
-namespace A319315.P11601955028585167845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325467 (n + 1)) (A004733 n)
-
-end
-
-end A319315.P11601955028585167845
-
 /-! ## A319315.P9182382938576895723
 
 `and(A003261(n+1), A325467(n+1))`
@@ -1034,21 +1003,6 @@ end
 
 end A319315.P13833546075189999097
 
-/-! ## A319315.P6066829590241467945
-
-`A325467(n+1)%A001550(n)`
--/
-
-namespace A319315.P6066829590241467945
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325467 (n + 1)) (A001550 n)
-
-end
-
-end A319315.P6066829590241467945
-
 /-! ## A319315.P10851999878685976077
 
 `and(A018886(n+1), A325467(n+1))`
@@ -1093,21 +1047,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319315.P484719202933719264
-
-/-! ## A319315.P1158936209982763054
-
-`A325467(n+1)%A000980(n)`
--/
-
-namespace A319315.P1158936209982763054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325467 (n + 1)) (A000980 n)
-
-end
-
-end A319315.P1158936209982763054
 
 /-! ## A319315.P14300663492642296603
 

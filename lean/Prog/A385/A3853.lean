@@ -12,12 +12,11 @@ import Seq.B000.C013
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -90,7 +89,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -1521,55 +1519,6 @@ def P10502066200704345704.Spec : Prop :=
 
 end A385349
 
-/-! ## A385349.P13850825595159970690
-
-`A000265(A205959(n+1)%A206523(3*n+5))`
--/
-
-namespace A385349.P13850825595159970690
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000265 (Int.tmod (A205959 (n + 1)) (A206523 (3 * n + 5))).toNat
-
-end
-
-end A385349.P13850825595159970690
-
-namespace A385349
-
-/-- `A000265(A205959(n+1)%A206523(3*n+5))` -/
-def P13850825595159970690.Spec : Prop :=
-  ∀ n, P13850825595159970690.a n = A385349 (n + 1)
-
-end A385349
-
-/-! ## A385349.P14501452906282284673
-
-`A000265(∏{p}[n+1, ceil(n/#)]%A129152(n))`
--/
-
-namespace A385349.P14501452906282284673
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000265 (Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), ⌈(n : ℚ) / (p : ℚ)⌉) (A129152 n)).toNat
-
-end
-
-end A385349.P14501452906282284673
-
-namespace A385349
-
-/-- `A000265(∏{p}[n+1, ceil(n/#)]%A129152(n))` -/
-def P14501452906282284673.Spec : Prop :=
-  ∀ n, P14501452906282284673.a n = A385349 (n + 1)
-
-end A385349
-
 /-!
 # A385350: Numbers j such that the product of odd proper divisors of j is j.
 
@@ -2183,41 +2132,11 @@ end
 
 end A385351.P17509315977930055936
 
-/-! ## A385351.P8061588668712286901
-
-`A001597(A132027(n+1)%A355966(n))`
--/
-
-namespace A385351.P8061588668712286901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001597 (Int.tmod (A132027 (n + 1)) (A355966 (n + 11))).toNat
-
-end
-
-end A385351.P8061588668712286901
-
 /-!
 # A385352: Number of sums i^2 + j^2 that occur more than once for 1 <= i <= j <= n.
 
 The programs for A385352, there is no canonical definition to state claims against.
 -/
-
-/-! ## A385352.P10793822528992993319
-
-`A061790(n+1)%A343577(n)`
--/
-
-namespace A385352.P10793822528992993319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061790 (n + 1)) (A343577 n)
-
-end
-
-end A385352.P10793822528992993319
 
 /-! ## A385352.P11427868256682703293
 
@@ -2544,21 +2463,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385367.P2837675878015498623
-
-/-! ## A385367.P15050342392218901190
-
-`A161198(A389617(n+2)%A196418(n+5))`
--/
-
-namespace A385367.P15050342392218901190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161198 (Int.tmod (A389617 (n + 2)) (A196418 (n + 5))).toNat
-
-end
-
-end A385367.P15050342392218901190
 
 /-!
 # A385369: Expansion of e.g.f. x + sqrt(x^2 + 1).

@@ -43,7 +43,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -3314,21 +3313,6 @@ end A325824.P15192339992106206074
 The programs for A325825, there is no canonical definition to state claims against.
 -/
 
-/-! ## A325825.P10346854566219270530
-
-`A137926(A003989(n+1)%A269983(n+1))`
--/
-
-namespace A325825.P10346854566219270530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137926 (Int.tmod (A003989 (n + 1)) (A269983 (n + 1))).toNat
-
-end
-
-end A325825.P10346854566219270530
-
 /-! ## A325825.P4459646459159728830
 
 `gcd(A134523(n), A225174(n+1))`
@@ -3778,21 +3762,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A325829.P13588483186873989158
-
-/-! ## A325829.P8778347172653609923
-
-`A335182(A000265(n+1))%A339002(n+1)+n-1`
--/
-
-namespace A325829.P8778347172653609923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335182 (A000265 (n + 1)).toNat) (A339002 (n + 1)) + ((n : ℤ) - 1)
-
-end
-
-end A325829.P8778347172653609923
 
 /-! ## A325829.P10747760036005898366
 

@@ -41,7 +41,6 @@ import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C003
@@ -3136,29 +3135,6 @@ theorem P16130114159790003951.correct : P16130114159790003951.Spec := by
 
 end A399376
 
-/-! ## A399376.P3931398474911311032
-
-`A323130(A327859(n)%A004806(n+1))`
--/
-
-namespace A399376.P3931398474911311032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323130 (Int.tmod (A327859 n) (A004806 (n + 1))).toNat
-
-end
-
-end A399376.P3931398474911311032
-
-namespace A399376
-
-/-- `A323130(A327859(n)%A004806(n+1))` -/
-def P3931398474911311032.Spec : Prop :=
-  ∀ n, P3931398474911311032.a n = A399376 n
-
-end A399376
-
 /-!
 # A399377: a(n) is the least prime p such that p^valuation(A327859(n),p) does not divide n, or 1 if no such p exists.
 
@@ -3298,27 +3274,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A399378.P9663832101677283001
-
-/-!
-# A399380: Numbers k such that all radix primes corresponding to the nonzero digits in the primorial base expansion of k are also prime factors of the arithmetic derivative of k.
-
-The programs for A399380, there is no canonical definition to state claims against.
--/
-
-/-! ## A399380.P6535520945518808691
-
-`A060112(A000069(n+1)%A002863(3*n+5))`
--/
-
-namespace A399380.P6535520945518808691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060112 (Int.tmod (A000069 (n + 1)) (A002863 (3 * n + 5))).toNat
-
-end
-
-end A399380.P6535520945518808691
 
 /-!
 # A399381: a(n) is the minimum positive integer k such that k*n-1 is squarefree.

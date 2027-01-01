@@ -685,25 +685,6 @@ end A067107.P815603496546561394
 The programs for A067109, there is no canonical definition to state claims against.
 -/
 
-/-! ## A067109.P2987158429569086569
-
-`char[A033180(n+1)%A005344(n+1)]`
--/
-
-namespace A067109.P2987158429569086569
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033180 (n + 1)) (A005344 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A067109.P2987158429569086569
-
 /-! ## A067109.P2525400762947736570
 
 `A353816(A098859(n)+A006827(n+1))`

@@ -53,7 +53,6 @@ import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -5753,21 +5752,6 @@ end
 
 end A048348.P17400728424973722608
 
-/-! ## A048348.P8527352692178601313
-
-`root(A036510(n+1), 2%A036509(n+1))`
--/
-
-namespace A048348.P8527352692178601313
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A036510 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A036509 (n + 1)) : ℝ))
-
-end
-
-end A048348.P8527352692178601313
-
 /-! ## A048348.P10512787343447613963
 
 `root(A036510(n+1), A001316(A001316(n)))`
@@ -5878,21 +5862,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A048350.P12816462956444248140
-
-/-! ## A048350.P1751003279876539762
-
-`root(A036512(n+1), 2%A055983(n))`
--/
-
-namespace A048350.P1751003279876539762
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A036512 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A055983 n) : ℝ))
-
-end
-
-end A048350.P1751003279876539762
 
 /-! ## A048350.P2831899943290827960
 
@@ -6187,21 +6156,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A048354.P1353335434372493482
-
-/-! ## A048354.P13773219947449785834
-
-`root(A036516(n+1), 2%A036509(n+1))`
--/
-
-namespace A048354.P13773219947449785834
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A036516 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A036509 (n + 1)) : ℝ))
-
-end
-
-end A048354.P13773219947449785834
 
 /-!
 # A048355: a(n) is the index of the smallest triangular number containing exactly n 0's.

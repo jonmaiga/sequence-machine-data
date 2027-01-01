@@ -5051,29 +5051,6 @@ theorem P12759551300486398800.correct : P12759551300486398800.Spec := by
 
 end A021044
 
-/-! ## A021044.P4129222549592816175
-
-`a(n-1)+A016277(n)%A025929(n)` with `a(0)=1`
--/
-
-namespace A021044.P4129222549592816175
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A016277 n) (A025929 n)
-
-end
-
-end A021044.P4129222549592816175
-
-namespace A021044
-
-/-- `a(n-1)+A016277(n)%A025929(n)` -/
-def P4129222549592816175.Spec : Prop :=
-  ∀ n, P4129222549592816175.a n = A021044 n
-
-end A021044
-
 /-!
 # A021045: Decimal expansion of 1/41.
 

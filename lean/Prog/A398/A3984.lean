@@ -979,21 +979,6 @@ end
 
 end A398431.P5918544827236540695
 
-/-! ## A398431.P13406114026688095125
-
-`(n+1)*A353850(A243056(n+1)%A331686(n+1))`
--/
-
-namespace A398431.P13406114026688095125
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A353850 (Int.tmod (A243056 (n + 1)) (A331686 (n + 1))).toNat
-
-end
-
-end A398431.P13406114026688095125
-
 /-!
 # A398434: a(n) is the maximum cardinality of a Sidon subset of the set of positive divisors of n.
 
@@ -3619,21 +3604,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398496.P5307695946944969795
-
-/-! ## A398496.P16074522993158222403
-
-`A353850(A243056(n+1)%A331686(n+1))`
--/
-
-namespace A398496.P16074522993158222403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353850 (Int.tmod (A243056 (n + 1)) (A331686 (n + 1))).toNat
-
-end
-
-end A398496.P16074522993158222403
 
 /-!
 # A398497: Irregular triangle read by rows: T(n,k) is the number of rooted binary leaf-labeled simplex time-consistent galled trees with n leaves and exactly k galls, 0 <= k <= floor((n-1)/2).

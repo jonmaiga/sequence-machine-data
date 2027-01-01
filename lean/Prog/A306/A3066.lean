@@ -4540,29 +4540,6 @@ def P17491065596063834035.Spec : Prop :=
 
 end A306669
 
-/-! ## A306669.P11876430031984105722
-
-`A343488(A025747(n))%A211210(n+2)/(n+1)`
--/
-
-namespace A306669.P11876430031984105722
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A343488 (A025747 n).toNat) (A211210 (n + 2)) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A306669.P11876430031984105722
-
-namespace A306669
-
-/-- `A343488(A025747(n))%A211210(n+2)/(n+1)` -/
-def P11876430031984105722.Spec : Prop :=
-  ∀ n, P11876430031984105722.a n = (A306669 (n + 1) : ℚ)
-
-end A306669
-
 /-!
 # A306670: Numbers k with exactly three distinct prime factors and such that cototient(k) is a square.
 
@@ -6615,21 +6592,6 @@ end
 
 end A306684.P4513626607163413612
 
-/-! ## A306684.P5740390223524716619
-
-`A330977(A084097(n)%A330993(n+1))`
--/
-
-namespace A306684.P5740390223524716619
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330977 (Int.tmod (A084097 n) (A330993 (n + 1))).toNat
-
-end
-
-end A306684.P5740390223524716619
-
 /-!
 # A306686: Values of n such that 9^n ends in n, or expomorphic numbers relative to "base" 9.
 
@@ -7968,21 +7930,6 @@ end
 
 end A306696.P12880649406889526015
 
-/-! ## A306696.P8721633083862718742
-
-`A071330((floor(n/(xor(n, n+1)+1))+1)%A003459(n+1))`
--/
-
-namespace A306696.P8721633083862718742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071330 (Int.tmod (⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋ + 1) (A003459 (n + 1))).toNat
-
-end
-
-end A306696.P8721633083862718742
-
 /-! ## A306696.P18293172010316371806
 
 `A087472(A305989(n+1))`
@@ -8195,21 +8142,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306698.P1066535980246612735
-
-/-! ## A306698.P13301776610019739744
-
-`a(n-1)+(n*A061347(A050343(n)))%A027379(n)` with `a(0)=0`
--/
-
-namespace A306698.P13301776610019739744
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + Int.tmod ((n : ℤ) * A061347 (A050343 n).toNat) (A027379 n)
-
-end
-
-end A306698.P13301776610019739744
 
 /-! ## A306698.P10472812447218344254
 

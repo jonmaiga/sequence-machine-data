@@ -832,55 +832,6 @@ def P12137768847034340400.Spec : Prop :=
 
 end A155013
 
-/-! ## A155013.P17326662859488694465
-
-`floor(∑[2*n+1]^(5/4))%A016947(n)`
--/
-
-namespace A155013.P17326662859488694465
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℝ) ^ ((5 : ℚ) / 4 : ℝ)⌋ (A016947 n)
-
-end
-
-end A155013.P17326662859488694465
-
-namespace A155013
-
-/-- `floor(∑[2*n+1]^(5/4))%A016947(n)` -/
-def P17326662859488694465.Spec : Prop :=
-  ∀ n, P17326662859488694465.a n = A155013 (n + 1)
-
-end A155013
-
-/-! ## A155013.P4666073942791932194
-
-`floor((n+1)²*sqrt(n+1))%A158316(n+1)`
--/
-
-namespace A155013.P4666073942791932194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n + 1) ^ 2 : ℝ) * Real.sqrt (n + 1 : ℝ)⌋ (A158316 (n + 1))
-
-end
-
-end A155013.P4666073942791932194
-
-namespace A155013
-
-/-- `floor((n+1)²*sqrt(n+1))%A158316(n+1)` -/
-def P4666073942791932194.Spec : Prop :=
-  ∀ n, P4666073942791932194.a n = A155013 (n + 1)
-
-end A155013
-
 /-! ## A155013.P7288417908406105808
 
 `ceil(sqrt((n+1)^5+A002265(2*n)+1))-1`
@@ -1053,29 +1004,6 @@ def P16285728569225699951.Spec : Prop :=
 
 end A155014
 
-/-! ## A155014.P10589817234650120510
-
-`floor(n^(7/2))%A140147(n+1)`
--/
-
-namespace A155014.P10589817234650120510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) ^ ((7 : ℚ) / 2 : ℝ)⌋ (A140147 (n + 1))
-
-end
-
-end A155014.P10589817234650120510
-
-namespace A155014
-
-/-- `floor(n^(7/2))%A140147(n+1)` -/
-def P10589817234650120510.Spec : Prop :=
-  ∀ n, P10589817234650120510.a n = A155014 n
-
-end A155014
-
 /-! ## A155014.P10881753914709697055
 
 `A255616(A000124(n+6)+6)-A000007(n)`
@@ -1215,32 +1143,6 @@ namespace A155015
 /-- `ceil(sqrt(A008455(n)+1))-1` -/
 def P14000570715271493576.Spec : Prop :=
   ∀ n, P14000570715271493576.a n = A155015 n
-
-end A155015
-
-/-! ## A155015.P9770490049053309990
-
-`floor(n^(11/2))%∑[A351193(2*n+5)]`
--/
-
-namespace A155015.P9770490049053309990
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351193 (2 * n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) ^ ((11 : ℚ) / 2 : ℝ)⌋ (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A155015.P9770490049053309990
-
-namespace A155015
-
-/-- `floor(n^(11/2))%∑[A351193(2*n+5)]` -/
-def P9770490049053309990.Spec : Prop :=
-  ∀ n, P9770490049053309990.a n = A155015 n
 
 end A155015
 
@@ -11225,21 +11127,6 @@ end A155073
 The programs for A155074, there is no canonical definition to state claims against.
 -/
 
-/-! ## A155074.P772295005644903542
-
-`A165450(A060526(n+1)%A165448(n))`
--/
-
-namespace A155074.P772295005644903542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165450 (Int.tmod (A060526 (n + 1)) (A165448 n)).toNat
-
-end
-
-end A155074.P772295005644903542
-
 /-! ## A155074.P1062227430858828569
 
 `A165450(A028986(n+1))`
@@ -13621,21 +13508,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155092.P15688256189975794195
-
-/-! ## A155092.P10351103955059048242
-
-`A295300(A095133(n+1)%A270339(n+4))`
--/
-
-namespace A155092.P10351103955059048242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A295300 (Int.tmod (A095133 (n + 1)) (A270339 (n + 4))).toNat
-
-end
-
-end A155092.P10351103955059048242
 
 /-!
 # A155093: Primes k such that the largest digit of the concatenation of k and the k-th prime is an even nonprime.

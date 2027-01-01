@@ -7556,29 +7556,6 @@ def P5077221762853471141.Spec : Prop :=
 
 end A057537
 
-/-! ## A057537.P6517063607743327281
-
-`A339094(n)%A007504(A001310(n))`
--/
-
-namespace A057537.P6517063607743327281
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339094 n) (A007504 (A001310 n).toNat)
-
-end
-
-end A057537.P6517063607743327281
-
-namespace A057537
-
-/-- `A339094(n)%A007504(A001310(n))` -/
-def P6517063607743327281.Spec : Prop :=
-  ∀ n, P6517063607743327281.a n = A057537 n
-
-end A057537
-
 /-! ## A057537.P14936301948687000402
 
 `A001222(A090496(n+1))*A339094(n)`
@@ -7668,29 +7645,6 @@ namespace A057537
 /-- `and(A060160(n+1), A339094(n))` -/
 def P5641650458512824917.Spec : Prop :=
   ∀ n, P5641650458512824917.a n = A057537 n
-
-end A057537
-
-/-! ## A057537.P7529988096652691661
-
-`A339094(n)%A006497(n)`
--/
-
-namespace A057537.P7529988096652691661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339094 n) (A006497 n)
-
-end
-
-end A057537.P7529988096652691661
-
-namespace A057537
-
-/-- `A339094(n)%A006497(n)` -/
-def P7529988096652691661.Spec : Prop :=
-  ∀ n, P7529988096652691661.a n = A057537 n
 
 end A057537
 
@@ -7806,52 +7760,6 @@ namespace A057537
 /-- `A057237(A028326(n))*A339094(n)` -/
 def P7540660247752929936.Spec : Prop :=
   ∀ n, P7540660247752929936.a n = A057537 n
-
-end A057537
-
-/-! ## A057537.P15157996887641056815
-
-`A339094(n)%A002317(n)`
--/
-
-namespace A057537.P15157996887641056815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339094 n) (A002317 n)
-
-end
-
-end A057537.P15157996887641056815
-
-namespace A057537
-
-/-- `A339094(n)%A002317(n)` -/
-def P15157996887641056815.Spec : Prop :=
-  ∀ n, P15157996887641056815.a n = A057537 n
-
-end A057537
-
-/-! ## A057537.P12196437836438096186
-
-`A339094(n)%A000980(n)`
--/
-
-namespace A057537.P12196437836438096186
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339094 n) (A000980 n)
-
-end
-
-end A057537.P12196437836438096186
-
-namespace A057537
-
-/-- `A339094(n)%A000980(n)` -/
-def P12196437836438096186.Spec : Prop :=
-  ∀ n, P12196437836438096186.a n = A057537 n
 
 end A057537
 
@@ -9467,25 +9375,25 @@ end A057542.P17567728265671234884
 /-!
 # A057543: Maximum cycle length (orbit size) in the rotation permutation of 2n non-crossing handshakes.
 
-The programs for A057543, the canonical program `A057543.P4366308436392367922` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A057543 has offset 0).
+The programs for A057543, the canonical program `A057543.P5843633314234588472` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A057543 has offset 0).
 
 The definition of A057543 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A057543.P4366308436392367922
+/-! ## A057543.P5843633314234588472
 
-`n*a(2%n)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
+`n*a(2)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
 
 The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A057543
 
-/-- `n*a(2%n)` -/
-def P4366308436392367922.Spec : Prop :=
-  ∀ n, (P4366308436392367922.a n : ℤ) = A057543 n
+/-- `n*a(2)` -/
+def P5843633314234588472.Spec : Prop :=
+  ∀ n, (P5843633314234588472.a n : ℤ) = A057543 n
 
-theorem P4366308436392367922.correct : P4366308436392367922.Spec := by
+theorem P5843633314234588472.correct : P5843633314234588472.Spec := by
   intro n
   simp only [A057543]
 

@@ -10111,21 +10111,6 @@ end A238496
 The programs for A238497, there is no canonical definition to state claims against.
 -/
 
-/-! ## A238497.P10270582870288863607
-
-`A000045(A047253(n+1)%A330911(n+1))`
--/
-
-namespace A238497.P10270582870288863607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (Int.tmod (A047253 (n + 1)) (A330911 (n + 1))).toNat
-
-end
-
-end A238497.P10270582870288863607
-
 /-! ## A238497.P9777695337425198463
 
 `A115338(comp[6*n]²)`

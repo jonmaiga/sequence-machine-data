@@ -913,36 +913,6 @@ end
 
 end A398649.P9281155134118883444
 
-/-! ## A398649.P15214853837631519188
-
-`A214527(n+1)%A097400(n)`
--/
-
-namespace A398649.P15214853837631519188
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A214527 (n + 1)) (A097400 n)
-
-end
-
-end A398649.P15214853837631519188
-
-/-! ## A398649.P11593222802944251416
-
-`A352439(n+1)%A097400(n)`
--/
-
-namespace A398649.P11593222802944251416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A352439 (n + 1)) (A097400 n)
-
-end
-
-end A398649.P11593222802944251416
-
 /-!
 # A398650: Number of composite numbers less than the n-th primorial that have a common factor greater than 1 with the (n-1)-th primorial.
 

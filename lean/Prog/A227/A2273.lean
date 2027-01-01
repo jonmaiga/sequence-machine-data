@@ -3730,48 +3730,6 @@ end
 end A227342.P17430464192906935373
 
 /-!
-# A227343: Matrix inverse of triangle A227342.
-
-The programs for A227343, there is no canonical definition to state claims against.
--/
-
-/-! ## A227343.P17715323557998855864
-
-`A031942(A186826(n))%A223811(A084193(∑[n]))`
--/
-
-namespace A227343.P17715323557998855864
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A031942 (A186826 n).toNat) (A223811 (A084193 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat)
-
-end
-
-end A227343.P17715323557998855864
-
-/-! ## A227343.P7004136561486336665
-
-`A031942(A186826(n)%(A223811(n+1)%record[A186599(n+1)]))`
--/
-
-namespace A227343.P7004136561486336665
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A186599 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031942 (Int.tmod (A186826 n) (Int.tmod (A223811 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)))).toNat
-
-end
-
-end A227343.P7004136561486336665
-
-/-!
 # A227344: Triangle read by rows, partitions into distinct parts by perimeter.
 
 The programs for A227344, there is no canonical definition to state claims against.

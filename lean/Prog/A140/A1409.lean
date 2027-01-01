@@ -93,7 +93,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -3314,32 +3313,6 @@ def P2447018510932993228.Spec : Prop :=
 
 end A140952
 
-/-! ## A140952.P4760953083218457110
-
-`∑[A029280(n)%A035016(n)-a(n-1)]` with `a(0)=1`
--/
-
-namespace A140952.P4760953083218457110
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1] fun n f1 =>
-  Int.tmod (A029280 n) (A035016 n) - f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A140952.P4760953083218457110
-
-namespace A140952
-
-/-- `∑[A029280(n)%A035016(n)-a(n-1)]` -/
-def P4760953083218457110.Spec : Prop :=
-  ∀ n, P4760953083218457110.a n = A140952 n
-
-end A140952
-
 /-! ## A140952.P13357040457130316438
 
 `A056556(A199017(n)*A238874(n))`
@@ -3635,21 +3608,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A140956.P14378980305562455688
-
-/-! ## A140956.P6726211190186534202
-
-`A047991(A061579(n))/A097807(n)%A165942(n+1)`
--/
-
-namespace A140956.P6726211190186534202
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A047991 (A061579 n).toNat : ℚ) / (Int.tmod (A097807 n) (A165942 (n + 1)) : ℚ)
-
-end
-
-end A140956.P6726211190186534202
 
 /-! ## A140956.P6990470466444821775
 
@@ -6821,42 +6779,6 @@ namespace A140978
 /-- `(comp[∑[n]]-n)^(val(4*n+1, 2)+2)` -/
 def P40248545360624243.Spec : Prop :=
   ∀ n, P40248545360624243.a n = A140978 (n + 1)
-
-end A140978
-
-/-! ## A140978.P13699583749060708517
-
-`(comp[∑[n]]-n)*(comp[∑[n]]-n)%(n+4)`
--/
-
-namespace A140978.P13699583749060708517
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)) * Int.tmod ((SequenceMachineLib.nth (fun x => ∀ j, f3 j ≠ x) n : ℤ) - (n : ℤ)) (n + 4 : ℤ)
-
-end
-
-end A140978.P13699583749060708517
-
-namespace A140978
-
-/-- `(comp[∑[n]]-n)*(comp[∑[n]]-n)%(n+4)` -/
-def P13699583749060708517.Spec : Prop :=
-  ∀ n, P13699583749060708517.a n = A140978 (n + 1)
 
 end A140978
 

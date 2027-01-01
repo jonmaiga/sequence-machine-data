@@ -1452,29 +1452,6 @@ def P12272308512334304187.Spec : Prop :=
 
 end A225816
 
-/-! ## A225816.P2620554257549094769
-
-`A025581(n)!^(A057554(2*n+1)%63)`
--/
-
-namespace A225816.P2620554257549094769
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial (A025581 n).toNat : ℚ) ^ (Int.tmod (A057554 (2 * n + 1)) 63 : ℤ)
-
-end
-
-end A225816.P2620554257549094769
-
-namespace A225816
-
-/-- `A025581(n)!^(A057554(2*n+1)%63)` -/
-def P2620554257549094769.Spec : Prop :=
-  ∀ n, P2620554257549094769.a n = (A225816 n : ℚ)
-
-end A225816
-
 /-! ## A225816.P3667714860409527040
 
 `(round(sqrt(2*n+1))-A002260(n+1))!^A002262(n)`
@@ -5817,21 +5794,6 @@ end
 
 end A225853.P6803536086309323373
 
-/-! ## A225853.P15825261686187384155
-
-`sqrt(A143161(n)*A143161(n%(n+1)))`
--/
-
-namespace A225853.P15825261686187384155
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A143161 n * A143161 (n % (n + 1)) : ℝ)
-
-end
-
-end A225853.P15825261686187384155
-
 /-!
 # A225854: Frequency of prime numbers between consecutive partial sums of primes.
 
@@ -8948,35 +8910,6 @@ namespace A225875
 /-- `round(4*gcd(n, n)/7)+1` -/
 def P17664767855611241208.Spec : Prop :=
   ∀ n, P17664767855611241208.a n = A225875 (n + 1)
-
-end A225875
-
-/-! ## A225875.P6452159889954903360
-
-`∑[Δ[ceil(4*n/7)]%2]`
--/
-
-namespace A225875.P6452159889954903360
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈4 * ((n : ℚ) / 7)⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A225875.P6452159889954903360
-
-namespace A225875
-
-/-- `∑[Δ[ceil(4*n/7)]%2]` -/
-def P6452159889954903360.Spec : Prop :=
-  ∀ n, P6452159889954903360.a n = A225875 (n + 1)
 
 end A225875
 

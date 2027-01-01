@@ -106,7 +106,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -4696,35 +4695,6 @@ namespace A081223
 /-- `∑[gcd(2, Δ[ceil(n/γ)])]` -/
 def P17757409254196158031.Spec : Prop :=
   ∀ n, (P17757409254196158031.a n : ℤ) = A081223 (n + 1)
-
-end A081223
-
-/-! ## A081223.P12554242819801222357
-
-`∑[Δ[ceil(n/γ)]%3]`
--/
-
-namespace A081223.P12554242819801222357
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) / Real.eulerMascheroniConstant⌉
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A081223.P12554242819801222357
-
-namespace A081223
-
-/-- `∑[Δ[ceil(n/γ)]%3]` -/
-def P12554242819801222357.Spec : Prop :=
-  ∀ n, P12554242819801222357.a n = A081223 (n + 1)
 
 end A081223
 
@@ -14882,29 +14852,6 @@ namespace A081277
 /-- `A097807(n)*A118800(A061579(n))` -/
 def P11811369919757172735.Spec : Prop :=
   ∀ n, P11811369919757172735.a n = A081277 n
-
-end A081277
-
-/-! ## A081277.P3905223186862712815
-
-`sqrt(A079628(n)²%A020706(n))`
--/
-
-namespace A081277.P3905223186862712815
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A079628 n ^ 2) (A020706 n) : ℝ)
-
-end
-
-end A081277.P3905223186862712815
-
-namespace A081277
-
-/-- `sqrt(A079628(n)²%A020706(n))` -/
-def P3905223186862712815.Spec : Prop :=
-  ∀ n, P3905223186862712815.a n = (A081277 n : ℝ)
 
 end A081277
 

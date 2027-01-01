@@ -293,21 +293,6 @@ end
 
 end A290304.P16399614586388757140
 
-/-! ## A290304.P8199618740024121373
-
-`A091732(A287055(n+1)%A307043(2*(n+2)))`
--/
-
-namespace A290304.P8199618740024121373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091732 (Int.tmod (A287055 (n + 1)) (A307043 (2 * (n + 2)))).toNat
-
-end
-
-end A290304.P8199618740024121373
-
 /-!
 # A290305: Number of 5-dimensional polyominoes with n cells (regarding mirror-images as distinct).
 

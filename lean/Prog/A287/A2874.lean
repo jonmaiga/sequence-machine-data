@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -91,6 +90,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -2735,27 +2735,6 @@ theorem P9002368936138603502.correct : P9002368936138603502.Spec := by
 end A287415
 
 /-!
-# A287416: Number T(n,k) of set partitions of [n] such that the maximal value of all absolute differences between least elements of consecutive blocks and between consecutive elements within the blocks equals k; triangle T(n,k), n>=0, 0<=k<=max(n-1,0), read by rows.
-
-The programs for A287416, there is no canonical definition to state claims against.
--/
-
-/-! ## A287416.P2803143168080299145
-
-`A047326(A191971(n))%A179108(n+1)*A204539(n+2)`
--/
-
-namespace A287416.P2803143168080299145
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047326 (A191971 n).toNat) (A179108 (n + 1)) * A204539 (n + 2)
-
-end
-
-end A287416.P2803143168080299145
-
-/-!
 # A287417: Number A(n,k) of set partitions of [n] such that all absolute differences between least elements of consecutive blocks and between consecutive elements within the blocks are not larger than k; square array A(n,k), n>=0, k>=0, read by antidiagonals.
 
 The programs for A287417, there is no canonical definition to state claims against.
@@ -2805,21 +2784,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287417.P12246033640056658160
-
-/-! ## A287417.P6680178036623248631
-
-`A329362(A215703(n)%A001605(3*(n+1)))`
--/
-
-namespace A287417.P6680178036623248631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329362 (Int.tmod (A215703 n) (A001605 (3 * (n + 1)))).toNat
-
-end
-
-end A287417.P6680178036623248631
 
 /-! ## A287417.P14041396306994661024
 

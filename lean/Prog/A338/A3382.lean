@@ -602,24 +602,6 @@ end
 
 end A338201.P16079061175137287354
 
-/-! ## A338201.P3168265733301623369
-
-`Δ[A338202(A000007(n)+n)%A032822(n+1)]`
--/
-
-namespace A338201.P3168265733301623369
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338202 (A000007 n + (n : ℤ)).toNat) (A032822 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A338201.P3168265733301623369
-
 /-!
 # A338202: a(n) is the number of unit perimeter triangles with rational side lengths whose largest denominator is less than or equal to n.
 
@@ -6658,10 +6640,29 @@ end A338245
 /-!
 # A338246: Nonpositive values in A117966, in order of appearance and negated.
 
-The programs for A338246, the canonical program `A338246.P336757155759929718` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338246 has offset 0).
+The programs for A338246, the canonical program `A338246.P4743701464156897219` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338246 has offset 0).
 
 The definition of A338246 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9842 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A338246.P4743701464156897219
+
+`abs(A117966(lt[A117966(n), 1]))`
+
+The canonical program, it is in `Seq.B002.C007`.
+-/
+
+namespace A338246
+
+/-- `abs(A117966(lt[A117966(n), 1]))` -/
+def P4743701464156897219.Spec : Prop :=
+  ∀ n, P4743701464156897219.a n = A338246 n
+
+theorem P4743701464156897219.correct : P4743701464156897219.Spec := by
+  intro n
+  simp only [A338246]
+
+end A338246
 
 /-! ## A338246.P4958680249530245899
 
@@ -6714,25 +6715,6 @@ namespace A338246
 /-- `abs(A117966(comp[A330740(n+1)]))` -/
 def P3834637689796485728.Spec : Prop :=
   ∀ n, P3834637689796485728.a n = A338246 n
-
-end A338246
-
-/-! ## A338246.P336757155759929718
-
-`abs(A117966(lt[A117966(n)%(n+1), 1]))`
-
-The canonical program, it is in `Seq.B002.C007`.
--/
-
-namespace A338246
-
-/-- `abs(A117966(lt[A117966(n)%(n+1), 1]))` -/
-def P336757155759929718.Spec : Prop :=
-  ∀ n, P336757155759929718.a n = A338246 n
-
-theorem P336757155759929718.correct : P336757155759929718.Spec := by
-  intro n
-  simp only [A338246]
 
 end A338246
 

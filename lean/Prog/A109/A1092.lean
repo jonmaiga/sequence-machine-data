@@ -2478,6 +2478,35 @@ theorem P17542945262600061485.correct : P17542945262600061485.Spec := by
 
 end A109234
 
+/-! ## A109234.P3541527109462203733
+
+`∑[Δ[floor(n*sinh(1))]]`
+-/
+
+namespace A109234.P3541527109462203733
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℝ) * Real.sinh (1 : ℝ)⌋
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A109234.P3541527109462203733
+
+namespace A109234
+
+/-- `∑[Δ[floor(n*sinh(1))]]` -/
+def P3541527109462203733.Spec : Prop :=
+  ∀ n, P3541527109462203733.a n = A109234 (n + 1)
+
+end A109234
+
 /-! ## A109234.P15276570837407730967
 
 `fp[floor((n+1)/sinh(1))]`
@@ -2504,35 +2533,6 @@ def P15276570837407730967.Spec : Prop :=
 
 end A109234
 
-/-! ## A109234.P7990386359749778606
-
-`∑[Δ[floor(n*sinh(1))]!]`
--/
-
-namespace A109234.P7990386359749778606
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sinh (1 : ℝ)⌋
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109234.P7990386359749778606
-
-namespace A109234
-
-/-- `∑[Δ[floor(n*sinh(1))]!]` -/
-def P7990386359749778606.Spec : Prop :=
-  ∀ n, (P7990386359749778606.a n : ℤ) = A109234 (n + 1)
-
-end A109234
-
 /-! ## A109234.P6591678201009306419
 
 `ceil((n+1)*sinh(1))-1`
@@ -2553,35 +2553,6 @@ namespace A109234
 /-- `ceil((n+1)*sinh(1))-1` -/
 def P6591678201009306419.Spec : Prop :=
   ∀ n, P6591678201009306419.a n = A109234 (n + 1)
-
-end A109234
-
-/-! ## A109234.P13464591430367343996
-
-`∑[Δ[floor(n*sinh(1))]%3]`
--/
-
-namespace A109234.P13464591430367343996
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sinh (1 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109234.P13464591430367343996
-
-namespace A109234
-
-/-- `∑[Δ[floor(n*sinh(1))]%3]` -/
-def P13464591430367343996.Spec : Prop :=
-  ∀ n, P13464591430367343996.a n = A109234 (n + 1)
 
 end A109234
 

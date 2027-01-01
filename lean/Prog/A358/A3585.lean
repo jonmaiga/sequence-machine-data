@@ -1528,21 +1528,6 @@ end A358522.P16536395772304229350
 The programs for A358524, there is no canonical definition to state claims against.
 -/
 
-/-! ## A358524.P8744742811746285342
-
-`A014486(A243495(n)%A060315(n+1))`
--/
-
-namespace A358524.P8744742811746285342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014486 (Int.tmod (A243495 n) (A060315 (n + 1))).toNat
-
-end
-
-end A358524.P8744742811746285342
-
 /-! ## A358524.P609481237092351159
 
 `eq[A175920(n), A293909(A144078(2*(n+1)))]`

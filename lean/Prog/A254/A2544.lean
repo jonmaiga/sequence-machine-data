@@ -35,6 +35,7 @@ import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
@@ -1600,21 +1601,6 @@ end
 
 end A254414.P11276300863536652485
 
-/-! ## A254414.P8170422118130527708
-
-`A062300(A008518(n)%A102145(n+1))`
--/
-
-namespace A254414.P8170422118130527708
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062300 (Int.tmod (A008518 n) (A102145 (n + 1))).toNat
-
-end
-
-end A254414.P8170422118130527708
-
 /-! ## A254414.P5336776511711435598
 
 `A000700(A014410(n+2)%A027763(n+1))`
@@ -2297,21 +2283,6 @@ end
 
 end A254436.P8334345453315567733
 
-/-! ## A254436.P5867514987604438804
-
-`A234027(A035648(n+1)%A269240(2*(n+2)))`
--/
-
-namespace A254436.P5867514987604438804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A234027 (Int.tmod (A035648 (n + 1)) (A269240 (2 * (n + 2)))).toNat
-
-end
-
-end A254436.P5867514987604438804
-
 /-!
 # A254439: Median of terms of A254296 in the range (3^(n-1)+1)/2 to (3^n-1)/2.
 
@@ -2617,21 +2588,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A254444.P12687507374110205608
-
-/-! ## A254444.P17089877458441962464
-
-`A000005(A143811(n+2)%A292874(2*(n+1)))`
--/
-
-namespace A254444.P17089877458441962464
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (Int.tmod (A143811 (n + 2)) (A292874 (2 * (n + 1)))).toNat
-
-end
-
-end A254444.P17089877458441962464
 
 /-!
 # A254448: a(n) is the smallest nonnegative integer such that a(n)! contains a string of exactly n consecutive 3's.

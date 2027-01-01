@@ -348,21 +348,6 @@ end
 
 end A114402.P4765898266374301585
 
-/-! ## A114402.P13143126491776225639
-
-`log2(sqrt(2))*A114401(n)%A000045(n+1)`
--/
-
-namespace A114402.P13143126491776225639
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (Real.sqrt (2 : ℝ)) * (Int.tmod (A114401 n) (A000045 (n + 1)) : ℝ)
-
-end
-
-end A114402.P13143126491776225639
-
 /-! ## A114402.P10314716431046813627
 
 `A001281(A114401(n))`
@@ -3258,6 +3243,21 @@ end
 
 end A114425.P10742720315269729322
 
+/-! ## A114425.P11278820618073349867
+
+`a(n-1)*A014612(n+1)` with `a(0)=8`
+-/
+
+namespace A114425.P11278820618073349867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [8] fun n a =>
+  a (n - 1) * A014612 (n + 1)
+
+end
+
+end A114425.P11278820618073349867
+
 /-! ## A114425.P13501533678302562330
 
 `∏[eq[n, n-a(A001222(n))]]` with `a(0)=1, a(1)=3`
@@ -3281,21 +3281,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A114425.P13501533678302562330
-
-/-! ## A114425.P16182820771191021825
-
-`a(n-1)*A014612(n%a(n-1)+1)` with `a(0)=8`
--/
-
-namespace A114425.P16182820771191021825
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [8] fun n a =>
-  a (n - 1) * A014612 (Int.tmod (n : ℤ) (a (n - 1)) + 1).toNat
-
-end
-
-end A114425.P16182820771191021825
 
 /-! ## A114425.P15787492027916446307
 
@@ -7765,29 +7750,6 @@ namespace A114458
 /-- `ceil(3*sqrt(n+2))-(∑[n]%2)!` -/
 def P18001255261635856626.Spec : Prop :=
   ∀ n, P18001255261635856626.a n = A114458 (n + 1)
-
-end A114458
-
-/-! ## A114458.P8696703877228467009
-
-`(ceil(3*sqrt(n+2))-1)%(7*n+5)`
--/
-
-namespace A114458.P8696703877228467009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈3 * Real.sqrt (n + 2 : ℝ)⌉ - 1) (7 * n + 5 : ℤ)
-
-end
-
-end A114458.P8696703877228467009
-
-namespace A114458
-
-/-- `(ceil(3*sqrt(n+2))-1)%(7*n+5)` -/
-def P8696703877228467009.Spec : Prop :=
-  ∀ n, P8696703877228467009.a n = A114458 (n + 1)
 
 end A114458
 

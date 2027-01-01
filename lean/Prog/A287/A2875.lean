@@ -2410,32 +2410,6 @@ def P12779407586983022556.Spec : Prop :=
 
 end A287523
 
-/-! ## A287523.P3173752908575340920
-
-`Δ[floor((n-1)/ϕ)%(n+2)]`
--/
-
-namespace A287523.P3173752908575340920
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊((n : ℤ) - 1 : ℝ) / Real.goldenRatio⌋ (n + 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A287523.P3173752908575340920
-
-namespace A287523
-
-/-- `Δ[floor((n-1)/ϕ)%(n+2)]` -/
-def P3173752908575340920.Spec : Prop :=
-  ∀ n, P3173752908575340920.a n = A287523 (n + 1)
-
-end A287523
-
 /-!
 # A287524: Start with 0 and repeatedly substitute 0->012, 1->102, 2->201.
 

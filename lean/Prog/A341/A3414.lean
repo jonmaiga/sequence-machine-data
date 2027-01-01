@@ -38,7 +38,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -329,21 +328,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A341401.P16646706396291370609
-
-/-! ## A341401.P8631077033411606377
-
-`A045848(n)+a(n%A080036(n)-1)` with `a(0)=1`
--/
-
-namespace A341401.P8631077033411606377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A045848 n + a (Int.tmod (n : ℤ) (A080036 n) - 1).toNat
-
-end
-
-end A341401.P8631077033411606377
 
 /-! ## A341401.P2367624267848083401
 
@@ -5055,21 +5039,6 @@ end
 
 end A341457.P13541356748706084173
 
-/-! ## A341457.P11528880914379502424
-
-`A341460(n)%A002907(n)`
--/
-
-namespace A341457.P11528880914379502424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341460 (n + 10)) (A002907 n)
-
-end
-
-end A341457.P11528880914379502424
-
 /-!
 # A341458: Unique square array T(n, k) read by antidiagonals, n, k > 0, such that A000069(T(n, k)) = A341288(A000069(n), A000069(k)).
 
@@ -6162,26 +6131,26 @@ theorem P12929745922285641723.correct : P12929745922285641723.Spec := by
 
 end A341472
 
-/-! ## A341472.P3116647890116699477
+/-! ## A341472.P11594223328784657426
 
-`a(n-1)+A341444(n+1)%A301730(n)` with `a(0)=1`
+`a(n-1)+A341444(n+1)` with `a(0)=1`
 -/
 
-namespace A341472.P3116647890116699477
+namespace A341472.P11594223328784657426
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A341444 (n + 1)) (A301730 n)
+  a (n - 1) + A341444 (n + 1)
 
 end
 
-end A341472.P3116647890116699477
+end A341472.P11594223328784657426
 
 namespace A341472
 
-/-- `a(n-1)+A341444(n+1)%A301730(n)` -/
-def P3116647890116699477.Spec : Prop :=
-  ∀ n, P3116647890116699477.a n = A341472 (n + 1)
+/-- `a(n-1)+A341444(n+1)` -/
+def P11594223328784657426.Spec : Prop :=
+  ∀ n, P11594223328784657426.a n = A341472 (n + 1)
 
 end A341472
 
@@ -6240,29 +6209,6 @@ namespace A341472
 /-- `∑[∑{d}[n+1, A008683(#)*A355939((n+1)/#)]]` -/
 def P18091366204659024474.Spec : Prop :=
   ∀ n, P18091366204659024474.a n = A341472 (n + 1)
-
-end A341472
-
-/-! ## A341472.P6276368848770854713
-
-`a(n-1)--A341444(n+1)%A000420(n)` with `a(0)=1`
--/
-
-namespace A341472.P6276368848770854713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) - Int.tmod (-A341444 (n + 1)) (A000420 n)
-
-end
-
-end A341472.P6276368848770854713
-
-namespace A341472
-
-/-- `a(n-1)--A341444(n+1)%A000420(n)` -/
-def P6276368848770854713.Spec : Prop :=
-  ∀ n, P6276368848770854713.a n = A341472 (n + 1)
 
 end A341472
 

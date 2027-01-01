@@ -5698,36 +5698,6 @@ def P15572149654425437052.Spec : Prop :=
 
 end A289036
 
-/-! ## A289036.P5626459156181160216
-
-`∑[(char[floor(n*sqrt(2))+2+n]+1)%7]`
--/
-
-namespace A289036.P5626459156181160216
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (2 : ℝ)⌋ + 2 + (n : ℤ)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((if ∃ j, f2 j = (n : ℤ) then 1 else 0) + 1) % 7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A289036.P5626459156181160216
-
-namespace A289036
-
-/-- `∑[(char[floor(n*sqrt(2))+2+n]+1)%7]` -/
-def P5626459156181160216.Spec : Prop :=
-  ∀ n, (P5626459156181160216.a n : ℤ) = A289036 (n + 1)
-
-end A289036
-
 /-! ## A289036.P5365663009069621780
 
 `∑[char[A285075(1+n)]+1]`

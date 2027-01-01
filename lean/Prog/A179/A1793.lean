@@ -1095,21 +1095,6 @@ end A179313.P17246401097827988166
 The programs for A179314, there is no canonical definition to state claims against.
 -/
 
-/-! ## A179314.P7433847829735406883
-
-`A008578(A104325(n)%A173348(n+5))`
--/
-
-namespace A179314.P7433847829735406883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008578 (Int.tmod (A104325 n) (A173348 (n + 5))).toNat
-
-end
-
-end A179314.P7433847829735406883
-
 /-! ## A179314.P2815125142160599237
 
 `gcd(A071797(A325853(n+1)), A283102(n+1))`

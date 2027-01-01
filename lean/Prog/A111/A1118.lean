@@ -30,7 +30,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -3267,7 +3267,7 @@ end A111851
 /-!
 # A111852: Number of numbers m <= n such that 2 equals the first digit after decimal point of square root of n in decimal representation.
 
-The programs for A111852, the canonical program `A111852.P4779796041568234353` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111852 has offset 1).
+The programs for A111852, the canonical program `A111852.P4779796041568234353` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111852 has offset 1).
 
 The definition of A111852 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3276,7 +3276,7 @@ The definition of A111852 is `conjectured`: the Lean definition is a formula tha
 
 `fp[A034098(n+1)-1]`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A111852
@@ -4357,7 +4357,7 @@ end A111856
 
 The programs for A111857, the canonical program `A111857.P18297356022564495943` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111857 has offset 1).
 
-The definition of A111857 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A111857 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A111857.anchor (n : ℕ) (hn : 1 ≤ n) : A111857 n = (Nat.count (fun m : ℕ => ⌊10 * Real.sqrt (m : ℝ)⌋ % 10 = 7) (n + 1) : ℤ)` in `Proof.A111.A111857`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A111857.P18297356022564495943

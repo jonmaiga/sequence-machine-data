@@ -79,7 +79,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -5245,29 +5244,6 @@ def P11547277533332593490.Spec : Prop :=
 
 end A119575
 
-/-! ## A119575.P2195003077161888384
-
-`(n+3)*(n+3)*A000108(n%(n+1))`
--/
-
-namespace A119575.P2195003077161888384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 3 : ℤ) * ((n + 3 : ℤ) * A000108 (n % (n + 1)))
-
-end
-
-end A119575.P2195003077161888384
-
-namespace A119575
-
-/-- `(n+3)*(n+3)*A000108(n%(n+1))` -/
-def P2195003077161888384.Spec : Prop :=
-  ∀ n, P2195003077161888384.a n = A119575 n
-
-end A119575
-
 /-! ## A119575.P1922945926238912470
 
 `(n+3)*(n+3)*A000108(gcd(n, 2*n))`
@@ -9812,29 +9788,6 @@ def P9414325982194867818.Spec : Prop :=
 theorem P9414325982194867818.correct : P9414325982194867818.Spec := by
   intro n
   simp only [A119592]
-
-end A119592
-
-/-! ## A119592.P13464056589345178939
-
-`A020660(A129895(n+1)%A057200(n+4))`
--/
-
-namespace A119592.P13464056589345178939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020660 (Int.tmod (A129895 (n + 1)) (A057200 (n + 4))).toNat
-
-end
-
-end A119592.P13464056589345178939
-
-namespace A119592
-
-/-- `A020660(A129895(n+1)%A057200(n+4))` -/
-def P13464056589345178939.Spec : Prop :=
-  ∀ n, P13464056589345178939.a n = A119592 n
 
 end A119592
 

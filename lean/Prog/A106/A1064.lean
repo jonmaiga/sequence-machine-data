@@ -1945,29 +1945,6 @@ def P5907285749499649297.Spec : Prop :=
 
 end A106405
 
-/-! ## A106405.P87316645289867341
-
-`A218446(A001227(n+1)%A338119(n+1))`
--/
-
-namespace A106405.P87316645289867341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A218446 (Int.tmod (A001227 (n + 1)) (A338119 (n + 1))).toNat
-
-end
-
-end A106405.P87316645289867341
-
-namespace A106405
-
-/-- `A218446(A001227(n+1)%A338119(n+1))` -/
-def P87316645289867341.Spec : Prop :=
-  ∀ n, P87316645289867341.a n = A106405 (n + 1)
-
-end A106405
-
 /-! ## A106405.P17518968898238123272
 
 `A007949(A001227(n+1)!)`
@@ -5372,21 +5349,6 @@ end
 
 end A106442.P9660539497119378853
 
-/-! ## A106442.P1098219358708980897
-
-`A106444(n)%A003064(n)`
--/
-
-namespace A106442.P1098219358708980897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106444 n) (A003064 n)
-
-end
-
-end A106442.P1098219358708980897
-
 /-! ## A106442.P2086308262945102699
 
 `lcm(A106444(n), A123271(n+2))`
@@ -5417,21 +5379,6 @@ end
 
 end A106442.P4526550483928664345
 
-/-! ## A106442.P2563336866824863626
-
-`A106444(n)%A001668(n)`
--/
-
-namespace A106442.P2563336866824863626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106444 n) (A001668 n)
-
-end
-
-end A106442.P2563336866824863626
-
 /-!
 # A106443: Exponent-recursed cross-domain bijection from GF(2)[X] to N. Position of A106456(n) in A075166.
 
@@ -5455,21 +5402,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A106443.P9767725569605801023
-
-/-! ## A106443.P7537713891160330846
-
-`A106445(n)%A330070(n+1)`
--/
-
-namespace A106443.P7537713891160330846
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106445 n) (A330070 (n + 1))
-
-end
-
-end A106443.P7537713891160330846
 
 /-! ## A106443.P2634188534073483318
 
@@ -5500,21 +5432,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A106443.P8317877974977992608
-
-/-! ## A106443.P17523603749239904564
-
-`A106445(n)%A003064(n)`
--/
-
-namespace A106443.P17523603749239904564
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106445 n) (A003064 n)
-
-end
-
-end A106443.P17523603749239904564
 
 /-!
 # A106444: Exponent-recursed cross-domain bijection from N to GF(2)[X]. Variant of A091202 and A106442.
@@ -6121,21 +6038,6 @@ end A106448
 
 The programs for A106449, there is no canonical definition to state claims against.
 -/
-
-/-! ## A106449.P8612276746609524957
-
-`A283987(A338579(n+2)%A007749(n+3))`
--/
-
-namespace A106449.P8612276746609524957
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283987 (Int.tmod (A338579 (n + 2)) (A007749 (n + 3))).toNat
-
-end
-
-end A106449.P8612276746609524957
 
 /-! ## A106449.P15149058735584347079
 
@@ -12593,20 +12495,20 @@ end A106477
 The programs for A106478, there is no canonical definition to state claims against.
 -/
 
-/-! ## A106478.P13735608089065108748
+/-! ## A106478.P13953306630194867538
 
-`A106479((row(n)-col(n))%(row(n)+1))`
+`A106479(row(n)-col(n))`
 -/
 
-namespace A106478.P13735608089065108748
+namespace A106478.P13953306630194867538
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106479 (Int.tmod ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)) (SequenceMachineLib.triRow n + 1 : ℤ)).toNat
+  A106479 (SequenceMachineLib.triRow n - SequenceMachineLib.triCol n)
 
 end
 
-end A106478.P13735608089065108748
+end A106478.P13953306630194867538
 
 /-! ## A106478.P18140094852495713687
 
@@ -13869,21 +13771,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A106485.P4729769989311820614
-
-/-! ## A106485.P15302151283167173872
-
-`A126008(n)%A008525(n)`
--/
-
-namespace A106485.P15302151283167173872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A126008 n) (A008525 n)
-
-end
-
-end A106485.P15302151283167173872
 
 /-!
 # A106486: Number of edges in combinatorial game trees.

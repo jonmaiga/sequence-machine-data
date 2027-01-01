@@ -4193,21 +4193,6 @@ end
 
 end A030315.P12611315708792902083
 
-/-! ## A030315.P6560868878863636943
-
-`xor(1, A030190(n%(n+1)))`
--/
-
-namespace A030315.P6560868878863636943
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 1 (A030190 (n % (n + 1)))
-
-end
-
-end A030315.P6560868878863636943
-
 /-! ## A030315.P17271403288156858759
 
 `1-char[lt[0, A319954(n)]+1]`
@@ -12466,21 +12451,6 @@ end A030385.P4862412869861947737
 
 The programs for A030386, there is no canonical definition to state claims against.
 -/
-
-/-! ## A030386.P14918546513792851211
-
-`A030373(A042963(3*(n+1))%A358930(n+3))`
--/
-
-namespace A030386.P14918546513792851211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030373 (Int.tmod (A042963 (3 * (n + 1))) (A358930 (n + 3))).toNat
-
-end
-
-end A030386.P14918546513792851211
 
 /-! ## A030386.P11643881676032183751
 

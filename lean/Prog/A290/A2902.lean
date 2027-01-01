@@ -30,6 +30,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -931,29 +932,6 @@ namespace A290220
 /-- `A290221(n)+a(n-A000108(C(2, n+1)))` -/
 def P1451670251105311543.Spec : Prop :=
   ∀ n, P1451670251105311543.a n = A290220 n
-
-end A290220
-
-/-! ## A290220.P16163286492805775860
-
-`(A290221(n)+a(n-1))%A000244(n)` with `a(0)=0`
--/
-
-namespace A290220.P16163286492805775860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A290221 n + a (n - 1)) (A000244 n)
-
-end
-
-end A290220.P16163286492805775860
-
-namespace A290220
-
-/-- `(A290221(n)+a(n-1))%A000244(n)` -/
-def P16163286492805775860.Spec : Prop :=
-  ∀ n, P16163286492805775860.a n = A290220 n
 
 end A290220
 
@@ -3656,20 +3634,20 @@ end
 
 end A290248.P17867175458134184452
 
-/-! ## A290248.P217640652589210764
+/-! ## A290248.P4105760580310435242
 
-`A067592(round(ϕ^((n+1)%(n+1)²)))`
+`A067592(round(ϕ^(n+1)))`
 -/
 
-namespace A290248.P217640652589210764
+namespace A290248.P4105760580310435242
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067592 (SequenceMachineLib.roundAway (Real.goldenRatio ^ ((n + 1) % (n + 1) ^ 2))).toNat
+  A067592 (SequenceMachineLib.roundAway (Real.goldenRatio ^ (n + 1))).toNat
 
 end
 
-end A290248.P217640652589210764
+end A290248.P4105760580310435242
 
 /-! ## A290248.P1506432664109304640
 

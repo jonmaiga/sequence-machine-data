@@ -102,7 +102,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -1622,26 +1621,26 @@ end
 
 end A262212.P1531235098680957592
 
-/-! ## A262212.P11268143855052074071
+/-! ## A262212.P14476305562312733461
 
-`abs(∑[-Δ[A214028(1+n)]])`
+`∑[Δ[A214028(n+1)]]`
 -/
 
-namespace A262212.P11268143855052074071
+namespace A262212.P14476305562312733461
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214028 (1 + n)
+  A214028 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -(f2 (n + 1) - f2 n)
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A262212.P11268143855052074071
+end A262212.P14476305562312733461
 
 /-! ## A262212.P12516534449798127107
 
@@ -1657,27 +1656,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262212.P12516534449798127107
-
-/-! ## A262212.P8817827465095864199
-
-`∑[Δ[A214028(n+1)]%A017365(n)]`
--/
-
-namespace A262212.P8817827465095864199
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214028 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A017365 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A262212.P8817827465095864199
 
 /-! ## A262212.P5970641625535432553
 
@@ -1748,47 +1726,26 @@ end
 
 end A262213.P16916771136053887925
 
-/-! ## A262213.P2492716655663302703
+/-! ## A262213.P14638992938676136386
 
-`abs(∑[-Δ[A322907(n+1)]])`
+`∑[Δ[A322907(n+1)]]`
 -/
 
-namespace A262213.P2492716655663302703
+namespace A262213.P14638992938676136386
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A322907 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -(f2 (n + 1) - f2 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
-
-end
-
-end A262213.P2492716655663302703
-
-/-! ## A262213.P6140650959759616655
-
-`∑[Δ[A322907(n+1)]%A016958(n)]`
--/
-
-namespace A262213.P6140650959759616655
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322907 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A016958 n)
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A262213.P6140650959759616655
+end A262213.P14638992938676136386
 
 /-! ## A262213.P2971313849011479884
 
@@ -3444,21 +3401,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262231.P13908905828609856009
-
-/-! ## A262231.P15502122786541380897
-
-`A233583(A100464(n+1)%(30*n+19))`
--/
-
-namespace A262231.P15502122786541380897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233583 (Int.tmod (A100464 (n + 1)) (30 * n + 19 : ℤ)).toNat
-
-end
-
-end A262231.P15502122786541380897
 
 /-!
 # A262232: Number of black and white n-bead necklaces with at least 3 white beads (turning over is not allowed); also number of clockwise arrangements of reflex and non-reflex angles that can form an n-gon.
@@ -8487,21 +8429,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262283.P8208577406837883704
-
-/-! ## A262283.P9697458232151459845
-
-`A090933(A366948(n+1)%A090921(3*n+1))`
--/
-
-namespace A262283.P9697458232151459845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090933 (Int.tmod (A366948 (n + 1)) (A090921 (3 * n + 1))).toNat
-
-end
-
-end A262283.P9697458232151459845
 
 /-!
 # A262284: Primes whose binary expansion begins 101.

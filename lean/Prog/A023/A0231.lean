@@ -34,7 +34,6 @@ import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C047
@@ -1636,21 +1635,6 @@ end
 
 end A023117.P17187548958262452621
 
-/-! ## A023117.P13573850409884933728
-
-`A122196(A044922(n+1)%A337488(n+1))`
--/
-
-namespace A023117.P13573850409884933728
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122196 (Int.tmod (A044922 (n + 1)) (A337488 (n + 1))).toNat
-
-end
-
-end A023117.P13573850409884933728
-
 /-!
 # A023120: Signature sequence of 1/sqrt(7) (arrange the numbers i+j*x (i,j >= 1) in increasing order; the sequence of i's is the signature of x).
 
@@ -1671,21 +1655,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A023120.P7912107718017382053
-
-/-! ## A023120.P1035456145502025914
-
-`A167970(n+1)%A002189(n)`
--/
-
-namespace A023120.P1035456145502025914
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A167970 (n + 1)) (A002189 n)
-
-end
-
-end A023120.P1035456145502025914
 
 /-! ## A023120.P16684112688257584039
 
@@ -2011,21 +1980,6 @@ end
 
 end A023124.P9276515114087123000
 
-/-! ## A023124.P1860283830696135116
-
-`A023132(n+1)%A002907(n)`
--/
-
-namespace A023124.P1860283830696135116
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023132 (n + 1)) (A002907 n)
-
-end
-
-end A023124.P1860283830696135116
-
 /-!
 # A023125: Signature sequence of e^2 (arrange the numbers i+j*x (i,j >= 1) in increasing order; the sequence of i's is the signature of x).
 
@@ -2053,21 +2007,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A023125.P5277607175557879040
-
-/-! ## A023125.P11920476017073860484
-
-`A023134(A087539(3*(n+1))%A177194(2*n+5))`
--/
-
-namespace A023125.P11920476017073860484
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023134 (Int.tmod (A087539 (3 * (n + 1))) (A177194 (2 * n + 5))).toNat
-
-end
-
-end A023125.P11920476017073860484
 
 /-!
 # A023126: Signature sequence of 1/e^2 (arrange the numbers i+j*x (i,j >= 1) in increasing order; the sequence of i's is the signature of x).
@@ -2641,21 +2580,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A023130.P5234760083927757730
-
-/-! ## A023130.P2297952362317598104
-
-`(A025686(n+1)+1)%A000051(n)`
--/
-
-namespace A023130.P2297952362317598104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025686 (n + 1) + 1) (A000051 n)
-
-end
-
-end A023130.P2297952362317598104
 
 /-! ## A023130.P56028881646358041
 
@@ -8283,21 +8207,6 @@ end
 
 end A023197.P9998727971174102019
 
-/-! ## A023197.P1185038606838730564
-
-`A204828(n+1)%A278131(n)`
--/
-
-namespace A023197.P1185038606838730564
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A204828 (n + 1)) (A278131 n)
-
-end
-
-end A023197.P1185038606838730564
-
 /-! ## A023197.P16726819440364142318
 
 `∪[A068403(n+1), A322377(n+1)]`
@@ -8319,36 +8228,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A023197.P16726819440364142318
-
-/-! ## A023197.P343673138740970557
-
-`A204828(n+1)%A006960(n)`
--/
-
-namespace A023197.P343673138740970557
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A204828 (n + 1)) (A006960 n)
-
-end
-
-end A023197.P343673138740970557
-
-/-! ## A023197.P10866889417506137845
-
-`A204828(n+1)%A003539(n)`
--/
-
-namespace A023197.P10866889417506137845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A204828 (n + 1)) (A003539 n)
-
-end
-
-end A023197.P10866889417506137845
 
 /-!
 # A023198: Numbers k such that sigma(k) >= 4*k.

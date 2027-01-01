@@ -273,21 +273,6 @@ end A328400
 The programs for A328401, there is no canonical definition to state claims against.
 -/
 
-/-! ## A328401.P12865699914968767799
-
-`A320110(A328400(n+1)%A156997(n+1))`
--/
-
-namespace A328401.P12865699914968767799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320110 (Int.tmod (A328400 (n + 1)) (A156997 (n + 1))).toNat
-
-end
-
-end A328401.P12865699914968767799
-
 /-! ## A328401.P4613252988112335622
 
 `A062571(A328400(n+1))`
@@ -3710,24 +3695,6 @@ end
 
 end A328441.P15351896416633849303
 
-/-! ## A328441.P6819468914909627045
-
-`A260338(∑[(n%A123794(n+1)+n)/2]+1)`
--/
-
-namespace A328441.P6819468914909627045
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (n : ℤ) (A123794 (n + 1)) + (n : ℤ) : ℚ) / 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260338 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j + 1)).toNat
-
-end
-
-end A328441.P6819468914909627045
-
 /-! ## A328441.P14754056986220653835
 
 `A276797(A383275(n)+A000522(n))`
@@ -5823,21 +5790,6 @@ end A328468.P13718187403755707293
 The programs for A328470, there is no canonical definition to state claims against.
 -/
 
-/-! ## A328470.P13448168304737144939
-
-`A401713(n+1)%A002762(n)`
--/
-
-namespace A328470.P13448168304737144939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A401713 (n + 1)) (A002762 n)
-
-end
-
-end A328470.P13448168304737144939
-
 /-! ## A328470.P5784622397043468847
 
 `and(A362531(n+1), A401713(n+1))`
@@ -7174,29 +7126,6 @@ def P8528574896388016376.Spec : Prop :=
 
 end A328479
 
-/-! ## A328479.P10362882623600511209
-
-`A083258(A083258(n+1)%A252861(3*(n+1)))`
--/
-
-namespace A328479.P10362882623600511209
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083258 (Int.tmod (A083258 (n + 1)) (A252861 (3 * (n + 1)))).toNat
-
-end
-
-end A328479.P10362882623600511209
-
-namespace A328479
-
-/-- `A083258(A083258(n+1)%A252861(3*(n+1)))` -/
-def P10362882623600511209.Spec : Prop :=
-  ∀ n, P10362882623600511209.a n = A328479 (n + 1)
-
-end A328479
-
 /-! ## A328479.P16175951407928778780
 
 `gcd(n+1, A046523(gcd(n+1, A046523((n+1)²))))`
@@ -7723,29 +7652,6 @@ def P4204029528211041431.Spec : Prop :=
 
 end A328482
 
-/-! ## A328482.P17804126210642382441
-
-`A371091(n)%A001792(n)`
--/
-
-namespace A328482.P17804126210642382441
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A371091 n) (A001792 n)
-
-end
-
-end A328482.P17804126210642382441
-
-namespace A328482
-
-/-- `A371091(n)%A001792(n)` -/
-def P17804126210642382441.Spec : Prop :=
-  ∀ n, P17804126210642382441.a n = A328482 n
-
-end A328482
-
 /-! ## A328482.P3785292860507274731
 
 `and(A127581(n), A371091(n))`
@@ -7797,21 +7703,6 @@ end A328482
 
 The programs for A328483, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328483.P6698345259827197887
-
-`A056171(A328577(n)%A097502(n+1))`
--/
-
-namespace A328483.P6698345259827197887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056171 (Int.tmod (A328577 n) (A097502 (n + 1))).toNat
-
-end
-
-end A328483.P6698345259827197887
 
 /-! ## A328483.P1556771998760490406
 
@@ -7872,21 +7763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328483.P6213014782436882434
-
-/-! ## A328483.P16049940138715757070
-
-`A056171(A328577(n))%A246311(n)`
--/
-
-namespace A328483.P16049940138715757070
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056171 (A328577 n).toNat) (A246311 n)
-
-end
-
-end A328483.P16049940138715757070
 
 /-!
 # A328484: Dirichlet g.f.: zeta(s)^2 / (1 - 3^(-s)).

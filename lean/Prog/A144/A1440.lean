@@ -1161,21 +1161,6 @@ end
 
 end A144018.P13645880466026394118
 
-/-! ## A144018.P13829427921849132113
-
-`A013939(A059623(n+1)%(A127055(n)+1)+1)`
--/
-
-namespace A144018.P13829427921849132113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013939 (Int.tmod (A059623 (n + 1)) (A127055 n + 1) + 1).toNat
-
-end
-
-end A144018.P13829427921849132113
-
 /-! ## A144018.P5824569365150376336
 
 `ceil(A339067(n+1)/A001222(A317644(n)))`
@@ -1901,29 +1886,6 @@ namespace A144025
 /-- `A244465(A026665(n))+A152251(n+1)` -/
 def P14512868049015923606.Spec : Prop :=
   ∀ n, P14512868049015923606.a n = A144025 n
-
-end A144025
-
-/-! ## A144025.P8294554870770286804
-
-`A176075(A141476(n)%A080854(n+2))`
--/
-
-namespace A144025.P8294554870770286804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A176075 (Int.tmod (A141476 n) (A080854 (n + 2))).toNat
-
-end
-
-end A144025.P8294554870770286804
-
-namespace A144025
-
-/-- `A176075(A141476(n)%A080854(n+2))` -/
-def P8294554870770286804.Spec : Prop :=
-  ∀ n, P8294554870770286804.a n = A144025 n
 
 end A144025
 
@@ -3284,21 +3246,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A144042.P16597204825829132722
-
-/-! ## A144042.P8394500145300845329
-
-`A101494(A061579(n)%A112648(n+1))`
--/
-
-namespace A144042.P8394500145300845329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101494 (Int.tmod (A061579 n) (A112648 (n + 1))).toNat
-
-end
-
-end A144042.P8394500145300845329
 
 /-! ## A144042.P5351924781894911073
 

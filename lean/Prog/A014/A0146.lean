@@ -10329,21 +10329,6 @@ end
 
 end A014643.P3863364268321359064
 
-/-! ## A014643.P17977414963139969961
-
-`A008619(A194029(n+1)%A080289(2*(n+1)))`
--/
-
-namespace A014643.P17977414963139969961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A194029 (n + 1)) (A080289 (2 * (n + 1)))).toNat
-
-end
-
-end A014643.P17977414963139969961
-
 /-! ## A014643.P12564564978933506799
 
 `A043563(A068743(n))`
@@ -11890,21 +11875,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014660.P6233813901780064318
-
-/-! ## A014660.P12783920248964163444
-
-`A014786(n)%A322348(n)`
--/
-
-namespace A014660.P12783920248964163444
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014786 n) (A322348 n)
-
-end
-
-end A014660.P12783920248964163444
 
 /-!
 # A014661: Numbers that do not divide 2^k + 1 for any k>0.

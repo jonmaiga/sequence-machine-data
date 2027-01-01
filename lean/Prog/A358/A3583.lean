@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
@@ -3222,21 +3221,6 @@ end
 
 end A358349.P5838215669810759008
 
-/-! ## A358349.P13568745220759694959
-
-`A240062(A075195(n+1)%A270613(3*n+4))`
--/
-
-namespace A358349.P13568745220759694959
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A240062 (Int.tmod (A075195 (n + 1)) (A270613 (3 * n + 4))).toNat
-
-end
-
-end A358349.P13568745220759694959
-
 /-!
 # A358350: Numbers that can be written as (m + sum of digits of m + product of digits of m) for some m.
 
@@ -3362,6 +3346,29 @@ end
 
 end A358350.P14861814109736697735
 
+/-! ## A358350.P13607891589678388288
+
+`comp[comp[A161351(n+1)]]`
+-/
+
+namespace A358350.P13607891589678388288
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161351 (n + 1)
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
+
+end
+
+end A358350.P13607891589678388288
+
 /-! ## A358350.P16309860881280225592
 
 `lt[0, char[A061762(n+1)+1+n]]`
@@ -3386,29 +3393,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A358350.P16309860881280225592
-
-/-! ## A358350.P13433566162220914691
-
-`comp[comp[A161351(n+1)]%A014574(n+1)]`
--/
-
-namespace A358350.P13433566162220914691
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161351 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A014574 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A358350.P13433566162220914691
 
 /-! ## A358350.P5882101088514041341
 
@@ -3727,6 +3711,27 @@ end A358353.P15997375710968169542
 The programs for A358359, there is no canonical definition to state claims against.
 -/
 
+/-! ## A358359.P7141418611881796216
+
+`∑[Δ[A252229(n)]]`
+-/
+
+namespace A358359.P7141418611881796216
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A252229 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A358359.P7141418611881796216
+
 /-! ## A358359.P5406403709487321282
 
 `A252229(1+n)-1`
@@ -3741,27 +3746,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358359.P5406403709487321282
-
-/-! ## A358359.P2528451682160005023
-
-`∑[Δ[A252229(n)]%3]`
--/
-
-namespace A358359.P2528451682160005023
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252229 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A358359.P2528451682160005023
 
 /-! ## A358359.P497590105878809533
 

@@ -67,7 +67,6 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -429,27 +428,6 @@ def P7606449546606457344.Spec : Prop :=
   ∀ n, P7606449546606457344.a n = A083504 (n + 1)
 
 end A083504
-
-/-!
-# A083506: Triangle read by rows where the n-th row contains all distinct numbers that can be obtained as the product of two distinct numbers chosen from [1..n].
-
-The programs for A083506, there is no canonical definition to state claims against.
--/
-
-/-! ## A083506.P8808109254402885559
-
-`A079210(A363690(n+1)%A197160(n+1))`
--/
-
-namespace A083506.P8808109254402885559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079210 (Int.tmod (A363690 (n + 1)) (A197160 (n + 1))).toNat
-
-end
-
-end A083506.P8808109254402885559
 
 /-!
 # A083509: Friedman numbers having a representation that involves the "^" sign.

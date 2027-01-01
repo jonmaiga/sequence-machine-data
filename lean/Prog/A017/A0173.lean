@@ -31,7 +31,6 @@ import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_simp
@@ -732,29 +731,6 @@ namespace A017301
 /-- `A017296(n)²*sqrt(sqrt(A017296(n)))` -/
 def P14172038150242992020.Spec : Prop :=
   ∀ n, P14172038150242992020.a n = (A017301 n : ℝ)
-
-end A017301
-
-/-! ## A017301.P16163342358596263239
-
-`sqrt(A017298(n))*A017298(n%(n+1))`
--/
-
-namespace A017301.P16163342358596263239
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A017298 n : ℝ) * (A017298 (n % (n + 1)) : ℝ)
-
-end
-
-end A017301.P16163342358596263239
-
-namespace A017301
-
-/-- `sqrt(A017298(n))*A017298(n%(n+1))` -/
-def P16163342358596263239.Spec : Prop :=
-  ∀ n, P16163342358596263239.a n = (A017301 n : ℝ)
 
 end A017301
 
@@ -4829,33 +4805,6 @@ def P11909669755852008984.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11909669755852008984.correct : P11909669755852008984.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A017312] [A017312.P11909669755852008984.a, A017312.P6867229066951187642.a] [A001016, A001016.P10257285112668202493.a, A017305, A017305.P18400868229800390008.a]
-
-end A017312
-
-/-! ## A017312.P2967732927037845192
-
-`(10*n%(n+1)+3)²²²`
--/
-
-namespace A017312.P2967732927037845192
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (((10 * (n % (n + 1)) + 3) ^ 2) ^ 2) ^ 2
-
-end
-
-end A017312.P2967732927037845192
-
-namespace A017312
-
-/-- `(10*n%(n+1)+3)²²²` -/
-def P2967732927037845192.Spec : Prop :=
-  ∀ n, (P2967732927037845192.a n : ℤ) = A017312 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P2967732927037845192.correct : P2967732927037845192.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A017312] [A017312.P2967732927037845192.a, A017312.P6867229066951187642.a] []
 
 end A017312
 
@@ -11690,33 +11639,6 @@ namespace A017330
 /-- `record[(5*(n+1))^gcd(n, n+2)]` -/
 def P17134945919948001128.Spec : Prop :=
   ∀ n, (P17134945919948001128.a n : ℤ) = A017330 n
-
-end A017330
-
-/-! ## A017330.P5425103145146756896
-
-`(5*(2*n+1))^(2%(n+3))`
--/
-
-namespace A017330.P5425103145146756896
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (5 * (2 * n + 1)) ^ (2 % (n + 3))
-
-end
-
-end A017330.P5425103145146756896
-
-namespace A017330
-
-/-- `(5*(2*n+1))^(2%(n+3))` -/
-def P5425103145146756896.Spec : Prop :=
-  ∀ n, (P5425103145146756896.a n : ℤ) = A017330 n
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P5425103145146756896.correct : P5425103145146756896.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A017330] [A017330.P5425103145146756896.a, A017330.P10434817311625232981.a] []
 
 end A017330
 
@@ -33871,32 +33793,6 @@ def P6331000214021590429.Spec : Prop :=
 /-- Found by the tactic `bitwise_constants`. -/
 theorem P6331000214021590429.correct : P6331000214021590429.Spec := by
   sequence_tactic Tactics.bitwise_constants [A017384] [A017384.P6331000214021590429.a, A017384.P2015802504731493815.a] []
-
-end A017384
-
-/-! ## A017384.P9626759850616508370
-
-`Δ[(n+1+n%(n+2))²+n²]²²²`
--/
-
-namespace A017384.P9626759850616508370
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1 + n % (n + 2)) ^ 2 + n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2) ^ 2) ^ 2
-
-end
-
-end A017384.P9626759850616508370
-
-namespace A017384
-
-/-- `Δ[(n+1+n%(n+2))²+n²]²²²` -/
-def P9626759850616508370.Spec : Prop :=
-  ∀ n, P9626759850616508370.a n = A017384 n
 
 end A017384
 

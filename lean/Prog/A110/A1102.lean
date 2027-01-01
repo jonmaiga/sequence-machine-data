@@ -50,7 +50,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -6069,24 +6069,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A110266.P6590810162274614432
-
-/-! ## A110266.P6399242570886145824
-
-`A008619(A226482(n)%∑[A008619(n)])`
--/
-
-namespace A110266.P6399242570886145824
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (Int.tmod (A226482 n) (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A110266.P6399242570886145824
 
 /-! ## A110266.P11430870758651824595
 

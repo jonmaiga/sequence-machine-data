@@ -87,7 +87,6 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -6328,21 +6327,6 @@ end
 
 end A046948.P4529038229915652215
 
-/-! ## A046948.P4981617975106327354
-
-`a(n-1)+A004009(n)%A013957(n+1)` with `a(0)=1`
--/
-
-namespace A046948.P4981617975106327354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A004009 n) (A013957 (n + 1))
-
-end
-
-end A046948.P4981617975106327354
-
 /-! ## A046948.P12491400791445491458
 
 `∑[2*A035016(2*n)-A035016(n)]`
@@ -7557,21 +7541,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046952.P124022601455136246
-
-/-! ## A046952.P9657358372641963580
-
-`A002182(n+1)*A002182((n+1)%A246655(n+1))`
--/
-
-namespace A046952.P9657358372641963580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002182 (n + 1) * A002182 (Int.tmod (n + 1 : ℤ) (A246655 (n + 1))).toNat
-
-end
-
-end A046952.P9657358372641963580
 
 /-! ## A046952.P18202433872657012199
 
@@ -10462,21 +10431,6 @@ end
 
 end A046973.P10116916156894507918
 
-/-! ## A046973.P11155785855934493951
-
-`A100291(A109490(n+2)%A173379(n+1))`
--/
-
-namespace A046973.P11155785855934493951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100291 (Int.tmod (A109490 (n + 2)) (A173379 (n + 1))).toNat
-
-end
-
-end A046973.P11155785855934493951
-
 /-!
 # A046974: Partial sums of digits of decimal expansion of Pi.
 
@@ -11031,24 +10985,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046975.P2980633252132933261
-
-/-! ## A046975.P1193260125312075032
-
-`∑[A001355(n+2+n)%17]`
--/
-
-namespace A046975.P1193260125312075032
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001355 (n + 2 + n)) 17
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A046975.P1193260125312075032
 
 /-! ## A046975.P16490274072987063640
 

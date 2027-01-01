@@ -609,57 +609,6 @@ end
 
 end A048610.P4718040868890222773
 
-/-! ## A048610.P19444479963128754
-
-`A016032(A350786(n+1)%A003019(n+5))`
--/
-
-namespace A048610.P19444479963128754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016032 (Int.tmod (A350786 (n + 1)) (A003019 (n + 5))).toNat
-
-end
-
-end A048610.P19444479963128754
-
-/-!
-# A048611: Find smallest pair (x,y) such that x^2 - y^2 = 11...1 (n times) = (10^n-1)/9; sequence gives value of x.
-
-The programs for A048611, there is no canonical definition to state claims against.
--/
-
-/-! ## A048611.P11720451271241947387
-
-`sqrt(A273229(n+1)%A231604(n+1))`
--/
-
-namespace A048611.P11720451271241947387
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A273229 (n + 1)) (A231604 (n + 1)) : ℝ)
-
-end
-
-end A048611.P11720451271241947387
-
-/-! ## A048611.P913293842100521461
-
-`sqrt(A273229(n+1))%A218410(3*n+5)`
--/
-
-namespace A048611.P913293842100521461
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A273229 (n + 1) : ℝ))) (A218410 (3 * n + 5))
-
-end
-
-end A048611.P913293842100521461
-
 /-!
 # A048612: Find smallest pair (x,y) such that x^2-y^2 = 11...1 (n times) = (10^n-1)/9; sequence gives value of y.
 
@@ -1283,21 +1232,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048618.P11966326706368564210
-
-/-! ## A048618.P9399102981591521718
-
-`A014847(n+1)+A014847(n%(n+1)+1)`
--/
-
-namespace A048618.P9399102981591521718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014847 (n + 1) + A014847 (n % (n + 1) + 1)
-
-end
-
-end A048618.P9399102981591521718
 
 /-! ## A048618.P11311898984303617382
 
@@ -13657,21 +13591,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048676.P6423334994327899570
-
-/-! ## A048676.P7081271319382085097
-
-`A248663(A099209(n+1)%A154820(n+1))`
--/
-
-namespace A048676.P7081271319382085097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248663 (Int.tmod (A099209 (n + 1)) (A154820 (n + 1))).toNat
-
-end
-
-end A048676.P7081271319382085097
 
 /-! ## A048676.P12059042933590247061
 

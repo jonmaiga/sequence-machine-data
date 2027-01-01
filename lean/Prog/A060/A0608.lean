@@ -2765,7 +2765,7 @@ end A060817.P13499458922122938356
 /-!
 # A060818: a(n) = 2^(n - HammingWeight(n)) = 2^(n - BitCount(n)) = 2^(n - A000120(n)).
 
-The programs for A060818, the canonical program `A060818.P15252789731358603356` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060818 has offset 0).
+The programs for A060818, the canonical program `A060818.P15252789731358603356` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060818 has offset 0).
 
 The definition of A060818 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2774,7 +2774,7 @@ The definition of A060818 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^A011371(n)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A060818
@@ -8564,21 +8564,6 @@ end
 
 end A060838.P12470500269299285115
 
-/-! ## A060838.P14887225100048640469
-
-`A194591(A091242(3*n+1)%A000043(2*(n+2)))`
--/
-
-namespace A060838.P14887225100048640469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194591 (Int.tmod (A091242 (3 * n + 1)) (A000043 (2 * (n + 2)))).toNat
-
-end
-
-end A060838.P14887225100048640469
-
 /-! ## A060838.P1830074488885682374
 
 `A083894(A039599(2*n+1)+n+1)`
@@ -10187,21 +10172,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060847.P11076542059460229938
-
-/-! ## A060847.P16741774871241629643
-
-`A025475(n+2)%(A060845(n+1)%A067194(n+1))`
--/
-
-namespace A060847.P16741774871241629643
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025475 (n + 2)) (Int.tmod (A060845 (n + 1)) (A067194 (n + 1)))
-
-end
-
-end A060847.P16741774871241629643
 
 /-! ## A060847.P13009811955434910485
 
@@ -13983,32 +13953,6 @@ def P6984807407767529035.Spec : Prop :=
 
 end A060867
 
-/-! ## A060867.P10890955284382896134
-
-`∑[2^n]^(2%(n+2))`
--/
-
-namespace A060867.P10890955284382896134
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ (2 % (n + 2))
-
-end
-
-end A060867.P10890955284382896134
-
-namespace A060867
-
-/-- `∑[2^n]^(2%(n+2))` -/
-def P10890955284382896134.Spec : Prop :=
-  ∀ n, (P10890955284382896134.a n : ℤ) = A060867 (n + 1)
-
-end A060867
-
 /-! ## A060867.P6778520666564548502
 
 `∑[2^n]^gcd(2, 2*n)`
@@ -14168,32 +14112,6 @@ namespace A060868
 /-- `2*∑[xor(1, -(3^n+1))]²` -/
 def P16839926581560131428.Spec : Prop :=
   ∀ n, P16839926581560131428.a n = A060868 (n + 1)
-
-end A060868
-
-/-! ## A060868.P17624671871072646448
-
-`∑[3^n]²*2%(n+2)²`
--/
-
-namespace A060868.P17624671871072646448
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2 * (2 % (n + 2) ^ 2)
-
-end
-
-end A060868.P17624671871072646448
-
-namespace A060868
-
-/-- `∑[3^n]²*2%(n+2)²` -/
-def P17624671871072646448.Spec : Prop :=
-  ∀ n, (P17624671871072646448.a n : ℤ) = A060868 (n + 1)
 
 end A060868
 

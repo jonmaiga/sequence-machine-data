@@ -1112,6 +1112,21 @@ end
 
 end A206123.P13823180376789678210
 
+/-! ## A206123.P13445903545788921241
+
+`A205993(n+1)+A206010(A167614(n+1))`
+-/
+
+namespace A206123.P13445903545788921241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205993 (n + 1) + A206010 (A167614 (n + 1)).toNat
+
+end
+
+end A206123.P13445903545788921241
+
 /-! ## A206123.P7205387362980279603
 
 `A206005(n+1)+A205998(A167614(n+1))`
@@ -1126,36 +1141,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A206123.P7205387362980279603
-
-/-! ## A206123.P7566240503081594004
-
-`A205993(n+1)+lcm(2, A206010(A167614(n+1)))`
--/
-
-namespace A206123.P7566240503081594004
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205993 (n + 1) + (Int.lcm 2 (A206010 (A167614 (n + 1)).toNat) : ℤ)
-
-end
-
-end A206123.P7566240503081594004
-
-/-! ## A206123.P8429325634206586867
-
-`A205993(n+1)+A206010(A167614(n+1))%A205994(n+1)`
--/
-
-namespace A206123.P8429325634206586867
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205993 (n + 1) + Int.tmod (A206010 (A167614 (n + 1)).toNat) (A205994 (n + 1))
-
-end
-
-end A206123.P8429325634206586867
 
 /-!
 # A206124: Number of (n+1)X5 0..2 arrays with every 2X2 subblock having nonzero determinant and having the same number of clockwise edge increases as its horizontal and vertical neighbors.

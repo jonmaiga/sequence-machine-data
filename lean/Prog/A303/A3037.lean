@@ -53,7 +53,6 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -5043,21 +5042,6 @@ end
 
 end A303760.P18200493242690067520
 
-/-! ## A303760.P10101689884574841795
-
-`A302033(A006068(A303767(n))%A283477(n))`
--/
-
-namespace A303760.P10101689884574841795
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302033 (Int.tmod (A006068 (A303767 n).toNat) (A283477 n)).toNat
-
-end
-
-end A303760.P10101689884574841795
-
 /-! ## A303760.P17256922310584830754
 
 `A332462(A366260(n))`
@@ -5168,21 +5152,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303761.P12385217775745517146
-
-/-! ## A303761.P16810133816790576870
-
-`A284003(A013939(n+1)%A090548(3*n+2))`
--/
-
-namespace A303761.P16810133816790576870
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284003 (Int.tmod (A013939 (n + 1)) (A090548 (3 * n + 2))).toNat
-
-end
-
-end A303761.P16810133816790576870
 
 /-!
 # A303762: a(0) = 1, and for n >= 1, a(n) is either the largest divisor of a(n-1) not already present in the sequence, or (if all divisors already used), a(n-1) * {the least prime p such that p does not divide a(n-1) and p*a(n-1) is not already present}.
@@ -6338,36 +6307,6 @@ end
 
 end A303771.P11312082683832722865
 
-/-! ## A303771.P2771703337058797363
-
-`A302783(A003188(A303767(n))%A283477(n))`
--/
-
-namespace A303771.P2771703337058797363
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302783 (Int.tmod (A003188 (A303767 n).toNat) (A283477 n)).toNat
-
-end
-
-end A303771.P2771703337058797363
-
-/-! ## A303771.P14225066879919724230
-
-`A207901(A006068(A303767(n)%A283477(n)))`
--/
-
-namespace A303771.P14225066879919724230
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A207901 (A006068 (Int.tmod (A303767 n) (A283477 n)).toNat).toNat
-
-end
-
-end A303771.P14225066879919724230
-
 /-! ## A303771.P14167818413090982161
 
 `A302023(A366260(n))`
@@ -7017,21 +6956,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303778.P11986619172003874477
-
-/-! ## A303778.P1659462613068655329
-
-`A339809(A303775(n))%A060103(n)+1`
--/
-
-namespace A303778.P1659462613068655329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339809 (A303775 n).toNat) (A060103 n) + 1
-
-end
-
-end A303778.P1659462613068655329
 
 /-! ## A303778.P7360928535795952679
 
@@ -8068,29 +7992,6 @@ theorem P8809668206282545156.correct : P8809668206282545156.Spec := by
 
 end A303789
 
-/-! ## A303789.P358213116512795910
-
-`A145569(n)%A003064(n)`
--/
-
-namespace A303789.P358213116512795910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145569 n) (A003064 n)
-
-end
-
-end A303789.P358213116512795910
-
-namespace A303789
-
-/-- `A145569(n)%A003064(n)` -/
-def P358213116512795910.Spec : Prop :=
-  ∀ n, P358213116512795910.a n = A303789 n
-
-end A303789
-
 /-! ## A303789.P6854982309249983674
 
 `lcm(A123271(n+2), A145569(n))`
@@ -8134,29 +8035,6 @@ namespace A303789
 /-- `and(A145569(n), A387410(n+1))` -/
 def P5312567335345983014.Spec : Prop :=
   ∀ n, P5312567335345983014.a n = A303789 n
-
-end A303789
-
-/-! ## A303789.P14315576014638150434
-
-`A145569(n)%A001668(n)`
--/
-
-namespace A303789.P14315576014638150434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145569 n) (A001668 n)
-
-end
-
-end A303789.P14315576014638150434
-
-namespace A303789
-
-/-- `A145569(n)%A001668(n)` -/
-def P14315576014638150434.Spec : Prop :=
-  ∀ n, P14315576014638150434.a n = A303789 n
 
 end A303789
 

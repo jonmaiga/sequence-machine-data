@@ -4730,21 +4730,6 @@ end
 
 end A332988.P10853742221109513476
 
-/-! ## A332988.P1781598041269531951
-
-`A333011(n+1)%A002764(n)`
--/
-
-namespace A332988.P1781598041269531951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A333011 (n + 1)) (A002764 n)
-
-end
-
-end A332988.P1781598041269531951
-
 /-! ## A332988.P5690505911663156837
 
 `and(A333011(n+1), A359085(n+1))`
@@ -4828,21 +4813,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A332990.P6113926560621891163
-
-/-! ## A332990.P11703177603409132975
-
-`A269856(n+1)%A049522(n+1)+1`
--/
-
-namespace A332990.P11703177603409132975
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A269856 (n + 1)) (A049522 (n + 1)) + 1
-
-end
-
-end A332990.P11703177603409132975
 
 /-!
 # A332992: Maximum outdegree in the graph formed by a subset of numbers in range 1 .. n with edge relation k -> k - k/p, where p can be any of the prime factors of k.

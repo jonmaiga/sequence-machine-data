@@ -27,7 +27,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C014
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function

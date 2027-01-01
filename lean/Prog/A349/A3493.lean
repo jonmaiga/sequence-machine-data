@@ -462,27 +462,6 @@ end
 end A349307.P10370590352894517785
 
 /-!
-# A349308: Numbers k such that A321167(k) = A321167(k+1) > 1.
-
-The programs for A349308, there is no canonical definition to state claims against.
--/
-
-/-! ## A349308.P8819045815811210465
-
-`A349307(A331418(n)%A127997(n+1))`
--/
-
-namespace A349308.P8819045815811210465
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A349307 (Int.tmod (A331418 n) (A127997 (n + 1))).toNat
-
-end
-
-end A349308.P8819045815811210465
-
-/-!
 # A349309: Numbers k such that A254926(k) = A254926(k+1).
 
 The programs for A349309, there is no canonical definition to state claims against.
@@ -8201,21 +8180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349367.P4877491491402818723
-
-/-! ## A349367.P2867165379399520184
-
-`A202182(n+1)-A350783(A000124(n))%A000045(4*(n+3))`
--/
-
-namespace A349367.P2867165379399520184
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A202182 (n + 1) - Int.tmod (A350783 (A000124 n).toNat) (A000045 (4 * (n + 3)))
-
-end
-
-end A349367.P2867165379399520184
 
 /-!
 # A349368: Dirichlet inverse of A006369, the inverse permutation of "amusical permutation".

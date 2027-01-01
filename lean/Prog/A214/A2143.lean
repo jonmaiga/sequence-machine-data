@@ -65,7 +65,6 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
-import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
@@ -101,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
@@ -6698,6 +6696,27 @@ end
 
 end A214370.P1816702894883340321
 
+/-! ## A214370.P15897670918131348546
+
+`∑[Δ[A214371(n+1)]]`
+-/
+
+namespace A214370.P15897670918131348546
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214371 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A214370.P15897670918131348546
+
 /-! ## A214370.P9263117794901173345
 
 `A002837(A214371(n+2))`
@@ -6712,63 +6731,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A214370.P9263117794901173345
-
-/-! ## A214370.P7400427223549475992
-
-`Δ[A096582(n+1)+∑[A214371(n+1)]]`
--/
-
-namespace A214370.P7400427223549475992
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214371 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096582 (n + 1) + ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A214370.P7400427223549475992
-
-/-! ## A214370.P15951495028779007082
-
-`∑[Δ[A214371(n+1)]%A006218(n+4)]`
--/
-
-namespace A214370.P15951495028779007082
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214371 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A006218 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A214370.P15951495028779007082
-
-/-! ## A214370.P16339550812727648046
-
-`A329606(A026272(n+1)%A113244(2*n+3))`
--/
-
-namespace A214370.P16339550812727648046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329606 (Int.tmod (A026272 (n + 1)) (A113244 (2 * n + 3))).toNat
-
-end
-
-end A214370.P16339550812727648046
 
 /-!
 # A214371: If a(n) has not yet been defined then set a(n) = least positive integer that has not yet occurred; also if n>1 and a(n+a(n)) has not yet been defined then set a(n+a(n)) = a(n).

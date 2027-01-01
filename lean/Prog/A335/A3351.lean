@@ -298,21 +298,6 @@ end
 
 end A335106.P8221838290061360760
 
-/-! ## A335106.P7545136290913609121
-
-`A326032(A049085(n)%A319794(2*(n+1)))`
--/
-
-namespace A335106.P7545136290913609121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326032 (Int.tmod (A049085 n) (A319794 (2 * (n + 1)))).toNat
-
-end
-
-end A335106.P7545136290913609121
-
 /-! ## A335106.P12516128819936746250
 
 `A072776(A160755(2*n+3))%A258152(n+1)`
@@ -3508,36 +3493,6 @@ end
 
 end A335133.P5654776101843548917
 
-/-! ## A335133.P14993183789132374029
-
-`A154441(A154446(n)%A176111(n+5))`
--/
-
-namespace A335133.P14993183789132374029
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154441 (Int.tmod (A154446 n) (A176111 (n + 5))).toNat
-
-end
-
-end A335133.P14993183789132374029
-
-/-! ## A335133.P9756172899602345974
-
-`A154445(A154442(n)%A237667(3*n))`
--/
-
-namespace A335133.P9756172899602345974
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154445 (Int.tmod (A154442 n) (A237667 (3 * n))).toNat
-
-end
-
-end A335133.P9756172899602345974
-
 /-!
 # A335134: Fixed points of A335133.
 
@@ -4121,6 +4076,29 @@ The programs for A335137, the canonical program `A335137.P11042953244379873835` 
 The definition of A335137 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A335137.P10030589552967155493
+
+`floor((n+1)/sin(atan(ϕ)))`
+-/
+
+namespace A335137.P10030589552967155493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n + 1 : ℝ) / Real.sin (Real.arctan Real.goldenRatio)⌋
+
+end
+
+end A335137.P10030589552967155493
+
+namespace A335137
+
+/-- `floor((n+1)/sin(atan(ϕ)))` -/
+def P10030589552967155493.Spec : Prop :=
+  ∀ n, P10030589552967155493.a n = A335137 (n + 1)
+
+end A335137
+
 /-! ## A335137.P11042953244379873835
 
 `floor((n+1)/cos(acot(ϕ)))`
@@ -4229,29 +4207,6 @@ namespace A335137
 /-- `-ceil(-((n+1)/sin(atan(ϕ))))` -/
 def P8755804941888236338.Spec : Prop :=
   ∀ n, P8755804941888236338.a n = A335137 (n + 1)
-
-end A335137
-
-/-! ## A335137.P12119044679331428636
-
-`floor((n+1)/sin(atan(ϕ)))%(2*(n+1))`
--/
-
-namespace A335137.P12119044679331428636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 1 : ℝ) / Real.sin (Real.arctan Real.goldenRatio)⌋ (2 * (n + 1) : ℤ)
-
-end
-
-end A335137.P12119044679331428636
-
-namespace A335137
-
-/-- `floor((n+1)/sin(atan(ϕ)))%(2*(n+1))` -/
-def P12119044679331428636.Spec : Prop :=
-  ∀ n, P12119044679331428636.a n = A335137 (n + 1)
 
 end A335137
 
@@ -5100,21 +5055,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A335147.P6748619203951727650
-
-/-! ## A335147.P13364873409651485212
-
-`6*A330945(n+1)%A093047(n+1)`
--/
-
-namespace A335147.P13364873409651485212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * Int.tmod (A330945 (n + 1)) (A093047 (n + 1))
-
-end
-
-end A335147.P13364873409651485212
 
 /-! ## A335147.P15892657650217913007
 
@@ -8120,21 +8060,6 @@ end A335194.P13391203936856638930
 The programs for A335196, there is no canonical definition to state claims against.
 -/
 
-/-! ## A335196.P8128413767865898295
-
-`A064597(A184738(n+2)%A173002(2*n+1))`
--/
-
-namespace A335196.P8128413767865898295
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064597 (Int.tmod (A184738 (n + 2)) (A173002 (2 * n + 1))).toNat
-
-end
-
-end A335196.P8128413767865898295
-
 /-! ## A335196.P16979432399057311687
 
 `A046304(A043793(n+1)-A349127((n+1)!))`
@@ -8305,51 +8230,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A335198.P3837555172248322197
-
-/-! ## A335198.P10857211845142004124
-
-`A335935(n+1)%A089686(n)`
--/
-
-namespace A335198.P10857211845142004124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335935 (n + 1)) (A089686 n)
-
-end
-
-end A335198.P10857211845142004124
-
-/-! ## A335198.P5920144797739964623
-
-`A335935(n+1)%A063058(n)`
--/
-
-namespace A335198.P5920144797739964623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335935 (n + 1)) (A063058 n)
-
-end
-
-end A335198.P5920144797739964623
-
-/-! ## A335198.P2119408651262787329
-
-`A335935(n+1)%A054738(n)`
--/
-
-namespace A335198.P2119408651262787329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335935 (n + 1)) (A054738 n)
-
-end
-
-end A335198.P2119408651262787329
 
 /-!
 # A335199: Infinitary Zumkeller numbers (A335197) whose set of infinitary divisors can be partitioned into two disjoint sets of equal sum in a single way.

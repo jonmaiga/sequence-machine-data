@@ -32,6 +32,7 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B001.C000
@@ -887,21 +888,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A032226.P12953611869623484315
-
-/-! ## A032226.P16106808443649517255
-
-`A032317(n+1)%A032365(n+5)`
--/
-
-namespace A032226.P16106808443649517255
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032317 (n + 1)) (A032365 (n + 5))
-
-end
-
-end A032226.P16106808443649517255
 
 /-!
 # A032227: Doubles (index 2+) under "DGJ" (bracelet, element, labeled) transform.
@@ -6107,19 +6093,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032299.P1708946162193140288
-
-/-! ## A032299.P15075071751228249606
-
-`A032211(n)%A000096(A003013(n))`
--/
-
-namespace A032299.P15075071751228249606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032211 n) (A000096 (A003013 n).toNat)
-
-end
-
-end A032299.P15075071751228249606
 

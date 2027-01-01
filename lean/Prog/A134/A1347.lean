@@ -3517,36 +3517,6 @@ end
 
 end A134741.P15702236094924880379
 
-/-! ## A134741.P1322712288157141206
-
-`A134742(n+1)*A134742((n+1)%A000040(n+1))`
--/
-
-namespace A134741.P1322712288157141206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134742 (n + 1) * A134742 (Int.tmod (n + 1 : ℤ) (A000040 (n + 1))).toNat
-
-end
-
-end A134741.P1322712288157141206
-
-/-! ## A134741.P13488476500262884249
-
-`(A134742(n+1)%A134742(n+2))^2`
--/
-
-namespace A134741.P13488476500262884249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A134742 (n + 1)) (A134742 (n + 2)) ^ 2
-
-end
-
-end A134741.P13488476500262884249
-
 /-!
 # A134742: Numbers whose square is a permutational number A134640.
 

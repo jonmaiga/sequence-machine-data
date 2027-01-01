@@ -5763,26 +5763,26 @@ def P389964645410416675.Spec : Prop :=
 
 end A034940
 
-/-! ## A034940.P1113021951182140498
+/-! ## A034940.P8686388676804717770
 
-`A001147(n+1)/(2*n+1)^((1-n)%(n+1))`
+`A001147(n+1)/(2*n+1)^(1-n)`
 -/
 
-namespace A034940.P1113021951182140498
+namespace A034940.P8686388676804717770
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001147 (n + 1) : ℚ) / (2 * n + 1 : ℚ) ^ (Int.tmod (1 - (n : ℤ)) (n + 1 : ℤ) : ℤ)
+  (A001147 (n + 1) : ℚ) / (2 * n + 1 : ℚ) ^ (1 - (n : ℤ) : ℤ)
 
 end
 
-end A034940.P1113021951182140498
+end A034940.P8686388676804717770
 
 namespace A034940
 
-/-- `A001147(n+1)/(2*n+1)^((1-n)%(n+1))` -/
-def P1113021951182140498.Spec : Prop :=
-  ∀ n, P1113021951182140498.a n = (A034940 n : ℚ)
+/-- `A001147(n+1)/(2*n+1)^(1-n)` -/
+def P8686388676804717770.Spec : Prop :=
+  ∀ n, P8686388676804717770.a n = (A034940 n : ℚ)
 
 end A034940
 
@@ -16053,21 +16053,6 @@ end
 
 end A034983.P3941185294216451731
 
-/-! ## A034983.P1055304041883597818
-
-`A034982(n+1)%A036509(n+1)*A034982(n+1)`
--/
-
-namespace A034983.P1055304041883597818
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034982 (n + 1)) (A036509 (n + 1)) * A034982 (n + 1)
-
-end
-
-end A034983.P1055304041883597818
-
 /-!
 # A034984: a(n)^2 is smallest square starting with a string of n 4's.
 
@@ -16290,21 +16275,6 @@ end
 
 end A034990.P4584423833749825015
 
-/-! ## A034990.P14927844364658392977
-
-`root(A034991(n+1), 2%A036514(n+1))`
--/
-
-namespace A034990.P14927844364658392977
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A034991 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A036514 (n + 1)) : ℝ))
-
-end
-
-end A034990.P14927844364658392977
-
 /-!
 # A034991: Smallest square starting with a string of n 7's.
 
@@ -16355,21 +16325,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A034991.P9311150408010765402
-
-/-! ## A034991.P9248706467010124598
-
-`A034990(n+1)%A036514(n+1)*A034990(n+1)`
--/
-
-namespace A034991.P9248706467010124598
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034990 (n + 1)) (A036514 (n + 1)) * A034990 (n + 1)
-
-end
-
-end A034991.P9248706467010124598
 
 /-!
 # A034992: a(n)^2 is smallest square number starting with a string of n 8's.

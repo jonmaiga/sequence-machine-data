@@ -617,24 +617,6 @@ end A039814.P16474588773124237542
 The programs for A039815, there is no canonical definition to state claims against.
 -/
 
-/-! ## A039815.P636871123002615922
-
-`A134144(n+1)%p?[2^n-1]*A097807(n)`
--/
-
-namespace A039815.P636871123002615922
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A134144 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) * A097807 n
-
-end
-
-end A039815.P636871123002615922
-
 /-! ## A039815.P17531047702793512272
 
 `A008683(A349310(n))*A035342(n+1)`
@@ -4604,21 +4586,6 @@ end
 
 end A039837.P17411249922421182529
 
-/-! ## A039837.P10553163245043321833
-
-`A039838(n)%A001262(A076739(n))`
--/
-
-namespace A039837.P10553163245043321833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A039838 n) (A001262 (A076739 n).toNat)
-
-end
-
-end A039837.P10553163245043321833
-
 /-! ## A039837.P10707119045317079401
 
 `A039838(n)*A368330(A039795(n+1))`
@@ -5023,21 +4990,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A039843.P7287177662150348247
-
-/-! ## A039843.P11511505948525915911
-
-`A145724(n+1)%A057203(n+1)/(-1)^n`
--/
-
-namespace A039843.P11511505948525915911
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A145724 (n + 1)) (A057203 (n + 1)) : ℚ) / ((-1) ^ n : ℚ)
-
-end
-
-end A039843.P11511505948525915911
 
 /-! ## A039843.P4543931339944575231
 

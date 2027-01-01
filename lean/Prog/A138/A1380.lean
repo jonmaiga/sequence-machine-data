@@ -92,6 +92,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
@@ -8186,21 +8187,6 @@ end A138092.P18271347459488072300
 
 The programs for A138093, there is no canonical definition to state claims against.
 -/
-
-/-! ## A138093.P18144939118727056534
-
-`A138094(n+1)%A141214(n)²`
--/
-
-namespace A138093.P18144939118727056534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138094 (n + 1)) (A141214 n ^ 2)
-
-end
-
-end A138093.P18144939118727056534
 
 /-! ## A138093.P2476011077297912830
 

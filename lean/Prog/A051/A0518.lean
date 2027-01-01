@@ -572,32 +572,6 @@ def P11559039947410453999.Spec : Prop :=
 
 end A051802
 
-/-! ## A051802.P8821239184114068246
-
-`A051801(∏{digits}[n, gcd(#, #!²)]%A275249(n+1))`
--/
-
-namespace A051802.P8821239184114068246
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051801 (Int.tmod ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => Nat.gcd x (Nat.factorial x ^ 2)).prod : ℕ) : ℤ) (A275249 (n + 1))).toNat
-
-end
-
-end A051802.P8821239184114068246
-
-namespace A051802
-
-/-- `A051801(∏{digits}[n, gcd(#, #!²)]%A275249(n+1))` -/
-def P8821239184114068246.Spec : Prop :=
-  ∀ n, P8821239184114068246.a n = A051802 n
-
-end A051802
-
 /-!
 # A051803: Numbers with nonzero multiplicative digital root 1.
 
@@ -5157,29 +5131,6 @@ def P5627146781645852106.Spec : Prop :=
 
 end A051838
 
-/-! ## A051838.P2540062723316749025
-
-`A049084(A140761(n+1)%A173089(n+1))`
--/
-
-namespace A051838.P2540062723316749025
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049084 (Int.tmod (A140761 (n + 1)) (A173089 (n + 1))).toNat
-
-end
-
-end A051838.P2540062723316749025
-
-namespace A051838
-
-/-- `A049084(A140761(n+1)%A173089(n+1))` -/
-def P2540062723316749025.Spec : Prop :=
-  ∀ n, P2540062723316749025.a n = A051838 (n + 1)
-
-end A051838
-
 /-! ## A051838.P12836713027390393970
 
 `A252464(2*A140761(n+1)-A140761(n+1))`
@@ -5372,21 +5323,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051840.P15071864451603956387
-
-/-! ## A051840.P11657841155986740853
-
-`A135461(A087467(n+8)%A134244(n+1))`
--/
-
-namespace A051840.P11657841155986740853
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A135461 (Int.tmod (A087467 (n + 8)) (A134244 (n + 1))).toNat
-
-end
-
-end A051840.P11657841155986740853
 
 /-!
 # A051841: Number of binary Lyndon words with an even number of 1's.
@@ -17674,36 +17610,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A051894.P10956116363054882365
-
-/-! ## A051894.P5949115919191349610
-
-`A120963(n%A001157(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A051894.P5949115919191349610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A120963 (Int.tmod (n : ℤ) (A001157 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A051894.P5949115919191349610
-
-/-! ## A051894.P12094049748777917248
-
-`a(n-1)+A120963(n)%A120963(n+1)` with `a(0)=1`
--/
-
-namespace A051894.P12094049748777917248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A120963 n) (A120963 (n + 1))
-
-end
-
-end A051894.P12094049748777917248
 
 /-!
 # A051895: Partial sums of second pentagonal numbers with even index (A049453).

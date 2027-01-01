@@ -608,21 +608,6 @@ end
 
 end A379302.P9271730210921081986
 
-/-! ## A379302.P4093695352812039062
-
-`A054895(A325546(n)%A128335(n+1))`
--/
-
-namespace A379302.P4093695352812039062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054895 (Int.tmod (A325546 n) (A128335 (n + 1))).toNat
-
-end
-
-end A379302.P4093695352812039062
-
 /-!
 # A379306: Number of squarefree prime indices of n.
 
@@ -2558,21 +2543,6 @@ end
 
 end A379325.P11602501330364634289
 
-/-! ## A379325.P2029670687346005544
-
-`A378202(n+1)%A005117(A025398(n+1))`
--/
-
-namespace A379325.P2029670687346005544
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A378202 (n + 1)) (A005117 (A025398 (n + 1)).toNat)
-
-end
-
-end A379325.P2029670687346005544
-
 /-! ## A379325.P15936517577804093273
 
 `A327832(A282689(2*(n+2)))*A378202(n+1)`
@@ -2602,21 +2572,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379325.P6935634978826178575
-
-/-! ## A379325.P578980600999397288
-
-`A378202(n+1)%A033274(A019565(n))`
--/
-
-namespace A379325.P578980600999397288
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A378202 (n + 1)) (A033274 (A019565 n).toNat)
-
-end
-
-end A379325.P578980600999397288
 
 /-! ## A379325.P14939555344127300478
 
@@ -5187,21 +5142,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379374.P2842135408349322728
-
-/-! ## A379374.P18170413506120542048
-
-`A027750(A011760(n+1)%A056712(n+1))`
--/
-
-namespace A379374.P18170413506120542048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027750 (Int.tmod (A011760 (n + 1)) (A056712 (n + 1))).toNat
-
-end
-
-end A379374.P18170413506120542048
 
 /-! ## A379374.P2145525662883691793
 

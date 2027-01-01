@@ -100,7 +100,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -4611,21 +4610,6 @@ end
 
 end A345047.P25715250467852386
 
-/-! ## A345047.P4045313887798515555
-
-`A344879(-((n+1)/or(n+1, -(n+1)))%A082994(2*n+3))`
--/
-
-namespace A345047.P4045313887798515555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344879 (Int.tmod (SequenceMachineLib.roundAway (-((n + 1 : ℚ) / (Int.lor (n + 1 : ℤ) (-(n + 1 : ℤ)) : ℚ)))) (A082994 (2 * n + 3))).toNat
-
-end
-
-end A345047.P4045313887798515555
-
 /-! ## A345047.P10324495717171210008
 
 `gcd(A002492(A265901(n+1)), A345045(n+1))`
@@ -4655,21 +4639,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345047.P217985697834269893
-
-/-! ## A345047.P9459794218236774103
-
-`A006519(A345045(n+1)%A325347(2*n+5))`
--/
-
-namespace A345047.P9459794218236774103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006519 (Int.tmod (A345045 (n + 1)) (A325347 (2 * n + 5))).toNat
-
-end
-
-end A345047.P9459794218236774103
 
 /-! ## A345047.P9506931060373603335
 
@@ -10478,27 +10447,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A345083.P12848989284263683882
-
-/-!
-# A345084: Numbers that are the sum of three third powers in exactly six ways.
-
-The programs for A345084, there is no canonical definition to state claims against.
--/
-
-/-! ## A345084.P13125544793639089608
-
-`A345083(A018609(n+1)%A273934(n+1))`
--/
-
-namespace A345084.P13125544793639089608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345083 (Int.tmod (A018609 (n + 1)) (A273934 (n + 1))).toNat
-
-end
-
-end A345084.P13125544793639089608
 
 /-!
 # A345085: Numbers that are the sum of three third powers in exactly seven ways.

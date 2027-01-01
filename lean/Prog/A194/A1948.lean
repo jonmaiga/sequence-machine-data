@@ -96,7 +96,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
@@ -673,28 +672,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194806.P13945932821136633105
-
-/-! ## A194806.P8212397711598963152
-
-`∑[char[A075384(n+1)%A215431(n+1)-1]]`
--/
-
-namespace A194806.P8212397711598963152
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A075384 (n + 1)) (A215431 (n + 1)) - 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A194806.P8212397711598963152
 
 /-! ## A194806.P5075578808714727962
 
@@ -6727,21 +6704,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194841.P981952082856266419
-
-/-! ## A194841.P14442435461137851700
-
-`A194911(n+1)%A002189(n)`
--/
-
-namespace A194841.P14442435461137851700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A194911 (n + 1)) (A002189 n)
-
-end
-
-end A194841.P14442435461137851700
 
 /-!
 # A194842: Rectangular array, by antidiagonals: row n gives the positions of n in the fractal sequence A194841; an interspersion.

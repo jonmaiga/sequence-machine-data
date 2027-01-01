@@ -3360,24 +3360,6 @@ end
 
 end A092233.P17119532300565231140
 
-/-! ## A092233.P9136366274182530261
-
-`record[A046021(A291766(n))%A071258(n)]`
--/
-
-namespace A092233.P9136366274182530261
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046021 (A291766 n).toNat) (A071258 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A092233.P9136366274182530261
-
 /-! ## A092233.P13376636004222602534
 
 `record[A046021(A291766(n))^(3-A040000(n))]`

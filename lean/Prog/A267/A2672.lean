@@ -52,7 +52,6 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C003
@@ -79,9 +78,11 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -91,7 +92,6 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -1131,29 +1131,6 @@ def P12325479921919876848.Spec : Prop :=
 
 end A267211
 
-/-! ## A267211.P1072186173672356236
-
-`n+1-A267213(n%(n+1))+n`
--/
-
-namespace A267211.P1072186173672356236
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A267213 (n % (n + 1)) + (n : ℤ)
-
-end
-
-end A267211.P1072186173672356236
-
-namespace A267211
-
-/-- `n+1-A267213(n%(n+1))+n` -/
-def P1072186173672356236.Spec : Prop :=
-  ∀ n, P1072186173672356236.a n = A267211 n
-
-end A267211
-
 /-! ## A267211.P7110197679853928555
 
 `A000290(n+1)-(A267213(n)+A000290(n))`
@@ -1387,29 +1364,6 @@ def P8350469392886308127.Spec : Prop :=
 
 end A267212
 
-/-! ## A267212.P3314899469303193365
-
-`A267211(n%A151800(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A267212.P3314899469303193365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A267211 (Int.tmod (n : ℤ) (A151800 n)).toNat + a (n - 1)
-
-end
-
-end A267212.P3314899469303193365
-
-namespace A267212
-
-/-- `A267211(n%A151800(n))+a(n-1)` -/
-def P3314899469303193365.Spec : Prop :=
-  ∀ n, P3314899469303193365.a n = A267212 n
-
-end A267212
-
 /-! ## A267212.P18272476326556228932
 
 `a(n-1)+A317439(n+1)-A267213(n)` with `a(0)=1, a(1)=2`
@@ -1562,29 +1516,6 @@ namespace A267213
 /-- `A000027(n+1)+n-A267211(n)` -/
 def P6532600244887485235.Spec : Prop :=
   ∀ n, P6532600244887485235.a n = A267213 n
-
-end A267213
-
-/-! ## A267213.P8290604024253839739
-
-`n+1-A267211(n%A151800(n))+n`
--/
-
-namespace A267213.P8290604024253839739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A267211 (Int.tmod (n : ℤ) (A151800 n)).toNat + (n : ℤ)
-
-end
-
-end A267213.P8290604024253839739
-
-namespace A267213
-
-/-- `n+1-A267211(n%A151800(n))+n` -/
-def P8290604024253839739.Spec : Prop :=
-  ∀ n, P8290604024253839739.a n = A267213 n
 
 end A267213
 
@@ -4898,29 +4829,6 @@ theorem P9132035486864437665.correct : P9132035486864437665.Spec := by
 
 end A267259
 
-/-! ## A267259.P2936682306589498944
-
-`(n-A267261(n))%A007310(n+1)+n+1`
--/
-
-namespace A267259.P2936682306589498944
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n : ℤ) - A267261 n) (A007310 (n + 1)) + (n + 1 : ℤ)
-
-end
-
-end A267259.P2936682306589498944
-
-namespace A267259
-
-/-- `(n-A267261(n))%A007310(n+1)+n+1` -/
-def P2936682306589498944.Spec : Prop :=
-  ∀ n, P2936682306589498944.a n = A267259 n
-
-end A267259
-
 /-! ## A267259.P9067358725477755921
 
 `A000290(n+1)-(A267261(n)+A000290(n))`
@@ -5289,33 +5197,6 @@ namespace A267261
 /-- `A266794(n)-char[2*(n+1)]` -/
 def P546418762050893365.Spec : Prop :=
   ∀ n, P546418762050893365.a n = A267261 n
-
-end A267261
-
-/-! ## A267261.P16079417222960996106
-
-`n+1-A267259(n%(n+1))+n`
--/
-
-namespace A267261.P16079417222960996106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A267259 (n % (n + 1)) + (n : ℤ)
-
-end
-
-end A267261.P16079417222960996106
-
-namespace A267261
-
-/-- `n+1-A267259(n%(n+1))+n` -/
-def P16079417222960996106.Spec : Prop :=
-  ∀ n, P16079417222960996106.a n = A267261 n
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P16079417222960996106.correct : P16079417222960996106.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A267261] [A267261.P16079417222960996106.a, A267261.P3387360367513525929.a] [A267259, A267259.P16464707296081217590.f1, A267259.P16464707296081217590.a, A267262, A267262.P8589735387793530781.a]
 
 end A267261
 
@@ -7631,21 +7512,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A267278.P400529861752113752
-
-/-! ## A267278.P8627288453832782126
-
-`A353832(A267019(n+1)%A144672(n+1))`
--/
-
-namespace A267278.P8627288453832782126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353832 (Int.tmod (A267019 (n + 1)) (A144672 (n + 1))).toNat
-
-end
-
-end A267278.P8627288453832782126
 
 /-! ## A267278.P17728023688286472614
 

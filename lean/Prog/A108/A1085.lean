@@ -6623,28 +6623,6 @@ end A108570
 The programs for A108571, there is no canonical definition to state claims against.
 -/
 
-/-! ## A108571.P9525389378249099104
-
-`∪[A247700(n+1)%A356504(n+1), A105776(n+5)]`
--/
-
-namespace A108571.P9525389378249099104
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A247700 (n + 1)) (A356504 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105776 (n + 5)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A108571.P9525389378249099104
-
 /-! ## A108571.P16964190443465617317
 
 `eq[n, A139337(n)]`
@@ -9176,39 +9154,6 @@ namespace A108582
 /-- `∑[and(1, char[∑[n]²])]` -/
 def P17082938537688190685.Spec : Prop :=
   ∀ n, (P17082938537688190685.a n : ℤ) = A108582 (n + 1)
-
-end A108582
-
-/-! ## A108582.P12669822655515681891
-
-`∑[char[∑[n]²]]%41`
--/
-
-namespace A108582.P12669822655515681891
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f3 j) ^ 2
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % 41
-
-end
-
-end A108582.P12669822655515681891
-
-namespace A108582
-
-/-- `∑[char[∑[n]²]]%41` -/
-def P12669822655515681891.Spec : Prop :=
-  ∀ n, (P12669822655515681891.a n : ℤ) = A108582 (n + 1)
 
 end A108582
 

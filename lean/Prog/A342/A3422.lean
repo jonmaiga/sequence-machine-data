@@ -1457,21 +1457,6 @@ end
 
 end A342229.P9009740719893476343
 
-/-! ## A342229.P2615273504075470478
-
-`A000070(n)-A182803(n)%A216569(n+1)`
--/
-
-namespace A342229.P2615273504075470478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000070 n - Int.tmod (A182803 n) (A216569 (n + 1))
-
-end
-
-end A342229.P2615273504075470478
-
 /-! ## A342229.P12533967283747843039
 
 `A086676(n+1)-(ceil(A006877(n+1)/2)+1)`
@@ -5591,29 +5576,6 @@ namespace A342279
 /-- `-ceil(ϕ*or(1, -(2*n+1)))` -/
 def P12817888035752119331.Spec : Prop :=
   ∀ n, P12817888035752119331.a n = A342279 n
-
-end A342279
-
-/-! ## A342279.P17043439927432950425
-
-`floor(ϕ*(2*n+1))%(n+2)²`
--/
-
-namespace A342279.P17043439927432950425
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊Real.goldenRatio * (2 * n + 1 : ℝ)⌋ ((n + 2) ^ 2 : ℤ)
-
-end
-
-end A342279.P17043439927432950425
-
-namespace A342279
-
-/-- `floor(ϕ*(2*n+1))%(n+2)²` -/
-def P17043439927432950425.Spec : Prop :=
-  ∀ n, P17043439927432950425.a n = A342279 n
 
 end A342279
 

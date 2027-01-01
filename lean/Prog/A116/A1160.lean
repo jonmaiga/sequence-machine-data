@@ -87,7 +87,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -1536,21 +1535,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116027.P7026988127896139732
-
-/-! ## A116027.P7955996847459190473
-
-`A116044(n+1)%A057469(n+1)`
--/
-
-namespace A116027.P7955996847459190473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A116044 (n + 1)) (A057469 (n + 1))
-
-end
-
-end A116027.P7955996847459190473
 
 /-!
 # A116028: Numbers k such that k + sigma(k) + sigma(sigma(k)) is a repdigit.

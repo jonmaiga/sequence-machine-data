@@ -2238,21 +2238,6 @@ end
 
 end A227125.P6432682742408980431
 
-/-! ## A227125.P12444979506640709472
-
-`A235986(A003506(n+1)%A236010(n+1))`
--/
-
-namespace A227125.P12444979506640709472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235986 (Int.tmod (A003506 (n + 1)) (A236010 (n + 1))).toNat
-
-end
-
-end A227125.P12444979506640709472
-
 /-!
 # A227126: Primes prime(k) such that 2^(k+1) - prime(k) is also prime.
 

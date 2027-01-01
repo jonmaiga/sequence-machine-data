@@ -377,23 +377,23 @@ end A012002.P7447934665595080466
 The programs for A012003, there is no canonical definition to state claims against.
 -/
 
-/-! ## A012003.P17198226222527732164
+/-! ## A012003.P5849051459905397236
 
-`1-A283992(∏[(n%8)²+1])`
+`1-A283992(∏[n²+1])`
 -/
 
-namespace A012003.P17198226222527732164
+namespace A012003.P5849051459905397236
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n % 8) ^ 2 + 1
+  n ^ 2 + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   1 - A283992 (∏ j ∈ Finset.range (n + 1), f1 j)
 
 end
 
-end A012003.P17198226222527732164
+end A012003.P5849051459905397236
 
 /-!
 # A012005: tanh(log(cos(x)))=-1/2!*x^2-2/4!*x^4+14/6!*x^6+568/8!*x^8...

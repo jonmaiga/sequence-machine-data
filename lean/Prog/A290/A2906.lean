@@ -7667,21 +7667,6 @@ end
 
 end A290689.P3285407060599277436
 
-/-! ## A290689.P15098341224956862711
-
-`row(A049075(n+1)%A062587(n+1))`
--/
-
-namespace A290689.P15098341224956862711
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A049075 (n + 1)) (A062587 (n + 1))).toNat
-
-end
-
-end A290689.P15098341224956862711
-
 /-! ## A290689.P12442297538502775869
 
 `A324969(n+1)-A185284(3*n+1)`

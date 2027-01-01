@@ -7837,21 +7837,6 @@ end
 
 end A216993.P17391070741462451398
 
-/-! ## A216993.P10527316008229333627
-
-`A378723(n+1)%A056964(A057048(n))`
--/
-
-namespace A216993.P10527316008229333627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A378723 (n + 1)) (A056964 (A057048 n).toNat)
-
-end
-
-end A216993.P10527316008229333627
-
 /-! ## A216993.P15654982854216874614
 
 `A378723(n+1)+A060689(A104885(n+1))`
@@ -8065,24 +8050,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216995.P17536361097617114505
-
-/-! ## A216995.P2020084673738833937
-
-`A283742(n+1)%(3*p?[round(8*n/7)])!`
--/
-
-namespace A216995.P2020084673738833937
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (8 * ((n : ℚ) / 7))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A283742 (n + 1)) (Nat.factorial (3 * f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat : ℤ)
-
-end
-
-end A216995.P2020084673738833937
 
 /-!
 # A216996: Numbers k such that the digit sum of k*7 is a multiple of 7.

@@ -4439,25 +4439,6 @@ end
 
 end A362461.P2989582635187943829
 
-/-! ## A362461.P1719753551779772457
-
-`comp[((n+1)*A362460(n+1))%A204581(n)]`
--/
-
-namespace A362461.P1719753551779772457
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 1 : ℤ) * A362460 (n + 1)) (A204581 n)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A362461.P1719753551779772457
-
 /-!
 # A362462: Indices of 1's in A362460.
 
@@ -5143,21 +5124,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A362471.P16947264636036180799
-
-/-! ## A362471.P11698714290797283996
-
-`A362626(1+n)%A085104(A008000(n))`
--/
-
-namespace A362471.P11698714290797283996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A362626 (1 + n)) (A085104 (A008000 n).toNat)
-
-end
-
-end A362471.P11698714290797283996
 
 /-! ## A362471.P10546622727416189185
 

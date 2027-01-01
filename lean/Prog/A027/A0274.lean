@@ -63,7 +63,6 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B004.C002
@@ -1472,89 +1471,26 @@ end
 
 end A027425.P11280115340660140075
 
-/-! ## A027425.P1649835586159342659
+/-! ## A027425.P10741663727522481005
 
-`∑[abs(Δ[A027426(n)])]`
+`∑[Δ[A027426(n)]]`
 -/
 
-namespace A027425.P1649835586159342659
+namespace A027425.P10741663727522481005
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A027426 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A027425.P1649835586159342659
-
-/-! ## A027425.P4667745826544786442
-
-`∑[A000027(Δ[A027426(n)])]`
--/
-
-namespace A027425.P4667745826544786442
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027426 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A027425.P4667745826544786442
-
-/-! ## A027425.P641215040050759794
-
-`∑[Δ[A027426(n)]%A027426(n+1)]`
--/
-
-namespace A027425.P641215040050759794
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027426 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A027426 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A027425.P641215040050759794
-
-/-! ## A027425.P5509993926064449723
-
-`∑[A028310(Δ[A027426(n)])]`
--/
-
-namespace A027425.P5509993926064449723
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027426 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A027425.P5509993926064449723
+end A027425.P10741663727522481005
 
 /-! ## A027425.P5913330733365462563
 
@@ -11198,32 +11134,6 @@ def P5878495178174492039.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P5878495178174492039.correct : P5878495178174492039.Spec := by
   sequence_tactic Tactics.keepers_merged [A027474] [A027474.P5878495178174492039.f1, A027474.P5878495178174492039.a, A027474.P9045913481042102889.a] []
-
-end A027474
-
-/-! ## A027474.P2816394061767157983
-
-`7^n*∑[n%(n+1)+1]`
--/
-
-namespace A027474.P2816394061767157983
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7 ^ n * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A027474.P2816394061767157983
-
-namespace A027474
-
-/-- `7^n*∑[n%(n+1)+1]` -/
-def P2816394061767157983.Spec : Prop :=
-  ∀ n, (P2816394061767157983.a n : ℤ) = A027474 (n + 2)
 
 end A027474
 

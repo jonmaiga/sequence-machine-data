@@ -2833,28 +2833,6 @@ end
 
 end A237261.P12550940714625400867
 
-/-! ## A237261.P12110288989384351897
-
-`∑[char[2^n+1]]%A064527(n+1)`
--/
-
-namespace A237261.P12110288989384351897
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n + 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A064527 (n + 1))
-
-end
-
-end A237261.P12110288989384351897
-
 /-! ## A237261.P14705724370882250714
 
 `ceil(log2(C(A098707(n+2), (9*n)²)+n))`
@@ -6084,27 +6062,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A237281.P9524629003656309159
-
-/-! ## A237281.P1163680402686380822
-
-`eq[3, and(3, A000041(n%(n+1)))]`
--/
-
-namespace A237281.P1163680402686380822
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land 3 (A000041 (n % (n + 1)))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A237281.P1163680402686380822
 
 /-! ## A237281.P31582419839354097
 

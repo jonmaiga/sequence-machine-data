@@ -3610,21 +3610,6 @@ end A340259.P7176336451751233608
 The programs for A340260, there is no canonical definition to state claims against.
 -/
 
-/-! ## A340260.P5608349741343762192
-
-`row(A077581(n+1)%A075929(n+4))`
--/
-
-namespace A340260.P5608349741343762192
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A077581 (n + 1)) (A075929 (n + 4))).toNat
-
-end
-
-end A340260.P5608349741343762192
-
 /-! ## A340260.P9970058955657736439
 
 `A344339(A334169(n+1))`
@@ -4842,21 +4827,6 @@ end A340266
 The programs for A340268, there is no canonical definition to state claims against.
 -/
 
-/-! ## A340268.P11803855891309672489
-
-`A340058(n+1)%97`
--/
-
-namespace A340268.P11803855891309672489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A340058 (n + 1)) 97
-
-end
-
-end A340268.P11803855891309672489
-
 /-! ## A340268.P12785903578716598954
 
 `A340058(A130696(n+2))`
@@ -5668,21 +5638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340281.P9406129807131830165
-
-/-! ## A340281.P15526017163164281097
-
-`A079346(A304660(n+1)%A024782(3*n+4))`
--/
-
-namespace A340281.P15526017163164281097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079346 (Int.tmod (A304660 (n + 1)) (A024782 (3 * n + 4))).toNat
-
-end
-
-end A340281.P15526017163164281097
 
 /-!
 # A340282: Number of partitions of n into 3 parts such that the largest part is relatively prime to at least one other part.

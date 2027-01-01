@@ -91,7 +91,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.unfold_references
@@ -8081,21 +8080,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121081.P2061963642167541469
-
-/-! ## A121081.P14522270805738622799
-
-`a(n-1)+A239493(n+1)%A000041(n)` with `a(0)=1`
--/
-
-namespace A121081.P14522270805738622799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A239493 (n + 1)) (A000041 n)
-
-end
-
-end A121081.P14522270805738622799
 
 /-!
 # A121084: Number of primitive Pythagorean-like triples a^2+b^2=c^2+k for k=2 with 0<c<=10^n.

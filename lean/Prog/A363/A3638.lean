@@ -255,21 +255,6 @@ end
 
 end A363801.P16002892744512873629
 
-/-! ## A363801.P14209445507975005781
-
-`A010815(A145204(n+1)%A180514(n+1))`
--/
-
-namespace A363801.P14209445507975005781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010815 (Int.tmod (A145204 (n + 1)) (A180514 (n + 1))).toNat
-
-end
-
-end A363801.P14209445507975005781
-
 /-! ## A363801.P3724905478699828444
 
 `A121373(A228576(2*n+3)+A051953(n+1))`
@@ -1858,29 +1843,6 @@ The programs for A363825, the canonical program `A363825.P736134271263224070` is
 
 The definition of A363825 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A363825.P17451342868817474886
-
-`A365551(A071975(n+1)%A247086(n+1))`
--/
-
-namespace A363825.P17451342868817474886
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A365551 (Int.tmod (A071975 (n + 1)) (A247086 (n + 1))).toNat
-
-end
-
-end A363825.P17451342868817474886
-
-namespace A363825
-
-/-- `A365551(A071975(n+1)%A247086(n+1))` -/
-def P17451342868817474886.Spec : Prop :=
-  ∀ n, P17451342868817474886.a n = A363825 (n + 1)
-
-end A363825
 
 /-! ## A363825.P736134271263224070
 

@@ -501,27 +501,6 @@ end
 end A260807.P10015390368249809528
 
 /-!
-# A260808: Primes p such that p = q^2 - 12*r^2 where q and r are also primes.
-
-The programs for A260808, there is no canonical definition to state claims against.
--/
-
-/-! ## A260808.P2445174877388493329
-
-`A068228(A279000(n+3)%A198514(2*n+3))`
--/
-
-namespace A260808.P2445174877388493329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068228 (Int.tmod (A279000 (n + 3)) (A198514 (2 * n + 3))).toNat
-
-end
-
-end A260808.P2445174877388493329
-
-/-!
 # A260810: a(n) = n^2*(3*n^2 - 1)/2.
 
 The programs for A260810, the canonical program `A260810.P10333916173310944006` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A260810 has offset 0).
@@ -5022,6 +5001,21 @@ end A260850.P1838324737247949488
 The programs for A260852, there is no canonical definition to state claims against.
 -/
 
+/-! ## A260852.P16702895387240292665
+
+`A260851(A260343(n+1))`
+-/
+
+namespace A260852.P16702895387240292665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260851 (A260343 (n + 1)).toNat
+
+end
+
+end A260852.P16702895387240292665
+
 /-! ## A260852.P15670261889821931830
 
 `A260871(comp[A075023(n+1)+1]+1)`
@@ -5040,21 +5034,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A260852.P15670261889821931830
-
-/-! ## A260852.P11667208730343920776
-
-`A260851(A260343(n+1)%A260857(n+3))`
--/
-
-namespace A260852.P11667208730343920776
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260851 (Int.tmod (A260343 (n + 1)) (A260857 (n + 3))).toNat
-
-end
-
-end A260852.P11667208730343920776
 
 /-!
 # A260855: Base-5 representation of a(n) is the concatenation of the base-5 representations of 1, 2, ..., n, n-1, ..., 1.

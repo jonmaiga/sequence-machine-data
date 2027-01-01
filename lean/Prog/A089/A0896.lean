@@ -12983,6 +12983,21 @@ end
 
 end A089682.P11620761025311030129
 
+/-! ## A089682.P5042120791246538419
+
+`A143830(n%a(n-1))` with `a(0)=2`
+-/
+
+namespace A089682.P5042120791246538419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
+  A143830 (Int.tmod (n : ℤ) (a (n - 1))).toNat
+
+end
+
+end A089682.P5042120791246538419
+
 /-! ## A089682.P12121440237704707644
 
 `∪[A007352(n+1), A143830(n+1)]`
@@ -13004,36 +13019,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A089682.P12121440237704707644
-
-/-! ## A089682.P17755799924570323604
-
-`A143830(A028310(n))%(8*a(n-1))` with `a(0)=2`
--/
-
-namespace A089682.P17755799924570323604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (A143830 (A028310 n).toNat) (8 * a (n - 1))
-
-end
-
-end A089682.P17755799924570323604
-
-/-! ## A089682.P2801207512829847933
-
-`A143830(n%a(n-1))%A095662(n)` with `a(0)=2`
--/
-
-namespace A089682.P2801207512829847933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (A143830 (Int.tmod (n : ℤ) (a (n - 1))).toNat) (A095662 n)
-
-end
-
-end A089682.P2801207512829847933
 
 /-! ## A089682.P7032176167034615468
 

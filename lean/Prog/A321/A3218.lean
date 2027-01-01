@@ -241,21 +241,6 @@ end
 
 end A321800.P17359622921274095165
 
-/-! ## A321800.P13908124240889721877
-
-`A321804(n)%A002189(n)`
--/
-
-namespace A321800.P13908124240889721877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321804 n) (A002189 n)
-
-end
-
-end A321800.P13908124240889721877
-
 /-!
 # A321801: Delete all consecutive identical decimal digits of n; write 0 if all digits disappear.
 
@@ -7394,6 +7379,32 @@ def P8430843088388791214.Spec : Prop :=
 
 end A321857
 
+/-! ## A321857.P10991389797174830778
+
+`-∑[A080891(A061397(n+1))]`
+-/
+
+namespace A321857.P10991389797174830778
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080891 (A061397 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  -(∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A321857.P10991389797174830778
+
+namespace A321857
+
+/-- `-∑[A080891(A061397(n+1))]` -/
+def P10991389797174830778.Spec : Prop :=
+  ∀ n, P10991389797174830778.a n = A321857 (n + 1)
+
+end A321857
+
 /-! ## A321857.P9848493242988137855
 
 `∑[1-A035187(A089026(n+1))]`
@@ -7443,32 +7454,6 @@ namespace A321857
 /-- `∑[1-A035187(A135681(n+1))]` -/
 def P16178831752138216303.Spec : Prop :=
   ∀ n, P16178831752138216303.a n = A321857 (n + 1)
-
-end A321857
-
-/-! ## A321857.P4698873951411619525
-
-`-(∑[A080891(A061397(n+1))]%A000124(n))`
--/
-
-namespace A321857.P4698873951411619525
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080891 (A061397 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A000124 n)
-
-end
-
-end A321857.P4698873951411619525
-
-namespace A321857
-
-/-- `-(∑[A080891(A061397(n+1))]%A000124(n))` -/
-def P4698873951411619525.Spec : Prop :=
-  ∀ n, P4698873951411619525.a n = A321857 (n + 1)
 
 end A321857
 

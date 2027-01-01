@@ -822,21 +822,6 @@ end
 
 end A366033.P4694420041914169708
 
-/-! ## A366033.P10082644170706600626
-
-`dr((n-A065855(n+1))%A125648(n+1))`
--/
-
-namespace A366033.P10082644170706600626
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod ((n : ℤ) - A065855 (n + 1)) (A125648 (n + 1)))
-
-end
-
-end A366033.P10082644170706600626
-
 /-!
 # A366034: G.f. A(x) satisfies A(x) = 1/(1 - x)^3 + x*(1 - x)^3*A(x)^3.
 

@@ -11158,42 +11158,6 @@ def P2867915111115968155.Spec : Prop :=
 
 end A023533
 
-/-! ## A023533.P16521933844788315610
-
-`Δ[comp[1+∑[∑[n%(n+1)]]+n]]-1`
--/
-
-namespace A023533.P16521933844788315610
-noncomputable section
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f4 j
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + ∑ j ∈ Finset.range (n + 1), f3 j + n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ) - 1
-
-end
-
-end A023533.P16521933844788315610
-
-namespace A023533
-
-/-- `Δ[comp[1+∑[∑[n%(n+1)]]+n]]-1` -/
-def P16521933844788315610.Spec : Prop :=
-  ∀ n, P16521933844788315610.a n = A023533 n
-
-end A023533
-
 /-! ## A023533.P13047507048235249360
 
 `A261357(n)%2`
@@ -25500,7 +25464,7 @@ end A023574
 /-!
 # A023575: Number of distinct prime divisors of prime(n)+3.
 
-The programs for A023575, the canonical program `A023575.P7360909130665487959` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023575 has offset 1).
+The programs for A023575, the canonical program `A023575.P7360909130665487959` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023575 has offset 1).
 
 The definition of A023575 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -25509,7 +25473,7 @@ The definition of A023575 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001221(A000040(n+1)+3)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023575
@@ -27126,7 +27090,7 @@ end A023581
 /-!
 # A023582: Number of distinct prime divisors of 2*prime(n)-1.
 
-The programs for A023582, the canonical program `A023582.P1433716179084470181` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023582 has offset 1).
+The programs for A023582, the canonical program `A023582.P1433716179084470181` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023582 has offset 1).
 
 The definition of A023582 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -27158,7 +27122,7 @@ end A023582
 
 `A001221(2*A000040(n+1)-1)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023582
@@ -27893,7 +27857,7 @@ end A023586
 /-!
 # A023587: a(n) = sum of distinct prime divisors of 2*prime(n)-1.
 
-The programs for A023587, the canonical program `A023587.P4688766721737233979` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023587 has offset 1).
+The programs for A023587, the canonical program `A023587.P4688766721737233979` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023587 has offset 1).
 
 The definition of A023587 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -27902,7 +27866,7 @@ The definition of A023587 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A008472(2*A000040(n+1)-1)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023587
@@ -28312,7 +28276,7 @@ end A023587
 /-!
 # A023588: a(n) = sum of exponents in prime-power factorization of 2*prime(n)-1.
 
-The programs for A023588, the canonical program `A023588.P17402491372168232345` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023588 has offset 1).
+The programs for A023588, the canonical program `A023588.P17402491372168232345` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023588 has offset 1).
 
 The definition of A023588 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -28344,7 +28308,7 @@ end A023588
 
 `A001222(2*A000040(n+1)-1)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023588
@@ -28636,7 +28600,7 @@ end A023588
 /-!
 # A023589: a(n) is the number of distinct prime divisors of 2*prime(n)+1.
 
-The programs for A023589, the canonical program `A023589.P10891218899732312010` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023589 has offset 1).
+The programs for A023589, the canonical program `A023589.P10891218899732312010` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A023589 has offset 1).
 
 The definition of A023589 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -28645,7 +28609,7 @@ The definition of A023589 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001221(2*A000040(n+1)+1)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C000`.
 -/
 
 namespace A023589

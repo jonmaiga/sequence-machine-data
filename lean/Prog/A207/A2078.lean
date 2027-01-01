@@ -28,6 +28,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
@@ -264,21 +265,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207802.P1836280529971819426
-
-/-! ## A207802.P4732698121507854297
-
-`A122111(A207790(n+1)%A114881(3*(n+1)))`
--/
-
-namespace A207802.P4732698121507854297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122111 (Int.tmod (A207790 (n + 1)) (A114881 (3 * (n + 1)))).toNat
-
-end
-
-end A207802.P4732698121507854297
 
 /-!
 # A207803: Number of n X n 0..1 arrays avoiding 0 0 0 and 0 0 1 horizontally and 0 1 0 and 1 0 1 vertically.

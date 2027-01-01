@@ -66,7 +66,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -97,6 +96,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
@@ -801,20 +800,20 @@ end
 
 end A205706.P10312613415689231297
 
-/-! ## A205706.P6016156781717608198
+/-! ## A205706.P8562350418792666977
 
-`A290103(A205708(n+1))`
+`A026238(A205708(n+1))`
 -/
 
-namespace A205706.P6016156781717608198
+namespace A205706.P8562350418792666977
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A290103 (A205708 (n + 1)).toNat
+  A026238 (A205708 (n + 1)).toNat
 
 end
 
-end A205706.P6016156781717608198
+end A205706.P8562350418792666977
 
 /-! ## A205706.P9300689730171946610
 
@@ -923,36 +922,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205706.P17416277111275058666
-
-/-! ## A205706.P11128280445137778144
-
-`A026238(A205708(n+1)%(53*(n+1)-n))`
--/
-
-namespace A205706.P11128280445137778144
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026238 (Int.tmod (A205708 (n + 1)) ((53 * (n + 1) : ℤ) - (n : ℤ))).toNat
-
-end
-
-end A205706.P11128280445137778144
-
-/-! ## A205706.P13354314542293426373
-
-`A205708(n+1)-A026238(A205708(n+1)+1)`
--/
-
-namespace A205706.P13354314542293426373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205708 (n + 1) - A026238 (A205708 (n + 1) + 1).toNat
-
-end
-
-end A205706.P13354314542293426373
 
 /-! ## A205706.P318785348254494799
 
@@ -1341,21 +1310,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205709.P11696876364680575444
-
-/-! ## A205709.P10847321488818219250
-
-`A022144(A205710(n+1)%(n+2))`
--/
-
-namespace A205709.P10847321488818219250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022144 (Int.tmod (A205710 (n + 1)) (n + 2 : ℤ)).toNat
-
-end
-
-end A205709.P10847321488818219250
 
 /-! ## A205709.P16105522823185037179
 

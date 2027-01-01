@@ -1123,21 +1123,6 @@ end A367714.P14367516598716634381
 The programs for A367715, there is no canonical definition to state claims against.
 -/
 
-/-! ## A367715.P14870072108528684027
-
-`A080542(A367660(n)%A056654(n+4))`
--/
-
-namespace A367715.P14870072108528684027
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080542 (Int.tmod (A367660 n) (A056654 (n + 4))).toNat
-
-end
-
-end A367715.P14870072108528684027
-
 /-! ## A367715.P1272039852624620847
 
 `A157271(8*(a(n-1)-a(n-2)))` with `a(0)=1, a(1)=2`

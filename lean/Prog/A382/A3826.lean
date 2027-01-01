@@ -172,24 +172,6 @@ end
 
 end A382605.P7459017841975742297
 
-/-! ## A382605.P12290781408571820985
-
-`∑{e}[A133949(n+1)%A317440(A385572(n)), #]`
--/
-
-namespace A382605.P12290781408571820985
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A133949 (n + 1)) (A317440 (A385572 n).toNat)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p
-
-end
-
-end A382605.P12290781408571820985
-
 /-! ## A382605.P12992538401371929975
 
 `A302110(A264853(n+1))`

@@ -8721,33 +8721,6 @@ def P5682513220361874479.Spec : Prop :=
 
 end A373868
 
-/-! ## A373868.P16466708865490577125
-
-`comp[n*n²²]%(n+9)`
--/
-
-namespace A373868.P16466708865490577125
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n ^ 2) ^ 2
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n % (n + 9)
-
-end
-
-end A373868.P16466708865490577125
-
-namespace A373868
-
-/-- `comp[n*n²²]%(n+9)` -/
-def P16466708865490577125.Spec : Prop :=
-  ∀ n, (P16466708865490577125.a n : ℤ) = A373868 (n + 1)
-
-end A373868
-
 /-! ## A373868.P3559911249292124798
 
 `comp[n²²*or(n, n)-1]+1`

@@ -7269,27 +7269,6 @@ end
 
 end A306284.P15011709985798325066
 
-/-! ## A306284.P13424300078400959179
-
-`A029578(A111234(n+1)%eq[2, A054989(n+1)])`
--/
-
-namespace A306284.P13424300078400959179
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054989 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029578 (Int.tmod (A111234 (n + 1)) (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ)).toNat
-
-end
-
-end A306284.P13424300078400959179
-
 /-! ## A306284.P6538690711597788483
 
 `A029579(A111234(n+1))-A010121(A165571(n+1))`

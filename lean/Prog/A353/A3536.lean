@@ -18553,21 +18553,6 @@ end
 
 end A353693.P14892729135515054353
 
-/-! ## A353693.P5399488295914192358
-
-`A327499(A011262(n+1)%A212141(2*(n+1)))`
--/
-
-namespace A353693.P5399488295914192358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327499 (Int.tmod (A011262 (n + 1)) (A212141 (2 * (n + 1)))).toNat
-
-end
-
-end A353693.P5399488295914192358
-
 /-! ## A353693.P529190342982576572
 
 `A327499(2*A295417(2*(n+1)))`
@@ -18759,21 +18744,6 @@ end A353694.P2091977301482877052
 
 The programs for A353695, there is no canonical definition to state claims against.
 -/
-
-/-! ## A353695.P6539939057055003866
-
-`A019565(A359756(n)%A071382(n+1))`
--/
-
-namespace A353695.P6539939057055003866
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019565 (Int.tmod (A359756 n) (A071382 (n + 1))).toNat
-
-end
-
-end A353695.P6539939057055003866
 
 /-! ## A353695.P4877252552714275121
 

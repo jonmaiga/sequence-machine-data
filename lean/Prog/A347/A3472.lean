@@ -944,21 +944,6 @@ end
 
 end A347221.P2746548175529352869
 
-/-! ## A347221.P7823828392557702278
-
-`A022905(A002260(n+1)%A242323(n))`
--/
-
-namespace A347221.P7823828392557702278
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022905 (Int.tmod (A002260 (n + 1)) (A242323 (n + 36))).toNat
-
-end
-
-end A347221.P7823828392557702278
-
 /-!
 # A347222: Numbers k for which sigma(k)/k = 12/5.
 
@@ -6459,21 +6444,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347266.P18392717105547930424
-
-/-! ## A347266.P13637469358894034610
-
-`A080719(A347765(n+1)%A115798(n+3))`
--/
-
-namespace A347266.P13637469358894034610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080719 (Int.tmod (A347765 (n + 1)) (A115798 (n + 3))).toNat
-
-end
-
-end A347266.P13637469358894034610
 
 /-!
 # A347267: a(n) is the first term of the n-th 3x+1 sequence that shares infinitely many 1's with the 3x+1 sequence that starts at 1.

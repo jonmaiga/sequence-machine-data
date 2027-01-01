@@ -23,9 +23,9 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -44,7 +44,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -108,36 +107,6 @@ set_option linter.unreachableTactic false
 
 The programs for A341100, there is no canonical definition to state claims against.
 -/
-
-/-! ## A341100.P665952235831594936
-
-`A312969(log2(A048896(n))%A074210(n+1))`
--/
-
-namespace A341100.P665952235831594936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A312969 (Int.tmod (SequenceMachineLib.roundAway (Real.logb 2 (A048896 n : ℝ))) (A074210 (n + 1))).toNat
-
-end
-
-end A341100.P665952235831594936
-
-/-! ## A341100.P4057842836288032049
-
-`A098388(A038585(n+1)%A048369(n+1))`
--/
-
-namespace A341100.P4057842836288032049
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098388 (Int.tmod (A038585 (n + 1)) (A048369 (n + 1))).toNat
-
-end
-
-end A341100.P4057842836288032049
 
 /-! ## A341100.P5027495137304500526
 
@@ -3211,27 +3180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A341145.P11280781655880527300
-
-/-!
-# A341148: Triangle read by rows: T(n,k) is number of cubes in the k-th vertical slice of the polycube called "tower" described in A221529 where n is the longest side of its base, 1 <= k <= n.
-
-The programs for A341148, there is no canonical definition to state claims against.
--/
-
-/-! ## A341148.P14616016553929977798
-
-`A172471(A191449(n+1))%A242999(n+1)`
--/
-
-namespace A341148.P14616016553929977798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A172471 (A191449 (n + 1)).toNat) (A242999 (n + 1))
-
-end
-
-end A341148.P14616016553929977798
 
 /-!
 # A341150: Triangle read by rows, lower triangle of the all-zeros matrix modified step by step with T(0,0) = 1, then at each step, if T(n,k) has changed in previous step, increase T(n+k,k) and T(3n+1-2k,2n+1-k) by 1.

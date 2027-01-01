@@ -2232,21 +2232,6 @@ end
 
 end A371960.P12106946050787160704
 
-/-! ## A371960.P9108704197086774785
-
-`A153141(A063946(n)%A137793(3*n+4))`
--/
-
-namespace A371960.P9108704197086774785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153141 (Int.tmod (A063946 n) (A137793 (3 * n + 4))).toNat
-
-end
-
-end A371960.P9108704197086774785
-
 /-!
 # A371961: Nonnegative integers ordered by A371944 and then by value, with offset 0.
 

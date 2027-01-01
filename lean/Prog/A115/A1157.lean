@@ -1923,21 +1923,6 @@ end
 
 end A115721.P4557603691748231017
 
-/-! ## A115721.P1437048590582392076
-
-`A115722(A057889(n)%A119033(n+1))`
--/
-
-namespace A115721.P1437048590582392076
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115722 (Int.tmod (A057889 n) (A119033 (n + 1))).toNat
-
-end
-
-end A115721.P1437048590582392076
-
 /-!
 # A115722: Table of Durfee square of partitions in Mathematica order.
 
@@ -2120,21 +2105,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A115725.P2652732335474654865
-
-/-! ## A115725.P15766764999188682222
-
-`a(n-1)+A115724(n)%A101265(n+1)` with `a(0)=1, a(1)=2`
--/
-
-namespace A115725.P15766764999188682222
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) + Int.tmod (A115724 n) (A101265 (n + 1))
-
-end
-
-end A115725.P15766764999188682222
 
 /-! ## A115725.P2560119479398393753
 
@@ -5376,24 +5346,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115771.P2123241438774162729
-
-/-! ## A115771.P8675136784121192441
-
-`record[A221714(A120634(n)%A342274(n))]`
--/
-
-namespace A115771.P8675136784121192441
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221714 (Int.tmod (A120634 n) (A342274 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A115771.P8675136784121192441
 
 /-!
 # A115772: Integers i such that 13*i = A048720bi(21,i).

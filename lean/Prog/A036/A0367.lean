@@ -4872,32 +4872,6 @@ def P7087189495651921804.Spec : Prop :=
 
 end A036713
 
-/-! ## A036713.P8026395558675541776
-
-`A036709(n)%(∑[A036716(n)]%A095667(n))`
--/
-
-namespace A036713.P8026395558675541776
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036716 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A036709 n) (Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A095667 n))
-
-end
-
-end A036713.P8026395558675541776
-
-namespace A036713
-
-/-- `A036709(n)%(∑[A036716(n)]%A095667(n))` -/
-def P8026395558675541776.Spec : Prop :=
-  ∀ n, P8026395558675541776.a n = A036713 n
-
-end A036713
-
 /-! ## A036713.P10846050737351096821
 
 `∑[ceil(A036706(n)/2)]`
@@ -7652,25 +7626,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A036741.P10340560953320554150
-
-/-! ## A036741.P10179180919126656717
-
-`comp[floor(n*π²)]%43`
--/
-
-namespace A036741.P10179180919126656717
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.pi ^ 2⌋
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n % 43
-
-end
-
-end A036741.P10179180919126656717
 
 /-!
 # A036744: Penholodigital squares: squares containing each of the digits 1..9 exactly once.
@@ -13117,21 +13072,6 @@ end
 
 end A036798.P17351831649917585484
 
-/-! ## A036798.P16102401395743409279
-
-`A119434(n+1)%A056733(n+1)`
--/
-
-namespace A036798.P16102401395743409279
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119434 (n + 1)) (A056733 (n + 1))
-
-end
-
-end A036798.P16102401395743409279
-
 /-! ## A036798.P14967343786585789882
 
 `filter[A225438(n+1), A323170(#)]`
@@ -13402,39 +13342,6 @@ def P16383921353409924859.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P16383921353409924859.correct : P16383921353409924859.Spec := by
   sequence_tactic Tactics.keepers_merged [A036799] [A036799.P16383921353409924859.f1, A036799.P16383921353409924859.a, A036799.P11890976520549442909.a] []
-
-end A036799
-
-/-! ## A036799.P4343739894948256573
-
-`∑[2^n*n%comp[∑[n]]]`
--/
-
-namespace A036799.P4343739894948256573
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n * (n % SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A036799.P4343739894948256573
-
-namespace A036799
-
-/-- `∑[2^n*n%comp[∑[n]]]` -/
-def P4343739894948256573.Spec : Prop :=
-  ∀ n, (P4343739894948256573.a n : ℤ) = A036799 n
 
 end A036799
 

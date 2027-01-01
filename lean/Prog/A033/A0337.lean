@@ -21,6 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
@@ -3131,21 +3132,6 @@ end
 
 end A033728.P11706041860184966289
 
-/-! ## A033728.P12821798191825365568
-
-`A033744(n)%A036884(n+2)`
--/
-
-namespace A033728.P12821798191825365568
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033744 n) (A036884 (n + 2))
-
-end
-
-end A033728.P12821798191825365568
-
 /-! ## A033728.P12859157098030114565
 
 `A033744(floor(log2(A125899(n+1))))`
@@ -6094,21 +6080,6 @@ end
 
 end A033775.P7557935735459977232
 
-/-! ## A033775.P600918518656048617
-
-`A033791(n)%A002907(n)`
--/
-
-namespace A033775.P600918518656048617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033791 n) (A002907 n)
-
-end
-
-end A033775.P600918518656048617
-
 /-!
 # A033776: Product t2(q^d); d | 17, where t2 = theta2(q)/(2*q^(1/4)).
 
@@ -6144,21 +6115,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033776.P10349473908111555180
-
-/-! ## A033776.P8102996487150322586
-
-`A179020(A208515(n+1)%A178995(n+1))`
--/
-
-namespace A033776.P8102996487150322586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179020 (Int.tmod (A208515 (n + 1)) (A178995 (n + 1))).toNat
-
-end
-
-end A033776.P8102996487150322586
 
 /-! ## A033776.P12226134857947423570
 

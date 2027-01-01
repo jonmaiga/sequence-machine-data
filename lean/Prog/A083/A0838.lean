@@ -730,7 +730,7 @@ end A083810.P6240426501744435578
 /-!
 # A083811: Numbers k such that 2*k+1 is the digit reversal of k+1.
 
-The programs for A083811, the canonical program `A083811.P10128322928819353492` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083811 has offset 1).
+The programs for A083811, the canonical program `A083811.P10128322928819353492` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083811 has offset 1).
 
 The definition of A083811 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -766,7 +766,7 @@ end A083811
 
 `4*(10^(n+1)-1)`
 
-The canonical program, it is in `Seq.B000.C015`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A083811
@@ -7033,21 +7033,6 @@ end A083869.P14189408561895407151
 The programs for A083870, there is no canonical definition to state claims against.
 -/
 
-/-! ## A083870.P7205127868004379058
-
-`A038548(A296712(n+1)%A101775(2*(n+2)))`
--/
-
-namespace A083870.P7205127868004379058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038548 (Int.tmod (A296712 (n + 1)) (A101775 (2 * (n + 2)))).toNat
-
-end
-
-end A083870.P7205127868004379058
-
 /-! ## A083870.P11166257343322077992
 
 `A115722(A298289(n+1))`
@@ -12230,55 +12215,29 @@ def P4308506134620085795.Spec : Prop :=
 
 end A083894
 
-/-! ## A083894.P14199658595980097097
+/-! ## A083894.P17163697879483312831
 
-`∑{d}[n+1, val(#%10+3, 10)]%A294472(n+1)`
+`∑{d}[n+1, val(#+3, 10)]^A005117(A005286(n))`
 -/
 
-namespace A083894.P14199658595980097097
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ d ∈ Nat.divisors (f1 n), SequenceMachineLib.valuation (d % 10 + 3) 10 : ℕ) : ℤ) (A294472 (n + 1))
-
-end
-
-end A083894.P14199658595980097097
-
-namespace A083894
-
-/-- `∑{d}[n+1, val(#%10+3, 10)]%A294472(n+1)` -/
-def P14199658595980097097.Spec : Prop :=
-  ∀ n, P14199658595980097097.a n = A083894 (n + 1)
-
-end A083894
-
-/-! ## A083894.P5575700689172516432
-
-`∑{d}[n+1, val(#%10+3, 10)]^A005117(A005286(n))`
--/
-
-namespace A083894.P5575700689172516432
+namespace A083894.P17163697879483312831
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∑ d ∈ Nat.divisors (f1 n), SequenceMachineLib.valuation (d % 10 + 3) 10 : ℕ) : ℚ) ^ (A005117 (A005286 n).toNat : ℤ)
+  ((∑ d ∈ Nat.divisors (f1 n), SequenceMachineLib.valuation (d + 3) 10 : ℕ) : ℚ) ^ (A005117 (A005286 n).toNat : ℤ)
 
 end
 
-end A083894.P5575700689172516432
+end A083894.P17163697879483312831
 
 namespace A083894
 
-/-- `∑{d}[n+1, val(#%10+3, 10)]^A005117(A005286(n))` -/
-def P5575700689172516432.Spec : Prop :=
-  ∀ n, P5575700689172516432.a n = (A083894 (n + 1) : ℚ)
+/-- `∑{d}[n+1, val(#+3, 10)]^A005117(A005286(n))` -/
+def P17163697879483312831.Spec : Prop :=
+  ∀ n, P17163697879483312831.a n = (A083894 (n + 1) : ℚ)
 
 end A083894
 
@@ -12467,36 +12426,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A083895.P5694772911501623459
-
-/-! ## A083895.P6942782507504161287
-
-`A083918(n+1)%A000664(n)`
--/
-
-namespace A083895.P6942782507504161287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083918 (n + 1)) (A000664 n)
-
-end
-
-end A083895.P6942782507504161287
-
-/-! ## A083895.P5706506560670790166
-
-`A083918(n+1)%A000105(n)`
--/
-
-namespace A083895.P5706506560670790166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083918 (n + 1)) (A000105 n)
-
-end
-
-end A083895.P5706506560670790166
 
 /-! ## A083895.P16897033065252336065
 

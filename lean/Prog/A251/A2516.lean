@@ -61,7 +61,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
-import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -2161,21 +2160,6 @@ end
 
 end A251622.P146132356387501499
 
-/-! ## A251622.P3742223193515253320
-
-`A089088(A084176(n+1)%A118670(n+1))`
--/
-
-namespace A251622.P3742223193515253320
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089088 (Int.tmod (A084176 (n + 1)) (A118670 (n + 1))).toNat
-
-end
-
-end A251622.P3742223193515253320
-
 /-! ## A251622.P10748377755777293334
 
 `A089088(comp[A317721(3*n+1)+1])`
@@ -2329,21 +2313,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A251627.P5063330303221031032
-
-/-! ## A251627.P5858546009162963355
-
-`a(n-1)+A251628(n)%A023004(n)` with `a(0)=1`
--/
-
-namespace A251627.P5858546009162963355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A251628 n) (A023004 n)
-
-end
-
-end A251627.P5858546009162963355
 
 /-! ## A251627.P936466035357278530
 
@@ -3684,21 +3653,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A251637.P17518719164145873514
-
-/-! ## A251637.P1437961169071347303
-
-`A098552(A098551(A251716(n+1)%A251544(n+1)))`
--/
-
-namespace A251637.P1437961169071347303
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098552 (A098551 (Int.tmod (A251716 (n + 1)) (A251544 (n + 1))).toNat).toNat
-
-end
-
-end A251637.P1437961169071347303
 
 /-!
 # A251638: Number of (n+2)X(1+2) 0..2 arrays with some row, column, diagonal or antidiagonal in every 3X3 subblock summing to 3.

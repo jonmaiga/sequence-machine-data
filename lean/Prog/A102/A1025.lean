@@ -29,11 +29,12 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C052
@@ -577,7 +578,7 @@ end A102510.P12781216067858967722
 /-!
 # A102511: Sum(A008683(A102510(k)): k<=n).
 
-The programs for A102511, the canonical program `A102511.P4863797999543964691` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102511 has offset 1).
+The programs for A102511, the canonical program `A102511.P4863797999543964691` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102511 has offset 1).
 
 The definition of A102511 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 105 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -586,7 +587,7 @@ The definition of A102511 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∏{e}[1+n, #!]]%2`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102511
@@ -1254,7 +1255,7 @@ end A102514.P644145033867104633
 /-!
 # A102515: a(n) = floor(1 + sqrt(2n + 1)).
 
-The programs for A102515, the canonical program `A102515.P16770355387636139013` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102515 has offset 0).
+The programs for A102515, the canonical program `A102515.P16770355387636139013` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102515 has offset 0).
 
 The definition of A102515 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(1+sqrt(2*n+1))` (program `A102515.P16770355387636139013`, by `A102515.P16770355387636139013.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1263,7 +1264,7 @@ The definition of A102515 is `verified`: the Lean definition is proven equivalen
 
 `floor(1+sqrt(2*n+1))`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102515
@@ -1710,29 +1711,6 @@ namespace A102515
 /-- `round(sqrt(comp[n^(n%2+1)]))` -/
 def P12655520245667322507.Spec : Prop :=
   ∀ n, P12655520245667322507.a n = A102515 n
-
-end A102515
-
-/-! ## A102515.P2793996515895538422
-
-`ceil(sqrt(2*(n+1)))%(n+3)`
--/
-
-namespace A102515.P2793996515895538422
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈Real.sqrt (2 * (n + 1) : ℝ)⌉ (n + 3 : ℤ)
-
-end
-
-end A102515.P2793996515895538422
-
-namespace A102515
-
-/-- `ceil(sqrt(2*(n+1)))%(n+3)` -/
-def P2793996515895538422.Spec : Prop :=
-  ∀ n, P2793996515895538422.a n = A102515 n
 
 end A102515
 
@@ -4481,29 +4459,6 @@ namespace A102541
 /-- `A034880(A089732(n+1))` -/
 def P3211612569282545544.Spec : Prop :=
   ∀ n, P3211612569282545544.a n = A102541 n
-
-end A102541
-
-/-! ## A102541.P7433186801395323780
-
-`A127950(A034807(n)%A127963(2*(n+2)))`
--/
-
-namespace A102541.P7433186801395323780
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127950 (Int.tmod (A034807 n) (A127963 (2 * (n + 2)))).toNat
-
-end
-
-end A102541.P7433186801395323780
-
-namespace A102541
-
-/-- `A127950(A034807(n)%A127963(2*(n+2)))` -/
-def P7433186801395323780.Spec : Prop :=
-  ∀ n, P7433186801395323780.a n = A102541 n
 
 end A102541
 

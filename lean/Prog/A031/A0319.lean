@@ -95,7 +95,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -105,7 +104,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -20031,75 +20029,6 @@ namespace A031962
 /-- `lt[A332567(A332550(n)), A332558(n+1)]` -/
 def P771380510388196407.Spec : Prop :=
   ∀ n, (P771380510388196407.a n : ℤ) = A031962 (n + 1)
-
-end A031962
-
-/-! ## A031962.P3686900825617928266
-
-`A303504(n+1)%A077408(n)`
--/
-
-namespace A031962.P3686900825617928266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303504 (n + 1)) (A077408 n)
-
-end
-
-end A031962.P3686900825617928266
-
-namespace A031962
-
-/-- `A303504(n+1)%A077408(n)` -/
-def P3686900825617928266.Spec : Prop :=
-  ∀ n, P3686900825617928266.a n = A031962 (n + 1)
-
-end A031962
-
-/-! ## A031962.P8027394338140700726
-
-`A303504(n+1)%A006960(n)`
--/
-
-namespace A031962.P8027394338140700726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303504 (n + 1)) (A006960 n)
-
-end
-
-end A031962.P8027394338140700726
-
-namespace A031962
-
-/-- `A303504(n+1)%A006960(n)` -/
-def P8027394338140700726.Spec : Prop :=
-  ∀ n, P8027394338140700726.a n = A031962 (n + 1)
-
-end A031962
-
-/-! ## A031962.P3242327326758210596
-
-`A303504(n+1)%A003539(n)`
--/
-
-namespace A031962.P3242327326758210596
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303504 (n + 1)) (A003539 n)
-
-end
-
-end A031962.P3242327326758210596
-
-namespace A031962
-
-/-- `A303504(n+1)%A003539(n)` -/
-def P3242327326758210596.Spec : Prop :=
-  ∀ n, P3242327326758210596.a n = A031962 (n + 1)
 
 end A031962
 

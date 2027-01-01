@@ -96,7 +96,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_window
@@ -367,29 +367,6 @@ namespace A133008
 /-- `A001222(A001222(A261045(A000005(n+1)+1)+2))` -/
 def P212965044586068071.Spec : Prop :=
   ∀ n, P212965044586068071.a n = A133008 (n + 1)
-
-end A133008
-
-/-! ## A133008.P2267621439205014392
-
-`A296239(A000005(n+1)%A337230(n+1))`
--/
-
-namespace A133008.P2267621439205014392
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A296239 (Int.tmod (A000005 (n + 1)) (A337230 (n + 1))).toNat
-
-end
-
-end A133008.P2267621439205014392
-
-namespace A133008
-
-/-- `A296239(A000005(n+1)%A337230(n+1))` -/
-def P2267621439205014392.Spec : Prop :=
-  ∀ n, P2267621439205014392.a n = A133008 (n + 1)
 
 end A133008
 
@@ -2442,27 +2419,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A133030.P17295973962918266894
-
-/-!
-# A133031: Triangle read by rows: row n lists divisors of n-th perfect number A000396(n).
-
-The programs for A133031, there is no canonical definition to state claims against.
--/
-
-/-! ## A133031.P14031996155314924145
-
-`A226871((n+5)%A226853(3*n+4)+1)`
--/
-
-namespace A133031.P14031996155314924145
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226871 (Int.tmod (n + 5 : ℤ) (A226853 (3 * n + 4)) + 1).toNat
-
-end
-
-end A133031.P14031996155314924145
 
 /-!
 # A133032: a(n) = n^p(n), where p(n) is the partition number of n.

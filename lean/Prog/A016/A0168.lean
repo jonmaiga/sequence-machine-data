@@ -18935,32 +18935,6 @@ def P690204167407682708.Spec : Prop :=
 
 end A016862
 
-/-! ## A016862.P18139082378837641636
-
-`(4*n+n+1)^(2%∑[n+1])`
--/
-
-namespace A016862.P18139082378837641636
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (4 * n + (n + 1)) ^ (2 % (∑ j ∈ Finset.range (n + 1), f1 j))
-
-end
-
-end A016862.P18139082378837641636
-
-namespace A016862
-
-/-- `(4*n+n+1)^(2%∑[n+1])` -/
-def P18139082378837641636.Spec : Prop :=
-  ∀ n, (P18139082378837641636.a n : ℤ) = A016862 n
-
-end A016862
-
 /-! ## A016862.P343927732146564404
 
 `sqrt(A016864(n))`

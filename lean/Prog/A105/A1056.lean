@@ -4033,29 +4033,6 @@ theorem P8837349445934887396.correct : P8837349445934887396.Spec := by
 
 end A105636
 
-/-! ## A105636.P2893971260255055860
-
-`a(n-2)%a(n-1)+n*n²` with `a(0)=0, a(1)=1`
--/
-
-namespace A105636.P2893971260255055860
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 2) % a (n - 1) + n * n ^ 2
-
-end
-
-end A105636.P2893971260255055860
-
-namespace A105636
-
-/-- `a(n-2)%a(n-1)+n*n²` -/
-def P2893971260255055860.Spec : Prop :=
-  ∀ n, (P2893971260255055860.a n : ℤ) = A105636 n
-
-end A105636
-
 /-! ## A105636.P2594738739251403526
 
 `∑[A011934(n)]`
@@ -5053,32 +5030,6 @@ namespace A105638
 /-- `∑[∑[∑[3-a(n-1)]]/a(n-1)]` -/
 def P17581819166753674183.Spec : Prop :=
   ∀ n, P17581819166753674183.a n = (A105638 (n + 3) : ℚ)
-
-end A105638
-
-/-! ## A105638.P11189684927917609630
-
-`∑[(n+1)²%(2*n+1)]%(n+1)²`
--/
-
-namespace A105638.P11189684927917609630
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2 % (2 * n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1) ^ 2
-
-end
-
-end A105638.P11189684927917609630
-
-namespace A105638
-
-/-- `∑[(n+1)²%(2*n+1)]%(n+1)²` -/
-def P11189684927917609630.Spec : Prop :=
-  ∀ n, (P11189684927917609630.a n : ℤ) = A105638 (n + 3)
 
 end A105638
 
@@ -7087,6 +7038,29 @@ def P15785661798282225228.Spec : Prop :=
 
 end A105662
 
+/-! ## A105662.P8685133276178889141
+
+`sqrt(floor(n*sin(n))²)`
+-/
+
+namespace A105662.P8685133276178889141
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (⌊(n : ℝ) * Real.sin (n : ℝ)⌋ ^ 2 : ℝ)
+
+end
+
+end A105662.P8685133276178889141
+
+namespace A105662
+
+/-- `sqrt(floor(n*sin(n))²)` -/
+def P8685133276178889141.Spec : Prop :=
+  ∀ n, P8685133276178889141.a n = (A105662 n : ℝ)
+
+end A105662
+
 /-! ## A105662.P8065998361099255195
 
 `∑{d}[floor(n*sin(n)), A000010(#)]`
@@ -7110,52 +7084,6 @@ namespace A105662
 /-- `∑{d}[floor(n*sin(n)), A000010(#)]` -/
 def P8065998361099255195.Spec : Prop :=
   ∀ n, P8065998361099255195.a n = A105662 n
-
-end A105662
-
-/-! ## A105662.P12525252576157152947
-
-`sqrt(floor(n*sin(n))²*A057427(n))`
--/
-
-namespace A105662.P12525252576157152947
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (⌊(n : ℝ) * Real.sin (n : ℝ)⌋ ^ 2 * A057427 n : ℝ)
-
-end
-
-end A105662.P12525252576157152947
-
-namespace A105662
-
-/-- `sqrt(floor(n*sin(n))²*A057427(n))` -/
-def P12525252576157152947.Spec : Prop :=
-  ∀ n, P12525252576157152947.a n = (A105662 n : ℝ)
-
-end A105662
-
-/-! ## A105662.P4461006411967770812
-
-`sqrt(floor(n*sin(n))²%A017439(n))`
--/
-
-namespace A105662.P4461006411967770812
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (⌊(n : ℝ) * Real.sin (n : ℝ)⌋ ^ 2) (A017439 n) : ℝ)
-
-end
-
-end A105662.P4461006411967770812
-
-namespace A105662
-
-/-- `sqrt(floor(n*sin(n))²%A017439(n))` -/
-def P4461006411967770812.Spec : Prop :=
-  ∀ n, P4461006411967770812.a n = (A105662 n : ℝ)
 
 end A105662
 

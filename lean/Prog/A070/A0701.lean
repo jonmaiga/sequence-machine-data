@@ -23,7 +23,6 @@ import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -1609,6 +1608,25 @@ end A070111.P10466950923118091048
 The programs for A070112, there is no canonical definition to state claims against.
 -/
 
+/-! ## A070112.P15642251426000324894
+
+`comp[A070115(a(2)+n)]` with `a(0)=1, a(1)=2, a(2)=0`
+-/
+
+namespace A070112.P15642251426000324894
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 0] fun n f1 =>
+  A070115 (f1 2 + (n : ℤ)).toNat
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
+
+end
+
+end A070112.P15642251426000324894
+
 /-! ## A070112.P4593071261139285088
 
 `comp[A070115(1+n)-1]+1`
@@ -1646,25 +1664,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070112.P15602593401228090396
-
-/-! ## A070112.P793059370998186332
-
-`comp[A070115(a(2%n)+n)]` with `a(0)=1, a(1)=2, a(2)=0`
--/
-
-namespace A070112.P793059370998186332
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 0] fun n f1 =>
-  A070115 (f1 (2 % n) + (n : ℤ)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A070112.P793059370998186332
 
 /-! ## A070112.P4600028789261778452
 
@@ -1787,21 +1786,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070113.P14071267807555104920
-
-/-! ## A070113.P4997019636101132944
-
-`A070112(A160543(n+1)%A168466(n+1))`
--/
-
-namespace A070113.P4997019636101132944
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070112 (Int.tmod (A160543 (n + 1)) (A168466 (n + 1))).toNat
-
-end
-
-end A070113.P4997019636101132944
 
 /-!
 # A070114: Numbers n such that [A070080(n), A070081(n), A070082(n)] is a scalene integer triangle with prime side lengths.
@@ -3246,21 +3230,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A070128.P11911320734882693951
-
-/-! ## A070128.P3044916665708980192
-
-`A070127(A188437(n+1)%A006620(n+2))`
--/
-
-namespace A070128.P3044916665708980192
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070127 (Int.tmod (A188437 (n + 1)) (A006620 (n + 2))).toNat
-
-end
-
-end A070128.P3044916665708980192
 
 /-! ## A070128.P10846381591924834519
 
@@ -4770,21 +4739,6 @@ end
 
 end A070144.P10993524218423030060
 
-/-! ## A070144.P7297115102892129472
-
-`A070142(A061578(n+1)%A122539(2*n+3))`
--/
-
-namespace A070144.P7297115102892129472
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070142 (Int.tmod (A061578 (n + 1)) (A122539 (2 * n + 3))).toNat
-
-end
-
-end A070144.P7297115102892129472
-
 /-!
 # A070149: Areas of integer Heronian triangles [A070080(A070142(n)), A070081(A070142(n)), A070082(A070142(n))].
 
@@ -4982,21 +4936,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070151.P10792276423515504963
-
-/-! ## A070151.P5683232814161078931
-
-`lcm(A002972(n+1)%A002144(n+1), A002973(n+1))`
--/
-
-namespace A070151.P5683232814161078931
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A002972 (n + 1)) (A002144 (n + 1))) (A002973 (n + 1))
-
-end
-
-end A070151.P5683232814161078931
 
 /-! ## A070151.P16201707248948038187
 
@@ -6958,21 +6897,6 @@ end
 
 end A070165.P974745035907669834
 
-/-! ## A070165.P349866147420937168
-
-`A289207(A245943(n+4)%A331087(n+1))`
--/
-
-namespace A070165.P349866147420937168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289207 (Int.tmod (A245943 (n + 4)) (A331087 (n + 1))).toNat
-
-end
-
-end A070165.P349866147420937168
-
 /-!
 # A070166: Irregular triangle read by rows giving T(n,k) = number of rooted graphs on n + 1 nodes with k edges (n >= 0, 0 <= k <= n(n+1)/2).
 
@@ -7041,21 +6965,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070166.P373207763198758659
-
-/-! ## A070166.P17511493218543643191
-
-`A152968(A008302(n+1)%A189686(n+1))`
--/
-
-namespace A070166.P17511493218543643191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152968 (Int.tmod (A008302 (n + 1)) (A189686 (n + 1))).toNat
-
-end
-
-end A070166.P17511493218543643191
 
 /-!
 # A070167: a(n) is the smallest starting value that produces a Collatz sequence in which n occurs.

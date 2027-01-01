@@ -1473,21 +1473,6 @@ end
 
 end A320230.P17547506577122954400
 
-/-! ## A320230.P6744614773688941794
-
-`A324109(n+1)%A002762(n)`
--/
-
-namespace A320230.P6744614773688941794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A324109 (n + 1)) (A002762 n)
-
-end
-
-end A320230.P6744614773688941794
-
 /-! ## A320230.P17284524473043135293
 
 `record[gcd(A116512(n+1), A151933(n))]`
@@ -2549,21 +2534,6 @@ end A320252.P3728440951100244307
 
 The programs for A320253, there is no canonical definition to state claims against.
 -/
-
-/-! ## A320253.P17631675383980550431
-
-`A282720(A306024(n)%A073521(n+1))`
--/
-
-namespace A320253.P17631675383980550431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282720 (Int.tmod (A306024 n) (A073521 (n + 1))).toNat
-
-end
-
-end A320253.P17631675383980550431
 
 /-! ## A320253.P5310074638962599076
 
@@ -3871,21 +3841,6 @@ end
 
 end A320266.P9010439114209414168
 
-/-! ## A320266.P4293115867909473783
-
-`A196390(A050336(n+1)%A345689(n+3))`
--/
-
-namespace A320266.P4293115867909473783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196390 (Int.tmod (A050336 (n + 1)) (A345689 (n + 3))).toNat
-
-end
-
-end A320266.P4293115867909473783
-
 /-! ## A320266.P16293913846985631712
 
 `A244220(A165829(n+1))+A001055(n+1)`
@@ -4187,21 +4142,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A320269.P17590321782839269942
-
-/-! ## A320269.P4375692653178440497
-
-`A331871(n+1)%A002762(n)`
--/
-
-namespace A320269.P4375692653178440497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331871 (n + 1)) (A002762 n)
-
-end
-
-end A320269.P4375692653178440497
 
 /-! ## A320269.P12284310072033925816
 
@@ -5090,21 +5030,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320279.P2979418572153562521
-
-/-! ## A320279.P10233162126127927899
-
-`A277050(A029152(n)%A236250(n+10))`
--/
-
-namespace A320279.P10233162126127927899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277050 (Int.tmod (A029152 n) (A236250 (n + 10))).toNat
-
-end
-
-end A320279.P10233162126127927899
 
 /-!
 # A320280: Triangle T(n, k) = Sum_{i=1..n} Stirling2(n,i) * abs(Stirling1(i-1,k-1)), n >= 1, 1 <= k <= n.

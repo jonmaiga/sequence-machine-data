@@ -25,6 +25,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
@@ -100,7 +101,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -3662,27 +3662,6 @@ end
 end A280858.P10398783400365037080
 
 /-!
-# A280860: Expansion of Product_{k>=1} ((1-x^(3*k)) * (1-x^(12*k)) / ((1-x^(6*k-5)) * (1-x^(6*k-1)) * (1-x^(4*k)))).
-
-The programs for A280860, there is no canonical definition to state claims against.
--/
-
-/-! ## A280860.P16019529514932888470
-
-`A137900(A018252(n+1)%A242128(n+1))`
--/
-
-namespace A280860.P16019529514932888470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137900 (Int.tmod (A018252 (n + 1)) (A242128 (n + 1))).toNat
-
-end
-
-end A280860.P16019529514932888470
-
-/-!
 # A280861: Numbers k such that (4*10^k + 83)/3 is prime.
 
 The programs for A280861, there is no canonical definition to state claims against.
@@ -3816,24 +3795,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280863.P4929979434014455955
-
-/-! ## A280863.P16687778297661469788
-
-`∑[A017903(n)%A163863(n+1)]`
--/
-
-namespace A280863.P16687778297661469788
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A017903 n) (A163863 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A280863.P16687778297661469788
 
 /-!
 # A280864: Lexicographically earliest infinite sequence of distinct positive terms such that, for any prime p, any run of consecutive multiples of p has length exactly 2.
@@ -4095,24 +4056,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280865.P4646275048866555549
-
-/-! ## A280865.P732307528953785222
-
-`∑[A009227(A048766(n)%A177763(n+2))]`
--/
-
-namespace A280865.P732307528953785222
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009227 (Int.tmod (A048766 n) (A177763 (n + 2))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A280865.P732307528953785222
 
 /-! ## A280865.P10740904948459847870
 

@@ -90,7 +90,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -322,39 +321,6 @@ def P13447761870081135059.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P13447761870081135059.correct : P13447761870081135059.Spec := by
   sequence_tactic Tactics.keepers_merged [A024103] [A024103.P13447761870081135059.f1, A024103.P13447761870081135059.a, A024103.P6455062112864184122.a] []
-
-end A024103
-
-/-! ## A024103.P1949604091386446810
-
-`∑[ceil(Δ[9^((n-1)%(n+2))])-comp[2*(n+1)]]`
--/
-
-namespace A024103.P1949604091386446810
-noncomputable section
-
-def f2 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (9 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 1)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈f2 (n + 1) - f2 n⌉ - (SequenceMachineLib.nth (fun x => ∀ j, f3 j ≠ x) n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A024103.P1949604091386446810
-
-namespace A024103
-
-/-- `∑[ceil(Δ[9^((n-1)%(n+2))])-comp[2*(n+1)]]` -/
-def P1949604091386446810.Spec : Prop :=
-  ∀ n, P1949604091386446810.a n = A024103 n
 
 end A024103
 
@@ -9136,21 +9102,6 @@ end
 
 end A024176.P17360810379337438210
 
-/-! ## A024176.P16748785105644978078
-
-`A024188(n+1)+A024188(n+1)%A024189(n+1)`
--/
-
-namespace A024176.P16748785105644978078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024188 (n + 1) + Int.tmod (A024188 (n + 1)) (A024189 (n + 1))
-
-end
-
-end A024176.P16748785105644978078
-
 /-!
 # A024177: a(n) = floor ( (2nd elementary symmetric function of 2,3,...,n+2)/(2+3+...+n+2) ).
 
@@ -12422,29 +12373,6 @@ def P17264618769303576686.Spec : Prop :=
 theorem P17264618769303576686.correct : P17264618769303576686.Spec := by
   intro n
   simp only [A024193, Nat.add_sub_cancel]
-
-end A024193
-
-/-! ## A024193.P9063815291825126485
-
-`A034856(n+1)-A024204(n+1)%A347506(n)`
--/
-
-namespace A024193.P9063815291825126485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034856 (n + 1) - Int.tmod (A024204 (n + 1)) (A347506 n)
-
-end
-
-end A024193.P9063815291825126485
-
-namespace A024193
-
-/-- `A034856(n+1)-A024204(n+1)%A347506(n)` -/
-def P9063815291825126485.Spec : Prop :=
-  ∀ n, P9063815291825126485.a n = A024193 (n + 1)
 
 end A024193
 

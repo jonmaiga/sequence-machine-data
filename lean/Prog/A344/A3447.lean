@@ -95,7 +95,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -2727,57 +2726,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344737.P14954696317584114474
-
-/-!
-# A344738: Numbers that are the sum of three fourth powers in exactly eight ways.
-
-The programs for A344738, there is no canonical definition to state claims against.
--/
-
-/-! ## A344738.P17708539781197110156
-
-`A344737(A122526(n+1)%A008716(n))`
--/
-
-namespace A344738.P17708539781197110156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344737 (Int.tmod (A122526 (n + 1)) (A008716 n)).toNat
-
-end
-
-end A344738.P17708539781197110156
-
-/-! ## A344738.P6681824505482121565
-
-`A344737(A122526(n+1))%A344750(2*n+5)`
--/
-
-namespace A344738.P6681824505482121565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344737 (A122526 (n + 1)).toNat) (A344750 (2 * n + 5))
-
-end
-
-end A344738.P6681824505482121565
-
-/-! ## A344738.P4272246213241925459
-
-`A344737(A298534(n+1))%A344750(2*n+5)`
--/
-
-namespace A344738.P4272246213241925459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344737 (A298534 (n + 1)).toNat) (A344750 (2 * n + 5))
-
-end
-
-end A344738.P4272246213241925459
 
 /-!
 # A344739: Triangle read by rows where T(n,k) is the number of strict integer partitions of n with reverse-alternating sum k, with k ranging from -n to n in steps of 2.

@@ -6321,21 +6321,6 @@ end
 
 end A194398.P17646599770682816314
 
-/-! ## A194398.P10667635637392946660
-
-`A047603(n+1)%A002762(n)`
--/
-
-namespace A194398.P10667635637392946660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047603 (n + 1)) (A002762 n)
-
-end
-
-end A194398.P10667635637392946660
-
 /-!
 # A194399: Numbers m such that Sum_{k=1..m} (<1/2 + k*r> - <k*r>) = 0, where r=sqrt(15) and < > denotes fractional part.
 

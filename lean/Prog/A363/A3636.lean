@@ -3866,27 +3866,6 @@ def P3015536289371323866.Spec : Prop :=
 end A363631
 
 /-!
-# A363635: Ludic numbers that are products of smaller ludic numbers.
-
-The programs for A363635, there is no canonical definition to state claims against.
--/
-
-/-! ## A363635.P616185890390888419
-
-`A192504(A180648(n+1)%A048055(3*n+4))`
--/
-
-namespace A363635.P616185890390888419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192504 (Int.tmod (A180648 (n + 1)) (A048055 (3 * n + 4))).toNat
-
-end
-
-end A363635.P616185890390888419
-
-/-!
 # A363639: Expansion of Sum_{k>0} (1/(1 - k*x^k)^3 - 1).
 
 The programs for A363639, the canonical program `A363639.P12530882916842590392` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363639 has offset 1).
@@ -4347,16 +4326,16 @@ end A363652
 The programs for A363654, there is no canonical definition to state claims against.
 -/
 
-/-! ## A363654.P354666953490122433
+/-! ## A363654.P15130755128849477117
 
-`A246359(A225490(2*n+1)+comp[n*n%2+3])`
+`A246359(A225490(2*n+1)+comp[n²+3])`
 -/
 
-namespace A363654.P354666953490122433
+namespace A363654.P15130755128849477117
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n % 2) + 3
+  n ^ 2 + 3
 
 open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -4364,7 +4343,7 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A363654.P354666953490122433
+end A363654.P15130755128849477117
 
 /-! ## A363654.P8290486810524173159
 

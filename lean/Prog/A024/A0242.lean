@@ -55,6 +55,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
@@ -5404,21 +5405,6 @@ end
 
 end A024246.P15409799966423386269
 
-/-! ## A024246.P13422324794431046203
-
-`A009664(A005843(n))%A009668(n)/2`
--/
-
-namespace A024246.P13422324794431046203
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A009664 (A005843 n).toNat) (A009668 n) : ℚ) / 2
-
-end
-
-end A024246.P13422324794431046203
-
 /-! ## A024246.P16872481838445981035
 
 `(A009664(A005843(n))+A000038(A000230(n)))/2`
@@ -5469,21 +5455,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A024247.P15903986478824266807
-
-/-! ## A024247.P9741955324057874593
-
-`A009507(A005843(n))%A009506(n)/2`
--/
-
-namespace A024247.P9741955324057874593
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A009507 (A005843 n).toNat) (A009506 n) : ℚ) / 2
-
-end
-
-end A024247.P9741955324057874593
 
 /-!
 # A024248: Expansion of sin(tan(x)*x)/2.

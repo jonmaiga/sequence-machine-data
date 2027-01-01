@@ -2482,21 +2482,6 @@ end A283733
 The programs for A283734, there is no canonical definition to state claims against.
 -/
 
-/-! ## A283734.P16896651900396370408
-
-`A167267(A038722(n+1)%A005502(n))`
--/
-
-namespace A283734.P16896651900396370408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167267 (Int.tmod (A038722 (n + 1)) (A005502 n)).toNat
-
-end
-
-end A283734.P16896651900396370408
-
 /-! ## A283734.P15578048389247466394
 
 `A185284(A059268(n))+A087465(n)`

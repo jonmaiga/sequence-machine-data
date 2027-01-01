@@ -3286,21 +3286,6 @@ end
 
 end A077751.P8684429757742719766
 
-/-! ## A077751.P12352447019093258401
-
-`A077752(n)²*A077752(n%(n+1))`
--/
-
-namespace A077751.P12352447019093258401
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077752 n ^ 2 * A077752 (n % (n + 1))
-
-end
-
-end A077751.P12352447019093258401
-
 /-! ## A077751.P5754858930877576743
 
 `A057427(n)*A077752(n)*A077752(n)*A077752(n)`
@@ -5377,21 +5362,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077777.P11904878537899213506
-
-/-! ## A077777.P1681577879293927829
-
-`A144396(A183178(n+2)%A325886(n+1))`
--/
-
-namespace A077777.P1681577879293927829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144396 (Int.tmod (A183178 (n + 2)) (A325886 (n + 1))).toNat
-
-end
-
-end A077777.P1681577879293927829
 
 /-!
 # A077778: Numbers k such that (10^k - 1) - 7*10^floor(k/2) is a palindromic wing prime (a.k.a. near-repdigit palindromic prime).

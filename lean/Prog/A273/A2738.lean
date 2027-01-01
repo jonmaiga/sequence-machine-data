@@ -30,7 +30,6 @@ import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -1181,36 +1180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273829.P8020768553844935837
-
-/-! ## A273829.P12566184053751316979
-
-`a(n-1)+A273827(n)%A195025(n)` with `a(0)=1`
--/
-
-namespace A273829.P12566184053751316979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273827 n) (A195025 n)
-
-end
-
-end A273829.P12566184053751316979
-
-/-! ## A273829.P12207092557692917168
-
-`A273827(n%A273827(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273829.P12207092557692917168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273827 (Int.tmod (n : ℤ) (A273827 n)).toNat + a (n - 1)
-
-end
-
-end A273829.P12207092557692917168
 
 /-! ## A273829.P9090837082664542755
 
@@ -3164,21 +3133,6 @@ end
 
 end A273837.P17542587598093942161
 
-/-! ## A273837.P17415148638528448848
-
-`A273835(n%A273835(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273837.P17415148638528448848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273835 (Int.tmod (n : ℤ) (A273835 n)).toNat + a (n - 1)
-
-end
-
-end A273837.P17415148638528448848
-
 /-! ## A273837.P17805358944053038126
 
 `∑[A273838(n-1)+a(n-1)]` with `a(0)=1`
@@ -4199,24 +4153,6 @@ end
 
 end A273851.P17993189815607559293
 
-/-! ## A273851.P17042849231357600493
-
-`(∑[A273854(n)]-A273854(n))%A072025(n)+1`
--/
-
-namespace A273851.P17042849231357600493
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273854 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j - A273854 n) (A072025 n) + 1
-
-end
-
-end A273851.P17042849231357600493
-
 /-!
 # A273852: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 974", based on the 5-celled von Neumann neighborhood.
 
@@ -4372,21 +4308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273853.P2785675025102316979
-
-/-! ## A273853.P7025141156422213825
-
-`A273851(n%A025725(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273853.P7025141156422213825
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273851 (Int.tmod (n : ℤ) (A025725 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A273853.P7025141156422213825
 
 /-! ## A273853.P16398432404040232901
 
@@ -4705,21 +4626,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273857.P10838658202827176089
-
-/-! ## A273857.P588723213881028869
-
-`a(n-1)+A273855(n)%A160831(n)` with `a(0)=1`
--/
-
-namespace A273857.P588723213881028869
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273855 n) (A160831 n)
-
-end
-
-end A273857.P588723213881028869
 
 /-! ## A273857.P15452244049796278818
 
@@ -5189,6 +5095,21 @@ end
 
 end A273865.P13528991568777705042
 
+/-! ## A273865.P6223840337587610445
+
+`A258070(A332072(n+1))`
+-/
+
+namespace A273865.P6223840337587610445
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258070 (A332072 (n + 1)).toNat
+
+end
+
+end A273865.P6223840337587610445
+
 /-! ## A273865.P11855224800844337035
 
 `A023444(A332072(1+n)+1)`
@@ -5248,42 +5169,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273865.P16947903132370359676
-
-/-! ## A273865.P10268186948116180908
-
-`A258070(A332072(n+1)%A044068(n+1))`
--/
-
-namespace A273865.P10268186948116180908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258070 (Int.tmod (A332072 (n + 1)) (A044068 (n + 1))).toNat
-
-end
-
-end A273865.P10268186948116180908
-
-/-!
-# A273866: Coefficients a(k,m) of polynomials a{k}(h) appearing in the product Product_{k >= 1} (1 - a{k}(h)*x^k) = 1 - h*x/(1-x).
-
-The programs for A273866, there is no canonical definition to state claims against.
--/
-
-/-! ## A273866.P17787191190397238585
-
-`A071202(A028310(n))%A385739(n+1)`
--/
-
-namespace A273866.P17787191190397238585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A071202 (A028310 n).toNat) (A385739 (n + 1))
-
-end
-
-end A273866.P17787191190397238585
 
 /-!
 # A273869: Integers n such that floor(sqrt(n!)) (A055226(n)) is a prime number.

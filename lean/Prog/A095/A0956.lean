@@ -38,7 +38,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C049
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -84,13 +84,11 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -9730,29 +9728,6 @@ namespace A095691
 /-- `and(A365552(n+1), A375155(n+1))` -/
 def P5514956672381638458.Spec : Prop :=
   ∀ n, P5514956672381638458.a n = A095691 (n + 1)
-
-end A095691
-
-/-! ## A095691.P1610321891611737930
-
-`A365552(n+1)%A004733(n)`
--/
-
-namespace A095691.P1610321891611737930
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A365552 (n + 1)) (A004733 n)
-
-end
-
-end A095691.P1610321891611737930
-
-namespace A095691
-
-/-- `A365552(n+1)%A004733(n)` -/
-def P1610321891611737930.Spec : Prop :=
-  ∀ n, P1610321891611737930.a n = A095691 (n + 1)
 
 end A095691
 

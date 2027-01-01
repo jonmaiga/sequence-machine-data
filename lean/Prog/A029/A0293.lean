@@ -1433,29 +1433,6 @@ def P7236000372023336723.Spec : Prop :=
 
 end A029310
 
-/-! ## A029310.P11419845252788753989
-
-`A025880(round(n*sqrt(3))%A270613(2*n+5))`
--/
-
-namespace A029310.P11419845252788753989
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025880 (Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) * Real.sqrt (3 : ℝ))) (A270613 (2 * n + 5))).toNat
-
-end
-
-end A029310.P11419845252788753989
-
-namespace A029310
-
-/-- `A025880(round(n*sqrt(3))%A270613(2*n+5))` -/
-def P11419845252788753989.Spec : Prop :=
-  ∀ n, P11419845252788753989.a n = A029310 n
-
-end A029310
-
 /-! ## A029310.P4440255965714991265
 
 `A196563(A095356(n+5)-A179051(n))`

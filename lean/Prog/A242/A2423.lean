@@ -2446,27 +2446,6 @@ end
 
 end A242332.P8277435037306250794
 
-/-! ## A242332.P3591825135499776
-
-`eq[2, A001222(n*n+4)%24]`
--/
-
-namespace A242332.P3591825135499776
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001222 (n * n + 4)) 24
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A242332.P3591825135499776
-
 /-! ## A242332.P5378116626532482244
 
 `eq[2, A001222((n-2)*n+5)]-1`
@@ -3727,21 +3706,6 @@ end
 
 end A242351.P19980393880799025
 
-/-! ## A242351.P1228869205878032954
-
-`A380817(A124324(n)%A093047(n+1))`
--/
-
-namespace A242351.P1228869205878032954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A380817 (Int.tmod (A124324 n) (A093047 (n + 1))).toNat
-
-end
-
-end A242351.P1228869205878032954
-
 /-! ## A242351.P10038463835641422386
 
 `A112493(A091018(n))-A025888(A236628(n+1))`
@@ -3828,21 +3792,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242354.P13632769720203946324
-
-/-! ## A242354.P7295223045743945888
-
-`A076577(A242353(n+1)%A223905(n+4))`
--/
-
-namespace A242354.P7295223045743945888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076577 (Int.tmod (A242353 (n + 1)) (A223905 (n + 4))).toNat
-
-end
-
-end A242354.P7295223045743945888
 
 /-!
 # A242355: Sum of squared end-to-end distances of all n-step self-avoiding walks on the 4-d cubic lattice.

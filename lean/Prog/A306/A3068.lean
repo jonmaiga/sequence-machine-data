@@ -97,9 +97,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
@@ -112,21 +110,6 @@ set_option linter.unreachableTactic false
 
 The programs for A306800, there is no canonical definition to state claims against.
 -/
-
-/-! ## A306800.P323787739962279788
-
-`A073138(A247504(n)%A109888(2*n+3))`
--/
-
-namespace A306800.P323787739962279788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073138 (Int.tmod (A247504 n) (A109888 (2 * n + 3))).toNat
-
-end
-
-end A306800.P323787739962279788
 
 /-! ## A306800.P3467404090929988470
 
@@ -1050,21 +1033,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306824.P4390681633943601413
-
-/-! ## A306824.P8174775855006592532
-
-`A008486(A259727(n+1))%A096508(n+5)`
--/
-
-namespace A306824.P8174775855006592532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008486 (A259727 (n + 1)).toNat) (A096508 (n + 5))
-
-end
-
-end A306824.P8174775855006592532
 
 /-!
 # A306825: Primitive part of A001353(n).
@@ -3988,45 +3956,6 @@ def P16526157574968256406.Spec : Prop :=
   ∀ n, P16526157574968256406.a n = A306863 (n + 1)
 
 end A306863
-
-/-!
-# A306869: Lexicographically earliest sequence of distinct positive terms such that the binary representation of the bitwise-OR of two consecutive terms has exactly one run of consecutive ones.
-
-The programs for A306869, there is no canonical definition to state claims against.
--/
-
-/-! ## A306869.P17647781828513582723
-
-`A175948(A139706(n+1)%p?[A176892(n)])`
--/
-
-namespace A306869.P17647781828513582723
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A176892 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175948 (Int.tmod (A139706 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A306869.P17647781828513582723
-
-/-! ## A306869.P380828339419548678
-
-`A267105(A052382(n+1)%A253386(n+1))`
--/
-
-namespace A306869.P380828339419548678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267105 (Int.tmod (A052382 (n + 1)) (A253386 (n + 1))).toNat
-
-end
-
-end A306869.P380828339419548678
 
 /-!
 # A306878: Number of 0 < k < n such that n-k and n+k are both nonprimes.

@@ -49,7 +49,6 @@ import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C004
@@ -3620,21 +3619,6 @@ end
 
 end A039551.P14475630644462779581
 
-/-! ## A039551.P12738388691640701733
-
-`A039546(n+1)+13%A112394(2*(n+2))`
--/
-
-namespace A039551.P12738388691640701733
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039546 (n + 1) + Int.tmod 13 (A112394 (2 * (n + 2)))
-
-end
-
-end A039551.P12738388691640701733
-
 /-! ## A039551.P12571271907064659470
 
 `A039546(A032559(n+1))+13`
@@ -3715,21 +3699,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A039552.P16582248882369090173
-
-/-! ## A039552.P1274740685815764162
-
-`A039547(n+1)+13%A112394(2*(n+2))`
--/
-
-namespace A039552.P1274740685815764162
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039547 (n + 1) + Int.tmod 13 (A112394 (2 * (n + 2)))
-
-end
-
-end A039552.P1274740685815764162
 
 /-! ## A039552.P17076135900166321765
 
@@ -6116,21 +6085,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A039579.P66771040533064303
-
-/-! ## A039579.P4919284709524786084
-
-`A174659(A007093(n+1)%A171315(n+1))`
--/
-
-namespace A039579.P4919284709524786084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174659 (Int.tmod (A007093 (n + 1)) (A171315 (n + 1))).toNat
-
-end
-
-end A039579.P4919284709524786084
 
 /-!
 # A039580: Numbers whose base-6 representation has the same number of 0's, 3's and 4's.

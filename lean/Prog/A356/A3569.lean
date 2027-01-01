@@ -2210,27 +2210,6 @@ end
 end A356942.P7929522234759931990
 
 /-!
-# A356943: Number of multiset partitions into gapless blocks of a size-n multiset covering an initial interval with weakly decreasing multiplicities.
-
-The programs for A356943, there is no canonical definition to state claims against.
--/
-
-/-! ## A356943.P920759547521458875
-
-`A361395(A007716(n)%A107952(2*(n+2)))`
--/
-
-namespace A356943.P920759547521458875
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361395 (Int.tmod (A007716 n) (A107952 (2 * (n + 2)))).toNat
-
-end
-
-end A356943.P920759547521458875
-
-/-!
 # A356944: MM-numbers of multisets of gapless multisets of positive integers. Products of primes indexed by elements of A073491.
 
 The programs for A356944, there is no canonical definition to state claims against.
@@ -2580,21 +2559,6 @@ end
 
 end A356951.P10222651084842807107
 
-/-! ## A356951.P13685561710038449932
-
-`A375715(n)%A128344(2*n+1)`
--/
-
-namespace A356951.P13685561710038449932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A375715 n) (A128344 (2 * n + 1))
-
-end
-
-end A356951.P13685561710038449932
-
 /-! ## A356951.P11978609181718418735
 
 `A364449(A211422(n))*A375715(n)`
@@ -2672,21 +2636,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A356955.P5169435126016313177
-
-/-! ## A356955.P8187143238611352538
-
-`A004526(A316470(n+2))%A352434(3*n+5)`
--/
-
-namespace A356955.P8187143238611352538
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004526 (A316470 (n + 2)).toNat) (A352434 (3 * n + 5))
-
-end
-
-end A356955.P8187143238611352538
 
 /-! ## A356955.P1561647086537771694
 
@@ -2926,26 +2875,26 @@ end A356958.P15426520557492604475
 The programs for A356959, there is no canonical definition to state claims against.
 -/
 
-/-! ## A356959.P1674810974575893883
+/-! ## A356959.P14167148719116395886
 
-`∑[∑{p}[A128066(n+1)+A006666(n+4), 2%#²]]`
+`∑[∑{p}[A128066(n+1)+A006666(n+4), 2]]`
 -/
 
-namespace A356959.P1674810974575893883
+namespace A356959.P14167148719116395886
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A128066 (n + 1) + A006666 (n + 4)
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n).natAbs, 2 % p ^ 2
+  ∑ p ∈ Nat.primeFactors (f2 n).natAbs, 2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A356959.P1674810974575893883
+end A356959.P14167148719116395886
 
 /-! ## A356959.P8150157492211161870
 

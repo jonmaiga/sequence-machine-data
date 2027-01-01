@@ -714,24 +714,6 @@ end A151115.P4903392542104866017
 The programs for A151116, there is no canonical definition to state claims against.
 -/
 
-/-! ## A151116.P1122519330512723512
-
-`A151117(n)%∑[2*(n+2)]!`
--/
-
-namespace A151116.P1122519330512723512
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A151117 n) (Nat.factorial (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ)
-
-end
-
-end A151116.P1122519330512723512
-
 /-! ## A151116.P1344236139927880564
 
 `A151117(A001096(n))`

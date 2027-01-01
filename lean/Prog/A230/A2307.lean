@@ -16,7 +16,6 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -1208,20 +1207,20 @@ end
 
 end A230710.P16907288182023671179
 
-/-! ## A230710.P13924227414498560914
+/-! ## A230710.P15515591429207696050
 
-`sqrt(A094423(2*(n+1)))%A094384(2*(n+2))/A230711(n+1)`
+`sqrt(A094423(2*(n+1)))/A230711(n+1)`
 -/
 
-namespace A230710.P13924227414498560914
+namespace A230710.P15515591429207696050
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A094423 (2 * (n + 1)) : ℝ))) (A094384 (2 * (n + 2))) : ℚ) / (A230711 (n + 1) : ℚ)
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A094423 (2 * (n + 1)) : ℝ) / (A230711 (n + 1) : ℝ)
 
 end
 
-end A230710.P13924227414498560914
+end A230710.P15515591429207696050
 
 /-! ## A230710.P366749414818245108
 
@@ -1277,20 +1276,20 @@ end
 
 end A230711.P13648904362869768595
 
-/-! ## A230711.P10629544856656260660
+/-! ## A230711.P8025387317596880370
 
-`sqrt(A094423(2*(n+1)))%A094384(2*(n+2))/A230710(n+1)`
+`sqrt(A094423(2*(n+1)))/A230710(n+1)`
 -/
 
-namespace A230711.P10629544856656260660
+namespace A230711.P8025387317596880370
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A094423 (2 * (n + 1)) : ℝ))) (A094384 (2 * (n + 2))) : ℚ) / (A230710 (n + 1) : ℚ)
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A094423 (2 * (n + 1)) : ℝ) / (A230710 (n + 1) : ℝ)
 
 end
 
-end A230711.P10629544856656260660
+end A230711.P8025387317596880370
 
 /-! ## A230711.P17663313758623898948
 
@@ -1550,21 +1549,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230717.P13687173141062754120
-
-/-! ## A230717.P6959707795555425636
-
-`A230716(n+1)%A014441(n+1)*A230716(n+1)`
--/
-
-namespace A230717.P6959707795555425636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A230716 (n + 1)) (A014441 (n + 1)) * A230716 (n + 1)
-
-end
-
-end A230717.P6959707795555425636
 
 /-! ## A230717.P1882491172490930739
 

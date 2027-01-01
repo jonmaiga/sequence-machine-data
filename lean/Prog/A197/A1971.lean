@@ -2113,21 +2113,6 @@ end
 
 end A197168.P6750642897498791371
 
-/-! ## A197168.P6803365082603427094
-
-`lcm(2, A209980(n)%A210290(n))`
--/
-
-namespace A197168.P6803365082603427094
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (Int.tmod (A209980 n) (A210290 n))
-
-end
-
-end A197168.P6803365082603427094
-
 /-! ## A197168.P3084322838663667266
 
 `A209980(A028310(n))+A209980(n)`
@@ -2647,21 +2632,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197180.P10961396376890859855
-
-/-! ## A197180.P1208353744221689311
-
-`A156562(A198155(n+1)%A166678(n+1))`
--/
-
-namespace A197180.P1208353744221689311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156562 (Int.tmod (A198155 (n + 1)) (A166678 (n + 1))).toNat
-
-end
-
-end A197180.P1208353744221689311
 
 /-!
 # A197181: Numbers that are a divisor of the product of the factorials of their digits in decimal representation.

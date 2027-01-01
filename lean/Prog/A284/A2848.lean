@@ -93,7 +93,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind
@@ -3321,24 +3320,6 @@ end A284836.P14553239584180251408
 
 The programs for A284837, there is no canonical definition to state claims against.
 -/
-
-/-! ## A284837.P717244856448635308
-
-`∑[A294333(n+1)%A133435(n+1)]`
--/
-
-namespace A284837.P717244856448635308
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294333 (n + 1)) (A133435 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A284837.P717244856448635308
 
 /-! ## A284837.P9261676343243986509
 

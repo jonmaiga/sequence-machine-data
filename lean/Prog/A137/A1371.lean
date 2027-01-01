@@ -12,7 +12,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -1921,27 +1920,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137155.P9955985985842390395
-
-/-!
-# A137156: Matrix inverse of triangle A137153(n,k) = C(2^k+n-k-1, n-k), read by rows.
-
-The programs for A137156, there is no canonical definition to state claims against.
--/
-
-/-! ## A137156.P8027028464561147063
-
-`A355635(A061579(n)%A123104(n))`
--/
-
-namespace A137156.P8027028464561147063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355635 (Int.tmod (A061579 n) (A123104 (n + 31))).toNat
-
-end
-
-end A137156.P8027028464561147063
 
 /-!
 # A137157: G.f.: 1 = Sum_{n>=0} a(n)*x^n/(1+x)^(2*2^n).

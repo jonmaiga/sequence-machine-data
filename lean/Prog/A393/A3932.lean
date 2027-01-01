@@ -3868,21 +3868,6 @@ end A393233
 The programs for A393235, there is no canonical definition to state claims against.
 -/
 
-/-! ## A393235.P280703441675098524
-
-`A003714(A050143(n+1)%A167461(n+1))`
--/
-
-namespace A393235.P280703441675098524
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003714 (Int.tmod (A050143 (n + 1)) (A167461 (n + 1))).toNat
-
-end
-
-end A393235.P280703441675098524
-
 /-! ## A393235.P11007404306950379641
 
 `gcd(A003557(A055503(n+2)), 2)*(T(n-1,k-1)+T(n-1,k))` with `a(0)=1, a(1)=0, a(2)=1`

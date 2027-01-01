@@ -2122,21 +2122,6 @@ end
 
 end A092325.P2912618628955983239
 
-/-! ## A092325.P10513303072182582345
-
-`A066328(A119494(n+1)%A115436(n+1))`
--/
-
-namespace A092325.P10513303072182582345
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066328 (Int.tmod (A119494 (n + 1)) (A115436 (n + 1))).toNat
-
-end
-
-end A092325.P10513303072182582345
-
 /-!
 # A092326: Permanent of the inverse of the n-th Hilbert matrix divided by the determinant of the inverse of the n-th Hilbert matrix.
 

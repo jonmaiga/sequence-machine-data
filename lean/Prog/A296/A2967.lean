@@ -1165,21 +1165,6 @@ end
 
 end A296708.P17633509900777977605
 
-/-! ## A296708.P372736065760615365
-
-`A297264(n+1)%A034820(n)`
--/
-
-namespace A296708.P372736065760615365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297264 (n + 1)) (A034820 n)
-
-end
-
-end A296708.P372736065760615365
-
 /-! ## A296708.P2586779663170253689
 
 `A352520(A297264(n+1))`
@@ -3446,36 +3431,6 @@ end A296743.P2348978339549655202
 The programs for A296744, there is no canonical definition to state claims against.
 -/
 
-/-! ## A296744.P2950045252872363453
-
-`A043714(n+1)%A256220(n+4)`
--/
-
-namespace A296744.P2950045252872363453
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043714 (n + 1)) (A256220 (n + 4))
-
-end
-
-end A296744.P2950045252872363453
-
-/-! ## A296744.P4336371009119529760
-
-`A043714(n+1)%A006753(A000041(n))`
--/
-
-namespace A296744.P4336371009119529760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043714 (n + 1)) (A006753 (A000041 n).toNat)
-
-end
-
-end A296744.P4336371009119529760
-
 /-! ## A296744.P13630721840650604542
 
 `A130706(A331384(n+1))+A043714(n+1)`
@@ -3600,21 +3555,6 @@ end
 
 end A296745.P15935597820840849696
 
-/-! ## A296745.P5762734223186566064
-
-`A297275(n+1)%A034820(n)`
--/
-
-namespace A296745.P5762734223186566064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297275 (n + 1)) (A034820 n)
-
-end
-
-end A296745.P5762734223186566064
-
 /-!
 # A296746: Numbers whose base-11 digits d(m), d(m-1), ..., d(0) have #(rises) < #(falls); see Comments.
 
@@ -3694,41 +3634,11 @@ end
 
 end A296746.P2559220230412653504
 
-/-! ## A296746.P15619768452279334666
-
-`A297273(n+1)%A034820(n)`
--/
-
-namespace A296746.P15619768452279334666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297273 (n + 1)) (A034820 n)
-
-end
-
-end A296746.P15619768452279334666
-
 /-!
 # A296747: Numbers whose base-12 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
 
 The programs for A296747, there is no canonical definition to state claims against.
 -/
-
-/-! ## A296747.P5217741278917305145
-
-`A043715(n+1)%A002764(n)`
--/
-
-namespace A296747.P5217741278917305145
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043715 (n + 1)) (A002764 n)
-
-end
-
-end A296747.P5217741278917305145
 
 /-! ## A296747.P3008014147987136199
 
@@ -4023,21 +3933,6 @@ end
 
 end A296750.P16485522283939931571
 
-/-! ## A296750.P70529149774208691
-
-`A043716(n+1)%A058332(A007318(n))`
--/
-
-namespace A296750.P70529149774208691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043716 (n + 1)) (A058332 (A007318 n).toNat)
-
-end
-
-end A296750.P70529149774208691
-
 /-! ## A296750.P1211705365289458529
 
 `lcm(A033999(A005581(n)), A043716(n+1))`
@@ -4141,21 +4036,6 @@ end
 
 end A296751.P11298277974211569325
 
-/-! ## A296751.P8496392258131062740
-
-`A297281(n+1)%A034820(n)`
--/
-
-namespace A296751.P8496392258131062740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297281 (n + 1)) (A034820 n)
-
-end
-
-end A296751.P8496392258131062740
-
 /-! ## A296751.P9030572478189564169
 
 `and(A297281(n+1), A359085(n+1))`
@@ -4214,21 +4094,6 @@ end
 
 end A296752.P17581505977502390397
 
-/-! ## A296752.P1728416266505707114
-
-`A297279(n+1)%A034820(n)`
--/
-
-namespace A296752.P1728416266505707114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297279 (n + 1)) (A034820 n)
-
-end
-
-end A296752.P1728416266505707114
-
 /-! ## A296752.P10536283220502726942
 
 `and(A297279(n+1), A359085(n+1))`
@@ -4264,21 +4129,6 @@ end A296752.P5037839543654253647
 
 The programs for A296753, there is no canonical definition to state claims against.
 -/
-
-/-! ## A296753.P9266302304645548842
-
-`A043717(n+1)%A167846(A008279(n))`
--/
-
-namespace A296753.P9266302304645548842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043717 (n + 1)) (A167846 (A008279 n).toNat)
-
-end
-
-end A296753.P9266302304645548842
 
 /-! ## A296753.P5484886134793582985
 
@@ -4324,21 +4174,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296753.P12802215271610054314
-
-/-! ## A296753.P10690178392808915860
-
-`A043717(n+1)%A002762(n)`
--/
-
-namespace A296753.P10690178392808915860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043717 (n + 1)) (A002762 n)
-
-end
-
-end A296753.P10690178392808915860
 
 /-!
 # A296754: Numbers whose base-14 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
@@ -4404,21 +4239,6 @@ end
 
 end A296754.P15177314786219781074
 
-/-! ## A296754.P13479337154034576036
-
-`A297284(n+1)%A097400(n)`
--/
-
-namespace A296754.P13479337154034576036
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297284 (n + 1)) (A097400 n)
-
-end
-
-end A296754.P13479337154034576036
-
 /-! ## A296754.P1584803719713768007
 
 `A359740(A297284(n+1))`
@@ -4461,21 +4281,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A296755.P14623242442103043359
-
-/-! ## A296755.P4028590101838267060
-
-`A297282(n+1)%A002189(n)`
--/
-
-namespace A296755.P4028590101838267060
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297282 (n + 1)) (A002189 n)
-
-end
-
-end A296755.P4028590101838267060
 
 /-! ## A296755.P8858143532218184607
 
@@ -4565,21 +4370,6 @@ end
 
 end A296757.P5311370510939258909
 
-/-! ## A296757.P15900162886049540665
-
-`A297287(n+1)%A097400(n)`
--/
-
-namespace A296757.P15900162886049540665
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297287 (n + 1)) (A097400 n)
-
-end
-
-end A296757.P15900162886049540665
-
 /-! ## A296757.P7539417258493540989
 
 `A193508(A297287(n+1))`
@@ -4594,21 +4384,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296757.P7539417258493540989
-
-/-! ## A296757.P9611682416174118575
-
-`A297287(n+1)%A034820(n)`
--/
-
-namespace A296757.P9611682416174118575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297287 (n + 1)) (A034820 n)
-
-end
-
-end A296757.P9611682416174118575
 
 /-!
 # A296758: Numbers whose base-15 digits d(m), d(m-1), ..., d(0) have #(rises) < #(falls); see Comments.
@@ -4637,21 +4412,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A296758.P9389571284955043342
-
-/-! ## A296758.P12620686121150040631
-
-`A297285(n+1)%A002189(n)`
--/
-
-namespace A296758.P12620686121150040631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297285 (n + 1)) (A002189 n)
-
-end
-
-end A296758.P12620686121150040631
 
 /-! ## A296758.P9809979447852110903
 
@@ -4704,54 +4464,6 @@ end A296758.P8197559418544105695
 The programs for A296759, there is no canonical definition to state claims against.
 -/
 
-/-! ## A296759.P9178122081842776833
-
-`A043719(n+1)%A272684(n+1)`
--/
-
-namespace A296759.P9178122081842776833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043719 (n + 1)) (A272684 (n + 1))
-
-end
-
-end A296759.P9178122081842776833
-
-/-! ## A296759.P10614572340701922574
-
-`record[(n+1)*A043568(n+1)%2]%A272684(n+1)`
--/
-
-namespace A296759.P10614572340701922574
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * Int.tmod (A043568 (n + 1)) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A272684 (n + 1))
-
-end
-
-end A296759.P10614572340701922574
-
-/-! ## A296759.P4603707134706887779
-
-`A043719(n+1)%A048128(A098859(n))`
--/
-
-namespace A296759.P4603707134706887779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043719 (n + 1)) (A048128 (A098859 n).toNat)
-
-end
-
-end A296759.P4603707134706887779
-
 /-! ## A296759.P11198574991482950940
 
 `A043719(n+1)+A010815(A129864(n+1))`
@@ -4787,27 +4499,6 @@ end A296759.P2716811339808442745
 
 The programs for A296760, there is no canonical definition to state claims against.
 -/
-
-/-! ## A296760.P15651086580401003706
-
-`lt[2*n, A055964(n)%or(2, floor(ϕ^(2*n))+1)]`
--/
-
-namespace A296760.P15651086580401003706
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A055964 n) (Int.lor 2 (⌊Real.goldenRatio ^ (2 * n)⌋ + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n
-
-end
-
-end A296760.P15651086580401003706
 
 /-! ## A296760.P1231125343692380649
 
@@ -4860,21 +4551,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296760.P9096225801174246472
-
-/-! ## A296760.P10904743671720232952
-
-`A297290(n+1)%A097400(n)`
--/
-
-namespace A296760.P10904743671720232952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297290 (n + 1)) (A097400 n)
-
-end
-
-end A296760.P10904743671720232952
 
 /-!
 # A296761: Numbers whose base-16 digits d(m), d(m-1), ..., d(0) have #(rises) < #(falls); see Comments.
@@ -5053,21 +4729,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A296761.P4469604270479236730
-
-/-! ## A296761.P10063857393734324881
-
-`A297288(n+1)%A002189(n)`
--/
-
-namespace A296761.P10063857393734324881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297288 (n + 1)) (A002189 n)
-
-end
-
-end A296761.P10063857393734324881
 
 /-!
 # A296762: Numbers whose base-20 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
@@ -5647,27 +5308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296766.P8510756925362880449
-
-/-!
-# A296767: Numbers whose base-60 digits d(m), d(m-1), ..., d(0) have #(rises) < #(falls); see Comments.
-
-The programs for A296767, there is no canonical definition to state claims against.
--/
-
-/-! ## A296767.P14783720313866103133
-
-`A102493(A084854(n+1)%A242385(n+1))`
--/
-
-namespace A296767.P14783720313866103133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102493 (Int.tmod (A084854 (n + 1)) (A242385 (n + 1))).toNat
-
-end
-
-end A296767.P14783720313866103133
 
 /-!
 # A296768: Initially let b(i)=i for all i > 0. On the k-th pass, exchange b(k+1) with b(b(k+1) + b(k)). The sequence is the limit of these sequences as k goes to infinity.

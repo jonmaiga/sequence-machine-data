@@ -91,7 +91,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -1437,21 +1436,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A257121.P7847186083608373310
-
-/-! ## A257121.P12823740625795806328
-
-`A004523(A002822(n+1)%A104735(n+1))`
--/
-
-namespace A257121.P12823740625795806328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004523 (Int.tmod (A002822 (n + 1)) (A104735 (n + 1))).toNat
-
-end
-
-end A257121.P12823740625795806328
 
 /-!
 # A257122: Smallest m such that A257218(m) = n.
@@ -4706,29 +4690,6 @@ def P17602389500851164791.Spec : Prop :=
 
 end A257175
 
-/-! ## A257175.P1105482776162520097
-
-`round((2*n+1)/sqrt(8))%(n+1)`
--/
-
-namespace A257175.P1105482776162520097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((2 * n + 1 : ℝ) / Real.sqrt (8 : ℝ))) (n + 1 : ℤ)
-
-end
-
-end A257175.P1105482776162520097
-
-namespace A257175
-
-/-- `round((2*n+1)/sqrt(8))%(n+1)` -/
-def P1105482776162520097.Spec : Prop :=
-  ∀ n, P1105482776162520097.a n = A257175 n
-
-end A257175
-
 /-! ## A257175.P15726822322306587840
 
 `floor((∑[n]+a(n-1))^(1/2))` with `a(0)=0`
@@ -6417,41 +6378,6 @@ namespace A257199
 /-- `C(n+3, 3)+C(n+4, 5)` -/
 def P11022247693945098330.Spec : Prop :=
   ∀ n, (P11022247693945098330.a n : ℤ) = A257199 (n + 1)
-
-end A257199
-
-/-! ## A257199.P16329044057257306578
-
-`∑[∑[∑[1+∑[n%(n+1)]]]]`
--/
-
-namespace A257199.P16329044057257306578
-noncomputable section
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + ∑ j ∈ Finset.range (n + 1), f4 j
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A257199.P16329044057257306578
-
-namespace A257199
-
-/-- `∑[∑[∑[1+∑[n%(n+1)]]]]` -/
-def P16329044057257306578.Spec : Prop :=
-  ∀ n, (P16329044057257306578.a n : ℤ) = A257199 (n + 1)
 
 end A257199
 

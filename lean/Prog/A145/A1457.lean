@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -2014,36 +2015,6 @@ end A145722.P10155418773930772826
 
 The programs for A145723, there is no canonical definition to state claims against.
 -/
-
-/-! ## A145723.P3293029574866985931
-
-`A123858(2*n+1)%A075944(n)`
--/
-
-namespace A145723.P3293029574866985931
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A123858 (2 * n + 1)) (A075944 n)
-
-end
-
-end A145723.P3293029574866985931
-
-/-! ## A145723.P1665250141011262174
-
-`A123858(2*n%A230551(n+1)+1)`
--/
-
-namespace A145723.P1665250141011262174
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123858 (2 * Int.tmod (n : ℤ) (A230551 (n + 1)) + 1).toNat
-
-end
-
-end A145723.P1665250141011262174
 
 /-! ## A145723.P12760397080607593530
 

@@ -92,7 +92,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -9372,38 +9371,6 @@ namespace A288876
 /-- `a(n-1)/(n/(n+4))²` -/
 def P13322222956886615797.Spec : Prop :=
   ∀ n, P13322222956886615797.a n = (A288876 n : ℚ)
-
-end A288876
-
-/-! ## A288876.P14186861079613591054
-
-`∑[∑[∑[n+1]]]^(2%(n+2))`
--/
-
-namespace A288876.P14186861079613591054
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ (2 % (n + 2))
-
-end
-
-end A288876.P14186861079613591054
-
-namespace A288876
-
-/-- `∑[∑[∑[n+1]]]^(2%(n+2))` -/
-def P14186861079613591054.Spec : Prop :=
-  ∀ n, (P14186861079613591054.a n : ℤ) = A288876 n
 
 end A288876
 

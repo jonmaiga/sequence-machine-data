@@ -40,6 +40,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1072,7 +1073,7 @@ end A328010
 /-!
 # A328011: The 5x + 1 sequence beginning at 1.
 
-The programs for A328011, the canonical program `A328011.P16236786602318890341` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328011 has offset 0).
+The programs for A328011, the canonical program `A328011.P16236786602318890341` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328011 has offset 0).
 
 The definition of A328011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1081,7 +1082,7 @@ The definition of A328011 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `a(n-7)` with `a(0)=1, a(1)=6, a(2)=3, a(3)=16, a(4)=8, a(5)=4, a(6)=2`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A328011
@@ -2239,54 +2240,6 @@ end A328024.P12906410903233076616
 
 The programs for A328025, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328025.P14635058788267847215
-
-`Δ[eq[1, A051778(n+3)]%A175486(n+1)]`
--/
-
-namespace A328025.P14635058788267847215
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051778 (n + 3)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun j => (f2 j : ℤ) = f3 j) n : ℤ) (A175486 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A328025.P14635058788267847215
-
-/-! ## A328025.P10443488490025448893
-
-`Δ[eq[1, A051778(n+3)]%A141214(n)]`
--/
-
-namespace A328025.P10443488490025448893
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051778 (n + 3)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun j => (f2 j : ℤ) = f3 j) n : ℤ) (A141214 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A328025.P10443488490025448893
 
 /-! ## A328025.P4092416276326455925
 
@@ -3729,27 +3682,6 @@ end
 
 end A328047.P6951781788237882926
 
-/-! ## A328047.P5244303671624404131
-
-`∑[A328049(A193739(∑[n]))%6]`
--/
-
-namespace A328047.P5244303671624404131
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328049 (A193739 (∑ j ∈ Finset.range (n + 1), f2 j)).toNat) 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A328047.P5244303671624404131
-
 /-!
 # A328048: a(n) = A001222(A328047(n)).
 
@@ -4928,21 +4860,6 @@ end
 
 end A328064.P5634019658943845004
 
-/-! ## A328064.P737033434200103255
-
-`A259180(A000008(n+4)%A079928(2*n+5))`
--/
-
-namespace A328064.P737033434200103255
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259180 (Int.tmod (A000008 (n + 4)) (A079928 (2 * n + 5))).toNat
-
-end
-
-end A328064.P737033434200103255
-
 /-! ## A328064.P12337128166674995279
 
 `∩[A063990(n+1), A063990(n+2)+A014678(n)]`
@@ -5730,21 +5647,6 @@ end
 
 end A328072.P6472864447522789448
 
-/-! ## A328072.P7117255478908679324
-
-`A007088(A334266(n+1)%A292884(n+1))`
--/
-
-namespace A328072.P7117255478908679324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007088 (Int.tmod (A334266 (n + 1)) (A292884 (n + 1))).toNat
-
-end
-
-end A328072.P7117255478908679324
-
 /-!
 # A328073: List of Nyldon words over {1,2}.
 
@@ -6099,7 +6001,7 @@ end A328077
 /-!
 # A328078: Number of regions after n generations of Jim Conant's iterative dissection of a square.
 
-The programs for A328078, the canonical program `A328078.P11042232679107505894` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328078 has offset 0).
+The programs for A328078, the canonical program `A328078.P11042232679107505894` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328078 has offset 0).
 
 The definition of A328078 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 342 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6108,7 +6010,7 @@ The definition of A328078 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1-3x^2+x^3-2x^4-5x^5+8x^6-x^7-4x^8+8x^9-4x^10+4x^12)/(1-2x-2x^2+6x^3-7x^4+4x^5+12x^6-20x^7+12x^8-12x^10+16x^11-8x^12))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A328078
@@ -7169,7 +7071,7 @@ end A328085.P5121634382036449542
 /-!
 # A328088: a(n) = Sum_{k=4..n} ( binomial(n,k)*(k-2)*(2^k-2*k-2) ) - (2^n-n-1).
 
-The programs for A328088, the canonical program `A328088.P16886787238683442839` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328088 has offset 4).
+The programs for A328088, the canonical program `A328088.P16886787238683442839` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328088 has offset 4).
 
 The definition of A328088 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7178,7 +7080,7 @@ The definition of A328088 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3^(n+3)*(2*(n+4)-6)+2^(n+3)*(n+4-(n+4)²+6)-(n+4)-1`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A328088

@@ -3762,29 +3762,6 @@ def P247940104747212546.Spec : Prop :=
 
 end A183858
 
-/-! ## A183858.P9279565544419145573
-
-`ceil(sqrt(3*n+4)+n)%(3*n+4)`
--/
-
-namespace A183858.P9279565544419145573
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈Real.sqrt (3 * n + 4 : ℝ) + (n : ℝ)⌉ (3 * n + 4 : ℤ)
-
-end
-
-end A183858.P9279565544419145573
-
-namespace A183858
-
-/-- `ceil(sqrt(3*n+4)+n)%(3*n+4)` -/
-def P9279565544419145573.Spec : Prop :=
-  ∀ n, P9279565544419145573.a n = A183858 (n + 1)
-
-end A183858
-
 /-! ## A183858.P6163071221439119550
 
 `comp[A229093(n)-n]`
@@ -12350,29 +12327,6 @@ def P4749900125185498189.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P4749900125185498189.correct : P4749900125185498189.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A183898] [A183898.P4749900125185498189.a, A183898.P246306556313844478.a] [A000124, A000124.P675563980313077261.a]
-
-end A183898
-
-/-! ## A183898.P2754812300928627637
-
-`(a(n-1)+A056115(n)+11)%A099484(2*n+1)` with `a(0)=5, a(1)=14`
--/
-
-namespace A183898.P2754812300928627637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 14] fun n a =>
-  Int.tmod (a (n - 1) + (A056115 n + 11)) (A099484 (2 * n + 1))
-
-end
-
-end A183898.P2754812300928627637
-
-namespace A183898
-
-/-- `(a(n-1)+A056115(n)+11)%A099484(2*n+1)` -/
-def P2754812300928627637.Spec : Prop :=
-  ∀ n, P2754812300928627637.a n = A183898 (n + 1)
 
 end A183898
 

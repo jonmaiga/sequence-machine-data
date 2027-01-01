@@ -8258,21 +8258,6 @@ end
 
 end A226569.P2173703332812067690
 
-/-! ## A226569.P15417637967579379491
-
-`lcm(A334990(n+1)%A017005(n), A053585(n+1))`
--/
-
-namespace A226569.P15417637967579379491
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (Int.tmod (A334990 (n + 1)) (A017005 n)) (A053585 (n + 1))
-
-end
-
-end A226569.P15417637967579379491
-
 /-!
 # A226570: a(n) = Sum_{k=1..n} (k+1)! mod n.
 

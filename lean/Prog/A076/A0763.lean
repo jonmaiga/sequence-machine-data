@@ -28,7 +28,7 @@ import Seq.B000.C038
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -83,7 +83,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2642,29 +2641,6 @@ def P36776510007163357.Spec : Prop :=
 
 end A076314
 
-/-! ## A076314.P17508220870299518865
-
-`A080463(n)%A001875(n)`
--/
-
-namespace A076314.P17508220870299518865
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080463 n) (A001875 n)
-
-end
-
-end A076314.P17508220870299518865
-
-namespace A076314
-
-/-- `A080463(n)%A001875(n)` -/
-def P17508220870299518865.Spec : Prop :=
-  ∀ n, P17508220870299518865.a n = A076314 n
-
-end A076314
-
 /-! ## A076314.P3616367449529530856
 
 `and(A080463(n), A198275(n))`
@@ -2754,29 +2730,6 @@ namespace A076314
 /-- `and(A080463(n), A171390(n+1))` -/
 def P5134047668784497112.Spec : Prop :=
   ∀ n, P5134047668784497112.a n = A076314 n
-
-end A076314
-
-/-! ## A076314.P6993411794049786273
-
-`A080463(n)%A001792(n)`
--/
-
-namespace A076314.P6993411794049786273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A080463 n) (A001792 n)
-
-end
-
-end A076314.P6993411794049786273
-
-namespace A076314
-
-/-- `A080463(n)%A001792(n)` -/
-def P6993411794049786273.Spec : Prop :=
-  ∀ n, P6993411794049786273.a n = A076314 n
 
 end A076314
 
@@ -7327,24 +7280,6 @@ end
 
 end A076354.P9754473932645588826
 
-/-! ## A076354.P3509543496528395563
-
-`∑[A325494(A133277(3*n+2)%A396963(n+2)+n+n)]`
--/
-
-namespace A076354.P3509543496528395563
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325494 (Int.tmod (A133277 (3 * n + 2)) (A396963 (n + 2)) + (n : ℤ) + (n : ℤ)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A076354.P3509543496528395563
-
 /-!
 # A076355: Numbers k such that 210*k + 11 is prime.
 
@@ -7649,35 +7584,6 @@ namespace A076355
 /-- `eq[1, A091088(A215146(n))^A331296(n+1)]` -/
 def P17217862622349539269.Spec : Prop :=
   ∀ n, (P17217862622349539269.a n : ℤ) = A076355 (n + 1)
-
-end A076355
-
-/-! ## A076355.P13471245894572303189
-
-`eq[1, A068695(A215146(n))%A000040(n+1)]`
--/
-
-namespace A076355.P13471245894572303189
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A068695 (A215146 n).toNat) (A000040 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A076355.P13471245894572303189
-
-namespace A076355
-
-/-- `eq[1, A068695(A215146(n))%A000040(n+1)]` -/
-def P13471245894572303189.Spec : Prop :=
-  ∀ n, (P13471245894572303189.a n : ℤ) = A076355 (n + 1)
 
 end A076355
 

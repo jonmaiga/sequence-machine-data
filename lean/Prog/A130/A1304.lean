@@ -6405,28 +6405,6 @@ end A130465.P4328021419842746799
 The programs for A130466, there is no canonical definition to state claims against.
 -/
 
-/-! ## A130466.P9228117197910135696
-
-`A077581(comp[∑[n]])%A001395(n)`
--/
-
-namespace A130466.P9228117197910135696
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A077581 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A001395 n)
-
-end
-
-end A130466.P9228117197910135696
-
 /-! ## A130466.P56508026477496551
 
 `A077581(lt[1, ∑{d}[A058843(n+1), #]])`
@@ -6450,28 +6428,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130466.P56508026477496551
-
-/-! ## A130466.P10218810768931493397
-
-`A083106(comp[∑[n]])%A274585(3*n+4)`
--/
-
-namespace A130466.P10218810768931493397
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083106 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A274585 (3 * n + 4))
-
-end
-
-end A130466.P10218810768931493397
 
 /-!
 # A130467: Primes p of the form p=a^2+b^3, such that q =A130468(n)= a^3+b^2 is prime and greater than p; p < q ; b < a.
@@ -13673,40 +13629,12 @@ def P6450500692463236568.Spec : Prop :=
 
 end A130497
 
-/-! ## A130497.P8977022844669196055
+/-! ## A130497.P15273948908097613249
 
-`∑[lcm(2, a(n-5))]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0, a(4)=0`
+`∑[a(n-5)]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0, a(4)=0, a(5)=2`
 -/
 
-namespace A130497.P8977022844669196055
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 0, 0] fun n f1 =>
-  Nat.lcm 2 (f1 (n - 5))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A130497.P8977022844669196055
-
-namespace A130497
-
-/-- `∑[lcm(2, a(n-5))]` -/
-def P8977022844669196055.Spec : Prop :=
-  ∀ n, (P8977022844669196055.a n : ℤ) = A130497 n
-
-end A130497
-
-/-! ## A130497.P4344278933260300758
-
-`∑[floor(a(n-5))]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0, a(4)=0, a(5)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A130497.P4344278933260300758
+namespace A130497.P15273948908097613249
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 0, 0, 2] fun n f1 =>
@@ -13717,13 +13645,13 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A130497.P4344278933260300758
+end A130497.P15273948908097613249
 
 namespace A130497
 
-/-- `∑[floor(a(n-5))]` -/
-def P4344278933260300758.Spec : Prop :=
-  ∀ n, (P4344278933260300758.a n : ℤ) = A130497 n
+/-- `∑[a(n-5)]` -/
+def P15273948908097613249.Spec : Prop :=
+  ∀ n, (P15273948908097613249.a n : ℤ) = A130497 n
 
 end A130497
 
@@ -13747,32 +13675,6 @@ namespace A130497
 /-- `-or(1, -ceil((2*n+1)/5))` -/
 def P8020100694277926162.Spec : Prop :=
   ∀ n, P8020100694277926162.a n = A130497 n
-
-end A130497
-
-/-! ## A130497.P8992676550820441710
-
-`∑[a(n-5)%3]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0, a(4)=0, a(5)=2`
--/
-
-namespace A130497.P8992676550820441710
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 0, 0, 2] fun n f1 =>
-  f1 (n - 5) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A130497.P8992676550820441710
-
-namespace A130497
-
-/-- `∑[a(n-5)%3]` -/
-def P8992676550820441710.Spec : Prop :=
-  ∀ n, (P8992676550820441710.a n : ℤ) = A130497 n
 
 end A130497
 

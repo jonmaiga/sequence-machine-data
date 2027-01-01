@@ -5620,21 +5620,6 @@ end
 
 end A227477.P11205833381272540366
 
-/-! ## A227477.P5754121163515472943
-
-`lcm(n%10+1, A327568((n+1)/2^val(n+1, 2)))`
--/
-
-namespace A227477.P5754121163515472943
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm ((n % 10 + 1 : ℕ) : ℤ) (A327568 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ))).toNat)
-
-end
-
-end A227477.P5754121163515472943
-
 /-! ## A227477.P17486903923542744007
 
 `gcd(A099894(n), A327568(n+1))`

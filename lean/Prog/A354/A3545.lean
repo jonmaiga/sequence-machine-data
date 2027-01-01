@@ -55,7 +55,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C005
@@ -3346,21 +3345,6 @@ end
 
 end A354555.P690991135351682928
 
-/-! ## A354555.P16101527381984351543
-
-`A057601(A210950(n+1)%A220217(3*n+2))`
--/
-
-namespace A354555.P16101527381984351543
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057601 (Int.tmod (A210950 (n + 1)) (A220217 (3 * n + 2))).toNat
-
-end
-
-end A354555.P16101527381984351543
-
 /-! ## A354555.P9376509158708488500
 
 `∏{e}[A083222(A209435(n)), #]`
@@ -4783,21 +4767,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354586.P16587803762666019925
-
-/-! ## A354586.P3863114451097234637
-
-`A364480(n+1)%A002762(n)`
--/
-
-namespace A354586.P3863114451097234637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A364480 (n + 1)) (A002762 n)
-
-end
-
-end A354586.P3863114451097234637
 
 /-!
 # A354587: Diagonal of Sprague-Grundy values for n X m 2D Toppling Dominoes L's.
@@ -6597,21 +6566,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A354599.P10865462697576942099
-
-/-! ## A354599.P4770145627741588830
-
-`A354601(A009994(n+3)%A230118(2*(n+2)))`
--/
-
-namespace A354599.P4770145627741588830
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354601 ((Int.tmod (A009994 (n + 3)) (A230118 (2 * (n + 2)))).toNat + 10)
-
-end
-
-end A354599.P4770145627741588830
 
 /-! ## A354599.P2919279337658019887
 

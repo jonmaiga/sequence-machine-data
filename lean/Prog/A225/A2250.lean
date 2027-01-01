@@ -242,24 +242,6 @@ end
 
 end A225005.P2330973656578079037
 
-/-! ## A225005.P15179155804757111068
-
-`∑[A182490(A065033(2*n))%A145297(n+1)]`
--/
-
-namespace A225005.P15179155804757111068
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182490 (A065033 (2 * n)).toNat) (A145297 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A225005.P15179155804757111068
-
 /-! ## A225005.P12019372871993146883
 
 `∑[A182490(n+1)]-A182490(n+1)`
@@ -4750,21 +4732,6 @@ end A225044.P9573793671971607347
 The programs for A225045, there is no canonical definition to state claims against.
 -/
 
-/-! ## A225045.P10475822162698102730
-
-`A003056(A017827(2*n)%A146205(n+1))`
--/
-
-namespace A225045.P10475822162698102730
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A017827 (2 * n)) (A146205 (n + 1))).toNat
-
-end
-
-end A225045.P10475822162698102730
-
 /-! ## A225045.P14132818753757999004
 
 `floor(A037827(A329908(n+2))+acot(n))`
@@ -8669,25 +8636,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A225099.P13873466108457389961
-
-/-! ## A225099.P4374291252350150601
-
-`char[A298591(n+1)%A249444(3*n+2)]`
--/
-
-namespace A225099.P4374291252350150601
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A298591 (n + 1)) (A249444 (3 * n + 2))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A225099.P4374291252350150601
 
 /-! ## A225099.P12867494225231938709
 

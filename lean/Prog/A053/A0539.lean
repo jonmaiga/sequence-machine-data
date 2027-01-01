@@ -19,7 +19,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
@@ -69,6 +68,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -80,9 +80,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_simp
 
@@ -176,21 +174,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053901.P13143569068246245981
-
-/-! ## A053901.P7324749892915417062
-
-`A053900(n+1)^(2%A000051(n))`
--/
-
-namespace A053901.P7324749892915417062
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A053900 (n + 1) : ℚ) ^ (Int.tmod 2 (A000051 n) : ℤ)
-
-end
-
-end A053901.P7324749892915417062
 
 /-! ## A053901.P16827942773124888158
 
@@ -1062,21 +1045,6 @@ end
 
 end A053915.P1972133279281329292
 
-/-! ## A053915.P15668968593055498542
-
-`A053914(n+1)^(2%A016825(n))`
--/
-
-namespace A053915.P15668968593055498542
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A053914 (n + 1) : ℚ) ^ (Int.tmod 2 (A016825 n) : ℤ)
-
-end
-
-end A053915.P15668968593055498542
-
 /-! ## A053915.P12007607360295979815
 
 `A053914(n+1)^(A027642(2*n+1)+1)`
@@ -1726,21 +1694,6 @@ end
 
 end A053926.P17063091920706556480
 
-/-! ## A053926.P2664035805820175858
-
-`root(A053927(n+1), 2%A020744(n))`
--/
-
-namespace A053926.P2664035805820175858
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A053927 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A020744 n) : ℝ))
-
-end
-
-end A053926.P2664035805820175858
-
 /-! ## A053926.P13780734958901078284
 
 `root(A053927(n+1), gcd(2, A052953(n)))`
@@ -2173,21 +2126,6 @@ end
 
 end A053932.P13558794605255945618
 
-/-! ## A053932.P14715789797658981744
-
-`root(A053933(n+1), 2%A086977(n+1))`
--/
-
-namespace A053932.P14715789797658981744
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A053933 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A086977 (n + 1)) : ℝ))
-
-end
-
-end A053932.P14715789797658981744
-
 /-!
 # A053933: Squares composed of digits {2,7,9}.
 
@@ -2547,21 +2485,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A053938.P2289335622722817494
-
-/-! ## A053938.P9762637661851378398
-
-`root(A053939(n+1), 2%A146081(n))`
--/
-
-namespace A053938.P9762637661851378398
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A053939 (n + 1) : ℝ) ^ (1 / (Int.tmod 2 (A146081 n) : ℝ))
-
-end
-
-end A053938.P9762637661851378398
 
 /-! ## A053938.P2029486746774199022
 
@@ -3943,21 +3866,6 @@ end
 
 end A053959.P16620734196775405700
 
-/-! ## A053959.P9553684599843626135
-
-`A053958(n+1)^(2%A053967(n+1))`
--/
-
-namespace A053959.P9553684599843626135
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A053958 (n + 1) : ℚ) ^ (Int.tmod 2 (A053967 (n + 1)) : ℤ)
-
-end
-
-end A053959.P9553684599843626135
-
 /-!
 # A053960: Numbers k such that k^2 contains only digits {4,6,9}.
 
@@ -5017,21 +4925,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A053975.P17862507738801916707
-
-/-! ## A053975.P13931415120664722813
-
-`A053974(n+1)^(2%A053967(n+1))`
--/
-
-namespace A053975.P13931415120664722813
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A053974 (n + 1) : ℚ) ^ (Int.tmod 2 (A053967 (n + 1)) : ℤ)
-
-end
-
-end A053975.P13931415120664722813
 
 /-! ## A053975.P7226535213871974451
 

@@ -88,7 +88,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -3680,29 +3679,6 @@ namespace A206350
 /-- `A000010(lcm(2, n))+A000010(n)+a(n-1)` -/
 def P2227982287979178576.Spec : Prop :=
   ∀ n, P2227982287979178576.a n = A206350 (n + 1)
-
-end A206350
-
-/-! ## A206350.P12753742965132348728
-
-`a(n-1)+A000010(n%(n+1))+A000010(n)` with `a(0)=1, a(1)=2`
--/
-
-namespace A206350.P12753742965132348728
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  a (n - 1) + (A000010 (n % (n + 1)) + A000010 n)
-
-end
-
-end A206350.P12753742965132348728
-
-namespace A206350
-
-/-- `a(n-1)+A000010(n%(n+1))+A000010(n)` -/
-def P12753742965132348728.Spec : Prop :=
-  ∀ n, P12753742965132348728.a n = A206350 (n + 1)
 
 end A206350
 

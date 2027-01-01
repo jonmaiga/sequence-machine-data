@@ -47,7 +47,6 @@ import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -1603,21 +1602,6 @@ end A337008.P7223587551339951843
 The programs for A337009, there is no canonical definition to state claims against.
 -/
 
-/-! ## A337009.P8768847768269136786
-
-`A102705(A344610(n)%A102705(n+3))`
--/
-
-namespace A337009.P8768847768269136786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A102705 (Int.tmod (A344610 n) (A102705 (n + 3))).toNat
-
-end
-
-end A337009.P8768847768269136786
-
 /-! ## A337009.P4068010075600481278
 
 `A102705(A344610(A151818(n)+n))`
@@ -3114,21 +3098,6 @@ end A337027
 
 The programs for A337028, there is no canonical definition to state claims against.
 -/
-
-/-! ## A337028.P4525911445528125058
-
-`A050705(A286926(n+1)%A057874(n))`
--/
-
-namespace A337028.P4525911445528125058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050705 (Int.tmod (A286926 (n + 1)) (A057874 n)).toNat
-
-end
-
-end A337028.P4525911445528125058
 
 /-! ## A337028.P14439916661102718278
 

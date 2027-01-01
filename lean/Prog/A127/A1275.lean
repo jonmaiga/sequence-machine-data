@@ -136,21 +136,6 @@ end
 
 end A127501.P7931527054799232716
 
-/-! ## A127501.P4041083747118422203
-
-`A039599(n)+A181694(A181654(n))%A181639(n+1)`
--/
-
-namespace A127501.P4041083747118422203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A039599 n + Int.tmod (A181694 (A181654 n).toNat) (A181639 (n + 1))
-
-end
-
-end A127501.P4041083747118422203
-
 /-!
 # A127502: Number of n X n positive definite matrices with 1's on the main diagonal and -1's and 0's elsewhere.
 
@@ -8925,24 +8910,6 @@ end
 
 end A127563.P6384566947257532631
 
-/-! ## A127563.P7144700692364338670
-
-`∑[A127562(-xor(n, -1))%A017571(n)]`
--/
-
-namespace A127563.P7144700692364338670
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A127562 (-Int.xor (n : ℤ) (-1)).toNat) (A017571 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A127563.P7144700692364338670
-
 /-!
 # A127564: a(n) = product{k=1 to n} A127562(k).
 
@@ -9236,6 +9203,21 @@ end
 
 end A127567.P11228210846947306900
 
+/-! ## A127567.P17326457976010203910
+
+`A199969(A160434(n+1))`
+-/
+
+namespace A127567.P17326457976010203910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A199969 (A160434 (n + 1)).toNat
+
+end
+
+end A127567.P17326457976010203910
+
 /-! ## A127567.P701319561840672777
 
 `A023444(A160434(n+1)+1)`
@@ -9265,21 +9247,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127567.P17390047781928023784
-
-/-! ## A127567.P927827806165347103
-
-`A199969(A160434(n+1)%A005473(n+1))`
--/
-
-namespace A127567.P927827806165347103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A199969 (Int.tmod (A160434 (n + 1)) (A005473 (n + 1))).toNat
-
-end
-
-end A127567.P927827806165347103
 
 /-!
 # A127568: Triangle T(n,k) = Bell(k) = A000110(k), 0<=k<=n.

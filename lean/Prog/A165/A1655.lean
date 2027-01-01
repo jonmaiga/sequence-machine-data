@@ -8481,21 +8481,6 @@ end
 
 end A165582.P6608509733297381748
 
-/-! ## A165582.P14140265112361300566
-
-`A165581(n)+a(n-1)%A001961(n+1)` with `a(0)=0`
--/
-
-namespace A165582.P14140265112361300566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A165581 n + Int.tmod (a (n - 1)) (A001961 (n + 1))
-
-end
-
-end A165582.P14140265112361300566
-
 /-!
 # A165583: Positions of zeros in A165582.
 
@@ -8972,21 +8957,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A165587.P15238255054393248697
-
-/-! ## A165587.P14527889262234317107
-
-`(A165586(n)+a(n-1))%A005893(n)` with `a(0)=0`
--/
-
-namespace A165587.P14527889262234317107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A165586 n + a (n - 1)) (A005893 n)
-
-end
-
-end A165587.P14527889262234317107
 
 /-!
 # A165588: Positions of zeros in A165587.

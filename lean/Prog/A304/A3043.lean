@@ -43,6 +43,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -103,7 +104,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.bitwise_constants_references
@@ -1557,21 +1557,6 @@ end
 
 end A304328.P6212488467701095878
 
-/-! ## A304328.P3991175013631543928
-
-`A304339(n+1)%A004733(n)`
--/
-
-namespace A304328.P3991175013631543928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304339 (n + 1)) (A004733 n)
-
-end
-
-end A304328.P3991175013631543928
-
 /-! ## A304328.P10928148080749024293
 
 `gcd(A014964(n+1), A304339(n+1))`
@@ -1766,21 +1751,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A304328.P11557337894605746677
-
-/-! ## A304328.P14544649698655192961
-
-`A304339(n+1)%A001550(n)`
--/
-
-namespace A304328.P14544649698655192961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304339 (n + 1)) (A001550 n)
-
-end
-
-end A304328.P14544649698655192961
 
 /-! ## A304328.P5951777887216998034
 
@@ -5166,21 +5136,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A304369.P11123509916147637389
-
-/-! ## A304369.P9339231392119746718
-
-`A391506(A192189(n+1)%A391536(n+1))`
--/
-
-namespace A304369.P9339231392119746718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A391506 (Int.tmod (A192189 (n + 1)) (A391536 (n + 1))).toNat
-
-end
-
-end A304369.P9339231392119746718
 
 /-!
 # A304370: Number of function calls of the first kind required to compute ack(3,n), where ack denotes the Ackermann function.

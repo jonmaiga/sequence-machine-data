@@ -968,6 +968,21 @@ end
 
 end A123610.P974973980895585273
 
+/-! ## A123610.P14821987224414840728
+
+`A048158(A288972(n))+(A081578(n)+3)/4`
+-/
+
+namespace A123610.P14821987224414840728
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A048158 (A288972 n).toNat : ℚ) + (A081578 n + 3 : ℚ) / 4
+
+end
+
+end A123610.P14821987224414840728
+
 /-! ## A123610.P8761163266153972884
 
 `A167904(A086620(n))-A023443(A077028(n))`
@@ -982,21 +997,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A123610.P8761163266153972884
-
-/-! ## A123610.P239842738140660432
-
-`A048158(A288972(n))+(A081578(n)%A096709(n+1)+3)/4`
--/
-
-namespace A123610.P239842738140660432
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A048158 (A288972 n).toNat : ℚ) + (Int.tmod (A081578 n) (A096709 (n + 1)) + 3 : ℚ) / 4
-
-end
-
-end A123610.P239842738140660432
 
 /-!
 # A123611: Row sums of triangle A123610.
@@ -8746,20 +8746,20 @@ end
 
 end A123680.P8235105167067180257
 
-/-! ## A123680.P5685472874628399975
+/-! ## A123680.P14561739895739766394
 
-`A111685(n)+a(A057427(n)-1)%15` with `a(0)=1`
+`A111685(n)+a(A057427(n)-1)` with `a(0)=1`
 -/
 
-namespace A123680.P5685472874628399975
+namespace A123680.P14561739895739766394
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A111685 n + Int.tmod (a (A057427 n - 1).toNat) 15
+  A111685 n + a (A057427 n - 1).toNat
 
 end
 
-end A123680.P5685472874628399975
+end A123680.P14561739895739766394
 
 /-! ## A123680.P12315716913751331339
 
@@ -9834,21 +9834,6 @@ end
 
 end A123695.P12886267979890544993
 
-/-! ## A123695.P10857431859114050432
-
-`A074679(A130371(n)%A006443(n))`
--/
-
-namespace A123695.P10857431859114050432
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074679 (Int.tmod (A130371 n) (A006443 n)).toNat
-
-end
-
-end A123695.P10857431859114050432
-
 /-!
 # A123696: Signature permutation of a nonrecursive Catalan automorphism: row 1653063 of table A089840.
 
@@ -9902,21 +9887,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A123696.P10446540048141863178
-
-/-! ## A123696.P17956569452279419808
-
-`A130983(A089859(n)%A102930(n+1))`
--/
-
-namespace A123696.P17956569452279419808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130983 (Int.tmod (A089859 n) (A102930 (n + 1))).toNat
-
-end
-
-end A123696.P17956569452279419808
 
 /-!
 # A123698: An example of a stereogram: a flat picture that appears three-dimensional when viewed in the correct way.

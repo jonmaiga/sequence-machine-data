@@ -952,26 +952,26 @@ def P4316466119585547506.Spec : Prop :=
 
 end A209615
 
-/-! ## A209615.P10365713609331215169
+/-! ## A209615.P18409399451129772259
 
-`(-1)^(floor(n/(xor(n, n+1)+1))-val(n+1, 2))`
+`(-1)^(floor(n/(xor(n, n+1)+1))+val(n+1, 2))`
 -/
 
-namespace A209615.P10365713609331215169
+namespace A209615.P18409399451129772259
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋ - (SequenceMachineLib.valuation (n + 1) 2 : ℤ) : ℤ)
+  (-1 : ℚ) ^ (⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋ + (SequenceMachineLib.valuation (n + 1) 2 : ℤ) : ℤ)
 
 end
 
-end A209615.P10365713609331215169
+end A209615.P18409399451129772259
 
 namespace A209615
 
-/-- `(-1)^(floor(n/(xor(n, n+1)+1))-val(n+1, 2))` -/
-def P10365713609331215169.Spec : Prop :=
-  ∀ n, P10365713609331215169.a n = (A209615 (n + 1) : ℚ)
+/-- `(-1)^(floor(n/(xor(n, n+1)+1))+val(n+1, 2))` -/
+def P18409399451129772259.Spec : Prop :=
+  ∀ n, P18409399451129772259.a n = (A209615 (n + 1) : ℚ)
 
 end A209615
 
@@ -995,29 +995,6 @@ namespace A209615
 /-- `(-1)^(((3/2)^val(n+1, 2)*(n+1)-1)/2)` -/
 def P16261647868109371301.Spec : Prop :=
   ∀ n, P16261647868109371301.a n = (A209615 (n + 1) : ℝ)
-
-end A209615
-
-/-! ## A209615.P5061540256953228967
-
-`(-1)^((floor(n/(xor(n, n+1)+1))+val(n+1, 2))%2)`
--/
-
-namespace A209615.P5061540256953228967
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (Int.tmod (⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋ + (SequenceMachineLib.valuation (n + 1) 2 : ℤ)) 2 : ℤ)
-
-end
-
-end A209615.P5061540256953228967
-
-namespace A209615
-
-/-- `(-1)^((floor(n/(xor(n, n+1)+1))+val(n+1, 2))%2)` -/
-def P5061540256953228967.Spec : Prop :=
-  ∀ n, P5061540256953228967.a n = (A209615 (n + 1) : ℚ)
 
 end A209615
 
@@ -6509,21 +6486,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209642.P13096728917158833457
-
-/-! ## A209642.P14076770709339982823
-
-`A014486(A209643(A209861(n)%A000079(n)))`
--/
-
-namespace A209642.P14076770709339982823
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014486 (A209643 (Int.tmod (A209861 n) (A000079 n)).toNat).toNat
-
-end
-
-end A209642.P14076770709339982823
 
 /-! ## A209642.P12745839780758221138
 

@@ -10090,24 +10090,6 @@ end
 
 end A112664.P1762157643795222304
 
-/-! ## A112664.P9429942294075832414
-
-`record[A114728(n+1)%A271269(n+5)]`
--/
-
-namespace A112664.P9429942294075832414
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A114728 (n + 1)) (A271269 (n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A112664.P9429942294075832414
-
 /-!
 # A112666: Semiprimes n such that 3*n + 4 is a square.
 

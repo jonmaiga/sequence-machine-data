@@ -2074,26 +2074,26 @@ end
 
 end A177025.P17737483211127025437
 
-/-! ## A177025.P16775880571671265103
+/-! ## A177025.P970884464648226911
 
-`∑[Δ[A129654(2+n)]%7]`
+`∑[Δ[A129654(2+n)]]`
 -/
 
-namespace A177025.P16775880571671265103
+namespace A177025.P970884464648226911
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A129654 (2 + n)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 7
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A177025.P16775880571671265103
+end A177025.P970884464648226911
 
 /-! ## A177025.P6973800317560174341
 
@@ -5570,21 +5570,6 @@ end A177060
 
 The programs for A177062, there is no canonical definition to state claims against.
 -/
-
-/-! ## A177062.P14145781218492499151
-
-`A227185(2*n+1)%A003865(n+5)*A124778(n)`
--/
-
-namespace A177062.P14145781218492499151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A227185 (2 * n + 1)) (A003865 (n + 5)) * A124778 n
-
-end
-
-end A177062.P14145781218492499151
 
 /-! ## A177062.P9797563511996456231
 

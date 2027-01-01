@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -46,7 +47,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -3053,21 +3054,6 @@ end
 
 end A242414.P132902718319806644
 
-/-! ## A242414.P2948554306495042753
-
-`A085924(n+1)%A004733(n)`
--/
-
-namespace A242414.P2948554306495042753
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A085924 (n + 1)) (A004733 n)
-
-end
-
-end A242414.P2948554306495042753
-
 /-! ## A242414.P11699954766634051616
 
 `and(A003261(n+1), A085924(n+1))`
@@ -3217,21 +3203,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242414.P7245016749528701900
-
-/-! ## A242414.P11572365709750317814
-
-`A085924(n+1)%A001550(n)`
--/
-
-namespace A242414.P11572365709750317814
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A085924 (n + 1)) (A001550 n)
-
-end
-
-end A242414.P11572365709750317814
 
 /-!
 # A242415: Reverse the deltas of indices of distinct primes in the prime factorization of n.
@@ -6327,21 +6298,6 @@ end
 
 end A242443.P17758124735153455320
 
-/-! ## A242443.P18007565870153169968
-
-`A165053(A299407(n)%A006598(n+3))`
--/
-
-namespace A242443.P18007565870153169968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165053 (Int.tmod (A299407 n) (A006598 (n + 3))).toNat
-
-end
-
-end A242443.P18007565870153169968
-
 /-! ## A242443.P13409717754468353871
 
 `A333860(n+1)+Δ[A333870(A333882(n))]`
@@ -6511,21 +6467,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242447.P1062404465304032516
-
-/-! ## A242447.P6800684036640482501
-
-`A072660(A271423(n)%A352224(n+1))`
--/
-
-namespace A242447.P6800684036640482501
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072660 (Int.tmod (A271423 n) (A352224 (n + 1))).toNat
-
-end
-
-end A242447.P6800684036640482501
 
 /-!
 # A242448: Number of distinct linear polynomials b+c*x in row n of array generated as in Comments.
@@ -6739,21 +6680,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242451.P7199969195713990937
-
-/-! ## A242451.P18344916046646139396
-
-`A353852(A238341(n)%A132382(3*n+4))`
--/
-
-namespace A242451.P18344916046646139396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353852 (Int.tmod (A238341 n) (A132382 (3 * n + 4))).toNat
-
-end
-
-end A242451.P18344916046646139396
 
 /-!
 # A242452: Number of length n words on {1,2,3} with no more than one consecutive 1 and no more than two consecutive 2's and no more than three consecutive 3's.
@@ -7595,21 +7521,6 @@ end A242459.P3032891074139106034
 
 The programs for A242460, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242460.P1185585190666921714
-
-`A008472(A328026(n+2)%A305676(n+1))`
--/
-
-namespace A242460.P1185585190666921714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008472 (Int.tmod (A328026 (n + 2)) (A305676 (n + 1))).toNat
-
-end
-
-end A242460.P1185585190666921714
 
 /-! ## A242460.P8243942222813330696
 

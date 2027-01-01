@@ -806,25 +806,6 @@ end
 
 end A392518.P3001212032311653795
 
-/-! ## A392518.P13439265292741550877
-
-`A391447(comp[A291917(n+2)%A030515(n+1)])`
--/
-
-namespace A392518.P13439265292741550877
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291917 (n + 2)) (A030515 (n + 1))
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A391447 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
-
-end
-
-end A392518.P13439265292741550877
-
 /-!
 # A392521: Irregular table: apply Ducci map to each binary string of length n-1 in order and read as binary digits to get the terms of row n.
 
@@ -2654,32 +2635,6 @@ namespace A392546
 /-- `C(val(n+1, 2), A275484(2*n+1))+C(n+4, 4)` -/
 def P12472916478323856015.Spec : Prop :=
   ∀ n, (P12472916478323856015.a n : ℤ) = A392546 n
-
-end A392546
-
-/-! ## A392546.P4691756113713501502
-
-`∑[A392545(n)%A321640(n)]`
--/
-
-namespace A392546.P4691756113713501502
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A392545 n) (A321640 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A392546.P4691756113713501502
-
-namespace A392546
-
-/-- `∑[A392545(n)%A321640(n)]` -/
-def P4691756113713501502.Spec : Prop :=
-  ∀ n, P4691756113713501502.a n = A392546 n
 
 end A392546
 

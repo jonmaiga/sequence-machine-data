@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1505,32 +1504,6 @@ namespace A138918
 /-- `eq[1, A167020(3*(n+1))]+1` -/
 def P13701098480547347382.Spec : Prop :=
   ∀ n, (P13701098480547347382.a n : ℤ) = A138918 (n + 1)
-
-end A138918
-
-/-! ## A138918.P10154648073422796310
-
-`ceil(p?[A265035(3*(n+1))]%A265038(3*(n+1))/18)`
--/
-
-namespace A138918.P10154648073422796310
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265035 (3 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A265038 (3 * (n + 1))) : ℚ) / 18⌉
-
-end
-
-end A138918.P10154648073422796310
-
-namespace A138918
-
-/-- `ceil(p?[A265035(3*(n+1))]%A265038(3*(n+1))/18)` -/
-def P10154648073422796310.Spec : Prop :=
-  ∀ n, P10154648073422796310.a n = A138918 (n + 1)
 
 end A138918
 
@@ -4665,21 +4638,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138953.P14864830510483598589
-
-/-! ## A138953.P8920524745352078325
-
-`A225580(A028310(n))%(A028310(n)%A017128(n))`
--/
-
-namespace A138953.P8920524745352078325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225580 (A028310 n).toNat) (Int.tmod (A028310 n) (A017128 n))
-
-end
-
-end A138953.P8920524745352078325
 
 /-! ## A138953.P9986510108575593261
 
@@ -9302,21 +9260,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A138980.P18061503960609092421
-
-/-! ## A138980.P18282510555533223277
-
-`A000265(A049561(n+1)%A383815(n+1))`
--/
-
-namespace A138980.P18282510555533223277
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000265 (Int.tmod (A049561 (n + 1)) (A383815 (n + 1))).toNat
-
-end
-
-end A138980.P18282510555533223277
 
 /-! ## A138980.P17073918025680186613
 

@@ -39,6 +39,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -103,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2231,21 +2231,6 @@ end
 
 end A339733.P2212590012083187525
 
-/-! ## A339733.P17473953939277264035
-
-`A000720(A204143(n+1)%A167983(n+3))`
--/
-
-namespace A339733.P17473953939277264035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (Int.tmod (A204143 (n + 1)) (A167983 (n + 3))).toNat
-
-end
-
-end A339733.P17473953939277264035
-
 /-!
 # A339734: Dirichlet g.f.: Product_{k>=2} 1 / (1 + k^(-s))^8.
 
@@ -2982,36 +2967,6 @@ end
 
 end A339741.P921357955883033437
 
-/-! ## A339741.P16284281006625497817
-
-`A212167(n+1)%A004733(n)`
--/
-
-namespace A339741.P16284281006625497817
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212167 (n + 1)) (A004733 n)
-
-end
-
-end A339741.P16284281006625497817
-
-/-! ## A339741.P44014703344496133
-
-`A382075(n+1)%A004733(n)`
--/
-
-namespace A339741.P44014703344496133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382075 (n + 1)) (A004733 n)
-
-end
-
-end A339741.P44014703344496133
-
 /-! ## A339741.P14733292000007496493
 
 `and(A003261(n+1), A212167(n+1))`
@@ -3245,21 +3200,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339742.P16406634903962593166
-
-/-! ## A339742.P9699452673838180200
-
-`A051162(A050326(n+1)%A046700(n+4))`
--/
-
-namespace A339742.P9699452673838180200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051162 (Int.tmod (A050326 (n + 1)) (A046700 (n + 4))).toNat
-
-end
-
-end A339742.P9699452673838180200
 
 /-! ## A339742.P11840850954260071284
 
@@ -5218,35 +5158,6 @@ namespace A339765
 /-- `∑[2%(Δ[floor(n/ϕ)]+2)-1]` -/
 def P4660781691654092712.Spec : Prop :=
   ∀ n, P4660781691654092712.a n = A339765 (n + 1)
-
-end A339765
-
-/-! ## A339765.P9790470884130367703
-
-`∑[2*Δ[floor(n/ϕ)]%2-1]`
--/
-
-namespace A339765.P9790470884130367703
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.goldenRatio⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (f2 (n + 1) - f2 n) 2 - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339765.P9790470884130367703
-
-namespace A339765
-
-/-- `∑[2*Δ[floor(n/ϕ)]%2-1]` -/
-def P9790470884130367703.Spec : Prop :=
-  ∀ n, P9790470884130367703.a n = A339765 (n + 1)
 
 end A339765
 

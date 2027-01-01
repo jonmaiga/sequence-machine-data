@@ -127,27 +127,6 @@ end
 
 end A203302.P4357524555810960170
 
-/-! ## A203302.P8966687588433946372
-
-`∑[runs[round((n+1)^(2/3))]%13]`
--/
-
-namespace A203302.P8966687588433946372
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((n + 1 : ℝ) ^ ((2 : ℚ) / 3 : ℝ))
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f2 j ≠ f2 (j - 1)) n) % 13
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A203302.P8966687588433946372
-
 /-! ## A203302.P4595219487931681367
 
 `∑[and(15, runs[round((n+1)^(2/3))])]`
@@ -204,27 +183,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A203302.P13081676060757199257
-
-/-! ## A203302.P17572408982584153372
-
-`∑[Δ[floor(((2*n+1)/2)^(3/2))]%13]`
--/
-
-namespace A203302.P17572408982584153372
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((2 * n + 1 : ℚ) / 2 : ℝ) ^ ((3 : ℚ) / 2 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 13
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A203302.P17572408982584153372
 
 /-! ## A203302.P3424350875223860875
 
@@ -479,36 +437,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A203304.P6376249936687806762
-
-/-! ## A203304.P7122010628158344554
-
-`A209930(n+1)%A061619(n)`
--/
-
-namespace A203304.P7122010628158344554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209930 (n + 1)) (A061619 n)
-
-end
-
-end A203304.P7122010628158344554
-
-/-! ## A203304.P5804148735555521872
-
-`A209930(n+1)%A061611(n)`
--/
-
-namespace A203304.P5804148735555521872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209930 (n + 1)) (A061611 n)
-
-end
-
-end A203304.P5804148735555521872
 
 /-! ## A203304.P4907626920124883620
 
@@ -5474,21 +5402,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203397.P10828721328418471011
-
-/-! ## A203397.P17800069873835846001
-
-`A004207(A157212(n)%A367770(n))`
--/
-
-namespace A203397.P17800069873835846001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004207 (Int.tmod (A157212 n) (A367770 n)).toNat
-
-end
-
-end A203397.P17800069873835846001
 
 /-!
 # A203398: T(n,k), a triangular array read by rows, is the number of classes of equivalent 2-color n-bead necklaces (turning over is not allowed) that have k necklaces.

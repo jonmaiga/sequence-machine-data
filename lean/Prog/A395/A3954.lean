@@ -28,7 +28,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
-import Seq.B001.C009
+import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C014
 import Seq.B001.C015
@@ -1051,29 +1051,29 @@ theorem P18346761836883339857.correct : P18346761836883339857.Spec := by
 
 end A395435
 
-/-! ## A395435.P5065509522860725412
+/-! ## A395435.P2142875766019495104
 
-`A048146(n+1)+∏{p}[n+1, 2%#²]`
+`A048146(n+1)+∏{p}[n+1, 2]`
 -/
 
-namespace A395435.P5065509522860725412
+namespace A395435.P2142875766019495104
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048146 (n + 1) + ((∏ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℤ)
+  A048146 (n + 1) + ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ)
 
 end
 
-end A395435.P5065509522860725412
+end A395435.P2142875766019495104
 
 namespace A395435
 
-/-- `A048146(n+1)+∏{p}[n+1, 2%#²]` -/
-def P5065509522860725412.Spec : Prop :=
-  ∀ n, P5065509522860725412.a n = A395435 (n + 1)
+/-- `A048146(n+1)+∏{p}[n+1, 2]` -/
+def P2142875766019495104.Spec : Prop :=
+  ∀ n, P2142875766019495104.a n = A395435 (n + 1)
 
 end A395435
 

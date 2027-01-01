@@ -2034,21 +2034,6 @@ end
 
 end A371735.P11967445871937390516
 
-/-! ## A371735.P7243046904724777604
-
-`A333381(A346702(n)%A270890(n+2))`
--/
-
-namespace A371735.P7243046904724777604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333381 (Int.tmod (A346702 n) (A270890 (n + 2))).toNat
-
-end
-
-end A371735.P7243046904724777604
-
 /-! ## A371735.P14587245842240397824
 
 `and(A336137(n), A362920(n))`
@@ -2264,21 +2249,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371737.P5385347943201199278
-
-/-! ## A371737.P8008715977810438958
-
-`A000009(n)%(A371736(n)%A388736(3*n+5))`
--/
-
-namespace A371737.P8008715977810438958
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000009 n) (Int.tmod (A371736 n) (A388736 (3 * n + 5)))
-
-end
-
-end A371737.P8008715977810438958
 
 /-!
 # A371738: Numbers with non-quanimous binary indices. Numbers whose binary indices have only one set partition with all equal block-sums.

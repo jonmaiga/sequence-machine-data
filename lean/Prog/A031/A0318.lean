@@ -9,7 +9,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
-import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
@@ -485,32 +485,6 @@ namespace A031876
 /-- `floor(a(n-1)+n^(1/3))` -/
 def P6604462543803205558.Spec : Prop :=
   ∀ n, P6604462543803205558.a n = A031876 n
-
-end A031876
-
-/-! ## A031876.P16864440980162766387
-
-`∑[floor(n^(1/3))]%(6*n²+1)`
--/
-
-namespace A031876.P16864440980162766387
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) ^ ((1 : ℚ) / 3 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (6 * n ^ 2 + 1 : ℤ)
-
-end
-
-end A031876.P16864440980162766387
-
-namespace A031876
-
-/-- `∑[floor(n^(1/3))]%(6*n²+1)` -/
-def P16864440980162766387.Spec : Prop :=
-  ∀ n, P16864440980162766387.a n = A031876 n
 
 end A031876
 

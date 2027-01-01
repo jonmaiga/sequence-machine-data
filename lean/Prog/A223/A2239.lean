@@ -844,6 +844,35 @@ def P9624832113175026380.Spec : Prop :=
 
 end A223910
 
+/-! ## A223910.P11189903316327004037
+
+`eq[2, A283442(a(and(n, 2*n)))]` with `a(0)=2`
+-/
+
+namespace A223910.P11189903316327004037
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.rec [2] fun n f2 =>
+  A283442 (f2 (Nat.land n (2 * n))).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
+
+end
+
+end A223910.P11189903316327004037
+
+namespace A223910
+
+/-- `eq[2, A283442(a(and(n, 2*n)))]` -/
+def P11189903316327004037.Spec : Prop :=
+  ∀ n, (P11189903316327004037.a n : ℤ) = A223910 (n + 1)
+
+end A223910
+
 /-! ## A223910.P7264733689583435168
 
 `eq[0, A000007(2*a(and(n, 2*n)))]` with `a(0)=0`
@@ -870,35 +899,6 @@ namespace A223910
 /-- `eq[0, A000007(2*a(and(n, 2*n)))]` -/
 def P7264733689583435168.Spec : Prop :=
   ∀ n, (P7264733689583435168.a n : ℤ) = A223910 (n + 1)
-
-end A223910
-
-/-! ## A223910.P14455785430405551077
-
-`eq[2, A283442(a(and(n, 2*n)))%3]` with `a(0)=2`
--/
-
-namespace A223910.P14455785430405551077
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [2] fun n f2 =>
-  Int.tmod (A283442 (f2 (Nat.land n (2 * n))).toNat) 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A223910.P14455785430405551077
-
-namespace A223910
-
-/-- `eq[2, A283442(a(and(n, 2*n)))%3]` -/
-def P14455785430405551077.Spec : Prop :=
-  ∀ n, (P14455785430405551077.a n : ℤ) = A223910 (n + 1)
 
 end A223910
 

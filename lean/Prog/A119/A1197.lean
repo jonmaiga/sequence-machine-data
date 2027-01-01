@@ -96,13 +96,11 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
@@ -3310,36 +3308,6 @@ end A119713
 The programs for A119718, there is no canonical definition to state claims against.
 -/
 
-/-! ## A119718.P15695338170014377767
-
-`A263648(A115060(n+1)%A270831(3*n+4))`
--/
-
-namespace A119718.P15695338170014377767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263648 (Int.tmod (A115060 (n + 1)) (A270831 (3 * n + 4))).toNat
-
-end
-
-end A119718.P15695338170014377767
-
-/-! ## A119718.P11135141468494432600
-
-`A263648(A115060(n+1)%A006804(n))`
--/
-
-namespace A119718.P11135141468494432600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263648 (Int.tmod (A115060 (n + 1)) (A006804 n)).toNat
-
-end
-
-end A119718.P11135141468494432600
-
 /-! ## A119718.P768131161053261941
 
 `A263648(A062399(n+1))`
@@ -3603,21 +3571,6 @@ end A119723.P439150401602590513
 
 The programs for A119724, there is no canonical definition to state claims against.
 -/
-
-/-! ## A119724.P4700593790171482109
-
-`(T(n-1,k)-T(n-1,k-1))%A038119(n+1)` with `a(0)=1, a(1)=1`
--/
-
-namespace A119724.P4700593790171482109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (SequenceMachineLib.triUp a n - SequenceMachineLib.triUpLeft a n) (A038119 (n + 1))
-
-end
-
-end A119724.P4700593790171482109
 
 /-! ## A119724.P11120996173471823179
 

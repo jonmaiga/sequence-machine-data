@@ -7756,29 +7756,29 @@ theorem P14907623755703960831.correct : P14907623755703960831.Spec := by
 
 end A244375
 
-/-! ## A244375.P11022548787504302615
+/-! ## A244375.P98691488594483066
 
-`(gcd(2, n+1)²-Δ[floor(n/2)%(n+1)])*A113447(n+1)`
+`(gcd(2, n+1)²-Δ[floor(n/2)])*A113447(n+1)`
 -/
 
-namespace A244375.P11022548787504302615
+namespace A244375.P98691488594483066
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℚ) / 2⌋ (n + 1 : ℤ)
+  ⌊(n : ℚ) / 2⌋
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ((Nat.gcd 2 (n + 1) ^ 2 : ℤ) - (f1 (n + 1) - f1 n)) * A113447 (n + 1)
 
 end
 
-end A244375.P11022548787504302615
+end A244375.P98691488594483066
 
 namespace A244375
 
-/-- `(gcd(2, n+1)²-Δ[floor(n/2)%(n+1)])*A113447(n+1)` -/
-def P11022548787504302615.Spec : Prop :=
-  ∀ n, P11022548787504302615.a n = A244375 (n + 1)
+/-- `(gcd(2, n+1)²-Δ[floor(n/2)])*A113447(n+1)` -/
+def P98691488594483066.Spec : Prop :=
+  ∀ n, P98691488594483066.a n = A244375 (n + 1)
 
 end A244375
 

@@ -98,6 +98,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -674,12 +675,12 @@ The programs for A071701, the canonical program `A071701.P18388032048899093452` 
 The definition of A071701 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A071701.P4284313113769987855
+/-! ## A071701.P2096570655332103998
 
-`∑[char[p?[p?[4*n-1]-2]-1]]%(n+3)`
+`∑[char[p?[p?[4*n-1]-2]-1]]`
 -/
 
-namespace A071701.P4284313113769987855
+namespace A071701.P2096570655332103998
 noncomputable section
 
 def f4 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -696,17 +697,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 3)
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A071701.P4284313113769987855
+end A071701.P2096570655332103998
 
 namespace A071701
 
-/-- `∑[char[p?[p?[4*n-1]-2]-1]]%(n+3)` -/
-def P4284313113769987855.Spec : Prop :=
-  ∀ n, (P4284313113769987855.a n : ℤ) = A071701 (n + 1)
+/-- `∑[char[p?[p?[4*n-1]-2]-1]]` -/
+def P2096570655332103998.Spec : Prop :=
+  ∀ n, (P2096570655332103998.a n : ℤ) = A071701 (n + 1)
 
 end A071701
 
@@ -17397,21 +17398,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071792.P10093955647048980192
-
-/-! ## A071792.P12666317490882745696
-
-`A010879(A000572(n+1)%A048363(n+1))`
--/
-
-namespace A071792.P12666317490882745696
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010879 (Int.tmod (A000572 (n + 1)) (A048363 (n + 1))).toNat
-
-end
-
-end A071792.P12666317490882745696
 
 /-! ## A071792.P4886855969809391626
 

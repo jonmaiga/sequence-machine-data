@@ -19,7 +19,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
@@ -8150,29 +8149,6 @@ def P10883685919352892189.Spec : Prop :=
 
 end A160399
 
-/-! ## A160399.P10433680293732962239
-
-`A101509(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A160399.P10433680293732962239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A101509 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A160399.P10433680293732962239
-
-namespace A160399
-
-/-- `A101509(n%A000040(n))+a(n-1)` -/
-def P10433680293732962239.Spec : Prop :=
-  ∀ n, P10433680293732962239.a n = A160399 (n + 1)
-
-end A160399
-
 /-! ## A160399.P12222388971659150300
 
 `a(n-1)+lcm(A033999(n), A101509(n))` with `a(0)=1`
@@ -8196,29 +8172,6 @@ def P12222388971659150300.Spec : Prop :=
 
 end A160399
 
-/-! ## A160399.P9123115110810879739
-
-`A101509(n)+a(n-1)%A101509(n+1)` with `a(0)=1`
--/
-
-namespace A160399.P9123115110810879739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A101509 n + Int.tmod (a (n - 1)) (A101509 (n + 1))
-
-end
-
-end A160399.P9123115110810879739
-
-namespace A160399
-
-/-- `A101509(n)+a(n-1)%A101509(n+1)` -/
-def P9123115110810879739.Spec : Prop :=
-  ∀ n, P9123115110810879739.a n = A160399 (n + 1)
-
-end A160399
-
 /-! ## A160399.P12058244234794449129
 
 `∑{#}[n, C(n+1, #+1)*A000005(#+1)]`
@@ -8235,29 +8188,6 @@ def P12058244234794449129.Spec : Prop :=
 theorem P12058244234794449129.correct : P12058244234794449129.Spec := by
   intro n
   simp only [A160399, Nat.add_sub_cancel]
-
-end A160399
-
-/-! ## A160399.P2818785262471407021
-
-`a(n-1)+A101509(n)%A126431(n)` with `a(0)=1`
--/
-
-namespace A160399.P2818785262471407021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A101509 n) (A126431 n)
-
-end
-
-end A160399.P2818785262471407021
-
-namespace A160399
-
-/-- `a(n-1)+A101509(n)%A126431(n)` -/
-def P2818785262471407021.Spec : Prop :=
-  ∀ n, P2818785262471407021.a n = A160399 (n + 1)
 
 end A160399
 

@@ -109,6 +109,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -6958,30 +6959,30 @@ def P14853350247206836960.Spec : Prop :=
 
 end A095140
 
-/-! ## A095140.P1056903095486217305
+/-! ## A095140.P1709760570990104072
 
-`((A153491(n)-2)%10)%5`
+`(A153491(n)-2)%5`
 -/
 
-namespace A095140.P1056903095486217305
+namespace A095140.P1709760570990104072
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A153491 n - 2) 10) 5
+  Int.tmod (A153491 n - 2) 5
 
 end
 
-end A095140.P1056903095486217305
+end A095140.P1709760570990104072
 
 namespace A095140
 
-/-- `((A153491(n)-2)%10)%5` -/
-def P1056903095486217305.Spec : Prop :=
-  ∀ n, P1056903095486217305.a n = A095140 n
+/-- `(A153491(n)-2)%5` -/
+def P1709760570990104072.Spec : Prop :=
+  ∀ n, P1709760570990104072.a n = A095140 n
 
 /-- Found by the tactic `unfold_grind_references`. -/
-theorem P1056903095486217305.correct : P1056903095486217305.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A095140] [A095140.P1056903095486217305.a, A095140.P7269654166790434002.a] [A153491, A153491.P5433564092227727412.a, A007318, A007318.P11755526479805562006.a]
+theorem P1709760570990104072.correct : P1709760570990104072.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A095140] [A095140.P1709760570990104072.a, A095140.P7269654166790434002.a] [A153491, A153491.P5433564092227727412.a, A007318, A007318.P11755526479805562006.a]
 
 end A095140
 
@@ -11775,21 +11776,6 @@ end A095163.P3314833407242066388
 The programs for A095164, there is no canonical definition to state claims against.
 -/
 
-/-! ## A095164.P6548729807714584916
-
-`(n+1)*A075388(n+1)%32`
--/
-
-namespace A095164.P6548729807714584916
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * Int.tmod (A075388 (n + 1)) 32
-
-end
-
-end A095164.P6548729807714584916
-
 /-! ## A095164.P17343966588996568998
 
 `(n+1)*A075388(A069782(n+1))`
@@ -14369,34 +14355,6 @@ theorem P1514599706685779946.correct : P1514599706685779946.Spec := by
   sequence_tactic Tactics.unfold_references [A095190] [A095190.P1514599706685779946.a, A095190.P13459185923934876190.a] [A010060, A010060.P3080921269106500717.a, A179020, A179020.P13298888622046712416.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A005187, A005187.P3874015513960485494.a] {features := []}
 
 end A095190
-
-/-!
-# A095191: Composites k such that k + A001414(k) is a semiprime.
-
-The programs for A095191, there is no canonical definition to state claims against.
--/
-
-/-! ## A095191.P14289300222248050617
-
-`∪[A050707(3*n+4), A050706(n+1)]%A057874(n)`
--/
-
-namespace A095191.P14289300222248050617
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050707 (3 * n + 4)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050706 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A057874 n)
-
-end
-
-end A095191.P14289300222248050617
 
 /-!
 # A095192: Smallest semiprime with same leading digits as n!.

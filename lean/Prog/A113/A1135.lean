@@ -4320,24 +4320,6 @@ end
 
 end A113536.P6207971688863559258
 
-/-! ## A113536.P17909303984658474681
-
-`sqrt(p?[A241749(n)]%A030514(n+1)-13)`
--/
-
-namespace A113536.P17909303984658474681
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241749 n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A030514 (n + 1)) - 13 : ℝ)
-
-end
-
-end A113536.P17909303984658474681
-
 /-!
 # A113537: Numbers k such that k^2 + 11 and k^2 + 13 are primes.
 
@@ -6304,21 +6286,6 @@ end
 
 end A113552.P5628890152061782841
 
-/-! ## A113552.P4506678795627263665
-
-`A304752(n+1)%A185798(A191022(n+1))`
--/
-
-namespace A113552.P4506678795627263665
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304752 (n + 1)) (A185798 (A191022 (n + 1)).toNat)
-
-end
-
-end A113552.P4506678795627263665
-
 /-!
 # A113553: Numbers k such that A113552(k) is odd.
 
@@ -7937,24 +7904,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A113587.P35137046055956317
-
-/-! ## A113587.P11517417656255092127
-
-`p?[A083971(n+1)%A078862(n+1)]`
--/
-
-namespace A113587.P11517417656255092127
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A083971 (n + 1)) (A078862 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A113587.P11517417656255092127
 
 /-! ## A113587.P2088792744330094274
 

@@ -6002,29 +6002,6 @@ theorem P5420786145344540792.correct : P5420786145344540792.Spec := by
 
 end A293327
 
-/-! ## A293327.P4365171396716556445
-
-`(ceil(2^n/sqrt(3))-1)%ceil(sqrt(3)*2^n)`
--/
-
-namespace A293327.P4365171396716556445
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈(2 ^ n : ℝ) / Real.sqrt (3 : ℝ)⌉ - 1) ⌈Real.sqrt (3 : ℝ) * (2 ^ n : ℝ)⌉
-
-end
-
-end A293327.P4365171396716556445
-
-namespace A293327
-
-/-- `(ceil(2^n/sqrt(3))-1)%ceil(sqrt(3)*2^n)` -/
-def P4365171396716556445.Spec : Prop :=
-  ∀ n, P4365171396716556445.a n = A293327 n
-
-end A293327
-
 /-! ## A293327.P16227475136476677468
 
 `∑[A293329(n)]-A293329(n)`
@@ -9605,52 +9582,6 @@ def P7654588524468339714.Spec : Prop :=
 
 end A293339
 
-/-! ## A293339.P13615583317543793608
-
-`floor(2^n/e)%A291675(n+1)`
--/
-
-namespace A293339.P13615583317543793608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(2 ^ n : ℝ) / Real.exp 1⌋ (A291675 (n + 1))
-
-end
-
-end A293339.P13615583317543793608
-
-namespace A293339
-
-/-- `floor(2^n/e)%A291675(n+1)` -/
-def P13615583317543793608.Spec : Prop :=
-  ∀ n, P13615583317543793608.a n = A293339 n
-
-end A293339
-
-/-! ## A293339.P4852057505054007391
-
-`floor(2^n/e)%A305160(n)`
--/
-
-namespace A293339.P4852057505054007391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(2 ^ n : ℝ) / Real.exp 1⌋ (A305160 n)
-
-end
-
-end A293339.P4852057505054007391
-
-namespace A293339
-
-/-- `floor(2^n/e)%A305160(n)` -/
-def P4852057505054007391.Spec : Prop :=
-  ∀ n, P4852057505054007391.a n = A293339 n
-
-end A293339
-
 /-!
 # A293340: Least integer k such that k/2^n > 1/e.
 
@@ -12869,36 +12800,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A293387.P1046306395564239888
-
-/-! ## A293387.P6327805754279883496
-
-`sqrt(A262930(n)^(2%A000096(n+1)))`
--/
-
-namespace A293387.P6327805754279883496
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt ((A262930 n : ℚ) ^ (Int.tmod 2 (A000096 (n + 1)) : ℤ) : ℝ)
-
-end
-
-end A293387.P6327805754279883496
-
-/-! ## A293387.P15940808400809954518
-
-`sqrt(A262930(n)*A262930(n%(n+1)))`
--/
-
-namespace A293387.P15940808400809954518
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A262930 n * A262930 (n % (n + 1)) : ℝ)
-
-end
-
-end A293387.P15940808400809954518
 
 /-! ## A293387.P1772624393166795870
 

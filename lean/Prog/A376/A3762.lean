@@ -350,21 +350,6 @@ end
 
 end A376203.P7308167234717508319
 
-/-! ## A376203.P698954045135154257
-
-`A376202(2*n+1)%A048760(A062671(n+1))/2`
--/
-
-namespace A376203.P698954045135154257
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A376202 (2 * n + 1)) (A048760 (A062671 (n + 1)).toNat) : ℚ) / 2
-
-end
-
-end A376203.P698954045135154257
-
 /-!
 # A376206: Prime indices of triangular numbers k such that either k + 1 or k - 2 is prime.
 
@@ -4746,36 +4731,6 @@ def P14030068633923779886.Spec : Prop :=
 theorem P14030068633923779886.correct : P14030068633923779886.Spec := by
   intro n
   simp only [A376279, Nat.add_sub_cancel]
-
-end A376279
-
-/-! ## A376279.P7034358635700935033
-
-`∪[3*n, n*n²]%A014206(n)`
--/
-
-namespace A376279.P7034358635700935033
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * n ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∨ ∃ j, f2 j = x) n : ℤ) (A014206 n)
-
-end
-
-end A376279.P7034358635700935033
-
-namespace A376279
-
-/-- `∪[3*n, n*n²]%A014206(n)` -/
-def P7034358635700935033.Spec : Prop :=
-  ∀ n, P7034358635700935033.a n = A376279 (n + 1)
 
 end A376279
 

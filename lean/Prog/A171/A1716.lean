@@ -105,7 +105,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -2353,32 +2352,32 @@ def P1332897430010355307.Spec : Prop :=
 
 end A171615
 
-/-! ## A171615.P2605958486585804261
+/-! ## A171615.P1640165019263563595
 
-`eq[0, ((A065796(n+1)+n)%2)%12]+1`
+`eq[0, (A065796(n+1)+n)%2]+1`
 -/
 
-namespace A171615.P2605958486585804261
+namespace A171615.P1640165019263563595
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   0
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A065796 (n + 1) + (n : ℤ)) 2) 12
+  Int.tmod (A065796 (n + 1) + (n : ℤ)) 2
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
 
 end
 
-end A171615.P2605958486585804261
+end A171615.P1640165019263563595
 
 namespace A171615
 
-/-- `eq[0, ((A065796(n+1)+n)%2)%12]+1` -/
-def P2605958486585804261.Spec : Prop :=
-  ∀ n, (P2605958486585804261.a n : ℤ) = A171615 (n + 1)
+/-- `eq[0, (A065796(n+1)+n)%2]+1` -/
+def P1640165019263563595.Spec : Prop :=
+  ∀ n, (P1640165019263563595.a n : ℤ) = A171615 (n + 1)
 
 end A171615
 
@@ -8387,21 +8386,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171660.P4218421973512097374
-
-/-! ## A171660.P11798699218131858180
-
-`A060765((A112316(n)+A074060(n+3))%A177686(n+1))`
--/
-
-namespace A171660.P11798699218131858180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060765 (Int.tmod (A112316 n + A074060 (n + 3)) (A177686 (n + 1))).toNat
-
-end
-
-end A171660.P11798699218131858180
 
 /-!
 # A171661: Triangle T(n,k) (n >= 0, 0 <= k <= n) read by rows: T(n,0) = T(n,1) = A000984(n); for n >= 2 and k >= 2, T(n,k) = T(n,k-1) - T(n-1,k-2).

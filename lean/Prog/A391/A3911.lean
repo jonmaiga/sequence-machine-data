@@ -92,7 +92,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
@@ -5633,29 +5632,6 @@ namespace A391185
 /-- `floor(A000203(n+1)/gcd(A139206(n+1), n+1))` -/
 def P14184941779018481254.Spec : Prop :=
   ∀ n, P14184941779018481254.a n = A391185 (n + 1)
-
-end A391185
-
-/-! ## A391185.P12044292448205960211
-
-`A000203(A391186(n+1)%A108318(n+1))`
--/
-
-namespace A391185.P12044292448205960211
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (Int.tmod (A391186 (n + 1)) (A108318 (n + 1))).toNat
-
-end
-
-end A391185.P12044292448205960211
-
-namespace A391185
-
-/-- `A000203(A391186(n+1)%A108318(n+1))` -/
-def P12044292448205960211.Spec : Prop :=
-  ∀ n, P12044292448205960211.a n = A391185 (n + 1)
 
 end A391185
 

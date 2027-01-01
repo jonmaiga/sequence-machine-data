@@ -77,7 +77,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
@@ -5569,24 +5568,6 @@ end A220793.P13640930295221239382
 
 The programs for A220794, there is no canonical definition to state claims against.
 -/
-
-/-! ## A220794.P5221176117764514311
-
-`A220959(n+1)%p?[50*(n+1)²+1]`
--/
-
-namespace A220794.P5221176117764514311
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  50 * (n + 1) ^ 2 + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A220959 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A220794.P5221176117764514311
 
 /-! ## A220794.P2493641932432087613
 

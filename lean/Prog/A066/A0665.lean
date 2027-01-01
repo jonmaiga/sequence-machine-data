@@ -7366,36 +7366,6 @@ end A066539.P7726942605988367393
 The programs for A066540, there is no canonical definition to state claims against.
 -/
 
-/-! ## A066540.P2682259749228962610
-
-`A209875(n+1)%A063064(n)`
--/
-
-namespace A066540.P2682259749228962610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209875 (n + 1)) (A063064 n)
-
-end
-
-end A066540.P2682259749228962610
-
-/-! ## A066540.P17054207719131761252
-
-`A209875(n+1)%A034820(n)`
--/
-
-namespace A066540.P17054207719131761252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A209875 (n + 1)) (A034820 n)
-
-end
-
-end A066540.P17054207719131761252
-
 /-! ## A066540.P9483888583714777150
 
 `A270418(A209875(n+1))`
@@ -8073,24 +8043,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A066548.P954623177844256771
-
-/-! ## A066548.P1198153247716209341
-
-`Δ[A054632(C(n+1, 2))%A000040(n+1)²]`
--/
-
-namespace A066548.P1198153247716209341
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A054632 (Nat.choose (n + 1) 2)) (A000040 (n + 1) ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A066548.P1198153247716209341
 
 /-! ## A066548.P17028829082176334935
 
@@ -12053,28 +12005,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A066591.P6603567947894125017
-
-/-! ## A066591.P7136356447771848448
-
-`∪[A167535(n+1)%A106808(n+1), A061246(n+2)]`
--/
-
-namespace A066591.P7136356447771848448
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A167535 (n + 1)) (A106808 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061246 (n + 2)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A066591.P7136356447771848448
 
 /-! ## A066591.P16682835076023255684
 

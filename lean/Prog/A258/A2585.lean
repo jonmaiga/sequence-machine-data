@@ -4809,23 +4809,20 @@ end A258583.P4994114740119494219
 The programs for A258585, there is no canonical definition to state claims against.
 -/
 
-/-! ## A258585.P7398294988427236807
+/-! ## A258585.P17034990527030607445
 
-`2^((n+1)%Δ[10^n])-A089867(A332870(n))`
+`2^(n+1)-A089867(A332870(n))`
 -/
 
-namespace A258585.P7398294988427236807
+namespace A258585.P17034990527030607445
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  10 ^ n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (Int.tmod (n + 1 : ℤ) ((f1 (n + 1) : ℤ) - (f1 n : ℤ)) : ℤ) - (A089867 (A332870 n).toNat : ℚ)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ (n + 1) : ℤ) - A089867 (A332870 n).toNat
 
 end
 
-end A258585.P7398294988427236807
+end A258585.P17034990527030607445
 
 /-! ## A258585.P9650318727543220028
 

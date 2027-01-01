@@ -81,7 +81,6 @@ import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
-import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -1489,36 +1488,6 @@ end
 
 end A064514.P9488765059588714344
 
-/-! ## A064514.P10832663126577190176
-
-`A025679(n+1)+A064515(n+1)%A064527(n+1)`
--/
-
-namespace A064514.P10832663126577190176
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025679 (n + 1) + Int.tmod (A064515 (n + 1)) (A064527 (n + 1))
-
-end
-
-end A064514.P10832663126577190176
-
-/-! ## A064514.P5862173912524832013
-
-`A064515(n+1)+A064515(n+1)-A025654(n+1)%A064527(n+1)`
--/
-
-namespace A064514.P5862173912524832013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064515 (n + 1) + (A064515 (n + 1) - Int.tmod (A025654 (n + 1)) (A064527 (n + 1)))
-
-end
-
-end A064514.P5862173912524832013
-
 /-!
 # A064515: Write A064476(n) = 2^i(n)*3^j(n); sequence gives values of j(n).
 
@@ -1614,21 +1583,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A064515.P1687343972316850260
-
-/-! ## A064515.P9209400248774842046
-
-`A025654(n+1)+A025679(n+1)%A064527(n+1)`
--/
-
-namespace A064515.P9209400248774842046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025654 (n + 1) + Int.tmod (A025679 (n + 1)) (A064527 (n + 1))
-
-end
-
-end A064515.P9209400248774842046
 
 /-!
 # A064516: Numbers k such that pi(k^2) is prime.
@@ -2934,32 +2888,6 @@ namespace A064524
 /-- `(n*fp[n^3])%(n+1)` -/
 def P6654331459266379869.Spec : Prop :=
   ∀ n, (P6654331459266379869.a n : ℤ) = A064524 n
-
-end A064524
-
-/-! ## A064524.P5561720875727512477
-
-`(n+1-fp[n^3])%(n+1)`
--/
-
-namespace A064524.P5561720875727512477
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 1 : ℤ) - (SequenceMachineLib.nth (fun j => n < f1 j) 0 : ℤ)) (n + 1 : ℤ)
-
-end
-
-end A064524.P5561720875727512477
-
-namespace A064524
-
-/-- `(n+1-fp[n^3])%(n+1)` -/
-def P5561720875727512477.Spec : Prop :=
-  ∀ n, P5561720875727512477.a n = A064524 n
 
 end A064524
 
@@ -7231,29 +7159,6 @@ def P9603739927785713988.Spec : Prop :=
 theorem P9603739927785713988.correct : P9603739927785713988.Spec := by
   intro n
   simp only [A064554, Nat.add_sub_cancel]
-
-end A064554
-
-/-! ## A064554.P4449794209395206291
-
-`A290641(n+1)%A002189(n)`
--/
-
-namespace A064554.P4449794209395206291
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A290641 (n + 1)) (A002189 n)
-
-end
-
-end A064554.P4449794209395206291
-
-namespace A064554
-
-/-- `A290641(n+1)%A002189(n)` -/
-def P4449794209395206291.Spec : Prop :=
-  ∀ n, P4449794209395206291.a n = A064554 (n + 1)
 
 end A064554
 

@@ -7078,29 +7078,6 @@ def P2690588160461349053.Spec : Prop :=
 
 end A230196
 
-/-! ## A230196.P13990914163477378385
-
-`A399985(A230258(n+1)%A399970(n+1))`
--/
-
-namespace A230196.P13990914163477378385
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A399985 (Int.tmod (A230258 (n + 1)) (A399970 (n + 1))).toNat
-
-end
-
-end A230196.P13990914163477378385
-
-namespace A230196
-
-/-- `A399985(A230258(n+1)%A399970(n+1))` -/
-def P13990914163477378385.Spec : Prop :=
-  ∀ n, P13990914163477378385.a n = A230196 (n + 1)
-
-end A230196
-
 /-!
 # A230197: The number of multinomial coefficients over partitions with value equal to 7.
 

@@ -1390,21 +1390,6 @@ end
 
 end A239213.P17765270073200598498
 
-/-! ## A239213.P745194341863553483
-
-`A239212(n+1)%A239212(n+2)*A239212(n+1)`
--/
-
-namespace A239213.P745194341863553483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A239212 (n + 1)) (A239212 (n + 2)) * A239212 (n + 1)
-
-end
-
-end A239213.P745194341863553483
-
 /-! ## A239213.P1631440741411565706
 
 `A000290(A239212(n+1))`
@@ -1758,21 +1743,6 @@ end A239215.P4586518248811489081
 
 The programs for A239217, there is no canonical definition to state claims against.
 -/
-
-/-! ## A239217.P3700245378333715511
-
-`A377961(n+1)%A002189(n)`
--/
-
-namespace A239217.P3700245378333715511
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A377961 (n + 1)) (A002189 n)
-
-end
-
-end A239217.P3700245378333715511
 
 /-! ## A239217.P8089388143347650546
 
@@ -2182,21 +2152,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239222.P16888268478199236136
-
-/-! ## A239222.P15549470941359149180
-
-`(A239221(n+1)%A078853(n+1))²*A239221(n+1)`
--/
-
-namespace A239222.P15549470941359149180
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A239221 (n + 1)) (A078853 (n + 1)) ^ 2 * A239221 (n + 1)
-
-end
-
-end A239222.P15549470941359149180
 
 /-! ## A239222.P11506238970072087578
 
@@ -3931,36 +3886,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A239247.P14988425561923604441
-
-/-! ## A239247.P12005324688633146327
-
-`5*A005767(n+1)%A331674(n+1)`
--/
-
-namespace A239247.P12005324688633146327
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 * Int.tmod (A005767 (n + 1)) (A331674 (n + 1))
-
-end
-
-end A239247.P12005324688633146327
-
-/-! ## A239247.P5343347648796496271
-
-`5*A085837(n+1)%A331674(n+1)`
--/
-
-namespace A239247.P5343347648796496271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 * Int.tmod (A085837 (n + 1)) (A331674 (n + 1))
-
-end
-
-end A239247.P5343347648796496271
 
 /-! ## A239247.P1281735967677198255
 

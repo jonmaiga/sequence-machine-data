@@ -1912,48 +1912,6 @@ end A152336.P7878870837825613847
 The programs for A152337, there is no canonical definition to state claims against.
 -/
 
-/-! ## A152337.P16993406054311975006
-
-`A152338(n+1)%p?[∑[2^n]]`
--/
-
-namespace A152337.P16993406054311975006
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A152338 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A152337.P16993406054311975006
-
-/-! ## A152337.P15734828402643836739
-
-`A152348(n+1)%p?[∑[2^n]]`
--/
-
-namespace A152337.P15734828402643836739
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A152348 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A152337.P15734828402643836739
-
 /-! ## A152337.P2380038444387963743
 
 `A152338(∑[A280443(n)])`
@@ -2641,21 +2599,6 @@ end
 
 end A152372.P13354597933325299634
 
-/-! ## A152372.P980444323553706395
-
-`A152376(n+1)%A151803(n+1)`
--/
-
-namespace A152372.P980444323553706395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A152376 (n + 1)) (A151803 (n + 1))
-
-end
-
-end A152372.P980444323553706395
-
 /-! ## A152372.P17531191818039822822
 
 `A106547(n+1)!*A152376(n+1)`
@@ -2706,24 +2649,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152373.P9832510801653155376
-
-/-! ## A152373.P11481556323690970273
-
-`A152381(n+1)%Δ[A057807(n)]`
--/
-
-namespace A152373.P11481556323690970273
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057807 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A152381 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A152373.P11481556323690970273
 
 /-! ## A152373.P17610341225880815088
 

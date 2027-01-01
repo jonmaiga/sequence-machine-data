@@ -1515,24 +1515,6 @@ end
 
 end A333810.P12325691048455935003
 
-/-! ## A333810.P306547459695538484
-
-`A214665(∏{e}[n+1, #+1]%A225560(2*n+3))`
--/
-
-namespace A333810.P306547459695538484
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214665 (Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ) (A225560 (2 * n + 3))).toNat
-
-end
-
-end A333810.P306547459695538484
-
 /-!
 # A333812: Number of self-avoiding paths joining opposite corners of 7 X n board.
 
@@ -5207,21 +5189,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A333852.P7250710923564996835
-
-/-! ## A333852.P4667656534702525020
-
-`A015614(A264846(n+1)%A180376(n+1))`
--/
-
-namespace A333852.P4667656534702525020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015614 (Int.tmod (A264846 (n + 1)) (A180376 (n + 1))).toNat
-
-end
-
-end A333852.P4667656534702525020
 
 /-!
 # A333853: The values >= 2 of A135303 for the odd numbers A333855(n), for n >= 1.

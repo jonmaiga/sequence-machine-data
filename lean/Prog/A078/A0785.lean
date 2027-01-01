@@ -3109,116 +3109,6 @@ end
 
 end A078544.P1066477553807786530
 
-/-! ## A078544.P18228860918777225202
-
-`∩[A015761(n+1)%A015768(3*(n+1)), A077801(n+1)]`
--/
-
-namespace A078544.P18228860918777225202
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015761 (n + 1)) (A015768 (3 * (n + 1)))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077801 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A078544.P18228860918777225202
-
-/-! ## A078544.P9414283385117773775
-
-`∩[A015767(n+5)%A015768(3*(n+1)), A078550(n+1)]`
--/
-
-namespace A078544.P9414283385117773775
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015767 (n + 5)) (A015768 (3 * (n + 1)))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078550 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A078544.P9414283385117773775
-
-/-! ## A078544.P8831899960042585474
-
-`∩[A015774(n+1)%A015768(3*(n+1)), A077801(n+1)]`
--/
-
-namespace A078544.P8831899960042585474
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015774 (n + 1)) (A015768 (3 * (n + 1)))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077801 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A078544.P8831899960042585474
-
-/-! ## A078544.P4922676530487104375
-
-`∩[A015761(n+1)%A094470(n+2), A078550(n+1)]`
--/
-
-namespace A078544.P4922676530487104375
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015761 (n + 1)) (A094470 (n + 2))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078550 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A078544.P4922676530487104375
-
-/-! ## A078544.P5790956222171941505
-
-`∩[A015767(n+1)%A094470(n+2), A078550(n+1)]`
--/
-
-namespace A078544.P5790956222171941505
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015767 (n + 1)) (A094470 (n + 2))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078550 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A078544.P5790956222171941505
-
 /-!
 # A078546: LCM of n and its nonzero decimal digits.
 
@@ -5698,21 +5588,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A078563.P17829562986940919814
-
-/-! ## A078563.P7526232985145463892
-
-`A354871(A179210(n+1)%A055409(n+4))`
--/
-
-namespace A078563.P7526232985145463892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354871 (Int.tmod (A179210 (n + 1)) (A055409 (n + 4))).toNat
-
-end
-
-end A078563.P7526232985145463892
 
 /-!
 # A078564: Number of (simple, undirected, unlabeled, connected) graphs with n vertices which contain no induced subgraph isomorphic to the complement of P5 (the "house" graph).

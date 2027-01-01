@@ -5134,24 +5134,6 @@ end
 
 end A224956.P4278431988585748178
 
-/-! ## A224956.P684260004534621577
-
-`∑[A262090(n)%A139490(n+3)]`
--/
-
-namespace A224956.P684260004534621577
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A262090 n) (A139490 (n + 3))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A224956.P684260004534621577
-
 /-!
 # A224957: Number of compositions [p(1), p(2), ..., p(k)] of n such that p(j) <= 2*p(j-1) and p(j-1) <= 2*p(j).
 
@@ -7474,35 +7456,6 @@ namespace A224996
 /-- `A078607(n+2)-1` -/
 def P7782911213239469426.Spec : Prop :=
   ∀ n, P7782911213239469426.a n = A224996 (n + 2)
-
-end A224996
-
-/-! ## A224996.P16986840569883763194
-
-`∑[Δ[round((1+n)/log(2))]%31]`
--/
-
-namespace A224996.P16986840569883763194
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((1 + n : ℝ) / Real.log (2 : ℝ))
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 31
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A224996.P16986840569883763194
-
-namespace A224996
-
-/-- `∑[Δ[round((1+n)/log(2))]%31]` -/
-def P16986840569883763194.Spec : Prop :=
-  ∀ n, P16986840569883763194.a n = A224996 (n + 2)
 
 end A224996
 

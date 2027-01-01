@@ -331,28 +331,6 @@ end
 
 end A177404.P8670522884491026923
 
-/-! ## A177404.P407979114098344596
-
-`A320137(∪[2*n+3, 2^(n+1)]%A279286(3*n+4))`
--/
-
-namespace A177404.P407979114098344596
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 3
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320137 (Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = x) ∨ ∃ j, f2 j = x) n : ℤ) (A279286 (3 * n + 4))).toNat
-
-end
-
-end A177404.P407979114098344596
-
 /-!
 # A177405: Form triangle of weighted Farey fractions; read numerators by rows.
 
@@ -3318,21 +3296,6 @@ end
 
 end A177446.P8565183107522934942
 
-/-! ## A177446.P13967764334170843114
-
-`A071673(A185914(n+1)%A293757(n+1))`
--/
-
-namespace A177446.P13967764334170843114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071673 (Int.tmod (A185914 (n + 1)) (A293757 (n + 1))).toNat
-
-end
-
-end A177446.P13967764334170843114
-
 /-! ## A177446.P12027851704327352143
 
 `A322027(A247651(A185914(n+1))²)`
@@ -5015,27 +4978,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A177478.P7695930020465670268
-
-/-! ## A177478.P17463875656343660235
-
-`2*A205802(n)%p?[∑[2^n]]-A062919(n)`
--/
-
-namespace A177478.P17463875656343660235
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (A205802 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) - A062919 n
-
-end
-
-end A177478.P17463875656343660235
 
 /-!
 # A177479: Number of permutations of 1..n avoiding adjacent step pattern up, down, down.

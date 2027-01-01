@@ -3311,32 +3311,6 @@ def P13521461539099990444.Spec : Prop :=
 
 end A153422
 
-/-! ## A153422.P3438671254852989549
-
-`p?[n²-43+n]%A006911(n+3)`
--/
-
-namespace A153422.P3438671254852989549
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 : ℤ) - 43 + (n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A006911 (n + 3))
-
-end
-
-end A153422.P3438671254852989549
-
-namespace A153422
-
-/-- `p?[n²-43+n]%A006911(n+3)` -/
-def P3438671254852989549.Spec : Prop :=
-  ∀ n, P3438671254852989549.a n = A153422 (n + 1)
-
-end A153422
-
 /-! ## A153422.P10759641297744034608
 
 `∩[A015919(n+1), A243138(n)]`
@@ -5722,36 +5696,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153462.P17965052725896584946
-
-/-! ## A153462.P1948896479635689113
-
-`abs(A111941(n+1)%A196380(3*n+2))`
--/
-
-namespace A153462.P1948896479635689113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A111941 (n + 1)) (A196380 (3 * n + 2))|
-
-end
-
-end A153462.P1948896479635689113
-
-/-! ## A153462.P2990092099502578512
-
-`A005251(A025581(n+1)%A358885(2*(n+2)))`
--/
-
-namespace A153462.P2990092099502578512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005251 (Int.tmod (A025581 (n + 1)) (A358885 (2 * (n + 2)))).toNat
-
-end
-
-end A153462.P2990092099502578512
 
 /-!
 # A153464: Numbers k such that 4*k+9 is not prime.

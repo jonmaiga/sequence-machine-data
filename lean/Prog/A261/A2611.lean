@@ -348,49 +348,26 @@ def P3328521453771906799.Spec : Prop :=
 
 end A261100
 
-/-! ## A261100.P14251387998486332927
+/-! ## A261100.P7891252282624980647
 
-`A322586(n+1)+a(n-1)%A026491(a(n-1))` with `a(0)=1`
+`A322586(n+1)+a(n-1)` with `a(0)=1`
 -/
 
-namespace A261100.P14251387998486332927
+namespace A261100.P7891252282624980647
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A322586 (n + 1) + Int.tmod (a (n - 1)) (A026491 (a (n - 1)).toNat)
+  A322586 (n + 1) + a (n - 1)
 
 end
 
-end A261100.P14251387998486332927
+end A261100.P7891252282624980647
 
 namespace A261100
 
-/-- `A322586(n+1)+a(n-1)%A026491(a(n-1))` -/
-def P14251387998486332927.Spec : Prop :=
-  ∀ n, P14251387998486332927.a n = A261100 (n + 1)
-
-end A261100
-
-/-! ## A261100.P2414835538045945226
-
-`(A322586(n+1)+a(n-1))%A008995(a(n-1)+1)` with `a(0)=1`
--/
-
-namespace A261100.P2414835538045945226
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A322586 (n + 1) + a (n - 1)) (A008995 (a (n - 1) + 1).toNat)
-
-end
-
-end A261100.P2414835538045945226
-
-namespace A261100
-
-/-- `(A322586(n+1)+a(n-1))%A008995(a(n-1)+1)` -/
-def P2414835538045945226.Spec : Prop :=
-  ∀ n, P2414835538045945226.a n = A261100 (n + 1)
+/-- `A322586(n+1)+a(n-1)` -/
+def P7891252282624980647.Spec : Prop :=
+  ∀ n, P7891252282624980647.a n = A261100 (n + 1)
 
 end A261100
 
@@ -5108,21 +5085,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A261144.P13057159753498053190
-
-/-! ## A261144.P9604600995348973580
-
-`A019565(A294648(n+1)%A094142(3*n+1))`
--/
-
-namespace A261144.P9604600995348973580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019565 (Int.tmod (A294648 (n + 1)) (A094142 (3 * n + 1))).toNat
-
-end
-
-end A261144.P9604600995348973580
 
 /-!
 # A261148: Prime-Indexed Primes (PIPs) k such that the sum of all PIPs <= k is a prime.

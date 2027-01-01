@@ -9627,21 +9627,6 @@ end A035377.P9755404409053284539
 The programs for A035379, there is no canonical definition to state claims against.
 -/
 
-/-! ## A035379.P3938568760676112219
-
-`A035395(A247419(n+1))%A079225(n)`
--/
-
-namespace A035379.P3938568760676112219
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035395 (A247419 (n + 1)).toNat) (A079225 n)
-
-end
-
-end A035379.P3938568760676112219
-
 /-! ## A035379.P1324941703545442932
 
 `A035395(A247419(n+1))^Δ[A004883(n+2)]`
@@ -9689,21 +9674,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035379.P8163412192755397533
-
-/-! ## A035379.P15154428798521421283
-
-`A035395(A247419(n+1)%A102617(2*n+3))`
--/
-
-namespace A035379.P15154428798521421283
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035395 (Int.tmod (A247419 (n + 1)) (A102617 (2 * n + 3))).toNat
-
-end
-
-end A035379.P15154428798521421283
 
 /-!
 # A035380: Number of partitions of n into parts 6k+1 or 6k+2.
@@ -10050,21 +10020,6 @@ end A035383.P7617740010207852408
 The programs for A035384, there is no canonical definition to state claims against.
 -/
 
-/-! ## A035384.P1410895924491188098
-
-`A030290(A029161(n)%A217411(n+1))`
--/
-
-namespace A035384.P1410895924491188098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030290 (Int.tmod (A029161 n) (A217411 (n + 1))).toNat
-
-end
-
-end A035384.P1410895924491188098
-
 /-! ## A035384.P4820783694802973539
 
 `A029161(n)+A025469(A056078(n+1))`
@@ -10374,21 +10329,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035387.P3244476650562471511
-
-/-! ## A035387.P14576627721970932095
-
-`A000196(A247311(n+1)%A132997(n+1))`
--/
-
-namespace A035387.P14576627721970932095
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A247311 (n + 1)) (A132997 (n + 1))).toNat
-
-end
-
-end A035387.P14576627721970932095
 
 /-!
 # A035388: Number of partitions of n into parts 6k+3 or 6k+5.

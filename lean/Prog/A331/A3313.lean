@@ -54,7 +54,6 @@ import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B002.C008
@@ -4938,21 +4937,6 @@ end
 
 end A331348.P2851574340438298532
 
-/-! ## A331348.P11684406397215036245
-
-`A006928(A267099(n+1)%A134827(n+2))`
--/
-
-namespace A331348.P11684406397215036245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006928 (Int.tmod (A267099 (n + 1)) (A134827 (n + 2))).toNat
-
-end
-
-end A331348.P11684406397215036245
-
 /-!
 # A331349: Fill an infinite square array by following a spiral around the origin; if the square at position (x, y) is empty then set either T(x, y) = 1 or T(x, y) = T(2*x, 2*y) = 2 such that the RUNS transform of the sequence of values as they are chosen equals the sequence of values as they are visited; first choose the value 1. This sequence corresponds to the values as they are chosen.
 
@@ -6822,21 +6806,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331385.P4256474365856736851
-
-/-! ## A331385.P12633711085304088223
-
-`A112310(A098158(n)%A242806(n+1))`
--/
-
-namespace A331385.P12633711085304088223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112310 (Int.tmod (A098158 n) (A242806 (n + 1))).toNat
-
-end
-
-end A331385.P12633711085304088223
 
 /-! ## A331385.P10778194224768631432
 

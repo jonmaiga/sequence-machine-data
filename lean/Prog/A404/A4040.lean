@@ -11,7 +11,7 @@ import Seq.B006.C000
 import Seq.Opaque.C003
 import Seq.Opaque.C008
 import Seq.Opaque.C019
-import Seq.Opaque.C022
+import Seq.Opaque.C021
 
 /-!
 # A404005: Number of compositions of n such that every part of both the composition and its complement is either 1 or a prime.

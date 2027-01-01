@@ -37,6 +37,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -70,7 +71,6 @@ import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -959,21 +959,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198255.P17628180097795865155
-
-/-! ## A198255.P16788356621271308039
-
-`A145569(A197629(n+1))%(A141701(n+1)+8)`
--/
-
-namespace A198255.P16788356621271308039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145569 (A197629 (n + 1)).toNat) (A141701 (n + 1) + 8)
-
-end
-
-end A198255.P16788356621271308039
 
 /-! ## A198255.P10204411113335559137
 
@@ -2125,29 +2110,6 @@ namespace A198265
 /-- `(ceil(n/cos(atan(3)))^(1/2))²` -/
 def P5720578014514147328.Spec : Prop :=
   ∀ n, P5720578014514147328.a n = (A198265 n : ℝ)
-
-end A198265
-
-/-! ## A198265.P8193045714881804932
-
-`ceil(n/cos(atan(3)))%(n+2)²`
--/
-
-namespace A198265.P8193045714881804932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n : ℝ) / Real.cos (Real.arctan (3 : ℝ))⌉ ((n + 2) ^ 2 : ℤ)
-
-end
-
-end A198265.P8193045714881804932
-
-namespace A198265
-
-/-- `ceil(n/cos(atan(3)))%(n+2)²` -/
-def P8193045714881804932.Spec : Prop :=
-  ∀ n, P8193045714881804932.a n = A198265 n
 
 end A198265
 
@@ -5654,27 +5616,6 @@ end
 end A198284.P18163735111708965440
 
 /-!
-# A198285: T(n,k)=Number of 2nX2k 0..2 arrays with values 0..2 introduced in row major order and each element equal to exactly two horizontal and vertical neighbors.
-
-The programs for A198285, there is no canonical definition to state claims against.
--/
-
-/-! ## A198285.P11832330550060756464
-
-`A045779(A055372(n)%A001562(n+1))`
--/
-
-namespace A198285.P11832330550060756464
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045779 (Int.tmod (A055372 n) (A001562 (n + 1))).toNat
-
-end
-
-end A198285.P11832330550060756464
-
-/-!
 # A198286: a(n) = Sum_{d|n} (A053143(d) or smallest square divisible by d).
 
 The programs for A198286, the canonical program `A198286.P6929741441836458733` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A198286 has offset 1).
@@ -6426,21 +6367,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A198295.P7318342296656735492
-
-/-! ## A198295.P11008036243585022042
-
-`abs(A344566(n)%A051972(n+1))`
--/
-
-namespace A198295.P11008036243585022042
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A344566 n) (A051972 (n + 1))|
-
-end
-
-end A198295.P11008036243585022042
 
 /-! ## A198295.P11760201862351546221
 

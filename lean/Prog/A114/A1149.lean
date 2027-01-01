@@ -74,7 +74,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -6633,21 +6632,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114997.P13566902041121442637
-
-/-! ## A114997.P8373531574806301797
-
-`A350894(A167614(n+1)%A268576(n+1))`
--/
-
-namespace A114997.P8373531574806301797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350894 (Int.tmod (A167614 (n + 1)) (A268576 (n + 1))).toNat
-
-end
-
-end A114997.P8373531574806301797
 
 /-!
 # A114998: a(n) = numerator of Sum_{i=1..n} +-1/n, where the sign is -1 iff n is prime.

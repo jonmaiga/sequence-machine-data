@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -103,7 +104,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -3805,29 +3805,6 @@ def P6152499461379537028.Spec : Prop :=
 
 end A076728
 
-/-! ## A076728.P8999052897865470600
-
-`n²*(n+1)^(n%(n+1))/(n+1)`
--/
-
-namespace A076728.P8999052897865470600
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 * (n + 1) ^ (n % (n + 1)) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A076728.P8999052897865470600
-
-namespace A076728
-
-/-- `n²*(n+1)^(n%(n+1))/(n+1)` -/
-def P8999052897865470600.Spec : Prop :=
-  ∀ n, P8999052897865470600.a n = (A076728 (n + 1) : ℚ)
-
-end A076728
-
 /-! ## A076728.P4633512403378936170
 
 `abs(n*round(n*(or(1, 2*n)-n)^(n-1)))`
@@ -4794,21 +4771,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076733.P3139669500573080707
-
-/-! ## A076733.P7938906004953264946
-
-`A119353(A119352(n+1)%A282429(n+5))`
--/
-
-namespace A076733.P7938906004953264946
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119353 (Int.tmod (A119352 (n + 1)) (A282429 (n + 5))).toNat
-
-end
-
-end A076733.P7938906004953264946
 
 /-!
 # A076734: Smallest squarefree number greater than or equal to n having the same number of prime factors as n (counted with multiplicity).
@@ -7175,36 +7137,6 @@ end A076754.P16811137497418878700
 
 The programs for A076755, there is no canonical definition to state claims against.
 -/
-
-/-! ## A076755.P7291144391836827930
-
-`A036468(A032741(n+2)%A254412(n+1))`
--/
-
-namespace A076755.P7291144391836827930
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036468 (Int.tmod (A032741 (n + 2)) (A254412 (n + 1))).toNat
-
-end
-
-end A076755.P7291144391836827930
-
-/-! ## A076755.P4588796953164000474
-
-`A332246(A179941(n+2)%A059612(n+1))`
--/
-
-namespace A076755.P4588796953164000474
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332246 (Int.tmod (A179941 (n + 2)) (A059612 (n + 1))).toNat
-
-end
-
-end A076755.P4588796953164000474
 
 /-! ## A076755.P13642504408859987525
 
@@ -11458,21 +11390,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076791.P4857863309202753314
-
-/-! ## A076791.P9643390003002615358
-
-`A273943(A242593(n+1)%A045785(n+1))`
--/
-
-namespace A076791.P9643390003002615358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273943 (Int.tmod (A242593 (n + 1)) (A045785 (n + 1))).toNat
-
-end
-
-end A076791.P9643390003002615358
 
 /-! ## A076791.P6510536989013245611
 

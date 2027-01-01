@@ -2572,29 +2572,6 @@ def P17759777729917211558.Spec : Prop :=
 
 end A305150
 
-/-! ## A305150.P16828492528075460007
-
-`A049386(A262202(n+1)%A341650(n))`
--/
-
-namespace A305150.P16828492528075460007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049386 (Int.tmod (A262202 (n + 1)) (A341650 n)).toNat
-
-end
-
-end A305150.P16828492528075460007
-
-namespace A305150
-
-/-- `A049386(A262202(n+1)%A341650(n))` -/
-def P16828492528075460007.Spec : Prop :=
-  ∀ n, P16828492528075460007.a n = A305150 (n + 1)
-
-end A305150
-
 /-! ## A305150.P18006329430386061238
 
 `∑{d}[n+1, A343653(#)%2]+1`
@@ -7211,21 +7188,6 @@ end
 
 end A305175.P18003300223568918825
 
-/-! ## A305175.P5545501766692313773
-
-`A316763(n+1)%A007825(n)`
--/
-
-namespace A305175.P5545501766692313773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316763 (n + 1)) (A007825 n)
-
-end
-
-end A305175.P5545501766692313773
-
 /-! ## A305175.P1668028138288687264
 
 `A316763(n+1)^(C(A010894(n), 2)+1)`
@@ -7589,21 +7551,6 @@ end
 
 end A305182.P2553882581001458469
 
-/-! ## A305182.P3511052606124192150
-
-`dr(A304704(n+1)%A271269(2*(n+2)))`
--/
-
-namespace A305182.P3511052606124192150
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A304704 (n + 1)) (A271269 (2 * (n + 2))))
-
-end
-
-end A305182.P3511052606124192150
-
 /-!
 # A305183: Least k such that A048272(k) = -n.
 
@@ -7624,21 +7571,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305183.P15220592147257033163
-
-/-! ## A305183.P13726510273848433454
-
-`A187941(n)+A187941(n%(n+1))`
--/
-
-namespace A305183.P13726510273848433454
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187941 n + A187941 (n % (n + 1))
-
-end
-
-end A305183.P13726510273848433454
 
 /-! ## A305183.P3638754964285687831
 

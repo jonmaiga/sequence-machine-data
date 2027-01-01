@@ -11548,32 +11548,6 @@ def P13711547087546199432.Spec : Prop :=
 
 end A049640
 
-/-! ## A049640.P13379528562413535727
-
-`∑[A049643(A008619(n)-1)%(n+1)²]`
--/
-
-namespace A049640.P13379528562413535727
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A049643 (A008619 n - 1).toNat) ((n + 1) ^ 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A049640.P13379528562413535727
-
-namespace A049640
-
-/-- `∑[A049643(A008619(n)-1)%(n+1)²]` -/
-def P13379528562413535727.Spec : Prop :=
-  ∀ n, P13379528562413535727.a n = A049640 n
-
-end A049640
-
 /-!
 # A049641: a(n) = Sum_{i=0..n} ((-1)^i)*T(i,n-i), array T as in A049639.
 

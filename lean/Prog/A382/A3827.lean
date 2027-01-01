@@ -561,21 +561,6 @@ end
 
 end A382706.P16489502380044726665
 
-/-! ## A382706.P12568920632799664958
-
-`A057367(A228246(n+1)%A001197(n+2))`
--/
-
-namespace A382706.P12568920632799664958
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057367 (Int.tmod (A228246 (n + 1)) (A001197 (n + 2))).toNat
-
-end
-
-end A382706.P12568920632799664958
-
 /-! ## A382706.P2532271201954600547
 
 `A029837(A352039(n+1))`
@@ -5658,27 +5643,6 @@ end
 end A382755.P8280165181024196049
 
 /-!
-# A382757: a(n) is the graph corresponding to A382754(n), encoded as in A076184.
-
-The programs for A382757, there is no canonical definition to state claims against.
--/
-
-/-! ## A382757.P8157678359938883663
-
-`A139250(A351939(n))%A129387(2*n+3)`
--/
-
-namespace A382757.P8157678359938883663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A139250 (A351939 n).toNat) (A129387 (2 * n + 3))
-
-end
-
-end A382757.P8157678359938883663
-
-/-!
 # A382758: Number of edges of the graph encoded by A382754(n).
 
 The programs for A382758, there is no canonical definition to state claims against.
@@ -5770,21 +5734,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382760.P1031776164780575584
-
-/-! ## A382760.P10261683847157425156
-
-`A080791(A396006(n+1)%A396033(n))`
--/
-
-namespace A382760.P10261683847157425156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080791 (Int.tmod (A396006 (n + 1)) (A396033 n)).toNat
-
-end
-
-end A382760.P10261683847157425156
 
 /-!
 # A382761: List of graphs that are squares, encoded as in A382754.
@@ -6407,27 +6356,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382768.P2886610251817313256
-
-/-! ## A382768.P362395270313004193
-
-`A091194(((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])%A233523(2*n+1))`
--/
-
-namespace A382768.P362395270313004193
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091194 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ))) (A233523 (2 * n + 1))).toNat
-
-end
-
-end A382768.P362395270313004193
 
 /-! ## A382768.P11149590203669165806
 

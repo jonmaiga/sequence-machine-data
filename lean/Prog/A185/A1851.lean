@@ -36,6 +36,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C053
@@ -92,7 +93,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -122,21 +122,6 @@ set_option linter.unreachableTactic false
 
 The programs for A185100, there is no canonical definition to state claims against.
 -/
-
-/-! ## A185100.P5421301415323357507
-
-`A084588(A000726(n)%A340517(n+1))`
--/
-
-namespace A185100.P5421301415323357507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084588 (Int.tmod (A000726 n) (A340517 (n + 1))).toNat
-
-end
-
-end A185100.P5421301415323357507
 
 /-! ## A185100.P17947659683761873501
 
@@ -4196,32 +4181,6 @@ def P11595292633478923940.Spec : Prop :=
 
 end A185147
 
-/-! ## A185147.P43919468915419370
-
-`Δ[(A074753(A002191(n+1))+1)%A017318(n)]`
--/
-
-namespace A185147.P43919468915419370
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074753 (A002191 (n + 1)).toNat + 1) (A017318 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A185147.P43919468915419370
-
-namespace A185147
-
-/-- `Δ[(A074753(A002191(n+1))+1)%A017318(n)]` -/
-def P43919468915419370.Spec : Prop :=
-  ∀ n, P43919468915419370.a n = A185147 (n + 1)
-
-end A185147
-
 /-! ## A185147.P2706169292887232006
 
 `runs[fp[A074753(n+1)]]`
@@ -4971,21 +4930,6 @@ end
 
 end A185155.P6742317696228877433
 
-/-! ## A185155.P8655200928796918063
-
-`A066099(A027082(n+2)%A265079(n+1))`
--/
-
-namespace A185155.P8655200928796918063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066099 (Int.tmod (A027082 (n + 2)) (A265079 (n + 1))).toNat
-
-end
-
-end A185155.P8655200928796918063
-
 /-!
 # A185156: Primes with the property that complementing any two different bits in the binary representation of these primes never produces a prime number.
 
@@ -5130,21 +5074,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185158.P7220419535393704916
-
-/-! ## A185158.P138466796175287633
-
-`A123149(A038722(n+1)%A227590(n+1))`
--/
-
-namespace A185158.P138466796175287633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123149 (Int.tmod (A038722 (n + 1)) (A227590 (n + 1))).toNat
-
-end
-
-end A185158.P138466796175287633
 
 /-! ## A185158.P8973623969014230678
 

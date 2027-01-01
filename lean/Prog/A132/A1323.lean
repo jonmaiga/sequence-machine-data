@@ -24,6 +24,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -12673,21 +12674,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A132382.P10463604220291726621
-
-/-! ## A132382.P2017486894470550529
-
-`A113278(round(sqrt(n²+1)))/A097807(n)%2`
--/
-
-namespace A132382.P2017486894470550529
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A113278 (SequenceMachineLib.roundAway (Real.sqrt (n ^ 2 + 1 : ℝ))).toNat : ℚ) / (Int.tmod (A097807 n) 2 : ℚ)
-
-end
-
-end A132382.P2017486894470550529
 
 /-! ## A132382.P7012701623450396272
 

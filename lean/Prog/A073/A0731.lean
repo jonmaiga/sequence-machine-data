@@ -13044,39 +13044,6 @@ def P2323701663461547187.Spec : Prop :=
 
 end A073188
 
-/-! ## A073188.P3809992822985543694
-
-`∑[char[∑[floor(n/3)+1]]]%(n+1)`
--/
-
-namespace A073188.P3809992822985543694
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℚ) / 3⌋ + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
-
-end
-
-end A073188.P3809992822985543694
-
-namespace A073188
-
-/-- `∑[char[∑[floor(n/3)+1]]]%(n+1)` -/
-def P3809992822985543694.Spec : Prop :=
-  ∀ n, (P3809992822985543694.a n : ℤ) = A073188 n
-
-end A073188
-
 /-! ## A073188.P14762003247089001939
 
 `a(n-(a(n-1)+1))+3` with `a(0)=0, a(1)=1, a(2)=2`

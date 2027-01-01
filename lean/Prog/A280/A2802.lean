@@ -4838,24 +4838,6 @@ end A280276.P4971835005883602172
 The programs for A280277, there is no canonical definition to state claims against.
 -/
 
-/-! ## A280277.P2108038367738304342
-
-`∑[A280663(n)%A268658(n+1)]`
--/
-
-namespace A280277.P2108038367738304342
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A280663 n) (A268658 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A280277.P2108038367738304342
-
 /-! ## A280277.P12942649196798442697
 
 `A102108(A187829(n+2))`
@@ -4939,24 +4921,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280278.P5846805113398209288
-
-/-! ## A280278.P8588579248288913973
-
-`∑[(A261776(n)-A000701(n))%A332922(n+1)]`
--/
-
-namespace A280278.P8588579248288913973
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A261776 n - A000701 n) (A332922 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A280278.P8588579248288913973
 
 /-! ## A280278.P14175489066810301378
 

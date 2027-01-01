@@ -3394,26 +3394,26 @@ end
 
 end A003137.P14105181638491699135
 
-/-! ## A003137.P13375975686965338716
+/-! ## A003137.P2667786076164987773
 
-`∑[Δ[A054635(n)]%3]`
+`∑[Δ[A054635(n)]]`
 -/
 
-namespace A003137.P13375975686965338716
+namespace A003137.P2667786076164987773
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A054635 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 3
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A003137.P13375975686965338716
+end A003137.P2667786076164987773
 
 /-! ## A003137.P581773224692987806
 

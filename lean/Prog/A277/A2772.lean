@@ -960,21 +960,6 @@ end
 
 end A277214.P3194696295012260345
 
-/-! ## A277214.P1469065026541441531
-
-`A374054(A278603(n)%A128981(n+1))`
--/
-
-namespace A277214.P1469065026541441531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A374054 (Int.tmod (A278603 n) (A128981 (n + 1))).toNat
-
-end
-
-end A277214.P1469065026541441531
-
 /-! ## A277214.P7015174453994902506
 
 `A005811(A004884(n+1)%A325301(n+1))`
@@ -6832,21 +6817,6 @@ end A277263.P5227997445216541781
 The programs for A277264, there is no canonical definition to state claims against.
 -/
 
-/-! ## A277264.P2222055064349449605
-
-`A277349(A047306(n+1)%A141214(n))`
--/
-
-namespace A277264.P2222055064349449605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277349 (Int.tmod (A047306 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A277264.P2222055064349449605
-
 /-! ## A277264.P2306451722735599565
 
 `A000045(A127840(n+1)^A034839(n+3))`
@@ -6886,6 +6856,32 @@ def P1918104767288043109.Spec : Prop :=
 theorem P1918104767288043109.correct : P1918104767288043109.Spec := by
   intro n
   simp only [A277267, Nat.add_sub_cancel]
+
+end A277267
+
+/-! ## A277267.P5045363162920999056
+
+`∑[a(ceil(n/2)-1)]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
+-/
+
+namespace A277267.P5045363162920999056
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
+  f1 (⌈(n : ℚ) / 2⌉ - 1).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A277267.P5045363162920999056
+
+namespace A277267
+
+/-- `∑[a(ceil(n/2)-1)]` -/
+def P5045363162920999056.Spec : Prop :=
+  ∀ n, (P5045363162920999056.a n : ℤ) = A277267 (n + 1)
 
 end A277267
 
@@ -6966,34 +6962,6 @@ namespace A277267
 /-- `∑[floor(a(floor((n-1)/2)))]` -/
 def P5737570481392748667.Spec : Prop :=
   ∀ n, (P5737570481392748667.a n : ℤ) = A277267 (n + 1)
-
-end A277267
-
-/-! ## A277267.P13898365965268182551
-
-`∑[ceil(a(round((n-2)/2)))]` with `a(0)=0, a(1)=0, a(2)=1`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A277267.P13898365965268182551
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  f1 (SequenceMachineLib.roundAway (((n : ℤ) - 2 : ℚ) / 2)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A277267.P13898365965268182551
-
-namespace A277267
-
-/-- `∑[ceil(a(round((n-2)/2)))]` -/
-def P13898365965268182551.Spec : Prop :=
-  ∀ n, (P13898365965268182551.a n : ℤ) = A277267 (n + 1)
 
 end A277267
 
@@ -7088,62 +7056,6 @@ namespace A277267
 /-- `n-∑[char[2^floor(log2(n+1))+n]]` -/
 def P5888295038867489959.Spec : Prop :=
   ∀ n, P5888295038867489959.a n = A277267 (n + 1)
-
-end A277267
-
-/-! ## A277267.P13571543464642319525
-
-`∑[a(ceil(n/2)-1)%3]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
--/
-
-namespace A277267.P13571543464642319525
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
-  f1 (⌈(n : ℚ) / 2⌉ - 1).toNat % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A277267.P13571543464642319525
-
-namespace A277267
-
-/-- `∑[a(ceil(n/2)-1)%3]` -/
-def P13571543464642319525.Spec : Prop :=
-  ∀ n, (P13571543464642319525.a n : ℤ) = A277267 (n + 1)
-
-end A277267
-
-/-! ## A277267.P7009155254908489515
-
-`∑[(char[2^n-1]+1)*a(ceil(n/2)-1)]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A277267.P7009155254908489515
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  ((if ∃ j, f2 j = (n : ℤ) then 1 else 0) + 1) * f1 (⌈(n : ℚ) / 2⌉ - 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A277267.P7009155254908489515
-
-namespace A277267
-
-/-- `∑[(char[2^n-1]+1)*a(ceil(n/2)-1)]` -/
-def P7009155254908489515.Spec : Prop :=
-  ∀ n, (P7009155254908489515.a n : ℤ) = A277267 (n + 1)
 
 end A277267
 

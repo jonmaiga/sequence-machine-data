@@ -305,21 +305,6 @@ end
 
 end A232103.P7374868763843758612
 
-/-! ## A232103.P5784559045674750716
-
-`A005117(A008292(n+1)%A096508(n+1))`
--/
-
-namespace A232103.P5784559045674750716
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005117 (Int.tmod (A008292 (n + 1)) (A096508 (n + 1))).toNat
-
-end
-
-end A232103.P5784559045674750716
-
 /-!
 # A232104: Primes p with same last three digits as k, where prime(k) = p.
 
@@ -2419,27 +2404,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232160.P8956268138970422302
-
-/-!
-# A232161: T(n,k)=Number of nXk 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, vertically or antidiagonally, and no adjacent values equal.
-
-The programs for A232161, there is no canonical definition to state claims against.
--/
-
-/-! ## A232161.P9651866229197143514
-
-`A160406(A267644(n+1)%A093804(n+1))`
--/
-
-namespace A232161.P9651866229197143514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160406 (Int.tmod (A267644 (n + 1)) (A093804 (n + 1))).toNat
-
-end
-
-end A232161.P9651866229197143514
 
 /-!
 # A232162: Number of Weyl group elements, not containing an s_r factor, which contribute nonzero terms to Kostant's weight multiplicity formula when computing the multiplicity of the zero-weight in the adjoint representation for the Lie algebra of type B and rank n.

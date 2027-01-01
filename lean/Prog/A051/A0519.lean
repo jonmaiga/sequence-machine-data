@@ -14064,12 +14064,12 @@ def P9294565122830150241.Spec : Prop :=
 
 end A051951
 
-/-! ## A051951.P517909371768020701
+/-! ## A051951.P16700890498600081619
 
-`Δ[Δ[∏{e}[n, #+1]]%(n+1)]%(n+1)`
+`Δ[Δ[∏{e}[n, #+1]]]%(n+1)`
 -/
 
-namespace A051951.P517909371768020701
+namespace A051951.P16700890498600081619
 noncomputable section
 
 def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -14079,20 +14079,20 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∏ p ∈ Nat.primeFactors (f3 n), (Nat.factorization (f3 n) p + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f2 (n + 1) : ℤ) - (f2 n : ℤ)) (n + 1 : ℤ)
+  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   Int.tmod (f1 (n + 1) - f1 n) (n + 1 : ℤ)
 
 end
 
-end A051951.P517909371768020701
+end A051951.P16700890498600081619
 
 namespace A051951
 
-/-- `Δ[Δ[∏{e}[n, #+1]]%(n+1)]%(n+1)` -/
-def P517909371768020701.Spec : Prop :=
-  ∀ n, P517909371768020701.a n = A051951 n
+/-- `Δ[Δ[∏{e}[n, #+1]]]%(n+1)` -/
+def P16700890498600081619.Spec : Prop :=
+  ∀ n, P16700890498600081619.a n = A051951 n
 
 end A051951
 

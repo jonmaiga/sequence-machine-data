@@ -10880,21 +10880,6 @@ end A033237.P288032028040322850
 The programs for A033243, there is no canonical definition to state claims against.
 -/
 
-/-! ## A033243.P3750376566533654492
-
-`67+4%A056108(n!)*n²`
--/
-
-namespace A033243.P3750376566533654492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  67 + Int.tmod 4 (A056108 (Nat.factorial n)) * (n ^ 2 : ℤ)
-
-end
-
-end A033243.P3750376566533654492
-
 /-! ## A033243.P6344053454668304351
 
 `4*A102352(A114962(n))+3`
@@ -18121,21 +18106,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A033283.P7592887369486856888
-
-/-! ## A033283.P17405318626658770991
-
-`A044851(n+1)%A041446(n)`
--/
-
-namespace A033283.P17405318626658770991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044851 (n + 1)) (A041446 n)
-
-end
-
-end A033283.P17405318626658770991
 
 /-! ## A033283.P12456343015013362288
 

@@ -7980,29 +7980,6 @@ def P9123407729023776947.Spec : Prop :=
 
 end A269468
 
-/-! ## A269468.P17980763113533717981
-
-`((n+3)*(n+1)%(n+3))²+n+1`
--/
-
-namespace A269468.P17980763113533717981
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n + 3) * ((n + 1) % (n + 3))) ^ 2 + (n + 1)
-
-end
-
-end A269468.P17980763113533717981
-
-namespace A269468
-
-/-- `((n+3)*(n+1)%(n+3))²+n+1` -/
-def P17980763113533717981.Spec : Prop :=
-  ∀ n, (P17980763113533717981.a n : ℤ) = A269468 (n + 1)
-
-end A269468
-
 /-! ## A269468.P16726589728208221168
 
 `lcm(n+3, (n+1)*(n+3))²+n+1`
@@ -8127,29 +8104,6 @@ def P2578020114568236256.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P2578020114568236256.correct : P2578020114568236256.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A269469] [A269469.P2578020114568236256.a, A269469.P10296328658166562653.a] [A061222, A061222.P12905291855604016356.a]
-
-end A269469
-
-/-! ## A269469.P10769824340048553760
-
-`lcm(n+1, 3-A061222(n%(n+1)))`
--/
-
-namespace A269469.P10769824340048553760
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (n + 1 : ℤ) (3 - A061222 (n % (n + 1)))
-
-end
-
-end A269469.P10769824340048553760
-
-namespace A269469
-
-/-- `lcm(n+1, 3-A061222(n%(n+1)))` -/
-def P10769824340048553760.Spec : Prop :=
-  ∀ n, (P10769824340048553760.a n : ℤ) = A269469 (n + 1)
 
 end A269469
 

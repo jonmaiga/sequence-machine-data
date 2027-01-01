@@ -2191,21 +2191,6 @@ end
 
 end A218955.P2286387600978147525
 
-/-! ## A218955.P13948783204586385784
-
-`A218960(n)%A218999(n+2)`
--/
-
-namespace A218955.P13948783204586385784
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A218960 n) (A218999 (n + 2))
-
-end
-
-end A218955.P13948783204586385784
-
 /-!
 # A218956: Total number of maximal supersolvable subgroups of the symmetric group, counting conjugates as distinct.
 

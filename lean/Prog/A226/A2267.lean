@@ -3868,21 +3868,6 @@ end
 
 end A226745.P6786223924576870619
 
-/-! ## A226745.P13316510312988832813
-
-`A226281(n+2)%A129614(n+3)`
--/
-
-namespace A226745.P13316510312988832813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A226281 (n + 2)) (A129614 (n + 3))
-
-end
-
-end A226745.P13316510312988832813
-
 /-!
 # A226746: Numbers n such that x^2 = 1 has more than two solutions in the Gaussian integers modulo n.
 

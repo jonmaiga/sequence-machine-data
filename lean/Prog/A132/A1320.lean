@@ -96,7 +96,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -3469,29 +3468,6 @@ theorem P4882512394900197254.correct : P4882512394900197254.Spec := by
 
 end A132029
 
-/-! ## A132029.P6873314953691642918
-
-`A289439(A067080(2*(n+1))%A299930(n+1))`
--/
-
-namespace A132029.P6873314953691642918
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289439 (Int.tmod (A067080 (2 * (n + 1))) (A299930 (n + 1))).toNat
-
-end
-
-end A132029.P6873314953691642918
-
-namespace A132029
-
-/-- `A289439(A067080(2*(n+1))%A299930(n+1))` -/
-def P6873314953691642918.Spec : Prop :=
-  ∀ n, P6873314953691642918.a n = A132029 (n + 1)
-
-end A132029
-
 /-! ## A132029.P6839805345145929533
 
 `(n+1)*A288120(A001591(n+1))`
@@ -4138,24 +4114,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A132042.P1591694192121659751
-
-/-! ## A132042.P9194760057227978447
-
-`Δ[A132017(A052938(2*n))%A017137(n)]`
--/
-
-namespace A132042.P9194760057227978447
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A132017 (A052938 (2 * n)).toNat) (A017137 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A132042.P9194760057227978447
 
 /-!
 # A132043: Number of bitransversal (transversal and dual transversal) matroids on n unlabeled elements.
@@ -9741,24 +9699,6 @@ end A132079
 The programs for A132080, there is no canonical definition to state claims against.
 -/
 
-/-! ## A132080.P9072042006546989756
-
-`record[A121042(n+2)]%A113915(n+2)`
--/
-
-namespace A132080.P9072042006546989756
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121042 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A113915 (n + 2))
-
-end
-
-end A132080.P9072042006546989756
-
 /-! ## A132080.P7308200765948794786
 
 `record[A121042(n+2)]^A000079(A256974(n))`
@@ -9776,54 +9716,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A132080.P7308200765948794786
-
-/-! ## A132080.P1442385141286786556
-
-`record[A121042(n+2)]%A039484(A121576(n))`
--/
-
-namespace A132080.P1442385141286786556
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121042 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A039484 (A121576 n).toNat)
-
-end
-
-end A132080.P1442385141286786556
-
-/-! ## A132080.P8709059242872822542
-
-`A383749(n+2)%A268496(A020898(n+1))`
--/
-
-namespace A132080.P8709059242872822542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383749 (n + 2)) (A268496 (A020898 (n + 1)).toNat)
-
-end
-
-end A132080.P8709059242872822542
-
-/-! ## A132080.P2216693975153519343
-
-`A383749(n+2)%A045535(A096111(n))`
--/
-
-namespace A132080.P2216693975153519343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383749 (n + 2)) (A045535 (A096111 n).toNat)
-
-end
-
-end A132080.P2216693975153519343
 
 /-!
 # A132081: Triangle (read by rows) with row sums = Motzkin sums (also called Riordan numbers) (A005043): T(n,s) = (1/n)*C(n,s)*(C(n-s,s+1) - C(n-s-2,s-1)).
@@ -9926,21 +9818,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A132082.P2188874141536169290
-
-/-! ## A132082.P12547435597097603073
-
-`A070939(A119265(n+1)%A287142(2*(n+1)))`
--/
-
-namespace A132082.P12547435597097603073
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070939 (Int.tmod (A119265 (n + 1)) (A287142 (2 * (n + 1)))).toNat
-
-end
-
-end A132082.P12547435597097603073
 
 /-!
 # A132083: a(n) = n-th positive integer which is coprime to (2^n +1). Also, a(n) = final term of row n in triangle A132082.
@@ -11605,21 +11482,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A132091.P2484453403804169742
-
-/-! ## A132091.P2708473486594524066
-
-`A113220(A262090(n)%A256103(3*n+5))`
--/
-
-namespace A132091.P2708473486594524066
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113220 (Int.tmod (A262090 n) (A256103 (3 * n + 5))).toNat
-
-end
-
-end A132091.P2708473486594524066
 
 /-! ## A132091.P11295222827639220474
 

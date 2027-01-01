@@ -102,7 +102,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -310,21 +309,6 @@ end
 
 end A384005.P6367527265187079373
 
-/-! ## A384005.P16809612899703700291
-
-`A344835(A356945(n+1)%A260793(2*(n+1)))`
--/
-
-namespace A384005.P16809612899703700291
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344835 (Int.tmod (A356945 (n + 1)) (A260793 (2 * (n + 1)))).toNat
-
-end
-
-end A384005.P16809612899703700291
-
 /-! ## A384005.P7409881875851542407
 
 `A290971(A353574(n+1))`
@@ -447,21 +431,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A384007.P6781632658330755533
-
-/-! ## A384007.P17152970888834551852
-
-`A383514(n+1)%A001816(n)`
--/
-
-namespace A384007.P17152970888834551852
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383514 (n + 1)) (A001816 n)
-
-end
-
-end A384007.P17152970888834551852
 
 /-! ## A384007.P10040710504940172789
 

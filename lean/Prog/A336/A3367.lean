@@ -461,36 +461,6 @@ end A336707.P5774900915999869029
 The programs for A336708, there is no canonical definition to state claims against.
 -/
 
-/-! ## A336708.P3764621583345412205
-
-`A065359(A336707(n))%A135024(n+1)`
--/
-
-namespace A336708.P3764621583345412205
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065359 (A336707 n).toNat) (A135024 (n + 1))
-
-end
-
-end A336708.P3764621583345412205
-
-/-! ## A336708.P10971277272024506930
-
-`A065359(A336707(n))%A001605(A336707(n))`
--/
-
-namespace A336708.P10971277272024506930
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065359 (A336707 n).toNat) (A001605 (A336707 n).toNat)
-
-end
-
-end A336708.P10971277272024506930
-
 /-! ## A336708.P14290732503731940905
 
 `A065359(A336707(n))+A023531(A260266(n+1))`

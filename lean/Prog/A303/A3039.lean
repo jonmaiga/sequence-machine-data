@@ -1499,21 +1499,6 @@ end
 
 end A303911.P2335203951793066867
 
-/-! ## A303911.P2091379226115278411
-
-`A270428(A160232(n+1)%A219043(n+1))`
--/
-
-namespace A303911.P2091379226115278411
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A270428 (Int.tmod (A160232 (n + 1)) (A219043 (n + 1))).toNat
-
-end
-
-end A303911.P2091379226115278411
-
 /-! ## A303911.P664568680270137237
 
 `A082784(A178618(3*(n+1))+1)+A026300(n)`
@@ -1528,21 +1513,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303911.P664568680270137237
-
-/-! ## A303911.P5819553003689996929
-
-`A001462(A087854(n+1)%A268448(2*(n+2)))`
--/
-
-namespace A303911.P5819553003689996929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001462 (Int.tmod (A087854 (n + 1)) (A268448 (2 * (n + 2)))).toNat
-
-end
-
-end A303911.P5819553003689996929
 
 /-!
 # A303912: Array read by antidiagonals: T(n,k) is the number of (planar) unlabeled k-ary cacti having n polygons.
@@ -1615,21 +1585,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303913.P17677425023679325185
-
-/-! ## A303913.P260386514060358514
-
-`A165592(A287417(n)%A098069(n+1))`
--/
-
-namespace A303913.P260386514060358514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165592 (Int.tmod (A287417 n) (A098069 (n + 1))).toNat
-
-end
-
-end A303913.P260386514060358514
 
 /-! ## A303913.P10347440807471984432
 
@@ -5705,21 +5660,6 @@ end
 
 end A303969.P11297447149251907028
 
-/-! ## A303969.P15045973341171715054
-
-`A304931(n+1)%A002762(n)`
--/
-
-namespace A303969.P15045973341171715054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304931 (n + 1)) (A002762 n)
-
-end
-
-end A303969.P15045973341171715054
-
 /-!
 # A303970: Expansion of e.g.f. Product_{k>=1} 1/(1 - x^k)^H(k), where H(k) is the k-th harmonic number.
 
@@ -6729,27 +6669,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303980.P12963965839608317100
-
-/-!
-# A303981: Coordination sequence for a node with global 8-fold symmetry in the Ammann-Beenker tiling (also known as the Standard Octagonal tiling).
-
-The programs for A303981, there is no canonical definition to state claims against.
--/
-
-/-! ## A303981.P361762768261166240
-
-`A022144(A085898(n)%A141598(n+1))`
--/
-
-namespace A303981.P361762768261166240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022144 (Int.tmod (A085898 n) (A141598 (n + 1))).toNat
-
-end
-
-end A303981.P361762768261166240
 
 /-!
 # A303986: Triangle of derivatives of the Niven polynomials evaluated at 0.

@@ -371,36 +371,6 @@ end
 
 end A077502.P1800590700374117836
 
-/-! ## A077502.P14293459895445815674
-
-`A272676(n)*A272676(n%A080478(n+1))`
--/
-
-namespace A077502.P14293459895445815674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272676 n * A272676 (Int.tmod (n : ℤ) (A080478 (n + 1))).toNat
-
-end
-
-end A077502.P14293459895445815674
-
-/-! ## A077502.P13958685161534714246
-
-`A000290(A272676(n)%A051402(n+1))`
--/
-
-namespace A077502.P13958685161534714246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (Int.tmod (A272676 n) (A051402 (n + 1))).toNat
-
-end
-
-end A077502.P13958685161534714246
-
 /-! ## A077502.P9593445363278054884
 
 `A033638(2*A272676(n))-1`
@@ -5164,21 +5134,6 @@ end A077552
 
 The programs for A077553, there is no canonical definition to state claims against.
 -/
-
-/-! ## A077553.P7828791075944071297
-
-`A390526((col(n)+1)%A318124(n+4))`
--/
-
-namespace A077553.P7828791075944071297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A390526 (Int.tmod (SequenceMachineLib.triCol n + 1 : ℤ) (A318124 (n + 4))).toNat
-
-end
-
-end A077553.P7828791075944071297
 
 /-! ## A077553.P5715540302944864284
 

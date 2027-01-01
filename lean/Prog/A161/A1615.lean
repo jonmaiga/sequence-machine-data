@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
@@ -2786,57 +2785,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161524.P13681963244024584052
-
-/-!
-# A161525: Number of reduced words of length n in the Weyl group A_25.
-
-The programs for A161525, there is no canonical definition to state claims against.
--/
-
-/-! ## A161525.P10762245984101303651
-
-`∑[A161524(n%A396459(n+1))]`
--/
-
-namespace A161525.P10762245984101303651
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161524 (Int.tmod (n : ℤ) (A396459 (n + 1))).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A161525.P10762245984101303651
-
-/-!
-# A161526: Number of reduced words of length n in the Weyl group A_26.
-
-The programs for A161526, there is no canonical definition to state claims against.
--/
-
-/-! ## A161526.P6681325366490876825
-
-`∑[∑[A161524(n%A396459(n+1))]]`
--/
-
-namespace A161526.P6681325366490876825
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161524 (Int.tmod (n : ℤ) (A396459 (n + 1))).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A161526.P6681325366490876825
 
 /-!
 # A161527: Numerators of cumulative sums of rational sequence A038110(k)/A038111(k).

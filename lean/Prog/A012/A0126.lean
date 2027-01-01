@@ -34,9 +34,8 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C015
+import Seq.Opaque.C014
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -525,24 +524,6 @@ end
 
 end A012650.P3911447628602331277
 
-/-! ## A012650.P4395057401300603394
-
-`A012655(n)%record[A167556(n+1)]`
--/
-
-namespace A012650.P4395057401300603394
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167556 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012655 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A012650.P4395057401300603394
-
 /-! ## A012650.P10197914767723828020
 
 `A160145(A085281(n))+A012655(n)`
@@ -648,21 +629,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A012651.P1987013754216632552
-
-/-! ## A012651.P11699451358553882296
-
-`A012654(n)%A345404(n+1)`
--/
-
-namespace A012651.P11699451358553882296
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012654 n) (A345404 (n + 1))
-
-end
-
-end A012651.P11699451358553882296
 
 /-! ## A012651.P13734462404071916660
 
@@ -1325,21 +1291,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012699.P3957933542607464039
-
-/-! ## A012699.P402869661237076963
-
-`A012703(n)%A301371(n)`
--/
-
-namespace A012699.P402869661237076963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A012703 n) (A301371 n)
-
-end
-
-end A012699.P402869661237076963
 
 /-! ## A012699.P107667550652663399
 

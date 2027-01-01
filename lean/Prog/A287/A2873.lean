@@ -3852,16 +3852,16 @@ end
 
 end A287338.P16434685281838612661
 
-/-! ## A287338.P12015644976597823707
+/-! ## A287338.P1005766609463219289
 
-`lt[A287337(n+1)%4, 1]+1`
+`lt[A287337(n+1), 1]+1`
 -/
 
-namespace A287338.P12015644976597823707
+namespace A287338.P1005766609463219289
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A287337 (n + 1)) 4
+  A287337 (n + 1)
 
 def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1
@@ -3871,7 +3871,28 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A287338.P12015644976597823707
+end A287338.P1005766609463219289
+
+/-! ## A287338.P8920109585999896161
+
+`lt[A287337(n+A000038(n)), 1]`
+-/
+
+namespace A287338.P8920109585999896161
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287337 ((n : ℤ) + A000038 n).toNat
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
+
+end
+
+end A287338.P8920109585999896161
 
 /-! ## A287338.P16081714109527760933
 
@@ -3893,27 +3914,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A287338.P16081714109527760933
-
-/-! ## A287338.P10219516197872073687
-
-`lt[A287337(n+A000038(n))%4, 1]`
--/
-
-namespace A287338.P10219516197872073687
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A287337 ((n : ℤ) + A000038 n).toNat) 4
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A287338.P10219516197872073687
 
 /-! ## A287338.P8227202503298398165
 
@@ -10900,29 +10900,6 @@ def P2823177793653939535.Spec : Prop :=
 
 end A287375
 
-/-! ## A287375.P3052345874443709161
-
-`A287374(n+1)+A287374(n+1)%A287374(n+2)`
--/
-
-namespace A287375.P3052345874443709161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287374 (n + 1) + Int.tmod (A287374 (n + 1)) (A287374 (n + 2))
-
-end
-
-end A287375.P3052345874443709161
-
-namespace A287375
-
-/-- `A287374(n+1)+A287374(n+1)%A287374(n+2)` -/
-def P3052345874443709161.Spec : Prop :=
-  ∀ n, P3052345874443709161.a n = A287375 (n + 1)
-
-end A287375
-
 /-! ## A287375.P15020083364654264582
 
 `2*floor(A287373(2*(n+1))/4)`
@@ -13089,25 +13066,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A287390.P8315038738943303646
-
-/-! ## A287390.P2896412680100938646
-
-`A285784(comp[n²]%A242895(n+1))`
--/
-
-namespace A287390.P2896412680100938646
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285784 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A242895 (n + 1))).toNat
-
-end
-
-end A287390.P2896412680100938646
 
 /-! ## A287390.P7898361458465678786
 

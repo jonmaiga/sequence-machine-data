@@ -6808,21 +6808,6 @@ end
 
 end A343250.P8776384445462584624
 
-/-! ## A343250.P11541079867051984149
-
-`A330741(A038502(n+1)%A232784(n+1))`
--/
-
-namespace A343250.P11541079867051984149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A330741 (Int.tmod (A038502 (n + 1)) (A232784 (n + 1))).toNat
-
-end
-
-end A343250.P11541079867051984149
-
 /-! ## A343250.P15037836136760380347
 
 `gcd(A010942(n), A074044(n+1))`
@@ -6858,21 +6843,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343251.P15891951869747679568
-
-/-! ## A343251.P5581971338375755671
-
-`A346596(A132739(n+1)%A178862(n+4))`
--/
-
-namespace A343251.P5581971338375755671
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346596 (Int.tmod (A132739 (n + 1)) (A178862 (n + 4))).toNat
-
-end
-
-end A343251.P5581971338375755671
 
 /-!
 # A343252: a(n) is the least k0 <= n such that v_7(n), the 7-adic order of n, can be obtained by the formula: v_7(n) = log_7(n / L_7(k0, n)), where L_7(k0, n) is the lowest common denominator of the elements of the set S_7(k0, n) = {(1/n)*binomial(n, k), with 0 < k <= k0 such that k is not divisible by 7} or 0 if no such k0 exists.

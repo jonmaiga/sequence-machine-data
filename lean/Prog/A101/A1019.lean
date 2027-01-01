@@ -1735,21 +1735,6 @@ end A101917.P17475298369497354052
 The programs for A101918, there is no canonical definition to state claims against.
 -/
 
-/-! ## A101918.P17855027386735120067
-
-`A291169(n)%A002764(n)`
--/
-
-namespace A101918.P17855027386735120067
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291169 n) (A002764 n)
-
-end
-
-end A101918.P17855027386735120067
-
 /-! ## A101918.P7287068441822013083
 
 `A291169(A351831(n+1))`
@@ -4008,21 +3993,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A101933.P13275905307860225035
-
-/-! ## A101933.P13797952974829543669
-
-`A187752(n+1)%A187750(n+1)+1-A054908(A054908(n))`
--/
-
-namespace A101933.P13797952974829543669
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187752 (n + 1)) (A187750 (n + 1)) + 1 - A054908 (A054908 n).toNat
-
-end
-
-end A101933.P13797952974829543669
 
 /-!
 # A101934: Numbers n with omega(n) smaller than omega(n-1) and omega(n+1).
@@ -10490,21 +10460,6 @@ end A101990
 
 The programs for A101991, there is no canonical definition to state claims against.
 -/
-
-/-! ## A101991.P10237268804006955827
-
-`A047814(A068637(n+1)%A047830(n))`
--/
-
-namespace A101991.P10237268804006955827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047814 (Int.tmod (A068637 (n + 1)) (A047830 n)).toNat
-
-end
-
-end A101991.P10237268804006955827
 
 /-! ## A101991.P11300957749740982191
 

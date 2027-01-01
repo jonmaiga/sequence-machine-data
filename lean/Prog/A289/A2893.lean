@@ -2426,27 +2426,6 @@ end A289350.P13024083516197639284
 The programs for A289351, there is no canonical definition to state claims against.
 -/
 
-/-! ## A289351.P489709855026757948
-
-`lt[A045887(n)%A050520(n+3), 1]`
--/
-
-namespace A289351.P489709855026757948
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A045887 n) (A050520 (n + 3))
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n
-
-end
-
-end A289351.P489709855026757948
-
 /-! ## A289351.P15527580873309033591
 
 `eq[A045887(n), A066035(n)]`
@@ -3299,29 +3278,6 @@ namespace A289356
 /-- `A182047(n)-A000217(n)-A000217(n)` -/
 def P9277162581800083807.Spec : Prop :=
   ∀ n, P9277162581800083807.a n = A289356 n
-
-end A289356
-
-/-! ## A289356.P11540248532282570666
-
-`A182047(n)%A008072(n+1)-A002378(n)`
--/
-
-namespace A289356.P11540248532282570666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182047 n) (A008072 (n + 1)) - A002378 n
-
-end
-
-end A289356.P11540248532282570666
-
-namespace A289356
-
-/-- `A182047(n)%A008072(n+1)-A002378(n)` -/
-def P11540248532282570666.Spec : Prop :=
-  ∀ n, P11540248532282570666.a n = A289356 n
 
 end A289356
 
@@ -7240,39 +7196,6 @@ def P12578807636186837865.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P12578807636186837865.correct : P12578807636186837865.Spec := by
   sequence_tactic Tactics.keepers_merged [A289399] [A289399.P12578807636186837865.f1, A289399.P12578807636186837865.a, A289399.P15191863474018548052.a] []
-
-end A289399
-
-/-! ## A289399.P14667566193484207206
-
-`∑[3^n*n%comp[∑[n]]]`
--/
-
-namespace A289399.P14667566193484207206
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n * (n % SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A289399.P14667566193484207206
-
-namespace A289399
-
-/-- `∑[3^n*n%comp[∑[n]]]` -/
-def P14667566193484207206.Spec : Prop :=
-  ∀ n, (P14667566193484207206.a n : ℤ) = A289399 n
 
 end A289399
 

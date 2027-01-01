@@ -526,21 +526,6 @@ end
 
 end A311303.P11970325128289190669
 
-/-! ## A311303.P3287764566782949383
-
-`(A311304(n)-A325649(n+1))%A194472(n+1)`
--/
-
-namespace A311303.P3287764566782949383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311304 n - A325649 (n + 1)) (A194472 (n + 1))
-
-end
-
-end A311303.P3287764566782949383
-
 /-! ## A311303.P13118798055657147195
 
 `A311304(A122200(∑[n]))`
@@ -5786,24 +5771,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311352.P15310854683119334299
-
-/-! ## A311352.P9944096027966880693
-
-`A311353(n)%Δ[A252652(n)]`
--/
-
-namespace A311352.P9944096027966880693
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252652 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311353 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A311352.P9944096027966880693
 
 /-! ## A311352.P5231349357914111811
 

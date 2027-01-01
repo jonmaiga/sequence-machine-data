@@ -108,7 +108,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -8826,7 +8825,7 @@ end A129759.P1211643982648264298
 /-!
 # A129760: Bitwise AND of binary representation of n-1 and n.
 
-The programs for A129760, the canonical program `A129760.P2320931579254019860` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129760 has offset 1).
+The programs for A129760, the canonical program `A129760.P2320931579254019860` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129760 has offset 1).
 
 The definition of A129760 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8835,7 +8834,7 @@ The definition of A129760 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `and(n+1, n)`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129760
@@ -9900,7 +9899,7 @@ end A129762
 /-!
 # A129763: a(n) = Sum_{k=1..n} binomial(n+k-1, n)^2 / n.
 
-The programs for A129763, the canonical program `A129763.P486106142611647367` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129763 has offset 1).
+The programs for A129763, the canonical program `A129763.P486106142611647367` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129763 has offset 1).
 
 The definition of A129763 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9909,7 +9908,7 @@ The definition of A129763 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+1+#+1-1, n+1)²/(n+1)]`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129763
@@ -9949,7 +9948,7 @@ end A129763
 /-!
 # A129765: Triangle, (1, 1, 2, 2, 2, ...) in every column.
 
-The programs for A129765, the canonical program `A129765.P13375376122711925553` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129765 has offset 1).
+The programs for A129765, the canonical program `A129765.P13375376122711925553` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129765 has offset 1).
 
 The definition of A129765 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9958,7 +9957,7 @@ The definition of A129765 is `conjectured`: the Lean definition is a formula tha
 
 `gcd(2, T(n-1,k-1))` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129765

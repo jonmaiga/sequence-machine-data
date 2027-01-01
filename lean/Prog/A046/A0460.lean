@@ -96,6 +96,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1331,42 +1332,6 @@ end A046014.P5521580231011223667
 
 The programs for A046017, there is no canonical definition to state claims against.
 -/
-
-/-! ## A046017.P9446932502443651591
-
-`A152147(∑[A046019(n)%A124367(n+1)]+1)`
--/
-
-namespace A046017.P9446932502443651591
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046019 n) (A124367 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152147 (∑ j ∈ Finset.range (n + 1), f1 j + 1).toNat
-
-end
-
-end A046017.P9446932502443651591
-
-/-! ## A046017.P2203512961173921947
-
-`A152147(∑[A046019(n)]%A124053(n+1)+1)`
--/
-
-namespace A046017.P2203512961173921947
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046019 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152147 (Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A124053 (n + 1)) + 1).toNat
-
-end
-
-end A046017.P2203512961173921947
 
 /-! ## A046017.P7501435124421770067
 
@@ -4124,21 +4089,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046030.P9100231491268246205
-
-/-! ## A046030.P2052113193518979867
-
-`A068522(A007090(n)%A008498(n))`
--/
-
-namespace A046030.P2052113193518979867
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068522 (Int.tmod (A007090 n) (A008498 n)).toNat
-
-end
-
-end A046030.P2052113193518979867
 
 /-! ## A046030.P15303813097409510468
 

@@ -2591,31 +2591,6 @@ end
 
 end A068514.P17536445612690377690
 
-/-! ## A068514.P7603228586163571088
-
-`record[A091256(2*n+1)%comp[∑[n]]]`
--/
-
-namespace A068514.P7603228586163571088
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A091256 (2 * n + 1)) (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A068514.P7603228586163571088
-
 /-!
 # A068515: A measure of how close the square root of 2 is to rational numbers.
 
@@ -3184,21 +3159,6 @@ end A068519
 
 The programs for A068520, there is no canonical definition to state claims against.
 -/
-
-/-! ## A068520.P13439234662345373995
-
-`A338214(A076564(n+1)%A105676(n+1))`
--/
-
-namespace A068520.P13439234662345373995
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338214 (Int.tmod (A076564 (n + 1)) (A105676 (n + 1))).toNat
-
-end
-
-end A068520.P13439234662345373995
 
 /-! ## A068520.P10571250523015047967
 
@@ -4005,29 +3965,6 @@ namespace A068527
 /-- `(1+ceil(sqrt(n))²)%(n+1)` -/
 def P13780482174848933202.Spec : Prop :=
   ∀ n, P13780482174848933202.a n = A068527 n
-
-end A068527
-
-/-! ## A068527.P1499393418939817717
-
-`abs(n-floor(-sqrt(n))²%(2*n+1))`
--/
-
-namespace A068527.P1499393418939817717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |(n : ℤ) - Int.tmod (⌊-Real.sqrt (n : ℝ)⌋ ^ 2) (2 * n + 1 : ℤ)|
-
-end
-
-end A068527.P1499393418939817717
-
-namespace A068527
-
-/-- `abs(n-floor(-sqrt(n))²%(2*n+1))` -/
-def P1499393418939817717.Spec : Prop :=
-  ∀ n, P1499393418939817717.a n = A068527 n
 
 end A068527
 

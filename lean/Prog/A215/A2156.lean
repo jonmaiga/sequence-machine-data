@@ -3009,29 +3009,6 @@ theorem P5305869243514681872.correct : P5305869243514681872.Spec := by
 
 end A215635
 
-/-! ## A215635.P4869395272491518772
-
-`((2/n-4)*a(n-1))%A179517(n+1)` with `a(0)=3`
--/
-
-namespace A215635.P4869395272491518772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  Int.tmod (SequenceMachineLib.roundAway ((2 / (n : ℚ) - 4) * (a (n - 1) : ℚ))) (A179517 (n + 1))
-
-end
-
-end A215635.P4869395272491518772
-
-namespace A215635
-
-/-- `((2/n-4)*a(n-1))%A179517(n+1)` -/
-def P4869395272491518772.Spec : Prop :=
-  ∀ n, P4869395272491518772.a n = A215635 n
-
-end A215635
-
 /-! ## A215635.P2385406594393985096
 
 `∑{#}[n*A063612(n), 3*C(n, #)²]*A033999(n)`
@@ -6672,21 +6649,6 @@ end A215667
 The programs for A215672, there is no canonical definition to state claims against.
 -/
 
-/-! ## A215672.P16286110759370607874
-
-`A074380(n+1)%A116643(n+1)`
--/
-
-namespace A215672.P16286110759370607874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074380 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A215672.P16286110759370607874
-
 /-! ## A215672.P15930191371769481167
 
 `lcm(A074380(n+1), A123271(n+2))`
@@ -6701,36 +6663,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A215672.P15930191371769481167
-
-/-! ## A215672.P9849425615359540516
-
-`A074380(n+1)%A050814(n+1)`
--/
-
-namespace A215672.P9849425615359540516
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074380 (n + 1)) (A050814 (n + 1))
-
-end
-
-end A215672.P9849425615359540516
-
-/-! ## A215672.P12075561608176571350
-
-`A074380(n+1)%A054738(n)`
--/
-
-namespace A215672.P12075561608176571350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A074380 (n + 1)) (A054738 n)
-
-end
-
-end A215672.P12075561608176571350
 
 /-! ## A215672.P9069061659207354721
 

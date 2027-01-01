@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -106,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
@@ -3376,21 +3376,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000418.P8943112863100192304
-
-/-! ## A000418.P6343300626176473932
-
-`A034824(n+1)%(A034823(n+1)%A036624(n+6))`
--/
-
-namespace A000418.P6343300626176473932
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034824 (n + 1)) (Int.tmod (A034823 (n + 1)) (A036624 (n + 6)))
-
-end
-
-end A000418.P6343300626176473932
 
 /-! ## A000418.P6991299783434506005
 

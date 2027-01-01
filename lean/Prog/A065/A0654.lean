@@ -868,7 +868,7 @@ end A065408.P5951931104627672692
 /-!
 # A065410: Number of labeled, rooted, binary trees with internal nodes labeled from {1, ...,n} and leaves labeled from {0,1} such that for any path from the root to a leaf, the internal nodes receive distinct labels. In other words, the number of decision trees on n Boolean variables.
 
-The programs for A065410, the canonical program `A065410.P14215951990435232941` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065410 has offset 0).
+The programs for A065410, the canonical program `A065410.P14215951990435232941` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065410 has offset 0).
 
 The definition of A065410 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -877,7 +877,7 @@ The definition of A065410 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n*a(n-1)²+2` with `a(0)=2`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A065410

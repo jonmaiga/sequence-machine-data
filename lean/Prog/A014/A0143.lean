@@ -6523,27 +6523,6 @@ end
 
 end A014326.P9528997443964432337
 
-/-! ## A014326.P7553721253005508707
-
-`∑[A292745(A008586(∑[n]))%(10^(n+1)-2)]`
--/
-
-namespace A014326.P7553721253005508707
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A292745 (A008586 (∑ j ∈ Finset.range (n + 1), f2 j)).toNat) ((10 ^ (n + 1) : ℤ) - 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014326.P7553721253005508707
-
 /-! ## A014326.P1430389975126027383
 
 `∑[A292745(A001844(n)+n+n)^A178334(n)]`
@@ -9068,29 +9047,6 @@ def P12851033970534803518.Spec : Prop :=
 
 end A014345
 
-/-! ## A014345.P8697776727602818210
-
-`A014346(n)+A014346(n)%A107953(n)`
--/
-
-namespace A014345.P8697776727602818210
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014346 n + Int.tmod (A014346 n) (A107953 n)
-
-end
-
-end A014345.P8697776727602818210
-
-namespace A014345
-
-/-- `A014346(n)+A014346(n)%A107953(n)` -/
-def P8697776727602818210.Spec : Prop :=
-  ∀ n, P8697776727602818210.a n = A014345 n
-
-end A014345
-
 /-!
 # A014346: Exponential convolution of primes with themselves (divided by 2).
 
@@ -9292,21 +9248,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014347.P11052028985230988665
-
-/-! ## A014347.P14850608338015734475
-
-`A014348(n)+A014348(n)%A014352(n)`
--/
-
-namespace A014347.P14850608338015734475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014348 n + Int.tmod (A014348 n) (A014352 n)
-
-end
-
-end A014347.P14850608338015734475
 
 /-!
 # A014348: Three-fold exponential convolution of primes with themselves (divided by 2).

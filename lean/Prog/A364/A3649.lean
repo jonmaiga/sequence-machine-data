@@ -4060,21 +4060,6 @@ end A364949
 The programs for A364950, there is no canonical definition to state claims against.
 -/
 
-/-! ## A364950.P17861869282427736519
-
-`A364951(n+1)%A095648(n+1)`
--/
-
-namespace A364950.P17861869282427736519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A364951 (n + 1)) (A095648 (n + 1))
-
-end
-
-end A364950.P17861869282427736519
-
 /-! ## A364950.P10727764039409658304
 
 `A373371(A112770(n+1))+A364951(n+1)`

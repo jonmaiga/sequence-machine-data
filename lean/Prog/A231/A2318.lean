@@ -11,7 +11,6 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
@@ -508,35 +507,6 @@ namespace A231810
 /-- `∩[2*n+1, A228919(n+1)]` -/
 def P16680890073619388114.Spec : Prop :=
   ∀ n, (P16680890073619388114.a n : ℤ) = A231810 (n + 1)
-
-end A231810
-
-/-! ## A231810.P8838178971333051902
-
-`eq[1, gcd(n%(n+1), A106458(n+1))]`
--/
-
-namespace A231810.P8838178971333051902
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd ((n % (n + 1) : ℕ) : ℤ) (A106458 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A231810.P8838178971333051902
-
-namespace A231810
-
-/-- `eq[1, gcd(n%(n+1), A106458(n+1))]` -/
-def P8838178971333051902.Spec : Prop :=
-  ∀ n, (P8838178971333051902.a n : ℤ) = A231810 (n + 1)
 
 end A231810
 

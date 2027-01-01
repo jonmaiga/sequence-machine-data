@@ -7135,32 +7135,6 @@ def P15347913634084150622.Spec : Prop :=
 
 end A081625
 
-/-! ## A081625.P10138631065042991196
-
-`Δ[((5^n-3^n)/2)%(5^n)]`
--/
-
-namespace A081625.P10138631065042991196
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((5 ^ n : ℤ) - (3 ^ n : ℤ) : ℚ) / 2)) (5 ^ n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A081625.P10138631065042991196
-
-namespace A081625
-
-/-- `Δ[((5^n-3^n)/2)%(5^n)]` -/
-def P10138631065042991196.Spec : Prop :=
-  ∀ n, P10138631065042991196.a n = A081625 n
-
-end A081625
-
 /-! ## A081625.P14369075006235544000
 
 `Δ[gcd(5^n-3^n, (5^n-3^n)/2)]`

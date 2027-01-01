@@ -2977,21 +2977,6 @@ end
 
 end A215009.P11340006656140194570
 
-/-! ## A215009.P12307453909941799311
-
-`A281943(n+1)%A005231(A068763(n))`
--/
-
-namespace A215009.P12307453909941799311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A281943 (n + 1)) (A005231 (A068763 n).toNat)
-
-end
-
-end A215009.P12307453909941799311
-
 /-! ## A215009.P16828430650551288435
 
 `and(A117060(n+1), A281943(n+1))`
@@ -9928,21 +9913,6 @@ end
 
 end A215069.P7120673542126027886
 
-/-! ## A215069.P2296631855995022717
-
-`A056622(A214937(n+1)%A046312(n+1))`
--/
-
-namespace A215069.P2296631855995022717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056622 (Int.tmod (A214937 (n + 1)) (A046312 (n + 1))).toNat
-
-end
-
-end A215069.P2296631855995022717
-
 /-! ## A215069.P12308729283823347877
 
 `lt[1, A001221(8*n²+1)]`
@@ -12731,29 +12701,6 @@ def P74516768099203402.Spec : Prop :=
 /-- Found by the tactic `unfold_ring`. -/
 theorem P74516768099203402.correct : P74516768099203402.Spec := by
   sequence_tactic Tactics.unfold_ring [A215097] [A215097.P74516768099203402.a, A215097.P10952334182793434921.a] []
-
-end A215097
-
-/-! ## A215097.P6044914612867275781
-
-`n*n²-a(n-2)%a(n-1)` with `a(0)=0, a(1)=1`
--/
-
-namespace A215097.P6044914612867275781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  (n * n ^ 2 : ℤ) - Int.tmod (a (n - 2)) (a (n - 1))
-
-end
-
-end A215097.P6044914612867275781
-
-namespace A215097
-
-/-- `n*n²-a(n-2)%a(n-1)` -/
-def P6044914612867275781.Spec : Prop :=
-  ∀ n, P6044914612867275781.a n = A215097 n
 
 end A215097
 

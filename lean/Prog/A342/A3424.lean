@@ -37,6 +37,7 @@ import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C010
@@ -84,7 +85,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -1148,7 +1148,7 @@ end A342410
 /-!
 # A342411: a(n) = Sum_{k=1..n} (n/gcd(k,n))^(n/gcd(k,n) - 2).
 
-The programs for A342411, the canonical program `A342411.P7568551451114941343` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342411 has offset 1).
+The programs for A342411, the canonical program `A342411.P7568551451114941343` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342411 has offset 1).
 
 The definition of A342411 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1157,7 +1157,7 @@ The definition of A342411 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, ((n+1)/gcd(#+1, n+1))^((n+1)/gcd(#+1, n+1)-2)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A342411
@@ -1197,7 +1197,7 @@ end A342411
 /-!
 # A342412: a(n) = Sum_{k=1..n} (n/gcd(k,n))^(n-2).
 
-The programs for A342412, the canonical program `A342412.P11624558495589613367` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342412 has offset 1).
+The programs for A342412, the canonical program `A342412.P11624558495589613367` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342412 has offset 1).
 
 The definition of A342412 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1206,7 +1206,7 @@ The definition of A342412 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, ((n+1)/gcd(#+1, n+1))^(n-1)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A342412
@@ -2743,7 +2743,7 @@ end A342420
 /-!
 # A342421: a(n) = Sum_{k=1..n} (n/gcd(k,n))^(gcd(k,n) - 1).
 
-The programs for A342421, the canonical program `A342421.P9563611883236369179` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342421 has offset 1).
+The programs for A342421, the canonical program `A342421.P9563611883236369179` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342421 has offset 1).
 
 The definition of A342421 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2752,7 +2752,7 @@ The definition of A342421 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, ((n+1)/gcd(#+1, n+1))^(gcd(#+1, n+1)-1)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A342421
@@ -2818,7 +2818,7 @@ end A342421
 /-!
 # A342422: a(n) = Sum_{k=1..n} (n/gcd(k,n))^gcd(k,n).
 
-The programs for A342422, the canonical program `A342422.P1439434584043785502` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342422 has offset 1).
+The programs for A342422, the canonical program `A342422.P1439434584043785502` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342422 has offset 1).
 
 The definition of A342422 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2827,7 +2827,7 @@ The definition of A342422 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, ((n+1)/gcd(#+1, n+1))^gcd(#+1, n+1)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A342422

@@ -31,6 +31,7 @@ import Seq.B000.C043
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -1360,29 +1361,6 @@ namespace A369126
 /-- `1/(n+1)*∑{#}[floor(n/4), C(n+1, #)*C(4*n-4*#+4, n-4*#)]` -/
 def P6060977014672776720.Spec : Prop :=
   ∀ n, P6060977014672776720.a n = (A369126 n : ℚ)
-
-end A369126
-
-/-! ## A369126.P8999315022380193268
-
-`abs(A259938(3*n+4)%A123692(n+1))`
--/
-
-namespace A369126.P8999315022380193268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A259938 (3 * n + 4)) (A123692 (n + 1))|
-
-end
-
-end A369126.P8999315022380193268
-
-namespace A369126
-
-/-- `abs(A259938(3*n+4)%A123692(n+1))` -/
-def P8999315022380193268.Spec : Prop :=
-  ∀ n, P8999315022380193268.a n = A369126 n
 
 end A369126
 
@@ -4350,29 +4328,6 @@ def P15858276238425921227.Spec : Prop :=
 
 end A369166
 
-/-! ## A369166.P2868375444766562000
-
-`A369211(n+1)%A004733(n)`
--/
-
-namespace A369166.P2868375444766562000
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369211 (n + 1)) (A004733 n)
-
-end
-
-end A369166.P2868375444766562000
-
-namespace A369166
-
-/-- `A369211(n+1)%A004733(n)` -/
-def P2868375444766562000.Spec : Prop :=
-  ∀ n, P2868375444766562000.a n = A369166 (n + 1)
-
-end A369166
-
 /-! ## A369166.P14467752021886906738
 
 `and(A003261(n+1), A369211(n+1))`
@@ -4577,29 +4532,6 @@ namespace A369166
 /-- `and(A107955(n), A369211(n+1))` -/
 def P540115907293365319.Spec : Prop :=
   ∀ n, P540115907293365319.a n = A369166 (n + 1)
-
-end A369166
-
-/-! ## A369166.P9158016424630811623
-
-`A369211(n+1)%A001550(n)`
--/
-
-namespace A369166.P9158016424630811623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369211 (n + 1)) (A001550 n)
-
-end
-
-end A369166.P9158016424630811623
-
-namespace A369166
-
-/-- `A369211(n+1)%A001550(n)` -/
-def P9158016424630811623.Spec : Prop :=
-  ∀ n, P9158016424630811623.a n = A369166 (n + 1)
 
 end A369166
 

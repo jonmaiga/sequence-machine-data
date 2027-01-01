@@ -2107,21 +2107,6 @@ end
 
 end A381128.P17330919169841926930
 
-/-! ## A381128.P15525635659732266931
-
-`A239514(n+1)+A250120(n)%A032559(3*n+4)`
--/
-
-namespace A381128.P15525635659732266931
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239514 (n + 1) + Int.tmod (A250120 n) (A032559 (3 * n + 4))
-
-end
-
-end A381128.P15525635659732266931
-
 /-!
 # A381129: A version of the Josephus problem: a(n) is the surviving integer under the spelling version of the elimination process, called Down-SpellUnder.
 

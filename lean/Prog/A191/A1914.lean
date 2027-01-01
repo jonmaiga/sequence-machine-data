@@ -92,7 +92,6 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -2614,21 +2613,6 @@ end
 
 end A191410.P6822577927625592184
 
-/-! ## A191410.P8187691027542006016
-
-`A058305(A107603(n+1)%A196923(n+1))`
--/
-
-namespace A191410.P8187691027542006016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058305 (Int.tmod (A107603 (n + 1)) (A196923 (n + 1))).toNat
-
-end
-
-end A191410.P8187691027542006016
-
 /-!
 # A191411: Class number, k, of n; i.e., imaginary quadratic fields negated Q(sqrt(-n))=k, or 0 if n is not squarefree (A005117).
 
@@ -4158,27 +4142,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A191422.P9671894094684324596
-
-/-!
-# A191427: Dispersion of ([n*r+3/2]), where r=(golden ratio)=(1+sqrt(5))/2 and [ ]=floor, by antidiagonals.
-
-The programs for A191427, there is no canonical definition to state claims against.
--/
-
-/-! ## A191427.P10361784539737435408
-
-`A191734(A191672(n+1)%A162694(n+1))`
--/
-
-namespace A191427.P10361784539737435408
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191734 (Int.tmod (A191672 (n + 1)) (A162694 (n + 1))).toNat
-
-end
-
-end A191427.P10361784539737435408
 
 /-!
 # A191428: Dispersion of ([n*r+r]), where r=(golden ratio)=(1+sqrt(5))/2 and [ ]=floor, by antidiagonals.

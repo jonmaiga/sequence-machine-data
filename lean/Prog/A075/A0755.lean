@@ -8888,29 +8888,6 @@ def P3320214797019452773.Spec : Prop :=
 
 end A075561
 
-/-! ## A075561.P5718227013172022877
-
-`ceil((n+1)/3)^(2%(n+1))`
--/
-
-namespace A075561.P5718227013172022877
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n + 1 : ℚ) / 3⌉ ^ (2 % (n + 1))
-
-end
-
-end A075561.P5718227013172022877
-
-namespace A075561
-
-/-- `ceil((n+1)/3)^(2%(n+1))` -/
-def P5718227013172022877.Spec : Prop :=
-  ∀ n, P5718227013172022877.a n = A075561 (n + 1)
-
-end A075561
-
 /-! ## A075561.P10603030445260018331
 
 `ceil((n+1)/3)^gcd(2, 2*n)`
@@ -9892,21 +9869,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075577.P9430101295346277053
-
-/-! ## A075577.P18079397915323086586
-
-`A109306(n+1)%A027862(n+1)*A109306(n+1)`
--/
-
-namespace A075577.P18079397915323086586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A109306 (n + 1)) (A027862 (n + 1)) * A109306 (n + 1)
-
-end
-
-end A075577.P18079397915323086586
 
 /-! ## A075577.P3375509126862883345
 

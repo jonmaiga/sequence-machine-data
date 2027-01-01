@@ -2804,21 +2804,6 @@ end A033023.P8377977853155427734
 The programs for A033024, there is no canonical definition to state claims against.
 -/
 
-/-! ## A033024.P12626482039466645827
-
-`A296744(n+1)+A048841(A297274(n+1)%A297327(n+1))`
--/
-
-namespace A033024.P12626482039466645827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A296744 (n + 1) + A048841 (Int.tmod (A297274 (n + 1)) (A297327 (n + 1))).toNat
-
-end
-
-end A033024.P12626482039466645827
-
 /-! ## A033024.P2771871694061978438
 
 `A048335(A187829(n+1)+10)`
@@ -3168,21 +3153,6 @@ end A033028.P5107853746185466264
 
 The programs for A033029, there is no canonical definition to state claims against.
 -/
-
-/-! ## A033029.P2886607155403031177
-
-`A048313(A048340(n+1)%A223157(n+1)+15)`
--/
-
-namespace A033029.P2886607155403031177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048313 (Int.tmod (A048340 (n + 1)) (A223157 (n + 1)) + 15).toNat
-
-end
-
-end A033029.P2886607155403031177
 
 /-! ## A033029.P12420884845845136972
 

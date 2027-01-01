@@ -79,6 +79,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -3765,21 +3766,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096450.P249655318190110555
-
-/-! ## A096450.P6389912894833560764
-
-`A031215(A055938(n+1)%A287329(2*n+3))`
--/
-
-namespace A096450.P6389912894833560764
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031215 (Int.tmod (A055938 (n + 1)) (A287329 (2 * n + 3))).toNat
-
-end
-
-end A096450.P6389912894833560764
 
 /-!
 # A096451: Primes p such that the number of primes less than p equal to 1 mod 4 is two less than the number of primes less than p equal to 3 mod 4.

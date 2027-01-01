@@ -97,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4289,21 +4290,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045827.P285330073027583586
-
-/-! ## A045827.P15198287511698248407
-
-`A255326(A005872(n)%A340244(n+1))`
--/
-
-namespace A045827.P15198287511698248407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A255326 (Int.tmod (A005872 n) (A340244 (n + 1))).toNat
-
-end
-
-end A045827.P15198287511698248407
 
 /-!
 # A045828: One fourth of theta series of cubic lattice with respect to face.
@@ -10736,24 +10722,6 @@ end A045887.P4745205750974236775
 
 The programs for A045888, there is no canonical definition to state claims against.
 -/
-
-/-! ## A045888.P14567442612509446943
-
-`A342846(A272215(n+1))%∑[A103582(n)]`
--/
-
-namespace A045888.P14567442612509446943
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103582 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A342846 (A272215 (n + 1)).toNat) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A045888.P14567442612509446943
 
 /-! ## A045888.P1100109399916213823
 

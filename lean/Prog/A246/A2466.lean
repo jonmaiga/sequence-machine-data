@@ -8497,21 +8497,6 @@ end
 
 end A246682.P3801395656024797978
 
-/-! ## A246682.P6081743559343075174
-
-`A237126(A243071(n+1)%A307331(n+1))`
--/
-
-namespace A246682.P6081743559343075174
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237126 (Int.tmod (A243071 (n + 1)) (A307331 (n + 1))).toNat
-
-end
-
-end A246682.P6081743559343075174
-
 /-!
 # A246683: Permutation of natural numbers: a(1) = 1, a(n) = A000079(A055396(n+1)-1) * ((2*a(A246277(n+1))) - 1).
 

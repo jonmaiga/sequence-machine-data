@@ -91,6 +91,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -11509,29 +11510,6 @@ theorem P1759068301038529210.correct : P1759068301038529210.Spec := by
 
 end A192380
 
-/-! ## A192380.P6551772163387870508
-
-`A192381(n+1)+A192381(n+1)%A041856(n)`
--/
-
-namespace A192380.P6551772163387870508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A192381 (n + 1) + Int.tmod (A192381 (n + 1)) (A041856 n)
-
-end
-
-end A192380.P6551772163387870508
-
-namespace A192380
-
-/-- `A192381(n+1)+A192381(n+1)%A041856(n)` -/
-def P6551772163387870508.Spec : Prop :=
-  ∀ n, P6551772163387870508.a n = A192380 (n + 1)
-
-end A192380
-
 /-!
 # A192381: (A192380)/2.
 
@@ -14524,25 +14502,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A192397.P16156169181728513245
-
-/-! ## A192397.P15884755228510528902
-
-`A056790(comp[2*(n+2)]%A056779(2*n+1))`
--/
-
-namespace A192397.P15884755228510528902
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 2)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056790 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A056779 (2 * n + 1))).toNat
-
-end
-
-end A192397.P15884755228510528902
 
 /-!
 # A192398: a(n) = n^4 + 3*n^3 - 3*n.

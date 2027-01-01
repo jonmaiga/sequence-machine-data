@@ -75,6 +75,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3073,29 +3074,6 @@ namespace A222947
 /-- `A247328(A223133(n)^A178334(n))` -/
 def P2326950458148787850.Spec : Prop :=
   ∀ n, P2326950458148787850.a n = A222947 n
-
-end A222947
-
-/-! ## A222947.P7839716076200263417
-
-`A317439(A223133(n)%A004767(n))`
--/
-
-namespace A222947.P7839716076200263417
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A317439 (Int.tmod (A223133 n) (A004767 n)).toNat
-
-end
-
-end A222947.P7839716076200263417
-
-namespace A222947
-
-/-- `A317439(A223133(n)%A004767(n))` -/
-def P7839716076200263417.Spec : Prop :=
-  ∀ n, P7839716076200263417.a n = A222947 n
 
 end A222947
 

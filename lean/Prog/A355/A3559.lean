@@ -89,6 +89,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -104,7 +105,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.unfold_references
@@ -655,6 +655,21 @@ end A355907.P18142566554963083813
 The programs for A355908, there is no canonical definition to state claims against.
 -/
 
+/-! ## A355908.P366641073328861505
+
+`A355905(n)-3/2*a(n-1)` with `a(0)=0`
+-/
+
+namespace A355908.P366641073328861505
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [0] fun n a =>
+  (A355905 n : ℚ) - (3 : ℚ) / 2 * a (n - 1)
+
+end
+
+end A355908.P366641073328861505
+
 /-! ## A355908.P1147983090648216648
 
 `A355906(n)+A355905(n)`
@@ -684,21 +699,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355908.P10913736715818444964
-
-/-! ## A355908.P12243675869331715920
-
-`A355905(n)-(3/2*a(n-1))%A098270(n)` with `a(0)=0`
--/
-
-namespace A355908.P12243675869331715920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A355905 n - Int.tmod (SequenceMachineLib.roundAway ((3 : ℚ) / 2 * (a (n - 1) : ℚ))) (A098270 n)
-
-end
-
-end A355908.P12243675869331715920
 
 /-! ## A355908.P11062592704412869266
 
@@ -10061,7 +10061,7 @@ end A355995.P13005250212585067414
 /-!
 # A355996: Triangle T(n,k), n >= 1, 1 <= k <= n, read by rows, where T(n,k) = n!/(k! * floor(n/k)!).
 
-The programs for A355996, the canonical program `A355996.P6870704800853845500` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355996 has offset 1).
+The programs for A355996, the canonical program `A355996.P6870704800853845500` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355996 has offset 1).
 
 The definition of A355996 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10070,7 +10070,7 @@ The definition of A355996 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(row(n)+1)!/((col(n)+1)!*floor((row(n)+1)/(col(n)+1))!)`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A355996
@@ -10181,7 +10181,7 @@ end A355997.P2315237451342530832
 /-!
 # A355998: Number of fixed orthoplex n-ominoes with cell centers determining (n-2)-space.
 
-The programs for A355998, the canonical program `A355998.P7773803096804668221` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355998 has offset 4).
+The programs for A355998, the canonical program `A355998.P7773803096804668221` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355998 has offset 4).
 
 The definition of A355998 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10190,7 +10190,7 @@ The definition of A355998 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^(n+1)*(n+4)^(n-1)*(n+2)*(n+1)²`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A355998

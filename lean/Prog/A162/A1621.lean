@@ -37,7 +37,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C014
 import Seq.B002.C000
@@ -6069,24 +6068,6 @@ end A162177
 The programs for A162186, there is no canonical definition to state claims against.
 -/
 
-/-! ## A162186.P368693728747766278
-
-`∑[A162183(n)%A208087(3*n+2)]`
--/
-
-namespace A162186.P368693728747766278
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162183 n) (A208087 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162186.P368693728747766278
-
 /-! ## A162186.P2914753486754887849
 
 `∑[A162183(n)^A029635(A161680(2*n))]`
@@ -6907,30 +6888,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162190.P15707744330487468142
-
-/-!
-# A162193: Number of reduced words of length n in the Weyl group B_48.
-
-The programs for A162193, there is no canonical definition to state claims against.
--/
-
-/-! ## A162193.P11552668325604973629
-
-`∑[A162191(n)%A208087(3*n+2)]`
--/
-
-namespace A162193.P11552668325604973629
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A162191 n) (A208087 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A162193.P11552668325604973629
 
 /-!
 # A162194: Sum of divisors of nonprime number A018252(n).

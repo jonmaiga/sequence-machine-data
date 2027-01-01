@@ -81,9 +81,11 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -2371,32 +2373,6 @@ namespace A075416
 /-- `(7*round(and(10^n, -2)/9))²` -/
 def P9466982824902916022.Spec : Prop :=
   ∀ n, P9466982824902916022.a n = A075416 n
-
-end A075416
-
-/-! ## A075416.P4980474054621195183
-
-`(7*round(∑[10^((n-1)%(n+2))]))²`
--/
-
-namespace A075416.P4980474054621195183
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (10 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (7 * SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)) ^ 2
-
-end
-
-end A075416.P4980474054621195183
-
-namespace A075416
-
-/-- `(7*round(∑[10^((n-1)%(n+2))]))²` -/
-def P4980474054621195183.Spec : Prop :=
-  ∀ n, P4980474054621195183.a n = A075416 n
 
 end A075416
 

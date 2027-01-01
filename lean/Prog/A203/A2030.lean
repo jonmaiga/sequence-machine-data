@@ -44,7 +44,6 @@ import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
@@ -52,7 +51,6 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -73,6 +71,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.Generated.keepers_merged
@@ -1648,21 +1647,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A203025.P4266408888356176191
-
-/-! ## A203025.P355013521874416271
-
-`(n+1)/A304339(n+1)%A120389(A141565(n+1)+1)`
--/
-
-namespace A203025.P355013521874416271
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (Int.tmod (A304339 (n + 1)) (A120389 (A141565 (n + 1) + 1).toNat) : ℚ)
-
-end
-
-end A203025.P355013521874416271
 
 /-! ## A203025.P201003773345735289
 

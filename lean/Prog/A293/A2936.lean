@@ -98,7 +98,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -9756,21 +9755,6 @@ end
 
 end A293669.P8483760086207136082
 
-/-! ## A293669.P14285302356172758266
-
-`A109613(A276921(n)%A015759(n+3))`
--/
-
-namespace A293669.P14285302356172758266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109613 (Int.tmod (A276921 n) (A015759 (n + 3))).toNat
-
-end
-
-end A293669.P14285302356172758266
-
 /-!
 # A293671: a(n) is the greatest integer k such that k/Fibonacci(n) < 4/5.
 
@@ -13540,21 +13524,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293680.P5171909461169175537
-
-/-! ## A293680.P15130574950349553285
-
-`A293772(n+1)%A003064(n)`
--/
-
-namespace A293680.P15130574950349553285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A293772 (n + 1)) (A003064 n)
-
-end
-
-end A293680.P15130574950349553285
 
 /-!
 # A293681: Let P be the sequence of distinct lattice points defined by the following rules: P(1) = (0,0), P(2) = (1,0), and for any i < j < k, P(k) does not lie on the vector (P(i), P(j)), and for any n > 2, P(n) is the closest lattice point to P(n-1) such that the angle of the vectors (P(n-2), P(n-1)) and (P(n-1), P(n)), say t, satisfies 0 < t < Pi, and in case of a tie, minimize the angle t; a(n) = Y-coordinate of P(n).

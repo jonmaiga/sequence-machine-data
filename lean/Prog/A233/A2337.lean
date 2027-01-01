@@ -91,7 +91,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.unfold_references
 
@@ -4232,27 +4231,6 @@ end
 
 end A233762.P10677644912565094894
 
-/-! ## A233762.P16792627661022971008
-
-`∑[A233763(n)]%p?[A194442(n)]`
--/
-
-namespace A233762.P16792627661022971008
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233763 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194442 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n))
-
-end
-
-end A233762.P16792627661022971008
-
 /-! ## A233762.P10035744941650130571
 
 `∑[A233763(n)*A304042(A233769(n+1))]`
@@ -4288,24 +4266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233762.P16980189108890291685
-
-/-! ## A233762.P7277610557877073457
-
-`∑[A233763(n)%A400613(3*n+2)]`
--/
-
-namespace A233762.P7277610557877073457
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A233763 n) (A400613 (3 * n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A233762.P7277610557877073457
 
 /-!
 # A233763: Number of toothpicks or D-toothpicks added at n-th stage in the structure of the D-toothpick "narrow" triangle of A233762.

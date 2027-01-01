@@ -83,7 +83,6 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
-import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -101,7 +100,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
@@ -4009,66 +4007,6 @@ end
 
 end A341335.P454582243613276373
 
-/-! ## A341335.P14945981777839683664
-
-`A064707(A063946(n)%A029875(n))`
--/
-
-namespace A341335.P14945981777839683664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064707 (Int.tmod (A063946 n) (A029875 n)).toNat
-
-end
-
-end A341335.P14945981777839683664
-
-/-! ## A341335.P17062804517135274497
-
-`A180200(A006068(n)%A029875(n))`
--/
-
-namespace A341335.P17062804517135274497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180200 (Int.tmod (A006068 n) (A029875 n)).toNat
-
-end
-
-end A341335.P17062804517135274497
-
-/-! ## A341335.P6928926809189548454
-
-`A165199(A064707(n)%A029875(n))`
--/
-
-namespace A341335.P6928926809189548454
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A165199 (Int.tmod (A064707 n) (A029875 n)).toNat
-
-end
-
-end A341335.P6928926809189548454
-
-/-! ## A341335.P5629644472561670652
-
-`A006068(A233279(n)%A029875(n))`
--/
-
-namespace A341335.P5629644472561670652
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006068 (Int.tmod (A233279 n) (A029875 n)).toNat
-
-end
-
-end A341335.P5629644472561670652
-
 /-!
 # A341336: Inverse permutation to A341335.
 
@@ -4092,36 +4030,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A341336.P2716307864088024476
-
-/-! ## A341336.P18156191349420157733
-
-`A063946(A064707(n)%A029875(n))`
--/
-
-namespace A341336.P18156191349420157733
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063946 (Int.tmod (A064707 n) (A029875 n)).toNat
-
-end
-
-end A341336.P18156191349420157733
-
-/-! ## A341336.P6438066330695501024
-
-`A064707(A165199(n)%A029875(n))`
--/
-
-namespace A341336.P6438066330695501024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064707 (Int.tmod (A165199 n) (A029875 n)).toNat
-
-end
-
-end A341336.P6438066330695501024
 
 /-! ## A341336.P16822617325518368794
 
@@ -9580,21 +9488,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A341399.P9003370586084295928
-
-/-! ## A341399.P9448045776216956331
-
-`A000144(n%A000144(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A341399.P9448045776216956331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A000144 (Int.tmod (n : ℤ) (A000144 n)).toNat + a (n - 1)
-
-end
-
-end A341399.P9448045776216956331
 
 /-! ## A341399.P14672394489319918548
 

@@ -4590,21 +4590,6 @@ end A146966
 The programs for A146967, there is no canonical definition to state claims against.
 -/
 
-/-! ## A146967.P10886167445270992356
-
-`A149236(A050186(n)%A023639(n))`
--/
-
-namespace A146967.P10886167445270992356
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A149236 (Int.tmod (A050186 n) (A023639 (n + 13))).toNat
-
-end
-
-end A146967.P10886167445270992356
-
 /-! ## A146967.P11647884561796782527
 
 `A113730(A013928(n+1)^∑{p}[A140997(n), #])`

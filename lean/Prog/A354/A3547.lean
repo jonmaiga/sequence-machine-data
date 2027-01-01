@@ -2391,24 +2391,6 @@ end
 
 end A354727.P2404268911595484236
 
-/-! ## A354727.P1961257486544465651
-
-`∑[A354739(A028310(n))%A005276(n+1)]`
--/
-
-namespace A354727.P1961257486544465651
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354739 (A028310 n).toNat) (A005276 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A354727.P1961257486544465651
-
 /-! ## A354727.P13196742980287550312
 
 `∑[A354739(n+1)]+1-A354739(n+1)`
@@ -3410,21 +3392,6 @@ end A354754.P3821900921712033293
 
 The programs for A354755, there is no canonical definition to state claims against.
 -/
-
-/-! ## A354755.P11761586840324102138
-
-`A354858(n+1)%A354217(n+1)`
--/
-
-namespace A354755.P11761586840324102138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354858 (n + 1)) (A354217 (n + 1))
-
-end
-
-end A354755.P11761586840324102138
 
 /-! ## A354755.P3002778895137890802
 
@@ -6868,21 +6835,6 @@ end A354785
 The programs for A354786, there is no canonical definition to state claims against.
 -/
 
-/-! ## A354786.P2188332223445101093
-
-`A053644(A318757(2*(n+2))%A263831(3*(n+1)))`
--/
-
-namespace A354786.P2188332223445101093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053644 (Int.tmod (A318757 (2 * (n + 2))) (A263831 (3 * (n + 1)))).toNat
-
-end
-
-end A354786.P2188332223445101093
-
 /-! ## A354786.P3219300442425522854
 
 `A279552(A117147(n+1))%A058730(2*(n+3))`
@@ -6966,21 +6918,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354787.P323512662193513395
-
-/-! ## A354787.P11348895375710921690
-
-`round(A053644(A318757(2*(n+2))%A263831(3*(n+1)))/2)`
--/
-
-namespace A354787.P11348895375710921690
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A053644 (Int.tmod (A318757 (2 * (n + 2))) (A263831 (3 * (n + 1)))).toNat : ℚ) / 2)
-
-end
-
-end A354787.P11348895375710921690
 
 /-! ## A354787.P15049508446932847129
 

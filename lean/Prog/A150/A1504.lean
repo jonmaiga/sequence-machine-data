@@ -2897,24 +2897,6 @@ end
 
 end A150476.P3807423356468722538
 
-/-! ## A150476.P1761963972200485539
-
-`A150477(n)%p?[2^n-3]`
--/
-
-namespace A150476.P1761963972200485539
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A150477 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A150476.P1761963972200485539
-
 /-! ## A150476.P16267599949363429850
 
 `A004151(A150477(n))`

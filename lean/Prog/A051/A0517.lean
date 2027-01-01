@@ -102,6 +102,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -9165,24 +9166,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051764.P3326796647681467938
-
-/-! ## A051764.P15183629306312763272
-
-`A352823(((n+1)/∏{p}[n+1, #^val(n+1, #²)])%A352774(3*n+2))`
--/
-
-namespace A051764.P15183629306312763272
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352823 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℚ))) (A352774 (3 * n + 2))).toNat
-
-end
-
-end A051764.P15183629306312763272
 
 /-! ## A051764.P17634547386744128499
 

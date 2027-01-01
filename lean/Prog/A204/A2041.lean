@@ -1045,27 +1045,6 @@ end A204112
 The programs for A204113, there is no canonical definition to state claims against.
 -/
 
-/-! ## A204113.P12075367672590313156
-
-`A204128(n+1)%p?[∏[gcd(2, n)]-1]`
--/
-
-namespace A204113.P12075367672590313156
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.gcd 2 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A204128 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A204113.P12075367672590313156
-
 /-! ## A204113.P12018759491512654619
 
 `A204128(A077168(n))`

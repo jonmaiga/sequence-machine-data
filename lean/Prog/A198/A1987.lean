@@ -44,7 +44,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
@@ -1399,25 +1398,6 @@ end A198722.P2537591273692220057
 
 The programs for A198723, there is no canonical definition to state claims against.
 -/
-
-/-! ## A198723.P13841828687506855824
-
-`A207868(n+1)%(A287211(n)+1)-char[11]`
--/
-
-namespace A198723.P13841828687506855824
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  11
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A207868 (n + 1)) (A287211 n + 1) - ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
-
-end
-
-end A198723.P13841828687506855824
 
 /-! ## A198723.P3217860617577237136
 
@@ -7295,21 +7275,6 @@ end A198775.P8061230826222022676
 
 The programs for A198777, there is no canonical definition to state claims against.
 -/
-
-/-! ## A198777.P10242736167620712646
-
-`A104937(n+1)%A104973(n+1)`
--/
-
-namespace A198777.P10242736167620712646
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104937 (n + 1)) (A104973 (n + 1))
-
-end
-
-end A198777.P10242736167620712646
 
 /-! ## A198777.P15423963360256890876
 

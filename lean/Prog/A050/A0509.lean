@@ -3867,21 +3867,6 @@ end A050932
 The programs for A050934, there is no canonical definition to state claims against.
 -/
 
-/-! ## A050934.P5472481230915293848
-
-`A081377(A164001(n+1)%A227046(n+1))`
--/
-
-namespace A050934.P5472481230915293848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081377 (Int.tmod (A164001 (n + 1)) (A227046 (n + 1))).toNat
-
-end
-
-end A050934.P5472481230915293848
-
 /-! ## A050934.P1314604631500922427
 
 `A081377(∑[A229116(n)!])`

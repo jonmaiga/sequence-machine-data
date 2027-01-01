@@ -320,21 +320,6 @@ end
 
 end A077207.P14544878528871299639
 
-/-! ## A077207.P4984104076939806261
-
-`round(sqrt((2*A077206(n+1))%A192801(3*(n+1))))`
--/
-
-namespace A077207.P4984104076939806261
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (2 * A077206 (n + 1)) (A192801 (3 * (n + 1))) : ℝ))
-
-end
-
-end A077207.P4984104076939806261
-
 /-!
 # A077209: a(1) = 2, then the smallest squarefree number greater than the previous term that begins with the end of the previous term.
 
@@ -11328,21 +11313,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077256.P11739812788341941656
-
-/-! ## A077256.P10397511005592335295
-
-`A006005(A077255(n+1)%A006567(n+1))`
--/
-
-namespace A077256.P10397511005592335295
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006005 (Int.tmod (A077255 (n + 1)) (A006567 (n + 1))).toNat
-
-end
-
-end A077256.P10397511005592335295
 
 /-! ## A077256.P9013041490716853356
 

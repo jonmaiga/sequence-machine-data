@@ -56,7 +56,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -122,42 +121,6 @@ import Tactics.recursion_induction_references
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A016100: Inverse of 2091st cyclotomic polynomial.
-
-The programs for A016100, there is no canonical definition to state claims against.
--/
-
-/-! ## A016100.P15664296173026528750
-
-`A016202(n)%A282535(n+4)`
--/
-
-namespace A016100.P15664296173026528750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016202 n) (A282535 (n + 4))
-
-end
-
-end A016100.P15664296173026528750
-
-/-! ## A016100.P11973932188594609604
-
-`A016202(n)%A260651(n+2)`
--/
-
-namespace A016100.P11973932188594609604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016202 n) (A260651 (n + 2))
-
-end
-
-end A016100.P11973932188594609604
 
 /-!
 # A016101: (n! - n)/2 for even n.
@@ -1540,12 +1503,12 @@ The programs for A016110, the canonical program `A016110.P5033244634905485033` i
 The definition of A016110 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 191 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A016110.P14875867157007429513
+/-! ## A016110.P6771756772933736937
 
-`1-∑[char[A293659(4^n)]]%3`
+`1-∑[char[A293659(4^n)]]`
 -/
 
-namespace A016110.P14875867157007429513
+namespace A016110.P6771756772933736937
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -1556,107 +1519,17 @@ def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   if ∃ j, f2 j = (n : ℤ) then 1 else 0
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - (((∑ j ∈ Finset.range (n + 1), f1 j) % 3 : ℕ) : ℤ)
-
-end
-
-end A016110.P14875867157007429513
-
-namespace A016110
-
-/-- `1-∑[char[A293659(4^n)]]%3` -/
-def P14875867157007429513.Spec : Prop :=
-  ∀ n, P14875867157007429513.a n = A016110 n
-
-end A016110
-
-/-! ## A016110.P5575449620636348472
-
-`1-∑[char[A293659(A161633(n))]]`
--/
-
-namespace A016110.P5575449620636348472
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293659 (A161633 n).toNat
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
 
 end
 
-end A016110.P5575449620636348472
+end A016110.P6771756772933736937
 
 namespace A016110
 
-/-- `1-∑[char[A293659(A161633(n))]]` -/
-def P5575449620636348472.Spec : Prop :=
-  ∀ n, P5575449620636348472.a n = A016110 n
-
-end A016110
-
-/-! ## A016110.P14060511415817871711
-
-`1-∑[char[A293659(A390756(n+1))]]`
--/
-
-namespace A016110.P14060511415817871711
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293659 (A390756 (n + 1)).toNat
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A016110.P14060511415817871711
-
-namespace A016110
-
-/-- `1-∑[char[A293659(A390756(n+1))]]` -/
-def P14060511415817871711.Spec : Prop :=
-  ∀ n, P14060511415817871711.a n = A016110 n
-
-end A016110
-
-/-! ## A016110.P16837641670626776575
-
-`1-∑[char[A293659(A004731(n+1)²)]]`
--/
-
-namespace A016110.P16837641670626776575
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293659 (A004731 (n + 1) ^ 2).toNat
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = (n : ℤ) then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A016110.P16837641670626776575
-
-namespace A016110
-
-/-- `1-∑[char[A293659(A004731(n+1)²)]]` -/
-def P16837641670626776575.Spec : Prop :=
-  ∀ n, P16837641670626776575.a n = A016110 n
+/-- `1-∑[char[A293659(4^n)]]` -/
+def P6771756772933736937.Spec : Prop :=
+  ∀ n, P6771756772933736937.a n = A016110 n
 
 end A016110
 

@@ -31,8 +31,8 @@ import Seq.B001.C009
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B004.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -7933,21 +7933,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A004872.P18086875019875817346
-
-/-! ## A004872.P308880074375310867
-
-`A004873(A098240(n+1)%A292569(n+1))`
--/
-
-namespace A004872.P308880074375310867
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004873 (Int.tmod (A098240 (n + 1)) (A292569 (n + 1))).toNat
-
-end
-
-end A004872.P308880074375310867
 
 /-!
 # A004873: Numbers that are the sum of at most 11 positive 7th powers.

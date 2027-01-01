@@ -3019,10 +3019,29 @@ end A355536.P12202930426102082828
 /-!
 # A355537: Number of ways to choose a sequence of prime factors, one of each integer from 2 to n.
 
-The programs for A355537, the canonical program `A355537.P15604694611056172002` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355537 has offset 1).
+The programs for A355537, the canonical program `A355537.P15971072654427974535` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355537 has offset 1).
 
 The definition of A355537 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 377 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A355537.P15971072654427974535
+
+`∏[∏{e}[∏{p}[n+1, 3], #]]`
+
+The canonical program, it is in `Seq.B000.C048`.
+-/
+
+namespace A355537
+
+/-- `∏[∏{e}[∏{p}[n+1, 3], #]]` -/
+def P15971072654427974535.Spec : Prop :=
+  ∀ n, (P15971072654427974535.a n : ℤ) = A355537 (n + 1)
+
+theorem P15971072654427974535.correct : P15971072654427974535.Spec := by
+  intro n
+  simp only [A355537, Nat.add_sub_cancel]
+
+end A355537
 
 /-! ## A355537.P16909175927188983633
 
@@ -3050,25 +3069,6 @@ namespace A355537
 /-- `∏[floor(∑{p}[n+1, root(γ, #)])+1]` -/
 def P16909175927188983633.Spec : Prop :=
   ∀ n, P16909175927188983633.a n = A355537 (n + 1)
-
-end A355537
-
-/-! ## A355537.P15604694611056172002
-
-`∏[∏{e}[∏{p}[n+1, 3%#²], #]]`
-
-The canonical program, it is in `Seq.B000.C048`.
--/
-
-namespace A355537
-
-/-- `∏[∏{e}[∏{p}[n+1, 3%#²], #]]` -/
-def P15604694611056172002.Spec : Prop :=
-  ∀ n, (P15604694611056172002.a n : ℤ) = A355537 (n + 1)
-
-theorem P15604694611056172002.correct : P15604694611056172002.Spec := by
-  intro n
-  simp only [A355537, Nat.add_sub_cancel]
 
 end A355537
 
@@ -3948,27 +3948,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355541.P1258793391341282418
-
-/-!
-# A355543: Numbers k such that the sum of the squares of the odd divisors of k (A050999) is divisible by k.
-
-The programs for A355543, there is no canonical definition to state claims against.
--/
-
-/-! ## A355543.P5859093548711805262
-
-`A046762(A028260(n+1)%A134639(n+3))`
--/
-
-namespace A355543.P5859093548711805262
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046762 (Int.tmod (A028260 (n + 1)) (A134639 (n + 3))).toNat
-
-end
-
-end A355543.P5859093548711805262
 
 /-!
 # A355547: Numbers k such that x^2 - s*x + p has noninteger roots with s sum of digits of k and p product of digits of k.

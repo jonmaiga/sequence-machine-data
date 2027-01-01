@@ -98,6 +98,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5587,20 +5588,20 @@ end
 
 end A028438.P5939687415610991704
 
-/-! ## A028438.P17069800177945790156
+/-! ## A028438.P4825989502666428751
 
-`A004768(n)-val(A000430(A240875(n)+1), 2)%2`
+`A004768(n)-val(A000430(A240875(n)+1), 2)`
 -/
 
-namespace A028438.P17069800177945790156
+namespace A028438.P4825989502666428751
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004768 n - ((SequenceMachineLib.valuation (A000430 (A240875 n + 1).toNat).toNat 2 % 2 : ℕ) : ℤ)
+  A004768 n - (SequenceMachineLib.valuation (A000430 (A240875 n + 1).toNat).toNat 2 : ℤ)
 
 end
 
-end A028438.P17069800177945790156
+end A028438.P4825989502666428751
 
 /-! ## A028438.P461134937642063798
 

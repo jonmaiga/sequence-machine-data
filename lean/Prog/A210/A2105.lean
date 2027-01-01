@@ -33,7 +33,6 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -2670,21 +2669,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A210529.P1111790942135789275
-
-/-! ## A210529.P7189740638669435324
-
-`A210708(n+1)%A224384(n)²`
--/
-
-namespace A210529.P7189740638669435324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A210708 (n + 1)) (A224384 n ^ 2)
-
-end
-
-end A210529.P7189740638669435324
 
 /-! ## A210529.P3852661483284479699
 
@@ -7016,21 +7000,6 @@ end A210567.P8319424752105807194
 The programs for A210568, there is no canonical definition to state claims against.
 -/
 
-/-! ## A210568.P14068593447490217156
-
-`A227177((A061579(n)+2)%A132453(n+1))`
--/
-
-namespace A210568.P14068593447490217156
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A227177 (Int.tmod (A061579 n + 2) (A132453 (n + 1))).toNat
-
-end
-
-end A210568.P14068593447490217156
-
 /-! ## A210568.P8689915204854033898
 
 `A097944(A300267(n+2)+A028387(n+1))`
@@ -7638,23 +7607,23 @@ end A210570.P8631575250593664338
 The programs for A210572, there is no canonical definition to state claims against.
 -/
 
-/-! ## A210572.P1131404829268559261
+/-! ## A210572.P8749873411113974532
 
-`A002654(A278688(3*n+1)+∑{d}[n+1, val(#%10+3, 10)])`
+`A002654(A278688(3*n+1)+∑{d}[n+1, val(#+3, 10)])`
 -/
 
-namespace A210572.P1131404829268559261
+namespace A210572.P8749873411113974532
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002654 (A278688 (3 * n + 1) + ((∑ d ∈ Nat.divisors (f1 n), SequenceMachineLib.valuation (d % 10 + 3) 10 : ℕ) : ℤ)).toNat
+  A002654 (A278688 (3 * n + 1) + ((∑ d ∈ Nat.divisors (f1 n), SequenceMachineLib.valuation (d + 3) 10 : ℕ) : ℤ)).toNat
 
 end
 
-end A210572.P1131404829268559261
+end A210572.P8749873411113974532
 
 /-! ## A210572.P17492538370059887191
 

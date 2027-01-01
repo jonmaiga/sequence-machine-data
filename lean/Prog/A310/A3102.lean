@@ -73,7 +73,6 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -107,7 +106,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.unfold_references
 
@@ -339,21 +337,6 @@ end A310201.P9448361214595712708
 
 The programs for A310202, there is no canonical definition to state claims against.
 -/
-
-/-! ## A310202.P744946287420126082
-
-`A355222(A087246(2*n+1)%A206554(3*(n+1)))`
--/
-
-namespace A310202.P744946287420126082
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355222 (Int.tmod (A087246 (2 * n + 1)) (A206554 (3 * (n + 1)))).toNat
-
-end
-
-end A310202.P744946287420126082
 
 /-! ## A310202.P12351791159925031152
 
@@ -2317,21 +2300,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310230.P6691048148453417487
-
-/-! ## A310230.P1281972960554572710
-
-`A311958(n)%A108328(n+1)-A004525(n)`
--/
-
-namespace A310230.P1281972960554572710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311958 n) (A108328 (n + 1)) - A004525 n
-
-end
-
-end A310230.P1281972960554572710
 
 /-!
 # A310231: Coordination sequence Gal.6.16.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

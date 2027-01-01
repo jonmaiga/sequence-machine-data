@@ -10510,29 +10510,6 @@ def P16400817839729506497.Spec : Prop :=
 
 end A164478
 
-/-! ## A164478.P11385210763187339804
-
-`A001950(A225393(n+4)%A352229(2*n+3))`
--/
-
-namespace A164478.P11385210763187339804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001950 (Int.tmod (A225393 (n + 4)) (A352229 (2 * n + 3))).toNat
-
-end
-
-end A164478.P11385210763187339804
-
-namespace A164478
-
-/-- `A001950(A225393(n+4)%A352229(2*n+3))` -/
-def P11385210763187339804.Spec : Prop :=
-  ∀ n, P11385210763187339804.a n = A164478 (n + 4)
-
-end A164478
-
 /-!
 # A164479: Number of binary strings of length n with no substrings equal to 0001 0110 or 1011.
 

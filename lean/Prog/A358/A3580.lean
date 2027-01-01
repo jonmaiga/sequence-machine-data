@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -139,21 +138,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358001.P5400742677423580237
-
-/-! ## A358001.P12901107516053548229
-
-`A358250(n+1)^(2%A001694(n+1))`
--/
-
-namespace A358001.P12901107516053548229
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A358250 (n + 1) : ℚ) ^ (Int.tmod 2 (A001694 (n + 1)) : ℤ)
-
-end
-
-end A358001.P12901107516053548229
 
 /-! ## A358001.P7060524205504411837
 
@@ -4219,27 +4203,6 @@ end
 end A358046.P1660435419161892710
 
 /-!
-# A358047: a(1) = 2; afterwards a(n) is the least new prime such that 2*a(n-1) + a(n) is a prime.
-
-The programs for A358047, there is no canonical definition to state claims against.
--/
-
-/-! ## A358047.P1334709338629429815
-
-`A262363(A182178(n+1)%A128025(n+1))`
--/
-
-namespace A358047.P1334709338629429815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262363 (Int.tmod (A182178 (n + 1)) (A128025 (n + 1))).toNat
-
-end
-
-end A358047.P1334709338629429815
-
-/-!
 # A358048: Lexicographically earliest sequence of distinct nonnegative integers on a square spiral such that every number shares a digit with each of its eight surrounding neighbors.
 
 The programs for A358048, there is no canonical definition to state claims against.
@@ -4507,21 +4470,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358051.P14481816398108934247
-
-/-! ## A358051.P3011896049381197756
-
-`A114076(n+1)^(2%A313927(n))`
--/
-
-namespace A358051.P3011896049381197756
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A114076 (n + 1) : ℚ) ^ (Int.tmod 2 (A313927 n) : ℤ)
-
-end
-
-end A358051.P3011896049381197756
 
 /-! ## A358051.P6922594235518029307
 
@@ -5167,21 +5115,6 @@ end
 
 end A358063.P1361259186085205287
 
-/-! ## A358063.P9856829726730975639
-
-`A367722(n)%A332316(3*n+1)`
--/
-
-namespace A358063.P9856829726730975639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A367722 n) (A332316 (3 * n + 1))
-
-end
-
-end A358063.P9856829726730975639
-
 /-!
 # A358064: Expansion of e.g.f. 1/(1 - x * exp(x^2)).
 
@@ -5426,21 +5359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358070.P5516377440816658347
-
-/-! ## A358070.P925926775864154007
-
-`A225627(A007095(n)%A235060(n+1))`
--/
-
-namespace A358070.P925926775864154007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225627 (Int.tmod (A007095 n) (A235060 (n + 1))).toNat
-
-end
-
-end A358070.P925926775864154007
 
 /-! ## A358070.P14576310525582480084
 
@@ -6369,7 +6287,7 @@ end A358088
 /-!
 # A358089: First differences of A126706.
 
-The programs for A358089, the canonical program `A358089.P6136061935518785852` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358089 has offset 1).
+The programs for A358089, the canonical program `A358089.P6136061935518785852` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358089 has offset 1).
 
 The definition of A358089 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6378,7 +6296,7 @@ The definition of A358089 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[lt[0, A355447(n+1)]]`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A358089

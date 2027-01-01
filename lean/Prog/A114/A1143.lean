@@ -63,7 +63,7 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C003
+import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C001
 import Seq.B005.C002
@@ -2661,39 +2661,6 @@ namespace A114327
 /-- `∑[char[∑[n]]]²-Δ[n²]` -/
 def P16056739111670499017.Spec : Prop :=
   ∀ n, P16056739111670499017.a n = A114327 n
-
-end A114327
-
-/-! ## A114327.P12131977395072256399
-
-`(∑[2*n]%comp[∑[n]]-n)%(n+1)²`
--/
-
-namespace A114327.P12131977395072256399
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((((∑ j ∈ Finset.range (n + 1), f1 j) % SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n : ℕ) : ℤ) - (n : ℤ)) ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A114327.P12131977395072256399
-
-namespace A114327
-
-/-- `(∑[2*n]%comp[∑[n]]-n)%(n+1)²` -/
-def P12131977395072256399.Spec : Prop :=
-  ∀ n, P12131977395072256399.a n = A114327 n
 
 end A114327
 
@@ -6432,21 +6399,6 @@ end A114383.P501447723719198138
 
 The programs for A114384, there is no canonical definition to state claims against.
 -/
-
-/-! ## A114384.P9496509669414284247
-
-`A178891(A115772(n)%A178911(n+1))`
--/
-
-namespace A114384.P9496509669414284247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A178891 (Int.tmod (A115772 n) (A178911 (n + 1))).toNat
-
-end
-
-end A114384.P9496509669414284247
 
 /-! ## A114384.P952402932468669524
 

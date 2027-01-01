@@ -53,7 +53,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 
 /-!
 # A136902: Numbers k such that k and k^2 use only the digits 0, 2, 4 and 6.
@@ -3088,78 +3088,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136931.P11691643529877335276
-
-/-!
-# A136932: Numbers k such that k and k^2 use only the digits 0, 3, 4, 6 and 9.
-
-The programs for A136932, there is no canonical definition to state claims against.
--/
-
-/-! ## A136932.P7560606015907476728
-
-`∪[A136939(n+1)%A059305(n+1), A136956(3*(n+1))]`
--/
-
-namespace A136932.P7560606015907476728
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A136939 (n + 1)) (A059305 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136956 (3 * (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A136932.P7560606015907476728
-
-/-! ## A136932.P9452644320166011388
-
-`∪[A136944(n+1)%A059305(n+1), A136956(3*(n+1))]`
--/
-
-namespace A136932.P9452644320166011388
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A136944 (n + 1)) (A059305 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136956 (3 * (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A136932.P9452644320166011388
-
-/-! ## A136932.P15207198364701165903
-
-`∪[A136946(n+1)%A059305(n+1), A136956(3*(n+1))]`
--/
-
-namespace A136932.P15207198364701165903
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A136946 (n + 1)) (A059305 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136956 (3 * (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A136932.P15207198364701165903
 
 /-!
 # A136933: Numbers k such that k and k^2 use only the digits 0, 3, 4, 7 and 8.

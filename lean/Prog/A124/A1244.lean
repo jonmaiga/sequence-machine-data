@@ -4810,21 +4810,6 @@ end
 
 end A124444.P16734143265028598765
 
-/-! ## A124444.P15585485112158130588
-
-`gcd(A124442(n+1)%A272763(n), A002944(n+1))`
--/
-
-namespace A124444.P15585485112158130588
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A124442 (n + 1)) (A272763 n)) (A002944 (n + 1))
-
-end
-
-end A124444.P15585485112158130588
-
 /-! ## A124444.P4022514537267487396
 
 `A331172(A124442(n+1))`
@@ -6457,21 +6442,6 @@ end A124459.P15916087791342257155
 
 The programs for A124460, there is no canonical definition to state claims against.
 -/
-
-/-! ## A124460.P9009202309901430271
-
-`A101494(A061579(n+1)%A141214(n+2))`
--/
-
-namespace A124460.P9009202309901430271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101494 (Int.tmod (A061579 (n + 1)) (A141214 (n + 2))).toNat
-
-end
-
-end A124460.P9009202309901430271
 
 /-! ## A124460.P2794873785554038279
 

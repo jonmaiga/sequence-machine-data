@@ -29,6 +29,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -45,7 +46,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C007
 import Seq.B002.C008
@@ -2629,7 +2630,7 @@ end A387643.P387287761310094385
 /-!
 # A387644: Complement of A045944.
 
-The programs for A387644, the canonical program `A387644.P12775165900026762` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387644 has offset 1).
+The programs for A387644, the canonical program `A387644.P12775165900026762` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387644 has offset 1).
 
 The definition of A387644 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3145,7 +3146,7 @@ end A387644
 
 `A002264(A092200(A216256(n+1)))+n`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A387644
@@ -4064,27 +4065,6 @@ def P8487401973048201334.Spec : Prop :=
   ∀ n, P8487401973048201334.a n = (A387652 n : ℚ)
 
 end A387652
-
-/-!
-# A387654: Numbers k such that each of k and k+1 is either a practical number (A005153) or an almost practical number (A174533).
-
-The programs for A387654, there is no canonical definition to state claims against.
--/
-
-/-! ## A387654.P7982186420786971604
-
-`A103289(A099005(n+1)%A062232(n+1))`
--/
-
-namespace A387654.P7982186420786971604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103289 (Int.tmod (A099005 (n + 1)) (A062232 (n + 1))).toNat
-
-end
-
-end A387654.P7982186420786971604
 
 /-!
 # A387655: a(n) = numerator(n^3/3).

@@ -75,6 +75,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -87,7 +88,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
@@ -6083,32 +6083,6 @@ namespace A218173
 /-- `A257628(Δ[n²])` -/
 def P2471117521704236928.Spec : Prop :=
   ∀ n, P2471117521704236928.a n = A218173 n
-
-end A218173
-
-/-! ## A218173.P10668423079653646257
-
-`-(A010815(Δ[n²])%2)`
--/
-
-namespace A218173.P10668423079653646257
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A010815 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat) 2
-
-end
-
-end A218173.P10668423079653646257
-
-namespace A218173
-
-/-- `-(A010815(Δ[n²])%2)` -/
-def P10668423079653646257.Spec : Prop :=
-  ∀ n, P10668423079653646257.a n = A218173 n
 
 end A218173
 

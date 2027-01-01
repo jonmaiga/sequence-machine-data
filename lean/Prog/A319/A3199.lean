@@ -93,15 +93,14 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -261,21 +260,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319908.P816034421157653218
-
-/-! ## A319908.P5061641558866484674
-
-`A001359(A233999(n+1)%A112086(n+1))`
--/
-
-namespace A319908.P5061641558866484674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001359 (Int.tmod (A233999 (n + 1)) (A112086 (n + 1))).toNat
-
-end
-
-end A319908.P5061641558866484674
 
 /-!
 # A319909: Number of distinct positive integers that can be obtained by iteratively adding any two or multiplying any two non-1 parts of an integer partition until only one part remains, starting with 1^n.
@@ -9582,21 +9566,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A319989.P6399771425124348464
-
-/-! ## A319989.P8718954124915397954
-
-`A095791(A046079(n+1)%A175125(n+2))`
--/
-
-namespace A319989.P8718954124915397954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A095791 (Int.tmod (A046079 (n + 1)) (A175125 (n + 2))).toNat
-
-end
-
-end A319989.P8718954124915397954
 
 /-! ## A319989.P15854720942949715697
 

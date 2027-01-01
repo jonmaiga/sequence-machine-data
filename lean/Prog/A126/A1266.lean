@@ -3008,6 +3008,21 @@ end
 
 end A126637.P11654019116765422844
 
+/-! ## A126637.P13790410504561433465
+
+`-A114327(A277557(n+1))`
+-/
+
+namespace A126637.P13790410504561433465
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  -A114327 (A277557 (n + 1)).toNat
+
+end
+
+end A126637.P13790410504561433465
+
 /-! ## A126637.P13606575950265463358
 
 `A056951(A277557(n+1)+1)`
@@ -3121,21 +3136,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126637.P16287746399839056504
-
-/-! ## A126637.P10325420339270098132
-
-`-(A114327(A277557(n+1))%A017105(n))`
--/
-
-namespace A126637.P10325420339270098132
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A114327 (A277557 (n + 1)).toNat) (A017105 n)
-
-end
-
-end A126637.P10325420339270098132
 
 /-! ## A126637.P15021310950440663980
 

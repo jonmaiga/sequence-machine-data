@@ -2039,21 +2039,6 @@ end
 
 end A209819.P5000452562737128640
 
-/-! ## A209819.P12205208964033831127
-
-`A118360(A210561(n+1)%A093077(n+1))`
--/
-
-namespace A209819.P12205208964033831127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118360 (Int.tmod (A210561 (n + 1)) (A093077 (n + 1))).toNat
-
-end
-
-end A209819.P12205208964033831127
-
 /-!
 # A209820: Triangle of coefficients of polynomials v(n,x) jointly generated with A209819; see the Formula section.
 
@@ -7369,29 +7354,6 @@ namespace A209899
 /-- `floor(or(n, char[1])/e²)` -/
 def P3373258429859697974.Spec : Prop :=
   ∀ n, P3373258429859697974.a n = A209899 (n + 1)
-
-end A209899
-
-/-! ## A209899.P9821819269379749418
-
-`floor(n/exp(2))%(n+1)`
--/
-
-namespace A209899.P9821819269379749418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) / Real.exp (2 : ℝ)⌋ (n + 1 : ℤ)
-
-end
-
-end A209899.P9821819269379749418
-
-namespace A209899
-
-/-- `floor(n/exp(2))%(n+1)` -/
-def P9821819269379749418.Spec : Prop :=
-  ∀ n, P9821819269379749418.a n = A209899 (n + 1)
 
 end A209899
 

@@ -100,7 +100,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants_window
@@ -1669,21 +1668,6 @@ end
 
 end A318720.P1923767858901690953
 
-/-! ## A318720.P6307013302587388847
-
-`A338540(n+1)%A059666(n+1)`
--/
-
-namespace A318720.P6307013302587388847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338540 (n + 1)) (A059666 (n + 1))
-
-end
-
-end A318720.P6307013302587388847
-
 /-! ## A318720.P9147847430490476504
 
 `lcm(A103754(n+1), A338540(n+1))`
@@ -1698,21 +1682,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A318720.P9147847430490476504
-
-/-! ## A318720.P13184787028752761344
-
-`A338540(n+1)%A050814(n+1)`
--/
-
-namespace A318720.P13184787028752761344
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A338540 (n + 1)) (A050814 (n + 1))
-
-end
-
-end A318720.P13184787028752761344
 
 /-! ## A318720.P17442562081106502589
 
@@ -4251,21 +4220,6 @@ end
 
 end A318753.P15388535674243054707
 
-/-! ## A318753.P17641246841052605722
-
-`A318757(n)%A000664(n)`
--/
-
-namespace A318753.P17641246841052605722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318757 n) (A000664 n)
-
-end
-
-end A318753.P17641246841052605722
-
 /-! ## A318753.P2731420074999178168
 
 `min(A073075(n), A318757(n))`
@@ -4301,21 +4255,6 @@ end A318753.P7967847855941297005
 
 The programs for A318754, there is no canonical definition to state claims against.
 -/
-
-/-! ## A318754.P497643826462641371
-
-`A318758(n+1)%A002764(n)`
--/
-
-namespace A318754.P497643826462641371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318758 (n + 1)) (A002764 n)
-
-end
-
-end A318754.P497643826462641371
 
 /-! ## A318754.P10398169334023952598
 

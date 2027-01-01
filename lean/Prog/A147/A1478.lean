@@ -7717,27 +7717,6 @@ end
 end A147857.P1927832334013841665
 
 /-!
-# A147858: Differences of two coprime 4th powers.
-
-The programs for A147858, there is no canonical definition to state claims against.
--/
-
-/-! ## A147858.P12242803804302853924
-
-`A147857(A187394(n+1)%A121964(n+1))`
--/
-
-namespace A147858.P12242803804302853924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147857 (Int.tmod (A187394 (n + 1)) (A121964 (n + 1 + 30))).toNat
-
-end
-
-end A147858.P12242803804302853924
-
-/-!
 # A147859: Chromatic polynomial pi_n(z) of the helm graph H_n evaluated at z=n.
 
 The programs for A147859, there is no canonical definition to state claims against.
@@ -8112,21 +8091,6 @@ end A147869.P5280538685113137253
 
 The programs for A147871, there is no canonical definition to state claims against.
 -/
-
-/-! ## A147871.P2292268629060134667
-
-`A005098(A321359(n)%A170954(n+1))`
--/
-
-namespace A147871.P2292268629060134667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005098 (Int.tmod (A321359 n) (A170954 (n + 1))).toNat
-
-end
-
-end A147871.P2292268629060134667
 
 /-! ## A147871.P5529839991698598760
 
@@ -9806,12 +9770,12 @@ end A147885.P6699581678387320558
 The programs for A147886, there is no canonical definition to state claims against.
 -/
 
-/-! ## A147886.P5236618707401844054
+/-! ## A147886.P10189442106230073966
 
-`A147924((((n+1)/10^val(n+1, 10))%10)^(∑{d}[n+1, (#%3)%2]-char[3*n]))`
+`A147924(((n+1)/10^val(n+1, 10))^(∑{d}[n+1, (#%3)%2]-char[3*n]))`
 -/
 
-namespace A147886.P5236618707401844054
+namespace A147886.P10189442106230073966
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -9822,11 +9786,11 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 open Classical in
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147924 (SequenceMachineLib.roundAway ((Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ))) 10 : ℚ) ^ (((∑ d ∈ Nat.divisors (f1 n), d % 3 % 2 : ℕ) : ℤ) - ((if ∃ j, f2 j = n then 1 else 0 : ℕ) : ℤ) : ℤ))).toNat
+  A147924 (SequenceMachineLib.roundAway (((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ)) ^ (((∑ d ∈ Nat.divisors (f1 n), d % 3 % 2 : ℕ) : ℤ) - ((if ∃ j, f2 j = n then 1 else 0 : ℕ) : ℤ) : ℤ))).toNat
 
 end
 
-end A147886.P5236618707401844054
+end A147886.P10189442106230073966
 
 /-!
 # A147887: Number of permutations of floor(i*7/4), i=0..n-1, with all sums of two adjacent terms unique.
@@ -10136,27 +10100,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147896.P7046636267039124780
-
-/-! ## A147896.P4996954331898164477
-
-`A147913(n+1)%p?[∑[2^n]]`
--/
-
-namespace A147896.P4996954331898164477
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A147913 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A147896.P4996954331898164477
 
 /-!
 # A147897: Number of permutations of floor(i*8/5), i=0..n-1, with all sums of two and three adjacent terms respectively unique.

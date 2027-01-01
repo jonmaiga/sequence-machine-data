@@ -50,7 +50,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -79,6 +78,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -9143,36 +9143,6 @@ theorem P15828864849459909188.correct : P15828864849459909188.Spec := by
 
 end A194751
 
-/-! ## A194751.P14596176633177960975
-
-`A194752(ϕ²-(ϕ-n))%comp[∑[n]]-1`
--/
-
-namespace A194751.P14596176633177960975
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A194752 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - 1
-
-end
-
-end A194751.P14596176633177960975
-
-namespace A194751
-
-/-- `A194752(ϕ²-(ϕ-n))%comp[∑[n]]-1` -/
-def P14596176633177960975.Spec : Prop :=
-  ∀ n, P14596176633177960975.a n = A194751 (n + 1)
-
-end A194751
-
 /-! ## A194751.P5716396322232095799
 
 `A023443(A194752(n+1))`
@@ -9759,6 +9729,29 @@ def P12295177974438020872.Spec : Prop :=
 
 end A194753
 
+/-! ## A194753.P3090060590845412835
+
+`abs(A194752(ϕ²-(ϕ-n))-1-n)`
+-/
+
+namespace A194753.P3090060590845412835
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A194752 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat - 1 - (n : ℤ)|
+
+end
+
+end A194753.P3090060590845412835
+
+namespace A194753
+
+/-- `abs(A194752(ϕ²-(ϕ-n))-1-n)` -/
+def P3090060590845412835.Spec : Prop :=
+  ∀ n, P3090060590845412835.a n = A194753 (n + 1)
+
+end A194753
+
 /-! ## A194753.P16168266037581719066
 
 `n-(n*∑[A022843(n+1)])%(n+2)`
@@ -9786,36 +9779,6 @@ def P16168266037581719066.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16168266037581719066.correct : P16168266037581719066.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A194753] [A194753.P16168266037581719066.f1, A194753.P16168266037581719066.a, A194753.P16472086675757852634.a] [A022843, A022843.P5357273111751487291.a, A194750, A194750.P9373428447892605913.f1, A194750.P9373428447892605913.a]
-
-end A194753
-
-/-! ## A194753.P1160123186461925947
-
-`abs(A194752(ϕ²-(ϕ-n))%comp[∑[n]]-1-n)`
--/
-
-namespace A194753.P1160123186461925947
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A194752 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - 1 - (n : ℤ)|
-
-end
-
-end A194753.P1160123186461925947
-
-namespace A194753
-
-/-- `abs(A194752(ϕ²-(ϕ-n))%comp[∑[n]]-1-n)` -/
-def P1160123186461925947.Spec : Prop :=
-  ∀ n, P1160123186461925947.a n = A194753 (n + 1)
 
 end A194753
 

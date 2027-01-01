@@ -47,7 +47,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C006
@@ -1038,21 +1037,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A387826.P2540158670620304415
-
-/-! ## A387826.P6963336839538676661
-
-`A081250(A053645(n+1)%A322165(3*n+4))`
--/
-
-namespace A387826.P6963336839538676661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081250 (Int.tmod (A053645 (n + 1)) (A322165 (3 * n + 4))).toNat
-
-end
-
-end A387826.P6963336839538676661
 
 /-!
 # A387827: Number of fundamentally different graceful labelings of the complement of the n-path graph.
@@ -2637,7 +2621,7 @@ end A387855.P2737236154835699236
 /-!
 # A387858: Sum of squares of the multiplicities of pairwise distances among the vertices of a regular n-gon.
 
-The programs for A387858, the canonical program `A387858.P204577345225276622` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387858 has offset 3).
+The programs for A387858, the canonical program `A387858.P204577345225276622` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387858 has offset 3).
 
 The definition of A387858 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1666 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2646,7 +2630,7 @@ The definition of A387858 is `conjectured`: the Lean definition is a formula tha
 
 `A008670(A042948(3*n+4)+1)`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A387858

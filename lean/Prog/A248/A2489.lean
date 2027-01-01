@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
@@ -3053,21 +3054,6 @@ end
 
 end A248942.P459333359693182736
 
-/-! ## A248942.P4354821611650979023
-
-`A248941(n)%A177736(2*n+3)+3`
--/
-
-namespace A248942.P4354821611650979023
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A248941 n) (A177736 (2 * n + 3)) + 3
-
-end
-
-end A248942.P4354821611650979023
-
 /-!
 # A248943: Sum of squares of diagonals of a parallelogram (but not rectangle or rhombus) with integer sides and diagonals and their GCD is 1.
 
@@ -4676,29 +4662,6 @@ theorem P17061250284919024320.correct : P17061250284919024320.Spec := by
 
 end A248974
 
-/-! ## A248974.P9452283641769992655
-
-`(60*(n+1)²²-1)%(60*(n+1)²²)`
--/
-
-namespace A248974.P9452283641769992655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((60 * ((n + 1) ^ 2) ^ 2 : ℤ) - 1) (60 * ((n + 1) ^ 2) ^ 2 : ℤ)
-
-end
-
-end A248974.P9452283641769992655
-
-namespace A248974
-
-/-- `(60*(n+1)²²-1)%(60*(n+1)²²)` -/
-def P9452283641769992655.Spec : Prop :=
-  ∀ n, P9452283641769992655.a n = A248974 (n + 1)
-
-end A248974
-
 /-! ## A248974.P7629860212031768619
 
 `(A309336(4*(n+1))-4)/4`
@@ -4956,21 +4919,6 @@ end A248986.P16034178071914605685
 
 The programs for A248987, there is no canonical definition to state claims against.
 -/
-
-/-! ## A248987.P4400732112280990245
-
-`A248988(A004736(n+1)%A263579(n))`
--/
-
-namespace A248987.P4400732112280990245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248988 (Int.tmod (A004736 (n + 1)) (A263579 n)).toNat
-
-end
-
-end A248987.P4400732112280990245
 
 /-! ## A248987.P14724832726374495653
 

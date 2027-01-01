@@ -58,7 +58,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -167,21 +166,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196601.P8527143184505973445
-
-/-! ## A196601.P10164748671851010391
-
-`A196646(n+1)%A192087(n+1)`
--/
-
-namespace A196601.P10164748671851010391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196646 (n + 1)) (A192087 (n + 1))
-
-end
-
-end A196601.P10164748671851010391
 
 /-!
 # A196629: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 1,3,2,0,4 for x=0,1,2,3,4.
@@ -623,21 +607,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196636.P17307225436734621289
-
-/-! ## A196636.P18268810299032655263
-
-`A196641(n+1)%A002762(n)`
--/
-
-namespace A196636.P18268810299032655263
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196641 (n + 1)) (A002762 n)
-
-end
-
-end A196636.P18268810299032655263
 
 /-! ## A196636.P18358001330546754224
 
@@ -5385,21 +5354,6 @@ end A196695.P694278277678932219
 
 The programs for A196696, there is no canonical definition to state claims against.
 -/
-
-/-! ## A196696.P11398324080169782350
-
-`A196729(n+1)%A002762(n)`
--/
-
-namespace A196696.P11398324080169782350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A196729 (n + 1)) (A002762 n)
-
-end
-
-end A196696.P11398324080169782350
 
 /-! ## A196696.P565478861525538774
 

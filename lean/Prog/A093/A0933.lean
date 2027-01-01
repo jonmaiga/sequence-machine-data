@@ -2398,29 +2398,6 @@ def P16317151704200651847.Spec : Prop :=
 
 end A093320
 
-/-! ## A093320.P16091988144481120330
-
-`A069016(A289559(n+1)%A355920(2*(n+3)))`
--/
-
-namespace A093320.P16091988144481120330
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069016 (Int.tmod (A289559 (n + 1)) (A355920 (2 * (n + 3)))).toNat
-
-end
-
-end A093320.P16091988144481120330
-
-namespace A093320
-
-/-- `A069016(A289559(n+1)%A355920(2*(n+3)))` -/
-def P16091988144481120330.Spec : Prop :=
-  ∀ n, P16091988144481120330.a n = A093320 (n + 1)
-
-end A093320
-
 /-!
 # A093321: a(1) = 1; for m >= 2, a(m) =sum_{primes p<m which do not divide m} a(pi(p)), where pi(p) is the order of p among the primes = the number of primes <= p.
 
@@ -2613,21 +2590,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093323.P451244596665863186
-
-/-! ## A093323.P4515378456620772832
-
-`A003056(A120730(n)%A336192(n+1))`
--/
-
-namespace A093323.P4515378456620772832
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A120730 n) (A336192 (n + 1))).toNat
-
-end
-
-end A093323.P4515378456620772832
 
 /-! ## A093323.P10010070827001001694
 

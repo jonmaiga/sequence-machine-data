@@ -1432,21 +1432,6 @@ end A376423.P17490227683735901677
 The programs for A376427, there is no canonical definition to state claims against.
 -/
 
-/-! ## A376427.P11778782464395526510
-
-`A234741(A060819(n+1)%A116888(n+1))`
--/
-
-namespace A376427.P11778782464395526510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A234741 (Int.tmod (A060819 (n + 1)) (A116888 (n + 1))).toNat
-
-end
-
-end A376427.P11778782464395526510
-
 /-! ## A376427.P18431578557572778081
 
 `A060819(n+1)-A350139(A306846(3*(n+1)))`
@@ -2953,26 +2938,26 @@ end
 
 end A376453.P12508888353660567415
 
-/-! ## A376453.P11266058942204035894
+/-! ## A376453.P15079295194841728816
 
-`eq[0, a(A122197(n+1)-1)%2]` with `a(0)=1, a(1)=0`
+`eq[0, a(A122197(n+1)-1)]` with `a(0)=1, a(1)=0`
 -/
 
-namespace A376453.P11266058942204035894
+namespace A376453.P15079295194841728816
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   0
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0] fun n f2 =>
-  f2 (A122197 (n + 1) - 1).toNat % 2
+  f2 (A122197 (n + 1) - 1).toNat
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j = f2 j) n
 
 end
 
-end A376453.P11266058942204035894
+end A376453.P15079295194841728816
 
 /-! ## A376453.P227727620694756028
 
@@ -5440,36 +5425,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A376499.P15245069820159279396
-
-/-! ## A376499.P12696147204755796813
-
-`A326979(A222043(n+1)%A290173(n+1))`
--/
-
-namespace A376499.P12696147204755796813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326979 (Int.tmod (A222043 (n + 1)) (A290173 (n + 1))).toNat
-
-end
-
-end A376499.P12696147204755796813
-
-/-! ## A376499.P12487199463947118345
-
-`A060140(A268956(n+1)%A272763(n+4))`
--/
-
-namespace A376499.P12487199463947118345
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060140 (Int.tmod (A268956 (n + 1)) (A272763 (n + 4))).toNat
-
-end
-
-end A376499.P12487199463947118345
 
 /-! ## A376499.P6638207811881691206
 

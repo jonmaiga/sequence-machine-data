@@ -67,7 +67,6 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
@@ -1290,36 +1289,6 @@ end
 
 end A370816.P10169633358680110109
 
-/-! ## A370816.P7568824598131766594
-
-`A000015(A181819(n+1)%A196009(2*n+1))`
--/
-
-namespace A370816.P7568824598131766594
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000015 (Int.tmod (A181819 (n + 1)) (A196009 (2 * n + 1))).toNat
-
-end
-
-end A370816.P7568824598131766594
-
-/-! ## A370816.P16299651214376504476
-
-`A000015(A181819(n+1)%A070009(n+1))`
--/
-
-namespace A370816.P16299651214376504476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000015 (Int.tmod (A181819 (n + 1)) (A070009 (n + 1))).toNat
-
-end
-
-end A370816.P16299651214376504476
-
 /-! ## A370816.P1329144250546058957
 
 `A338650(A046523(n+1)*A063904(3*(n+1)))`
@@ -1668,21 +1637,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A370822.P18438257519166527520
-
-/-! ## A370822.P14201738076744515153
-
-`A295887(A300833(n+1)%A194134(n+5))`
--/
-
-namespace A370822.P14201738076744515153
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A295887 (Int.tmod (A300833 (n + 1)) (A194134 (n + 5))).toNat
-
-end
-
-end A370822.P14201738076744515153
 
 /-! ## A370822.P12832515357554287446
 
@@ -5647,21 +5601,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A370885.P13638964026184597452
-
-/-! ## A370885.P16570751223772262895
-
-`A370884(n)+A107782(A004754(n+1)%A192088(n+2))`
--/
-
-namespace A370885.P16570751223772262895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A370884 n + A107782 (Int.tmod (A004754 (n + 1)) (A192088 (n + 2))).toNat
-
-end
-
-end A370885.P16570751223772262895
 
 /-!
 # A370886: Number of Git graphs (also called Git feature branch graphs) with n vertices.

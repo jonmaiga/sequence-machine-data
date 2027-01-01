@@ -79,10 +79,12 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -5467,21 +5469,6 @@ end A049356.P14484439491151726858
 The programs for A049357, there is no canonical definition to state claims against.
 -/
 
-/-! ## A049357.P2502908127151273726
-
-`A031947(n+1)%A075466(n)`
--/
-
-namespace A049357.P2502908127151273726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A031947 (n + 1)) (A075466 n)
-
-end
-
-end A049357.P2502908127151273726
-
 /-! ## A049357.P8973116099477853492
 
 `∩[A023744(n+1), A043614(n+1)]`
@@ -5525,21 +5512,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A049357.P18009931073264805920
-
-/-! ## A049357.P18333609720527424687
-
-`A031947(n+1)%A063433(n)`
--/
-
-namespace A049357.P18333609720527424687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A031947 (n + 1)) (A063433 n)
-
-end
-
-end A049357.P18333609720527424687
 
 /-! ## A049357.P2372624235680308955
 

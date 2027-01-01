@@ -15,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -99,7 +98,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -6865,6 +6863,36 @@ def P809502368391094398.Spec : Prop :=
 
 end A102066
 
+/-! ## A102066.P9220478065868698505
+
+`∑[A008864(n+1)-1]%6`
+-/
+
+namespace A102066.P9220478065868698505
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008864 (n + 1) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 6
+
+end
+
+end A102066.P9220478065868698505
+
+namespace A102066
+
+/-- `∑[A008864(n+1)-1]%6` -/
+def P9220478065868698505.Spec : Prop :=
+  ∀ n, P9220478065868698505.a n = A102066 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P9220478065868698505.correct : P9220478065868698505.Spec := by
+  sequence_tactic Tactics.unfold_references [A102066] [A102066.P9220478065868698505.f1, A102066.P9220478065868698505.a, A102066.P15335614935677528342.f1, A102066.P15335614935677528342.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008864, A008864.P9177617808325052279.a] {features := []}
+
+end A102066
+
 /-! ## A102066.P9164030233667353759
 
 `∑[record[A006530(n+2)]]%6`
@@ -6952,35 +6980,6 @@ namespace A102066
 /-- `∑[eq[n+2, A000203(n+1)]+1]%6` -/
 def P13007810408686264744.Spec : Prop :=
   ∀ n, (P13007810408686264744.a n : ℤ) = A102066 (n + 1)
-
-end A102066
-
-/-! ## A102066.P15686048672277168612
-
-`∑[(A008864(n+1)-1)%p?[28*(n-1)+1+n]²]%6`
--/
-
-namespace A102066.P15686048672277168612
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  28 * ((n : ℤ) - 1) + 1 + (n : ℤ)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008864 (n + 1) - 1) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n) ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 6
-
-end
-
-end A102066.P15686048672277168612
-
-namespace A102066
-
-/-- `∑[(A008864(n+1)-1)%p?[28*(n-1)+1+n]²]%6` -/
-def P15686048672277168612.Spec : Prop :=
-  ∀ n, P15686048672277168612.a n = A102066 (n + 1)
 
 end A102066
 

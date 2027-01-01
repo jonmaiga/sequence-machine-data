@@ -785,21 +785,6 @@ end
 
 end A361509.P17284575235802936952
 
-/-! ## A361509.P17806151960685843662
-
-`A232666(A361510(n)%A068232(n+1))`
--/
-
-namespace A361509.P17806151960685843662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A232666 (Int.tmod (A361510 n) (A068232 (n + 1))).toNat
-
-end
-
-end A361509.P17806151960685843662
-
 /-!
 # A361510: a(n) = smallest k >= 0 such that Fibonacci(k) + Fibonacci(n) is a prime, or -1 if no such k exists.
 

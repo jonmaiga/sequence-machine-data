@@ -63,10 +63,8 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C001
-import Seq.B006.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -498,21 +496,6 @@ end A185812.P260705484038067601
 
 The programs for A185813, there is no canonical definition to state claims against.
 -/
-
-/-! ## A185813.P10402519585530116376
-
-`(T(n-1,k)+T(n-2,k)+T(n-1,k-1)-T(n-2,k-1))%A259087(n+1)` with `a(0)=0, a(1)=1, a(2)=0`
--/
-
-namespace A185813.P10402519585530116376
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 0] fun n a =>
-  Int.tmod (SequenceMachineLib.triUp a n + SequenceMachineLib.triUp2 a n + SequenceMachineLib.triUpLeft a n - SequenceMachineLib.triUp2Left a n) (A259087 (n + 1))
-
-end
-
-end A185813.P10402519585530116376
 
 /-! ## A185813.P3440670195428435269
 
@@ -1998,21 +1981,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185835.P15948090973094088159
-
-/-! ## A185835.P6476066820615282965
-
-`A301669(n+1)%A079940(n+1)`
--/
-
-namespace A185835.P6476066820615282965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A301669 (n + 1)) (A079940 (n + 1))
-
-end
-
-end A185835.P6476066820615282965
 
 /-! ## A185835.P2555060913810857303
 
@@ -5546,31 +5514,27 @@ end A185871
 /-!
 # A185874: Second accumulation array of A051340, by antidiagonals.
 
-The programs for A185874, the canonical program `A185874.P1314293558067631427` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185874 has offset 1).
+The programs for A185874, the canonical program `A185874.P17736561128491513862` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185874 has offset 1).
 
-The definition of A185874 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9870 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A185874 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A185874.P17736561128491513862
 
 `col(n)*(row(n)-col(n))+T(n,k-1)+T(n-1,k)+row(n)+1-T(n-1,k-1)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B000.C031`.
 -/
-
-namespace A185874.P17736561128491513862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  (SequenceMachineLib.triCol n : ℤ) * ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)) + (SequenceMachineLib.triLeft a n + SequenceMachineLib.triUp a n + (SequenceMachineLib.triRow n : ℤ) + 1 - SequenceMachineLib.triUpLeft a n)
-
-end
-
-end A185874.P17736561128491513862
 
 namespace A185874
 
 /-- `col(n)*(row(n)-col(n))+T(n,k-1)+T(n-1,k)+row(n)+1-T(n-1,k-1)` -/
 def P17736561128491513862.Spec : Prop :=
   ∀ n, P17736561128491513862.a n = A185874 (n + 1)
+
+theorem P17736561128491513862.correct : P17736561128491513862.Spec := by
+  intro n
+  simp only [A185874, Nat.add_sub_cancel]
 
 end A185874
 
@@ -5664,6 +5628,10 @@ namespace A185874
 def P669881914192839304.Spec : Prop :=
   ∀ n, P669881914192839304.a n = A185874 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
+theorem P669881914192839304.correct : P669881914192839304.Spec := by
+  sequence_tactic Tactics.unfold_references [A185874] [A185874.P669881914192839304.a, A185874.P17736561128491513862.a] [A059036, A059036.P14090632459187506294.a] {features := []}
+
 end A185874
 
 /-! ## A185874.P15047999748304877661
@@ -5735,18 +5703,26 @@ def P2457566441516344267.Spec : Prop :=
 
 end A185874
 
-/-! ## A185874.P1314293558067631427
+/-! ## A185874.P7420828028649488368
 
-`A082652(A014132(n+1))%(n+2)²/2*val(A043569(n+1), 2)`
-
-The canonical program, it is in `Seq.B004.C002`.
+`A082652(A014132(n+1))/2*val(A043569(n+1), 2)`
 -/
+
+namespace A185874.P7420828028649488368
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A082652 (A014132 (n + 1)).toNat : ℚ) / 2 * (SequenceMachineLib.valuation (A043569 (n + 1)).toNat 2 : ℚ)
+
+end
+
+end A185874.P7420828028649488368
 
 namespace A185874
 
-/-- `A082652(A014132(n+1))%(n+2)²/2*val(A043569(n+1), 2)` -/
-def P1314293558067631427.Spec : Prop :=
-  ∀ n, P1314293558067631427.a n = (A185874 (n + 1) : ℚ)
+/-- `A082652(A014132(n+1))/2*val(A043569(n+1), 2)` -/
+def P7420828028649488368.Spec : Prop :=
+  ∀ n, P7420828028649488368.a n = (A185874 (n + 1) : ℚ)
 
 end A185874
 
@@ -5978,7 +5954,7 @@ end A185874
 /-!
 # A185875: Third accumulation array of A051340, by antidiagonals.
 
-The programs for A185875, the canonical program `A185875.P7079238396146991411` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185875 has offset 1).
+The programs for A185875, the canonical program `A185875.P7079238396146991411` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A185875 has offset 1).
 
 The definition of A185875 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5987,7 +5963,7 @@ The definition of A185875 is `conjectured`: the Lean definition is a formula tha
 
 `A185784(n+1)+T(n-1,k-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A185875
@@ -6001,27 +5977,6 @@ theorem P7079238396146991411.correct : P7079238396146991411.Spec := by
   simp only [A185875, Nat.add_sub_cancel]
 
 end A185875
-
-/-!
-# A185876: Fourth accumulation array of A051340, by antidiagonals.
-
-The programs for A185876, there is no canonical definition to state claims against.
--/
-
-/-! ## A185876.P796853215897927163
-
-`A198409(A337975(n+1)%A080558(2*n+3))+T(n-1,k-1)` with `a(0)=1`
--/
-
-namespace A185876.P796853215897927163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A198409 (Int.tmod (A337975 (n + 1)) (A080558 (2 * n + 3))).toNat + SequenceMachineLib.triUpLeft a n
-
-end
-
-end A185876.P796853215897927163
 
 /-!
 # A185877: Array T given by T(n,k) = k^2 +(2*n-3)*k -2*n +3, by antidiagonals.

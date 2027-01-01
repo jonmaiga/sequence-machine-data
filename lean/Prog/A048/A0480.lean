@@ -103,7 +103,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
@@ -359,21 +358,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048003.P16075716882655011137
-
-/-! ## A048003.P1079304628160371135
-
-`A005843(A048004(n)%(n+2)²)`
--/
-
-namespace A048003.P1079304628160371135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005843 (Int.tmod (A048004 n) ((n + 2) ^ 2 : ℤ)).toNat
-
-end
-
-end A048003.P1079304628160371135
 
 /-!
 # A048004: Triangular array read by rows: T(n,k) = number of binary vectors of length n whose longest run of consecutive 1's has length k, for n >= 0, 0 <= k <= n.
@@ -4056,24 +4040,6 @@ end
 
 end A048059.P3146712406773448562
 
-/-! ## A048059.P16167776042513815794
-
-`p?[n²+11+n]%A016887(n)`
--/
-
-namespace A048059.P16167776042513815794
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2 + 11 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A016887 n)
-
-end
-
-end A048059.P16167776042513815794
-
 /-! ## A048059.P3953769040216581707
 
 `A000027(p?[a(n-1)+2*n])` with `a(0)=11`
@@ -7450,32 +7416,32 @@ def P9392881477138269526.Spec : Prop :=
 
 end A048099
 
-/-! ## A048099.P14721331513395707812
+/-! ## A048099.P6034081171316368258
 
-`∑[abs(Δ[A000704(n)])]`
+`∑[Δ[A000704(n)]]`
 -/
 
-namespace A048099.P14721331513395707812
+namespace A048099.P6034081171316368258
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A000704 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A048099.P14721331513395707812
+end A048099.P6034081171316368258
 
 namespace A048099
 
-/-- `∑[abs(Δ[A000704(n)])]` -/
-def P14721331513395707812.Spec : Prop :=
-  ∀ n, P14721331513395707812.a n = A048099 (n + 1)
+/-- `∑[Δ[A000704(n)]]` -/
+def P6034081171316368258.Spec : Prop :=
+  ∀ n, P6034081171316368258.a n = A048099 (n + 1)
 
 end A048099
 
@@ -7551,35 +7517,6 @@ def P1457930936368443164.Spec : Prop :=
 
 end A048099
 
-/-! ## A048099.P17687703421632005661
-
-`∑[Δ[A000704(n)]*A057427(n)]`
--/
-
-namespace A048099.P17687703421632005661
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000704 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) - f2 n) * A057427 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A048099.P17687703421632005661
-
-namespace A048099
-
-/-- `∑[Δ[A000704(n)]*A057427(n)]` -/
-def P17687703421632005661.Spec : Prop :=
-  ∀ n, P17687703421632005661.a n = A048099 (n + 1)
-
-end A048099
-
 /-! ## A048099.P5318633580200861415
 
 `A051684(n+1)+A001465(n+1)`
@@ -7600,35 +7537,6 @@ namespace A048099
 /-- `A051684(n+1)+A001465(n+1)` -/
 def P5318633580200861415.Spec : Prop :=
   ∀ n, P5318633580200861415.a n = A048099 (n + 1)
-
-end A048099
-
-/-! ## A048099.P9813108673642970056
-
-`∑[Δ[A000704(n)]%A000704(n+1)]`
--/
-
-namespace A048099.P9813108673642970056
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000704 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A000704 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A048099.P9813108673642970056
-
-namespace A048099
-
-/-- `∑[Δ[A000704(n)]%A000704(n+1)]` -/
-def P9813108673642970056.Spec : Prop :=
-  ∀ n, P9813108673642970056.a n = A048099 (n + 1)
 
 end A048099
 

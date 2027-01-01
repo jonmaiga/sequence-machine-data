@@ -56,7 +56,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -1007,21 +1006,6 @@ end A036605
 
 The programs for A036607, there is no canonical definition to state claims against.
 -/
-
-/-! ## A036607.P13852156551918849889
-
-`A170974(A016813(n))%A005879(A017818(n))`
--/
-
-namespace A036607.P13852156551918849889
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A170974 (A016813 n).toNat) (A005879 (A017818 n).toNat)
-
-end
-
-end A036607.P13852156551918849889
 
 /-! ## A036607.P5389475439059384337
 

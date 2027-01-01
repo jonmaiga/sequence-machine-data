@@ -6601,27 +6601,6 @@ end
 end A334765.P16481692200254412201
 
 /-!
-# A334766: Lexicographically earliest sequence of distinct positive integers such that for any n > 0, the prime tower factorization of a(n+1) can be obtained from that of a(n) by adding or removing exactly one prime number.
-
-The programs for A334766, there is no canonical definition to state claims against.
--/
-
-/-! ## A334766.P1654675907652676909
-
-`A036561(A163335(n)%A109552(n))`
--/
-
-namespace A334766.P1654675907652676909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036561 (Int.tmod (A163335 n) (A109552 n)).toNat
-
-end
-
-end A334766.P1654675907652676909
-
-/-!
 # A334767: a(n) = Product_{k=1..n} d(2*k), where d() is the number of divisors function A000005.
 
 The programs for A334767, the canonical program `A334767.P2406639557561822810` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A334767 has offset 1).
@@ -7911,32 +7890,6 @@ def P11044993459707876958.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P11044993459707876958.correct : P11044993459707876958.Spec := by
   sequence_tactic Tactics.unfold_references [A334784] [A334784.P11044993459707876958.f1, A334784.P11044993459707876958.a, A334784.P7843663261545406106.f1, A334784.P7843663261545406106.a] [A000005, A000005.P16091521709108585461.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A009278, A009278.P8639639460306029723.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
-
-end A334784
-
-/-! ## A334784.P14677075710460783503
-
-`∑{d}[A008619(2*n), A009278(#)%A017293(n)²]`
--/
-
-namespace A334784.P14677075710460783503
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, Int.tmod (A009278 d) (A017293 n ^ 2)
-
-end
-
-end A334784.P14677075710460783503
-
-namespace A334784
-
-/-- `∑{d}[A008619(2*n), A009278(#)%A017293(n)²]` -/
-def P14677075710460783503.Spec : Prop :=
-  ∀ n, P14677075710460783503.a n = A334784 (n + 1)
 
 end A334784
 

@@ -1996,21 +1996,6 @@ end A336527.P9697394121652486797
 The programs for A336528, there is no canonical definition to state claims against.
 -/
 
-/-! ## A336528.P4784102753070917434
-
-`A007931(A131396(n+1)%A080469(n+1))`
--/
-
-namespace A336528.P4784102753070917434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007931 (Int.tmod (A131396 (n + 1)) (A080469 (n + 1))).toNat
-
-end
-
-end A336528.P4784102753070917434
-
 /-! ## A336528.P3933704916417137350
 
 `∩[A007931(n+1), A101222(n)]`

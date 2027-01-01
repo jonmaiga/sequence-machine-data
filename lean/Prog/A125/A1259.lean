@@ -31,7 +31,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -45,10 +45,10 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
@@ -78,6 +78,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4305,21 +4306,6 @@ end
 
 end A125985.P2312110115592021826
 
-/-! ## A125985.P3698482088420418816
-
-`A072089(A057505(n)%A151897(2*(n+1)))`
--/
-
-namespace A125985.P3698482088420418816
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072089 (Int.tmod (A057505 n) (A151897 (2 * (n + 1)))).toNat
-
-end
-
-end A125985.P3698482088420418816
-
 /-!
 # A125986: Signature-permutation of the inverse of Vaillé's 1997 bijection on Dyck paths.
 
@@ -4358,21 +4344,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A125986.P13836854416493706456
-
-/-! ## A125986.P15841709163241030370
-
-`A057163(A057164(A072089(n))%A057548(n))`
--/
-
-namespace A125986.P15841709163241030370
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057163 (Int.tmod (A057164 (A072089 n).toNat) (A057548 n)).toNat
-
-end
-
-end A125986.P15841709163241030370
 
 /-! ## A125986.P4931689120948004667
 
@@ -4445,21 +4416,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A125987.P13014463134227012941
-
-/-! ## A125987.P4165313650425236119
-
-`A072088(A071661(n)%A080292(n))`
--/
-
-namespace A125987.P4165313650425236119
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072088 (Int.tmod (A071661 n) (A080292 n)).toNat
-
-end
-
-end A125987.P4165313650425236119
 
 /-!
 # A125988: Signature-permutation of the square of A125986.

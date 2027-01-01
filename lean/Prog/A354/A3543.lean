@@ -4273,6 +4273,24 @@ end A354346
 The programs for A354347, there is no canonical definition to state claims against.
 -/
 
+/-! ## A354347.P17134066237204546750
+
+`∏{p}[n+1, -1]%A366487(2^n)`
+-/
+
+namespace A354347.P17134066237204546750
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-1)) (A366487 (2 ^ n))
+
+end
+
+end A354347.P17134066237204546750
+
 /-! ## A354347.P6383879900210137414
 
 `∏{e}[n+1, A008683(#^(n+3)+2)]`
@@ -4290,24 +4308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354347.P6383879900210137414
-
-/-! ## A354347.P4860557179199402269
-
-`∏{p}[n+1, -1%#]%A366487(2^n)`
--/
-
-namespace A354347.P4860557179199402269
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), Int.tmod (-1) (p : ℤ)) (A366487 (2 ^ n))
-
-end
-
-end A354347.P4860557179199402269
 
 /-! ## A354347.P8987097911582512563
 
@@ -10009,21 +10009,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354394.P6987833662548750144
-
-/-! ## A354394.P3741095439280025136
-
-`A354398(n)%A100369(n+1)`
--/
-
-namespace A354394.P3741095439280025136
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354398 n) (A100369 (n + 1))
-
-end
-
-end A354394.P3741095439280025136
 
 /-!
 # A354396: Expansion of e.g.f. exp( -(exp(x) - 1)^3 / 6 ).

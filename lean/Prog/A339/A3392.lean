@@ -2006,21 +2006,6 @@ end A339218.P2125954723838879858
 The programs for A339219, there is no canonical definition to state claims against.
 -/
 
-/-! ## A339219.P3302960613904144558
-
-`A216658(A052938(n+1))%A078943(n+3)`
--/
-
-namespace A339219.P3302960613904144558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216658 (A052938 (n + 1)).toNat) (A078943 (n + 3))
-
-end
-
-end A339219.P3302960613904144558
-
 /-! ## A339219.P14896635782014237790
 
 `A006466(30*30*(n+1))*A216658(A052938(n+1))`

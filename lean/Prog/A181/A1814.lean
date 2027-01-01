@@ -246,6 +246,21 @@ end A181405
 The programs for A181406, there is no canonical definition to state claims against.
 -/
 
+/-! ## A181406.P10017661387607242705
+
+`(A087191(n+1)+n)²%3`
+-/
+
+namespace A181406.P10017661387607242705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod ((A087191 (n + 1) + (n : ℤ)) ^ 2) 3
+
+end
+
+end A181406.P10017661387607242705
+
 /-! ## A181406.P8963005411135431655
 
 `A189706(6*∑{d}[n+1, #]+n)`
@@ -263,21 +278,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181406.P8963005411135431655
-
-/-! ## A181406.P15709980234738739265
-
-`((A087191(n+1)+n)%3)²%3`
--/
-
-namespace A181406.P15709980234738739265
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A087191 (n + 1) + (n : ℤ)) 3 ^ 2) 3
-
-end
-
-end A181406.P15709980234738739265
 
 /-! ## A181406.P17729200365660740048
 

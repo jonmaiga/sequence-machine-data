@@ -7883,42 +7883,6 @@ end
 
 end A348781.P10023501780101994576
 
-/-! ## A348781.P9839989534564454456
-
-`∑[A348288(n)%A100498(n)]`
--/
-
-namespace A348781.P9839989534564454456
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A348288 n) (A100498 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A348781.P9839989534564454456
-
-/-! ## A348781.P11145923877933443904
-
-`∑[A347317(n)%A270339(n+1)]`
--/
-
-namespace A348781.P11145923877933443904
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347317 n) (A270339 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A348781.P11145923877933443904
-
 /-!
 # A348782: Records in A342585.
 

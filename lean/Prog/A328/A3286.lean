@@ -3237,36 +3237,6 @@ end
 
 end A328622.P16669953766557825599
 
-/-! ## A328622.P6987740608653439744
-
-`A328623(A328623(A328623(n)%A277552(n+1)))`
--/
-
-namespace A328622.P6987740608653439744
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328623 (A328623 (Int.tmod (A328623 n) (A277552 (n + 1))).toNat).toNat
-
-end
-
-end A328622.P6987740608653439744
-
-/-! ## A328622.P1989408152923570400
-
-`A328623(A328623(A328623(n)%A090165(n)))`
--/
-
-namespace A328622.P1989408152923570400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328623 (A328623 (Int.tmod (A328623 n) (A090165 n)).toNat).toNat
-
-end
-
-end A328622.P1989408152923570400
-
 /-!
 # A328623: Inverse permutation to A328622.
 
@@ -3321,21 +3291,6 @@ end
 
 end A328623.P1127185869765832403
 
-/-! ## A328623.P4208423003406093215
-
-`A225901(A289234(n)%A296918(n+1))`
--/
-
-namespace A328623.P4208423003406093215
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225901 (Int.tmod (A289234 n) (A296918 (n + 1))).toNat
-
-end
-
-end A328623.P4208423003406093215
-
 /-!
 # A328624: Twisted variant of A276086 indexed by A328625.
 
@@ -3386,21 +3341,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328624.P17219624152290321744
-
-/-! ## A328624.P12534746948333813322
-
-`A328627(A328625(A328625(n)%A000040(n+1)))`
--/
-
-namespace A328624.P12534746948333813322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328627 (A328625 (Int.tmod (A328625 n) (A000040 (n + 1))).toNat).toNat
-
-end
-
-end A328624.P12534746948333813322
 
 /-! ## A328624.P115194226921203458
 
@@ -3455,21 +3395,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328625.P12095162867053145047
-
-/-! ## A328625.P4671358624817781167
-
-`A328626(A328626(A328626(n)%A141214(n)))`
--/
-
-namespace A328625.P4671358624817781167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328626 (A328626 (Int.tmod (A328626 n) (A141214 n)).toNat).toNat
-
-end
-
-end A328625.P4671358624817781167
 
 /-! ## A328625.P13831593257838032713
 
@@ -3527,21 +3452,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328626.P14711379610051095081
-
-/-! ## A328626.P8498288628536392077
-
-`A328625(A328625(A328625(n)%A275911(n+1)))`
--/
-
-namespace A328626.P8498288628536392077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328625 (A328625 (Int.tmod (A328625 n) (A275911 (n + 1))).toNat).toNat
-
-end
-
-end A328626.P8498288628536392077
 
 /-! ## A328626.P3937416719929037704
 
@@ -3626,21 +3536,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328627.P881113037579787851
-
-/-! ## A328627.P18041019683480492530
-
-`A328624(A328626(A328626(n)%A025487(n+1)))`
--/
-
-namespace A328627.P18041019683480492530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328624 (A328626 (Int.tmod (A328626 n) (A025487 (n + 1))).toNat).toNat
-
-end
-
-end A328627.P18041019683480492530
 
 /-! ## A328627.P1099115894810544096
 
@@ -8229,21 +8124,6 @@ end A328679.P1572059520483065666
 
 The programs for A328680, there is no canonical definition to state claims against.
 -/
-
-/-! ## A328680.P6861609048047546983
-
-`A204982(A047726(n+1)%A250676(n+1))`
--/
-
-namespace A328680.P6861609048047546983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A204982 (Int.tmod (A047726 (n + 1)) (A250676 (n + 1))).toNat
-
-end
-
-end A328680.P6861609048047546983
 
 /-! ## A328680.P17588539186810748902
 

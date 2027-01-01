@@ -742,24 +742,6 @@ end
 
 end A239510.P1405136270492054411
 
-/-! ## A239510.P17143329966233814231
-
-`∑[A219199(2*n+3)%A128944(n+1)]`
--/
-
-namespace A239510.P17143329966233814231
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A219199 (2 * n + 3 + 28)) (A128944 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A239510.P17143329966233814231
-
 /-!
 # A239511: Number of partitions p of n such that if h = 2*min(p), then h is an (h,0)-separator of p; see Comments.
 
@@ -4629,21 +4611,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239586.P2900141348315573517
-
-/-! ## A239586.P1260593795763694343
-
-`A072505(A078972(n+1)%A078972(n+1)²)`
--/
-
-namespace A239586.P1260593795763694343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072505 (Int.tmod (A078972 (n + 1)) (A078972 (n + 1) ^ 2)).toNat
-
-end
-
-end A239586.P1260593795763694343
 
 /-!
 # A239587: Cubes that are cyclops numbers.

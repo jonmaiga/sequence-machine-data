@@ -3721,35 +3721,6 @@ def P1741864032326927108.Spec : Prop :=
 
 end A099754
 
-/-! ## A099754.P7475571248424570984
-
-`(∑[floor(3^(n-1))]+2^n+1)%(∑[2^n]+3^n+4)`
--/
-
-namespace A099754.P7475571248424570984
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌋
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j + (2 ^ n : ℤ) + 1) ((∑ j ∈ Finset.range (n + 1), f2 j + (3 ^ n + 4) : ℕ) : ℤ)
-
-end
-
-end A099754.P7475571248424570984
-
-namespace A099754
-
-/-- `(∑[floor(3^(n-1))]+2^n+1)%(∑[2^n]+3^n+4)` -/
-def P7475571248424570984.Spec : Prop :=
-  ∀ n, P7475571248424570984.a n = A099754 n
-
-end A099754
-
 /-! ## A099754.P3824016702119883534
 
 `round(A085279(n+1)/2)`
@@ -4510,33 +4481,6 @@ def P12251328576931121376.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P12251328576931121376.correct : P12251328576931121376.Spec := by
   sequence_tactic Tactics.keepers_merged [A099761] [A099761.P12251328576931121376.f1, A099761.P12251328576931121376.a, A099761.P12819074216923447249.a] []
-
-end A099761
-
-/-! ## A099761.P15890597816203991319
-
-`(n*(n+2))^(2%(n+3))`
--/
-
-namespace A099761.P15890597816203991319
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n * (n + 2)) ^ (2 % (n + 3))
-
-end
-
-end A099761.P15890597816203991319
-
-namespace A099761
-
-/-- `(n*(n+2))^(2%(n+3))` -/
-def P15890597816203991319.Spec : Prop :=
-  ∀ n, (P15890597816203991319.a n : ℤ) = A099761 n
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P15890597816203991319.correct : P15890597816203991319.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A099761] [A099761.P15890597816203991319.a, A099761.P12819074216923447249.a] []
 
 end A099761
 

@@ -763,21 +763,6 @@ end
 
 end A111704.P4475710188969812938
 
-/-! ## A111704.P15696063988390062695
-
-`(n+1)*(A051022(n)%A152693(n+1)+1)`
--/
-
-namespace A111704.P15696063988390062695
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * (Int.tmod (A051022 n) (A152693 (n + 1)) + 1)
-
-end
-
-end A111704.P15696063988390062695
-
 /-! ## A111704.P14948763416687602685
 
 `(n+1)*A188649(A188649(A071274(n+1)))`
@@ -1089,21 +1074,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A111707.P825109010336574085
-
-/-! ## A111707.P15980896329572983148
-
-`A169669(n)%A001668(n)`
--/
-
-namespace A111707.P15980896329572983148
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A169669 n) (A001668 n)
-
-end
-
-end A111707.P15980896329572983148
 
 /-! ## A111707.P3879354481747558821
 
@@ -9467,26 +9437,23 @@ end
 
 end A111787.P8937763979721843323
 
-/-! ## A111787.P1900936895953321958
+/-! ## A111787.P18000108273363753001
 
-`A163169(lcm(2, (∏{d}[n+1, #]/(n+1))%(∏{d}[n+1, #]-n)))`
+`A163169(lcm(2, ∏{d}[n+1, #]/(n+1)))`
 -/
 
-namespace A111787.P1900936895953321958
+namespace A111787.P18000108273363753001
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163169 (Int.lcm 2 (Int.tmod (SequenceMachineLib.roundAway (((∏ d ∈ Nat.divisors (f1 n), d : ℕ) : ℚ) / (n + 1 : ℚ))) (((∏ d ∈ Nat.divisors (f2 n), d : ℕ) : ℤ) - (n : ℤ))))
+  A163169 (Int.lcm 2 (SequenceMachineLib.roundAway (((∏ d ∈ Nat.divisors (f1 n), d : ℕ) : ℚ) / (n + 1 : ℚ))))
 
 end
 
-end A111787.P1900936895953321958
+end A111787.P18000108273363753001
 
 /-! ## A111787.P14335286344021445626
 

@@ -33,6 +33,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
@@ -1266,21 +1267,6 @@ end A137314.P17494233715023929904
 
 The programs for A137315, there is no canonical definition to state claims against.
 -/
-
-/-! ## A137315.P5726027086463277532
-
-`A139795(n+1)%225`
--/
-
-namespace A137315.P5726027086463277532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A139795 (n + 1)) 225
-
-end
-
-end A137315.P5726027086463277532
 
 /-! ## A137315.P9672853930502930103
 

@@ -4461,24 +4461,6 @@ end A218271
 The programs for A218272, there is no canonical definition to state claims against.
 -/
 
-/-! ## A218272.P16957084838539745406
-
-`Δ[C(row(n+1), 2)]%16`
--/
-
-namespace A218272.P16957084838539745406
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (SequenceMachineLib.triRow (n + 1)) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f1 (n + 1) : ℤ) - (f1 n : ℤ)) 16
-
-end
-
-end A218272.P16957084838539745406
-
 /-! ## A218272.P14572504190829889984
 
 `C(∑[char[∑[n+1]]], (n+1-C(comp[∑[n]]-n, 2))²²)-char[∑[n-1]]`
@@ -4516,27 +4498,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218272.P14572504190829889984
-
-/-! ## A218272.P12955686731953903292
-
-`∑[Δ[A051340(n)]%12]`
--/
-
-namespace A218272.P12955686731953903292
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051340 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 12
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A218272.P12955686731953903292
 
 /-! ## A218272.P17374174060955290156
 
@@ -4801,27 +4762,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218277.P9785939757385828487
-
-/-!
-# A218279: Let (p(n), p(n)+2) be the n-th twin prime pair. a(n) is the smallest k, such that there is only one prime in the interval (k*p(n), k*(p(n)+2)), or a(n)=0, if there is no such k.
-
-The programs for A218279, there is no canonical definition to state claims against.
--/
-
-/-! ## A218279.P11487883248205335240
-
-`A182812(A209936(n+1))%A062383(A089089(n+5))`
--/
-
-namespace A218279.P11487883248205335240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182812 (A209936 (n + 1)).toNat) (A062383 (A089089 (n + 5)).toNat)
-
-end
-
-end A218279.P11487883248205335240
 
 /-!
 # A218280: Hilltop maps: number of n X n binary arrays indicating the locations of corresponding elements not exceeded by any horizontal or vertical neighbor in a random 0..4 n X n array.

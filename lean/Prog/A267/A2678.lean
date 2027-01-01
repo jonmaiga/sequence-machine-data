@@ -952,21 +952,6 @@ end A267802
 The programs for A267803, there is no canonical definition to state claims against.
 -/
 
-/-! ## A267803.P17514026086378205981
-
-`A038589(A000212(n)%A127404(2*(n+1)))`
--/
-
-namespace A267803.P17514026086378205981
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038589 (Int.tmod (A000212 n) (A127404 (2 * (n + 1)))).toNat
-
-end
-
-end A267803.P17514026086378205981
-
 /-! ## A267803.P14476269668901154832
 
 `A156246(A245356(n+5)-7)`
@@ -9718,26 +9703,30 @@ theorem P8637090076544028619.correct : P8637090076544028619.Spec := by
 
 end A267855
 
-/-! ## A267855.P4390024268326516413
+/-! ## A267855.P2897299546541915828
 
-`lcm(A000079(n), A006977(n))`
+`A006977(n)*A000079(n)`
 -/
 
-namespace A267855.P4390024268326516413
+namespace A267855.P2897299546541915828
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (A000079 n) (A006977 n)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006977 n * A000079 n
 
 end
 
-end A267855.P4390024268326516413
+end A267855.P2897299546541915828
 
 namespace A267855
 
-/-- `lcm(A000079(n), A006977(n))` -/
-def P4390024268326516413.Spec : Prop :=
-  ∀ n, (P4390024268326516413.a n : ℤ) = A267855 n
+/-- `A006977(n)*A000079(n)` -/
+def P2897299546541915828.Spec : Prop :=
+  ∀ n, P2897299546541915828.a n = A267855 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P2897299546541915828.correct : P2897299546541915828.Spec := by
+  sequence_tactic Tactics.unfold_references [A267855] [A267855.P2897299546541915828.a, A267855.P8637090076544028619.a] [A000079, A000079.P10855139691139572931.a, A006977, A006977.P13324955516000257360.a] {features := []}
 
 end A267855
 
@@ -9784,29 +9773,6 @@ namespace A267855
 /-- `A006977(n)*A034008(n+2)` -/
 def P133379374301964089.Spec : Prop :=
   ∀ n, P133379374301964089.a n = A267855 n
-
-end A267855
-
-/-! ## A267855.P5484821495152904686
-
-`A006977(n)%A211478(n+1)*A000079(n)`
--/
-
-namespace A267855.P5484821495152904686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006977 n) (A211478 (n + 1)) * A000079 n
-
-end
-
-end A267855.P5484821495152904686
-
-namespace A267855
-
-/-- `A006977(n)%A211478(n+1)*A000079(n)` -/
-def P5484821495152904686.Spec : Prop :=
-  ∀ n, P5484821495152904686.a n = A267855 n
 
 end A267855
 

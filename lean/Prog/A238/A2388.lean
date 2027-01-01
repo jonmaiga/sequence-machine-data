@@ -6011,21 +6011,6 @@ end
 
 end A238867.P7171511383566208722
 
-/-! ## A238867.P12201044132240782706
-
-`A218511(n)%A000427(n+5)-A053392(n)`
--/
-
-namespace A238867.P12201044132240782706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A218511 n) (A000427 (n + 5)) - A053392 n
-
-end
-
-end A238867.P12201044132240782706
-
 /-! ## A238867.P9986049582655591777
 
 `A122922(A014375(n))+A008632(n)`
@@ -7214,21 +7199,6 @@ end A238887.P16986784685285684100
 
 The programs for A238888, there is no canonical definition to state claims against.
 -/
-
-/-! ## A238888.P8135813129577886804
-
-`A114214(A215086(n)%A114226(n))`
--/
-
-namespace A238888.P8135813129577886804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A114214 (Int.tmod (A215086 n) (A114226 n)).toNat
-
-end
-
-end A238888.P8135813129577886804
 
 /-! ## A238888.P15073091276582208748
 

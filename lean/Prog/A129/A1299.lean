@@ -3858,27 +3858,6 @@ def P12804509486070517928.Spec : Prop :=
 end A129929
 
 /-!
-# A129930: Numbers n such that 1077*2^n - 1 is prime.
-
-The programs for A129930, there is no canonical definition to state claims against.
--/
-
-/-! ## A129930.P3182583349115874299
-
-`A246085(A018252(n+1)%A094143(3*n+1))`
--/
-
-namespace A129930.P3182583349115874299
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246085 (Int.tmod (A018252 (n + 1)) (A094143 (3 * n + 1))).toNat
-
-end
-
-end A129930.P3182583349115874299
-
-/-!
 # A129933: a(n) = (n*(n+1)/2+1)!/n!.
 
 The programs for A129933, the canonical program `A129933.P8093496555484504559` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129933 has offset 0).
@@ -10952,21 +10931,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A129971.P16261011735460321639
-
-/-! ## A129971.P7276447049566511657
-
-`A129968(n+1)^(2%A004277(n+1))`
--/
-
-namespace A129971.P7276447049566511657
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A129968 (n + 1) : ℚ) ^ (Int.tmod 2 (A004277 (n + 1)) : ℤ)
-
-end
-
-end A129971.P7276447049566511657
 
 /-! ## A129971.P11788616689023743141
 

@@ -35,7 +35,6 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -3744,42 +3743,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229846.P10005738993459226380
-
-/-!
-# A229847: T(n,k)=Number of nXk 0..2 arrays x(i,j) with each element horizontally or vertically next to at least one element with value 2-x(i,j).
-
-The programs for A229847, there is no canonical definition to state claims against.
--/
-
-/-! ## A229847.P10370050567331116884
-
-`A022844(A185559(n+1)%A138301(n+1))`
--/
-
-namespace A229847.P10370050567331116884
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A022844 (Int.tmod (A185559 (n + 1)) (A138301 (n + 1))).toNat
-
-end
-
-end A229847.P10370050567331116884
-
-/-! ## A229847.P10969485758123852177
-
-`A022844(A185559(n+1))%A215050(n+1)`
--/
-
-namespace A229847.P10969485758123852177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A022844 (A185559 (n + 1)).toNat) (A215050 (n + 1))
-
-end
-
-end A229847.P10969485758123852177
 
 /-!
 # A229848: Values of n such that the equation x^2 - 3*n*y^2 = n has integer solutions.
@@ -8179,24 +8142,6 @@ end A229890.P2453922780970071553
 
 The programs for A229891, there is no canonical definition to state claims against.
 -/
-
-/-! ## A229891.P16571305964533485018
-
-`A007318(∑[A320486(n)%A304243(n+1)])`
--/
-
-namespace A229891.P16571305964533485018
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A320486 n) (A304243 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007318 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A229891.P16571305964533485018
 
 /-! ## A229891.P11897722529849974620
 

@@ -426,24 +426,6 @@ end
 
 end A275603.P6877493309004718361
 
-/-! ## A275603.P2784647764534819425
-
-`A275604(n+1)%p?[A003215(n)]`
--/
-
-namespace A275603.P2784647764534819425
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003215 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275604 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A275603.P2784647764534819425
-
 /-! ## A275603.P12438747361658865877
 
 `A275604(n+1)+A000038(A000008(n))`
@@ -488,21 +470,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275603.P4155784251089696634
-
-/-! ## A275603.P5751465330739633301
-
-`A275604(n+1)%A000980(n)`
--/
-
-namespace A275603.P5751465330739633301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275604 (n + 1)) (A000980 n)
-
-end
-
-end A275603.P5751465330739633301
 
 /-! ## A275603.P168201042539076112
 
@@ -5617,27 +5584,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A275661.P9463919628300832132
-
-/-!
-# A275662: Triangle read by rows: T(n,k) = number of convex domino towers with n dominoes having widest row with k dominoes.
-
-The programs for A275662, there is no canonical definition to state claims against.
--/
-
-/-! ## A275662.P16113473241583333249
-
-`A218252(A193845(n)%A218373(n+1))`
--/
-
-namespace A275662.P16113473241583333249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A218252 (Int.tmod (A193845 n) (A218373 (n + 1))).toNat
-
-end
-
-end A275662.P16113473241583333249
 
 /-!
 # A275664: a(n) is the sum of the LCM and GCD of all previous terms, with a(0) = 2.

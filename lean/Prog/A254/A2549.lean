@@ -84,7 +84,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4676,27 +4675,6 @@ def P11344399341321768798.Spec : Prop :=
   ∀ n, P11344399341321768798.a n = A254966 (n + 1)
 
 end A254966
-
-/-!
-# A254967: Triangle of iterated absolute differences of lucky numbers read by antidiagonals upwards.
-
-The programs for A254967, there is no canonical definition to state claims against.
--/
-
-/-! ## A254967.P10765740738036374556
-
-`A061398(A065978(n+1)%A396400(3*n+4))`
--/
-
-namespace A254967.P10765740738036374556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061398 (Int.tmod (A065978 (n + 1)) (A396400 (3 * n + 4))).toNat
-
-end
-
-end A254967.P10765740738036374556
 
 /-!
 # A254969: Central terms of the triangle of iterated absolute differences of lucky numbers.

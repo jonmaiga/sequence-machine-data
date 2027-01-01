@@ -43,7 +43,6 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1094,24 +1093,6 @@ end A146626.P18413422298337588763
 
 The programs for A146627, there is no canonical definition to state claims against.
 -/
-
-/-! ## A146627.P2969935193311602581
-
-`A146635(n+1)%p?[floor(n^3/3)]`
--/
-
-namespace A146627.P2969935193311602581
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n ^ 3 : ℚ) / 3⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A146635 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A146627.P2969935193311602581
 
 /-! ## A146627.P12658222525561886559
 
@@ -3947,21 +3928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146696.P9858459491635884913
-
-/-! ## A146696.P5604197457171380432
-
-`A345452(A360038(n+1)%A031141(3*n+2))`
--/
-
-namespace A146696.P5604197457171380432
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A345452 (Int.tmod (A360038 (n + 1)) (A031141 (3 * n + 2))).toNat
-
-end
-
-end A146696.P5604197457171380432
 
 /-! ## A146696.P11694178669863422923
 

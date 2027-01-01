@@ -84,6 +84,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -2325,27 +2326,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A187632.P14818249829003635085
-
-/-!
-# A187633: T(n,k)=Number of (n+1)X(n+1) 0..k arrays with the array of 2X2 subblock determinants antisymmetric under horizontal and vertical reflection and each non-centerline 2X2 subblock nonsingular.
-
-The programs for A187633, there is no canonical definition to state claims against.
--/
-
-/-! ## A187633.P17953862764968678616
-
-`A187624(A319626(n+1)%A346997(n))`
--/
-
-namespace A187633.P17953862764968678616
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187624 (Int.tmod (A319626 (n + 1)) (A346997 n)).toNat
-
-end
-
-end A187633.P17953862764968678616
 
 /-!
 # A187634: Number of 4X4 0..n arrays with the array of 2X2 subblock determinants antisymmetric under horizontal and vertical reflection and each non-centerline 2X2 subblock nonsingular.

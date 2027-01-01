@@ -3118,21 +3118,6 @@ end A028815
 The programs for A028816, there is no canonical definition to state claims against.
 -/
 
-/-! ## A028816.P13704999570418250282
-
-`A002778(A347457(n+1)%A230997(2*n+1))`
--/
-
-namespace A028816.P13704999570418250282
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002778 (Int.tmod (A347457 (n + 1)) (A230997 (2 * n + 1))).toNat
-
-end
-
-end A028816.P13704999570418250282
-
 /-! ## A028816.P1291884544059924016
 
 `A004086(record[A004086(A002778(n+1))])`
@@ -5577,14 +5562,12 @@ theorem P6058284817915427004.correct : P6058284817915427004.Spec := by
 
 end A028835
 
-/-! ## A028835.P4663171006802537637
+/-! ## A028835.P507982586597271655
 
-`∑[floor(a(n-4))]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
-
-`floor` is left out, it is the identity on integers.
+`∑[a(n-4)]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
 -/
 
-namespace A028835.P4663171006802537637
+namespace A028835.P507982586597271655
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f1 =>
@@ -5595,17 +5578,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A028835.P4663171006802537637
+end A028835.P507982586597271655
 
 namespace A028835
 
-/-- `∑[floor(a(n-4))]` -/
-def P4663171006802537637.Spec : Prop :=
-  ∀ n, (P4663171006802537637.a n : ℤ) = A028835 (n + 1)
+/-- `∑[a(n-4)]` -/
+def P507982586597271655.Spec : Prop :=
+  ∀ n, (P507982586597271655.a n : ℤ) = A028835 (n + 1)
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P4663171006802537637.correct : P4663171006802537637.Spec := by
-  sequence_tactic Tactics.keepers_merged [A028835] [A028835.P4663171006802537637.f1, A028835.P4663171006802537637.a, A028835.P9533556231270966135.a] []
+theorem P507982586597271655.correct : P507982586597271655.Spec := by
+  sequence_tactic Tactics.keepers_merged [A028835] [A028835.P507982586597271655.f1, A028835.P507982586597271655.a, A028835.P9533556231270966135.a] []
 
 end A028835
 
@@ -5632,62 +5615,6 @@ namespace A028835
 /-- `record[10%dr(n+1)+n+2]` -/
 def P12586590867843776698.Spec : Prop :=
   ∀ n, (P12586590867843776698.a n : ℤ) = A028835 (n + 1)
-
-end A028835
-
-/-! ## A028835.P1959535434410374117
-
-`∑[gcd(4, a(n-4))]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A028835.P1959535434410374117
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f1 =>
-  Nat.gcd 4 (f1 (n - 4))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028835.P1959535434410374117
-
-namespace A028835
-
-/-- `∑[gcd(4, a(n-4))]` -/
-def P1959535434410374117.Spec : Prop :=
-  ∀ n, (P1959535434410374117.a n : ℤ) = A028835 (n + 1)
-
-end A028835
-
-/-! ## A028835.P18293826108789594025
-
-`∑[a(n-4)%5]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A028835.P18293826108789594025
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f1 =>
-  f1 (n - 4) % 5
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028835.P18293826108789594025
-
-namespace A028835
-
-/-- `∑[a(n-4)%5]` -/
-def P18293826108789594025.Spec : Prop :=
-  ∀ n, (P18293826108789594025.a n : ℤ) = A028835 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P18293826108789594025.correct : P18293826108789594025.Spec := by
-  sequence_tactic Tactics.keepers_merged [A028835] [A028835.P18293826108789594025.f1, A028835.P18293826108789594025.a, A028835.P9533556231270966135.a] []
 
 end A028835
 
@@ -8365,14 +8292,12 @@ theorem P12162786389410997314.correct : P12162786389410997314.Spec := by
 
 end A028841
 
-/-! ## A028841.P10451204154284419540
+/-! ## A028841.P15759685932833251060
 
-`∑[floor(a(n-5))]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2, a(4)=3, a(5)=2`
-
-`floor` is left out, it is the identity on integers.
+`∑[a(n-5)]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2, a(4)=3, a(5)=2`
 -/
 
-namespace A028841.P10451204154284419540
+namespace A028841.P15759685932833251060
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 1, 2, 3, 2] fun n f1 =>
@@ -8383,17 +8308,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A028841.P10451204154284419540
+end A028841.P15759685932833251060
 
 namespace A028841
 
-/-- `∑[floor(a(n-5))]` -/
-def P10451204154284419540.Spec : Prop :=
-  ∀ n, (P10451204154284419540.a n : ℤ) = A028841 (n + 1)
+/-- `∑[a(n-5)]` -/
+def P15759685932833251060.Spec : Prop :=
+  ∀ n, (P15759685932833251060.a n : ℤ) = A028841 (n + 1)
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P10451204154284419540.correct : P10451204154284419540.Spec := by
-  sequence_tactic Tactics.keepers_merged [A028841] [A028841.P10451204154284419540.f1, A028841.P10451204154284419540.a, A028841.P12162786389410997314.a] []
+theorem P15759685932833251060.correct : P15759685932833251060.Spec := by
+  sequence_tactic Tactics.keepers_merged [A028841] [A028841.P15759685932833251060.f1, A028841.P15759685932833251060.a, A028841.P12162786389410997314.a] []
 
 end A028841
 
@@ -8450,36 +8375,6 @@ namespace A028841
 /-- `record[round(n+1-log2(dr((n+1)²)))]` -/
 def P5192209486135118754.Spec : Prop :=
   ∀ n, P5192209486135118754.a n = A028841 (n + 1)
-
-end A028841
-
-/-! ## A028841.P5462061389919867999
-
-`∑[a(n-5)%4]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2, a(4)=3, a(5)=2`
--/
-
-namespace A028841.P5462061389919867999
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 1, 2, 3, 2] fun n f1 =>
-  f1 (n - 5) % 4
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028841.P5462061389919867999
-
-namespace A028841
-
-/-- `∑[a(n-5)%4]` -/
-def P5462061389919867999.Spec : Prop :=
-  ∀ n, (P5462061389919867999.a n : ℤ) = A028841 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P5462061389919867999.correct : P5462061389919867999.Spec := by
-  sequence_tactic Tactics.keepers_merged [A028841] [A028841.P5462061389919867999.f1, A028841.P5462061389919867999.a, A028841.P12162786389410997314.a] []
 
 end A028841
 

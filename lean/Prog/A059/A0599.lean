@@ -5411,39 +5411,6 @@ def P8917025114952835267.Spec : Prop :=
 
 end A059939
 
-/-! ## A059939.P12346776112519290444
-
-`∑[char[∑[2^(n+1)]]]%(n+1)`
--/
-
-namespace A059939.P12346776112519290444
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
-
-end
-
-end A059939.P12346776112519290444
-
-namespace A059939
-
-/-- `∑[char[∑[2^(n+1)]]]%(n+1)` -/
-def P12346776112519290444.Spec : Prop :=
-  ∀ n, (P12346776112519290444.a n : ℤ) = A059939 (n + 1)
-
-end A059939
-
 /-! ## A059939.P15092418814307849987
 
 `∑[char[a(n-1)+2^(n+1)]]` with `a(0)=2`
@@ -12533,21 +12500,6 @@ end
 
 end A059987.P13366256654999070264
 
-/-! ## A059987.P2298177150539559447
-
-`A031368(A004144(n+1)%A270339(3*n+4))`
--/
-
-namespace A059987.P2298177150539559447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A031368 (Int.tmod (A004144 (n + 1)) (A270339 (3 * n + 4))).toNat
-
-end
-
-end A059987.P2298177150539559447
-
 /-! ## A059987.P12172671317222631443
 
 `record[A000040(2*n+1)%A128364(3*n+4)]`
@@ -14768,36 +14720,6 @@ def P4361105063181957513.Spec : Prop :=
 
 end A059995
 
-/-! ## A059995.P2636838841102294792
-
-`∑[char[10*(n+1)]]%(n+1)`
--/
-
-namespace A059995.P2636838841102294792
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  10 * (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)
-
-end
-
-end A059995.P2636838841102294792
-
-namespace A059995
-
-/-- `∑[char[10*(n+1)]]%(n+1)` -/
-def P2636838841102294792.Spec : Prop :=
-  ∀ n, (P2636838841102294792.a n : ℤ) = A059995 n
-
-end A059995
-
 /-!
 # A059996: Concatenate Catalan numbers (A000108).
 
@@ -14966,32 +14888,6 @@ namespace A059997
 /-- `∑[∑[11+lcm(3, n+2*n+1)]]` -/
 def P13774116783484269256.Spec : Prop :=
   ∀ n, (P13774116783484269256.a n : ℤ) = A059997 (n + 1)
-
-end A059997
-
-/-! ## A059997.P7066559856413223638
-
-`∑[(n+1)%(n+2)]*(3*n+14)`
--/
-
-namespace A059997.P7066559856413223638
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) % (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * (3 * n + 14)
-
-end
-
-end A059997.P7066559856413223638
-
-namespace A059997
-
-/-- `∑[(n+1)%(n+2)]*(3*n+14)` -/
-def P7066559856413223638.Spec : Prop :=
-  ∀ n, (P7066559856413223638.a n : ℤ) = A059997 (n + 1)
 
 end A059997
 

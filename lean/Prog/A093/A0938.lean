@@ -4251,21 +4251,6 @@ end A093835
 The programs for A093836, there is no canonical definition to state claims against.
 -/
 
-/-! ## A093836.P15216941171483689412
-
-`A201059(A053411(2*(n+1))%A092867(3*n+5))`
--/
-
-namespace A093836.P15216941171483689412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201059 (Int.tmod (A053411 (2 * (n + 1))) (A092867 (3 * n + 5))).toNat
-
-end
-
-end A093836.P15216941171483689412
-
 /-! ## A093836.P784051915576751996
 
 `A401899(A000328(n+1))`
@@ -9026,29 +9011,10 @@ end A093881.P9838905626767056928
 /-!
 # A093882: Sum of all the numbers formed by deleting one digit from n.
 
-The programs for A093882, the canonical program `A093882.P7713468628412793097` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093882 has offset 0).
+The programs for A093882, the canonical program `A093882.P1171904797105100978` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093882 has offset 0).
 
-The definition of A093882 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 110 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A093882 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A093882.P7713468628412793097
-
-`(A055642(n)-1)*(n-9*floor(n/10))%A216556((n-∑{digits}[n, #])²)`
-
-The canonical program, it is in `Seq.B003.C001`.
--/
-
-namespace A093882
-
-/-- `(A055642(n)-1)*(n-9*floor(n/10))%A216556((n-∑{digits}[n, #])²)` -/
-def P7713468628412793097.Spec : Prop :=
-  ∀ n, P7713468628412793097.a n = A093882 n
-
-theorem P7713468628412793097.correct : P7713468628412793097.Spec := by
-  intro n
-  simp only [A093882]
-
-end A093882
 
 /-! ## A093882.P11617338443969819076
 
@@ -9099,23 +9065,19 @@ end A093882
 /-! ## A093882.P1171904797105100978
 
 `A053392(A118759(n))%23`
+
+The canonical program, it is in `Seq.B004.C001`.
 -/
-
-namespace A093882.P1171904797105100978
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053392 (A118759 n).toNat) 23
-
-end
-
-end A093882.P1171904797105100978
 
 namespace A093882
 
 /-- `A053392(A118759(n))%23` -/
 def P1171904797105100978.Spec : Prop :=
   ∀ n, P1171904797105100978.a n = A093882 n
+
+theorem P1171904797105100978.correct : P1171904797105100978.Spec := by
+  intro n
+  simp only [A093882]
 
 end A093882
 

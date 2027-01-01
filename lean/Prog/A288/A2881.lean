@@ -102,7 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C024
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
@@ -138,24 +138,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288100.P4843024915675688686
-
-/-! ## A288100.P8811790450068154208
-
-`A288102(n+1)%Δ[A246446(n+3)]`
--/
-
-namespace A288100.P8811790450068154208
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246446 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288102 (n + 1)) (f1 (n + 1) - f1 n)
-
-end
-
-end A288100.P8811790450068154208
 
 /-! ## A288100.P5182665949092044258
 

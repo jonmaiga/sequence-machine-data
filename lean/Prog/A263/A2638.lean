@@ -53,7 +53,6 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -7456,21 +7455,6 @@ end A263854.P14266210628667882689
 
 The programs for A263858, there is no canonical definition to state claims against.
 -/
-
-/-! ## A263858.P16979271291306512355
-
-`A263862(n)%30`
--/
-
-namespace A263858.P16979271291306512355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A263862 n) 30
-
-end
-
-end A263858.P16979271291306512355
 
 /-! ## A263858.P11381988584129034814
 

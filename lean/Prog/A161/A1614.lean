@@ -10066,7 +10066,7 @@ end A161463
 /-!
 # A161464: Sum of all digits of primes from n-th prime to (2*n-1)-th prime.
 
-The programs for A161464, the canonical program `A161464.P870720688420773945` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161464 has offset 1).
+The programs for A161464, the canonical program `A161464.P870720688420773945` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161464 has offset 1).
 
 The definition of A161464 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10075,7 +10075,7 @@ The definition of A161464 is `conjectured`: the Lean definition is a formula tha
 
 `A051351(Δ[n²])-A051351(n)`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A161464
@@ -11173,36 +11173,6 @@ end
 
 end A161493.P9732636977967960042
 
-/-! ## A161493.P12661152345580963280
-
-`A161494(n+1)%A000040(n+1)*A161494(n+1)`
--/
-
-namespace A161493.P12661152345580963280
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161494 (n + 1)) (A000040 (n + 1)) * A161494 (n + 1)
-
-end
-
-end A161493.P12661152345580963280
-
-/-! ## A161493.P14211417851593975583
-
-`A161494(n+1)*A161494((n+1)%A003626(n+1))`
--/
-
-namespace A161493.P14211417851593975583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161494 (n + 1) * A161494 (Int.tmod (n + 1 : ℤ) (A003626 (n + 1))).toNat
-
-end
-
-end A161493.P14211417851593975583
-
 /-! ## A161493.P16205902353547742298
 
 `A000290(A161494(n+1))`
@@ -11319,21 +11289,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A161494.P4380675076445350420
-
-/-! ## A161494.P17860095173986104276
-
-`root(A161493(n+1)%A030690(n+1), 2)`
--/
-
-namespace A161494.P17860095173986104276
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A161493 (n + 1)) (A030690 (n + 1)) : ℝ) ^ (1 / (2 : ℝ))
-
-end
-
-end A161494.P17860095173986104276
 
 /-! ## A161494.P18033961436381945646
 

@@ -772,21 +772,6 @@ end A079209.P13033187632743585399
 The programs for A079210, there is no canonical definition to state claims against.
 -/
 
-/-! ## A079210.P2949669034517166546
-
-`A070861(n)%A034302(3*n+4)`
--/
-
-namespace A079210.P2949669034517166546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070861 n) (A034302 (3 * n + 4))
-
-end
-
-end A079210.P2949669034517166546
-
 /-! ## A079210.P8785504068891085671
 
 `A070861(n)+A000007(A175773(n))`
@@ -802,21 +787,6 @@ end
 
 end A079210.P8785504068891085671
 
-/-! ## A079210.P2345026317926903754
-
-`A070861(n)%A004767(A000292(n))`
--/
-
-namespace A079210.P2345026317926903754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070861 n) (A004767 (A000292 n).toNat)
-
-end
-
-end A079210.P2345026317926903754
-
 /-! ## A079210.P5898182125988660772
 
 `A214264(A325004(n+1))+A070861(n)`
@@ -831,21 +801,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A079210.P5898182125988660772
-
-/-! ## A079210.P7381967922313867383
-
-`A070861(n)%A002762(n)`
--/
-
-namespace A079210.P7381967922313867383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070861 n) (A002762 n)
-
-end
-
-end A079210.P7381967922313867383
 
 /-!
 # A079212: Numbers n in which the last k digits of n form an integer divisible by the k-th prime, for k = 1, 2, ..., m, where m is the number of digits in n.
@@ -1146,21 +1101,6 @@ end A079216.P18111399270417762295
 
 The programs for A079217, there is no canonical definition to state claims against.
 -/
-
-/-! ## A079217.P9113965078251112231
-
-`A214576(n+1)%A002907(n)`
--/
-
-namespace A079217.P9113965078251112231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A214576 (n + 1)) (A002907 n)
-
-end
-
-end A079217.P9113965078251112231
 
 /-! ## A079217.P7975694439853350371
 

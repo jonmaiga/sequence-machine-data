@@ -34,7 +34,7 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
+import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
@@ -1411,24 +1411,6 @@ end
 
 end A233822.P421398402716928063
 
-/-! ## A233822.P1139837809610186679
-
-`A104272(n+1)-Δ[A104272(n+1)%A179666(n+1)]`
--/
-
-namespace A233822.P1139837809610186679
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104272 (n + 1)) (A179666 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104272 (n + 1) - (f1 (n + 1) - f1 n)
-
-end
-
-end A233822.P1139837809610186679
-
 /-! ## A233822.P652438868460503139
 
 `A004277(A104272(n+1))-A104272(n+2)`
@@ -1443,24 +1425,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233822.P652438868460503139
-
-/-! ## A233822.P4647308875153163619
-
-`A104272(n+1)-Δ[A104272(n+1)]%A195744(n)`
--/
-
-namespace A233822.P4647308875153163619
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104272 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A104272 (n + 1) - Int.tmod (f1 (n + 1) - f1 n) (A195744 n)
-
-end
-
-end A233822.P4647308875153163619
 
 /-!
 # A233823: Least prime in arithmetic progression of consecutive primes 6^n+k, 6^n+k+g, 6^n+k+2*g with smallest k.

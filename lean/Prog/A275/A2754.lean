@@ -8,7 +8,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -1077,21 +1076,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275421.P12956642139091998883
-
-/-! ## A275421.P11477751913731624908
-
-`A047309(A339428(n+1)%A153713(n+1))`
--/
-
-namespace A275421.P11477751913731624908
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047309 (Int.tmod (A339428 (n + 1)) (A153713 (n + 1))).toNat
-
-end
-
-end A275421.P11477751913731624908
 
 /-!
 # A275422: Number A(n,k) of set partitions of [n] such that k is a multiple of each block size; square array A(n,k), n>=0, k>=0, read by antidiagonals.
@@ -2363,33 +2347,6 @@ namespace A275437
 /-- `ceil(ratio[fp[comp[(n+1)²]]])` -/
 def P1754908770320757747.Spec : Prop :=
   ∀ n, P1754908770320757747.a n = A275437 n
-
-end A275437
-
-/-! ## A275437.P18172368388462798799
-
-`(2-char[n²-1])%3`
--/
-
-namespace A275437.P18172368388462798799
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 : ℤ) - 1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (2 - ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)) 3
-
-end
-
-end A275437.P18172368388462798799
-
-namespace A275437
-
-/-- `(2-char[n²-1])%3` -/
-def P18172368388462798799.Spec : Prop :=
-  ∀ n, P18172368388462798799.a n = A275437 n
 
 end A275437
 
@@ -4105,21 +4062,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275469.P498161070488443853
-
-/-! ## A275469.P2825552458434095486
-
-`A275470(n+1)+A275470(n+1)%A002025(n+1)`
--/
-
-namespace A275469.P2825552458434095486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275470 (n + 1) + Int.tmod (A275470 (n + 1)) (A002025 (n + 1))
-
-end
-
-end A275469.P2825552458434095486
 
 /-!
 # A275470: Half the difference between the larger and smaller terms of the n-th amicable pair (x,y) given in A259933.

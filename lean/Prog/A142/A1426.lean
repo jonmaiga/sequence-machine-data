@@ -885,32 +885,6 @@ theorem P9632824450538674895.correct : P9632824450538674895.Spec := by
 
 end A142602
 
-/-! ## A142602.P17034163440080152919
-
-`p?[a(n-1)+55]%A017234(n)` with `a(0)=2`
--/
-
-namespace A142602.P17034163440080152919
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2] fun n f1 =>
-  f1 (n - 1) + 55
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A017234 n)
-
-end
-
-end A142602.P17034163440080152919
-
-namespace A142602
-
-/-- `p?[a(n-1)+55]%A017234(n)` -/
-def P17034163440080152919.Spec : Prop :=
-  ∀ n, P17034163440080152919.a n = A142602 (n + 1)
-
-end A142602
-
 /-! ## A142602.P15242117545526132027
 
 `or(p?[a(n-1)+55], A000035(n))` with `a(0)=2`
@@ -27656,74 +27630,29 @@ The programs for A142648, the canonical program `A142648.P4221404238813975576` i
 The definition of A142648 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A142648.anchor (n : ℕ) (hn : 1 ≤ n) : A142648 n = (Nat.nth (fun p => p.Prime ∧ p % 56 = 17) (n - 1) : ℤ)` in `Proof.A142.A142648`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A142648.P4221404238813975576
+/-! ## A142648.P11144694258152201654
 
-`p?[56*n-39]`
-
-The canonical program, it is in `Seq.B000.C025`.
+`p?[56*n+17]`
 -/
 
-namespace A142648
-
-/-- `p?[56*n-39]` -/
-def P4221404238813975576.Spec : Prop :=
-  ∀ n, P4221404238813975576.a n = A142648 (n + 1)
-
-theorem P4221404238813975576.correct : P4221404238813975576.Spec := by
-  intro n
-  simp only [A142648, Nat.add_sub_cancel]
-
-end A142648
-
-/-! ## A142648.P4455206605232598364
-
-`or(1, p?[56*n+17])`
--/
-
-namespace A142648.P4455206605232598364
+namespace A142648.P11144694258152201654
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   56 * n + 17
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.lor 1 (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n))
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
 
 end
 
-end A142648.P4455206605232598364
+end A142648.P11144694258152201654
 
 namespace A142648
 
-/-- `or(1, p?[56*n+17])` -/
-def P4455206605232598364.Spec : Prop :=
-  ∀ n, (P4455206605232598364.a n : ℤ) = A142648 (n + 1)
-
-end A142648
-
-/-! ## A142648.P14259398451850284841
-
-`p?[56*n+17]%A142665(n+1)`
--/
-
-namespace A142648.P14259398451850284841
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  56 * n + 17
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A142665 (n + 1))
-
-end
-
-end A142648.P14259398451850284841
-
-namespace A142648
-
-/-- `p?[56*n+17]%A142665(n+1)` -/
-def P14259398451850284841.Spec : Prop :=
-  ∀ n, P14259398451850284841.a n = A142648 (n + 1)
+/-- `p?[56*n+17]` -/
+def P11144694258152201654.Spec : Prop :=
+  ∀ n, (P11144694258152201654.a n : ℤ) = A142648 (n + 1)
 
 end A142648
 
@@ -28234,6 +28163,25 @@ namespace A142648
 /-- `∩[A004625(n+1), A045425(n+1)]` -/
 def P10236689826039399935.Spec : Prop :=
   ∀ n, (P10236689826039399935.a n : ℤ) = A142648 (n + 1)
+
+end A142648
+
+/-! ## A142648.P4221404238813975576
+
+`p?[56*n-39]`
+
+The canonical program, it is in `Seq.B000.C025`.
+-/
+
+namespace A142648
+
+/-- `p?[56*n-39]` -/
+def P4221404238813975576.Spec : Prop :=
+  ∀ n, P4221404238813975576.a n = A142648 (n + 1)
+
+theorem P4221404238813975576.correct : P4221404238813975576.Spec := by
+  intro n
+  simp only [A142648, Nat.add_sub_cancel]
 
 end A142648
 

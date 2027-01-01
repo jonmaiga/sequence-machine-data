@@ -92,7 +92,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -525,21 +524,6 @@ end A202510.P17674001711437027089
 The programs for A202511, there is no canonical definition to state claims against.
 -/
 
-/-! ## A202511.P8000627701427244556
-
-`A201439(n+1)%A258693(n)`
--/
-
-namespace A202511.P8000627701427244556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A201439 (n + 1)) (A258693 n)
-
-end
-
-end A202511.P8000627701427244556
-
 /-! ## A202511.P12699849654994893499
 
 `gcd(A144098(n+1), A201439(n+1))`
@@ -554,21 +538,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A202511.P12699849654994893499
-
-/-! ## A202511.P8284572915696184172
-
-`A201439(-xor(n, -1))%A364149(2*n+2)`
--/
-
-namespace A202511.P8284572915696184172
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A201439 (-Int.xor (n : ℤ) (-1)).toNat) (A364149 (2 * n + 2))
-
-end
-
-end A202511.P8284572915696184172
 
 /-! ## A202511.P10889707372923660768
 
@@ -2240,21 +2209,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202549.P7841084515531275496
-
-/-! ## A202549.P12456849956548986663
-
-`A268079(n+1)%A002907(n)`
--/
-
-namespace A202549.P12456849956548986663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A268079 (n + 1)) (A002907 n)
-
-end
-
-end A202549.P12456849956548986663
 
 /-! ## A202549.P6071700179824889330
 

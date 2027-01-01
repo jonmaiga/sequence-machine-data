@@ -95,7 +95,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
@@ -133,24 +132,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A357110.P6512689947913894309
-
-/-! ## A357110.P3144038558387844059
-
-`record[A037225(A229223(n)%A290436(n))]`
--/
-
-namespace A357110.P3144038558387844059
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037225 (Int.tmod (A229223 n) (A290436 n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A357110.P3144038558387844059
 
 /-! ## A357110.P6636164285669403948
 
@@ -670,21 +651,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357120.P16361005223899938388
-
-/-! ## A357120.P10595455576444615612
-
-`A000217(A283306(n+1)%A236262(3*(n+1)))+1`
--/
-
-namespace A357120.P10595455576444615612
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000217 (Int.tmod (A283306 (n + 1)) (A236262 (3 * (n + 1)))).toNat + 1
-
-end
-
-end A357120.P10595455576444615612
 
 /-!
 # A357121: Irregular triangle T(n, k), n > 0, k = 1..A352104(n); the n-th row contains, in ascending order, the terms in the lazy tribonacci representation of n.
@@ -1695,21 +1661,6 @@ end
 
 end A357138.P15891484752673215154
 
-/-! ## A357138.P13761723677030894688
-
-`A052409(A333219(n+1)%A238476(n+1))`
--/
-
-namespace A357138.P13761723677030894688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052409 (Int.tmod (A333219 (n + 1)) (A238476 (n + 1))).toNat
-
-end
-
-end A357138.P13761723677030894688
-
 /-! ## A357138.P13677384469850297889
 
 `A138904(n)%A329312(2*n+1)`
@@ -2017,21 +1968,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357144.P184580561414125782
-
-/-! ## A357144.P17649327195064135718
-
-`A007953(A329331(n)%A329300(n+2))`
--/
-
-namespace A357144.P17649327195064135718
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007953 (Int.tmod (A329331 n) (A329300 (n + 2))).toNat
-
-end
-
-end A357144.P17649327195064135718
 
 /-!
 # A357146: a(n) = n! * Sum_{k=0..floor(n/2)} (n - 2*k)^(2*k)/(n - 2*k)!.

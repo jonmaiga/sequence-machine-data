@@ -151,57 +151,6 @@ end
 
 end A156601.P10321379225740856637
 
-/-! ## A156601.P5372162987298427617
-
-`A143046(A026747(n)%A220015(n+1))`
--/
-
-namespace A156601.P5372162987298427617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143046 (Int.tmod (A026747 n) (A220015 (n + 1))).toNat
-
-end
-
-end A156601.P5372162987298427617
-
-/-! ## A156601.P17309114238317800750
-
-`A008275(A131065(n)%A003022(3*n+4))`
--/
-
-namespace A156601.P17309114238317800750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008275 (Int.tmod (A131065 n) (A003022 (3 * n + 4))).toNat
-
-end
-
-end A156601.P17309114238317800750
-
-/-!
-# A156602: Triangle T(n, k, m) = t(n, m)/(t(k, m)*t(n-k, m)), where t(n, k) = Product_{j=1..n} p(j, k+1), p(n, x) = Sum_{j=0..n} (-1)^j*A053122(n, j)*x^j, and m = 8, read by rows.
-
-The programs for A156602, there is no canonical definition to state claims against.
--/
-
-/-! ## A156602.P16249978735821927436
-
-`A328258(A157148(n)%A307161(3*n+5))`
--/
-
-namespace A156602.P16249978735821927436
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328258 (Int.tmod (A157148 n) (A307161 (3 * n + 5))).toNat
-
-end
-
-end A156602.P16249978735821927436
-
 /-!
 # A156603: Square array T(n, k) = Product_{j=1..n} p(j, k+1), p(n, x) = Sum_{j=0..n} (-1)^j*A053122(n, j)*x^j, and T(n, 0) = n!, read by antidiagonals.
 
@@ -5574,21 +5523,6 @@ end
 
 end A156645.P13034884971965941227
 
-/-! ## A156645.P2643966161717061881
-
-`A156601(n)^(2%A026917(n))`
--/
-
-namespace A156645.P2643966161717061881
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A156601 n : ℚ) ^ (Int.tmod 2 (A026917 n) : ℤ)
-
-end
-
-end A156645.P2643966161717061881
-
 /-! ## A156645.P13157880755812863851
 
 `A156601(gcd(n, A027480(n)))^2`
@@ -5678,21 +5612,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A156645.P273722630568474934
-
-/-! ## A156645.P9863446862253192972
-
-`A156601(n)*A156601(n%A008458(n))`
--/
-
-namespace A156645.P9863446862253192972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A156601 n * A156601 (Int.tmod (n : ℤ) (A008458 n)).toNat
-
-end
-
-end A156645.P9863446862253192972
 
 /-!
 # A156646: Triangle T(n, k, m) = b(n,m)/(b(k,m)*b(n-k,m)), where b(n, k) = Product_{j=1..n} (1 - ChebyshevT(j, k+1)^2), b(n, 0) = n!, and m = 10, read by rows.

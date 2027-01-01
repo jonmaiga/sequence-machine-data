@@ -4026,21 +4026,6 @@ end
 
 end A089731.P14052146026486842442
 
-/-! ## A089731.P7292438797211736931
-
-`A127287(A097098(n)%A141214(n))`
--/
-
-namespace A089731.P7292438797211736931
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127287 (Int.tmod (A097098 n) (A141214 n)).toNat
-
-end
-
-end A089731.P7292438797211736931
-
 /-! ## A089731.P7714677660781484544
 
 `and(A060152(n+1), A097098(n))`
@@ -6147,24 +6132,6 @@ end A089753.P18213912323367294162
 
 The programs for A089754, there is no canonical definition to state claims against.
 -/
-
-/-! ## A089754.P15396991183448488629
-
-`A062584(A077342(n+1))%record[A062584(n²)]`
--/
-
-namespace A089754.P15396991183448488629
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062584 (n ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A062584 (A077342 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A089754.P15396991183448488629
 
 /-! ## A089754.P182916923881351183
 

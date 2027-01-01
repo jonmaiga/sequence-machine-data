@@ -6586,66 +6586,6 @@ end
 
 end A301899.P10928118680004350011
 
-/-! ## A301899.P11751149870530484216
-
-`A325779(n+1)%A010912(n)`
--/
-
-namespace A301899.P11751149870530484216
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325779 (n + 1)) (A010912 n)
-
-end
-
-end A301899.P11751149870530484216
-
-/-! ## A301899.P302186996197378634
-
-`A325779(n+1)%A005522(n)`
--/
-
-namespace A301899.P302186996197378634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325779 (n + 1)) (A005522 n)
-
-end
-
-end A301899.P302186996197378634
-
-/-! ## A301899.P10238046889375350041
-
-`A325779(n+1)%A005248(n)`
--/
-
-namespace A301899.P10238046889375350041
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325779 (n + 1)) (A005248 n)
-
-end
-
-end A301899.P10238046889375350041
-
-/-! ## A301899.P17574743569479118172
-
-`A325779(n+1)%A001550(n)`
--/
-
-namespace A301899.P17574743569479118172
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325779 (n + 1)) (A001550 n)
-
-end
-
-end A301899.P17574743569479118172
-
 /-! ## A301899.P14263854802747809059
 
 `and(A018886(n+1), A325779(n+1))`
@@ -6690,21 +6630,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A301899.P17905845781691903935
-
-/-! ## A301899.P2313948650326274656
-
-`A325779(n+1)%A000980(n)`
--/
-
-namespace A301899.P2313948650326274656
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325779 (n + 1)) (A000980 n)
-
-end
-
-end A301899.P2313948650326274656
 
 /-! ## A301899.P16648894093715404916
 
@@ -6840,19 +6765,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A301899.P12732191149443718090
-
-/-! ## A301899.P11869796482850686224
-
-`A325779(n+1)%A000917(n)`
--/
-
-namespace A301899.P11869796482850686224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325779 (n + 1)) (A000917 n)
-
-end
-
-end A301899.P11869796482850686224
 

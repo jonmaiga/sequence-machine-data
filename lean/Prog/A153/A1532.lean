@@ -6689,21 +6689,6 @@ end A153239.P11494366129640548323
 The programs for A153240, there is no canonical definition to state claims against.
 -/
 
-/-! ## A153240.P3287308234008924951
-
-`A153241(n)%A001333(n)`
--/
-
-namespace A153240.P3287308234008924951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153241 n) (A001333 n)
-
-end
-
-end A153240.P3287308234008924951
-
 /-! ## A153240.P7388944794448742682
 
 `A360480(A046644(n+1))+A153241(n)`
@@ -6763,36 +6748,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153240.P11697087089864094679
-
-/-! ## A153240.P4507723909801291623
-
-`A153241(n)%A000501(n)`
--/
-
-namespace A153240.P4507723909801291623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153241 n) (A000501 n)
-
-end
-
-end A153240.P4507723909801291623
-
-/-! ## A153240.P17549075865504051081
-
-`A153241(n)%A000055(n)`
--/
-
-namespace A153240.P17549075865504051081
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153241 n) (A000055 n)
-
-end
-
-end A153240.P17549075865504051081
 
 /-! ## A153240.P3633552763968450234
 

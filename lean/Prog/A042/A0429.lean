@@ -84,6 +84,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -2846,27 +2847,6 @@ end
 end A042956.P12715728030662430043
 
 /-!
-# A042957: The sequence e when b=[ 1,1,1,0,1,1,... ].
-
-The programs for A042957, there is no canonical definition to state claims against.
--/
-
-/-! ## A042957.P16807397294377128410
-
-`A042959(A001963(n)%A288655(n+1))`
--/
-
-namespace A042957.P16807397294377128410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A042959 (Int.tmod (A001963 n) (A288655 (n + 1))).toNat
-
-end
-
-end A042957.P16807397294377128410
-
-/-!
 # A042958: The sequence d when b=[ 1,1,1,1,0,1,1,1,.. ].
 
 The programs for A042958, there is no canonical definition to state claims against.
@@ -4862,21 +4842,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A042966.P15179899287831683573
-
-/-! ## A042966.P16091521934367632995
-
-`A216881(n+1)%A002189(n)`
--/
-
-namespace A042966.P16091521934367632995
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A216881 (n + 1)) (A002189 n)
-
-end
-
-end A042966.P16091521934367632995
 
 /-! ## A042966.P15151537906155599146
 
@@ -10963,38 +10928,6 @@ namespace A042991
 /-- `record[lcm(5, A000010(n+1))/5]+1` -/
 def P3472367576546830760.Spec : Prop :=
   ∀ n, P3472367576546830760.a n = (A042991 (n + 1) : ℚ)
-
-end A042991
-
-/-! ## A042991.P5714147713923844942
-
-`p?[a(n-4)+5]%p?[p?[2*n+1]-6]` with `a(0)=0, a(1)=2, a(2)=3, a(3)=4`
--/
-
-namespace A042991.P5714147713923844942
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2, 3, 4] fun n f1 =>
-  f1 (n - 4) + 5
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f3 (SequenceMachineLib.nth (fun j => (f3 j).Prime) n) : ℤ) - 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n))
-
-end
-
-end A042991.P5714147713923844942
-
-namespace A042991
-
-/-- `p?[a(n-4)+5]%p?[p?[2*n+1]-6]` -/
-def P5714147713923844942.Spec : Prop :=
-  ∀ n, P5714147713923844942.a n = A042991 (n + 1)
 
 end A042991
 

@@ -12853,21 +12853,6 @@ end
 
 end A007950.P12937391618074943113
 
-/-! ## A007950.P12810994129080004892
-
-`A047623(A004709(n+1)%A300555(n+1))`
--/
-
-namespace A007950.P12810994129080004892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047623 (Int.tmod (A004709 (n + 1)) (A300555 (n + 1))).toNat
-
-end
-
-end A007950.P12810994129080004892
-
 /-! ## A007950.P14448757857526714036
 
 `lt[A166589(A085473(n)), n]`
@@ -15231,32 +15216,32 @@ The programs for A007957, the canonical program `A007957.P2732842976765979235` i
 The definition of A007957 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A007957.P10785314374378589781
+/-! ## A007957.P9003422668064837519
 
-`lt[-1, (and(1, n+1)*a(floor(n/10)))%7]` with `a(0)=-3, a(1)=3`
+`lt[-1, and(1, n+1)*a(floor(n/10))]` with `a(0)=-3, a(1)=3`
 -/
 
-namespace A007957.P10785314374378589781
+namespace A007957.P9003422668064837519
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   -1
 
 def f2 : ℕ → ℤ := SequenceMachineLib.rec [-3, 3] fun n f2 =>
-  Int.tmod ((Nat.land 1 (n + 1) : ℤ) * f2 ⌊(n : ℚ) / 10⌋.toNat) 7
+  (Nat.land 1 (n + 1) : ℤ) * f2 ⌊(n : ℚ) / 10⌋.toNat
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   SequenceMachineLib.nth (fun j => f1 j < f2 j) n
 
 end
 
-end A007957.P10785314374378589781
+end A007957.P9003422668064837519
 
 namespace A007957
 
-/-- `lt[-1, (and(1, n+1)*a(floor(n/10)))%7]` -/
-def P10785314374378589781.Spec : Prop :=
-  ∀ n, (P10785314374378589781.a n : ℤ) = A007957 (n + 1)
+/-- `lt[-1, and(1, n+1)*a(floor(n/10))]` -/
+def P9003422668064837519.Spec : Prop :=
+  ∀ n, (P9003422668064837519.a n : ℤ) = A007957 (n + 1)
 
 end A007957
 
@@ -16717,21 +16702,6 @@ end A007960.P13207977804728127626
 
 The programs for A007961, there is no canonical definition to state claims against.
 -/
-
-/-! ## A007961.P2470925445332220594
-
-`A061909(A335134(n+3)%A096757(n+1))`
--/
-
-namespace A007961.P2470925445332220594
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061909 (Int.tmod (A335134 (n + 3)) (A096757 (n + 1))).toNat
-
-end
-
-end A007961.P2470925445332220594
 
 /-! ## A007961.P946237916672859126
 
@@ -21826,21 +21796,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007992.P2874198083635217842
-
-/-! ## A007992.P755437167978766276
-
-`A281265(2*n+1)%A005276(A003503(n+1))`
--/
-
-namespace A007992.P755437167978766276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A281265 (2 * n + 1)) (A005276 (A003503 (n + 1)).toNat)
-
-end
-
-end A007992.P755437167978766276
 
 /-!
 # A007993: Poincaré series [or Poincare series] of Lie algebra associated with a certain braid group.

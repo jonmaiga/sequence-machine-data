@@ -105,6 +105,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -7035,32 +7036,32 @@ def P6303543392866086367.Spec : Prop :=
 
 end A274580
 
-/-! ## A274580.P488730221577139779
+/-! ## A274580.P338775496319404116
 
-`∑[Δ[A225693(n)]%11]`
+`∑[Δ[A225693(n)]]`
 -/
 
-namespace A274580.P488730221577139779
+namespace A274580.P338775496319404116
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A225693 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 11
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A274580.P488730221577139779
+end A274580.P338775496319404116
 
 namespace A274580
 
-/-- `∑[Δ[A225693(n)]%11]` -/
-def P488730221577139779.Spec : Prop :=
-  ∀ n, P488730221577139779.a n = A274580 (n + 1)
+/-- `∑[Δ[A225693(n)]]` -/
+def P338775496319404116.Spec : Prop :=
+  ∀ n, P338775496319404116.a n = A274580 (n + 1)
 
 end A274580
 
@@ -7107,35 +7108,6 @@ namespace A274580
 /-- `A055017(A004086(1+n))` -/
 def P15955607199234568824.Spec : Prop :=
   ∀ n, P15955607199234568824.a n = A274580 (n + 1)
-
-end A274580
-
-/-! ## A274580.P7508992838818992330
-
-`∑[Δ[A225693(n)]^A062157(n)]`
--/
-
-namespace A274580.P7508992838818992330
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225693 n
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) - f2 n : ℚ) ^ (A062157 n : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A274580.P7508992838818992330
-
-namespace A274580
-
-/-- `∑[Δ[A225693(n)]^A062157(n)]` -/
-def P7508992838818992330.Spec : Prop :=
-  ∀ n, P7508992838818992330.a n = (A274580 (n + 1) : ℚ)
 
 end A274580
 

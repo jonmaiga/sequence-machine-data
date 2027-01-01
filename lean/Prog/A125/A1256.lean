@@ -96,6 +96,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -3141,32 +3142,6 @@ def P630462469597928939.Spec : Prop :=
 
 end A125641
 
-/-! ## A125641.P15576691964019681901
-
-`∑[(n%(n+1))^3+2*n+1]`
--/
-
-namespace A125641.P15576691964019681901
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n % (n + 1)) ^ 3 + (2 * n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A125641.P15576691964019681901
-
-namespace A125641
-
-/-- `∑[(n%(n+1))^3+2*n+1]` -/
-def P15576691964019681901.Spec : Prop :=
-  ∀ n, (P15576691964019681901.a n : ℤ) = A125641 (n + 1)
-
-end A125641
-
 /-! ## A125641.P3488341382701177741
 
 `∑[gcd(n, 2*n)^3+2*n+1]`
@@ -5706,49 +5681,26 @@ def P977923063476578358.Spec : Prop :=
 
 end A125677
 
-/-! ## A125677.P3024909989465345490
+/-! ## A125677.P7452914266288179828
 
-`a(n-2)-(n-a(n-1)-n²)%n` with `a(0)=1, a(1)=1`
+`a(n-2)-(1-a(n-1)-1)%n` with `a(0)=1, a(1)=1`
 -/
 
-namespace A125677.P3024909989465345490
+namespace A125677.P7452914266288179828
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  a (n - 2) - Int.tmod ((n : ℤ) - a (n - 1) - (n ^ 2 : ℤ)) (n : ℤ)
+  a (n - 2) - Int.tmod (1 - a (n - 1) - 1) (n : ℤ)
 
 end
 
-end A125677.P3024909989465345490
+end A125677.P7452914266288179828
 
 namespace A125677
 
-/-- `a(n-2)-(n-a(n-1)-n²)%n` -/
-def P3024909989465345490.Spec : Prop :=
-  ∀ n, P3024909989465345490.a n = A125677 n
-
-end A125677
-
-/-! ## A125677.P4370809657933305058
-
-`a(n-2)-((1-a(n-1))%n-1)%n` with `a(0)=1, a(1)=1`
--/
-
-namespace A125677.P4370809657933305058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  a (n - 2) - Int.tmod (Int.tmod (1 - a (n - 1)) (n : ℤ) - 1) (n : ℤ)
-
-end
-
-end A125677.P4370809657933305058
-
-namespace A125677
-
-/-- `a(n-2)-((1-a(n-1))%n-1)%n` -/
-def P4370809657933305058.Spec : Prop :=
-  ∀ n, P4370809657933305058.a n = A125677 n
+/-- `a(n-2)-(1-a(n-1)-1)%n` -/
+def P7452914266288179828.Spec : Prop :=
+  ∀ n, P7452914266288179828.a n = A125677 n
 
 end A125677
 

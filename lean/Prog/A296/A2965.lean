@@ -73,6 +73,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -105,21 +106,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296502.P9561781144684294772
-
-/-! ## A296502.P5942231147698277585
-
-`A297149(n)-(A296484(n)+A296484(n)%A299636(n))`
--/
-
-namespace A296502.P5942231147698277585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A297149 n - (A296484 n + Int.tmod (A296484 n) (A299636 n))
-
-end
-
-end A296502.P5942231147698277585
 
 /-! ## A296502.P15889338009530686331
 
@@ -2582,21 +2568,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296556.P11942021714146933377
-
-/-! ## A296556.P13203680071559094568
-
-`A294540(n)%A294492(3*(n+1))+n`
--/
-
-namespace A296556.P13203680071559094568
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294540 n) (A294492 (3 * (n + 1))) + (n : ℤ)
-
-end
-
-end A296556.P13203680071559094568
 
 /-!
 # A296557: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n) - n, where a(0) = 1, a(1) = 2, b(0) = 3, b(1) = 4, b(2) = 5, and (a(n)) and (b(n)) are increasing complementary sequences.

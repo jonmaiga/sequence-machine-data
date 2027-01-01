@@ -5596,21 +5596,6 @@ end
 
 end A184948.P4418034590421378601
 
-/-! ## A184948.P10149764593880994563
-
-`A051424(A128084(n+1)%A338809(n+3))`
--/
-
-namespace A184948.P10149764593880994563
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051424 (Int.tmod (A128084 (n + 1)) (A338809 (n + 3))).toNat
-
-end
-
-end A184948.P10149764593880994563
-
 /-!
 # A184949: E.g.f. satisfies A(x) = (1-x*A(x))^(-x*A(x)).
 

@@ -20,6 +20,7 @@ import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
@@ -2471,24 +2472,6 @@ end
 
 end A347437.P8212337180297529485
 
-/-! ## A347437.P4300644869360174912
-
-`A046523(∏{p}[n+1, #^val(n+1, #²)]%A191227(n))`
--/
-
-namespace A347437.P4300644869360174912
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046523 (Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℤ) (A191227 n)).toNat
-
-end
-
-end A347437.P4300644869360174912
-
 /-!
 # A347438: Number of unordered factorizations of n with alternating product 1.
 
@@ -2641,24 +2624,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347438.P18413974212644510210
-
-/-! ## A347438.P13553313965712284435
-
-`Δ[A096276(A000196(n))%A000096(n+5)]`
--/
-
-namespace A347438.P13553313965712284435
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A096276 (A000196 n).toNat) (A000096 (n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A347438.P13553313965712284435
 
 /-! ## A347438.P17510659620684552959
 
@@ -2984,21 +2949,6 @@ end
 
 end A347441.P17728373422553883576
 
-/-! ## A347441.P13813443365483443144
-
-`A347437(n+1)-A033687(A114003(n+1))%A259933(n+1)`
--/
-
-namespace A347441.P13813443365483443144
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347437 (n + 1) - Int.tmod (A033687 (A114003 (n + 1)).toNat) (A259933 (n + 1))
-
-end
-
-end A347441.P13813443365483443144
-
 /-!
 # A347442: Number of factorizations of n with integer reverse-alternating product.
 
@@ -3049,21 +2999,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347442.P18324128137942631080
-
-/-! ## A347442.P11366131863883500478
-
-`A000041(A267116(n+1)%A050969(n+1))`
--/
-
-namespace A347442.P11366131863883500478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (Int.tmod (A267116 (n + 1)) (A050969 (n + 1))).toNat
-
-end
-
-end A347442.P11366131863883500478
 
 /-! ## A347442.P14126727545041137268
 
@@ -5420,21 +5355,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347464.P7310749307858935237
-
-/-! ## A347464.P718649332201162770
-
-`A214200(A181819(n+1)%A153712(n+3))`
--/
-
-namespace A347464.P718649332201162770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214200 (Int.tmod (A181819 (n + 1)) (A153712 (n + 3))).toNat
-
-end
-
-end A347464.P718649332201162770
 
 /-!
 # A347465: Numbers whose multiset of prime indices has alternating product > 1.

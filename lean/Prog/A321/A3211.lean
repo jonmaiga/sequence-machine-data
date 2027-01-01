@@ -65,7 +65,6 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -74,7 +73,6 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
@@ -95,6 +93,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -5950,52 +5949,6 @@ def P15561767138766465680.Spec : Prop :=
 
 end A321167
 
-/-! ## A321167.P10967400285462453821
-
-`A206369(A072411(n+1)%A000984(n+1))`
--/
-
-namespace A321167.P10967400285462453821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206369 (Int.tmod (A072411 (n + 1)) (A000984 (n + 1))).toNat
-
-end
-
-end A321167.P10967400285462453821
-
-namespace A321167
-
-/-- `A206369(A072411(n+1)%A000984(n+1))` -/
-def P10967400285462453821.Spec : Prop :=
-  ∀ n, P10967400285462453821.a n = A321167 (n + 1)
-
-end A321167
-
-/-! ## A321167.P5308017926928967863
-
-`A295908(A295879(n+1)%A295915(n+1))`
--/
-
-namespace A321167.P5308017926928967863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A295908 (Int.tmod (A295879 (n + 1)) (A295915 (n + 1))).toNat
-
-end
-
-end A321167.P5308017926928967863
-
-namespace A321167
-
-/-- `A295908(A295879(n+1)%A295915(n+1))` -/
-def P5308017926928967863.Spec : Prop :=
-  ∀ n, P5308017926928967863.a n = A321167 (n + 1)
-
-end A321167
-
 /-! ## A321167.P5868824245379584108
 
 `A081603(∏{e}[n+1, 2^#-1]²)+1`
@@ -8602,32 +8555,6 @@ namespace A321195
 /-- `round((gcd(n, n+1)-n)²/11)` -/
 def P14407309414975399492.Spec : Prop :=
   ∀ n, P14407309414975399492.a n = A321195 (n + 1)
-
-end A321195
-
-/-! ## A321195.P12753165321151997825
-
-`round((1-n)²/11)%∑[n+1]`
--/
-
-namespace A321195.P12753165321151997825
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((1 - (n : ℤ)) ^ 2 : ℚ) / 11)) ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A321195.P12753165321151997825
-
-namespace A321195
-
-/-- `round((1-n)²/11)%∑[n+1]` -/
-def P12753165321151997825.Spec : Prop :=
-  ∀ n, P12753165321151997825.a n = A321195 (n + 1)
 
 end A321195
 

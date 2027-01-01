@@ -24,7 +24,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
@@ -52,7 +51,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -166,27 +164,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A007102.P7826387274029298684
-
-/-!
-# A007104: Number of elements (a b, c d) in GL(2,Z) with det = -1, trace n and 0 <= a <= {b, c} <= d.
-
-The programs for A007104, there is no canonical definition to state claims against.
--/
-
-/-! ## A007104.P2921103338724776137
-
-`A325676(A111248(n+1))%A048940(n+1)`
--/
-
-namespace A007104.P2921103338724776137
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325676 (A111248 (n + 1)).toNat) (A048940 (n + 1))
-
-end
-
-end A007104.P2921103338724776137
 
 /-!
 # A007105: Number of labeled Eulerian 3-regular digraphs with n nodes.

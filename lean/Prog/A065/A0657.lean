@@ -92,6 +92,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -7873,32 +7874,6 @@ theorem P17481406689129594191.correct : P17481406689129594191.Spec := by
 
 end A065733
 
-/-! ## A065733.P11654154606164518614
-
-`n^3-abs(floor(n^(3/2))²%((n+1)*Δ[n^3])-n^3)`
--/
-
-namespace A065733.P11654154606164518614
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n ^ 3 : ℤ) - |Int.tmod (⌊(n : ℝ) ^ ((3 : ℚ) / 2 : ℝ)⌋ ^ 2) ((n + 1 : ℤ) * ((f1 (n + 1) : ℤ) - (f1 n : ℤ))) - (n ^ 3 : ℤ)|
-
-end
-
-end A065733.P11654154606164518614
-
-namespace A065733
-
-/-- `n^3-abs(floor(n^(3/2))²%((n+1)*Δ[n^3])-n^3)` -/
-def P11654154606164518614.Spec : Prop :=
-  ∀ n, P11654154606164518614.a n = A065733 n
-
-end A065733
-
 /-! ## A065733.P3242903251462355605
 
 `n^3-A077116(n)`
@@ -7926,76 +7901,26 @@ theorem P3242903251462355605.correct : P3242903251462355605.Spec := by
 
 end A065733
 
-/-! ## A065733.P8857235196523851788
+/-! ## A065733.P7535915236155357581
 
-`floor(n*sqrt(n))²%A005917(n+1)`
+`(A077121(n)-1)*floor(n*sqrt(n))`
 -/
 
-namespace A065733.P8857235196523851788
+namespace A065733.P7535915236155357581
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌊(n : ℝ) * Real.sqrt (n : ℝ)⌋ ^ 2) (A005917 (n + 1))
+  (A077121 n - 1) * ⌊(n : ℝ) * Real.sqrt (n : ℝ)⌋
 
 end
 
-end A065733.P8857235196523851788
+end A065733.P7535915236155357581
 
 namespace A065733
 
-/-- `floor(n*sqrt(n))²%A005917(n+1)` -/
-def P8857235196523851788.Spec : Prop :=
-  ∀ n, P8857235196523851788.a n = A065733 n
-
-end A065733
-
-/-! ## A065733.P12767732880423830440
-
-`(A077121(n)-1)*floor(n*sqrt(n))%(n+1)²`
--/
-
-namespace A065733.P12767732880423830440
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A077121 n - 1) * Int.tmod ⌊(n : ℝ) * Real.sqrt (n : ℝ)⌋ ((n + 1) ^ 2 : ℤ)
-
-end
-
-end A065733.P12767732880423830440
-
-namespace A065733
-
-/-- `(A077121(n)-1)*floor(n*sqrt(n))%(n+1)²` -/
-def P12767732880423830440.Spec : Prop :=
-  ∀ n, P12767732880423830440.a n = A065733 n
-
-end A065733
-
-/-! ## A065733.P1162139002067481891
-
-`(A077121(n)-1)*A000093(n)`
--/
-
-namespace A065733.P1162139002067481891
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A077121 n - 1) * A000093 n
-
-end
-
-end A065733.P1162139002067481891
-
-namespace A065733
-
-/-- `(A077121(n)-1)*A000093(n)` -/
-def P1162139002067481891.Spec : Prop :=
-  ∀ n, P1162139002067481891.a n = A065733 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P1162139002067481891.correct : P1162139002067481891.Spec := by
-  sequence_tactic Tactics.unfold_references [A065733] [A065733.P1162139002067481891.a, A065733.P3623888993656221851.a] [A000093, A000093.P17445405278724815419.a, A077121, A077121.P1205340503456116965.a] {features := []}
+/-- `(A077121(n)-1)*floor(n*sqrt(n))` -/
+def P7535915236155357581.Spec : Prop :=
+  ∀ n, P7535915236155357581.a n = A065733 n
 
 end A065733
 
@@ -9306,32 +9231,6 @@ def P3148626263434424139.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3148626263434424139.correct : P3148626263434424139.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A065737] [A065737.P3148626263434424139.a, A065737.P13959888304798218717.a] [A048760, A048760.P9900115946027900201.a, A000196, A000196.P15434771586934192083.a, A000290, A000290.P12206242496348924484.a]
-
-end A065737
-
-/-! ## A065737.P12697906662996019067
-
-`(floor(sqrt(∑[n]))%(n+1))^2`
--/
-
-namespace A065737.P12697906662996019067
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (Nat.sqrt (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1)) ^ 2
-
-end
-
-end A065737.P12697906662996019067
-
-namespace A065737
-
-/-- `(floor(sqrt(∑[n]))%(n+1))^2` -/
-def P12697906662996019067.Spec : Prop :=
-  ∀ n, (P12697906662996019067.a n : ℤ) = A065737 (n + 1)
 
 end A065737
 

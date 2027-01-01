@@ -940,21 +940,6 @@ end A161903
 The programs for A161904, there is no canonical definition to state claims against.
 -/
 
-/-! ## A161904.P4350600992099250111
-
-`A162247(A295885(n+1)%A119097(n+2))`
--/
-
-namespace A161904.P4350600992099250111
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162247 (Int.tmod (A295885 (n + 1)) (A119097 (n + 2))).toNat
-
-end
-
-end A161904.P4350600992099250111
-
 /-! ## A161904.P7758415186605366721
 
 `A019555(A126759(n)^A225721(n+1))`
@@ -969,21 +954,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161904.P7758415186605366721
-
-/-! ## A161904.P6023852638873494252
-
-`A162247(A295885(n+1)%A222756(n))`
--/
-
-namespace A161904.P6023852638873494252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162247 (Int.tmod (A295885 (n + 1)) (A222756 n)).toNat
-
-end
-
-end A161904.P6023852638873494252
 
 /-! ## A161904.P2555925107141213542
 
@@ -3195,24 +3165,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161914.P8981057843757907759
-
-/-! ## A161914.P147664455285016239
-
-`A162774(n+1)-Δ[A162781(A028310(n))]%3`
--/
-
-namespace A161914.P147664455285016239
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162781 (A028310 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162774 (n + 1) - Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A161914.P147664455285016239
 
 /-! ## A161914.P11406230563331499363
 
@@ -11404,21 +11356,6 @@ end
 
 end A161963.P3126453205584821677
 
-/-! ## A161963.P14761429984309397808
-
-`A001837(n+1)+A001837((n+1)%A001837(n+1))`
--/
-
-namespace A161963.P14761429984309397808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001837 (n + 1) + A001837 (Int.tmod (n + 1 : ℤ) (A001837 (n + 1))).toNat
-
-end
-
-end A161963.P14761429984309397808
-
 /-! ## A161963.P13029301595776296531
 
 `∑{d}[A001837(n+1), A000010(#)+A000010(#)]`
@@ -12751,6 +12688,35 @@ def P3573983708307307765.Spec : Prop :=
 
 end A161974
 
+/-! ## A161974.P5280068623940218718
+
+`Δ[Δ[val(n+1, 2)]]%2+1`
+-/
+
+namespace A161974.P5280068623940218718
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.valuation (n + 1) 2
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) 2 + 1
+
+end
+
+end A161974.P5280068623940218718
+
+namespace A161974
+
+/-- `Δ[Δ[val(n+1, 2)]]%2+1` -/
+def P5280068623940218718.Spec : Prop :=
+  ∀ n, P5280068623940218718.a n = A161974 n
+
+end A161974
+
 /-! ## A161974.P6941157013845458304
 
 `val(∑[2*n+3], 2)%2+1`
@@ -12823,35 +12789,6 @@ namespace A161974
 /-- `and(1, Δ[val(floor(n/2)+1, 2)])+1` -/
 def P13435901520990217725.Spec : Prop :=
   ∀ n, P13435901520990217725.a n = A161974 n
-
-end A161974
-
-/-! ## A161974.P8860313312789768246
-
-`Δ[Δ[val(n+1, 2)]%2]%2+1`
--/
-
-namespace A161974.P8860313312789768246
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (n + 1) 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f2 (n + 1) : ℤ) - (f2 n : ℤ)) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2 + 1
-
-end
-
-end A161974.P8860313312789768246
-
-namespace A161974
-
-/-- `Δ[Δ[val(n+1, 2)]%2]%2+1` -/
-def P8860313312789768246.Spec : Prop :=
-  ∀ n, P8860313312789768246.a n = A161974 n
 
 end A161974
 
@@ -14313,29 +14250,6 @@ namespace A161984
 /-- `A004524(A198954(n))+A004273(A271439(n))` -/
 def P967726304249517163.Spec : Prop :=
   ∀ n, P967726304249517163.a n = A161984 n
-
-end A161984
-
-/-! ## A161984.P3955099022412433708
-
-`A005408(A271439(n))+-A155124(n)%A000040(n+1)`
--/
-
-namespace A161984.P3955099022412433708
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005408 (A271439 n).toNat + Int.tmod (-A155124 n) (A000040 (n + 1))
-
-end
-
-end A161984.P3955099022412433708
-
-namespace A161984
-
-/-- `A005408(A271439(n))+-A155124(n)%A000040(n+1)` -/
-def P3955099022412433708.Spec : Prop :=
-  ∀ n, P3955099022412433708.a n = A161984 n
 
 end A161984
 

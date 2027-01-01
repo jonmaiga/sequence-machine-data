@@ -5944,29 +5944,6 @@ theorem P12524744902669233147.correct : P12524744902669233147.Spec := by
 
 end A090732
 
-/-! ## A090732.P8941065098729002287
-
-`A077424(n)+A077424(n)%A090248(n)`
--/
-
-namespace A090732.P8941065098729002287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077424 n + Int.tmod (A077424 n) (A090248 n)
-
-end
-
-end A090732.P8941065098729002287
-
-namespace A090732
-
-/-- `A077424(n)+A077424(n)%A090248(n)` -/
-def P8941065098729002287.Spec : Prop :=
-  ∀ n, P8941065098729002287.a n = A090732 n
-
-end A090732
-
 /-!
 # A090733: a(n) = 25*a(n-1) - a(n-2), starting with a(0) = 2 and a(1) = 25.
 
@@ -9951,27 +9928,6 @@ end
 end A090764.P15879590355124953967
 
 /-!
-# A090767: Numbers of the form 3*x*y*z + 2(x*y + y*z + z*x) + (x + y + z) for x, y, z positive integers.
-
-The programs for A090767, there is no canonical definition to state claims against.
--/
-
-/-! ## A090767.P6178694090302211009
-
-`A057354(A277870(n+1))%A277877(n+2)`
--/
-
-namespace A090767.P6178694090302211009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057354 (A277870 (n + 1)).toNat) (A277877 (n + 2))
-
-end
-
-end A090767.P6178694090302211009
-
-/-!
 # A090768: a(n) = 4*7^(n^2+2n+1)*Product_{j=1..n} (49^j-1).
 
 The programs for A090768, there is no canonical definition to state claims against.
@@ -11179,7 +11135,7 @@ end A090772
 /-!
 # A090773: Numbers that are congruent to {4, 6} mod 10.
 
-The programs for A090773, the canonical program `A090773.P7859955218790376141` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090773 has offset 1).
+The programs for A090773, the canonical program `A090773.P7859955218790376141` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090773 has offset 1).
 
 The definition of A090773 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090773.anchor (n : ℕ) (hn : 1 ≤ n) : A090773 n = (Nat.nth (fun k => k % 10 ∈ ({4, 6} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A090.A090773`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -11188,7 +11144,7 @@ The definition of A090773 is `verified`: an anchor theorem with a hand-written p
 
 `10*n-a(n-1)` with `a(0)=4`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A090773
@@ -12245,27 +12201,6 @@ def P7814912600682069713.Spec : Prop :=
 end A090780
 
 /-!
-# A090784: Numbers that can be expressed as the difference of the squares of consecutive primes in just two distinct ways.
-
-The programs for A090784, there is no canonical definition to state claims against.
--/
-
-/-! ## A090784.P17155867999868504432
-
-`A078667(A353866(n+1)%A352229(n+1))`
--/
-
-namespace A090784.P17155867999868504432
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078667 (Int.tmod (A353866 (n + 1)) (A352229 (n + 1))).toNat
-
-end
-
-end A090784.P17155867999868504432
-
-/-!
 # A090785: Numbers that can be expressed as the difference of the squares of consecutive primes in just one way.
 
 The programs for A090785, there is no canonical definition to state claims against.
@@ -12791,7 +12726,7 @@ end A090791.P5168671232777809216
 /-!
 # A090792: a(0)=1; for n>0, a(n)=a([n/2])+a([n/4])+a([n/8]).
 
-The programs for A090792, the canonical program `A090792.P5759872612488381957` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090792 has offset 0).
+The programs for A090792, the canonical program `A090792.P5759872612488381957` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090792 has offset 0).
 
 The definition of A090792 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12800,7 +12735,7 @@ The definition of A090792 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `a(floor(n/2))+a(floor(n/4))+a(floor(n/8))` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A090792
@@ -13463,21 +13398,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090798.P10831609176833099865
-
-/-! ## A090798.P17325238897160312449
-
-`A000928((C(7, n)%2+n)%A289324(n+4))`
--/
-
-namespace A090798.P17325238897160312449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000928 (Int.tmod ((Nat.choose 7 n % 2 + n : ℕ) : ℤ) (A289324 (n + 4))).toNat
-
-end
-
-end A090798.P17325238897160312449
 
 /-!
 # A090799: Denominator(Bernoulli(n-1) + 1/n)=66, where n runs through the primes.

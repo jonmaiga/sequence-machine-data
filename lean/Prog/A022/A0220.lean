@@ -8285,21 +8285,6 @@ end
 
 end A022081.P311254643352856698
 
-/-! ## A022081.P17693840256669887130
-
-`abs(A319310(n)%A063502(n+2))`
--/
-
-namespace A022081.P17693840256669887130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A319310 n) (A063502 (n + 2))|
-
-end
-
-end A022081.P17693840256669887130
-
 /-!
 # A022083: Theta series of D*_30 lattice.
 

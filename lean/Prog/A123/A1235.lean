@@ -9680,39 +9680,6 @@ def P10436682333133616263.Spec : Prop :=
 
 end A123578
 
-/-! ## A123578.P10471596109138155591
-
-`∑[char[∑[n%(n+1)]+1]]`
--/
-
-namespace A123578.P10471596109138155591
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j + 1
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A123578.P10471596109138155591
-
-namespace A123578
-
-/-- `∑[char[∑[n%(n+1)]+1]]` -/
-def P10471596109138155591.Spec : Prop :=
-  ∀ n, (P10471596109138155591.a n : ℤ) = A123578 n
-
-end A123578
-
 /-! ## A123578.P13917646295534757153
 
 `∑[char[∑[n]+gcd(n, n+1)]]`

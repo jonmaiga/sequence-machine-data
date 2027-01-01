@@ -325,21 +325,6 @@ end
 
 end A294502.P17063123838280023567
 
-/-! ## A294502.P8524070113794610386
-
-`A320564(n)+a(n%A001937(n)-1)` with `a(0)=1`
--/
-
-namespace A294502.P8524070113794610386
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A320564 n + a (Int.tmod (n : ℤ) (A001937 n) - 1).toNat
-
-end
-
-end A294502.P8524070113794610386
-
 /-!
 # A294503: Inverse binomial transform of A026007.
 
@@ -1774,21 +1759,6 @@ end
 
 end A294537.P12958656993072497102
 
-/-! ## A294537.P579149513106301195
-
-`(A294543(n)+A065220(n))%A153058(A000330(n+1))`
--/
-
-namespace A294537.P579149513106301195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294543 n + A065220 n) (A153058 (A000330 (n + 1)).toNat)
-
-end
-
-end A294537.P579149513106301195
-
 /-! ## A294537.P12177876130783323724
 
 `(A294543(n)+A065220(n))*A014963(A142087(n+1)+1)`
@@ -1896,39 +1866,6 @@ end A294538.P10146664463897714152
 
 The programs for A294539, there is no canonical definition to state claims against.
 -/
-
-/-! ## A294539.P16822871251510602010
-
-`A065220(n+1)+(A294542(n)-Δ[A065220(n)])%A201268(n+1)`
--/
-
-namespace A294539.P16822871251510602010
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065220 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065220 (n + 1) + Int.tmod (A294542 n - (f1 (n + 1) - f1 n)) (A201268 (n + 1))
-
-end
-
-end A294539.P16822871251510602010
-
-/-! ## A294539.P13498038718637405216
-
-`A065220(n+1)+(A295965(n)-A212804(n))%A098186(A028310(n))`
--/
-
-namespace A294539.P13498038718637405216
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065220 (n + 1) + Int.tmod (A295965 n - A212804 n) (A098186 (A028310 n).toNat)
-
-end
-
-end A294539.P13498038718637405216
 
 /-! ## A294539.P3062708260586901090
 

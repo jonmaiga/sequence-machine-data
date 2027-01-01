@@ -11834,27 +11834,6 @@ end
 end A199996.P882013543531983219
 
 /-!
-# A199997: Composite numbers whose multiplicative persistence is 7.
-
-The programs for A199997, there is no canonical definition to state claims against.
--/
-
-/-! ## A199997.P3607144362264492546
-
-`A046516(A246091(n+1)%A059801(n+1))`
--/
-
-namespace A199997.P3607144362264492546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046516 (Int.tmod (A246091 (n + 1)) (A059801 (n + 1))).toNat
-
-end
-
-end A199997.P3607144362264492546
-
-/-!
 # A199998: Composite numbers whose multiplicative persistence is 8.
 
 The programs for A199998, there is no canonical definition to state claims against.

@@ -875,36 +875,6 @@ end
 
 end A343715.P1107784040925118907
 
-/-! ## A343715.P12111404623020503505
-
-`A343714(A356451(n+1)%A351016(2*(n+1)))`
--/
-
-namespace A343715.P12111404623020503505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343714 (Int.tmod (A356451 (n + 1)) (A351016 (2 * (n + 1)))).toNat
-
-end
-
-end A343715.P12111404623020503505
-
-/-! ## A343715.P12984978371879444157
-
-`A343714(A356451(n+1)%A246446(n+2))`
--/
-
-namespace A343715.P12984978371879444157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343714 (Int.tmod (A356451 (n + 1)) (A246446 (n + 2))).toNat
-
-end
-
-end A343715.P12984978371879444157
-
 /-!
 # A343716: Numbers k such that k^2 divides 5^k - 4^k - 3^k.
 

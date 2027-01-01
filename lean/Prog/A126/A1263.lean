@@ -134,36 +134,6 @@ end
 
 end A126302.P9620643292933562217
 
-/-! ## A126302.P14003539918072773878
-
-`A064097(A127301(n)%A050414(3*n+4))`
--/
-
-namespace A126302.P14003539918072773878
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064097 (Int.tmod (A127301 n) (A050414 (3 * n + 4))).toNat
-
-end
-
-end A126302.P14003539918072773878
-
-/-! ## A126302.P2972142709704039846
-
-`A003434(A290822(n+1)%A258616(n+3))`
--/
-
-namespace A126302.P2972142709704039846
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003434 (Int.tmod (A290822 (n + 1)) (A258616 (n + 3))).toNat
-
-end
-
-end A126302.P2972142709704039846
-
 /-!
 # A126303: a(n) = number of nodes with odd distance to the root in the n-th plane general tree encoded by A014486(n). Both internal and terminal nodes (leaves) are counted.
 
@@ -5300,42 +5270,6 @@ end
 end A126340.P8337394185382977275
 
 /-!
-# A126341: Numerators of the limit of coefficients of q in { [x^n] W(x,q) } when read backward from [q^(n*(n-1)/2)] to [q^(n*(n-1)/2 - (n-1))], where W satisfies: W(x,q) = exp( q*x*W(q*x,q) ).
-
-The programs for A126341, there is no canonical definition to state claims against.
--/
-
-/-! ## A126341.P13202716813317506824
-
-`A090395(A126343(n+1))%A126343(3*n+5)`
--/
-
-namespace A126341.P13202716813317506824
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A090395 (A126343 (n + 1)).toNat) (A126343 (3 * n + 5))
-
-end
-
-end A126341.P13202716813317506824
-
-/-! ## A126341.P4357800682459060360
-
-`A090395(A126343(n+1)%A090382(n+3))`
--/
-
-namespace A126341.P4357800682459060360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090395 (Int.tmod (A126343 (n + 1)) (A090382 (n + 3))).toNat
-
-end
-
-end A126341.P4357800682459060360
-
-/-!
 # A126344: Column 1 of triangle A126343.
 
 The programs for A126344, there is no canonical definition to state claims against.
@@ -8984,21 +8918,6 @@ end A126380.P4341271396266571315
 The programs for A126381, there is no canonical definition to state claims against.
 -/
 
-/-! ## A126381.P949345745377049843
-
-`A140429(n)+(A140429(n)+A126379(n))%A152388(n+1)²`
--/
-
-namespace A126381.P949345745377049843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A140429 n + Int.tmod (A140429 n + A126379 n) (A152388 (n + 1) ^ 2)
-
-end
-
-end A126381.P949345745377049843
-
 /-! ## A126381.P14238109144935902652
 
 `A140429(n)+(A140429(n)+A126379(n))^(A023931(n)+1)`
@@ -9034,21 +8953,6 @@ end A126381.P18312188409384144288
 
 The programs for A126382, there is no canonical definition to state claims against.
 -/
-
-/-! ## A126382.P13567406064908202952
-
-`(A140429(n)+A126379(n))%A152388(n+1)²+2*A140429(n)`
--/
-
-namespace A126382.P13567406064908202952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A140429 n + A126379 n) (A152388 (n + 1) ^ 2) + 2 * A140429 n
-
-end
-
-end A126382.P13567406064908202952
 
 /-! ## A126382.P11689930533097495856
 
@@ -9646,16 +9550,16 @@ end
 
 end A126388.P6254818747493196035
 
-/-! ## A126388.P17520475834247218957
+/-! ## A126388.P9448662534155590540
 
-`comp[A066879(a(n-1)%((2*n)%a(n-1)-n)+1)]` with `a(0)=0, a(1)=1`
+`comp[A066879(a(n-1)%n+1)]` with `a(0)=0, a(1)=1`
 -/
 
-namespace A126388.P17520475834247218957
+namespace A126388.P9448662534155590540
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  A066879 (Int.tmod (f1 (n - 1)) (Int.tmod (2 * n : ℤ) (f1 (n - 1)) - (n : ℤ)) + 1).toNat
+  A066879 (Int.tmod (f1 (n - 1)) (n : ℤ) + 1).toNat
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -9663,7 +9567,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A126388.P17520475834247218957
+end A126388.P9448662534155590540
 
 /-! ## A126388.P8547751348309467957
 

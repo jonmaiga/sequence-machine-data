@@ -77,6 +77,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -292,21 +293,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310023.P3458905575613218068
-
-/-! ## A310023.P17702639542771532817
-
-`A310024(n)%A076190(n+1)`
--/
-
-namespace A310023.P17702639542771532817
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A310024 n) (A076190 (n + 1))
-
-end
-
-end A310023.P17702639542771532817
 
 /-! ## A310023.P1157596895830760836
 
@@ -802,21 +788,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310035.P4540222563283853824
-
-/-! ## A310035.P10804772919343635637
-
-`A310036(n)%A107633(n+5)`
--/
-
-namespace A310035.P10804772919343635637
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A310036 n) (A107633 (n + 5))
-
-end
-
-end A310035.P10804772919343635637
 
 /-!
 # A310036: Coordination sequence Gal.5.38.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -3118,6 +3089,27 @@ end A310078.P12012235259568088657
 The programs for A310080, there is no canonical definition to state claims against.
 -/
 
+/-! ## A310080.P12277430308246802534
+
+`∑[∑[A002487(A056398(n+1)+1)]%7]`
+-/
+
+namespace A310080.P12277430308246802534
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002487 (A056398 (n + 1) + 1).toNat
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) 7
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A310080.P12277430308246802534
+
 /-! ## A310080.P2876597412841098354
 
 `∑[∑[1-A056980(A056940(3*n+2))²]]`
@@ -3138,27 +3130,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310080.P2876597412841098354
-
-/-! ## A310080.P6704213700002819006
-
-`∑[∑[A002487(A056398(n+1)+1)%7]%7]`
--/
-
-namespace A310080.P6704213700002819006
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002487 (A056398 (n + 1) + 1).toNat) 7
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) 7
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A310080.P6704213700002819006
 
 /-! ## A310080.P16274189509464170935
 

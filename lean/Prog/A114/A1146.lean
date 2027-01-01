@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -78,7 +79,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -454,6 +454,29 @@ def P12223635189777506305.Spec : Prop :=
 
 end A114607
 
+/-! ## A114607.P13577552716480337598
+
+`floor(sqrt(sqrt(col(n))))^n`
+-/
+
+namespace A114607.P13577552716480337598
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊Real.sqrt (Real.sqrt (SequenceMachineLib.triCol n : ℝ))⌋ ^ n
+
+end
+
+end A114607.P13577552716480337598
+
+namespace A114607
+
+/-- `floor(sqrt(sqrt(col(n))))^n` -/
+def P13577552716480337598.Spec : Prop :=
+  ∀ n, P13577552716480337598.a n = A114607 (n + 1)
+
+end A114607
+
 /-! ## A114607.P16654610652673233533
 
 `floor(sqrt(∑{e}[T(n-1,k-1)+1, #]))` with `a(0)=2`
@@ -477,59 +500,6 @@ namespace A114607
 /-- `floor(sqrt(∑{e}[T(n-1,k-1)+1, #]))` -/
 def P16654610652673233533.Spec : Prop :=
   ∀ n, (P16654610652673233533.a n : ℤ) = A114607 (n + 1)
-
-end A114607
-
-/-! ## A114607.P3389357457111498713
-
-`1-char[∑[(n+1)%16]]`
--/
-
-namespace A114607.P3389357457111498713
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) % 16
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
-
-end
-
-end A114607.P3389357457111498713
-
-namespace A114607
-
-/-- `1-char[∑[(n+1)%16]]` -/
-def P3389357457111498713.Spec : Prop :=
-  ∀ n, P3389357457111498713.a n = A114607 (n + 1)
-
-end A114607
-
-/-! ## A114607.P10135926033326731200
-
-`(floor(sqrt(sqrt(col(n))))%2)^n`
--/
-
-namespace A114607.P10135926033326731200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊Real.sqrt (Real.sqrt (SequenceMachineLib.triCol n : ℝ))⌋ 2 ^ n
-
-end
-
-end A114607.P10135926033326731200
-
-namespace A114607
-
-/-- `(floor(sqrt(sqrt(col(n))))%2)^n` -/
-def P10135926033326731200.Spec : Prop :=
-  ∀ n, P10135926033326731200.a n = A114607 (n + 1)
 
 end A114607
 
@@ -625,6 +595,36 @@ def P9761059301495746384.Spec : Prop :=
 
 end A114607
 
+/-! ## A114607.P11903470368970801163
+
+`((1-n/gcd(4, n))%2)^(xor(n, char[∑[n]])-n)²`
+-/
+
+namespace A114607.P11903470368970801163
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Int.tmod (SequenceMachineLib.roundAway (1 - (n : ℚ) / (Nat.gcd 4 n : ℚ))) 2 : ℚ) ^ (((Nat.xor n (if ∃ j, f1 j = n then 1 else 0) : ℤ) - (n : ℤ)) ^ 2 : ℤ)
+
+end
+
+end A114607.P11903470368970801163
+
+namespace A114607
+
+/-- `((1-n/gcd(4, n))%2)^(xor(n, char[∑[n]])-n)²` -/
+def P11903470368970801163.Spec : Prop :=
+  ∀ n, P11903470368970801163.a n = (A114607 (n + 1) : ℚ)
+
+end A114607
+
 /-! ## A114607.P15134467231000683170
 
 `(floor(∑{d}[n+1, #]/(n+1))-1)!-char[∑[n+1]]`
@@ -655,36 +655,6 @@ namespace A114607
 /-- `(floor(∑{d}[n+1, #]/(n+1))-1)!-char[∑[n+1]]` -/
 def P15134467231000683170.Spec : Prop :=
   ∀ n, P15134467231000683170.a n = A114607 (n + 1)
-
-end A114607
-
-/-! ## A114607.P7706001744617453697
-
-`((1-(n/gcd(4, n))%4)%2)^(xor(n, char[∑[n]])-n)²`
--/
-
-namespace A114607.P7706001744617453697
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (1 - Int.tmod (SequenceMachineLib.roundAway ((n : ℚ) / (Nat.gcd 4 n : ℚ))) 4) 2 : ℚ) ^ (((Nat.xor n (if ∃ j, f1 j = n then 1 else 0) : ℤ) - (n : ℤ)) ^ 2 : ℤ)
-
-end
-
-end A114607.P7706001744617453697
-
-namespace A114607
-
-/-- `((1-(n/gcd(4, n))%4)%2)^(xor(n, char[∑[n]])-n)²` -/
-def P7706001744617453697.Spec : Prop :=
-  ∀ n, P7706001744617453697.a n = (A114607 (n + 1) : ℚ)
 
 end A114607
 

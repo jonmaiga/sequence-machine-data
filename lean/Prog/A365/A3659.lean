@@ -2640,24 +2640,6 @@ end
 
 end A365932.P17832447230871913887
 
-/-! ## A365932.P16801326988285517924
-
-`Δ[ceil(root(2, 3)^n)]%A198783(n+1)`
--/
-
-namespace A365932.P16801326988285517924
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((2 : ℝ) ^ (1 / (3 : ℝ))) ^ n⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) (A198783 (n + 1))
-
-end
-
-end A365932.P16801326988285517924
-
 /-! ## A365932.P9903398107305690474
 
 `A017981(n+1)-A017981(n)`

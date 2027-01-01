@@ -418,21 +418,6 @@ end
 
 end A355303.P9636076082090998325
 
-/-! ## A355303.P16416925665324428828
-
-`(A382492(n+1)%A382504(n+3))%A061242(n+3)`
--/
-
-namespace A355303.P16416925665324428828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A382492 (n + 1)) (A382504 (n + 3))) (A061242 (n + 3))
-
-end
-
-end A355303.P16416925665324428828
-
 /-! ## A355303.P7173714315293869425
 
 `A099315(A001222(3^n)+1)%A064608(A031293(n+2))`
@@ -1054,41 +1039,11 @@ end
 
 end A355318.P15840853163731237821
 
-/-! ## A355318.P13685355307745034874
-
-`A061395(A355317(n+1)%A355309(n+1))`
--/
-
-namespace A355318.P13685355307745034874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A355317 (n + 1)) (A355309 (n + 1))).toNat
-
-end
-
-end A355318.P13685355307745034874
-
 /-!
 # A355319: Maximal GCD of four positive integers with sum n.
 
 The programs for A355319, there is no canonical definition to state claims against.
 -/
-
-/-! ## A355319.P9534765826333841593
-
-`gcd(A095165(n+4)%A217990(n+1), A074115(n))`
--/
-
-namespace A355319.P9534765826333841593
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A095165 (n + 4)) (A217990 (n + 1))) (A074115 n)
-
-end
-
-end A355319.P9534765826333841593
 
 /-! ## A355319.P8083200545354268579
 
@@ -1281,22 +1236,22 @@ end A355321
 The programs for A355322, there is no canonical definition to state claims against.
 -/
 
-/-! ## A355322.P17723290967367637543
+/-! ## A355322.P11333675866209696175
 
-`lcm(floor(a(n-1)), round(ϕ^((n+1)%(n+1)²)))` with `a(0)=1`
+`lcm(floor(a(n-1)), round(ϕ^(n+1)))` with `a(0)=1`
 
 `floor` is left out, it is the identity on integers.
 -/
 
-namespace A355322.P17723290967367637543
+namespace A355322.P11333675866209696175
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Int.lcm (a (n - 1) : ℤ) (SequenceMachineLib.roundAway (Real.goldenRatio ^ ((n + 1) % (n + 1) ^ 2)))
+  Int.lcm (a (n - 1) : ℤ) (SequenceMachineLib.roundAway (Real.goldenRatio ^ (n + 1)))
 
 end
 
-end A355322.P17723290967367637543
+end A355322.P11333675866209696175
 
 /-! ## A355322.P6083411852152050049
 
@@ -4144,21 +4099,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355367.P11589155880438871147
-
-/-! ## A355367.P11509682725730488227
-
-`A355403(n+7)%A002764(n)`
--/
-
-namespace A355367.P11509682725730488227
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A355403 (n + 7)) (A002764 n)
-
-end
-
-end A355367.P11509682725730488227
 
 /-! ## A355367.P16143214260090547513
 

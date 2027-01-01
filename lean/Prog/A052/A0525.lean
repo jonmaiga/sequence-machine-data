@@ -5587,14 +5587,12 @@ def P15239909374488402858.Spec : Prop :=
 
 end A052531
 
-/-! ## A052531.P605234990072634869
+/-! ## A052531.P5187905307724225008
 
-`floor(2*a(n-2)-(1-a(n-1)))` with `a(0)=2, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
+`2*a(n-2)-(1-a(n-1))` with `a(0)=2, a(1)=2`
 -/
 
-namespace A052531.P605234990072634869
+namespace A052531.P5187905307724225008
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
@@ -5602,44 +5600,17 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
 
 end
 
-end A052531.P605234990072634869
+end A052531.P5187905307724225008
 
 namespace A052531
 
-/-- `floor(2*a(n-2)-(1-a(n-1)))` -/
-def P605234990072634869.Spec : Prop :=
-  ∀ n, P605234990072634869.a n = A052531 n
+/-- `2*a(n-2)-(1-a(n-1))` -/
+def P5187905307724225008.Spec : Prop :=
+  ∀ n, P5187905307724225008.a n = A052531 n
 
 /-- Found by the tactic `generating_function`. -/
-theorem P605234990072634869.correct : P605234990072634869.Spec := by
-  sequence_tactic Tactics.generating_function [A052531] [A052531.P605234990072634869.a, A052531.P18426066918128371194.a] [] {numerator := [2, -2, -1], denominator := [1, -2, -1, 2], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
-
-end A052531
-
-/-! ## A052531.P18242523872838147160
-
-`2*(a(n-2)-(1-a(n-1))/2)` with `a(0)=2, a(1)=2`
--/
-
-namespace A052531.P18242523872838147160
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [2, 2] fun n a =>
-  2 * (a (n - 2) - (1 - a (n - 1)) / 2)
-
-end
-
-end A052531.P18242523872838147160
-
-namespace A052531
-
-/-- `2*(a(n-2)-(1-a(n-1))/2)` -/
-def P18242523872838147160.Spec : Prop :=
-  ∀ n, P18242523872838147160.a n = (A052531 n : ℚ)
-
-/-- Found by the tactic `generating_function`. -/
-theorem P18242523872838147160.correct : P18242523872838147160.Spec := by
-  sequence_tactic Tactics.generating_function [A052531] [A052531.P18242523872838147160.a, A052531.P18426066918128371194.a] [] {numerator := [2, -2, -1], denominator := [1, -2, -1, 2], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
+theorem P5187905307724225008.correct : P5187905307724225008.Spec := by
+  sequence_tactic Tactics.generating_function [A052531] [A052531.P5187905307724225008.a, A052531.P18426066918128371194.a] [] {numerator := [2, -2, -1], denominator := [1, -2, -1, 2], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
 
 end A052531
 
@@ -5728,29 +5699,6 @@ def P15004165905384940722.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P15004165905384940722.correct : P15004165905384940722.Spec := by
   sequence_tactic Tactics.generating_function [A052531] [A052531.P15004165905384940722.a, A052531.P18426066918128371194.a] [] {numerator := [2, -2, -1], denominator := [1, -2, -1, 2], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
-
-end A052531
-
-/-! ## A052531.P15757018515216303670
-
-`2*a(n-2)-(1-a(n-1))%a(n-1)` with `a(0)=2, a(1)=2`
--/
-
-namespace A052531.P15757018515216303670
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2] fun n a =>
-  2 * a (n - 2) - Int.tmod (1 - a (n - 1)) (a (n - 1))
-
-end
-
-end A052531.P15757018515216303670
-
-namespace A052531
-
-/-- `2*a(n-2)-(1-a(n-1))%a(n-1)` -/
-def P15757018515216303670.Spec : Prop :=
-  ∀ n, P15757018515216303670.a n = A052531 n
 
 end A052531
 
@@ -13147,99 +13095,30 @@ theorem P10541821727996062492.correct : P10541821727996062492.Spec := by
 
 end A052552
 
-/-! ## A052552.P11810808258899163642
+/-! ## A052552.P12033782483896956665
 
-`a(n-2)/(1-1/2)-1` with `a(0)=2, a(1)=1`
+`a(n-2)-(1-a(n-2))` with `a(0)=2, a(1)=1`
 -/
 
-namespace A052552.P11810808258899163642
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [2, 1] fun n a =>
-  a (n - 2) / (1 - (1 : ℚ) / 2) - 1
-
-end
-
-end A052552.P11810808258899163642
-
-namespace A052552
-
-/-- `a(n-2)/(1-1/2)-1` -/
-def P11810808258899163642.Spec : Prop :=
-  ∀ n, P11810808258899163642.a n = (A052552 n : ℚ)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P11810808258899163642.correct : P11810808258899163642.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A052552] [A052552.P11810808258899163642.a, A052552.P5617847279663752581.a] []
-
-end A052552
-
-/-! ## A052552.P11402150893101153839
-
-`a(n-2)-floor(ϕ-a(n-2))` with `a(0)=2, a(1)=1`
--/
-
-namespace A052552.P11402150893101153839
+namespace A052552.P12033782483896956665
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2, 1] fun n a =>
-  a (n - 2) - ⌊Real.goldenRatio - (a (n - 2) : ℝ)⌋
+  a (n - 2) - (1 - a (n - 2))
 
 end
 
-end A052552.P11402150893101153839
+end A052552.P12033782483896956665
 
 namespace A052552
 
-/-- `a(n-2)-floor(ϕ-a(n-2))` -/
-def P11402150893101153839.Spec : Prop :=
-  ∀ n, P11402150893101153839.a n = A052552 n
+/-- `a(n-2)-(1-a(n-2))` -/
+def P12033782483896956665.Spec : Prop :=
+  ∀ n, P12033782483896956665.a n = A052552 n
 
-end A052552
-
-/-! ## A052552.P10372434192916269430
-
-`a(n-2)-(1-a(n-2))^a(n-1)` with `a(0)=2, a(1)=1`
--/
-
-namespace A052552.P10372434192916269430
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.rec [2, 1] fun n a =>
-  a (n - 2) - (1 - a (n - 2)) ^ (a (n - 1))
-
-end
-
-end A052552.P10372434192916269430
-
-namespace A052552
-
-/-- `a(n-2)-(1-a(n-2))^a(n-1)` -/
-def P10372434192916269430.Spec : Prop :=
-  ∀ n, P10372434192916269430.a n = (A052552 n : ℝ)
-
-end A052552
-
-/-! ## A052552.P418081327854960523
-
-`a(n-2)-(1-a(n-2))%a(n-2)` with `a(0)=2, a(1)=1`
--/
-
-namespace A052552.P418081327854960523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 1] fun n a =>
-  a (n - 2) - Int.tmod (1 - a (n - 2)) (a (n - 2))
-
-end
-
-end A052552.P418081327854960523
-
-namespace A052552
-
-/-- `a(n-2)-(1-a(n-2))%a(n-2)` -/
-def P418081327854960523.Spec : Prop :=
-  ∀ n, P418081327854960523.a n = A052552 n
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12033782483896956665.correct : P12033782483896956665.Spec := by
+  sequence_tactic Tactics.keepers_merged [A052552] [A052552.P12033782483896956665.a, A052552.P5617847279663752581.a] []
 
 end A052552
 
@@ -13603,6 +13482,29 @@ theorem P15029184751635972186.correct : P15029184751635972186.Spec := by
 
 end A052553
 
+/-! ## A052553.P11143065148568213549
+
+`C(val(A036561(n), 2), col(n))`
+-/
+
+namespace A052553.P11143065148568213549
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (SequenceMachineLib.valuation (A036561 n).toNat 2) (SequenceMachineLib.triCol n)
+
+end
+
+end A052553.P11143065148568213549
+
+namespace A052553
+
+/-- `C(val(A036561(n), 2), col(n))` -/
+def P11143065148568213549.Spec : Prop :=
+  ∀ n, (P11143065148568213549.a n : ℤ) = A052553 n
+
+end A052553
+
 /-! ## A052553.P1508434106755606108
 
 `C(A004736(n+1)-1, col(n))`
@@ -13623,29 +13525,6 @@ namespace A052553
 /-- `C(A004736(n+1)-1, col(n))` -/
 def P1508434106755606108.Spec : Prop :=
   ∀ n, (P1508434106755606108.a n : ℤ) = A052553 n
-
-end A052553
-
-/-! ## A052553.P12704007360989689141
-
-`C(val(A036561(n), 2)%(n+3), col(n))`
--/
-
-namespace A052553.P12704007360989689141
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (SequenceMachineLib.valuation (A036561 n).toNat 2 % (n + 3)) (SequenceMachineLib.triCol n)
-
-end
-
-end A052553.P12704007360989689141
-
-namespace A052553
-
-/-- `C(val(A036561(n), 2)%(n+3), col(n))` -/
-def P12704007360989689141.Spec : Prop :=
-  ∀ n, (P12704007360989689141.a n : ℤ) = A052553 n
 
 end A052553
 

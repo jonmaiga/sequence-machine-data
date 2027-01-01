@@ -4206,32 +4206,6 @@ def P6337737091557024056.Spec : Prop :=
 
 end A049225
 
-/-! ## A049225.P4403198402250034487
-
-`record[A000010(2*(n+1))%A138927(n+1)]`
--/
-
-namespace A049225.P4403198402250034487
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000010 (2 * (n + 1))) (A138927 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A049225.P4403198402250034487
-
-namespace A049225
-
-/-- `record[A000010(2*(n+1))%A138927(n+1)]` -/
-def P4403198402250034487.Spec : Prop :=
-  ∀ n, P4403198402250034487.a n = A049225 (n + 1)
-
-end A049225
-
 /-! ## A049225.P14910354478825544526
 
 `record[A129559(n+1)]`

@@ -28,7 +28,7 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C004
@@ -343,29 +343,6 @@ namespace A297708
 /-- `A099020(∑[n])+A000085(n)-A135401(n)` -/
 def P7244584497999086564.Spec : Prop :=
   ∀ n, P7244584497999086564.a n = A297708 n
-
-end A297708
-
-/-! ## A297708.P3313099601529943996
-
-`A000085(n)+A000900(n)+A000900(n)%A005425(n)`
--/
-
-namespace A297708.P3313099601529943996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000085 n + (A000900 n + Int.tmod (A000900 n) (A005425 n))
-
-end
-
-end A297708.P3313099601529943996
-
-namespace A297708
-
-/-- `A000085(n)+A000900(n)+A000900(n)%A005425(n)` -/
-def P3313099601529943996.Spec : Prop :=
-  ∀ n, P3313099601529943996.a n = A297708 n
 
 end A297708
 

@@ -5503,21 +5503,6 @@ end
 
 end A344644.P8910330913113648262
 
-/-! ## A344644.P3704644375716745265
-
-`A344645(n+1)%A075466(n)`
--/
-
-namespace A344644.P3704644375716745265
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344645 (n + 1)) (A075466 n)
-
-end
-
-end A344644.P3704644375716745265
-
 /-! ## A344644.P12941370386400479351
 
 `min(A344645(n+1), A345010(n+1))`
@@ -5791,21 +5776,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A344647.P7729373751171245575
-
-/-! ## A344647.P1836799656340428772
-
-`A344364(A006549(n+1)%A325302(3*n+4))`
--/
-
-namespace A344647.P1836799656340428772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344364 (Int.tmod (A006549 (n + 1)) (A325302 (3 * n + 4))).toNat
-
-end
-
-end A344647.P1836799656340428772
 
 /-!
 # A344648: Numbers that are the sum of three fourth powers in exactly six ways.
@@ -6334,39 +6304,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344652.P5178243725119134501
-
-/-! ## A344652.P5559306854095314010
-
-`A050326(A019554(n+1)%A141214(n))`
--/
-
-namespace A344652.P5559306854095314010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050326 (Int.tmod (A019554 (n + 1)) (A141214 n)).toNat
-
-end
-
-end A344652.P5559306854095314010
-
-/-! ## A344652.P1477574058718165667
-
-`A050326(((n+1)/∏{p}[n+1, #^val(n+1, #²)])%A112718(n+1))`
--/
-
-namespace A344652.P1477574058718165667
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050326 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℚ))) (A112718 (n + 1))).toNat
-
-end
-
-end A344652.P1477574058718165667
 
 /-! ## A344652.P5287692802617051935
 

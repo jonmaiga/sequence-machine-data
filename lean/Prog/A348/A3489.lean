@@ -9097,21 +9097,6 @@ end
 
 end A348964.P11223323573364507832
 
-/-! ## A348964.P5282686770314934313
-
-`A349026(n+1)%A002189(n)`
--/
-
-namespace A348964.P5282686770314934313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349026 (n + 1)) (A002189 n)
-
-end
-
-end A348964.P5282686770314934313
-
 /-!
 # A348965: Exponential harmonic numbers of type 2 that are not squarefree.
 

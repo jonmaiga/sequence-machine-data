@@ -7148,21 +7148,6 @@ end
 
 end A064740.P17752118074330308007
 
-/-! ## A064740.P9945257662817437384
-
-`A006530(A073734(n+2)+A073734(n+2)%A064665(n+1))`
--/
-
-namespace A064740.P9945257662817437384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (A073734 (n + 2) + Int.tmod (A073734 (n + 2)) (A064665 (n + 1))).toNat
-
-end
-
-end A064740.P9945257662817437384
-
 /-! ## A064740.P14972452246822031713
 
 `A006530(log2((2^A073734(n+2))²))`
@@ -13440,29 +13425,6 @@ def P12551364582274179904.Spec : Prop :=
 
 end A064786
 
-/-! ## A064786.P12062230692062692609
-
-`A103889(A072062(n+1)%(5*n+2))`
--/
-
-namespace A064786.P12062230692062692609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A103889 (Int.tmod (A072062 (n + 1)) (5 * n + 2 : ℤ)).toNat
-
-end
-
-end A064786.P12062230692062692609
-
-namespace A064786
-
-/-- `A103889(A072062(n+1)%(5*n+2))` -/
-def P12062230692062692609.Spec : Prop :=
-  ∀ n, P12062230692062692609.a n = A064786 (n + 1)
-
-end A064786
-
 /-! ## A064786.P13169790524372780572
 
 `fo[A054089(n+1)-2]`
@@ -14660,21 +14622,6 @@ end
 
 end A064794.P13635693499751677862
 
-/-! ## A064794.P10972114402538791790
-
-`A064669(A243058(n+1)%A055728(n+4))`
--/
-
-namespace A064794.P10972114402538791790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064669 (Int.tmod (A243058 (n + 1)) (A055728 (n + 4))).toNat
-
-end
-
-end A064794.P10972114402538791790
-
 /-! ## A064794.P965569380735445204
 
 `A064669(A169829(n+1))`
@@ -14740,21 +14687,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A064795.P753368047145604634
-
-/-! ## A064795.P8175201296661280164
-
-`A064841(A048986(n+1)%A007592(n+1))`
--/
-
-namespace A064795.P8175201296661280164
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064841 (Int.tmod (A048986 (n + 1)) (A007592 (n + 1))).toNat
-
-end
-
-end A064795.P8175201296661280164
 
 /-!
 # A064796: Largest integer m such that every permutation (p_1, ..., p_n) of (1, ..., n) satisfies p_i * p_{i+1} >= m for some i, 1 <= i <= n, where p_{n+1} = p_1.

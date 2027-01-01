@@ -2262,21 +2262,6 @@ end
 
 end A311617.P5146788047077610493
 
-/-! ## A311617.P6901806726209551342
-
-`A313817(n)%A152667(3*n+5)-n`
--/
-
-namespace A311617.P6901806726209551342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A313817 n) (A152667 (3 * n + 5)) - (n : ℤ)
-
-end
-
-end A311617.P6901806726209551342
-
 /-! ## A311617.P6560339036650217858
 
 `A311501(n)+A267679(A321228(n))`
@@ -5686,21 +5671,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A311654.P9547982747719076347
-
-/-! ## A311654.P7539104195832360392
-
-`A311655(n)%A004023(n+1)`
--/
-
-namespace A311654.P7539104195832360392
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A311655 n) (A004023 (n + 1))
-
-end
-
-end A311654.P7539104195832360392
 
 /-!
 # A311656: Coordination sequence Gal.6.294.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

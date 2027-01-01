@@ -83,7 +83,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -214,29 +213,6 @@ namespace A098500
 /-- `∑[A047883(n)-A073097(2*n)]` -/
 def P6837171326860294453.Spec : Prop :=
   ∀ n, P6837171326860294453.a n = A098500 n
-
-end A098500
-
-/-! ## A098500.P4697169205464047720
-
-`a(n-1)+A047883(n)%A018836(n)` with `a(0)=1`
--/
-
-namespace A098500.P4697169205464047720
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A047883 n) (A018836 n)
-
-end
-
-end A098500.P4697169205464047720
-
-namespace A098500
-
-/-- `a(n-1)+A047883(n)%A018836(n)` -/
-def P4697169205464047720.Spec : Prop :=
-  ∀ n, P4697169205464047720.a n = A098500 n
 
 end A098500
 
@@ -2554,29 +2530,6 @@ theorem P3818407665869044370.correct : P3818407665869044370.Spec := by
 
 end A098525
 
-/-! ## A098525.P13450896435465318165
-
-`A276786(A098524(n)%A201148(n+1))`
--/
-
-namespace A098525.P13450896435465318165
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276786 (Int.tmod (A098524 n) (A201148 (n + 1))).toNat
-
-end
-
-end A098525.P13450896435465318165
-
-namespace A098525
-
-/-- `A276786(A098524(n)%A201148(n+1))` -/
-def P13450896435465318165.Spec : Prop :=
-  ∀ n, P13450896435465318165.a n = A098525 n
-
-end A098525
-
 /-!
 # A098526: Expansion of (1+4x^2)/(1-x-16x^5).
 
@@ -3267,29 +3220,6 @@ namespace A098534
 /-- `A173524(A001611(n))-1` -/
 def P297786965262094806.Spec : Prop :=
   ∀ n, P297786965262094806.a n = A098534 n
-
-end A098534
-
-/-! ## A098534.P15192375521265027026
-
-`dr(A004687(n)%A064160(n))`
--/
-
-namespace A098534.P15192375521265027026
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A004687 n) (A064160 n))
-
-end
-
-end A098534.P15192375521265027026
-
-namespace A098534
-
-/-- `dr(A004687(n)%A064160(n))` -/
-def P15192375521265027026.Spec : Prop :=
-  ∀ n, (P15192375521265027026.a n : ℤ) = A098534 n
 
 end A098534
 

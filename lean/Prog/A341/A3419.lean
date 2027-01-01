@@ -796,21 +796,6 @@ end
 
 end A341910.P12280513629134741994
 
-/-! ## A341910.P3321973489568342789
-
-`A333776(A003188(n)%A089529(2*(n+2)))`
--/
-
-namespace A341910.P3321973489568342789
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333776 (Int.tmod (A003188 n) (A089529 (2 * (n + 2)))).toNat
-
-end
-
-end A341910.P3321973489568342789
-
 /-!
 # A341911: Lexicographically earliest sequence of distinct nonnegative integers such that for any n >= 0, the number of ones in the binary expansion of n equals the number of runs in the binary expansion of a(n).
 
@@ -951,24 +936,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A341913.P1630304340630429893
-
-/-! ## A341913.P2268832592328809243
-
-`∑[A266777(n)%A214563(n+2)]`
--/
-
-namespace A341913.P2268832592328809243
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A266777 n) (A214563 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A341913.P2268832592328809243
 
 /-! ## A341913.P15015471680280796457
 

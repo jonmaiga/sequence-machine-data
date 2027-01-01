@@ -2124,29 +2124,6 @@ def P15452103053905275959.Spec : Prop :=
 
 end A397111
 
-/-! ## A397111.P12192487704775576921
-
-`A061395(A397112(n+1)%A074301(n+1))`
--/
-
-namespace A397111.P12192487704775576921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061395 (Int.tmod (A397112 (n + 1)) (A074301 (n + 1))).toNat
-
-end
-
-end A397111.P12192487704775576921
-
-namespace A397111
-
-/-- `A061395(A397112(n+1)%A074301(n+1))` -/
-def P12192487704775576921.Spec : Prop :=
-  ∀ n, P12192487704775576921.a n = A397111 (n + 1)
-
-end A397111
-
 /-! ## A397111.P11875865742396877825
 
 `A061395(2*A397112(n+1))`
@@ -4399,21 +4376,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A397151.P5127431789213977653
-
-/-! ## A397151.P14394686418786749810
-
-`A005711(n+2)%A031588(A005711(n))`
--/
-
-namespace A397151.P14394686418786749810
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005711 (n + 2)) (A031588 (A005711 n).toNat)
-
-end
-
-end A397151.P14394686418786749810
 
 /-! ## A397151.P10597554360399077908
 

@@ -1603,6 +1603,32 @@ theorem P846510486778670021.correct : P846510486778670021.Spec := by
 
 end A027313
 
+/-! ## A027313.P399251098605235913
+
+`record[a(2)^n]` with `a(0)=1, a(1)=6, a(2)=3`
+-/
+
+namespace A027313.P399251098605235913
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 6, 3] fun n f1 =>
+  f1 2 ^ n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A027313.P399251098605235913
+
+namespace A027313
+
+/-- `record[a(2)^n]` -/
+def P399251098605235913.Spec : Prop :=
+  ∀ n, (P399251098605235913.a n : ℤ) = A027313 n
+
+end A027313
+
 /-! ## A027313.P6916641238350207889
 
 `3*a(n-1)` with `a(0)=1, a(1)=6, a(2)=27`
@@ -1642,32 +1668,6 @@ namespace A027313
 /-- `(ceil(atan(n))+1)*3^n` -/
 def P2868772537552506244.Spec : Prop :=
   ∀ n, P2868772537552506244.a n = A027313 n
-
-end A027313
-
-/-! ## A027313.P12637939554096341197
-
-`record[a(2%n)^n]` with `a(0)=1, a(1)=6, a(2)=3`
--/
-
-namespace A027313.P12637939554096341197
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 6, 3] fun n f1 =>
-  f1 (2 % n) ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A027313.P12637939554096341197
-
-namespace A027313
-
-/-- `record[a(2%n)^n]` -/
-def P12637939554096341197.Spec : Prop :=
-  ∀ n, (P12637939554096341197.a n : ℤ) = A027313 n
 
 end A027313
 
@@ -8122,29 +8122,6 @@ namespace A027375
 /-- `n*A123223(∑[n])` -/
 def P17756622814821443534.Spec : Prop :=
   ∀ n, P17756622814821443534.a n = A027375 n
-
-end A027375
-
-/-! ## A027375.P1676313816165110972
-
-`n*A123223(A000217(n))%A251704(n+4)`
--/
-
-namespace A027375.P1676313816165110972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * Int.tmod (A123223 (A000217 n).toNat) (A251704 (n + 4))
-
-end
-
-end A027375.P1676313816165110972
-
-namespace A027375
-
-/-- `n*A123223(A000217(n))%A251704(n+4)` -/
-def P1676313816165110972.Spec : Prop :=
-  ∀ n, P1676313816165110972.a n = A027375 n
 
 end A027375
 

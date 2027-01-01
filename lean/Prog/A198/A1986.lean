@@ -12643,24 +12643,6 @@ end
 
 end A198696.P16716646167009458435
 
-/-! ## A198696.P17061262581069572294
-
-`∑[A308261(ϕ²-(ϕ-n))%10]`
--/
-
-namespace A198696.P17061262581069572294
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A308261 (SequenceMachineLib.roundAway (Real.goldenRatio ^ 2 - (Real.goldenRatio - (n : ℝ)))).toNat) 10
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A198696.P17061262581069572294
-
 /-! ## A198696.P5871677798141183136
 
 `∩[A066485(1+n), A233671(n+1)]`

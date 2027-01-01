@@ -8895,21 +8895,6 @@ end
 
 end A361172.P5198812507898745904
 
-/-! ## A361172.P2190874435856904431
-
-`A144328(A185180(2*(n+1))%A134382(2*n+5))`
--/
-
-namespace A361172.P2190874435856904431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144328 (Int.tmod (A185180 (2 * (n + 1))) (A134382 (2 * n + 5))).toNat
-
-end
-
-end A361172.P2190874435856904431
-
 /-!
 # A361173: Numbers k such that, in base 4, the greatest prime less than 4^k and the least prime greater than 4^k have no common digit.
 

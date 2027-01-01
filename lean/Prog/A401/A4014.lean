@@ -50,7 +50,6 @@ import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -3331,21 +3330,6 @@ end A401446.P14554525776756508987
 
 The programs for A401450, there is no canonical definition to state claims against.
 -/
-
-/-! ## A401450.P3507774320963520190
-
-`A111854(A000037(n+1)%A308193(n+1))`
--/
-
-namespace A401450.P3507774320963520190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111854 (Int.tmod (A000037 (n + 1)) (A308193 (n + 1))).toNat
-
-end
-
-end A401450.P3507774320963520190
 
 /-! ## A401450.P4175843545394360167
 

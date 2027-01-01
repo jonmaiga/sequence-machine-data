@@ -56,6 +56,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -100,7 +101,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4595,21 +4595,6 @@ end
 
 end A292050.P12486671677687673381
 
-/-! ## A292050.P9558327378373023443
-
-`A037143(A318991(n+1)%A355732(2*n+3))`
--/
-
-namespace A292050.P9558327378373023443
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037143 (Int.tmod (A318991 (n + 1)) (A355732 (2 * n + 3))).toNat
-
-end
-
-end A292050.P9558327378373023443
-
 /-! ## A292050.P821836248771940168
 
 `eq[A197219(A000001(n)), A325825(3*n+5)]`
@@ -8693,21 +8678,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A292086.P16233511083426379602
-
-/-! ## A292086.P18133938099509139838
-
-`A069772(A107424(n+1)%A170890(3*n+4))`
--/
-
-namespace A292086.P18133938099509139838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069772 (Int.tmod (A107424 (n + 1)) (A170890 (3 * n + 4))).toNat
-
-end
-
-end A292086.P18133938099509139838
 
 /-!
 # A292087: Limit of the number of (unlabeled) rooted trees without unary nodes where n is the difference between the number of leaves and the maximal outdegree as the tree size increases.

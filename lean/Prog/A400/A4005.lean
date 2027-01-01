@@ -26,6 +26,7 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
@@ -44,7 +45,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -1011,29 +1011,6 @@ namespace A400523
 /-- `A043044(n+1)%A001511(A197680(n+1))` -/
 def P18107257644997045618.Spec : Prop :=
   ∀ n, P18107257644997045618.a n = A400523 (n + 1)
-
-end A400523
-
-/-! ## A400523.P5789842684950659802
-
-`val(A366762(n+1)%A252753(A366762(n+1)²), 2)`
--/
-
-namespace A400523.P5789842684950659802
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (Int.tmod (A366762 (n + 1)) (A252753 (A366762 (n + 1) ^ 2).toNat)).toNat 2
-
-end
-
-end A400523.P5789842684950659802
-
-namespace A400523
-
-/-- `val(A366762(n+1)%A252753(A366762(n+1)²), 2)` -/
-def P5789842684950659802.Spec : Prop :=
-  ∀ n, (P5789842684950659802.a n : ℤ) = A400523 (n + 1)
 
 end A400523
 

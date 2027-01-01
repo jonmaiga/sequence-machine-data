@@ -87,6 +87,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -97,7 +98,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references
@@ -10798,21 +10798,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A199333.P12684252227737223132
-
-/-! ## A199333.P17911445505610172818
-
-`A005728(A004247(n)%A136121(n))`
--/
-
-namespace A199333.P17911445505610172818
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005728 (Int.tmod (A004247 n) (A136121 n)).toNat
-
-end
-
-end A199333.P17911445505610172818
 
 /-! ## A199333.P13520148492352831026
 

@@ -4536,21 +4536,6 @@ end
 
 end A277463.P17645952372156477154
 
-/-! ## A277463.P7316909387419429979
-
-`A290824(A034856(n+1))%A159734(n+2)-A277464(n)`
--/
-
-namespace A277463.P7316909387419429979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A290824 (A034856 (n + 1)).toNat) (A159734 (n + 2)) - A277464 n
-
-end
-
-end A277463.P7316909387419429979
-
 /-!
 # A277464: Expansion of e.g.f. cosh(x)/(1 + LambertW(-x)).
 

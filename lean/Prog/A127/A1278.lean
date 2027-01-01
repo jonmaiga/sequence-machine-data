@@ -70,7 +70,6 @@ import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
@@ -93,7 +92,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2288,29 +2286,6 @@ def P8699260963573097451.Spec : Prop :=
 
 end A127822
 
-/-! ## A127822.P9481485809843032480
-
-`A111967(n%(n+1))^2`
--/
-
-namespace A127822.P9481485809843032480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A111967 (n % (n + 1)) ^ 2
-
-end
-
-end A127822.P9481485809843032480
-
-namespace A127822
-
-/-- `A111967(n%(n+1))^2` -/
-def P9481485809843032480.Spec : Prop :=
-  ∀ n, P9481485809843032480.a n = A127822 n
-
-end A127822
-
 /-! ## A127822.P10864602155220164781
 
 `and(1, ∑[A115236(abs(1-n))])`
@@ -2458,24 +2433,6 @@ end A127823.P12934761370623455881
 
 The programs for A127824, there is no canonical definition to state claims against.
 -/
-
-/-! ## A127824.P8422478306649504462
-
-`A088975(n)%∑[A270929(n+3)]`
--/
-
-namespace A127824.P8422478306649504462
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A270929 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088975 n) (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A127824.P8422478306649504462
 
 /-! ## A127824.P8450435540700095503
 
@@ -3349,21 +3306,6 @@ end A127835.P6945530258452750752
 
 The programs for A127836, there is no canonical definition to state claims against.
 -/
-
-/-! ## A127836.P5303464435923948779
-
-`A119473(A119469(n+1)%A119481(n+1))`
--/
-
-namespace A127836.P5303464435923948779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A119473 (Int.tmod (A119469 (n + 1)) (A119481 (n + 1))).toNat
-
-end
-
-end A127836.P5303464435923948779
 
 /-! ## A127836.P16808550672627436951
 

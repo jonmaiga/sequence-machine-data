@@ -6821,21 +6821,6 @@ end
 
 end A190161.P13956538952640779973
 
-/-! ## A190161.P11387375416878228558
-
-`A187257(n)+A187257(n)%A167539(n+1)`
--/
-
-namespace A190161.P11387375416878228558
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187257 n + Int.tmod (A187257 n) (A167539 (n + 1))
-
-end
-
-end A190161.P11387375416878228558
-
 /-!
 # A190162: Number of peakless Motzkin paths of length n containing no subwords of type dh^ju (j>=1), where u=(1,1), h=(1,0), and d=(1,-1) (can be easily expressed using RNA secondary structure terminology).
 
@@ -6958,21 +6943,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190163.P2944201347945573024
-
-/-! ## A190163.P12614155029826288062
-
-`A187259(n)-(A187257(n)+A187257(n)%A167539(n+1))`
--/
-
-namespace A190163.P12614155029826288062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A187259 n - (A187257 n + Int.tmod (A187257 n) (A167539 (n + 1)))
-
-end
-
-end A190163.P12614155029826288062
 
 /-! ## A190163.P13785712879043173930
 

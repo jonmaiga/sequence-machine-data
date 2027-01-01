@@ -27,7 +27,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
@@ -4760,21 +4759,6 @@ end
 
 end A286539.P17313109045802307753
 
-/-! ## A286539.P11532286159889183702
-
-`A286545(A286538(n+1)%A317534(3*n+2))`
--/
-
-namespace A286539.P11532286159889183702
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A286545 (Int.tmod (A286538 (n + 1)) (A317534 (3 * n + 2))).toNat
-
-end
-
-end A286539.P11532286159889183702
-
 /-! ## A286539.P10729872221352466813
 
 `A246029(A267111(n+1))-A001065(A292112(n+1))`
@@ -4903,21 +4887,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286542.P8968535090167412354
-
-/-! ## A286542.P10030508814438594031
-
-`A025487(A286543(n)%A182160(3*n+5))`
--/
-
-namespace A286542.P10030508814438594031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025487 (Int.tmod (A286543 n) (A182160 (3 * n + 5))).toNat
-
-end
-
-end A286542.P10030508814438594031
 
 /-!
 # A286543: Restricted growth sequence of A286542.

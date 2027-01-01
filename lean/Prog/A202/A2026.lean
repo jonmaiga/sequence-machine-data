@@ -2245,21 +2245,6 @@ end
 
 end A202641.P910979668051294527
 
-/-! ## A202641.P10154918264400813287
-
-`A204193(n+3)+A204193(n+3)%A204193(n+4)`
--/
-
-namespace A202641.P10154918264400813287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A204193 (n + 3) + Int.tmod (A204193 (n + 3)) (A204193 (n + 4))
-
-end
-
-end A202641.P10154918264400813287
-
 /-! ## A202641.P14818018712693256363
 
 `A202647(∑[n+1]+2)`
@@ -3591,21 +3576,6 @@ end A202674
 
 The programs for A202676, there is no canonical definition to state claims against.
 -/
-
-/-! ## A202676.P13495540405124522410
-
-`A001614(A335056(n+1)%A093552(n))`
--/
-
-namespace A202676.P13495540405124522410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001614 (Int.tmod (A335056 (n + 1)) (A093552 n)).toNat
-
-end
-
-end A202676.P13495540405124522410
 
 /-! ## A202676.P10208686584192959931
 

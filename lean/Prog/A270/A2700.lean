@@ -72,6 +72,7 @@ import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -4176,21 +4177,6 @@ end
 
 end A270020.P13630473559357013082
 
-/-! ## A270020.P1919172566927302104
-
-`A270018(n%A002378(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270020.P1919172566927302104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270018 (Int.tmod (n : ℤ) (A002378 n)).toNat + a (n - 1)
-
-end
-
-end A270020.P1919172566927302104
-
 /-! ## A270020.P1924614113186497396
 
 `A270018(gcd(n, A002378(n)))+a(n-1)` with `a(0)=1`
@@ -4696,21 +4682,6 @@ end A270026.P1221249858353830750
 
 The programs for A270028, there is no canonical definition to state claims against.
 -/
-
-/-! ## A270028.P10336256007142514079
-
-`A216194(A007494(n+1)%A270041(2*n+7))`
--/
-
-namespace A270028.P10336256007142514079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A216194 (Int.tmod (A007494 (n + 1)) (A270041 (2 * n + 7))).toNat
-
-end
-
-end A270028.P10336256007142514079
 
 /-! ## A270028.P11456643238185653092
 
@@ -8056,29 +8027,6 @@ def P5341650608354992352.Spec : Prop :=
 
 end A270081
 
-/-! ## A270081.P9987582518100768055
-
-`a(n-1)+A270079(n)%A069097(n+2)` with `a(0)=1`
--/
-
-namespace A270081.P9987582518100768055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A270079 n) (A069097 (n + 2))
-
-end
-
-end A270081.P9987582518100768055
-
-namespace A270081
-
-/-- `a(n-1)+A270079(n)%A069097(n+2)` -/
-def P9987582518100768055.Spec : Prop :=
-  ∀ n, P9987582518100768055.a n = A270081 n
-
-end A270081
-
 /-! ## A270081.P15066861989675676093
 
 `A270079(A002264(3*n))+a(n-1)` with `a(0)=1`
@@ -10126,29 +10074,6 @@ theorem P8084900672685152525.correct : P8084900672685152525.Spec := by
 
 end A270089
 
-/-! ## A270089.P8623307790591081784
-
-`a(n-1)+A270087(n)%A036689(n+1)` with `a(0)=1`
--/
-
-namespace A270089.P8623307790591081784
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A270087 n) (A036689 (n + 1))
-
-end
-
-end A270089.P8623307790591081784
-
-namespace A270089
-
-/-- `a(n-1)+A270087(n)%A036689(n+1)` -/
-def P8623307790591081784.Spec : Prop :=
-  ∀ n, P8623307790591081784.a n = A270089 n
-
-end A270089
-
 /-! ## A270089.P13811129172492598394
 
 `∑[∑[A270090(abs(1-n))]]`
@@ -10541,21 +10466,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A270093.P5000266712031558557
-
-/-! ## A270093.P1926000604237661664
-
-`A270091(n%A008585(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A270093.P1926000604237661664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A270091 (Int.tmod (n : ℤ) (A008585 n)).toNat + a (n - 1)
-
-end
-
-end A270093.P1926000604237661664
 
 /-! ## A270093.P12844265391271073761
 

@@ -1054,21 +1054,6 @@ end
 
 end A287212.P9178132548156732690
 
-/-! ## A287212.P5431838856404077006
-
-`A008585(A285885(n+1)%A020449(n+1))`
--/
-
-namespace A287212.P5431838856404077006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008585 (Int.tmod (A285885 (n + 1)) (A020449 (n + 1))).toNat
-
-end
-
-end A287212.P5431838856404077006
-
 /-!
 # A287214: Number A(n,k) of set partitions of [n] such that for each block all absolute differences between consecutive elements are <= k; square array A(n,k), n>=0, k>=0, read by antidiagonals.
 
@@ -1134,21 +1119,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287214.P12916036976560243821
-
-/-! ## A287214.P18284431338709711018
-
-`A295679(n)%A002907(n)`
--/
-
-namespace A287214.P18284431338709711018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A295679 n) (A002907 n)
-
-end
-
-end A287214.P18284431338709711018
 
 /-!
 # A287216: Number A(n,k) of set partitions of [n] such that all absolute differences between least elements of consecutive blocks are <= k; square array A(n,k), n>=0, k>=0, read by antidiagonals.
@@ -1257,21 +1227,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287217.P10024346794996403291
-
-/-! ## A287217.P3619446725451322994
-
-`A223036(A079411(3*n+4)%A079385(n+1))`
--/
-
-namespace A287217.P3619446725451322994
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A223036 (Int.tmod (A079411 (3 * n + 4)) (A079385 (n + 1))).toNat
-
-end
-
-end A287217.P3619446725451322994
 
 /-! ## A287217.P5700059748042307456
 
@@ -4151,28 +4106,6 @@ end
 
 end A287272.P14758041618383144376
 
-/-! ## A287272.P10489715070090662431
-
-`(comp[∑[5*n+2]]-n)%6`
--/
-
-namespace A287272.P10489715070090662431
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5 * n + 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)) 6
-
-end
-
-end A287272.P10489715070090662431
-
 /-!
 # A287273: Consider all ways of writing the composite Fibonacci number A090206(n+3) as product of two divisors d1*d2 = d3*d4 = ... The sequence a(n) gives the minimum sums of {d1+d2, d3+d4,...}.
 
@@ -5985,21 +5918,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287291.P157042470561493644
-
-/-! ## A287291.P5243177279460311715
-
-`and(A287982(n)%A300161(2*n+3), A288125(n))`
--/
-
-namespace A287291.P5243177279460311715
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (Int.tmod (A287982 n) (A300161 (2 * n + 3))) (A288125 n)
-
-end
-
-end A287291.P5243177279460311715
 
 /-! ## A287291.P16379680602833049450
 

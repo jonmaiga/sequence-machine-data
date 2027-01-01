@@ -1619,32 +1619,6 @@ def P17614757148305562815.Spec : Prop :=
 
 end A203531
 
-/-! ## A203531.P8272664948463304565
-
-`runs[or(n+n, n)%3]%17`
--/
-
-namespace A203531.P8272664948463304565
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.lor (n + n) n % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) n) % 17
-
-end
-
-end A203531.P8272664948463304565
-
-namespace A203531
-
-/-- `runs[or(n+n, n)%3]%17` -/
-def P8272664948463304565.Spec : Prop :=
-  ∀ n, (P8272664948463304565.a n : ℤ) = A203531 n
-
-end A203531
-
 /-! ## A203531.P2360826308587149944
 
 `runs[and(4, A071053(n))]`

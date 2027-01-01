@@ -2646,21 +2646,6 @@ end
 
 end A378738.P1631908747527441823
 
-/-! ## A378738.P1148198208884639489
-
-`A378737(n+1)%A089686(n)`
--/
-
-namespace A378738.P1148198208884639489
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A378737 (n + 1)) (A089686 n)
-
-end
-
-end A378738.P1148198208884639489
-
 /-!
 # A378739: A378664(k) computed for those primitively abundant numbers k for which A378664(k) is less than the largest proper divisor of k.
 
@@ -8944,21 +8929,6 @@ end A378792.P10632007817932889500
 
 The programs for A378794, there is no canonical definition to state claims against.
 -/
-
-/-! ## A378794.P15256886302467819647
-
-`(A359157(n+1)%A179513(n+5))²`
--/
-
-namespace A378794.P15256886302467819647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A359157 (n + 1)) (A179513 (n + 5)) ^ 2
-
-end
-
-end A378794.P15256886302467819647
 
 /-! ## A378794.P1901002808120318257
 

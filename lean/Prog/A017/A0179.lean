@@ -25,7 +25,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
@@ -41,7 +40,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B002.C000
 import Seq.B002.C002
@@ -66,7 +64,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C013
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -4855,29 +4853,6 @@ namespace A017920
 /-- `record[round(sqrt(A097756(n+1)))]` -/
 def P7280230462814622514.Spec : Prop :=
   ∀ n, P7280230462814622514.a n = A017920 n
-
-end A017920
-
-/-! ## A017920.P8968455600634732216
-
-`round(sqrt(5^n))%A183712(n+1)`
--/
-
-namespace A017920.P8968455600634732216
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (5 ^ n : ℝ))) (A183712 (n + 1))
-
-end
-
-end A017920.P8968455600634732216
-
-namespace A017920
-
-/-- `round(sqrt(5^n))%A183712(n+1)` -/
-def P8968455600634732216.Spec : Prop :=
-  ∀ n, P8968455600634732216.a n = A017920 n
 
 end A017920
 
@@ -26129,29 +26104,6 @@ namespace A017989
 /-- `ceil(A017990(2*n)/A017990(n))` -/
 def P301980775416269851.Spec : Prop :=
   ∀ n, P301980775416269851.a n = A017989 n
-
-end A017989
-
-/-! ## A017989.P10735141363164618971
-
-`round(5^(n/3))%A163063(n)`
--/
-
-namespace A017989.P10735141363164618971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((5 : ℝ) ^ ((n : ℚ) / 3 : ℝ))) (A163063 n)
-
-end
-
-end A017989.P10735141363164618971
-
-namespace A017989
-
-/-- `round(5^(n/3))%A163063(n)` -/
-def P10735141363164618971.Spec : Prop :=
-  ∀ n, P10735141363164618971.a n = A017989 n
 
 end A017989
 

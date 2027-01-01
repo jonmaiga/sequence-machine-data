@@ -4347,32 +4347,6 @@ def P15825790498814285016.Spec : Prop :=
 
 end A277550
 
-/-! ## A277550.P10387916208159162914
-
-`record[(n+1)/A277543((n+1)%A277548(n+1))]`
--/
-
-namespace A277550.P10387916208159162914
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (A277543 (Int.tmod (n + 1 : ℤ) (A277548 (n + 1))).toNat : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A277550.P10387916208159162914
-
-namespace A277550
-
-/-- `record[(n+1)/A277543((n+1)%A277548(n+1))]` -/
-def P10387916208159162914.Spec : Prop :=
-  ∀ n, P10387916208159162914.a n = (A277550 (n + 1) : ℚ)
-
-end A277550
-
 /-! ## A277550.P11686681569640605918
 
 `eq[2, A277543(A004277(n))]`
@@ -6824,21 +6798,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A277566.P13571193950845095078
-
-/-! ## A277566.P8921244359629869868
-
-`A070861(A246091(n+1)%A153664(n+1))`
--/
-
-namespace A277566.P8921244359629869868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070861 (Int.tmod (A246091 (n + 1)) (A153664 (n + 1))).toNat
-
-end
-
-end A277566.P8921244359629869868
 
 /-! ## A277566.P17946078920169071186
 
@@ -12201,36 +12160,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A277595.P13294194724072807257
-
-/-! ## A277595.P13016693908536641486
-
-`A277601(n+1)+A277601(n+1)%A104675(n)`
--/
-
-namespace A277595.P13016693908536641486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277601 (n + 1) + Int.tmod (A277601 (n + 1)) (A104675 n)
-
-end
-
-end A277595.P13016693908536641486
-
-/-! ## A277595.P1415510962040723519
-
-`A277601(n+1)+A277601((n+1)%A000040(n+1))`
--/
-
-namespace A277595.P1415510962040723519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277601 (n + 1) + A277601 (Int.tmod (n + 1 : ℤ) (A000040 (n + 1))).toNat
-
-end
-
-end A277595.P1415510962040723519
 
 /-! ## A277595.P11482398131702896177
 

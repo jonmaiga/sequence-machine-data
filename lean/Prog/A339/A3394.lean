@@ -34,6 +34,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
 import Seq.B000.C045
@@ -6909,32 +6910,6 @@ def P9919402971617041018.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P9919402971617041018.correct : P9919402971617041018.Spec := by
   sequence_tactic Tactics.keepers_merged [A339483] [A339483.P9919402971617041018.f1, A339483.P9919402971617041018.f2, A339483.P9919402971617041018.a, A339483.P797388226000704005.a] []
-
-end A339483
-
-/-! ## A339483.P9805799043315296971
-
-`∑[n%(n+1)+(2*n)^3]`
--/
-
-namespace A339483.P9805799043315296971
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) + (2 * n) ^ 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339483.P9805799043315296971
-
-namespace A339483
-
-/-- `∑[n%(n+1)+(2*n)^3]` -/
-def P9805799043315296971.Spec : Prop :=
-  ∀ n, (P9805799043315296971.a n : ℤ) = A339483 n
 
 end A339483
 

@@ -2633,21 +2633,6 @@ end
 
 end A266417.P12651297049806107341
 
-/-! ## A266417.P9893107541291707859
-
-`A246377(A266637(n+1)%A128933(n+1))`
--/
-
-namespace A266417.P9893107541291707859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246377 (Int.tmod (A266637 (n + 1)) (A128933 (n + 1))).toNat
-
-end
-
-end A266417.P9893107541291707859
-
 /-!
 # A266418: Permutation of natural numbers: a(1) = 1, a(2n) = A266410(a(n)), a(2n+1) = A266409(1+a(n)).
 
@@ -10752,21 +10737,6 @@ end A266469.P13406019240754253520
 
 The programs for A266470, there is no canonical definition to state claims against.
 -/
-
-/-! ## A266470.P15696324211708927991
-
-`A005524(A074909(n)%A377287(3*n+1))`
--/
-
-namespace A266470.P15696324211708927991
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005524 (Int.tmod (A074909 n) (A377287 (3 * n + 1))).toNat
-
-end
-
-end A266470.P15696324211708927991
 
 /-! ## A266470.P9770046448732240677
 

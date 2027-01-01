@@ -64,7 +64,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -1565,21 +1564,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A088416.P6786885479630131618
-
-/-! ## A088416.P15888415194286923660
-
-`A243056(A088415(n+1)%A042060(n))`
--/
-
-namespace A088416.P15888415194286923660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A243056 (Int.tmod (A088415 (n + 1)) (A042060 n)).toNat
-
-end
-
-end A088416.P15888415194286923660
 
 /-!
 # A088417: a(n) = A088339(n)/3.
@@ -3638,29 +3622,6 @@ namespace A088434
 /-- `A198277(n)%A045778(n+1)` -/
 def P11027877537057446156.Spec : Prop :=
   ∀ n, P11027877537057446156.a n = A088434 (n + 1)
-
-end A088434
-
-/-! ## A088434.P9591806061652385108
-
-`A318286(A181819(n+1))%A038664(n+1)-1`
--/
-
-namespace A088434.P9591806061652385108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318286 (A181819 (n + 1)).toNat) (A038664 (n + 1)) - 1
-
-end
-
-end A088434.P9591806061652385108
-
-namespace A088434
-
-/-- `A318286(A181819(n+1))%A038664(n+1)-1` -/
-def P9591806061652385108.Spec : Prop :=
-  ∀ n, P9591806061652385108.a n = A088434 (n + 1)
 
 end A088434
 
@@ -9330,27 +9291,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A088479.P13682311859528564708
-
-/-!
-# A088480: Numbers n such that the lunar product of the distinct lunar prime divisors of n is >= n.
-
-The programs for A088480, there is no canonical definition to state claims against.
--/
-
-/-! ## A088480.P9112991308133837095
-
-`n%69+1`
--/
-
-namespace A088480.P9112991308133837095
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 69 + 1
-
-end
-
-end A088480.P9112991308133837095
 
 /-!
 # A088481: Numbers n such that the lunar product of the distinct lunar prime divisors of n is > n.

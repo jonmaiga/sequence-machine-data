@@ -454,32 +454,6 @@ def P16396461873712888708.Spec : Prop :=
 
 end A086601
 
-/-! ## A086601.P3989371762504103697
-
-`(∑[n]+1)^(2%(n+2))`
--/
-
-namespace A086601.P3989371762504103697
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j + 1) ^ (2 % (n + 2))
-
-end
-
-end A086601.P3989371762504103697
-
-namespace A086601
-
-/-- `(∑[n]+1)^(2%(n+2))` -/
-def P3989371762504103697.Spec : Prop :=
-  ∀ n, (P3989371762504103697.a n : ℤ) = A086601 n
-
-end A086601
-
 /-! ## A086601.P8696114771175042862
 
 `(∑[n]+1)^gcd(2, 2*n)`
@@ -3426,21 +3400,6 @@ end A086616
 
 The programs for A086617, there is no canonical definition to state claims against.
 -/
-
-/-! ## A086617.P1815310452642135448
-
-`A108359(n%A156587(n))-A101164(n)`
--/
-
-namespace A086617.P1815310452642135448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108359 (Int.tmod (n : ℤ) (A156587 n)).toNat - A101164 n
-
-end
-
-end A086617.P1815310452642135448
 
 /-! ## A086617.P12620506884170043421
 

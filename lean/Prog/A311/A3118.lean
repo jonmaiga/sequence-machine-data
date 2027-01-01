@@ -4071,21 +4071,6 @@ end
 
 end A311828.P9853058708876856877
 
-/-! ## A311828.P8458460277438481705
-
-`A065033(A289129(4*n+2)%A247421(5*n+1))`
--/
-
-namespace A311828.P8458460277438481705
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065033 (Int.tmod (A289129 (4 * n + 2)) (A247421 (5 * n + 1))).toNat
-
-end
-
-end A311828.P8458460277438481705
-
 /-!
 # A311829: Coordination sequence Gal.6.305.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 

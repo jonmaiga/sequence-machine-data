@@ -1769,21 +1769,6 @@ end
 
 end A254524.P720408118306588164
 
-/-! ## A254524.P6920264277670624861
-
-`dr(A263019(n+1)%A263035(n+1))`
--/
-
-namespace A254524.P6920264277670624861
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A263019 (n + 1)) (A263035 (n + 1)))
-
-end
-
-end A254524.P6920264277670624861
-
 /-!
 # A254525: Expansion of f(-x^2)^2 * f(-x, x^2) / f(x^3)^3 in powers of x where f(,) is Ramanujan's general theta function.
 
@@ -3175,29 +3160,6 @@ def P2568766935472389435.Spec : Prop :=
 theorem P2568766935472389435.correct : P2568766935472389435.Spec := by
   intro n
   simp only [A254531, Nat.add_sub_cancel]
-
-end A254531
-
-/-! ## A254531.P5792339368673260037
-
-`A003056(A340854(n+1)%A252325(n+1))`
--/
-
-namespace A254531.P5792339368673260037
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A340854 (n + 1)) (A252325 (n + 1))).toNat
-
-end
-
-end A254531.P5792339368673260037
-
-namespace A254531
-
-/-- `A003056(A340854(n+1)%A252325(n+1))` -/
-def P5792339368673260037.Spec : Prop :=
-  ∀ n, P5792339368673260037.a n = A254531 (n + 27)
 
 end A254531
 

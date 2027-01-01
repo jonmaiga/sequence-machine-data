@@ -2764,21 +2764,6 @@ end
 
 end A248745.P6542866845630642280
 
-/-! ## A248745.P13692462221245654397
-
-`A034303(n+5)%A171399(2*n+3)`
--/
-
-namespace A248745.P13692462221245654397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A034303 (n + 5)) (A171399 (2 * n + 3))
-
-end
-
-end A248745.P13692462221245654397
-
 /-!
 # A248746: a(n) is the index k of the greatest prime divisor A002313(k) of n^2 + 1.
 

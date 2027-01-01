@@ -3096,21 +3096,6 @@ end A138112
 The programs for A138113, there is no canonical definition to state claims against.
 -/
 
-/-! ## A138113.P8101228873009796797
-
-`A061799(A140410(n+1)%A213677(n+1))`
--/
-
-namespace A138113.P8101228873009796797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061799 (Int.tmod (A140410 (n + 1)) (A213677 (n + 1))).toNat
-
-end
-
-end A138113.P8101228873009796797
-
 /-! ## A138113.P3371126360537308226
 
 `A322372(A263641(n+1))`
@@ -5658,21 +5643,6 @@ end A138135.P2893442244415637219
 The programs for A138136, there is no canonical definition to state claims against.
 -/
 
-/-! ## A138136.P4026362722192561088
-
-`A182711(n+1)%A196112(n+1)`
--/
-
-namespace A138136.P4026362722192561088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182711 (n + 1)) (A196112 (n + 1))
-
-end
-
-end A138136.P4026362722192561088
-
 /-! ## A138136.P12019659260031640783
 
 `A182711(1+n)+A000007(A008000(n))`
@@ -5717,21 +5687,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138136.P259360164522549279
-
-/-! ## A138136.P6774637919716555129
-
-`A182711(n+1)%A234140(A135278(n))`
--/
-
-namespace A138136.P6774637919716555129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A182711 (n + 1)) (A234140 (A135278 n).toNat)
-
-end
-
-end A138136.P6774637919716555129
 
 /-! ## A138136.P6570977315247192258
 
@@ -7323,29 +7278,6 @@ namespace A138145
 /-- `A305989(or(1, A147596(n+1)))` -/
 def P16886939088464333897.Spec : Prop :=
   ∀ n, P16886939088464333897.a n = A138145 (n + 1)
-
-end A138145
-
-/-! ## A138145.P17950322377956197802
-
-`A215256(A147596(n+1)%ceil(tanh(n)+10^n))`
--/
-
-namespace A138145.P17950322377956197802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A215256 (Int.tmod (A147596 (n + 1)) ⌈Real.tanh (n : ℝ) + (10 ^ n : ℝ)⌉).toNat
-
-end
-
-end A138145.P17950322377956197802
-
-namespace A138145
-
-/-- `A215256(A147596(n+1)%ceil(tanh(n)+10^n))` -/
-def P17950322377956197802.Spec : Prop :=
-  ∀ n, P17950322377956197802.a n = A138145 (n + 1)
 
 end A138145
 

@@ -2974,21 +2974,6 @@ end
 
 end A209235.P10360795092500848125
 
-/-! ## A209235.P11980833250947819713
-
-`A004736(A133805(n)%A127400(n+3))`
--/
-
-namespace A209235.P11980833250947819713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004736 (Int.tmod (A133805 n) (A127400 (n + 3))).toNat
-
-end
-
-end A209235.P11980833250947819713
-
 /-!
 # A209236: List of integers m>0 with m-1 and m+1 both prime, and m-2, m, m+2 all practical.
 

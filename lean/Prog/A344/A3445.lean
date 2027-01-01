@@ -20,7 +20,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -45,7 +44,6 @@ import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -1845,35 +1843,6 @@ def P3452246298222240477.Spec : Prop :=
 
 end A344517
 
-/-! ## A344517.P14306968352946659628
-
-`round(∏[sqrt(ratio[n+2])])%9`
--/
-
-namespace A344517.P14306968352946659628
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt ((f2 (n + 1) : ℚ) / (f2 n : ℚ) : ℝ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (∏ j ∈ Finset.range (n + 1), f1 j)) 9
-
-end
-
-end A344517.P14306968352946659628
-
-namespace A344517
-
-/-- `round(∏[sqrt(ratio[n+2])])%9` -/
-def P14306968352946659628.Spec : Prop :=
-  ∀ n, P14306968352946659628.a n = A344517 (n + 4)
-
-end A344517
-
 /-! ## A344517.P8173239169801312271
 
 `and(39, round(∏[sqrt(ratio[n+2])]))`
@@ -1962,21 +1931,6 @@ end A344518.P15904343620591491899
 
 The programs for A344519, there is no canonical definition to state claims against.
 -/
-
-/-! ## A344519.P2341028682994246361
-
-`A344518(A080681(n+1)%A109178(n+1))`
--/
-
-namespace A344519.P2341028682994246361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344518 (Int.tmod (A080681 (n + 1)) (A109178 (n + 1))).toNat
-
-end
-
-end A344519.P2341028682994246361
 
 /-! ## A344519.P8731591414086013287
 
@@ -6325,12 +6279,12 @@ def P7399090778941784999.Spec : Prop :=
 
 end A344575
 
-/-! ## A344575.P18061556302757989114
+/-! ## A344575.P9762864103715566886
 
-`∏{e}[n+1, #+1]+∑{d}[∏{p}[n+1, #], (n+1)/#]-∏{p}[n+1, 2%(#+1)]`
+`∏{e}[n+1, #+1]+∑{d}[∏{p}[n+1, #], (n+1)/#]-∏{p}[n+1, 2]`
 -/
 
-namespace A344575.P18061556302757989114
+namespace A344575.P9762864103715566886
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -6346,17 +6300,17 @@ def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℚ) + (∑ d ∈ Nat.divisors (f2 n), (n + 1 : ℚ) / (d : ℚ) - ((∏ p ∈ Nat.primeFactors (f4 n), 2 % (p + 1) : ℕ) : ℚ))
+  ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℚ) + (∑ d ∈ Nat.divisors (f2 n), (n + 1 : ℚ) / (d : ℚ) - ((∏ p ∈ Nat.primeFactors (f4 n), 2 : ℕ) : ℚ))
 
 end
 
-end A344575.P18061556302757989114
+end A344575.P9762864103715566886
 
 namespace A344575
 
-/-- `∏{e}[n+1, #+1]+∑{d}[∏{p}[n+1, #], (n+1)/#]-∏{p}[n+1, 2%(#+1)]` -/
-def P18061556302757989114.Spec : Prop :=
-  ∀ n, P18061556302757989114.a n = (A344575 (n + 1) : ℚ)
+/-- `∏{e}[n+1, #+1]+∑{d}[∏{p}[n+1, #], (n+1)/#]-∏{p}[n+1, 2]` -/
+def P9762864103715566886.Spec : Prop :=
+  ∀ n, P9762864103715566886.a n = (A344575 (n + 1) : ℚ)
 
 end A344575
 

@@ -1800,21 +1800,6 @@ end
 
 end A164224.P10891833746039447268
 
-/-! ## A164224.P10485303336083471377
-
-`A164231(n)%A267500(n+2)²`
--/
-
-namespace A164224.P10485303336083471377
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A164231 n) (A267500 (n + 2) ^ 2)
-
-end
-
-end A164224.P10485303336083471377
-
 /-!
 # A164225: Number of binary strings of length n with equal numbers of 00010 and 11001 substrings.
 
@@ -2923,24 +2908,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164241.P3000921381371801688
-
-/-! ## A164241.P13232604966083424311
-
-`2*A164251(n)%p?[A000032(n)]-A164250(n)`
--/
-
-namespace A164241.P13232604966083424311
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000032 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * Int.tmod (A164251 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) - A164250 n
-
-end
-
-end A164241.P13232604966083424311
 
 /-!
 # A164242: Number of binary strings of length n with equal numbers of 00100 and 10101 substrings.
@@ -7054,32 +7021,6 @@ namespace A164276
 /-- `filter[sqrt(n)*sqrt(n), A292438(#)]` -/
 def P8931209847026733080.Spec : Prop :=
   ∀ n, P8931209847026733080.a n = (A164276 (n + 1) : ℝ)
-
-end A164276
-
-/-! ## A164276.P3511120560109761176
-
-`record[A292438(n%(n+1))*n]`
--/
-
-namespace A164276.P3511120560109761176
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A292438 (n % (n + 1)) * (n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A164276.P3511120560109761176
-
-namespace A164276
-
-/-- `record[A292438(n%(n+1))*n]` -/
-def P3511120560109761176.Spec : Prop :=
-  ∀ n, P3511120560109761176.a n = A164276 (n + 1)
 
 end A164276
 

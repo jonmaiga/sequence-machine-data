@@ -51,7 +51,6 @@ import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
@@ -2646,29 +2645,6 @@ def P8528070185877292357.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P8528070185877292357.correct : P8528070185877292357.Spec := by
   sequence_tactic Tactics.unfold_references [A032616] [A032616.P8528070185877292357.a, A032616.P17004683288078199390.a] [A032615, A032615.P7004375319683963035.a, A135607, A135607.P16978739446351322344.a] {features := []}
-
-end A032616
-
-/-! ## A032616.P2975196657114705698
-
-`floor(n*n/π)%A000108(n)`
--/
-
-namespace A032616.P2975196657114705698
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n : ℝ) * ((n : ℝ) / Real.pi)⌋ (A000108 n)
-
-end
-
-end A032616.P2975196657114705698
-
-namespace A032616
-
-/-- `floor(n*n/π)%A000108(n)` -/
-def P2975196657114705698.Spec : Prop :=
-  ∀ n, P2975196657114705698.a n = A032616 n
 
 end A032616
 
@@ -7407,21 +7383,6 @@ end
 
 end A032669.P13992465149009976927
 
-/-! ## A032669.P8226281945343449775
-
-`A007775(A030303(n+1)%A233332(2*n+3))`
--/
-
-namespace A032669.P8226281945343449775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007775 (Int.tmod (A030303 (n + 1)) (A233332 (2 * n + 3))).toNat
-
-end
-
-end A032669.P8226281945343449775
-
 /-! ## A032669.P17561526567394536858
 
 `A038604(comp[n²])%A088077(n+1)`
@@ -7521,21 +7482,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032672.P10947688328205446738
-
-/-! ## A032672.P17148273777996765384
-
-`A151800(A001481(3*n+5)%A116884(2*n+5))`
--/
-
-namespace A032672.P17148273777996765384
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151800 (Int.tmod (A001481 (3 * n + 5)) (A116884 (2 * n + 5))).toNat
-
-end
-
-end A032672.P17148273777996765384
 
 /-!
 # A032673: Digit '1' concatenated with a(n) is a lucky number.

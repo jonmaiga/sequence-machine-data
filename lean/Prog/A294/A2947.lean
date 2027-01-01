@@ -36,7 +36,6 @@ import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
@@ -625,21 +624,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294707.P15151639703333662756
-
-/-! ## A294707.P12548655157071878244
-
-`A296089(A106228(n)%A098466(n+2))`
--/
-
-namespace A294707.P12548655157071878244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A296089 (Int.tmod (A106228 n) (A098466 (n + 2))).toNat
-
-end
-
-end A294707.P12548655157071878244
 
 /-!
 # A294708: Number of permutations of [n] avoiding {4231, 2143, 1234}.
@@ -5778,21 +5762,6 @@ end A294782
 
 The programs for A294783, there is no canonical definition to state claims against.
 -/
-
-/-! ## A294783.P8678836238804330571
-
-`A076885(A091533(n)%A119611(n))`
--/
-
-namespace A294783.P8678836238804330571
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076885 (Int.tmod (A091533 n) (A119611 n)).toNat
-
-end
-
-end A294783.P8678836238804330571
 
 /-! ## A294783.P10325383898661794574
 

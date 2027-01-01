@@ -11730,21 +11730,6 @@ end
 
 end A001172.P10111455073046153248
 
-/-! ## A001172.P16658124911200894767
-
-`A258713(n)+A258713(n%A219615(n))`
--/
-
-namespace A001172.P16658124911200894767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258713 n + A258713 (Int.tmod (n : ℤ) (A219615 n)).toNat
-
-end
-
-end A001172.P16658124911200894767
-
 /-! ## A001172.P17308712294506221578
 
 `A258713(A004526(n+n))+A258713(n)`
@@ -12614,21 +12599,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A001177.P8234494531579588733
-
-/-! ## A001177.P13880249952661766463
-
-`A001175(n+1)/A128924(A000124(n))%A027434(n+1)`
--/
-
-namespace A001177.P13880249952661766463
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001175 (n + 1) : ℚ) / (Int.tmod (A128924 (A000124 n).toNat) (A027434 (n + 1)) : ℚ)
-
-end
-
-end A001177.P13880249952661766463
 
 /-!
 # A001179: Leonardo logarithm of n.

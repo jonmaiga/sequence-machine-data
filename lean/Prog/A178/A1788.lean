@@ -1619,21 +1619,6 @@ end A178815
 The programs for A178819, there is no canonical definition to state claims against.
 -/
 
-/-! ## A178819.P2998687601846593494
-
-`A046816(A118758(n)%A172508(n+1))`
--/
-
-namespace A178819.P2998687601846593494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046816 (Int.tmod (A118758 n) (A172508 (n + 1))).toNat
-
-end
-
-end A178819.P2998687601846593494
-
 /-! ## A178819.P641570979288891999
 
 `A109672(∑[A274821(n)^A080300(2*(n+1))])`
@@ -7756,21 +7741,6 @@ end
 
 end A178867.P16125264832528951579
 
-/-! ## A178867.P17728661502444776610
-
-`A211350(n+1)%A002762(n)`
--/
-
-namespace A178867.P17728661502444776610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A211350 (n + 1)) (A002762 n)
-
-end
-
-end A178867.P17728661502444776610
-
 /-! ## A178867.P7204426341051710087
 
 `gcd(A145892(n), A211350(n+1))`
@@ -11354,29 +11324,6 @@ namespace A178893
 /-- `or(A016921(n)-1, n-1)+1` -/
 def P8115192315707005699.Spec : Prop :=
   ∀ n, P8115192315707005699.a n = A178893 n
-
-end A178893
-
-/-! ## A178893.P9677856547832719644
-
-`or(n, n/cot(atan(6)))%A000124(n+5)`
--/
-
-namespace A178893.P9677856547832719644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.lor (n : ℤ) (SequenceMachineLib.roundAway ((n : ℝ) / Real.cot (Real.arctan (6 : ℝ))))) (A000124 (n + 5))
-
-end
-
-end A178893.P9677856547832719644
-
-namespace A178893
-
-/-- `or(n, n/cot(atan(6)))%A000124(n+5)` -/
-def P9677856547832719644.Spec : Prop :=
-  ∀ n, P9677856547832719644.a n = A178893 n
 
 end A178893
 

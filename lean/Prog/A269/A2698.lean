@@ -32,6 +32,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
@@ -99,10 +100,8 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged
@@ -2795,21 +2794,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A269816.P13325880552908811218
-
-/-! ## A269816.P3834625004389168016
-
-`a(n-1)+A269814(n)%A022280(n)` with `a(0)=1`
--/
-
-namespace A269816.P3834625004389168016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A269814 n) (A022280 n)
-
-end
-
-end A269816.P3834625004389168016
 
 /-!
 # A269817: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 35", based on the 5-celled von Neumann neighborhood.
@@ -8832,29 +8816,29 @@ def P14696777413071263208.Spec : Prop :=
 
 end A269862
 
-/-! ## A269862.P5065415032745226640
+/-! ## A269862.P1490729106632609675
 
-`∑[and(1, A000005(A246269(n+1))+n+1)%3]`
+`∑[and(1, A000005(A246269(n+1))+n+1)]`
 -/
 
-namespace A269862.P5065415032745226640
+namespace A269862.P1490729106632609675
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.land 1 (A000005 (A246269 (n + 1)).toNat + (n + 1 : ℤ))) 3
+  Int.land 1 (A000005 (A246269 (n + 1)).toNat + (n + 1 : ℤ))
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A269862.P5065415032745226640
+end A269862.P1490729106632609675
 
 namespace A269862
 
-/-- `∑[and(1, A000005(A246269(n+1))+n+1)%3]` -/
-def P5065415032745226640.Spec : Prop :=
-  ∀ n, P5065415032745226640.a n = A269862 (n + 1)
+/-- `∑[and(1, A000005(A246269(n+1))+n+1)]` -/
+def P1490729106632609675.Spec : Prop :=
+  ∀ n, P1490729106632609675.a n = A269862 (n + 1)
 
 end A269862
 
@@ -9477,21 +9461,6 @@ end
 
 end A269874.P11947034756147383580
 
-/-! ## A269874.P18138676489493119168
-
-`A269872(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A269874.P18138676489493119168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A269872 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A269874.P18138676489493119168
-
 /-! ## A269874.P3646417430548824444
 
 `A269872(n)+a(A023443(n))` with `a(0)=1`
@@ -9982,29 +9951,6 @@ def P8146553385253321162.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8146553385253321162.correct : P8146553385253321162.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A269878] [A269878.P8146553385253321162.a, A269878.P13728270469944996308.f1, A269878.P13728270469944996308.a] [A269876, A269876.P7484206187499922827.a, A269879, A269879.P11216592577254974492.f1, A269879.P11216592577254974492.a]
-
-end A269878
-
-/-! ## A269878.P9988847520903909702
-
-`a(n-1)+A269876(n)%A174819(n+1)` with `a(0)=1`
--/
-
-namespace A269878.P9988847520903909702
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A269876 n) (A174819 (n + 1))
-
-end
-
-end A269878.P9988847520903909702
-
-namespace A269878
-
-/-- `a(n-1)+A269876(n)%A174819(n+1)` -/
-def P9988847520903909702.Spec : Prop :=
-  ∀ n, P9988847520903909702.a n = A269878 n
 
 end A269878
 

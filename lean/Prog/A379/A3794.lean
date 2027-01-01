@@ -82,7 +82,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -917,21 +916,6 @@ end A379412.P13663947027558679334
 The programs for A379413, there is no canonical definition to state claims against.
 -/
 
-/-! ## A379413.P13554603808280718627
-
-`A108173(n+1)-n%A269311(n+2)`
--/
-
-namespace A379413.P13554603808280718627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108173 (n + 1) - Int.tmod (n : ℤ) (A269311 (n + 2))
-
-end
-
-end A379413.P13554603808280718627
-
 /-! ## A379413.P3152699570119680834
 
 `A130527(A108173(n+1))`
@@ -1183,51 +1167,6 @@ end A379416.P11730377861968608227
 
 The programs for A379417, there is no canonical definition to state claims against.
 -/
-
-/-! ## A379417.P13938313199460358104
-
-`A007095(2*(n+1))+A052382(n+1)%A191227(2*n)`
--/
-
-namespace A379417.P13938313199460358104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (2 * (n + 1)) + Int.tmod (A052382 (n + 1)) (A191227 (2 * n))
-
-end
-
-end A379417.P13938313199460358104
-
-/-! ## A379417.P11383085178354563360
-
-`A342851(2*n+3)+A088481(n+1)%A244070(2*(n+1))`
--/
-
-namespace A379417.P11383085178354563360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A342851 (2 * n + 3) + Int.tmod (A088481 (n + 1)) (A244070 (2 * (n + 1)))
-
-end
-
-end A379417.P11383085178354563360
-
-/-! ## A379417.P13819892574944422093
-
-`A007095(2*(n+1))+A052382(n+1)%A024782(n+1)`
--/
-
-namespace A379417.P13819892574944422093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (2 * (n + 1)) + Int.tmod (A052382 (n + 1)) (A024782 (n + 1))
-
-end
-
-end A379417.P13819892574944422093
 
 /-! ## A379417.P16630248372260038726
 
@@ -1864,21 +1803,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379431.P7991837932157485021
-
-/-! ## A379431.P17326437030685747847
-
-`A335275(A241555(n)%A350205(3*(n+1)))`
--/
-
-namespace A379431.P17326437030685747847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335275 (Int.tmod (A241555 n) (A350205 (3 * (n + 1)))).toNat
-
-end
-
-end A379431.P17326437030685747847
 
 /-! ## A379431.P7271560374958752808
 

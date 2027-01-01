@@ -3249,6 +3249,32 @@ def P17800944892775618182.Spec : Prop :=
 
 end A135517
 
+/-! ## A135517.P3945319251351086232
+
+`gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#])`
+-/
+
+namespace A135517.P3945319251351086232
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (-Int.xor 1 ((Nat.land n (n + 1) : ℤ) - (n : ℤ))) (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ)))
+
+end
+
+end A135517.P3945319251351086232
+
+namespace A135517
+
+/-- `gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#])` -/
+def P3945319251351086232.Spec : Prop :=
+  ∀ n, (P3945319251351086232.a n : ℤ) = A135517 n
+
+end A135517
+
 /-! ## A135517.P2235453116576701484
 
 `ceil(2^val(n+1, 2)/ceil((n+1)*∏{p}[n+1, #/(n+1)]))`
@@ -3272,32 +3298,6 @@ namespace A135517
 /-- `ceil(2^val(n+1, 2)/ceil((n+1)*∏{p}[n+1, #/(n+1)]))` -/
 def P2235453116576701484.Spec : Prop :=
   ∀ n, P2235453116576701484.a n = A135517 n
-
-end A135517
-
-/-! ## A135517.P8588659546835465700
-
-`gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#]%(n+1))`
--/
-
-namespace A135517.P8588659546835465700
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (-Int.xor 1 ((Nat.land n (n + 1) : ℤ) - (n : ℤ))) (Int.tmod (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) (n + 1 : ℤ))
-
-end
-
-end A135517.P8588659546835465700
-
-namespace A135517
-
-/-- `gcd(-xor(1, and(n, n+1)-n), ∏{p}[n+1, (n+1)/#]%(n+1))` -/
-def P8588659546835465700.Spec : Prop :=
-  ∀ n, (P8588659546835465700.a n : ℤ) = A135517 n
 
 end A135517
 
@@ -3785,32 +3785,6 @@ namespace A135518
 /-- `∑[15^or(n, n)]` -/
 def P646708668581902253.Spec : Prop :=
   ∀ n, (P646708668581902253.a n : ℤ) = A135518 (n + 1)
-
-end A135518
-
-/-! ## A135518.P3161025240125405127
-
-`∑[15^(n%255)]`
--/
-
-namespace A135518.P3161025240125405127
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  15 ^ (n % 255)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A135518.P3161025240125405127
-
-namespace A135518
-
-/-- `∑[15^(n%255)]` -/
-def P3161025240125405127.Spec : Prop :=
-  ∀ n, (P3161025240125405127.a n : ℤ) = A135518 (n + 1)
 
 end A135518
 

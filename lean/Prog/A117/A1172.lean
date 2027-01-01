@@ -3052,20 +3052,20 @@ end
 
 end A117208.P13924337659202195279
 
-/-! ## A117208.P90853823745462101
+/-! ## A117208.P12288379054654766950
 
-`A338939(A257616(n)+1)-a(n-1)%4` with `a(0)=1`
+`A338939(A257616(n)+1)-a(n-1)` with `a(0)=1`
 -/
 
-namespace A117208.P90853823745462101
+namespace A117208.P12288379054654766950
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A338939 (A257616 n + 1).toNat - Int.tmod (a (n - 1)) 4
+  A338939 (A257616 n + 1).toNat - a (n - 1)
 
 end
 
-end A117208.P90853823745462101
+end A117208.P12288379054654766950
 
 /-! ## A117208.P6657421903675575079
 
@@ -5658,27 +5658,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A117227.P7693669788658539576
-
-/-! ## A117227.P6415723065143408283
-
-`∑[A118656(Δ[n²]-n)%24]`
--/
-
-namespace A117227.P6415723065143408283
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118656 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) 24
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A117227.P6415723065143408283
 
 /-! ## A117227.P7172882727468291897
 
@@ -10158,21 +10137,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A117279.P7997920247557873871
-
-/-! ## A117279.P3751667912294275188
-
-`A396974(n)%A228302(A022166(n))`
--/
-
-namespace A117279.P3751667912294275188
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A396974 n) (A228302 (A022166 n).toNat)
-
-end
-
-end A117279.P3751667912294275188
 
 /-! ## A117279.P2898276724078548534
 

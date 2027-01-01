@@ -1452,6 +1452,35 @@ def P15015009943664439674.Spec : Prop :=
 
 end A061007
 
+/-! ## A061007.P16711178151892033345
+
+`∏{p}[n+1, (n+1)/#]%gcd(n+1, ∑{p}[n+1, #*val(n+1, #)])`
+-/
+
+namespace A061007.P16711178151892033345
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) (Nat.gcd (n + 1) (∑ p ∈ Nat.primeFactors (f2 n), p * SequenceMachineLib.valuation (n + 1) p) : ℤ)
+
+end
+
+end A061007.P16711178151892033345
+
+namespace A061007
+
+/-- `∏{p}[n+1, (n+1)/#]%gcd(n+1, ∑{p}[n+1, #*val(n+1, #)])` -/
+def P16711178151892033345.Spec : Prop :=
+  ∀ n, P16711178151892033345.a n = A061007 (n + 1)
+
+end A061007
+
 /-! ## A061007.P322748685302610700
 
 `C(1+a(n-1), n-(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])` with `a(0)=0`
@@ -1478,35 +1507,6 @@ namespace A061007
 /-- `C(1+a(n-1), n-(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])` -/
 def P322748685302610700.Spec : Prop :=
   ∀ n, (P322748685302610700.a n : ℤ) = A061007 (n + 1)
-
-end A061007
-
-/-! ## A061007.P11375795244383550593
-
-`(∏{p}[n+1, (n+1)/#]%(n+1))%gcd(n+1, ∑{p}[n+1, #*val(n+1, #)])`
--/
-
-namespace A061007.P11375795244383550593
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) (n + 1 : ℤ)) (Nat.gcd (n + 1) (∑ p ∈ Nat.primeFactors (f2 n), p * SequenceMachineLib.valuation (n + 1) p) : ℤ)
-
-end
-
-end A061007.P11375795244383550593
-
-namespace A061007
-
-/-- `(∏{p}[n+1, (n+1)/#]%(n+1))%gcd(n+1, ∑{p}[n+1, #*val(n+1, #)])` -/
-def P11375795244383550593.Spec : Prop :=
-  ∀ n, P11375795244383550593.a n = A061007 (n + 1)
 
 end A061007
 
@@ -5138,21 +5138,6 @@ end
 
 end A061022.P2389478521043760126
 
-/-! ## A061022.P11203621889407589483
-
-`A069684(A243903(n+1)%A141096(n+1))`
--/
-
-namespace A061022.P11203621889407589483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069684 (Int.tmod (A243903 (n + 1)) (A141096 (n + 1))).toNat
-
-end
-
-end A061022.P11203621889407589483
-
 /-!
 # A061023: Difference between the closest square and the closest cube to n.
 
@@ -6130,21 +6115,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A061035.P1598357443456229303
-
-/-! ## A061035.P6308116188827686135
-
-`-(A174233(A004201(n+1))%A001844(n))`
--/
-
-namespace A061035.P6308116188827686135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -Int.tmod (A174233 (A004201 (n + 1)).toNat) (A001844 n)
-
-end
-
-end A061035.P6308116188827686135
 
 /-! ## A061035.P3588837223503135126
 
@@ -8224,29 +8194,6 @@ namespace A061054
 /-- `fp[(n+1)^(4/3)]+n` -/
 def P4659594733840375037.Spec : Prop :=
   ∀ n, (P4659594733840375037.a n : ℤ) = A061054 n
-
-end A061054
-
-/-! ## A061054.P7586182538798701485
-
-`floor(sqrt(sqrt(n^3)))+n%(n+1)`
--/
-
-namespace A061054.P7586182538798701485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.sqrt (Real.sqrt (n ^ 3 : ℝ))⌋ + ((n % (n + 1) : ℕ) : ℤ)
-
-end
-
-end A061054.P7586182538798701485
-
-namespace A061054
-
-/-- `floor(sqrt(sqrt(n^3)))+n%(n+1)` -/
-def P7586182538798701485.Spec : Prop :=
-  ∀ n, P7586182538798701485.a n = A061054 n
 
 end A061054
 

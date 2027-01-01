@@ -103,6 +103,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -5911,32 +5912,6 @@ namespace A129839
 /-- `∑{#}[n-3, 2^(#-1)*(3^(n-2-#)-1)]^2` -/
 def P8001472139115800387.Spec : Prop :=
   ∀ n, P8001472139115800387.a n = (A129839 n : ℚ)
-
-end A129839
-
-/-! ## A129839.P18095766636069232899
-
-`((ceil(∑[3^(n-2)])-ceil(2^(n-1)))%(2^n-1+(2^n+3)*2^(n-1)-3^n))²`
--/
-
-namespace A129839.P18095766636069232899
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ ((n : ℤ) - 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌈∑ j ∈ Finset.range (n + 1), f1 j⌉ - ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉) (SequenceMachineLib.roundAway (((2 ^ n : ℤ) - 1 : ℚ) + ((2 ^ n + 3 : ℚ) * (2 : ℚ) ^ ((n : ℤ) - 1 : ℤ) - (3 ^ n : ℚ)))) ^ 2
-
-end
-
-end A129839.P18095766636069232899
-
-namespace A129839
-
-/-- `((ceil(∑[3^(n-2)])-ceil(2^(n-1)))%(2^n-1+(2^n+3)*2^(n-1)-3^n))²` -/
-def P18095766636069232899.Spec : Prop :=
-  ∀ n, P18095766636069232899.a n = A129839 n
 
 end A129839
 

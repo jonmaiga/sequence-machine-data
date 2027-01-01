@@ -4656,29 +4656,6 @@ def P2707469608510674350.Spec : Prop :=
 
 end A220437
 
-/-! ## A220437.P11445901996275105584
-
-`A220438(n)+A220438(n)%A220442(n)`
--/
-
-namespace A220437.P11445901996275105584
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A220438 n + Int.tmod (A220438 n) (A220442 n)
-
-end
-
-end A220437.P11445901996275105584
-
-namespace A220437
-
-/-- `A220438(n)+A220438(n)%A220442(n)` -/
-def P11445901996275105584.Spec : Prop :=
-  ∀ n, P11445901996275105584.a n = A220437 n
-
-end A220437
-
 /-!
 # A220438: a(n) = A220437(n)/2.
 
@@ -5369,32 +5346,6 @@ namespace A220443
 /-- `floor(a(n-1)+(3/n^(-1))²)` -/
 def P11782957680092150180.Spec : Prop :=
   ∀ n, P11782957680092150180.a n = A220443 n
-
-end A220443
-
-/-! ## A220443.P5631635482482220270
-
-`(2*n+1)*∑[3*n%(n+1)]`
--/
-
-namespace A220443.P5631635482482220270
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * (n % (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (2 * n + 1) * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A220443.P5631635482482220270
-
-namespace A220443
-
-/-- `(2*n+1)*∑[3*n%(n+1)]` -/
-def P5631635482482220270.Spec : Prop :=
-  ∀ n, (P5631635482482220270.a n : ℤ) = A220443 n
 
 end A220443
 
@@ -9161,21 +9112,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220484.P13870213467630538229
-
-/-! ## A220484.P7862302339763193546
-
-`A138121(A194970(n+1)%A006203(n+1))`
--/
-
-namespace A220484.P7862302339763193546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A138121 (Int.tmod (A194970 (n + 1)) (A006203 (n + 1))).toNat
-
-end
-
-end A220484.P7862302339763193546
 
 /-!
 # A220485: spt(5n+4) where spt(n) = A092269(n).

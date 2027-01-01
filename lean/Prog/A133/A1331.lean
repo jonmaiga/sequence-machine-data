@@ -109,7 +109,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged
@@ -7260,21 +7259,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133153.P14705579132502684478
-
-/-! ## A133153.P8440060240659093798
-
-`A004396(A335754(n)%A335752(n+1))`
--/
-
-namespace A133153.P8440060240659093798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004396 (Int.tmod (A335754 n) (A335752 (n + 1))).toNat
-
-end
-
-end A133153.P8440060240659093798
 
 /-!
 # A133155: Numbers formed by setting bits representing odd primes, where bit_no = (prime - 1)/2. Setting bit number b is the same as OR-ing with 2^b (i.e., bit numbers start at zero).

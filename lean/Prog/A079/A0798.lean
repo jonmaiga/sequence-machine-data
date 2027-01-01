@@ -3174,24 +3174,6 @@ end
 
 end A079849.P12539261179580181761
 
-/-! ## A079849.P2798544187943499552
-
-`Δ[A079848(-xor(n, -1))%A022123(n)]`
--/
-
-namespace A079849.P2798544187943499552
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079848 (-Int.xor (n : ℤ) (-1)).toNat) (A022123 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A079849.P2798544187943499552
-
 /-!
 # A079850: a(1) = 1 and then the smallest primes such that all a(k)-a(j) are distinct composite numbers.
 
@@ -9531,36 +9513,6 @@ end A079891.P3126389790908411962
 The programs for A079892, there is no canonical definition to state claims against.
 -/
 
-/-! ## A079892.P811479308763264035
-
-`A294280(n+1)%A250292(n+1)+n+1`
--/
-
-namespace A079892.P811479308763264035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294280 (n + 1)) (A250292 (n + 1)) + (n + 1 : ℤ)
-
-end
-
-end A079892.P811479308763264035
-
-/-! ## A079892.P11449594507891810206
-
-`A294280(n+1)+(n+1)%A159585(n+1)²`
--/
-
-namespace A079892.P11449594507891810206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294280 (n + 1) + Int.tmod (n + 1 : ℤ) (A159585 (n + 1) ^ 2)
-
-end
-
-end A079892.P11449594507891810206
-
 /-! ## A079892.P16778711999378042695
 
 `A158388(A142361(n+1))+A294280(n+1)+n`
@@ -9832,7 +9784,7 @@ end A079895
 /-!
 # A079896: Discriminants of indefinite binary quadratic forms.
 
-The programs for A079896, the canonical program `A079896.P18351430055476264157` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079896 has offset 1).
+The programs for A079896, the canonical program `A079896.P6479856193940373728` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079896 has offset 1).
 
 The definition of A079896 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9901,20 +9853,20 @@ def P763938711427470361.Spec : Prop :=
 
 end A079896
 
-/-! ## A079896.P18351430055476264157
+/-! ## A079896.P6479856193940373728
 
-`eq[(xor(2, n)-n)%8, A169695(n)]`
+`eq[xor(2, n)-n, A169695(n)]`
 
 The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A079896
 
-/-- `eq[(xor(2, n)-n)%8, A169695(n)]` -/
-def P18351430055476264157.Spec : Prop :=
-  ∀ n, (P18351430055476264157.a n : ℤ) = A079896 (n + 1)
+/-- `eq[xor(2, n)-n, A169695(n)]` -/
+def P6479856193940373728.Spec : Prop :=
+  ∀ n, (P6479856193940373728.a n : ℤ) = A079896 (n + 1)
 
-theorem P18351430055476264157.correct : P18351430055476264157.Spec := by
+theorem P6479856193940373728.correct : P6479856193940373728.Spec := by
   intro n
   simp only [A079896, Nat.add_sub_cancel]
 
@@ -9977,64 +9929,6 @@ namespace A079896
 /-- `∪[A055045(n+1), A361160(n+1)]` -/
 def P13374763372160525287.Spec : Prop :=
   ∀ n, (P13374763372160525287.a n : ℤ) = A079896 (n + 1)
-
-end A079896
-
-/-! ## A079896.P4786610046669517038
-
-`eq[A001223(xor(2, n)-n+8), A169695(n)]`
--/
-
-namespace A079896.P4786610046669517038
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001223 ((Nat.xor 2 n : ℤ) - (n : ℤ) + 8).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A169695 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A079896.P4786610046669517038
-
-namespace A079896
-
-/-- `eq[A001223(xor(2, n)-n+8), A169695(n)]` -/
-def P4786610046669517038.Spec : Prop :=
-  ∀ n, (P4786610046669517038.a n : ℤ) = A079896 (n + 1)
-
-end A079896
-
-/-! ## A079896.P8169329340687646495
-
-`eq[A057555(xor(2, n)-n+8), A169695(n)]`
--/
-
-namespace A079896.P8169329340687646495
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057555 ((Nat.xor 2 n : ℤ) - (n : ℤ) + 8).toNat
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A169695 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A079896.P8169329340687646495
-
-namespace A079896
-
-/-- `eq[A057555(xor(2, n)-n+8), A169695(n)]` -/
-def P8169329340687646495.Spec : Prop :=
-  ∀ n, (P8169329340687646495.a n : ℤ) = A079896 (n + 1)
 
 end A079896
 

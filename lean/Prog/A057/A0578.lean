@@ -35,6 +35,7 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -4350,29 +4351,6 @@ def P11541463408408928150.Spec : Prop :=
 
 end A057828
 
-/-! ## A057828.P12292490244127049589
-
-`A003059(A048864(n+1)%A239013(n+3))`
--/
-
-namespace A057828.P12292490244127049589
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003059 (Int.tmod (A048864 (n + 1)) (A239013 (n + 3))).toNat
-
-end
-
-end A057828.P12292490244127049589
-
-namespace A057828
-
-/-- `A003059(A048864(n+1)%A239013(n+3))` -/
-def P12292490244127049589.Spec : Prop :=
-  ∀ n, P12292490244127049589.a n = A057828 (n + 1)
-
-end A057828
-
 /-! ## A057828.P268413962641202297
 
 `A160520(A178470(n))`
@@ -5190,29 +5168,6 @@ namespace A057843
 /-- `(A075318(n+1)-5)/2` -/
 def P17745972099008426475.Spec : Prop :=
   ∀ n, P17745972099008426475.a n = (A057843 (n + 1) : ℚ)
-
-end A057843
-
-/-! ## A057843.P1079310329971163542
-
-`(floor(ϕ*(n+1))+n-2)%A191065(n+1)`
--/
-
-namespace A057843.P1079310329971163542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (⌊Real.goldenRatio * (n + 1 : ℝ)⌋ + ((n : ℤ) - 2)) (A191065 (n + 1))
-
-end
-
-end A057843.P1079310329971163542
-
-namespace A057843
-
-/-- `(floor(ϕ*(n+1))+n-2)%A191065(n+1)` -/
-def P1079310329971163542.Spec : Prop :=
-  ∀ n, P1079310329971163542.a n = A057843 (n + 1)
 
 end A057843
 

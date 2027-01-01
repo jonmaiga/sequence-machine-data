@@ -3987,21 +3987,6 @@ end
 
 end A086833.P11353412262080304527
 
-/-! ## A086833.P17304734797501434313
-
-`A005245(n+1)-A003313(n+1)%A088263(n+1)`
--/
-
-namespace A086833.P17304734797501434313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005245 (n + 1) - Int.tmod (A003313 (n + 1)) (A088263 (n + 1))
-
-end
-
-end A086833.P17304734797501434313
-
 /-! ## A086833.P16854544393202298408
 
 `or(A054725(n+1), A258822(A286880(2*n+3)))`
@@ -5507,29 +5492,6 @@ def P3313388723511896806.Spec : Prop :=
 
 end A086845
 
-/-! ## A086845.P7322951796719802125
-
-`A087808(n)+a(n-1)%A050760(n+1)` with `a(0)=0`
--/
-
-namespace A086845.P7322951796719802125
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A087808 n + Int.tmod (a (n - 1)) (A050760 (n + 1))
-
-end
-
-end A086845.P7322951796719802125
-
-namespace A086845
-
-/-- `A087808(n)+a(n-1)%A050760(n+1)` -/
-def P7322951796719802125.Spec : Prop :=
-  ∀ n, P7322951796719802125.a n = A086845 (n + 1)
-
-end A086845
-
 /-! ## A086845.P3179395473725971081
 
 `∑[A135542(2*n+1)-A080100(n)]`
@@ -6131,32 +6093,6 @@ def P13896842669519671082.Spec : Prop :=
 
 end A086849
 
-/-! ## A086849.P16116442300779060535
-
-`∑[n+1+floor(1/2+sqrt(n+1))]%(n²+30)`
--/
-
-namespace A086849.P16116442300779060535
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) + ⌊((1 : ℚ) / 2 : ℝ) + Real.sqrt (n + 1 : ℝ)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (n ^ 2 + 30 : ℤ)
-
-end
-
-end A086849.P16116442300779060535
-
-namespace A086849
-
-/-- `∑[n+1+floor(1/2+sqrt(n+1))]%(n²+30)` -/
-def P16116442300779060535.Spec : Prop :=
-  ∀ n, P16116442300779060535.a n = A086849 (n + 1)
-
-end A086849
-
 /-! ## A086849.P11658621662479860876
 
 `∑[A348005(n+1)]/2`
@@ -6682,21 +6618,6 @@ end
 
 end A086852.P11354793321799127196
 
-/-! ## A086852.P16636916220427531271
-
-`A000130(n)+A000130(n)%A000138(n)`
--/
-
-namespace A086852.P16636916220427531271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000130 n + Int.tmod (A000130 n) (A000138 n)
-
-end
-
-end A086852.P16636916220427531271
-
 /-! ## A086852.P2055826591657352104
 
 `A000130(n)+A000130(A004273(n)+1-n)`
@@ -6788,21 +6709,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A086853.P13356543282819459271
-
-/-! ## A086853.P4020471298413370951
-
-`A000349(n)+A000349(n)%A000142(n)`
--/
-
-namespace A086853.P4020471298413370951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000349 n + Int.tmod (A000349 n) (A000142 n)
-
-end
-
-end A086853.P4020471298413370951
 
 /-!
 # A086854: Number of permutations of length n with exactly 3 rising or falling successions.
@@ -6900,21 +6806,6 @@ end
 
 end A086854.P12276737265252544011
 
-/-! ## A086854.P1941575820775983382
-
-`A001267(n)+A001267(n)%A000142(n)`
--/
-
-namespace A086854.P1941575820775983382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001267 n + Int.tmod (A001267 n) (A000142 n)
-
-end
-
-end A086854.P1941575820775983382
-
 /-!
 # A086855: Number of permutations of length n with exactly 4 rising or falling successions.
 
@@ -6986,21 +6877,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A086855.P26196497072056054
-
-/-! ## A086855.P297146146206454388
-
-`A001268(n)+A001268(n)%A001277(n+2)`
--/
-
-namespace A086855.P297146146206454388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001268 n + Int.tmod (A001268 n) (A001277 (n + 2))
-
-end
-
-end A086855.P297146146206454388
 
 /-! ## A086855.P12915258492448082908
 

@@ -90,7 +90,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -654,29 +653,6 @@ namespace A271904
 /-- `a(n-1)+A271902(n)+A000038(n)` -/
 def P2170557836026921377.Spec : Prop :=
   ∀ n, P2170557836026921377.a n = A271904 n
-
-end A271904
-
-/-! ## A271904.P1041540078655017339
-
-`a(n-1)+A271902(n)%A093485(n)` with `a(0)=1`
--/
-
-namespace A271904.P1041540078655017339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271902 n) (A093485 n)
-
-end
-
-end A271904.P1041540078655017339
-
-namespace A271904
-
-/-- `a(n-1)+A271902(n)%A093485(n)` -/
-def P1041540078655017339.Spec : Prop :=
-  ∀ n, P1041540078655017339.a n = A271904 n
 
 end A271904
 

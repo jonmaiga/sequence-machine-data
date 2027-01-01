@@ -5026,21 +5026,6 @@ end A066043
 The programs for A066044, there is no canonical definition to state claims against.
 -/
 
-/-! ## A066044.P8401410698846125912
-
-`A066460(A037474(n))%A329383(8*n+13)`
--/
-
-namespace A066044.P8401410698846125912
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A066460 (A037474 n).toNat) (A329383 (8 * n + 13))
-
-end
-
-end A066044.P8401410698846125912
-
 /-! ## A066044.P12604745348050994000
 
 `A066460(lt[A308823(n), A144215(n+4)+1])`
@@ -6716,27 +6701,6 @@ end A066050.P2813740285460637509
 
 The programs for A066051, there is no canonical definition to state claims against.
 -/
-
-/-! ## A066051.P1749713995978070344
-
-`A056971(n+2)%p?[∑[2^n]]`
--/
-
-namespace A066051.P1749713995978070344
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056971 (n + 2)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
-
-end
-
-end A066051.P1749713995978070344
 
 /-! ## A066051.P14856148085056098972
 

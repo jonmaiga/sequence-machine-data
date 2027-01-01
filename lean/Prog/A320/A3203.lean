@@ -85,6 +85,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.generating_function
 
@@ -1598,27 +1599,6 @@ end
 
 end A320324.P10896640502855036338
 
-/-! ## A320324.P15255102650603836633
-
-`lt[A001221(A347123(n+1)%A195941(n+1)), 2]+1`
--/
-
-namespace A320324.P15255102650603836633
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (Int.tmod (A347123 (n + 1)) (A195941 (n + 1))).toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1
-
-end
-
-end A320324.P15255102650603836633
-
 /-! ## A320324.P14777814502563884876
 
 `A328674(∑[runs[A346067(n+5)]])`
@@ -1667,21 +1647,6 @@ end A320324.P14810164591055232233
 
 The programs for A320325, there is no canonical definition to state claims against.
 -/
-
-/-! ## A320325.P5477845784150434755
-
-`A320699(n+1)%A034820(n)`
--/
-
-namespace A320325.P5477845784150434755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A320699 (n + 1)) (A034820 n)
-
-end
-
-end A320325.P5477845784150434755
 
 /-! ## A320325.P7279600027545739052
 
@@ -2286,21 +2251,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A320340.P5203922494307446132
-
-/-! ## A320340.P8579819140744424217
-
-`A350838(n+1)%A002189(n)`
--/
-
-namespace A320340.P8579819140744424217
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A350838 (n + 1)) (A002189 n)
-
-end
-
-end A320340.P8579819140744424217
 
 /-!
 # A320341: Triangle read by rows: T(n,k) is the number of unmarked circular binary words (necklaces) of length n having k occurrences of the pattern 00 (n >= 0 and 0 <= k <= n).

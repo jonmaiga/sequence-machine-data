@@ -5,7 +5,6 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
-import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -6005,29 +6004,6 @@ def P17118454871460042206.Spec : Prop :=
 
 end A164141
 
-/-! ## A164141.P4878761446090877774
-
-`A164158(n+1)%(A164158(n)%A021634(n)+1)+1`
--/
-
-namespace A164141.P4878761446090877774
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A164158 (n + 1)) (Int.tmod (A164158 n) (A021634 n) + 1) + 1
-
-end
-
-end A164141.P4878761446090877774
-
-namespace A164141
-
-/-- `A164158(n+1)%(A164158(n)%A021634(n)+1)+1` -/
-def P4878761446090877774.Spec : Prop :=
-  ∀ n, P4878761446090877774.a n = A164141 n
-
-end A164141
-
 /-! ## A164141.P7459018728097158093
 
 `∑[A059780(∑[2*n]+1)]`
@@ -8050,30 +8026,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164164.P5906402279010719002
-
-/-! ## A164164.P5018309046865202302
-
-`∑[2*(a(n-1)-1)]%p?[∑[2^n+2]]` with `a(0)=1, a(1)=1, a(2)=2, a(3)=4`
--/
-
-namespace A164164.P5018309046865202302
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2, 4] fun n f1 =>
-  2 * (f1 (n - 1) - 1)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n + 2
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (f2 (SequenceMachineLib.nth (fun j => (f2 j).Prime) n) : ℤ)
-
-end
-
-end A164164.P5018309046865202302
 
 /-! ## A164164.P15571627809743674240
 
@@ -10136,24 +10088,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164194.P15679114772598155453
-
-/-! ## A164194.P13687984965903137457
-
-`2*A164231(n)-A164251(n)%p?[A000032(n)]`
--/
-
-namespace A164194.P13687984965903137457
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000032 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A164231 n - Int.tmod (A164251 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A164194.P13687984965903137457
 
 /-! ## A164194.P9196847905180863413
 

@@ -1871,14 +1871,12 @@ theorem P11562670573213702759.correct : P11562670573213702759.Spec := by
 
 end A219529
 
-/-! ## A219529.P11054029331949408964
+/-! ## A219529.P4584724419930617000
 
-`∑[floor(a(n-3))]` with `a(0)=1, a(1)=4, a(2)=6, a(3)=5, a(4)=5`
-
-`floor` is left out, it is the identity on integers.
+`∑[a(n-3)]` with `a(0)=1, a(1)=4, a(2)=6, a(3)=5, a(4)=5`
 -/
 
-namespace A219529.P11054029331949408964
+namespace A219529.P4584724419930617000
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 6, 5, 5] fun n f1 =>
@@ -1889,47 +1887,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A219529.P11054029331949408964
+end A219529.P4584724419930617000
 
 namespace A219529
 
-/-- `∑[floor(a(n-3))]` -/
-def P11054029331949408964.Spec : Prop :=
-  ∀ n, (P11054029331949408964.a n : ℤ) = A219529 n
+/-- `∑[a(n-3)]` -/
+def P4584724419930617000.Spec : Prop :=
+  ∀ n, (P4584724419930617000.a n : ℤ) = A219529 n
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P11054029331949408964.correct : P11054029331949408964.Spec := by
-  sequence_tactic Tactics.keepers_merged [A219529] [A219529.P11054029331949408964.f1, A219529.P11054029331949408964.a, A219529.P17213401734047467764.a] []
-
-end A219529
-
-/-! ## A219529.P4573364208589064238
-
-`∑[a(n-3)%7]` with `a(0)=1, a(1)=4, a(2)=6, a(3)=5, a(4)=5`
--/
-
-namespace A219529.P4573364208589064238
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 6, 5, 5] fun n f1 =>
-  f1 (n - 3) % 7
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A219529.P4573364208589064238
-
-namespace A219529
-
-/-- `∑[a(n-3)%7]` -/
-def P4573364208589064238.Spec : Prop :=
-  ∀ n, (P4573364208589064238.a n : ℤ) = A219529 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P4573364208589064238.correct : P4573364208589064238.Spec := by
-  sequence_tactic Tactics.keepers_merged [A219529] [A219529.P4573364208589064238.f1, A219529.P4573364208589064238.a, A219529.P17213401734047467764.a] []
+theorem P4584724419930617000.correct : P4584724419930617000.Spec := by
+  sequence_tactic Tactics.keepers_merged [A219529] [A219529.P4584724419930617000.f1, A219529.P4584724419930617000.a, A219529.P17213401734047467764.a] []
 
 end A219529
 

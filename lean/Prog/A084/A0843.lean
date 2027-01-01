@@ -88,6 +88,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -2406,29 +2407,6 @@ namespace A084310
 /-- `gcd(A095116(n+1)+2, A066043(n+1))` -/
 def P3676308658366872739.Spec : Prop :=
   ∀ n, (P3676308658366872739.a n : ℤ) = A084310 (n + 1)
-
-end A084310
-
-/-! ## A084310.P16965577718448132745
-
-`gcd(A014689(n+1)+1, n%A151800(n)+1)`
--/
-
-namespace A084310.P16965577718448132745
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A014689 (n + 1) + 1) (Int.tmod (n : ℤ) (A151800 n) + 1)
-
-end
-
-end A084310.P16965577718448132745
-
-namespace A084310
-
-/-- `gcd(A014689(n+1)+1, n%A151800(n)+1)` -/
-def P16965577718448132745.Spec : Prop :=
-  ∀ n, (P16965577718448132745.a n : ℤ) = A084310 (n + 1)
 
 end A084310
 
@@ -9477,36 +9455,6 @@ namespace A084363
 /-- `Δ[n^-xor(n, -1)]` -/
 def P14332451757466403315.Spec : Prop :=
   ∀ n, P14332451757466403315.a n = (A084363 (n + 1) : ℚ)
-
-end A084363
-
-/-! ## A084363.P4723507351960650904
-
-`Δ[n^(n%(n+1)+1)]`
--/
-
-namespace A084363.P4723507351960650904
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ (n % (n + 1) + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) : ℤ) - (f1 n : ℤ)
-
-end
-
-end A084363.P4723507351960650904
-
-namespace A084363
-
-/-- `Δ[n^(n%(n+1)+1)]` -/
-def P4723507351960650904.Spec : Prop :=
-  ∀ n, P4723507351960650904.a n = A084363 (n + 1)
-
-/-- Found by the tactic `unfold_simp`. -/
-theorem P4723507351960650904.correct : P4723507351960650904.Spec := by
-  sequence_tactic Tactics.unfold_simp [A084363] [A084363.P4723507351960650904.f1, A084363.P4723507351960650904.a, A084363.P144361439383095257.a] []
 
 end A084363
 

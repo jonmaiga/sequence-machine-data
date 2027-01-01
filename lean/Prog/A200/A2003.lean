@@ -159,32 +159,32 @@ theorem P6631044154597172478.correct : P6631044154597172478.Spec := by
 
 end A200310
 
-/-! ## A200310.P15227365676242880610
+/-! ## A200310.P2456742993667098800
 
-`∑[abs(Δ[A003143(n)])]`
+`∑[Δ[A003143(n)]]`
 -/
 
-namespace A200310.P15227365676242880610
+namespace A200310.P2456742993667098800
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A003143 n
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A200310.P15227365676242880610
+end A200310.P2456742993667098800
 
 namespace A200310
 
-/-- `∑[abs(Δ[A003143(n)])]` -/
-def P15227365676242880610.Spec : Prop :=
-  ∀ n, P15227365676242880610.a n = A200310 (n + 1)
+/-- `∑[Δ[A003143(n)]]` -/
+def P2456742993667098800.Spec : Prop :=
+  ∀ n, P2456742993667098800.a n = A200310 (n + 1)
 
 end A200310
 
@@ -214,35 +214,6 @@ namespace A200310
 /-- `record[Δ[A003143(A049084(n+1))]]` -/
 def P12460402494264790543.Spec : Prop :=
   ∀ n, P12460402494264790543.a n = A200310 (n + 1)
-
-end A200310
-
-/-! ## A200310.P7719501060317515685
-
-`∑[Δ[A003143(n)]*A054977(n)]`
--/
-
-namespace A200310.P7719501060317515685
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003143 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) - f2 n) * A054977 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A200310.P7719501060317515685
-
-namespace A200310
-
-/-- `∑[Δ[A003143(n)]*A054977(n)]` -/
-def P7719501060317515685.Spec : Prop :=
-  ∀ n, P7719501060317515685.a n = A200310 (n + 1)
 
 end A200310
 
@@ -295,35 +266,6 @@ namespace A200310
 /-- `∑[A003143(ϕ²-(ϕ-n))-A003143(n)]` -/
 def P9036251780983309708.Spec : Prop :=
   ∀ n, P9036251780983309708.a n = A200310 (n + 1)
-
-end A200310
-
-/-! ## A200310.P9450423045255233497
-
-`∑[Δ[A003143(n)]%A238375(n)]`
--/
-
-namespace A200310.P9450423045255233497
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003143 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A238375 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A200310.P9450423045255233497
-
-namespace A200310
-
-/-- `∑[Δ[A003143(n)]%A238375(n)]` -/
-def P9450423045255233497.Spec : Prop :=
-  ∀ n, P9450423045255233497.a n = A200310 (n + 1)
 
 end A200310
 

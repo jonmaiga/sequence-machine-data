@@ -69,7 +69,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C001
 import Seq.Opaque.C000
@@ -2660,36 +2659,6 @@ end
 
 end A194031.P1581724488503379467
 
-/-! ## A194031.P15117359382648945201
-
-`A064274(A343150(n+1)%A095449(n))`
--/
-
-namespace A194031.P15117359382648945201
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064274 (Int.tmod (A343150 (n + 1)) (A095449 n)).toNat
-
-end
-
-end A194031.P15117359382648945201
-
-/-! ## A194031.P16069623552203630240
-
-`A209268(A246166(n+1)%A095449(n))`
--/
-
-namespace A194031.P16069623552203630240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209268 (Int.tmod (A246166 (n + 1)) (A095449 n)).toNat
-
-end
-
-end A194031.P16069623552203630240
-
 /-!
 # A194032: Natural interspersion of the squares (1,4,9,16,25,...), a rectangular array, by antidiagonals.
 
@@ -3803,21 +3772,6 @@ end
 
 end A194045.P9339986130128607837
 
-/-! ## A194045.P17846940940304942566
-
-`A014486(n)+A014486(n%(n+1))`
--/
-
-namespace A194045.P17846940940304942566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014486 n + A014486 (n % (n + 1))
-
-end
-
-end A194045.P17846940940304942566
-
 /-! ## A194045.P7440572124555384107
 
 `A014486(A005843(n)/2)+A014486(n)`
@@ -4740,27 +4694,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194058.P16965271825859709098
-
-/-!
-# A194059: Natural interspersion of A001911 (Fibonacci numbers minus 2); a rectangular array, by antidiagonals.
-
-The programs for A194059, there is no canonical definition to state claims against.
--/
-
-/-! ## A194059.P8184781559218279121
-
-`A180199(A191655(n+1)%A103392(3*n+1))`
--/
-
-namespace A194059.P8184781559218279121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180199 (Int.tmod (A191655 (n + 1)) (A103392 (3 * n + 1))).toNat
-
-end
-
-end A194059.P8184781559218279121
 
 /-!
 # A194061: Natural interspersion of A002620; a rectangular array, by antidiagonals.
@@ -7006,21 +6939,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194083.P13589394728103436319
-
-/-! ## A194083.P1543895584690036627
-
-`A053260(n)+A008619(A025876(2*n)%A239010(n+2))`
--/
-
-namespace A194083.P1543895584690036627
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053260 n + A008619 (Int.tmod (A025876 (2 * n)) (A239010 (n + 2))).toNat
-
-end
-
-end A194083.P1543895584690036627
 
 /-! ## A194083.P11753821181324018172
 

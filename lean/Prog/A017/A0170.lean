@@ -31775,33 +31775,6 @@ theorem P6854297147070507551.correct : P6854297147070507551.Spec := by
 
 end A017092
 
-/-! ## A017092.P6643765185817310122
-
-`(8*n%(n+1)+2)²²`
--/
-
-namespace A017092.P6643765185817310122
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((8 * (n % (n + 1)) + 2) ^ 2) ^ 2
-
-end
-
-end A017092.P6643765185817310122
-
-namespace A017092
-
-/-- `(8*n%(n+1)+2)²²` -/
-def P6643765185817310122.Spec : Prop :=
-  ∀ n, (P6643765185817310122.a n : ℤ) = A017092 n
-
-/-- Found by the tactic `unfold_norm_num`. -/
-theorem P6643765185817310122.correct : P6643765185817310122.Spec := by
-  sequence_tactic Tactics.unfold_norm_num [A017092] [A017092.P6643765185817310122.a, A017092.P16780752070542581176.a] []
-
-end A017092
-
 /-! ## A017092.P746852759283699432
 
 `4*4*record[xor(3, or(2, n))^4]`

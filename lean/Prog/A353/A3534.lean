@@ -113,7 +113,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2580,21 +2579,6 @@ end A353427.P1745379155846377653
 The programs for A353428, there is no canonical definition to state claims against.
 -/
 
-/-! ## A353428.P383047976680008636
-
-`A219640(A353501(n)%A351669(3*n+1))`
--/
-
-namespace A353428.P383047976680008636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219640 (Int.tmod (A353501 n) (A351669 (3 * n + 1))).toNat
-
-end
-
-end A353428.P383047976680008636
-
 /-! ## A353428.P2450891100040598662
 
 `A328837(A353501(n)+1)`
@@ -2787,21 +2771,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353431.P9330519770357013398
-
-/-! ## A353431.P10448669158359170290
-
-`A353696(n+1)%A001668(n)`
--/
-
-namespace A353431.P10448669158359170290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353696 (n + 1)) (A001668 n)
-
-end
-
-end A353431.P10448669158359170290
 
 /-! ## A353431.P10501848191890576480
 
@@ -3050,21 +3019,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353436.P1197288985566710260
-
-/-! ## A353436.P1982177355229110612
-
-`abs(A286932(n)%A379036(3*n+4))`
--/
-
-namespace A353436.P1982177355229110612
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A286932 n) (A379036 (3 * n + 4))|
-
-end
-
-end A353436.P1982177355229110612
 
 /-!
 # A353438: Integers m such that the decimal expansion of 1/m contains the digit 2.

@@ -6194,21 +6194,6 @@ end
 
 end A256554.P13457073882522299592
 
-/-! ## A256554.P16098500632472731006
-
-`A000793(A256067(n)%A245523(n+1))`
--/
-
-namespace A256554.P16098500632472731006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000793 (Int.tmod (A256067 n) (A245523 (n + 1))).toNat
-
-end
-
-end A256554.P16098500632472731006
-
 /-!
 # A256556: If n = 10k+m (0 <= m <= 9) then a(n) = n*k^m.
 

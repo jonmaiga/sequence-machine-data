@@ -7408,29 +7408,6 @@ def P4442985564998322482.Spec : Prop :=
 
 end A054846
 
-/-! ## A054846.P2053485264804028151
-
-`round(n^(2/3))%(n+1)`
--/
-
-namespace A054846.P2053485264804028151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((n : ℝ) ^ ((2 : ℚ) / 3 : ℝ))) (n + 1 : ℤ)
-
-end
-
-end A054846.P2053485264804028151
-
-namespace A054846
-
-/-- `round(n^(2/3))%(n+1)` -/
-def P2053485264804028151.Spec : Prop :=
-  ∀ n, P2053485264804028151.a n = A054846 n
-
-end A054846
-
 /-! ## A054846.P4689148016225384931
 
 `fp[sqrt(((2*n+1)/2)^3)]`

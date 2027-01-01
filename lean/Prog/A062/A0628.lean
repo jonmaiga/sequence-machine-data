@@ -7525,32 +7525,6 @@ theorem P7501041849871550545.correct : P7501041849871550545.Spec := by
 
 end A062835
 
-/-! ## A062835.P7252460977799262679
-
-`∑{d}[(n+1)²-1, #]%A005276(n+1)`
--/
-
-namespace A062835.P7252460977799262679
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 2 : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ) (A005276 (n + 1))
-
-end
-
-end A062835.P7252460977799262679
-
-namespace A062835
-
-/-- `∑{d}[(n+1)²-1, #]%A005276(n+1)` -/
-def P7252460977799262679.Spec : Prop :=
-  ∀ n, P7252460977799262679.a n = A062835 (n + 1)
-
-end A062835
-
 /-! ## A062835.P8829322142231092103
 
 `A000203((n+2)*gcd(n, n*a(n-1)))` with `a(0)=0`
@@ -9069,21 +9043,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A062842.P4284786924721826252
-
-/-! ## A062842.P17740576497570961263
-
-`A067029(A073138(n+1)%A336192(n+1))`
--/
-
-namespace A062842.P17740576497570961263
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067029 (Int.tmod (A073138 (n + 1)) (A336192 (n + 1))).toNat
-
-end
-
-end A062842.P17740576497570961263
 
 /-! ## A062842.P10177160747431636148
 

@@ -3308,56 +3308,11 @@ end
 
 end A371244.P226975622730385972
 
-/-! ## A371244.P13320759568561465043
-
-`A360593(A371211(n+1)%A278351(3*n+2))`
--/
-
-namespace A371244.P13320759568561465043
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360593 (Int.tmod (A371211 (n + 1)) (A278351 (3 * n + 2))).toNat
-
-end
-
-end A371244.P13320759568561465043
-
-/-! ## A371244.P5021586267991683798
-
-`A360593(A371211(n+1)%A334973(n+1))`
--/
-
-namespace A371244.P5021586267991683798
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360593 (Int.tmod (A371211 (n + 1)) (A334973 (n + 1))).toNat
-
-end
-
-end A371244.P5021586267991683798
-
 /-!
 # A371245: Number of factorizations of n into factors > 4.
 
 The programs for A371245, there is no canonical definition to state claims against.
 -/
-
-/-! ## A371245.P3594549069525572540
-
-`A219652(A371212(n+1)%A129248(2*n+1))`
--/
-
-namespace A371245.P3594549069525572540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219652 (Int.tmod (A371212 (n + 1)) (A129248 (2 * n + 1))).toNat
-
-end
-
-end A371245.P3594549069525572540
 
 /-! ## A371245.P15374580140560253576
 

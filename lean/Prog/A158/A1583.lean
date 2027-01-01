@@ -79,6 +79,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -2305,39 +2306,6 @@ namespace A158315
 /-- `∏{e}[4*n+2, C(#+2, 2)]/3` -/
 def P17909091817384515722.Spec : Prop :=
   ∀ n, P17909091817384515722.a n = (A158315 n : ℚ)
-
-end A158315
-
-/-! ## A158315.P12417511754082959937
-
-`∏{e}[2*n+1, C(#+2, 2)]%comp[∑[n]]`
--/
-
-namespace A158315.P12417511754082959937
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n), Nat.choose (Nat.factorization (f1 n) p + 2) 2) % SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n
-
-end
-
-end A158315.P12417511754082959937
-
-namespace A158315
-
-/-- `∏{e}[2*n+1, C(#+2, 2)]%comp[∑[n]]` -/
-def P12417511754082959937.Spec : Prop :=
-  ∀ n, (P12417511754082959937.a n : ℤ) = A158315 n
 
 end A158315
 

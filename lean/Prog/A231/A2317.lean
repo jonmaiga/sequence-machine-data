@@ -49,7 +49,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
@@ -80,7 +79,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1212,27 +1210,6 @@ theorem P3381041641733376207.correct : P3381041641733376207.Spec := by
   sequence_tactic Tactics.unfold_grind_references [A231712] [A231712.P3381041641733376207.a, A231712.P13940399897364563779.a] [A014566, A014566.P17220125683731441908.a]
 
 end A231712
-
-/-!
-# A231713: Square array A(i,j) = the sum of absolute values of digit differences in the matching positions of the factorial base representations of i and j, for i >= 0, j >= 0, read by antidiagonals.
-
-The programs for A231713, there is no canonical definition to state claims against.
--/
-
-/-! ## A231713.P15297865134987796256
-
-`A276150(A003987(n)%A330097(n+1))`
--/
-
-namespace A231713.P15297865134987796256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A276150 (Int.tmod (A003987 n) (A330097 (n + 1))).toNat
-
-end
-
-end A231713.P15297865134987796256
 
 /-!
 # A231714: Lower triangular region of A231713; A triangular table read by rows: T(n,k) = sum of absolute values of digit differences in the factorial base representations (A007623) of n and k, where (n, k) = (0,0), (1,0), (1,1), (2,0), (2,1), (2,2), ..., n >= 0 and (0 <= k <= n).
@@ -4741,21 +4718,6 @@ end A231773
 
 The programs for A231776, there is no canonical definition to state claims against.
 -/
-
-/-! ## A231776.P5248180978606592278
-
-`A004275(A053989(3*(n+1))%A274709(3*n+4))`
--/
-
-namespace A231776.P5248180978606592278
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004275 (Int.tmod (A053989 (3 * (n + 1))) (A274709 (3 * n + 4))).toNat
-
-end
-
-end A231776.P5248180978606592278
 
 /-! ## A231776.P12401602825566910018
 

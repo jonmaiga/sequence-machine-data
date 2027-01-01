@@ -60,11 +60,11 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -2081,21 +2081,6 @@ end A395851.P18143945037541811162
 The programs for A395852, there is no canonical definition to state claims against.
 -/
 
-/-! ## A395852.P819613487864988668
-
-`A068095(n+1)%A002764(n)`
--/
-
-namespace A395852.P819613487864988668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A068095 (n + 1)) (A002764 n)
-
-end
-
-end A395852.P819613487864988668
-
 /-! ## A395852.P1374048361765123121
 
 `and(A068095(n+1), A359082(n+1))`
@@ -2929,21 +2914,6 @@ end A395884.P8140009464439096162
 
 The programs for A395885, there is no canonical definition to state claims against.
 -/
-
-/-! ## A395885.P12128285755763395324
-
-`A395887(n+1)%A389264(n+1)-A035321(A291219(n))`
--/
-
-namespace A395885.P12128285755763395324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A395887 (n + 1)) (A389264 (n + 1)) - A035321 (A291219 n).toNat
-
-end
-
-end A395885.P12128285755763395324
 
 /-! ## A395885.P8166706096061828270
 

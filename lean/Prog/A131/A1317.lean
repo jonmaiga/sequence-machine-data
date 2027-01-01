@@ -11020,21 +11020,6 @@ end
 
 end A131771.P10948978096210127687
 
-/-! ## A131771.P15013010065438576889
-
-`a(n-1)+A131772(n)%A000225(n)` with `a(0)=1`
--/
-
-namespace A131771.P15013010065438576889
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A131772 n) (A000225 n)
-
-end
-
-end A131771.P15013010065438576889
-
 /-!
 # A131774: 2*A065941 - A049310.
 
@@ -16597,21 +16582,6 @@ end A131790
 
 The programs for A131791, there is no canonical definition to state claims against.
 -/
-
-/-! ## A131791.P13761298515468940285
-
-`A008302(A178787(n)%A108373(3*n+2))`
--/
-
-namespace A131791.P13761298515468940285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008302 (Int.tmod (A178787 n) (A108373 (3 * n + 2))).toNat
-
-end
-
-end A131791.P13761298515468940285
 
 /-! ## A131791.P4895478242905143838
 

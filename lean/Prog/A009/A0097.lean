@@ -56,13 +56,13 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
@@ -413,21 +413,6 @@ end
 
 end A009710.P15488909507716923862
 
-/-! ## A009710.P11640464333532448647
-
-`A024290(n)+A024290(n)%A268006(n+1)`
--/
-
-namespace A009710.P11640464333532448647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024290 n + Int.tmod (A024290 n) (A268006 (n + 1))
-
-end
-
-end A009710.P11640464333532448647
-
 /-!
 # A009714: a(n) = Product_{i=0..8} floor((n+i)/9).
 
@@ -448,21 +433,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009714.P14570552623116819795
-
-/-! ## A009714.P14399677384129639682
-
-`A025480(A354600(n+2)%A001700(n))`
--/
-
-namespace A009714.P14399677384129639682
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025480 (Int.tmod (A354600 (n + 2)) (A001700 n)).toNat
-
-end
-
-end A009714.P14399677384129639682
 
 /-! ## A009714.P16873158751027478460
 
@@ -700,21 +670,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009718.P11902366966533042838
-
-/-! ## A009718.P8877109438894185543
-
-`A024303(n)+A024303(n)%A003716(n)`
--/
-
-namespace A009718.P8877109438894185543
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024303 n + Int.tmod (A024303 n) (A003716 n)
-
-end
-
-end A009718.P8877109438894185543
 
 /-! ## A009718.P10652689415286102301
 
@@ -2639,21 +2594,6 @@ end
 
 end A009749.P1180564287126808721
 
-/-! ## A009749.P4769686554128174075
-
-`A024292(n)+A024292(n)%A184686(A001844(n))`
--/
-
-namespace A009749.P4769686554128174075
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024292 n + Int.tmod (A024292 n) (A184686 (A001844 n).toNat)
-
-end
-
-end A009749.P4769686554128174075
-
 /-!
 # A009750: Expansion of e.g.f. tan(x)*tan(tan(x)), even powers only.
 
@@ -4419,21 +4359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009789.P2588279086889512256
-
-/-! ## A009789.P3851354053709386326
-
-`A024333(n)+A024333(n)%A024333(n+3)`
--/
-
-namespace A009789.P3851354053709386326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024333 n + Int.tmod (A024333 n) (A024333 (n + 3))
-
-end
-
-end A009789.P3851354053709386326
 
 /-! ## A009789.P8585768989670039678
 

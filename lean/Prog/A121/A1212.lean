@@ -4109,21 +4109,6 @@ end
 
 end A121239.P18056341128366302993
 
-/-! ## A121239.P15937820179889015437
-
-`9-A001355(n+2+n)%17`
--/
-
-namespace A121239.P15937820179889015437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 - Int.tmod (A001355 (n + 2 + n)) 17
-
-end
-
-end A121239.P15937820179889015437
-
 /-! ## A121239.P15788899417670167892
 
 `9-A078424(2+3*n)`
@@ -8140,36 +8125,6 @@ end A121265.P6520649798444399211
 The programs for A121266, there is no canonical definition to state claims against.
 -/
 
-/-! ## A121266.P13525825084308074339
-
-`A309559(n)%A126727(n+1)+9`
--/
-
-namespace A121266.P13525825084308074339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A309559 n) (A126727 (n + 1)) + 9
-
-end
-
-end A121266.P13525825084308074339
-
-/-! ## A121266.P838997634423778560
-
-`A020723(A309559(n)%A126727(n+1))`
--/
-
-namespace A121266.P838997634423778560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020723 (Int.tmod (A309559 n) (A126727 (n + 1))).toNat
-
-end
-
-end A121266.P838997634423778560
-
 /-! ## A121266.P10864127768047933242
 
 `A133082(n+2)+10-A002262(n)`
@@ -10256,7 +10211,7 @@ end A121292
 /-!
 # A121293: a(n) = Bell(3*n+2).
 
-The programs for A121293, the canonical program `A121293.P4324738036396896625` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121293 has offset 0).
+The programs for A121293, the canonical program `A121293.P4324738036396896625` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121293 has offset 0).
 
 The definition of A121293 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(3*n+2)` (program `A121293.P4324738036396896625`, by `A121293.P4324738036396896625.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10265,7 +10220,7 @@ The definition of A121293 is `verified`: the Lean definition is proven equivalen
 
 `A000110(3*n+2)`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121293

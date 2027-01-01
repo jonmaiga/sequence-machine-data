@@ -113,7 +113,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
@@ -6154,21 +6153,6 @@ end
 
 end A007621.P11720154892549571348
 
-/-! ## A007621.P9366771477304462778
-
-`A353061(n+1)%A093472(n)`
--/
-
-namespace A007621.P9366771477304462778
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353061 (n + 1)) (A093472 n)
-
-end
-
-end A007621.P9366771477304462778
-
 /-! ## A007621.P5193521964628786889
 
 `lcm(A124778(n), A353061(n+1))`
@@ -6183,21 +6167,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A007621.P5193521964628786889
-
-/-! ## A007621.P226274945412692636
-
-`A353061(n+1)%A034820(n)`
--/
-
-namespace A007621.P226274945412692636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353061 (n + 1)) (A034820 n)
-
-end
-
-end A007621.P226274945412692636
 
 /-! ## A007621.P2867670935535440697
 
@@ -8907,24 +8876,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A007641.P16433144172527004714
-
-/-! ## A007641.P871756676975202119
-
-`p?[n²+n²+29]%A020224(n+1)`
--/
-
-namespace A007641.P871756676975202119
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2 + (n ^ 2 + 29)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A020224 (n + 1))
-
-end
-
-end A007641.P871756676975202119
 
 /-! ## A007641.P5129950122418251139
 

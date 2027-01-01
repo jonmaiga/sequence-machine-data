@@ -602,21 +602,6 @@ end
 
 end A361414.P7241375982566938166
 
-/-! ## A361414.P9775185616451676933
-
-`A148596(n)%(A152271(n)%A099418(n+1))`
--/
-
-namespace A361414.P9775185616451676933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A148596 n) (Int.tmod (A152271 n) (A099418 (n + 1)))
-
-end
-
-end A361414.P9775185616451676933
-
 /-!
 # A361415: Numbers k such that A360016(k) > 0.
 
@@ -1693,35 +1678,6 @@ def P15405934384367984960.Spec : Prop :=
 theorem P15405934384367984960.correct : P15405934384367984960.Spec := by
   intro n
   simp only [A361433, Nat.add_sub_cancel]
-
-end A361433
-
-/-! ## A361433.P5113593282214270771
-
-`Δ[floor(sqrt(∑[n]))]%2`
--/
-
-namespace A361433.P5113593282214270771
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt (∑ j ∈ Finset.range (n + 1), f2 j)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((f1 (n + 1) : ℤ) - (f1 n : ℤ)) 2
-
-end
-
-end A361433.P5113593282214270771
-
-namespace A361433
-
-/-- `Δ[floor(sqrt(∑[n]))]%2` -/
-def P5113593282214270771.Spec : Prop :=
-  ∀ n, P5113593282214270771.a n = A361433 (n + 1)
 
 end A361433
 

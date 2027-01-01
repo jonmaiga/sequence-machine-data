@@ -40,7 +40,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
@@ -563,21 +562,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A005308.P315965895263894215
-
-/-! ## A005308.P9393423340924575171
-
-`a(n-1)+A005307(n)%A001060(n)` with `a(0)=1`
--/
-
-namespace A005308.P9393423340924575171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A005307 n) (A001060 n)
-
-end
-
-end A005308.P9393423340924575171
 
 /-!
 # A005309: Fermionic string states.
@@ -10834,32 +10818,6 @@ def P7196222058680836009.Spec : Prop :=
 
 end A005369
 
-/-! ## A005369.P4668485325824993528
-
-`Δ[round(sqrt(n))]%2`
--/
-
-namespace A005369.P4668485325824993528
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (n : ℝ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A005369.P4668485325824993528
-
-namespace A005369
-
-/-- `Δ[round(sqrt(n))]%2` -/
-def P4668485325824993528.Spec : Prop :=
-  ∀ n, P4668485325824993528.a n = A005369 n
-
-end A005369
-
 /-! ## A005369.P1478613905007528572
 
 `and(1, Δ[round(sqrt(n))])`
@@ -16779,43 +16737,6 @@ end A005387.P10130972994118946785
 The programs for A005388, there is no canonical definition to state claims against.
 -/
 
-/-! ## A005388.P12424473196989329187
-
-`A053503(n)%A269287(comp[∑[n]])`
--/
-
-namespace A005388.P12424473196989329187
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053503 n) (A269287 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n))
-
-end
-
-end A005388.P12424473196989329187
-
-/-! ## A005388.P5928894922543040512
-
-`A053503(round(sqrt(n²+1)))%A269327(n+1)`
--/
-
-namespace A005388.P5928894922543040512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053503 (SequenceMachineLib.roundAway (Real.sqrt (n ^ 2 + 1 : ℝ))).toNat) (A269327 (n + 1))
-
-end
-
-end A005388.P5928894922543040512
-
 /-! ## A005388.P12106481576176632287
 
 `C(A053503(n), A053501(A000006(n+1)))`
@@ -16845,21 +16766,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005388.P9787774397611639805
-
-/-! ## A005388.P16380524293236525512
-
-`A053498(n)%A123277(n)²`
--/
-
-namespace A005388.P16380524293236525512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053498 n) (A123277 (n + 34) ^ 2)
-
-end
-
-end A005388.P16380524293236525512
 
 /-!
 # A005389: Number of Hamiltonian circuits on 2n times 4 rectangle.

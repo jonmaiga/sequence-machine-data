@@ -7713,21 +7713,6 @@ end A268091.P16993917751154024117
 The programs for A268092, there is no canonical definition to state claims against.
 -/
 
-/-! ## A268092.P6879742772525611635
-
-`ceil(A268026(n+1)%A000203(A268019(n+1))/3)`
--/
-
-namespace A268092.P6879742772525611635
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A268026 (n + 1)) (A000203 (A268019 (n + 1)).toNat) : ℚ) / 3⌉
-
-end
-
-end A268092.P6879742772525611635
-
 /-! ## A268092.P16075696468046953644
 
 `A090701(A268026(n+1)-2)`

@@ -990,21 +990,6 @@ end
 
 end A355721.P8750382425213843038
 
-/-! ## A355721.P7473800780739440342
-
-`A007095(A008305(n+1)%A024780(n+3))`
--/
-
-namespace A355721.P7473800780739440342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007095 (Int.tmod (A008305 (n + 1)) (A024780 (n + 3))).toNat
-
-end
-
-end A355721.P7473800780739440342
-
 /-!
 # A355722: Row 2 of table A355721.
 
@@ -1738,21 +1723,6 @@ end A355732.P4630340898294003348
 
 The programs for A355733, there is no canonical definition to state claims against.
 -/
-
-/-! ## A355733.P16034834981690963173
-
-`A071521(A381453(n+1)%A295507(n+1))`
--/
-
-namespace A355733.P16034834981690963173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A071521 (Int.tmod (A381453 (n + 1)) (A295507 (n + 1))).toNat
-
-end
-
-end A355733.P16034834981690963173
 
 /-! ## A355733.P4419797243182342700
 
@@ -6276,21 +6246,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A355776.P16684553009140052129
-
-/-! ## A355776.P729517471366268802
-
-`A356113(n)%(A355777(n)%A061224(n))`
--/
-
-namespace A355776.P729517471366268802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A356113 n) (Int.tmod (A355777 n) (A061224 n))
-
-end
-
-end A355776.P729517471366268802
 
 /-! ## A355776.P9305709188978142809
 

@@ -1775,21 +1775,6 @@ end
 
 end A033112.P8152610946051340995
 
-/-! ## A033112.P11572137000209031371
-
-`A017907(A096600(n+1)%A231369(2*n+5))`
--/
-
-namespace A033112.P11572137000209031371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A017907 (Int.tmod (A096600 (n + 1)) (A231369 (2 * n + 5))).toNat
-
-end
-
-end A033112.P11572137000209031371
-
 /-!
 # A033113: Base-3 digits are, in order, the first n terms of the periodic sequence with initial period 1,0.
 

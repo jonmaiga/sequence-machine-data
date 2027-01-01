@@ -549,21 +549,6 @@ end
 
 end A178905.P10451724153818681270
 
-/-! ## A178905.P6424623384518480522
-
-`A349955(n+1)%A003064(n)`
--/
-
-namespace A178905.P6424623384518480522
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349955 (n + 1)) (A003064 n)
-
-end
-
-end A178905.P6424623384518480522
-
 /-! ## A178905.P5488996202731176614
 
 `and(A349955(n+1), A387410(n+1))`
@@ -578,21 +563,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A178905.P5488996202731176614
-
-/-! ## A178905.P10218371772466052265
-
-`A349955(n+1)%A001668(n)`
--/
-
-namespace A178905.P10218371772466052265
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349955 (n + 1)) (A001668 n)
-
-end
-
-end A178905.P10218371772466052265
 
 /-!
 # A178906: a(n) = 111*a(n-1) - 100*a(n-2) with a(0)=0 and a(1)=1.
@@ -1826,36 +1796,6 @@ end A178927.P6106145670783780332
 The programs for A178929, there is no canonical definition to state claims against.
 -/
 
-/-! ## A178929.P8060005958400377482
-
-`A397143(n+1)%A116643(n+1)`
--/
-
-namespace A178929.P8060005958400377482
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397143 (n + 1)) (A116643 (n + 1))
-
-end
-
-end A178929.P8060005958400377482
-
-/-! ## A178929.P14792639190015716515
-
-`A397143(n+1)%A010329(n+1)`
--/
-
-namespace A178929.P14792639190015716515
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397143 (n + 1)) (A010329 (n + 1))
-
-end
-
-end A178929.P14792639190015716515
-
 /-! ## A178929.P13719040152443053450
 
 `lcm(A123271(n+2), A397143(n+1))`
@@ -1885,21 +1825,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A178929.P9389735358058623926
-
-/-! ## A178929.P4112691128690527079
-
-`A397143(n+1)%A054738(n)`
--/
-
-namespace A178929.P4112691128690527079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397143 (n + 1)) (A054738 n)
-
-end
-
-end A178929.P4112691128690527079
 
 /-!
 # A178930: Number of semisimple Lie algebras of dimension n.
@@ -3043,21 +2968,6 @@ end
 
 end A178937.P16084120125728869062
 
-/-! ## A178937.P14208185264208161764
-
-`a(n-1)+A066372(n+1)%A001444(n)` with `a(0)=1`
--/
-
-namespace A178937.P14208185264208161764
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A066372 (n + 1)) (A001444 n)
-
-end
-
-end A178937.P14208185264208161764
-
 /-!
 # A178940: Number of flat special rim-hook tableaux.
 
@@ -3192,21 +3102,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A178942.P4862301994941375455
-
-/-! ## A178942.P2349966284875326568
-
-`A040184(A084116(n+1)%A219048(3*n+4))`
--/
-
-namespace A178942.P2349966284875326568
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A040184 (Int.tmod (A084116 (n + 1)) (A219048 (3 * n + 4))).toNat
-
-end
-
-end A178942.P2349966284875326568
 
 /-! ## A178942.P9120839558303609295
 
@@ -9026,24 +8921,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A178992.P3801811619132135793
-
-/-! ## A178992.P15751367375736577302
-
-`record[A179969(A008619(n))%A319169(n)]`
--/
-
-namespace A178992.P15751367375736577302
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A179969 (A008619 n).toNat) (A319169 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A178992.P15751367375736577302
 
 /-! ## A178992.P3503318641737382851
 

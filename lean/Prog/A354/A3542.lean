@@ -49,6 +49,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -81,7 +82,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -403,21 +403,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354203.P13640946136299002673
-
-/-! ## A354203.P16988813158604426285
-
-`A354201(A061395(2*(n+1))%A025019(3*(n+1)))`
--/
-
-namespace A354203.P16988813158604426285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A354201 (Int.tmod (A061395 (2 * (n + 1))) (A025019 (3 * (n + 1)))).toNat
-
-end
-
-end A354203.P16988813158604426285
 
 /-! ## A354203.P1249262451423836603
 
@@ -1764,21 +1749,6 @@ end
 
 end A354223.P13183288264722461155
 
-/-! ## A354223.P11000645673767903413
-
-`A225926(A063967(n+2)%A162694(n+1))`
--/
-
-namespace A354223.P11000645673767903413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A225926 (Int.tmod (A063967 (n + 2)) (A162694 (n + 1))).toNat
-
-end
-
-end A354223.P11000645673767903413
-
 /-!
 # A354226: a(n) is the number of distinct prime factors of (p^p - 1)/(p - 1) where p = prime(n).
 
@@ -2520,21 +2490,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354234.P1289874613303843810
-
-/-! ## A354234.P9839599553304893848
-
-`A070109(n+1)+A007306(A066633(n+1)%A299275(3*n+1))`
--/
-
-namespace A354234.P9839599553304893848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070109 (n + 1) + A007306 (Int.tmod (A066633 (n + 1)) (A299275 (3 * n + 1))).toNat
-
-end
-
-end A354234.P9839599553304893848
 
 /-! ## A354234.P17342319470110336919
 

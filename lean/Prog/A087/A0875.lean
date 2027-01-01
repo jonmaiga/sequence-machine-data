@@ -93,7 +93,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -3824,21 +3823,6 @@ end
 
 end A087521.P3530392085236370156
 
-/-! ## A087521.P11538778791008214591
-
-`A229289(A000961(n+1)%A239290(n+1))`
--/
-
-namespace A087521.P11538778791008214591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229289 (Int.tmod (A000961 (n + 1)) (A239290 (n + 1))).toNat
-
-end
-
-end A087521.P11538778791008214591
-
 /-! ## A087521.P2307738327034135723
 
 `A262882(A118723(n+1))`
@@ -6446,21 +6430,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A087581.P18138487091452692798
-
-/-! ## A087581.P11819932487011189590
-
-`A118849(A324741(n)%A098328(3*n+1))`
--/
-
-namespace A087581.P11819932487011189590
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A118849 (Int.tmod (A324741 n) (A098328 (3 * n + 1))).toNat
-
-end
-
-end A087581.P11819932487011189590
 
 /-!
 # A087584: a(n) = (1/7)*Sum_{k=0..n} binomial(n,k)*Fibonacci(k)*7^k.

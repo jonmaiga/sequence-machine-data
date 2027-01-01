@@ -5536,21 +5536,6 @@ end
 
 end A248857.P14773761399333246607
 
-/-! ## A248857.P12401905700139544631
-
-`A066663(A047227(n+1)%A280102(n))`
--/
-
-namespace A248857.P12401905700139544631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066663 (Int.tmod (A047227 (n + 1)) (A280102 n)).toNat
-
-end
-
-end A248857.P12401905700139544631
-
 /-!
 # A248860: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 483", based on the 5-celled von Neumann neighborhood.
 

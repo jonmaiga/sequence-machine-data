@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1332,32 +1331,6 @@ namespace A098406
 /-- `∑[floor(10^(n-1))+floor(acot(n)²)]` -/
 def P16566426704198171098.Spec : Prop :=
   ∀ n, P16566426704198171098.a n = A098406 n
-
-end A098406
-
-/-! ## A098406.P16725432550348688380
-
-`round(∑[10^((n-1)%(n+2))])+2`
--/
-
-namespace A098406.P16725432550348688380
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (10 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j) + 2
-
-end
-
-end A098406.P16725432550348688380
-
-namespace A098406
-
-/-- `round(∑[10^((n-1)%(n+2))])+2` -/
-def P16725432550348688380.Spec : Prop :=
-  ∀ n, P16725432550348688380.a n = A098406 n
 
 end A098406
 
@@ -11444,21 +11417,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A098488.P5130924802088725126
-
-/-! ## A098488.P7315438947674484167
-
-`A066568(A118757(n)%A121149(n))+A053831(n)`
--/
-
-namespace A098488.P7315438947674484167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066568 (Int.tmod (A118757 n) (A121149 n)).toNat + A053831 n
-
-end
-
-end A098488.P7315438947674484167
 
 /-! ## A098488.P11883285425794326953
 

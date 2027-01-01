@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6414,21 +6413,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A024443.P16501366343530673171
-
-/-! ## A024443.P15296818949179651787
-
-`A020972(n%(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A024443.P15296818949179651787
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A020972 (n % (n + 1)) + a (n - 1)
-
-end
-
-end A024443.P15296818949179651787
 
 /-! ## A024443.P13551461164083659768
 

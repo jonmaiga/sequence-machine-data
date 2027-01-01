@@ -1617,32 +1617,6 @@ def P14815262279554455595.Spec : Prop :=
 
 end A094921
 
-/-! ## A094921.P17212834927347720866
-
-`(∑[6^n]%(n+1))%(n+1)`
--/
-
-namespace A094921.P17212834927347720866
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  6 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) % (n + 1) % (n + 1)
-
-end
-
-end A094921.P17212834927347720866
-
-namespace A094921
-
-/-- `(∑[6^n]%(n+1))%(n+1)` -/
-def P17212834927347720866.Spec : Prop :=
-  ∀ n, (P17212834927347720866.a n : ℤ) = A094921 (n + 1)
-
-end A094921
-
 /-! ## A094921.P18420102606808415848
 
 `A026741(A005610(n+1)%(2*(n+1)))`

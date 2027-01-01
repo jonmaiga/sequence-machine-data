@@ -10853,21 +10853,6 @@ end
 
 end A099052.P15863798084048759809
 
-/-! ## A099052.P11218348083935605240
-
-`A226536(n+1)%A036744(n+1)`
--/
-
-namespace A099052.P11218348083935605240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A226536 (n + 1)) (A036744 (n + 1))
-
-end
-
-end A099052.P11218348083935605240
-
 /-!
 # A099053: a(n) is the smallest number of 1s and 2s that are needed to construct n using any number of +, -, *, ^ signs but not allowing concatenation of digits.
 
@@ -13212,23 +13197,23 @@ end
 
 end A099072.P12688624909212336088
 
-/-! ## A099072.P2951776693263677244
+/-! ## A099072.P10867258343145222655
 
-`Δ[A278503(C(n+1, 2)+1)%(n+2)²/2]`
+`Δ[A278503(C(n+1, 2)+1)/2]`
 -/
 
-namespace A099072.P2951776693263677244
+namespace A099072.P10867258343145222655
 noncomputable section
 
 def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Int.tmod (A278503 (Nat.choose (n + 1) 2 + 1)) ((n + 2) ^ 2 : ℤ) : ℚ) / 2
+  (A278503 (Nat.choose (n + 1) 2 + 1) : ℚ) / 2
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
   f1 (n + 1) - f1 n
 
 end
 
-end A099072.P2951776693263677244
+end A099072.P10867258343145222655
 
 /-! ## A099072.P16881609928567341897
 

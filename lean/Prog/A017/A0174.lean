@@ -23,7 +23,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B001.C000
 import Seq.Opaque.C000
-import Seq.Opaque.C021
+import Seq.Opaque.C020
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -35969,29 +35969,6 @@ def P17123188788182934376.Spec : Prop :=
 theorem P17123188788182934376.correct : P17123188788182934376.Spec := by
   intro n
   simp only [A017488]
-
-end A017488
-
-/-! ## A017488.P15477761214880610281
-
-`((11*n+8)²%(11*n+9)²)²`
--/
-
-namespace A017488.P15477761214880610281
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((11 * n + 8) ^ 2 % (11 * n + 9) ^ 2) ^ 2
-
-end
-
-end A017488.P15477761214880610281
-
-namespace A017488
-
-/-- `((11*n+8)²%(11*n+9)²)²` -/
-def P15477761214880610281.Spec : Prop :=
-  ∀ n, (P15477761214880610281.a n : ℤ) = A017488 n
 
 end A017488
 

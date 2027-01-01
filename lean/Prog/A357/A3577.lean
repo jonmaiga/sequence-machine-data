@@ -101,7 +101,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -666,42 +665,6 @@ def P13881262794924493021.Spec : Prop :=
   ∀ n, P13881262794924493021.a n = A357711 n
 
 end A357711
-
-/-!
-# A357712: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where column k is the expansion of e.g.f. cosh( sqrt(k) * log(1-x) ).
-
-The programs for A357712, there is no canonical definition to state claims against.
--/
-
-/-! ## A357712.P8161810600367234794
-
-`A126890(A357681(n)%A101641(2*(n+1)))`
--/
-
-namespace A357712.P8161810600367234794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126890 (Int.tmod (A357681 n) (A101641 (2 * (n + 1)))).toNat
-
-end
-
-end A357712.P8161810600367234794
-
-/-! ## A357712.P18086681802647073321
-
-`A126890(A357681(n)%A219049(n+1))`
--/
-
-namespace A357712.P18086681802647073321
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126890 (Int.tmod (A357681 n) (A219049 (n + 1))).toNat
-
-end
-
-end A357712.P18086681802647073321
 
 /-!
 # A357713: a(0) = 2; afterwards a(n) is the least prime greater than a(n-1) such that Omega(a(n-1) + a(n)) = n.

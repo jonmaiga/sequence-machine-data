@@ -6681,29 +6681,6 @@ def P8378080133964329824.Spec : Prop :=
 
 end A195686
 
-/-! ## A195686.P16400926193872704617
-
-`A000984(n)/gcd(n%A000984(n), A001700(n))`
--/
-
-namespace A195686.P16400926193872704617
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000984 n : ℚ) / (Int.gcd (Int.tmod (n : ℤ) (A000984 n)) (A001700 n) : ℚ)
-
-end
-
-end A195686.P16400926193872704617
-
-namespace A195686
-
-/-- `A000984(n)/gcd(n%A000984(n), A001700(n))` -/
-def P16400926193872704617.Spec : Prop :=
-  ∀ n, P16400926193872704617.a n = (A195686 n : ℚ)
-
-end A195686
-
 /-!
 # A195687: Denominators a(n) of Pythagorean approximations b(n)/a(n) to (1+sqrt(5))/2 (the golden ratio).
 

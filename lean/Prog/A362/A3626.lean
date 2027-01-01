@@ -686,21 +686,6 @@ end
 
 end A362607.P2916585587980322713
 
-/-! ## A362607.P17430694563395656747
-
-`A000041(n)%(A362608(A028310(n))%A133140(n))`
--/
-
-namespace A362607.P17430694563395656747
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000041 n) (Int.tmod (A362608 (A028310 n).toNat) (A133140 n))
-
-end
-
-end A362607.P17430694563395656747
-
 /-!
 # A362608: Number of integer partitions of n having a unique mode.
 
@@ -1870,21 +1855,6 @@ end
 
 end A362614.P11615439093898121265
 
-/-! ## A362614.P9347301190585493050
-
-`A013937(A362615(n)%A096818(n+1))`
--/
-
-namespace A362614.P9347301190585493050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A013937 (Int.tmod (A362615 n) (A096818 (n + 1))).toNat
-
-end
-
-end A362614.P9347301190585493050
-
 /-! ## A362614.P17591925641160519057
 
 `A336167(A020485(n))`
@@ -1965,21 +1935,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A362615.P3812788244469052605
-
-/-! ## A362615.P17936122790112457600
-
-`A028904(A362614(n)%A229418(n+1))`
--/
-
-namespace A362615.P17936122790112457600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028904 (Int.tmod (A362614 n) (A229418 (n + 1))).toNat
-
-end
-
-end A362615.P17936122790112457600
 
 /-!
 # A362617: Numbers whose prime factorization has both (1) even length, and (2) unequal middle parts.

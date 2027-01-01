@@ -1638,21 +1638,6 @@ end
 
 end A283922.P8098008109046574526
 
-/-! ## A283922.P14009184027729135781
-
-`A007407(n+1)%A296527(n+3)*A027646(n)`
--/
-
-namespace A283922.P14009184027729135781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007407 (n + 1)) (A296527 (n + 3)) * A027646 n
-
-end
-
-end A283922.P14009184027729135781
-
 /-!
 # A283924: Denominators of poly-Bernoulli numbers B_n^(k) with k=6.
 

@@ -36,7 +36,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -4283,21 +4283,6 @@ end A275341.P15197663085933612488
 The programs for A275342, there is no canonical definition to state claims against.
 -/
 
-/-! ## A275342.P4090196110508615424
-
-`A049581(A185914(2*n+1)%A120901(n+3))`
--/
-
-namespace A275342.P4090196110508615424
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049581 (Int.tmod (A185914 (2 * n + 1)) (A120901 (n + 3))).toNat
-
-end
-
-end A275342.P4090196110508615424
-
 /-! ## A275342.P13816648513608387430
 
 `and(val(n+1, 2)+1, A043309(A049057(n+2)))`
@@ -7047,21 +7032,6 @@ end
 
 end A275386.P333452557968204564
 
-/-! ## A275386.P8335850755915249503
-
-`A275602(n+1)%A002522(A018804(n+1))`
--/
-
-namespace A275386.P8335850755915249503
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275602 (n + 1)) (A002522 (A018804 (n + 1)).toNat)
-
-end
-
-end A275386.P8335850755915249503
-
 /-! ## A275386.P7952837466511258866
 
 `or(A188967(A205113(n+1)), A275602(n+1))`
@@ -7136,21 +7106,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275386.P15823892105608173668
-
-/-! ## A275386.P6966286022419469107
-
-`A275602(n+1)%A011778(n+1)`
--/
-
-namespace A275386.P6966286022419469107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275602 (n + 1)) (A011778 (n + 1))
-
-end
-
-end A275386.P6966286022419469107
 
 /-! ## A275386.P507330539078284254
 
@@ -7241,21 +7196,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275386.P9920071608053766102
-
-/-! ## A275386.P10636047214806718584
-
-`A275602(n+1)%A004733(n)`
--/
-
-namespace A275386.P10636047214806718584
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275602 (n + 1)) (A004733 n)
-
-end
-
-end A275386.P10636047214806718584
 
 /-! ## A275386.P10742755824946656643
 

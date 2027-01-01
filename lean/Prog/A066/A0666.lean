@@ -4464,29 +4464,6 @@ def P10357781327909441242.Spec : Prop :=
 
 end A066641
 
-/-! ## A066641.P9709552872838008896
-
-`floor((n+1)^sqrt(n+1))%A071686(n+1)`
--/
-
-namespace A066641.P9709552872838008896
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 1 : ℝ) ^ (Real.sqrt (n + 1 : ℝ))⌋ (A071686 (n + 1))
-
-end
-
-end A066641.P9709552872838008896
-
-namespace A066641
-
-/-- `floor((n+1)^sqrt(n+1))%A071686(n+1)` -/
-def P9709552872838008896.Spec : Prop :=
-  ∀ n, P9709552872838008896.a n = A066641 (n + 1)
-
-end A066641
-
 /-! ## A066641.P16963821532871243772
 
 `∑{d}[A127874(n+1), floor(((n+1)/#)^sqrt(n+1))]`

@@ -39,7 +39,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
@@ -4634,29 +4634,6 @@ namespace A342019
 /-- `A056170(A342017(1+n)²)` -/
 def P15422165836040360128.Spec : Prop :=
   ∀ n, P15422165836040360128.a n = A342019 (n + 1)
-
-end A342019
-
-/-! ## A342019.P15278084273190861237
-
-`A285728(A342017(n+1)%A186288(3*(n+1)))`
--/
-
-namespace A342019.P15278084273190861237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285728 (Int.tmod (A342017 (n + 1)) (A186288 (3 * (n + 1)))).toNat
-
-end
-
-end A342019.P15278084273190861237
-
-namespace A342019
-
-/-- `A285728(A342017(n+1)%A186288(3*(n+1)))` -/
-def P15278084273190861237.Spec : Prop :=
-  ∀ n, P15278084273190861237.a n = A342019 (n + 1)
 
 end A342019
 
@@ -9640,21 +9617,6 @@ end
 
 end A342079.P11069682251187343204
 
-/-! ## A342079.P17516419637417498086
-
-`A162501(A047478(n+1)%A091531(4*(n+1)))`
--/
-
-namespace A342079.P17516419637417498086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162501 (Int.tmod (A047478 (n + 1)) (A091531 (4 * (n + 1)))).toNat
-
-end
-
-end A342079.P17516419637417498086
-
 /-!
 # A342081: Numbers without an inferior odd divisor > 1.
 
@@ -11025,21 +10987,6 @@ end A342083.P8440475738447038475
 
 The programs for A342084, there is no canonical definition to state claims against.
 -/
-
-/-! ## A342084.P15586187336669438346
-
-`A265359(A295279(n+1)%A336358(2*(n+2)))`
--/
-
-namespace A342084.P15586187336669438346
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A265359 (Int.tmod (A295279 (n + 1)) (A336358 (2 * (n + 2)))).toNat
-
-end
-
-end A342084.P15586187336669438346
 
 /-! ## A342084.P10743056364673963766
 

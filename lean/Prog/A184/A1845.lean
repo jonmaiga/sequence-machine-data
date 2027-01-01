@@ -100,7 +100,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C021
+import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -1795,29 +1795,6 @@ namespace A184516
 /-- `floor(ϕ*xor(1, 2*n)-2*n)` -/
 def P2058709254977198409.Spec : Prop :=
   ∀ n, P2058709254977198409.a n = A184516 (n + 1)
-
-end A184516
-
-/-! ## A184516.P6738327955321544333
-
-`ceil((2*n+1)/ϕ)%(n+2)²`
--/
-
-namespace A184516.P6738327955321544333
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(2 * n + 1 : ℝ) / Real.goldenRatio⌉ ((n + 2) ^ 2 : ℤ)
-
-end
-
-end A184516.P6738327955321544333
-
-namespace A184516
-
-/-- `ceil((2*n+1)/ϕ)%(n+2)²` -/
-def P6738327955321544333.Spec : Prop :=
-  ∀ n, P6738327955321544333.a n = A184516 (n + 1)
 
 end A184516
 

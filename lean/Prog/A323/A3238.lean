@@ -1666,21 +1666,6 @@ end A323829.P18246401411788493584
 The programs for A323832, there is no canonical definition to state claims against.
 -/
 
-/-! ## A323832.P17617080191543500929
-
-`A306384(n)%A302024(A299287(n))`
--/
-
-namespace A323832.P17617080191543500929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A306384 n) (A302024 (A299287 n).toNat)
-
-end
-
-end A323832.P17617080191543500929
-
 /-! ## A323832.P13675586197851968554
 
 `A306384(n)+A007949(A306390(n+3))`

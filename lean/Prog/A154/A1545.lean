@@ -91,6 +91,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -4419,24 +4420,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154539.P12263969126839049471
-
-/-! ## A154539.P1516801041186917302
-
-`p?[A243068(2*(n+1))%A243078(2*n+1)]`
--/
-
-namespace A154539.P1516801041186917302
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243068 (2 * (n + 1))) (A243078 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A154539.P1516801041186917302
 
 /-!
 # A154544: Primes p such that the smallest digit of p + the number of smallest digits of p is an even composite number.

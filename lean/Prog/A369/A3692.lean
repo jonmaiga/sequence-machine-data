@@ -579,29 +579,6 @@ def P4288296577663174229.Spec : Prop :=
 
 end A369209
 
-/-! ## A369209.P2056469642199367079
-
-`A059269(A273058(n+1)%A113274(n+1))`
--/
-
-namespace A369209.P2056469642199367079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059269 (Int.tmod (A273058 (n + 1)) (A113274 (n + 1))).toNat
-
-end
-
-end A369209.P2056469642199367079
-
-namespace A369209
-
-/-- `A059269(A273058(n+1)%A113274(n+1))` -/
-def P2056469642199367079.Spec : Prop :=
-  ∀ n, P2056469642199367079.a n = A369209 (n + 1)
-
-end A369209
-
 /-!
 # A369210: Numbers k such that the number of divisors of k^2 is a power of 3.
 
@@ -1133,21 +1110,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369223.P16841928768856692971
-
-/-! ## A369223.P17582567234904799688
-
-`A366143(A084810(n+1)%A007274(2*n+1))`
--/
-
-namespace A369223.P17582567234904799688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366143 (Int.tmod (A084810 (n + 1)) (A007274 (2 * n + 1))).toNat
-
-end
-
-end A369223.P17582567234904799688
 
 /-!
 # A369224: Number of semiprimes less than n that do not divide n.

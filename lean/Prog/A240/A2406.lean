@@ -206,32 +206,6 @@ def P16593606575416028550.Spec : Prop :=
 
 end A240601
 
-/-! ## A240601.P5206490079313271525
-
-`record[A389005(n)%A027598(n+1)]`
--/
-
-namespace A240601.P5206490079313271525
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389005 n) (A027598 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A240601.P5206490079313271525
-
-namespace A240601
-
-/-- `record[A389005(n)%A027598(n+1)]` -/
-def P5206490079313271525.Spec : Prop :=
-  ∀ n, P5206490079313271525.a n = A240601 (n + 1)
-
-end A240601
-
 /-! ## A240601.P13247731917510250349
 
 `A002113(C(A061199(n+1), n+2)+n+1)`
@@ -1797,21 +1771,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A240623.P16939737271913544215
-
-/-! ## A240623.P10628847414585609401
-
-`A240624(n+1)%A331011(2*(n+2))`
--/
-
-namespace A240623.P10628847414585609401
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A240624 (n + 1)) (A331011 (2 * (n + 2)))
-
-end
-
-end A240623.P10628847414585609401
 
 /-! ## A240623.P11315560215123805580
 

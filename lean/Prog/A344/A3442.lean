@@ -3085,21 +3085,6 @@ end A344236
 The programs for A344237, there is no canonical definition to state claims against.
 -/
 
-/-! ## A344237.P13042197952058847906
-
-`A344238(A247064(n+1))%A186881(A025747(n))`
--/
-
-namespace A344237.P13042197952058847906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344238 (A247064 (n + 1)).toNat) (A186881 (A025747 n).toNat)
-
-end
-
-end A344237.P13042197952058847906
-
 /-! ## A344237.P17001187092587624840
 
 `A052126(A142327(n+1))*A344238(A247064(n+1))`
@@ -3268,36 +3253,6 @@ end
 
 end A344241.P5532624078452913658
 
-/-! ## A344241.P8906862040293022478
-
-`A344242(n+1)%A014889(n+1)`
--/
-
-namespace A344241.P8906862040293022478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344242 (n + 1)) (A014889 (n + 1))
-
-end
-
-end A344241.P8906862040293022478
-
-/-! ## A344241.P7949933728093931967
-
-`A344242(n+1)%A111031(n)`
--/
-
-namespace A344241.P7949933728093931967
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344242 (n + 1)) (A111031 n)
-
-end
-
-end A344241.P7949933728093931967
-
 /-! ## A344241.P6766419103616618000
 
 `A344242(A187829(n+1))`
@@ -3355,21 +3310,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A344243.P15250417665406311721
-
-/-! ## A344243.P17313390024696232692
-
-`A344244(n+1)%A034820(n)`
--/
-
-namespace A344243.P17313390024696232692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344244 (n + 1)) (A034820 n)
-
-end
-
-end A344243.P17313390024696232692
 
 /-! ## A344243.P13410253384429867530
 
@@ -3964,21 +3904,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344255.P6964431892627032903
-
-/-! ## A344255.P4440304606470305101
-
-`A028904(A344257(n)%A000043(2*(n+2)))`
--/
-
-namespace A344255.P4440304606470305101
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028904 (Int.tmod (A344257 (n + 40)) (A000043 (2 * (n + 2)))).toNat
-
-end
-
-end A344255.P4440304606470305101
 
 /-! ## A344255.P7302489503113834488
 
@@ -5492,36 +5417,6 @@ end
 
 end A344277.P10029256261893655557
 
-/-! ## A344277.P15115360981856749976
-
-`A344278(n+1)%A323536(n+1)`
--/
-
-namespace A344277.P15115360981856749976
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344278 (n + 1)) (A323536 (n + 1))
-
-end
-
-end A344277.P15115360981856749976
-
-/-! ## A344277.P6004285857855971102
-
-`A344278(n+1)%A189123(n+1)`
--/
-
-namespace A344277.P6004285857855971102
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344278 (n + 1)) (A189123 (n + 1))
-
-end
-
-end A344277.P6004285857855971102
-
 /-! ## A344277.P10757346323486029609
 
 `lcm(A124778(n), A344278(n+1))`
@@ -5536,21 +5431,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A344277.P10757346323486029609
-
-/-! ## A344277.P2030972044926305466
-
-`A344278(n+1)%A036744(n+1)`
--/
-
-namespace A344277.P2030972044926305466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344278 (n + 1)) (A036744 (n + 1))
-
-end
-
-end A344277.P2030972044926305466
 
 /-!
 # A344279: Number of polygons formed by infinite lines when connecting all vertices and all points that divide the sides of an equilateral triangle into n equal parts.

@@ -85,6 +85,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -211,36 +212,6 @@ end
 
 end A301504.P2569813758551917579
 
-/-! ## A301504.P7952338704804874677
-
-`A301568(A271324(n)%A000043(2*n+1))`
--/
-
-namespace A301504.P7952338704804874677
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301568 (Int.tmod (A271324 n) (A000043 (2 * n + 1))).toNat
-
-end
-
-end A301504.P7952338704804874677
-
-/-! ## A301504.P2990572434869150364
-
-`A301568(A271324(n))%A000043(A000069(n+1))`
--/
-
-namespace A301504.P2990572434869150364
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A301568 (A271324 n).toNat) (A000043 (A000069 (n + 1)).toNat)
-
-end
-
-end A301504.P2990572434869150364
-
 /-! ## A301504.P433284577403131790
 
 `A160338(A045545(n))*A301568(A271324(n))`
@@ -261,21 +232,6 @@ end A301504.P433284577403131790
 
 The programs for A301505, there is no canonical definition to state claims against.
 -/
-
-/-! ## A301505.P3836900968332086448
-
-`A301570(A047203(n+1)%A179149(n+1))`
--/
-
-namespace A301505.P3836900968332086448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301570 (Int.tmod (A047203 (n + 1)) (A179149 (n + 1))).toNat
-
-end
-
-end A301505.P3836900968332086448
 
 /-! ## A301505.P1530084734777394040
 

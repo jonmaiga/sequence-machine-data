@@ -47,7 +47,7 @@
     },
     {
       "d": "2022-10-17",
-      "ix": "runs[ceil(sqrt(n²-C(n, 2)))]%4",
+      "ix": "runs[ceil(sqrt(n²-C(n, 2)))]",
       "mt": 10000,
       "px": [
         "n",
@@ -58,9 +58,7 @@
         "sub",
         "sqrt",
         "ceil",
-        "runs",
-        "4",
-        "%"
+        "runs"
       ]
     },
     {

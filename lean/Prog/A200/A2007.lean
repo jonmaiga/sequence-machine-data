@@ -1280,21 +1280,6 @@ end A200736.P10074042536392884352
 The programs for A200737, there is no canonical definition to state claims against.
 -/
 
-/-! ## A200737.P14357776579377390392
-
-`A200741(n+1)%A159234(n+1)`
--/
-
-namespace A200737.P14357776579377390392
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A200741 (n + 1)) (A159234 (n + 1))
-
-end
-
-end A200737.P14357776579377390392
-
 /-! ## A200737.P4641463389416898219
 
 `A000034(6*n²)*A200741(n+1)`
@@ -1339,21 +1324,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A200737.P6166900389731974594
-
-/-! ## A200737.P14055685904240154404
-
-`A200741(n+1)%A002762(n)`
--/
-
-namespace A200737.P14055685904240154404
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A200741 (n + 1)) (A002762 n)
-
-end
-
-end A200737.P14055685904240154404
 
 /-!
 # A200738: Greatest number such that in the triangle A200737 the first terms in row n coincide with row n+1.
@@ -1842,21 +1812,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A200745.P632981357969880546
-
-/-! ## A200745.P37885094603311986
-
-`A269381(A098743(n)%A084959(n+1))`
--/
-
-namespace A200745.P37885094603311986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A269381 (Int.tmod (A098743 n) (A084959 (n + 1))).toNat
-
-end
-
-end A200745.P37885094603311986
 
 /-!
 # A200746: Completely multiplicative function with a(prime(k)) = prime(k)*prime(k-1), a(2) = 2.

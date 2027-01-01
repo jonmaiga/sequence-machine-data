@@ -13420,24 +13420,6 @@ end
 
 end A087180.P8731516005216818078
 
-/-! ## A087180.P14373321046256965597
-
-`∑[1-A000041(n%(n+1))²%3]`
--/
-
-namespace A087180.P14373321046256965597
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - Int.tmod (A000041 (n % (n + 1)) ^ 2) 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A087180.P14373321046256965597
-
 /-! ## A087180.P4414582843411313334
 
 `∑[C(A000065(n), 2)%3]`

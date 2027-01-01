@@ -1603,21 +1603,6 @@ end
 
 end A090224.P13221201117884661482
 
-/-! ## A090224.P312407394595166208
-
-`C(n+6, 6)%A294776(A000262(n))*A001405(n)`
--/
-
-namespace A090224.P312407394595166208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.choose (n + 6) 6 : ℤ) (A294776 (A000262 n).toNat) * A001405 n
-
-end
-
-end A090224.P312407394595166208
-
 /-!
 # A090225: T(n,k) = Points in n-dimensional lattice of side length k with at least one coordinate = k and GCD of all coordinates = 1.
 
@@ -2186,26 +2171,26 @@ def P10942679053069873955.Spec : Prop :=
 
 end A090239
 
-/-! ## A090239.P1532531635610577812
+/-! ## A090239.P10066534238883157883
 
-`(2*(2*n-a(floor(n/3)))%3)%3` with `a(0)=2`
+`(2*(2*n-a(floor(n/3))))%3` with `a(0)=2`
 -/
 
-namespace A090239.P1532531635610577812
+namespace A090239.P10066534238883157883
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  Int.tmod (2 * Int.tmod ((2 * n : ℤ) - a ⌊(n : ℚ) / 3⌋.toNat) 3) 3
+  Int.tmod (2 * ((2 * n : ℤ) - a ⌊(n : ℚ) / 3⌋.toNat)) 3
 
 end
 
-end A090239.P1532531635610577812
+end A090239.P10066534238883157883
 
 namespace A090239
 
-/-- `(2*(2*n-a(floor(n/3)))%3)%3` -/
-def P1532531635610577812.Spec : Prop :=
-  ∀ n, P1532531635610577812.a n = A090239 n
+/-- `(2*(2*n-a(floor(n/3))))%3` -/
+def P10066534238883157883.Spec : Prop :=
+  ∀ n, P10066534238883157883.a n = A090239 n
 
 end A090239
 
@@ -6311,21 +6296,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090292.P13865027654882642570
-
-/-! ## A090292.P5310826375960806632
-
-`A090293(n)*A090293(n%A090293(n))`
--/
-
-namespace A090292.P5310826375960806632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090293 n * A090293 (Int.tmod (n : ℤ) (A090293 n)).toNat
-
-end
-
-end A090292.P5310826375960806632
 
 /-! ## A090292.P16036119949490687272
 

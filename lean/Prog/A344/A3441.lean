@@ -8579,21 +8579,6 @@ end
 
 end A344176.P3645220243187075178
 
-/-! ## A344176.P8384262156462766492
-
-`A256974(A000607(n))+A335585(n+1)%A032748(n+1)`
--/
-
-namespace A344176.P8384262156462766492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256974 (A000607 n).toNat + Int.tmod (A335585 (n + 1)) (A032748 (n + 1))
-
-end
-
-end A344176.P8384262156462766492
-
 /-!
 # A344177: Numbers m > 3 such that x^m + x^3 + 1 is irreducible over GF(2) while x^m + x^3 + x^2 + x + 1 = x^m + (x + 1)^3 is not.
 

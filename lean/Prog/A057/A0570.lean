@@ -112,7 +112,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -5782,68 +5781,26 @@ end
 
 end A057030.P15944435316225442340
 
-/-! ## A057030.P2708774590805330128
+/-! ## A057030.P3099213530452761443
 
-`∑[abs(Δ[A007062(n+1)])]`
+`∑[Δ[A007062(n+1)]]`
 -/
 
-namespace A057030.P2708774590805330128
+namespace A057030.P3099213530452761443
 noncomputable section
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A007062 (n + 1)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |f2 (n + 1) - f2 n|
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A057030.P2708774590805330128
-
-/-! ## A057030.P7297597812295889698
-
-`∑[A000027(Δ[A007062(n+1)])]`
--/
-
-namespace A057030.P7297597812295889698
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007062 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000027 (f2 (n + 1) - f2 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A057030.P7297597812295889698
-
-/-! ## A057030.P9620317625942714230
-
-`∑[Δ[A007062(n+1)]%A007062(n+2)]`
--/
-
-namespace A057030.P9620317625942714230
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007062 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) (A007062 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A057030.P9620317625942714230
+end A057030.P3099213530452761443
 
 /-! ## A057030.P12121680744945797365
 

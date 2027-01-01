@@ -73,7 +73,6 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -620,21 +619,6 @@ end A235607.P16434208739756753813
 
 The programs for A235609, there is no canonical definition to state claims against.
 -/
-
-/-! ## A235609.P2306507083875488353
-
-`A007931(A341257(n+1)%A214786(n+1))`
--/
-
-namespace A235609.P2306507083875488353
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007931 (Int.tmod (A341257 (n + 1)) (A214786 (n + 1))).toNat
-
-end
-
-end A235609.P2306507083875488353
 
 /-! ## A235609.P13140950335639818745
 
@@ -8255,21 +8239,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A235686.P5488042794562552532
-
-/-! ## A235686.P8075615935767088395
-
-`A244368(n)+A244368(n)%A143336(n)`
--/
-
-namespace A235686.P8075615935767088395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244368 n + Int.tmod (A244368 n) (A143336 n)
-
-end
-
-end A235686.P8075615935767088395
 
 /-!
 # A235687: Semiprimes which remain semiprimes when the rightmost digit is removed.

@@ -92,6 +92,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -615,21 +616,6 @@ end A234502.P1632654302989858641
 
 The programs for A234503, there is no canonical definition to state claims against.
 -/
-
-/-! ## A234503.P13760981611123807659
-
-`A236325(n+1)%A109317(n)`
--/
-
-namespace A234503.P13760981611123807659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A236325 (n + 1)) (A109317 n)
-
-end
-
-end A234503.P13760981611123807659
 
 /-! ## A234503.P9350836028089588145
 
@@ -2462,25 +2448,25 @@ end A234537
 /-!
 # A234538: (Number of positive digits of n written in base 3) modulo 3.
 
-The programs for A234538, the canonical program `A234538.P7848866361536063857` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234538 has offset 0).
+The programs for A234538, the canonical program `A234538.P17163381550977949297` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234538 has offset 0).
 
 The definition of A234538 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A234538.P7848866361536063857
+/-! ## A234538.P17163381550977949297
 
-`(a(floor(n/3))+n²%3)%3` with `a(0)=0`
+`(a(floor(n/3))+n²)%3` with `a(0)=0`
 
 The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A234538
 
-/-- `(a(floor(n/3))+n²%3)%3` -/
-def P7848866361536063857.Spec : Prop :=
-  ∀ n, (P7848866361536063857.a n : ℤ) = A234538 n
+/-- `(a(floor(n/3))+n²)%3` -/
+def P17163381550977949297.Spec : Prop :=
+  ∀ n, (P17163381550977949297.a n : ℤ) = A234538 n
 
-theorem P7848866361536063857.correct : P7848866361536063857.Spec := by
+theorem P17163381550977949297.correct : P17163381550977949297.Spec := by
   intro n
   simp only [A234538]
 

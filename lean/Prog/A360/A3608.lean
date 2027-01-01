@@ -86,7 +86,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window_references
 import Tactics.Generated.keepers_merged
@@ -3623,21 +3622,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360875.P8673352644960507257
-
-/-! ## A360875.P7665862829003405470
-
-`A343996(A256890(n)%A099969(2*n+3))`
--/
-
-namespace A360875.P7665862829003405470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A343996 (Int.tmod (A256890 n) (A099969 (2 * n + 3))).toNat
-
-end
-
-end A360875.P7665862829003405470
 
 /-!
 # A360876: Number of connected dominating sets in the 2 X n rook graph.

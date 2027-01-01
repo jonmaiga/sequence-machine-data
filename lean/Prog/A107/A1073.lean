@@ -81,7 +81,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -8264,21 +8263,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A107365.P12296497485831619443
-
-/-! ## A107365.P5094038812288587257
-
-`A344616(A030284(n+1)%A001077(n+3))`
--/
-
-namespace A107365.P5094038812288587257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344616 (Int.tmod (A030284 (n + 1)) (A001077 (n + 3))).toNat
-
-end
-
-end A107365.P5094038812288587257
 
 /-!
 # A107366: Numbers k such that 101*k + 103 is prime.

@@ -12844,21 +12844,6 @@ end
 
 end A099969.P4452306964888009020
 
-/-! ## A099969.P18102767706033475587
-
-`lcm(2, A099970(n%(n+1)))`
--/
-
-namespace A099969.P18102767706033475587
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (A099970 (n % (n + 1)))
-
-end
-
-end A099969.P18102767706033475587
-
 /-! ## A099969.P1769938694450722687
 
 `lcm(2, A099970(A118759(n)))`
@@ -18945,32 +18930,6 @@ namespace A099991
 /-- `round(1/∏{e}[2*(n+1), -#²])` -/
 def P2397392592770198137.Spec : Prop :=
   ∀ n, P2397392592770198137.a n = A099991 (n + 1)
-
-end A099991
-
-/-! ## A099991.P10952753464306109650
-
-`∏{e}[n+2+n, -floor(1/#)]%2`
--/
-
-namespace A099991.P10952753464306109650
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-⌊1 / (Nat.factorization (f1 n) p : ℚ)⌋)) 2
-
-end
-
-end A099991.P10952753464306109650
-
-namespace A099991
-
-/-- `∏{e}[n+2+n, -floor(1/#)]%2` -/
-def P10952753464306109650.Spec : Prop :=
-  ∀ n, P10952753464306109650.a n = A099991 (n + 1)
 
 end A099991
 

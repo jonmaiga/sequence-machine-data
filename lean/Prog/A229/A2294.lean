@@ -64,7 +64,6 @@ import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -87,6 +86,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -5715,21 +5715,6 @@ end
 
 end A229479.P2424456100011425717
 
-/-! ## A229479.P6228907951937160328
-
-`A003796(A222894(n+1)%A299381(2*(n+1)))`
--/
-
-namespace A229479.P6228907951937160328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003796 (Int.tmod (A222894 (n + 1)) (A299381 (2 * (n + 1)))).toNat
-
-end
-
-end A229479.P6228907951937160328
-
 /-!
 # A229481: Final digit of 1^n + 2^n + ... + n^n.
 
@@ -6652,21 +6637,6 @@ end A229492.P5578973061806610037
 
 The programs for A229494, there is no canonical definition to state claims against.
 -/
-
-/-! ## A229494.P15228906875794443714
-
-`A000040(A229488(n+1)%A337268(n))^(A000040(n+1)%2)`
--/
-
-namespace A229494.P15228906875794443714
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000040 (Int.tmod (A229488 (n + 1)) (A337268 n)).toNat : ℚ) ^ (Int.tmod (A000040 (n + 1)) 2 : ℤ)
-
-end
-
-end A229494.P15228906875794443714
 
 /-! ## A229494.P7360195513690912397
 

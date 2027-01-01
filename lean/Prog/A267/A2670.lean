@@ -805,35 +805,6 @@ def P16183890780254998319.Spec : Prop :=
 
 end A267006
 
-/-! ## A267006.P16050550852817772172
-
-`Δ[Δ[floor(sqrt(n))%2]]^6`
--/
-
-namespace A267006.P16050550852817772172
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt n % 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) - f1 n) ^ 6
-
-end
-
-end A267006.P16050550852817772172
-
-namespace A267006
-
-/-- `Δ[Δ[floor(sqrt(n))%2]]^6` -/
-def P16050550852817772172.Spec : Prop :=
-  ∀ n, P16050550852817772172.a n = A267006 n
-
-end A267006
-
 /-! ## A267006.P10316691118204911586
 
 `char[∑[n-C(or(1, n), n)]]`
@@ -5935,29 +5906,6 @@ theorem P6156635126036297412.correct : P6156635126036297412.Spec := by
 
 end A267048
 
-/-! ## A267048.P18268231168657381445
-
-`n+1-A267046(n%(n+1))+n`
--/
-
-namespace A267048.P18268231168657381445
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A267046 (n % (n + 1)) + (n : ℤ)
-
-end
-
-end A267048.P18268231168657381445
-
-namespace A267048
-
-/-- `n+1-A267046(n%(n+1))+n` -/
-def P18268231168657381445.Spec : Prop :=
-  ∀ n, P18268231168657381445.a n = A267048 n
-
-end A267048
-
 /-! ## A267048.P3998687802732069514
 
 `A005843(n)+1-A267046(n)`
@@ -6569,29 +6517,6 @@ def P10729814858290500713.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P10729814858290500713.correct : P10729814858290500713.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A267049] [A267049.P10729814858290500713.f1, A267049.P10729814858290500713.a, A267049.P9330201121949047467.a] [A005843, A005843.P3167286115683555970.a, A267046, A267046.P6477361747793799541.a]
-
-end A267049
-
-/-! ## A267049.P11859557212398835246
-
-`(n+1)²%A267047(n%A267047(n))`
--/
-
-namespace A267049.P11859557212398835246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 1) ^ 2 : ℤ) (A267047 (Int.tmod (n : ℤ) (A267047 n)).toNat)
-
-end
-
-end A267049.P11859557212398835246
-
-namespace A267049
-
-/-- `(n+1)²%A267047(n%A267047(n))` -/
-def P11859557212398835246.Spec : Prop :=
-  ∀ n, P11859557212398835246.a n = A267049 n
 
 end A267049
 
@@ -9773,21 +9698,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A267085.P14273069593711083372
-
-/-! ## A267085.P9465250511948535713
-
-`A070255(n+1)%A034820(n)`
--/
-
-namespace A267085.P9465250511948535713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070255 (n + 1)) (A034820 n)
-
-end
-
-end A267085.P9465250511948535713
 
 /-!
 # A267086: Numbers such that the number formed by digits in even positions divides, or is divisible by, the number formed by the digits in odd positions; zero allowed.

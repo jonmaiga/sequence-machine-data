@@ -2202,21 +2202,6 @@ end A306533.P10106844717124457986
 The programs for A306534, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306534.P3925086748149547466
-
-`A002262(n)+((A010783(n+1)-1)%A093679(3*n+5))²`
--/
-
-namespace A306534.P3925086748149547466
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002262 n + Int.tmod (A010783 (n + 1) - 1) (A093679 (3 * n + 5)) ^ 2
-
-end
-
-end A306534.P3925086748149547466
-
 /-! ## A306534.P52266251728338928
 
 `A002262(n)+(A008589(A243451(n+4))%A306680(n))²`

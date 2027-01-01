@@ -19882,20 +19882,20 @@ end A038881.P9225563742904779131
 The programs for A038882, there is no canonical definition to state claims against.
 -/
 
-/-! ## A038882.P6065206434381054695
+/-! ## A038882.P15903629357588913211
 
-`A296936(n%(a(floor(n/2))+n%2))` with `a(0)=2`
+`A296936(n%(a(floor(n/2))+n))` with `a(0)=2`
 -/
 
-namespace A038882.P6065206434381054695
+namespace A038882.P15903629357588913211
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  A296936 (Int.tmod (n : ℤ) (a ⌊(n : ℚ) / 2⌋.toNat + ((n % 2 : ℕ) : ℤ))).toNat
+  A296936 (Int.tmod (n : ℤ) (a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ))).toNat
 
 end
 
-end A038882.P6065206434381054695
+end A038882.P15903629357588913211
 
 /-! ## A038882.P4357578574228884743
 

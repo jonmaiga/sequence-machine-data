@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -45,6 +44,7 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
@@ -266,21 +266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A299902.P13025959796194194237
-
-/-! ## A299902.P10828426359753527471
-
-`a(n-1)+A033616(n)%A158732(n)` with `a(0)=1`
--/
-
-namespace A299902.P10828426359753527471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A033616 n) (A158732 n)
-
-end
-
-end A299902.P10828426359753527471
 
 /-! ## A299902.P209300310855544385
 
@@ -614,21 +599,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299906.P17838633513227417879
-
-/-! ## A299906.P7719590665474048756
-
-`A344614(A077028(n)%A373273(2*(n+1)))`
--/
-
-namespace A299906.P7719590665474048756
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344614 (Int.tmod (A077028 n) (A373273 (2 * (n + 1)))).toNat
-
-end
-
-end A299906.P7719590665474048756
 
 /-!
 # A299907: Number of decomposable lonesum n X n (0,1) matrices.
@@ -3424,27 +3394,6 @@ end
 end A299924.P2749446489798644931
 
 /-!
-# A299925: Number of chains in Young's lattice from () to the partition with Heinz number n.
-
-The programs for A299925, there is no canonical definition to state claims against.
--/
-
-/-! ## A299925.P17631167655973337667
-
-`A002131(A296561(n+1)%A092801(n+1))`
--/
-
-namespace A299925.P17631167655973337667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002131 (Int.tmod (A296561 (n + 1)) (A092801 (n + 1))).toNat
-
-end
-
-end A299925.P17631167655973337667
-
-/-!
 # A299926: a(n) is the number of normal generalized Young tableaux of size n with all rows and columns weakly increasing and all regions skew partitions.
 
 The programs for A299926, there is no canonical definition to state claims against.
@@ -5998,36 +5947,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299992.P5923050033029133407
-
-/-! ## A299992.P242089457216720717
-
-`A237051(n+1)%A059802(n+3)`
--/
-
-namespace A299992.P242089457216720717
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237051 (n + 1)) (A059802 (n + 3))
-
-end
-
-end A299992.P242089457216720717
-
-/-! ## A299992.P3815280912817496605
-
-`A237051(n+1)%A006567(A003242(n))`
--/
-
-namespace A299992.P3815280912817496605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237051 (n + 1)) (A006567 (A003242 n).toNat)
-
-end
-
-end A299992.P3815280912817496605
 
 /-! ## A299992.P18146986358722556669
 

@@ -1895,21 +1895,6 @@ end
 
 end A074037.P12058108770226800734
 
-/-! ## A074037.P13637028641854398782
-
-`A101256(A226040(n))%A000005(A002419(n+1))`
--/
-
-namespace A074037.P13637028641854398782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101256 (A226040 n).toNat) (A000005 (A002419 (n + 1)).toNat)
-
-end
-
-end A074037.P13637028641854398782
-
 /-!
 # A074038: If n is the k-th single (i.e., non-twin) prime then a(n) = k, otherwise a(n) = 0.
 

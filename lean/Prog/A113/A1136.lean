@@ -720,21 +720,6 @@ end
 
 end A113602.P3293237437371892095
 
-/-! ## A113602.P14651291960721544921
-
-`A261424(A338754(n))%A245520(n+1)`
--/
-
-namespace A113602.P14651291960721544921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A261424 (A338754 n).toNat) (A245520 (n + 1))
-
-end
-
-end A113602.P14651291960721544921
-
 /-!
 # A113603: Numbers obtained as the sum mod 10 of corresponding digits of n and its digit reversal.
 

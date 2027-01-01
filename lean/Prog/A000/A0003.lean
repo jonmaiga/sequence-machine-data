@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.induction_first_order
@@ -4137,32 +4136,6 @@ namespace A000330
 /-- `C(2*(n+1), 3)/4` -/
 def P1544717260357424828.Spec : Prop :=
   ∀ n, P1544717260357424828.a n = (A000330 n : ℚ)
-
-end A000330
-
-/-! ## A000330.P16135265729369055289
-
-`∑[n²%((n+1)^10)]`
--/
-
-namespace A000330.P16135265729369055289
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2 % (n + 1) ^ 10
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A000330.P16135265729369055289
-
-namespace A000330
-
-/-- `∑[n²%((n+1)^10)]` -/
-def P16135265729369055289.Spec : Prop :=
-  ∀ n, (P16135265729369055289.a n : ℤ) = A000330 n
 
 end A000330
 
@@ -14985,6 +14958,21 @@ end
 
 end A000390.P3645146972930652105
 
+/-! ## A000390.P4722523818619740923
+
+`A293551(A000124(n+7)-7)-A007328(n+1)`
+-/
+
+namespace A000390.P4722523818619740923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A293551 (A000124 (n + 7) - 7).toNat - A007328 (n + 1)
+
+end
+
+end A000390.P4722523818619740923
+
 /-! ## A000390.P241416546482911976
 
 `A293551(eq[3, A316074(n+1)])-A007328(n+1)`
@@ -15005,21 +14993,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A000390.P241416546482911976
-
-/-! ## A000390.P9342529248780601919
-
-`A293551(A000124(n+7)-7)%A287038(n+9)-A007328(n+1)`
--/
-
-namespace A000390.P9342529248780601919
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A293551 (A000124 (n + 7) - 7).toNat) (A287038 (n + 9)) - A007328 (n + 1)
-
-end
-
-end A000390.P9342529248780601919
 
 /-!
 # A000391: Euler transform of A000332.

@@ -425,39 +425,6 @@ def P17905293688757426611.Spec : Prop :=
 
 end A183300
 
-/-! ## A183300.P11402487678094608909
-
-`comp[2*n²]%comp[∑[n]]`
--/
-
-namespace A183300.P11402487678094608909
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n ^ 2
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n % SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n
-
-end
-
-end A183300.P11402487678094608909
-
-namespace A183300
-
-/-- `comp[2*n²]%comp[∑[n]]` -/
-def P11402487678094608909.Spec : Prop :=
-  ∀ n, (P11402487678094608909.a n : ℤ) = A183300 (n + 1)
-
-end A183300
-
 /-! ## A183300.P8866562577758871682
 
 `fp[n*(2*n-1)]+n`
@@ -1250,6 +1217,32 @@ def P3638842651292107952.Spec : Prop :=
 
 end A183302
 
+/-! ## A183302.P6439042164337529638
+
+`∑[T(n-2,k-1)]+n` with `a(0)=1`
+-/
+
+namespace A183302.P6439042164337529638
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
+  SequenceMachineLib.triUp2Left f1 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + n
+
+end
+
+end A183302.P6439042164337529638
+
+namespace A183302
+
+/-- `∑[T(n-2,k-1)]+n` -/
+def P6439042164337529638.Spec : Prop :=
+  ∀ n, (P6439042164337529638.a n : ℤ) = A183302 (n + 1)
+
+end A183302
+
 /-! ## A183302.P5703847434352599109
 
 `lt[1-T(n-1,k-1), 2]` with `a(0)=2`
@@ -1390,32 +1383,6 @@ namespace A183302
 /-- `fp[4*∑[n]]+n` -/
 def P3566256053771167596.Spec : Prop :=
   ∀ n, (P3566256053771167596.a n : ℤ) = A183302 (n + 1)
-
-end A183302
-
-/-! ## A183302.P15537921132319498876
-
-`∑[T(n-2,k-1)%2]+n` with `a(0)=1`
--/
-
-namespace A183302.P15537921132319498876
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n % 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + n
-
-end
-
-end A183302.P15537921132319498876
-
-namespace A183302
-
-/-- `∑[T(n-2,k-1)%2]+n` -/
-def P15537921132319498876.Spec : Prop :=
-  ∀ n, (P15537921132319498876.a n : ℤ) = A183302 (n + 1)
 
 end A183302
 
@@ -8823,21 +8790,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183391.P1830975873258860600
-
-/-! ## A183391.P192059438552899928
-
-`A121649(A087061(n)%A121655(n+1))`
--/
-
-namespace A183391.P192059438552899928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A121649 (Int.tmod (A087061 n) (A121655 (n + 1))).toNat
-
-end
-
-end A183391.P192059438552899928
 
 /-!
 # A183392: Half the number of n X n binary arrays with no element equal to a strict majority of its knight-move neighbors.

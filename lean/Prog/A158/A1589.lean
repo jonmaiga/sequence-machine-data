@@ -2388,29 +2388,6 @@ def P10794970163206049354.Spec : Prop :=
 
 end A158909
 
-/-! ## A158909.P17103940463759191807
-
-`abs(A267483(2*n+1)%A252177(n+1))`
--/
-
-namespace A158909.P17103940463759191807
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A267483 (2 * n + 1)) (A252177 (n + 1))|
-
-end
-
-end A158909.P17103940463759191807
-
-namespace A158909
-
-/-- `abs(A267483(2*n+1)%A252177(n+1))` -/
-def P17103940463759191807.Spec : Prop :=
-  ∀ n, P17103940463759191807.a n = A158909 n
-
-end A158909
-
 /-! ## A158909.P2320714130750406354
 
 `∑{d}[A267483(2*n+1), A000010(#)]`
@@ -5647,36 +5624,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A158932.P1603710743487141652
-
-/-! ## A158932.P6229108977026561373
-
-`sqrt(A182657(n+1))%A233116(n+1)`
--/
-
-namespace A158932.P6229108977026561373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A182657 (n + 1) : ℝ))) (A233116 (n + 1))
-
-end
-
-end A158932.P6229108977026561373
-
-/-! ## A158932.P17943054578238466201
-
-`sqrt(A182657(n+1)%A182658(3*(n+1)))`
--/
-
-namespace A158932.P17943054578238466201
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (Int.tmod (A182657 (n + 1)) (A182658 (3 * (n + 1))) : ℝ)
-
-end
-
-end A158932.P17943054578238466201
 
 /-!
 # A158933: Decimal expansion of Sum_{n>=1} ((-1)^(n+1))/F(n) where F(n) is the n-th Fibonacci number A000045(n).

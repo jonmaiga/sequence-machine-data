@@ -4880,21 +4880,6 @@ end
 
 end A333353.P7154452854878813702
 
-/-! ## A333353.P4898895537639016638
-
-`A006005(A333364(n+1)%((n+2)²+n))`
--/
-
-namespace A333353.P4898895537639016638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006005 (Int.tmod (A333364 (n + 1)) ((n + 2) ^ 2 + n : ℤ)).toNat
-
-end
-
-end A333353.P4898895537639016638
-
 /-! ## A333353.P403987428609635052
 
 `A082500(2*A333364(n+1))`
@@ -4948,21 +4933,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333354.P5471590889609238196
-
-/-! ## A333354.P9922268680942814843
-
-`A073188(A324043(n+1)%A241004(n+1))`
--/
-
-namespace A333354.P9922268680942814843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073188 (Int.tmod (A324043 (n + 1)) (A241004 (n + 1))).toNat
-
-end
-
-end A333354.P9922268680942814843
 
 /-! ## A333354.P11252120898296848690
 
@@ -6212,21 +6182,6 @@ end
 
 end A333364.P6225841250787082949
 
-/-! ## A333364.P9146192412347779268
-
-`A058933(A333353(n+1)%A142028(n+1))`
--/
-
-namespace A333364.P9146192412347779268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058933 (Int.tmod (A333353 (n + 1)) (A142028 (n + 1))).toNat
-
-end
-
-end A333364.P9146192412347779268
-
 /-! ## A333364.P17184083766029669687
 
 `A230980(A333353(n+1)+1)`
@@ -6289,21 +6244,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333364.P15453073705896187894
-
-/-! ## A333364.P2645207447409840633
-
-`A056239(A333353(n+1)%A041520(n))`
--/
-
-namespace A333364.P2645207447409840633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A333353 (n + 1)) (A041520 n)).toNat
-
-end
-
-end A333364.P2645207447409840633
 
 /-!
 # A333365: T(n,k) is the number of times that prime(k) is the least part in a partition of n into prime parts; triangle T(n,k), n >= 0, 1 <= k <= max(1,A000720(A331634(n))), read by rows.

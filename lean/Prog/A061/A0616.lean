@@ -1465,21 +1465,6 @@ end
 
 end A061604.P14916692005409094725
 
-/-! ## A061604.P12022719442996440325
-
-`A302096(n+1)%A202361(n+1)`
--/
-
-namespace A061604.P12022719442996440325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A302096 (n + 1)) (A202361 (n + 1))
-
-end
-
-end A061604.P12022719442996440325
-
 /-! ## A061604.P14016674090655154105
 
 `lcm(A123271(n+2), A302096(n+1))`
@@ -1509,21 +1494,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A061604.P3612685943724776946
-
-/-! ## A061604.P10209488844144764397
-
-`A302096(n+1)%A114670(n+1)`
--/
-
-namespace A061604.P10209488844144764397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A302096 (n + 1)) (A114670 (n + 1))
-
-end
-
-end A061604.P10209488844144764397
 
 /-!
 # A061605: Ooguri-Vafa invariants of disk domain wall degeneracies for brane I in the O(K) -> P^1 X P^1 geometry.

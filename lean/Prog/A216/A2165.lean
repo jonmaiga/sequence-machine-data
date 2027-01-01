@@ -5268,31 +5268,6 @@ end
 end A216562.P9277833295300080347
 
 /-!
-# A216563: Numbers n such that the n-th Lucas number is prime and can be written in the form a^2 + 5*b^2.
-
-The programs for A216563, there is no canonical definition to state claims against.
--/
-
-/-! ## A216563.P11200728669196217527
-
-`A001606(comp[A039101(n+1)%A216567(n+3)])`
--/
-
-namespace A216563.P11200728669196217527
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A039101 (n + 1)) (A216567 (n + 3))
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001606 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
-
-end
-
-end A216563.P11200728669196217527
-
-/-!
 # A216564: Numbers n such that the n-th Lucas number is prime, but cannot be written in the form a^2 + 2*b^2.
 
 The programs for A216564, there is no canonical definition to state claims against.

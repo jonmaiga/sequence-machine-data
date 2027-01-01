@@ -1550,21 +1550,6 @@ end
 
 end A308621.P1339908785491948608
 
-/-! ## A308621.P2368438702355000496
-
-`A308623(n+1)%A001961((n+2)²)`
--/
-
-namespace A308621.P2368438702355000496
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A308623 (n + 1)) (A001961 ((n + 2) ^ 2))
-
-end
-
-end A308621.P2368438702355000496
-
 /-! ## A308621.P836257560914086864
 
 `A057427(A000265((n+1)²+1))*A308623(n+1)`
@@ -1609,21 +1594,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A308621.P4236399630800733325
-
-/-! ## A308621.P8149772670845336833
-
-`A308623(n+1)%A002189(n)`
--/
-
-namespace A308621.P8149772670845336833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A308623 (n + 1)) (A002189 n)
-
-end
-
-end A308621.P8149772670845336833
 
 /-! ## A308621.P17117183215618050176
 
@@ -3676,21 +3646,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308661.P2814444930494962654
-
-/-! ## A308661.P18412897274242159863
-
-`A272351(A238748(n+1)%A291661(2*n+5))`
--/
-
-namespace A308661.P18412897274242159863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272351 (Int.tmod (A238748 (n + 1)) (A291661 (2 * n + 5))).toNat
-
-end
-
-end A308661.P18412897274242159863
 
 /-!
 # A308662: Number of ways to write n as (2^a*5^b)^2 + c*(3c+1) + d*(3d+2), where a and b are nonnegative integers, and c and d are integers.

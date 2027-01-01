@@ -8112,29 +8112,6 @@ def P4958146797183388223.Spec : Prop :=
 
 end A071043
 
-/-! ## A071043.P147500246547409076
-
-`2*n-A071044(n%(n+1))+1`
--/
-
-namespace A071043.P147500246547409076
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 * n : ℤ) - A071044 (n % (n + 1)) + 1
-
-end
-
-end A071043.P147500246547409076
-
-namespace A071043
-
-/-- `2*n-A071044(n%(n+1))+1` -/
-def P147500246547409076.Spec : Prop :=
-  ∀ n, P147500246547409076.a n = A071043 n
-
-end A071043
-
 /-! ## A071043.P2411007562066765695
 
 `A005843(n)+1-A071044(n)`
@@ -9992,21 +9969,6 @@ end
 
 end A071048.P9435238105331124248
 
-/-! ## A071048.P9656026435847205127
-
-`(A265322(n%(n+1))+1)%(n+1)`
--/
-
-namespace A071048.P9656026435847205127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A265322 (n % (n + 1)) + 1) (n + 1 : ℤ)
-
-end
-
-end A071048.P9656026435847205127
-
 /-! ## A071048.P4624232464733851320
 
 `n-A023443(A071049(n))`
@@ -10163,21 +10125,6 @@ end
 
 end A071049.P11075186829514493154
 
-/-! ## A071049.P7986977906441657167
-
-`n+1-A265322(n%(n+1))+n`
--/
-
-namespace A071049.P7986977906441657167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A265322 (n % (n + 1)) + (n : ℤ)
-
-end
-
-end A071049.P7986977906441657167
-
 /-! ## A071049.P1232594044315224497
 
 `n-A023443(A071048(n))`
@@ -10222,36 +10169,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071049.P14613981547159588125
-
-/-! ## A071049.P17465197350932202952
-
-`A151931(n)+a(n-1)%A004277(n)` with `a(0)=1`
--/
-
-namespace A071049.P17465197350932202952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A151931 n + Int.tmod (a (n - 1)) (A004277 n)
-
-end
-
-end A071049.P17465197350932202952
-
-/-! ## A071049.P4785250099730779584
-
-`-A246027(n)%A224374(n+1)+n`
--/
-
-namespace A071049.P4785250099730779584
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (-A246027 n) (A224374 (n + 1)) + (n : ℤ)
-
-end
-
-end A071049.P4785250099730779584
 
 /-! ## A071049.P18003825330113833560
 
@@ -13310,24 +13227,6 @@ end
 
 end A071061.P17125936631091259664
 
-/-! ## A071061.P16765891463753373043
-
-`(a(n-1)+a(n-dr(n)))%∑[4*n]` with `a(0)=1`
--/
-
-namespace A071061.P16765891463753373043
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  (a (n - 1) + a (n - SequenceMachineLib.digitalRoot (n : ℤ))) % (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A071061.P16765891463753373043
-
 /-! ## A071061.P11259381760342935328
 
 `(a(n-1)+a(n-dr(n)))*ceil(n/63)` with `a(0)=1`
@@ -13342,21 +13241,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A071061.P11259381760342935328
-
-/-! ## A071061.P6017909720735675011
-
-`((n%9+1)*10^floor(n/9))%(n²+7)²`
--/
-
-namespace A071061.P6017909720735675011
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((n % 9 + 1 : ℕ) : ℚ) * (10 : ℚ) ^ (⌊(n : ℚ) / 9⌋ : ℤ))) ((n ^ 2 + 7) ^ 2 : ℤ)
-
-end
-
-end A071061.P6017909720735675011
 
 /-!
 # A071062: Minimal set of prime-strings in base 10.

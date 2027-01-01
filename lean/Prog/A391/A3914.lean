@@ -1862,28 +1862,6 @@ end
 
 end A391417.P10876563485126126445
 
-/-! ## A391417.P4341563374723259768
-
-`∪[A094619(n+1)%A218158(n+1), A003656(n+1)]`
--/
-
-namespace A391417.P4341563374723259768
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A094619 (n + 1)) (A218158 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003656 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A391417.P4341563374723259768
-
 /-!
 # A391418: Class number of order of real quadratic fields with discriminant D = A079896(n).
 
@@ -5084,29 +5062,29 @@ theorem P15231543647648471685.correct : P15231543647648471685.Spec := by
 
 end A391449
 
-/-! ## A391449.P17393183554806984407
+/-! ## A391449.P782365424569197846
 
-`A056239(A074399(n+1)%(n+4))-∑{p}[(n+1)*(n+2), ceil(1/#)]`
+`A056239(A074399(n+1))-∑{p}[(n+1)*(n+2), ceil(1/#)]`
 -/
 
-namespace A391449.P17393183554806984407
+namespace A391449.P782365424569197846
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   (n + 1) * (n + 2)
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A074399 (n + 1)) (n + 4 : ℤ)).toNat - ∑ p ∈ Nat.primeFactors (f1 n), ⌈1 / (p : ℚ)⌉
+  A056239 (A074399 (n + 1)).toNat - ∑ p ∈ Nat.primeFactors (f1 n), ⌈1 / (p : ℚ)⌉
 
 end
 
-end A391449.P17393183554806984407
+end A391449.P782365424569197846
 
 namespace A391449
 
-/-- `A056239(A074399(n+1)%(n+4))-∑{p}[(n+1)*(n+2), ceil(1/#)]` -/
-def P17393183554806984407.Spec : Prop :=
-  ∀ n, P17393183554806984407.a n = A391449 (n + 1)
+/-- `A056239(A074399(n+1))-∑{p}[(n+1)*(n+2), ceil(1/#)]` -/
+def P782365424569197846.Spec : Prop :=
+  ∀ n, P782365424569197846.a n = A391449 (n + 1)
 
 end A391449
 

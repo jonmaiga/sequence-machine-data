@@ -4618,27 +4618,6 @@ end
 
 end A118268.P9116665716334776068
 
-/-! ## A118268.P17488266690174919698
-
-`A143220(eq[0, A011736(n)]%A316680(n+1))`
--/
-
-namespace A118268.P17488266690174919698
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011736 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143220 (Int.tmod (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ) (A316680 (n + 1))).toNat
-
-end
-
-end A118268.P17488266690174919698
-
 /-! ## A118268.P13982449423802622404
 
 `A003849(or(A003849(3*n), A260613(n)))`
@@ -5287,21 +5266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A118276.P3031968792989948980
-
-/-! ## A118276.P7000506547801711623
-
-`A023119(n+1)%A002189(n)`
--/
-
-namespace A118276.P7000506547801711623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023119 (n + 1)) (A002189 n)
-
-end
-
-end A118276.P7000506547801711623
 
 /-! ## A118276.P2553604598881918537
 

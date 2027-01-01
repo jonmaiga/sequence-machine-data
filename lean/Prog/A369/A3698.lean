@@ -8,6 +8,7 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C013
@@ -16,8 +17,6 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C037
 import Seq.B000.C039
@@ -1522,29 +1521,6 @@ def P5340147483609864214.Spec : Prop :=
 theorem P5340147483609864214.correct : P5340147483609864214.Spec := by
   intro n
   simp only [A369814]
-
-end A369814
-
-/-! ## A369814.P15552043597853622009
-
-`A357186(A017847(2*n)%A111791(3*n+4))`
--/
-
-namespace A369814.P15552043597853622009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A357186 (Int.tmod (A017847 (2 * n)) (A111791 (3 * n + 4))).toNat
-
-end
-
-end A369814.P15552043597853622009
-
-namespace A369814
-
-/-- `A357186(A017847(2*n)%A111791(3*n+4))` -/
-def P15552043597853622009.Spec : Prop :=
-  ∀ n, P15552043597853622009.a n = A369814 n
 
 end A369814
 
@@ -7859,36 +7835,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369895.P13568292406672691220
-
-/-! ## A369895.P11344712858223323049
-
-`A158416(A167520(n+1)%A105324(n+4))`
--/
-
-namespace A369895.P11344712858223323049
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158416 (Int.tmod (A167520 (n + 1)) (A105324 (n + 4))).toNat
-
-end
-
-end A369895.P11344712858223323049
-
-/-! ## A369895.P11754808067122326094
-
-`A152271(A353866(n+2)%A100055(n+1))`
--/
-
-namespace A369895.P11754808067122326094
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152271 (Int.tmod (A353866 (n + 2)) (A100055 (n + 1))).toNat
-
-end
-
-end A369895.P11754808067122326094
 
 /-!
 # A369896: Positive integers k such that k = a/(b+c) + b/(a+c) + c/(a+b) for some positive integers a, b and c.

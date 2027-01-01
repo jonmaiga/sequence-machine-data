@@ -3995,21 +3995,6 @@ end
 
 end A386992.P2148679369649895749
 
-/-! ## A386992.P7070973703054874609
-
-`A179752(A390494(n+1)%A174283(n+4))`
--/
-
-namespace A386992.P7070973703054874609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A179752 (Int.tmod (A390494 (n + 1)) (A174283 (n + 4))).toNat
-
-end
-
-end A386992.P7070973703054874609
-
 /-!
 # A386993: Number of 2-dense sublists of divisors of the n-th squarefree number.
 

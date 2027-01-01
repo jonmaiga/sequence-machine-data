@@ -37,6 +37,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -46,7 +47,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C011
@@ -694,36 +694,6 @@ end A058715.P6476931825642678389
 
 The programs for A058716, there is no canonical definition to state claims against.
 -/
-
-/-! ## A058716.P1667147005754931711
-
-`abs(A119328(n)%A130581(n+4))`
--/
-
-namespace A058716.P1667147005754931711
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |Int.tmod (A119328 n) (A130581 (n + 4))|
-
-end
-
-end A058716.P1667147005754931711
-
-/-! ## A058716.P7869061302006850651
-
-`ceil(A122542(n)%A360129(2*n+3)/2)`
--/
-
-namespace A058716.P7869061302006850651
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Int.tmod (A122542 n) (A360129 (2 * n + 3)) : ℚ) / 2⌉
-
-end
-
-end A058716.P7869061302006850651
 
 /-! ## A058716.P3842625686915746097
 
@@ -4250,21 +4220,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058767.P6837865916284135679
-
-/-! ## A058767.P7020352158344109237
-
-`(A119529(n+1)-2)%A036290(n+1)+A119529(n+1)-2`
--/
-
-namespace A058767.P7020352158344109237
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A119529 (n + 1) - 2) (A036290 (n + 1)) + (A119529 (n + 1) - 2)
-
-end
-
-end A058767.P7020352158344109237
 
 /-!
 # A058768: McKay-Thompson series of class 94A for the Monster group.

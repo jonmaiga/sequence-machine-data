@@ -90,7 +90,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -441,29 +440,6 @@ namespace A079901
 /-- `A003056(n)^(A057555(2*n+1)-1)` -/
 def P7547086214189307918.Spec : Prop :=
   ∀ n, P7547086214189307918.a n = (A079901 n : ℚ)
-
-end A079901
-
-/-! ## A079901.P15634783984893445057
-
-`A003056(n)^(A057554(2*n+1)%63)`
--/
-
-namespace A079901.P15634783984893445057
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A003056 n : ℚ) ^ (Int.tmod (A057554 (2 * n + 1)) 63 : ℤ)
-
-end
-
-end A079901.P15634783984893445057
-
-namespace A079901
-
-/-- `A003056(n)^(A057554(2*n+1)%63)` -/
-def P15634783984893445057.Spec : Prop :=
-  ∀ n, P15634783984893445057.a n = (A079901 n : ℚ)
 
 end A079901
 
@@ -4737,6 +4713,35 @@ The programs for A079945, the canonical program `A079945.P8739937021354229717` i
 The definition of A079945 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A079945.P14395167487438891752
+
+`∑[a(∑[n-1]%n)]` with `a(0)=1, a(1)=2`
+-/
+
+namespace A079945.P14395167487438891752
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n f1 =>
+  f1 (Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) (n : ℤ)).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A079945.P14395167487438891752
+
+namespace A079945
+
+/-- `∑[a(∑[n-1]%n)]` -/
+def P14395167487438891752.Spec : Prop :=
+  ∀ n, (P14395167487438891752.a n : ℤ) = A079945 n
+
+end A079945
+
 /-! ## A079945.P8739937021354229717
 
 `∑[abs(a(floor(n/2)-1))]` with `a(0)=1, a(1)=2`
@@ -4837,35 +4842,6 @@ def P2976167916401008272.Spec : Prop :=
 /-- Found by the tactic `unfold`. -/
 theorem P2976167916401008272.correct : P2976167916401008272.Spec := by
   sequence_tactic Tactics.unfold [A079945] [A079945.P2976167916401008272.f1, A079945.P2976167916401008272.a, A079945.P8739937021354229717.f1, A079945.P8739937021354229717.a] []
-
-end A079945
-
-/-! ## A079945.P11896926822745262591
-
-`∑[a(∑[n-1]%n)%10]` with `a(0)=1, a(1)=2`
--/
-
-namespace A079945.P11896926822745262591
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n f1 =>
-  f1 (Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) (n : ℤ)).toNat % 10
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A079945.P11896926822745262591
-
-namespace A079945
-
-/-- `∑[a(∑[n-1]%n)%10]` -/
-def P11896926822745262591.Spec : Prop :=
-  ∀ n, (P11896926822745262591.a n : ℤ) = A079945 n
 
 end A079945
 

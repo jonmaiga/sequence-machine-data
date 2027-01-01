@@ -104,6 +104,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -5476,21 +5477,6 @@ end
 
 end A178239.P11537908000245845751
 
-/-! ## A178239.P5788561491097960143
-
-`A124758(A340666(n)%A225628(n+2))`
--/
-
-namespace A178239.P5788561491097960143
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124758 (Int.tmod (A340666 n) (A225628 (n + 2))).toNat
-
-end
-
-end A178239.P5788561491097960143
-
 /-! ## A178239.P13033795499940007295
 
 `A102326(n²+1)%(A260534(n)+1)`
@@ -6030,21 +6016,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A178243.P16272623075141550815
-
-/-! ## A178243.P11646837151375407343
-
-`A037477(A342638(2*(n+1))%A071865(2*(n+1)))`
--/
-
-namespace A178243.P11646837151375407343
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037477 (Int.tmod (A342638 (2 * (n + 1))) (A071865 (2 * (n + 1)))).toNat
-
-end
-
-end A178243.P11646837151375407343
 
 /-!
 # A178244: Number of distinct permutations of binary digits (0's and 1's) in n.

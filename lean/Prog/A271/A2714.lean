@@ -40,7 +40,6 @@ import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -1324,21 +1323,6 @@ end
 
 end A271416.P8449398647728395828
 
-/-! ## A271416.P5934698181140057221
-
-`A271414(n%A005384(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271416.P5934698181140057221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271414 (Int.tmod (n : ℤ) (A005384 n)).toNat + a (n - 1)
-
-end
-
-end A271416.P5934698181140057221
-
 /-! ## A271416.P8239424390319421264
 
 `a(n-1)+lcm(A000034(n)², A271414(n))` with `a(0)=1`
@@ -1353,21 +1337,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271416.P8239424390319421264
-
-/-! ## A271416.P5914629020156898383
-
-`A271414(n)+a(n-1)%A103529(n+2)` with `a(0)=1`
--/
-
-namespace A271416.P5914629020156898383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271414 n + Int.tmod (a (n - 1)) (A103529 (n + 2))
-
-end
-
-end A271416.P5914629020156898383
 
 /-!
 # A271417: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 361", based on the 5-celled von Neumann neighborhood.
@@ -2741,27 +2710,6 @@ end
 end A271436.P18045725162845378766
 
 /-!
-# A271437: T(n,k)=Number of nXnXn triangular 0..k arrays with new values introduced in sequential zero-upwards order and exactly one 2x2x2 triangle having values all equal and exactly one 2x2x2 triangle having values all different.
-
-The programs for A271437, there is no canonical definition to state claims against.
--/
-
-/-! ## A271437.P6275115499534984953
-
-`A091202(A271517(n+1)%A050279(n+1))`
--/
-
-namespace A271437.P6275115499534984953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091202 (Int.tmod (A271517 (n + 1)) (A050279 (n + 1))).toNat
-
-end
-
-end A271437.P6275115499534984953
-
-/-!
 # A271439: If n is a triangular number, a(n) = 0, otherwise a(n) = n - A002024(n) + 1.
 
 The programs for A271439, the canonical program `A271439.P1991737419573845615` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271439 has offset 0).
@@ -3632,21 +3580,6 @@ end
 
 end A271456.P4574846724591987417
 
-/-! ## A271456.P4734148505067413240
-
-`A271454(n%A271454(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271456.P4734148505067413240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A271454 (Int.tmod (n : ℤ) (A271454 n)).toNat + a (n - 1)
-
-end
-
-end A271456.P4734148505067413240
-
 /-!
 # A271457: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 371", based on the 5-celled von Neumann neighborhood.
 
@@ -3865,36 +3798,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271459.P1972473887586047151
-
-/-! ## A271459.P13508860360125035547
-
-`a(n-1)+A169701(n)%A090288(n)` with `a(0)=1`
--/
-
-namespace A271459.P13508860360125035547
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A169701 n) (A090288 n)
-
-end
-
-end A271459.P13508860360125035547
-
-/-! ## A271459.P3185761390993722941
-
-`A169701(n%A097050(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A271459.P3185761390993722941
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A169701 (Int.tmod (n : ℤ) (A097050 n)).toNat + a (n - 1)
-
-end
-
-end A271459.P3185761390993722941
 
 /-! ## A271459.P14118256444088988624
 
@@ -4237,21 +4140,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A271463.P13806836769464661462
-
-/-! ## A271463.P743335148332368199
-
-`a(n-1)+A271461(n)%A079704(n+1)` with `a(0)=1`
--/
-
-namespace A271463.P743335148332368199
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271461 n) (A079704 (n + 1))
-
-end
-
-end A271463.P743335148332368199
 
 /-!
 # A271464: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 377", based on the 5-celled von Neumann neighborhood.

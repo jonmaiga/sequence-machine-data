@@ -3772,42 +3772,6 @@ def P2428850220120800603.Spec : Prop :=
 end A102631
 
 /-!
-# A102632: Smallest k such that at least one of 2^k+/ -prime(n) is prime.
-
-The programs for A102632, there is no canonical definition to state claims against.
--/
-
-/-! ## A102632.P4055136162886148892
-
-`A005599(A094076(n+1)%A360104(2*n+1))`
--/
-
-namespace A102632.P4055136162886148892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005599 (Int.tmod (A094076 (n + 1)) (A360104 (2 * n + 1))).toNat
-
-end
-
-end A102632.P4055136162886148892
-
-/-! ## A102632.P14545993989051611355
-
-`A005599(A094076(n+1)%A335456(n))`
--/
-
-namespace A102632.P14545993989051611355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005599 (Int.tmod (A094076 (n + 1)) (A335456 n)).toNat
-
-end
-
-end A102632.P14545993989051611355
-
-/-!
 # A102633: Numbers k such that 2^k + 11 is prime.
 
 The programs for A102633, there is no canonical definition to state claims against.
@@ -11700,32 +11664,6 @@ def P641730985493018940.Spec : Prop :=
 
 end A102683
 
-/-! ## A102683.P12813747689724400455
-
-`∑{digits}[n, val(#+1, 10)]%23`
--/
-
-namespace A102683.P12813747689724400455
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => SequenceMachineLib.valuation (x + 1) 10).sum % 23
-
-end
-
-end A102683.P12813747689724400455
-
-namespace A102683
-
-/-- `∑{digits}[n, val(#+1, 10)]%23` -/
-def P12813747689724400455.Spec : Prop :=
-  ∀ n, (P12813747689724400455.a n : ℤ) = A102683 n
-
-end A102683
-
 /-! ## A102683.P16148774681020406473
 
 `∑{digits}[n, and(8, #)/8]-∑{digits}[n, val(#+1, 9)]`
@@ -12395,29 +12333,6 @@ def P14716727605386982517.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P14716727605386982517.correct : P14716727605386982517.Spec := by
   sequence_tactic Tactics.unfold_references [A102684] [A102684.P14716727605386982517.f1, A102684.P14716727605386982517.a, A102684.P13654992812489336575.f2, A102684.P13654992812489336575.f1, A102684.P13654992812489336575.a] [A006942, A006942.P5821546574884217156.a, A277116, A277116.P17367549874121161640.a, A102683, A102683.P15481255346739621049.f1, A102683.P15481255346739621049.a] {features := ["choose"]}
-
-end A102684
-
-/-! ## A102684.P13148312797490605905
-
-`(A102683(n)+a(n-1))%A024166(n)` with `a(0)=0`
--/
-
-namespace A102684.P13148312797490605905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.tmod (A102683 n + a (n - 1)) (A024166 n)
-
-end
-
-end A102684.P13148312797490605905
-
-namespace A102684
-
-/-- `(A102683(n)+a(n-1))%A024166(n)` -/
-def P13148312797490605905.Spec : Prop :=
-  ∀ n, P13148312797490605905.a n = A102684 n
 
 end A102684
 

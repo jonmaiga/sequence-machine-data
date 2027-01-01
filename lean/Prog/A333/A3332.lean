@@ -5242,21 +5242,6 @@ end
 
 end A333238.P11515601136060424879
 
-/-! ## A333238.P4822167405682297050
-
-`A301987(A175488(n+2)%A213321(3*n+2))`
--/
-
-namespace A333238.P4822167405682297050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301987 (Int.tmod (A175488 (n + 2)) (A213321 (3 * n + 2))).toNat
-
-end
-
-end A333238.P4822167405682297050
-
 /-! ## A333238.P15778616731356364741
 
 `A089993(A227571(n))`
@@ -10806,21 +10791,6 @@ end A333289.P12349725461083100519
 
 The programs for A333290, there is no canonical definition to state claims against.
 -/
-
-/-! ## A333290.P7757962820561681958
-
-`A231599(n)%3`
--/
-
-namespace A333290.P7757962820561681958
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A231599 n) 3
-
-end
-
-end A333290.P7757962820561681958
 
 /-! ## A333290.P10914495367469717706
 

@@ -2795,24 +2795,6 @@ end
 
 end A280716.P17740217582623215721
 
-/-! ## A280716.P17343646663440878766
-
-`abs(∑[A261733(n)%(A018559(n+1)+1)])`
--/
-
-namespace A280716.P17343646663440878766
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A261733 n) (A018559 (n + 1) + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
-
-end
-
-end A280716.P17343646663440878766
-
 /-! ## A280716.P10162672243177752410
 
 `gcd(∑[A261733(n)], A249422(5*n+6))`
@@ -5443,24 +5425,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A280744.P18360050910229054736
-
-/-! ## A280744.P18246200737006404951
-
-`A304741(record[A280864(n+1)%A280755(2*n+1)])`
--/
-
-namespace A280744.P18246200737006404951
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A280864 (n + 1)) (A280755 (2 * n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A304741 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
-
-end
-
-end A280744.P18246200737006404951
 
 /-!
 # A280745: Primes that end a block of terms in A280864.
@@ -9048,24 +9012,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280784.P15629028118293106878
-
-/-! ## A280784.P4273854175725060724
-
-`(A038622(n)-A258997(n))%p?[A007307(n)]`
--/
-
-namespace A280784.P4273854175725060724
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007307 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A038622 n - A258997 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A280784.P4273854175725060724
 
 /-! ## A280784.P10169612826142892603
 

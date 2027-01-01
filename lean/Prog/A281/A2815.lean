@@ -26,7 +26,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C035
 import Seq.B000.C036
@@ -2093,21 +2092,6 @@ end A281529.P16068985777048070943
 
 The programs for A281530, there is no canonical definition to state claims against.
 -/
-
-/-! ## A281530.P15797654147997144316
-
-`A050205(n+2)%5`
--/
-
-namespace A281530.P15797654147997144316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A050205 (n + 2)) 5
-
-end
-
-end A281530.P15797654147997144316
 
 /-! ## A281530.P17998754575451257398
 
@@ -5408,24 +5392,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281591.P14320267489130132418
-
-/-! ## A281591.P15869613551664968371
-
-`Δ[A281590(A029579(2*n))%A178675(n)]`
--/
-
-namespace A281591.P15869613551664968371
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A281590 (A029579 (2 * n)).toNat) (A178675 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A281591.P15869613551664968371
 
 /-!
 # A281593: a(n) = b(n) - Sum_{j=0..n-1} b(j) with b(n) = binomial(2*n, n).

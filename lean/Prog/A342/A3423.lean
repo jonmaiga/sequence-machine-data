@@ -2456,28 +2456,6 @@ end
 
 end A342354.P9455692306722787522
 
-/-! ## A342354.P2965407520578361098
-
-`or(1, 2*A220508(n%comp[∑[n]]))`
--/
-
-namespace A342354.P2965407520578361098
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (2 * A220508 (n % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n))
-
-end
-
-end A342354.P2965407520578361098
-
 /-! ## A342354.P6719312523071566628
 
 `A005408(A220508(n))`

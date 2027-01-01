@@ -3480,24 +3480,6 @@ end
 
 end A191868.P7912285675419417462
 
-/-! ## A191868.P13704494431232789426
-
-`record[A025492(3*n+1)%A025518(n+4)]`
--/
-
-namespace A191868.P13704494431232789426
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A025492 (3 * n + 1)) (A025518 (n + 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A191868.P13704494431232789426
-
 /-!
 # A191869: First differences of the dying rabbits sequence A000044.
 

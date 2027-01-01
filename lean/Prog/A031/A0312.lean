@@ -3831,21 +3831,6 @@ end
 
 end A031226.P9791119546401486886
 
-/-! ## A031226.P272669989840521285
-
-`A226498(val(6*n+3, 3)%A213188(n+2))`
--/
-
-namespace A031226.P272669989840521285
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A226498 (Int.tmod (SequenceMachineLib.valuation (6 * n + 3) 3 : ℤ) (A213188 (n + 2))).toNat
-
-end
-
-end A031226.P272669989840521285
-
 /-! ## A031226.P16708253910638487791
 
 `A050361(A016945(n)*A038936(n+1))`
@@ -10300,24 +10285,6 @@ end A031297.P2758794045250191394
 The programs for A031298, there is no canonical definition to state claims against.
 -/
 
-/-! ## A031298.P17027640635318557971
-
-`A007376(A118764(n)%record[A306018(n)])`
--/
-
-namespace A031298.P17027640635318557971
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A306018 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007376 (Int.tmod (A118764 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))).toNat
-
-end
-
-end A031298.P17027640635318557971
-
 /-! ## A031298.P2438316873913779994
 
 `A070176(A072284(n+1)²)+A007376(A118764(n))`
@@ -10332,21 +10299,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031298.P2438316873913779994
-
-/-! ## A031298.P10650106874203369224
-
-`A007376(A118764(n)%A075929(n))`
--/
-
-namespace A031298.P10650106874203369224
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007376 (Int.tmod (A118764 n) (A075929 n)).toNat
-
-end
-
-end A031298.P10650106874203369224
 
 /-! ## A031298.P3136637626534284438
 

@@ -2073,6 +2073,29 @@ end A010418.P9238307041970715976
 The programs for A010419, there is no canonical definition to state claims against.
 -/
 
+/-! ## A010419.P9222576045574701672
+
+`comp[comp[n-(n²+n)%29]]`
+-/
+
+namespace A010419.P9222576045574701672
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - (((n ^ 2 + n) % 29 : ℕ) : ℤ)
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
+
+end
+
+end A010419.P9222576045574701672
+
 /-! ## A010419.P12326138105491781105
 
 `comp[lt[A011587(n)+n, n]]`
@@ -2143,29 +2166,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A010419.P9753663726461893813
-
-/-! ## A010419.P14299022239186401793
-
-`comp[comp[n-(n²+n)%29]%A004814(n+1)]`
--/
-
-namespace A010419.P14299022239186401793
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - (((n ^ 2 + n) % 29 : ℕ) : ℤ)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n : ℤ) (A004814 (n + 1))
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A010419.P14299022239186401793
 
 /-! ## A010419.P16648184370952425566
 

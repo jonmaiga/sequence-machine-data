@@ -49,7 +49,6 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
@@ -361,21 +360,6 @@ end
 
 end A173904.P12947942344947195697
 
-/-! ## A173904.P7604184703768407398
-
-`A124520(n+1)+A124520((n+1)%A014574(n+1))`
--/
-
-namespace A173904.P7604184703768407398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124520 (n + 1) + A124520 (Int.tmod (n + 1 : ℤ) (A014574 (n + 1))).toNat
-
-end
-
-end A173904.P7604184703768407398
-
 /-! ## A173904.P4712953257777236139
 
 `∩[A024905(n+1), A165298(n+1)]`
@@ -397,21 +381,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A173904.P4712953257777236139
-
-/-! ## A173904.P7327035052354207539
-
-`A124520(n+1)+A124520(n+1)%A211721(n+1)`
--/
-
-namespace A173904.P7327035052354207539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A124520 (n + 1) + Int.tmod (A124520 (n + 1)) (A211721 (n + 1))
-
-end
-
-end A173904.P7327035052354207539
 
 /-! ## A173904.P10045432856324652270
 
@@ -3449,21 +3418,6 @@ end
 
 end A173934.P1484699777905887699
 
-/-! ## A173934.P13243667626026205077
-
-`A377040(A358402(n+1)%A358352(n))`
--/
-
-namespace A173934.P13243667626026205077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A377040 (Int.tmod (A358402 (n + 1)) (A358352 n)).toNat
-
-end
-
-end A173934.P13243667626026205077
-
 /-! ## A173934.P13185125429864429637
 
 `A000959(A148333(n))%A257690(n+2)`
@@ -3478,21 +3432,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173934.P13185125429864429637
-
-/-! ## A173934.P5321744107893049569
-
-`A197431(A128227(2*n+3)%A079434(n+2))`
--/
-
-namespace A173934.P5321744107893049569
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197431 (Int.tmod (A128227 (2 * n + 3)) (A079434 (n + 2))).toNat
-
-end
-
-end A173934.P5321744107893049569
 
 /-! ## A173934.P16887650026280958960
 
@@ -10436,20 +10375,20 @@ end
 
 end A173984.P2737997572263115486
 
-/-! ## A173984.P14982253094203948860
+/-! ## A173984.P15381573542423677232
 
-`A000290(A051536(n%10-a(floor(n/10))))` with `a(0)=1`
+`A000290(A051536(n-a(floor(n/10))))` with `a(0)=1`
 -/
 
-namespace A173984.P14982253094203948860
+namespace A173984.P15381573542423677232
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A000290 (A051536 (((n % 10 : ℕ) : ℤ) - a ⌊(n : ℚ) / 10⌋.toNat).toNat).toNat
+  A000290 (A051536 ((n : ℤ) - a ⌊(n : ℚ) / 10⌋.toNat).toNat).toNat
 
 end
 
-end A173984.P14982253094203948860
+end A173984.P15381573542423677232
 
 /-!
 # A173985: a(n) = numerator of (Zeta(0,2,2/3) - Zeta(0,2,n+2/3)), where Zeta is the Hurwitz Zeta function.

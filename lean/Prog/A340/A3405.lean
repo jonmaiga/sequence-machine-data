@@ -5812,21 +5812,6 @@ end
 
 end A340530.P10510626823533028296
 
-/-! ## A340530.P7608325817846083064
-
-`A051611(A176206(n+1)%A225560(n+2))`
--/
-
-namespace A340530.P7608325817846083064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051611 (Int.tmod (A176206 (n + 1)) (A225560 (n + 2))).toNat
-
-end
-
-end A340530.P7608325817846083064
-
 /-!
 # A340531: Irregular triangle read by rows T(n,k), (n >= 1, k >= 1), in which row n has length is A000070(n-1) and every column k is A024916, the sum of all divisors of all numbers <= n.
 
@@ -8735,27 +8720,6 @@ def P3841255676124863833.Spec : Prop :=
 end A340579
 
 /-!
-# A340581: Irregular triangle read by rows in which row n has length A014153(n-1) and every column k lists the positive integers A000027, n >= 1, k >= 1.
-
-The programs for A340581, there is no canonical definition to state claims against.
--/
-
-/-! ## A340581.P3634484618104557256
-
-`A065120(A136492(n+1)%A230742(n))`
--/
-
-namespace A340581.P3634484618104557256
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065120 (Int.tmod (A136492 (n + 1)) (A230742 n)).toNat
-
-end
-
-end A340581.P3634484618104557256
-
-/-!
 # A340583: Triangle read by rows: T(n,k) = A002865(n-k)*A000203(k), 1 <= k <= n.
 
 The programs for A340583, the canonical program `A340583.P17712625318032159491` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340583 has offset 1).
@@ -9971,21 +9935,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340593.P10916115883536414312
-
-/-! ## A340593.P4428911160648953181
-
-`A369829(n)%A019334(A217104(n))`
--/
-
-namespace A340593.P4428911160648953181
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369829 n) (A019334 (A217104 n).toNat)
-
-end
-
-end A340593.P4428911160648953181
 
 /-! ## A340593.P5542414408123323446
 

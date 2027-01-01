@@ -100,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -6090,36 +6089,6 @@ end A075152.P1782201846898315842
 The programs for A075154, there is no canonical definition to state claims against.
 -/
 
-/-! ## A075154.P6891244641027383109
-
-`A187924(n+1)%A004034(n)`
--/
-
-namespace A075154.P6891244641027383109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187924 (n + 1)) (A004034 n)
-
-end
-
-end A075154.P6891244641027383109
-
-/-! ## A075154.P4015040321317831554
-
-`A187924(n+1)%A002189(n)`
--/
-
-namespace A075154.P4015040321317831554
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187924 (n + 1)) (A002189 n)
-
-end
-
-end A075154.P4015040321317831554
-
 /-! ## A075154.P7205469871063821432
 
 `lcm(A123271(n+2), A187924(n+1))`
@@ -6933,36 +6902,6 @@ namespace A075157
 /-- `A163511(floor(n/2)+n-and(n, 2*n))-1` -/
 def P11347629047265593247.Spec : Prop :=
   ∀ n, P11347629047265593247.a n = A075157 n
-
-end A075157
-
-/-! ## A075157.P6117876774539913851
-
-`A163511(xor(n, ∑[char[2*(n+1)]])%(6*n+3))-1`
--/
-
-namespace A075157.P6117876774539913851
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163511 (Nat.xor n (∑ j ∈ Finset.range (n + 1), f1 j) % (6 * n + 3)) - 1
-
-end
-
-end A075157.P6117876774539913851
-
-namespace A075157
-
-/-- `A163511(xor(n, ∑[char[2*(n+1)]])%(6*n+3))-1` -/
-def P6117876774539913851.Spec : Prop :=
-  ∀ n, P6117876774539913851.a n = A075157 n
 
 end A075157
 

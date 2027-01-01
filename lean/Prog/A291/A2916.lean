@@ -39,7 +39,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -994,21 +994,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291624.P17357543068364623883
-
-/-! ## A291624.P9463881890947308861
-
-`A291635(n+1)%A001792(n)`
--/
-
-namespace A291624.P9463881890947308861
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A291635 (n + 1)) (A001792 n)
-
-end
-
-end A291624.P9463881890947308861
 
 /-! ## A291624.P16741611483943941739
 
@@ -4117,24 +4102,6 @@ end A291653.P7211206156451012207
 
 The programs for A291655, there is no canonical definition to state claims against.
 -/
-
-/-! ## A291655.P12214448156449434385
-
-`∑[A285132(n)%A046691(A005902(n))]`
--/
-
-namespace A291655.P12214448156449434385
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A285132 n) (A046691 (A005902 n).toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A291655.P12214448156449434385
 
 /-! ## A291655.P12542999116932386978
 

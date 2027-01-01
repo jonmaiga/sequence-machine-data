@@ -10718,21 +10718,6 @@ end
 
 end A019360.P8577047083728851121
 
-/-! ## A019360.P13681468581546571428
-
-`A000040(A296352(n+4)%A277274(n+3))`
--/
-
-namespace A019360.P13681468581546571428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A296352 (n + 4)) (A277274 (n + 3))).toNat
-
-end
-
-end A019360.P13681468581546571428
-
 /-! ## A019360.P13216315769422370738
 
 `A000040(A287869(∑[n+2]+1)+5)`
@@ -11839,21 +11824,6 @@ end A019382.P17883072934178245635
 
 The programs for A019383, there is no canonical definition to state claims against.
 -/
-
-/-! ## A019383.P1746491959501375191
-
-`A038940(n+1)%A075956(n)`
--/
-
-namespace A019383.P1746491959501375191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A038940 (n + 1)) (A075956 n)
-
-end
-
-end A019383.P1746491959501375191
 
 /-! ## A019383.P8150183604126425586
 

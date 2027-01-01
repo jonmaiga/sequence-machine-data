@@ -42,7 +42,6 @@ import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -7613,36 +7612,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A110540.P12074689844999686574
-
-/-! ## A110540.P13049259030919218926
-
-`floor(sqrt(A264428(n)%A270613(2*(n+1))))`
--/
-
-namespace A110540.P13049259030919218926
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A264428 n) (A270613 (2 * (n + 1))))
-
-end
-
-end A110540.P13049259030919218926
-
-/-! ## A110540.P619022878226496879
-
-`A000196(A264428(n)%A250293(n+1))`
--/
-
-namespace A110540.P619022878226496879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A264428 n) (A250293 (n + 1))).toNat
-
-end
-
-end A110540.P619022878226496879
 
 /-!
 # A110541: A number triangle of sums of binomial products.

@@ -12249,6 +12249,32 @@ def P9869625992985054143.Spec : Prop :=
 
 end A028375
 
+/-! ## A028375.P3591036720825760941
+
+`∑[a(n-4)]²` with `a(0)=1, a(1)=2, a(2)=4, a(3)=2, a(4)=2`
+-/
+
+namespace A028375.P3591036720825760941
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4, 2, 2] fun n f1 =>
+  f1 (n - 4)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
+
+end
+
+end A028375.P3591036720825760941
+
+namespace A028375
+
+/-- `∑[a(n-4)]²` -/
+def P3591036720825760941.Spec : Prop :=
+  ∀ n, (P3591036720825760941.a n : ℤ) = A028375 (n + 1)
+
+end A028375
+
 /-! ## A028375.P15972611779919753438
 
 `record[(2*n-gcd(5, n+2))²]`
@@ -12327,34 +12353,6 @@ def P10588319094498298517.Spec : Prop :=
 
 end A028375
 
-/-! ## A028375.P10467412195186162850
-
-`∑[floor(a(n-4))]²` with `a(0)=1, a(1)=2, a(2)=4, a(3)=2, a(4)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A028375.P10467412195186162850
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4, 2, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A028375.P10467412195186162850
-
-namespace A028375
-
-/-- `∑[floor(a(n-4))]²` -/
-def P10467412195186162850.Spec : Prop :=
-  ∀ n, (P10467412195186162850.a n : ℤ) = A028375 (n + 1)
-
-end A028375
-
 /-! ## A028375.P2179136656629635614
 
 `filter[2*n+1, val(#, 5)+1]²`
@@ -12378,58 +12376,6 @@ namespace A028375
 /-- `filter[2*n+1, val(#, 5)+1]²` -/
 def P2179136656629635614.Spec : Prop :=
   ∀ n, (P2179136656629635614.a n : ℤ) = A028375 (n + 1)
-
-end A028375
-
-/-! ## A028375.P8720465924347021273
-
-`∑[gcd(4, a(n-4))]²` with `a(0)=1, a(1)=2, a(2)=4, a(3)=2, a(4)=2`
--/
-
-namespace A028375.P8720465924347021273
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4, 2, 2] fun n f1 =>
-  Nat.gcd 4 (f1 (n - 4))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A028375.P8720465924347021273
-
-namespace A028375
-
-/-- `∑[gcd(4, a(n-4))]²` -/
-def P8720465924347021273.Spec : Prop :=
-  ∀ n, (P8720465924347021273.a n : ℤ) = A028375 (n + 1)
-
-end A028375
-
-/-! ## A028375.P1635674626927421407
-
-`∑[a(n-4)%5]²` with `a(0)=1, a(1)=2, a(2)=4, a(3)=2, a(4)=2`
--/
-
-namespace A028375.P1635674626927421407
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4, 2, 2] fun n f1 =>
-  f1 (n - 4) % 5
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A028375.P1635674626927421407
-
-namespace A028375
-
-/-- `∑[a(n-4)%5]²` -/
-def P1635674626927421407.Spec : Prop :=
-  ∀ n, (P1635674626927421407.a n : ℤ) = A028375 (n + 1)
 
 end A028375
 
@@ -14742,29 +14688,6 @@ def P15687077738407732750.Spec : Prop :=
 
 end A028391
 
-/-! ## A028391.P9162646917704053796
-
-`ceil(n-sqrt(n%(n+1)))`
--/
-
-namespace A028391.P9162646917704053796
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) - Real.sqrt ((n % (n + 1) : ℕ) : ℝ)⌉
-
-end
-
-end A028391.P9162646917704053796
-
-namespace A028391
-
-/-- `ceil(n-sqrt(n%(n+1)))` -/
-def P9162646917704053796.Spec : Prop :=
-  ∀ n, P9162646917704053796.a n = A028391 n
-
-end A028391
-
 /-!
 # A028392: a(n) = n + floor(sqrt(n)).
 
@@ -15295,33 +15218,6 @@ namespace A028392
 /-- `char[n²]+a(n-1)+1` -/
 def P9714458496248105442.Spec : Prop :=
   ∀ n, (P9714458496248105442.a n : ℤ) = A028392 n
-
-end A028392
-
-/-! ## A028392.P7633049593153801409
-
-`comp[n%(n+1)+(n+1)²]`
--/
-
-namespace A028392.P7633049593153801409
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) + (n + 1) ^ 2
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A028392.P7633049593153801409
-
-namespace A028392
-
-/-- `comp[n%(n+1)+(n+1)²]` -/
-def P7633049593153801409.Spec : Prop :=
-  ∀ n, (P7633049593153801409.a n : ℤ) = A028392 n
 
 end A028392
 

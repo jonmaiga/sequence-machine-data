@@ -984,29 +984,6 @@ def P17038914427922530769.Spec : Prop :=
 
 end A062108
 
-/-! ## A062108.P14249654893936065638
-
-`floor(sqrt(sqrt(n^3)))%(n+1)`
--/
-
-namespace A062108.P14249654893936065638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊Real.sqrt (Real.sqrt (n ^ 3 : ℝ))⌋ (n + 1 : ℤ)
-
-end
-
-end A062108.P14249654893936065638
-
-namespace A062108
-
-/-- `floor(sqrt(sqrt(n^3)))%(n+1)` -/
-def P14249654893936065638.Spec : Prop :=
-  ∀ n, P14249654893936065638.a n = A062108 n
-
-end A062108
-
 /-! ## A062108.P917220906550064323
 
 `∑[char[A134917(n+1)]]`
@@ -4614,21 +4591,6 @@ end
 
 end A062120.P15427874504771369229
 
-/-! ## A062120.P17329642618236591579
-
-`A062118(n+1)^(2%A155212(n))`
--/
-
-namespace A062120.P17329642618236591579
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A062118 (n + 1) : ℚ) ^ (Int.tmod 2 (A155212 n) : ℤ)
-
-end
-
-end A062120.P17329642618236591579
-
 /-! ## A062120.P7387621345723166835
 
 `A062118(n+1)^A002203(Δ[ceil(n/ϕ)])`
@@ -4665,50 +4627,27 @@ end A062120.P728461073778545042
 /-!
 # A062121: a(n) = floor(exp(n/Pi)).
 
-The programs for A062121, the canonical program `A062121.P11377876297193387401` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A062121 has offset 1).
+The programs for A062121, the canonical program `A062121.P216682148843419802` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A062121 has offset 1).
 
-The definition of A062121 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 479 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A062121 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 230 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A062121.P11377876297193387401
-
-`floor(exp((n+1)/π))%A001612(n)`
-
-The canonical program, it is in `Seq.B001.C002`.
--/
-
-namespace A062121
-
-/-- `floor(exp((n+1)/π))%A001612(n)` -/
-def P11377876297193387401.Spec : Prop :=
-  ∀ n, P11377876297193387401.a n = A062121 (n + 1)
-
-theorem P11377876297193387401.correct : P11377876297193387401.Spec := by
-  intro n
-  simp only [A062121, Nat.add_sub_cancel]
-
-end A062121
 
 /-! ## A062121.P216682148843419802
 
 `floor(root(exp(n+1), π))`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A062121.P216682148843419802
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.exp (n + 1 : ℝ) ^ (1 / Real.pi)⌋
-
-end
-
-end A062121.P216682148843419802
 
 namespace A062121
 
 /-- `floor(root(exp(n+1), π))` -/
 def P216682148843419802.Spec : Prop :=
   ∀ n, P216682148843419802.a n = A062121 (n + 1)
+
+theorem P216682148843419802.correct : P216682148843419802.Spec := by
+  intro n
+  simp only [A062121, Nat.add_sub_cancel]
 
 end A062121
 
@@ -13299,32 +13238,6 @@ namespace A062178
 /-- `A005255(n)+1-A002083(n+1)` -/
 def P13174554424124653789.Spec : Prop :=
   ∀ n, P13174554424124653789.a n = A062178 n
-
-end A062178
-
-/-! ## A062178.P9237357772365037416
-
-`∑[A002083(n+1)%A000051(n)]-A002083(n+1)`
--/
-
-namespace A062178.P9237357772365037416
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002083 (n + 1)) (A000051 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - A002083 (n + 1)
-
-end
-
-end A062178.P9237357772365037416
-
-namespace A062178
-
-/-- `∑[A002083(n+1)%A000051(n)]-A002083(n+1)` -/
-def P9237357772365037416.Spec : Prop :=
-  ∀ n, P9237357772365037416.a n = A062178 n
 
 end A062178
 

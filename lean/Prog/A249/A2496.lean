@@ -2898,27 +2898,6 @@ end
 end A249655.P13366413572308022807
 
 /-!
-# A249656: T(n,k)=Number of length n+4 0..k arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
-
-The programs for A249656, there is no canonical definition to state claims against.
--/
-
-/-! ## A249656.P16903747436860555386
-
-`A249657(A004736(n+1)%A072843(n))`
--/
-
-namespace A249656.P16903747436860555386
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249657 (Int.tmod (A004736 (n + 1)) (A072843 n)).toNat
-
-end
-
-end A249656.P16903747436860555386
-
-/-!
 # A249657: Number of length 1+4 0..n arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
 
 The programs for A249657, the canonical program `A249657.P13099962289156571345` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249657 has offset 1).
@@ -5097,36 +5076,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249681.P16851715506234119952
-
-/-! ## A249681.P15661848226902025046
-
-`A249683(n)+A249683(n%A249680(n))`
--/
-
-namespace A249681.P15661848226902025046
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249683 n + A249683 (Int.tmod (n : ℤ) (A249680 n)).toNat
-
-end
-
-end A249681.P15661848226902025046
-
-/-! ## A249681.P12599450572820859161
-
-`A249683(n)+A249683(n)%A249682(n+1)`
--/
-
-namespace A249681.P12599450572820859161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A249683 n + Int.tmod (A249683 n) (A249682 (n + 1))
-
-end
-
-end A249681.P12599450572820859161
 
 /-! ## A249681.P3817290398892681023
 

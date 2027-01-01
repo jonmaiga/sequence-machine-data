@@ -476,30 +476,30 @@ theorem P18315378693734259430.correct : P18315378693734259430.Spec := by
 
 end A094002
 
-/-! ## A094002.P9551438372816645214
+/-! ## A094002.P428823933823959717
 
-`(a(n-1)+1)/(1-1/2)+n` with `a(0)=1`
+`a(n-1)+a(n-1)+n+2` with `a(0)=1`
 -/
 
-namespace A094002.P9551438372816645214
+namespace A094002.P428823933823959717
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
-  (a (n - 1) + 1) / (1 - (1 : ℚ) / 2) + (n : ℚ)
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + a (n - 1) + n + 2
 
 end
 
-end A094002.P9551438372816645214
+end A094002.P428823933823959717
 
 namespace A094002
 
-/-- `(a(n-1)+1)/(1-1/2)+n` -/
-def P9551438372816645214.Spec : Prop :=
-  ∀ n, P9551438372816645214.a n = (A094002 n : ℚ)
+/-- `a(n-1)+a(n-1)+n+2` -/
+def P428823933823959717.Spec : Prop :=
+  ∀ n, (P428823933823959717.a n : ℤ) = A094002 n
 
 /-- Found by the tactic `recursion_induction`. -/
-theorem P9551438372816645214.correct : P9551438372816645214.Spec := by
-  sequence_tactic Tactics.recursion_induction [A094002] [A094002.P9551438372816645214.a, A094002.P6722636410506022236.a] [] {seeds := 1, shifts := [1], recursive := "program"}
+theorem P428823933823959717.correct : P428823933823959717.Spec := by
+  sequence_tactic Tactics.recursion_induction [A094002] [A094002.P428823933823959717.a, A094002.P6722636410506022236.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A094002
 
@@ -527,58 +527,6 @@ def P15521979364164680272.Spec : Prop :=
 /-- Found by the tactic `recursion_induction`. -/
 theorem P15521979364164680272.correct : P15521979364164680272.Spec := by
   sequence_tactic Tactics.recursion_induction [A094002] [A094002.P15521979364164680272.a, A094002.P6722636410506022236.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A094002
-
-/-! ## A094002.P17889828938595536024
-
-`floor(a(n-1)+2+a(n-1)+n)` with `a(0)=1`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A094002.P17889828938595536024
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + 2 + (a (n - 1) + n)
-
-end
-
-end A094002.P17889828938595536024
-
-namespace A094002
-
-/-- `floor(a(n-1)+2+a(n-1)+n)` -/
-def P17889828938595536024.Spec : Prop :=
-  ∀ n, (P17889828938595536024.a n : ℤ) = A094002 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P17889828938595536024.correct : P17889828938595536024.Spec := by
-  sequence_tactic Tactics.recursion_induction [A094002] [A094002.P17889828938595536024.a, A094002.P6722636410506022236.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A094002
-
-/-! ## A094002.P10622333162804564509
-
-`a(n-1)+a(n-1)%(a(n-1)+1)+n+2` with `a(0)=1`
--/
-
-namespace A094002.P10622333162804564509
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + a (n - 1) % (a (n - 1) + 1) + n + 2
-
-end
-
-end A094002.P10622333162804564509
-
-namespace A094002
-
-/-- `a(n-1)+a(n-1)%(a(n-1)+1)+n+2` -/
-def P10622333162804564509.Spec : Prop :=
-  ∀ n, (P10622333162804564509.a n : ℤ) = A094002 n
 
 end A094002
 

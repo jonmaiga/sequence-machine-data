@@ -9,7 +9,6 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
-import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -868,21 +867,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A327108.P1059978141215109703
-
-/-! ## A327108.P3632784340796535910
-
-`A327109(n+1)%A089316(n)`
--/
-
-namespace A327108.P3632784340796535910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327109 (n + 1)) (A089316 n)
-
-end
-
-end A327108.P3632784340796535910
 
 /-! ## A327108.P17583711667620004683
 
@@ -3143,29 +3127,6 @@ namespace A327137
 /-- `A281445(n+1)+A049071(A166137(n+1))` -/
 def P17623218896701789615.Spec : Prop :=
   ∀ n, P17623218896701789615.a n = A327137 (n + 1)
-
-end A327137
-
-/-! ## A327137.P5708879746427654639
-
-`A004084(A047307(n+1)%A237951(n+1))`
--/
-
-namespace A327137.P5708879746427654639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004084 (Int.tmod (A047307 (n + 1)) (A237951 (n + 1))).toNat
-
-end
-
-end A327137.P5708879746427654639
-
-namespace A327137
-
-/-- `A004084(A047307(n+1)%A237951(n+1))` -/
-def P5708879746427654639.Spec : Prop :=
-  ∀ n, P5708879746427654639.a n = A327137 (n + 1)
 
 end A327137
 
@@ -5436,36 +5397,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327160.P12761224656676050543
-
-/-! ## A327160.P9691695024007990396
-
-`A056440(A097032(n+1)%A034317(n))`
--/
-
-namespace A327160.P9691695024007990396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056440 (Int.tmod (A097032 (n + 1)) (A034317 n)).toNat
-
-end
-
-end A327160.P9691695024007990396
-
-/-! ## A327160.P7795890661296855990
-
-`A083875(A318882(n+1)%A215821(n+1))`
--/
-
-namespace A327160.P7795890661296855990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083875 (Int.tmod (A318882 (n + 1)) (A215821 (n + 1))).toNat
-
-end
-
-end A327160.P7795890661296855990
 
 /-!
 # A327161: Number of positive integers that are reachable from n with some combination of transitions x -> usigma(x)-x and x -> gcd(x,phi(x)), where usigma is the sum of unitary divisors of n (A034448), and phi is Euler totient function (A000010).
@@ -13126,27 +13057,6 @@ def P14142417650424758491.Spec : Prop :=
 end A327185
 
 /-!
-# A327186: For any n >= 0: consider the different ways to split the binary representation of n into two (possibly empty) parts, say with value x and y; a(n) is the least possible value of x OR y (where OR denotes the bitwise OR operator).
-
-The programs for A327186, there is no canonical definition to state claims against.
--/
-
-/-! ## A327186.P14270107283898759290
-
-`A327188(n)+A327187(n)%A001770(n+1)`
--/
-
-namespace A327186.P14270107283898759290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327188 n + Int.tmod (A327187 n) (A001770 (n + 1))
-
-end
-
-end A327186.P14270107283898759290
-
-/-!
 # A327187: For any n >= 0: consider the different ways to split the binary representation of n into two (possibly empty) parts, say with value x and y; a(n) is the least possible value of x XOR y (where XOR denotes the bitwise XOR operator).
 
 The programs for A327187, there is no canonical definition to state claims against.
@@ -13202,21 +13112,6 @@ end A327187.P11698369522084356914
 
 The programs for A327188, there is no canonical definition to state claims against.
 -/
-
-/-! ## A327188.P7429483509177259238
-
-`A327186(n)-A327187(n)%A001770(n+1)`
--/
-
-namespace A327188.P7429483509177259238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327186 n - Int.tmod (A327187 n) (A001770 (n + 1))
-
-end
-
-end A327188.P7429483509177259238
 
 /-! ## A327188.P2754863933052974300
 
@@ -13287,36 +13182,6 @@ end A327188.P9634892602747776287
 
 The programs for A327189, there is no canonical definition to state claims against.
 -/
-
-/-! ## A327189.P4343359217747000587
-
-`A116939(A327194(n)%A088830(n+1))`
--/
-
-namespace A327189.P4343359217747000587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116939 (Int.tmod (A327194 n) (A088830 (n + 1))).toNat
-
-end
-
-end A327189.P4343359217747000587
-
-/-! ## A327189.P4301060070874205339
-
-`A116939(A327194(n)%A141214(n))`
--/
-
-namespace A327189.P4301060070874205339
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A116939 (Int.tmod (A327194 n) (A141214 n)).toNat
-
-end
-
-end A327189.P4301060070874205339
 
 /-! ## A327189.P10235592289898011343
 
@@ -13455,42 +13320,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327191.P7409715932507043286
-
-/-!
-# A327192: For any n >= 0: consider the different ways to split the binary representation of n into two (possibly empty) parts, say with value x and y; a(n) is the least possible value of max(x, y).
-
-The programs for A327192, there is no canonical definition to state claims against.
--/
-
-/-! ## A327192.P5151402510153170121
-
-`A327193(A145341(n+1)%A360006(2*n+3))`
--/
-
-namespace A327192.P5151402510153170121
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A327193 (Int.tmod (A145341 (n + 1)) (A360006 (2 * n + 3))).toNat
-
-end
-
-end A327192.P5151402510153170121
-
-/-! ## A327192.P4831859002604866393
-
-`A064876(A327194(n)%A214925(n+1))`
--/
-
-namespace A327192.P4831859002604866393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064876 (Int.tmod (A327194 n) (A214925 (n + 1))).toNat
-
-end
-
-end A327192.P4831859002604866393
 
 /-!
 # A327193: For any n >= 0: consider the different ways to split the binary representation of n into two (possibly empty) parts, say with value x and y; a(n) is the greatest possible value of min(x, y).

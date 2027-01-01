@@ -2014,21 +2014,6 @@ end
 
 end A212240.P6196104157873556699
 
-/-! ## A212240.P16491254144632348945
-
-`A000583(n)-A212151(n)%A078492(n)²`
--/
-
-namespace A212240.P16491254144632348945
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000583 n - Int.tmod (A212151 n) (A078492 n ^ 2)
-
-end
-
-end A212240.P16491254144632348945
-
 /-! ## A212240.P14085140238334010155
 
 `A212151(n+1)+A212241(n)-A212151(n)`
@@ -6658,36 +6643,6 @@ end A212280.P16980095221808728640
 The programs for A212281, there is no canonical definition to state claims against.
 -/
 
-/-! ## A212281.P3144407774529979940
-
-`A206762(round(acot(n)+n))%A139202(n+1)`
--/
-
-namespace A212281.P3144407774529979940
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A206762 (SequenceMachineLib.roundAway (SequenceMachineLib.acot (n : ℝ) + (n : ℝ))).toNat) (A139202 (n + 1))
-
-end
-
-end A212281.P3144407774529979940
-
-/-! ## A212281.P5153840469897511032
-
-`A206762(A233583(n+1))%A139202(n+1)`
--/
-
-namespace A212281.P5153840469897511032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A206762 (A233583 (n + 1)).toNat) (A139202 (n + 1))
-
-end
-
-end A212281.P5153840469897511032
-
 /-! ## A212281.P9293167618022945679
 
 `A206762(A233583(n+1)^A290104(n+2))`
@@ -7462,29 +7417,6 @@ def P15537083791619495155.Spec : Prop :=
 theorem P15537083791619495155.correct : P15537083791619495155.Spec := by
   intro n
   simp only [A212293, Nat.add_sub_cancel]
-
-end A212293
-
-/-! ## A212293.P4661410868395863918
-
-`floor((n+1)*log(n+1)^2)%A188161(n)`
--/
-
-namespace A212293.P4661410868395863918
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(n + 1 : ℝ) * Real.log (n + 1 : ℝ) ^ 2⌋ (A188161 n)
-
-end
-
-end A212293.P4661410868395863918
-
-namespace A212293
-
-/-- `floor((n+1)*log(n+1)^2)%A188161(n)` -/
-def P4661410868395863918.Spec : Prop :=
-  ∀ n, P4661410868395863918.a n = A212293 (n + 1)
 
 end A212293
 

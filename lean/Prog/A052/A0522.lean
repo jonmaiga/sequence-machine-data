@@ -8647,21 +8647,6 @@ end
 
 end A052250.P12191137483363404294
 
-/-! ## A052250.P12232130568751796632
-
-`row(A165241(n)%A062572(n+1))`
--/
-
-namespace A052250.P12232130568751796632
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A165241 n) (A062572 (n + 1))).toNat
-
-end
-
-end A052250.P12232130568751796632
-
 /-!
 # A052251: Column 3 of A052250.
 
@@ -11940,21 +11925,6 @@ end
 
 end A052283.P7932460431514507449
 
-/-! ## A052283.P13712342190749163501
-
-`A169581(A126066(n)%A129286(n))`
--/
-
-namespace A052283.P13712342190749163501
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A169581 (Int.tmod (A126066 n) (A129286 n)).toNat
-
-end
-
-end A052283.P13712342190749163501
-
 /-!
 # A052284: Number of compositions of n into nonprime numbers.
 
@@ -12075,20 +12045,20 @@ end
 
 end A052287.P5926323186083330129
 
-/-! ## A052287.P5457490205153771279
+/-! ## A052287.P11755831177337302243
 
-`A008585(A196149(n+1)%A017237(n))`
+`A008585(A196149(n+1))`
 -/
 
-namespace A052287.P5457490205153771279
+namespace A052287.P11755831177337302243
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008585 (Int.tmod (A196149 (n + 1)) (A017237 n)).toNat
+  A008585 (A196149 (n + 1)).toNat
 
 end
 
-end A052287.P5457490205153771279
+end A052287.P11755831177337302243
 
 /-! ## A052287.P366548004597539063
 

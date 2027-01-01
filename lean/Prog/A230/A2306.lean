@@ -1434,21 +1434,6 @@ end A230613.P13001490961084707716
 The programs for A230614, there is no canonical definition to state claims against.
 -/
 
-/-! ## A230614.P6771666696225824334
-
-`A230730(n+1)%A089696(n)`
--/
-
-namespace A230614.P6771666696225824334
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A230730 (n + 1)) (A089696 n)
-
-end
-
-end A230614.P6771666696225824334
-
 /-! ## A230614.P9708173713247427954
 
 `A230730(n+1)^exp(A117980(n))`
@@ -1965,21 +1950,6 @@ end A230626.P2468338044097677080
 
 The programs for A230627, there is no canonical definition to state claims against.
 -/
-
-/-! ## A230627.P9480425922703609001
-
-`A048986(A230625(n+2)%A007658(2*n+3))`
--/
-
-namespace A230627.P9480425922703609001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048986 (Int.tmod (A230625 (n + 2)) (A007658 (2 * n + 3))).toNat
-
-end
-
-end A230627.P9480425922703609001
 
 /-! ## A230627.P8730208479824486522
 
@@ -5685,32 +5655,6 @@ namespace A230664
 /-- `floor(3^(n+1)/∑[a(n-1)+2])` -/
 def P6677413143992254071.Spec : Prop :=
   ∀ n, P6677413143992254071.a n = A230664 (n + 1)
-
-end A230664
-
-/-! ## A230664.P14972235575843685523
-
-`floor(floor(3*3^n/(n+1))/(n+1))%(Δ[3^n]+2)`
--/
-
-namespace A230664.P14972235575843685523
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(⌊3 * ((3 ^ n : ℚ) / (n + 1 : ℚ))⌋ : ℚ) / (n + 1 : ℚ)⌋ ((f1 (n + 1) : ℤ) - (f1 n : ℤ) + 2)
-
-end
-
-end A230664.P14972235575843685523
-
-namespace A230664
-
-/-- `floor(floor(3*3^n/(n+1))/(n+1))%(Δ[3^n]+2)` -/
-def P14972235575843685523.Spec : Prop :=
-  ∀ n, P14972235575843685523.a n = A230664 (n + 1)
 
 end A230664
 

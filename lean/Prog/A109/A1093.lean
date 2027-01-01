@@ -92,7 +92,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3358,43 +3357,12 @@ theorem P6138940818973246954.correct : P6138940818973246954.Spec := by
 
 end A109340
 
-/-! ## A109340.P17976640698116989818
+/-! ## A109340.P13254188579614219955
 
-`∑[∑[gcd(4, a(n-3))]]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1`
+`∑[∑[a(n-3)]]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=4`
 -/
 
-namespace A109340.P17976640698116989818
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 1] fun n f2 =>
-  Nat.gcd 4 (f2 (n - 3))
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109340.P17976640698116989818
-
-namespace A109340
-
-/-- `∑[∑[gcd(4, a(n-3))]]` -/
-def P17976640698116989818.Spec : Prop :=
-  ∀ n, (P17976640698116989818.a n : ℤ) = A109340 n
-
-end A109340
-
-/-! ## A109340.P4792305021637697301
-
-`∑[∑[floor(a(n-3))]]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=4`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A109340.P4792305021637697301
+namespace A109340.P13254188579614219955
 noncomputable section
 
 def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 1, 4] fun n f2 =>
@@ -3408,17 +3376,17 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A109340.P4792305021637697301
+end A109340.P13254188579614219955
 
 namespace A109340
 
-/-- `∑[∑[floor(a(n-3))]]` -/
-def P4792305021637697301.Spec : Prop :=
-  ∀ n, (P4792305021637697301.a n : ℤ) = A109340 n
+/-- `∑[∑[a(n-3)]]` -/
+def P13254188579614219955.Spec : Prop :=
+  ∀ n, (P13254188579614219955.a n : ℤ) = A109340 n
 
 /-- Found by the tactic `keepers_merged`. -/
-theorem P4792305021637697301.correct : P4792305021637697301.Spec := by
-  sequence_tactic Tactics.keepers_merged [A109340] [A109340.P4792305021637697301.f2, A109340.P4792305021637697301.f1, A109340.P4792305021637697301.a, A109340.P4405614712542137968.a] []
+theorem P13254188579614219955.correct : P13254188579614219955.Spec := by
+  sequence_tactic Tactics.keepers_merged [A109340] [A109340.P13254188579614219955.f2, A109340.P13254188579614219955.f1, A109340.P13254188579614219955.a, A109340.P4405614712542137968.a] []
 
 end A109340
 
@@ -3445,64 +3413,6 @@ def P14637120857982360372.Spec : Prop :=
 
 end A109340
 
-/-! ## A109340.P13156735976051766179
-
-`∑[∑[a(n-3)%5]]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=4`
--/
-
-namespace A109340.P13156735976051766179
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 1, 4] fun n f2 =>
-  f2 (n - 3) % 5
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109340.P13156735976051766179
-
-namespace A109340
-
-/-- `∑[∑[a(n-3)%5]]` -/
-def P13156735976051766179.Spec : Prop :=
-  ∀ n, (P13156735976051766179.a n : ℤ) = A109340 n
-
-end A109340
-
-/-! ## A109340.P4982660265096847071
-
-`∑[∑[(2-a(n-3))²]]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1`
--/
-
-namespace A109340.P4982660265096847071
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 1, 1] fun n f2 =>
-  (2 - f2 (n - 3)) ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109340.P4982660265096847071
-
-namespace A109340
-
-/-- `∑[∑[(2-a(n-3))²]]` -/
-def P4982660265096847071.Spec : Prop :=
-  ∀ n, P4982660265096847071.a n = A109340 n
-
-end A109340
-
 /-! ## A109340.P6519085640243198315
 
 `∑[abs((n+2)%3-2*n)-2]`
@@ -3526,35 +3436,6 @@ namespace A109340
 /-- `∑[abs((n+2)%3-2*n)-2]` -/
 def P6519085640243198315.Spec : Prop :=
   ∀ n, P6519085640243198315.a n = A109340 n
-
-end A109340
-
-/-! ## A109340.P3441563141324581773
-
-`∑[∑[a(n-3)^a(n-1)]]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=4`
--/
-
-namespace A109340.P3441563141324581773
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 1, 4] fun n f2 =>
-  f2 (n - 3) ^ f2 (n - 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109340.P3441563141324581773
-
-namespace A109340
-
-/-- `∑[∑[a(n-3)^a(n-1)]]` -/
-def P3441563141324581773.Spec : Prop :=
-  ∀ n, (P3441563141324581773.a n : ℤ) = A109340 n
 
 end A109340
 
@@ -3958,32 +3839,6 @@ namespace A109345
 /-- `∏[5*a(n-1)]` -/
 def P3375402656885279483.Spec : Prop :=
   ∀ n, (P3375402656885279483.a n : ℤ) = A109345 n
-
-end A109345
-
-/-! ## A109345.P1703371689735188086
-
-`∏[ceil(5^((n-1)%18))]`
--/
-
-namespace A109345.P1703371689735188086
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(5 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) 18 : ℤ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109345.P1703371689735188086
-
-namespace A109345
-
-/-- `∏[ceil(5^((n-1)%18))]` -/
-def P1703371689735188086.Spec : Prop :=
-  ∀ n, P1703371689735188086.a n = A109345 n
 
 end A109345
 
@@ -8602,30 +8457,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A109389.P2566782262617822168
-
-/-!
-# A109390: Entries in 3-dimensional solid related to Prouhet-Tarry problem.
-
-The programs for A109390, there is no canonical definition to state claims against.
--/
-
-/-! ## A109390.P6634771892031897160
-
-`A130046(∏{p}[n+1, gcd((n+1)*(n+2), #²)]%A297840(n+1))`
--/
-
-namespace A109390.P6634771892031897160
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130046 (Int.tmod ((∏ p ∈ Nat.primeFactors (f1 n), Nat.gcd ((n + 1) * (n + 2)) (p ^ 2) : ℕ) : ℤ) (A297840 (n + 1))).toNat
-
-end
-
-end A109390.P6634771892031897160
 
 /-!
 # A109391: a(n) = (n^(n+1))*(n + 1)/2 = A000217(n)*A000312(n).

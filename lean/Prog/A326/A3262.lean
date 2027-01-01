@@ -1187,23 +1187,23 @@ end
 
 end A326219.P229230253656129254
 
-/-! ## A326219.P13087798229523685370
+/-! ## A326219.P4594418983617206022
 
-`(2^(∑[n]-n%11))²-A326218(n)`
+`(2^(∑[n]-n))²-A326218(n)`
 -/
 
-namespace A326219.P13087798229523685370
+namespace A326219.P4594418983617206022
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((2 : ℚ) ^ (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - ((n % 11 : ℕ) : ℤ) : ℤ)) ^ 2 - (A326218 n : ℚ)
+  ((2 : ℚ) ^ (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (n : ℤ) : ℤ)) ^ 2 - (A326218 n : ℚ)
 
 end
 
-end A326219.P13087798229523685370
+end A326219.P4594418983617206022
 
 /-!
 # A326220: Number of non-Hamiltonian labeled n-vertex digraphs (with loops).
@@ -5800,12 +5800,12 @@ end A326290
 The programs for A326291, there is no canonical definition to state claims against.
 -/
 
-/-! ## A326291.P1236510963507462113
+/-! ## A326291.P14550604195975652379
 
-`floor(sinh((∑{e}[n+1, #]!/∏{e}[n+1, #!])%(n+1)/6))`
+`floor(sinh(∑{e}[n+1, #]!/∏{e}[n+1, #!]/6))`
 -/
 
-namespace A326291.P1236510963507462113
+namespace A326291.P14550604195975652379
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -5815,11 +5815,11 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.sinh ((Int.tmod (SequenceMachineLib.roundAway ((Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ))) (n + 1 : ℤ) : ℚ) / 6 : ℝ)⌋
+  ⌊Real.sinh ((Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ) / 6 : ℝ)⌋
 
 end
 
-end A326291.P1236510963507462113
+end A326291.P14550604195975652379
 
 /-! ## A326291.P1579361160349561190
 

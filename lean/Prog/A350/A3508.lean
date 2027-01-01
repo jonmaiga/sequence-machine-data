@@ -3568,23 +3568,23 @@ end
 
 end A350866.P3074130198387897771
 
-/-! ## A350866.P5589741672893863285
+/-! ## A350866.P14965429043560396355
 
-`C(C(2, ∑{e}[(A097283(n+1)-n%2)%(n+1), #]), 2)`
+`C(C(2, ∑{e}[A097283(n+1)-n%2, #]), 2)`
 -/
 
-namespace A350866.P5589741672893863285
+namespace A350866.P14965429043560396355
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A097283 (n + 1) - ((n % 2 : ℕ) : ℤ)) (n + 1 : ℤ)
+  A097283 (n + 1) - ((n % 2 : ℕ) : ℤ)
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   Nat.choose (Nat.choose 2 (∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p)) 2
 
 end
 
-end A350866.P5589741672893863285
+end A350866.P14965429043560396355
 
 /-! ## A350866.P9719061567605959875
 

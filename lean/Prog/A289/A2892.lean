@@ -6992,32 +6992,29 @@ theorem P16013940272897794979.correct : P16013940272897794979.Spec := by
 
 end A289277
 
-/-! ## A289277.P13697835025446513341
+/-! ## A289277.P9975932064980063115
 
-`(A143007(∑[4*n])%Δ[n²]²)%A005408(n)`
+`A143007(∑[4*n])%A005408(n)`
 -/
 
-namespace A289277.P13697835025446513341
+namespace A289277.P9975932064980063115
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   4 * n
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A143007 (∑ j ∈ Finset.range (n + 1), f1 j)) (((f2 (n + 1) : ℤ) - (f2 n : ℤ)) ^ 2)) (A005408 n)
+  Int.tmod (A143007 (∑ j ∈ Finset.range (n + 1), f1 j)) (A005408 n)
 
 end
 
-end A289277.P13697835025446513341
+end A289277.P9975932064980063115
 
 namespace A289277
 
-/-- `(A143007(∑[4*n])%Δ[n²]²)%A005408(n)` -/
-def P13697835025446513341.Spec : Prop :=
-  ∀ n, P13697835025446513341.a n = A289277 n
+/-- `A143007(∑[4*n])%A005408(n)` -/
+def P9975932064980063115.Spec : Prop :=
+  ∀ n, P9975932064980063115.a n = A289277 n
 
 end A289277
 
@@ -7587,21 +7584,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289288.P14230552200619866403
-
-/-! ## A289288.P6128938254663787418
-
-`A277998(n+1)%A002189(n)`
--/
-
-namespace A289288.P6128938254663787418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A277998 (n + 1)) (A002189 n)
-
-end
-
-end A289288.P6128938254663787418
 
 /-! ## A289288.P12967052550836335205
 

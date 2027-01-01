@@ -8525,21 +8525,6 @@ end
 
 end A077671.P8771850530621156359
 
-/-! ## A077671.P9588899805818341248
-
-`A117310(n+3)%A116016(n+1)`
--/
-
-namespace A077671.P9588899805818341248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117310 (n + 3)) (A116016 (n + 1))
-
-end
-
-end A077671.P9588899805818341248
-
 /-!
 # A077674: Squarefree numbers with nonzero squarefree digits (2,3,5,6,7).
 

@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -10521,21 +10520,6 @@ end
 
 end A285174.P3741700955517175061
 
-/-! ## A285174.P2839593404813026804
-
-`A160790(A046769(n)%A160784(n+1))`
--/
-
-namespace A285174.P2839593404813026804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160790 (Int.tmod (A046769 n) (A160784 (n + 1))).toNat
-
-end
-
-end A285174.P2839593404813026804
-
 /-! ## A285174.P1382185286889213617
 
 `A220029(A220019(n+1))%A062830(n+2)`
@@ -10565,27 +10549,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A285174.P16465461040726074445
-
-/-!
-# A285175: Number of normal generalized Young tableaux, of shape the integer partition with Heinz number n, with all rows and columns strictly increasing.
-
-The programs for A285175, there is no canonical definition to state claims against.
--/
-
-/-! ## A285175.P16639184316047548279
-
-`A006005(A153452(n+1)%A252020(n+1))`
--/
-
-namespace A285175.P16639184316047548279
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006005 (Int.tmod (A153452 (n + 1)) (A252020 (n + 1))).toNat
-
-end
-
-end A285175.P16639184316047548279
 
 /-!
 # A285176: Elastic numbers: numbers n with two or more digits such that for any number m made by inserting any number of 0's between the digits of n, m is a multiple of n.
@@ -11721,29 +11684,6 @@ theorem P16564648009268049910.correct : P16564648009268049910.Spec := by
 
 end A285185
 
-/-! ## A285185.P15035955791956087515
-
-`A285186(n)+A285186(n%(n+1))`
--/
-
-namespace A285185.P15035955791956087515
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285186 n + A285186 (n % (n + 1))
-
-end
-
-end A285185.P15035955791956087515
-
-namespace A285185
-
-/-- `A285186(n)+A285186(n%(n+1))` -/
-def P15035955791956087515.Spec : Prop :=
-  ∀ n, P15035955791956087515.a n = A285185 n
-
-end A285185
-
 /-! ## A285185.P2243688282443928297
 
 `A285186(A005843(n)/2)+A285186(n)`
@@ -11810,29 +11750,6 @@ namespace A285185
 /-- `2*(abs(A078053(n))-A052987(n))` -/
 def P10783734923207839487.Spec : Prop :=
   ∀ n, P10783734923207839487.a n = A285185 n
-
-end A285185
-
-/-! ## A285185.P16820700439085700287
-
-`A285186(n)+A285186(n)%A083100(n)`
--/
-
-namespace A285185.P16820700439085700287
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A285186 n + Int.tmod (A285186 n) (A083100 n)
-
-end
-
-end A285185.P16820700439085700287
-
-namespace A285185
-
-/-- `A285186(n)+A285186(n)%A083100(n)` -/
-def P16820700439085700287.Spec : Prop :=
-  ∀ n, P16820700439085700287.a n = A285185 n
 
 end A285185
 

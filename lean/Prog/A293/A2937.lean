@@ -1905,27 +1905,6 @@ end
 end A293723.P15173192497722208509
 
 /-!
-# A293724: Square array A(n,k), n >= 0, k >= 1, read by antidiagonals, where column k is the expansion of e.g.f. exp(Sum_{j=1..k} j^2*x^j).
-
-The programs for A293724, there is no canonical definition to state claims against.
--/
-
-/-! ## A293724.P12325994245017213577
-
-`A113745(A096670(n+1)%A270929(2*n+3))`
--/
-
-namespace A293724.P12325994245017213577
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113745 (Int.tmod (A096670 (n + 1)) (A270929 (2 * n + 3))).toNat
-
-end
-
-end A293724.P12325994245017213577
-
-/-!
 # A293725: Numbers k such that c(k,0) = c(k,1), where c(k,d) = number of d's in the first k digits of the base-2 expansion of sqrt(2).
 
 The programs for A293725, there is no canonical definition to state claims against.
@@ -5085,21 +5064,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293771.P16056189850853948770
-
-/-! ## A293771.P11320567049788567609
-
-`(round(A005245((n+1)²)/2)%A000040(n+1))%A109413(n)`
--/
-
-namespace A293771.P11320567049788567609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (SequenceMachineLib.roundAway ((A005245 ((n + 1) ^ 2) : ℚ) / 2)) (A000040 (n + 1))) (A109413 n)
-
-end
-
-end A293771.P11320567049788567609
 
 /-!
 # A293774: Number of permutations of length n sortable by 3 passes through a pop-stack.

@@ -4478,21 +4478,6 @@ end A352957.P12231121209331073544
 The programs for A352961, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352961.P12894462078484742739
-
-`A000196(A342635(n)%A093107(3*n+2))`
--/
-
-namespace A352961.P12894462078484742739
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000196 (Int.tmod (A342635 n) (A093107 (3 * n + 2))).toNat
-
-end
-
-end A352961.P12894462078484742739
-
 /-! ## A352961.P5185556683263939473
 
 `A116529(comp[2*(n+1)])%A147924(n+1)`

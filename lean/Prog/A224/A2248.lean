@@ -34,12 +34,13 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C047
-import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -62,7 +63,6 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -683,24 +682,6 @@ end A224809
 
 The programs for A224810, there is no canonical definition to state claims against.
 -/
-
-/-! ## A224810.P18168563357592263953
-
-`A224814(n+3)%record[A224793(n)]`
--/
-
-namespace A224810.P18168563357592263953
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A224793 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A224814 (n + 3)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A224810.P18168563357592263953
 
 /-! ## A224810.P3917415299867063011
 
@@ -2142,21 +2123,6 @@ end
 
 end A224838.P6611328461633824027
 
-/-! ## A224838.P15169936162572087000
-
-`A302998(A376214(n+1)%A332748(n))`
--/
-
-namespace A224838.P15169936162572087000
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A302998 (Int.tmod (A376214 (n + 1)) (A332748 n)).toNat
-
-end
-
-end A224838.P15169936162572087000
-
 /-!
 # A224839: a(1) = 1 and a(n) is the smallest number greater than a(n-1) with no square difference with any preceding term.
 
@@ -2944,51 +2910,6 @@ end A224852.P15523227986403951487
 The programs for A224853, there is no canonical definition to state claims against.
 -/
 
-/-! ## A224853.P5491075971658052570
-
-`A225571(n+1)%A005117(A289206(2*n+5))`
--/
-
-namespace A224853.P5491075971658052570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225571 (n + 1)) (A005117 (A289206 (2 * n + 5)).toNat)
-
-end
-
-end A224853.P5491075971658052570
-
-/-! ## A224853.P14578908107903212290
-
-`A225571(n+1)%A000335(n+1)`
--/
-
-namespace A224853.P14578908107903212290
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225571 (n + 1)) (A000335 (n + 1))
-
-end
-
-end A224853.P14578908107903212290
-
-/-! ## A224853.P9310114534790996810
-
-`A225571(n+1)%A001875(n)`
--/
-
-namespace A224853.P9310114534790996810
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225571 (n + 1)) (A001875 n)
-
-end
-
-end A224853.P9310114534790996810
-
 /-! ## A224853.P4208154150388135079
 
 `A225571(n+1)+A000007(A000040(3*n+1))`
@@ -3144,21 +3065,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A224853.P18383148820994243305
-
-/-! ## A224853.P9275737103987963081
-
-`A225571(n+1)%A001792(n)`
--/
-
-namespace A224853.P9275737103987963081
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225571 (n + 1)) (A001792 n)
-
-end
-
-end A224853.P9275737103987963081
 
 /-! ## A224853.P13862846875133314
 
@@ -7738,21 +7644,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A224892.P8919532950222717741
-
-/-! ## A224892.P14616090701987888333
-
-`(n+1)*A320836(A000005(n+1)%A023096(n+5))`
--/
-
-namespace A224892.P14616090701987888333
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * A320836 (Int.tmod (A000005 (n + 1)) (A023096 (n + 5))).toNat
-
-end
-
-end A224892.P14616090701987888333
 
 /-!
 # A224894: a(1) = 1, a(n+1) = smallest prime divisor of 1 + product of all the primes p <= a(n).

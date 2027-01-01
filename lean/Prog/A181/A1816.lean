@@ -5335,21 +5335,6 @@ end
 
 end A181634.P14376882806022125072
 
-/-! ## A181634.P10806652278264727647
-
-`A247751(A181633(n+4)%(n+3))`
--/
-
-namespace A181634.P10806652278264727647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A247751 (Int.tmod (A181633 (n + 4)) (n + 3 : ℤ)).toNat
-
-end
-
-end A181634.P10806652278264727647
-
 /-!
 # A181635: Expansion of 36*x^2*(1+36*x^2-6*x) / ((36*x^2+6*x+1)*(1-6*x)^2).
 
@@ -8145,20 +8130,20 @@ end
 
 end A181656.P1901414773486377326
 
-/-! ## A181656.P4276260006845209764
+/-! ## A181656.P740491500849480001
 
-`round(sqrt(((((A251636(n)+2)%4)%3+2)%4)%3))`
+`round(sqrt(((A251636(n)+2+2)%4)%3))`
 -/
 
-namespace A181656.P4276260006845209764
+namespace A181656.P740491500849480001
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (Int.tmod (Int.tmod (Int.tmod (A251636 n + 2) 4) 3 + 2) 4) 3 : ℝ))
+  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (Int.tmod (A251636 n + 2 + 2) 4) 3 : ℝ))
 
 end
 
-end A181656.P4276260006845209764
+end A181656.P740491500849480001
 
 /-! ## A181656.P670405595912386312
 
@@ -10271,21 +10256,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181676.P1748874818049401207
-
-/-! ## A181676.P13969598830002928834
-
-`A181674(n+1)%A095178(n)`
--/
-
-namespace A181676.P13969598830002928834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A181674 (n + 1)) (A095178 n)
-
-end
-
-end A181676.P13969598830002928834
 
 /-! ## A181676.P3018031178795314522
 

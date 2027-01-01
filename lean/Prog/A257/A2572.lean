@@ -6250,21 +6250,6 @@ end
 
 end A257257.P5999064278618675259
 
-/-! ## A257257.P7019449788374269471
-
-`A257258(n+1)+A257258(n+1)%A054785(n+1)`
--/
-
-namespace A257257.P7019449788374269471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257258 (n + 1) + Int.tmod (A257258 (n + 1)) (A054785 (n + 1))
-
-end
-
-end A257257.P7019449788374269471
-
 /-!
 # A257258: Square array A(row,col) = (1/2) * (A255127(row,col+1) - A255127(row,col)): half of the first differences of each row of Ludic array.
 
@@ -8785,21 +8770,6 @@ end A257273
 The programs for A257275, there is no canonical definition to state claims against.
 -/
 
-/-! ## A257275.P5641731940838590435
-
-`A128606(A132722(n+1)%A346530(n+1))`
--/
-
-namespace A257275.P5641731940838590435
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128606 (Int.tmod (A132722 (n + 1)) (A346530 (n + 1))).toNat
-
-end
-
-end A257275.P5641731940838590435
-
 /-! ## A257275.P4326915515879744562
 
 `A007602(A083114(A052382(A083115(A007602(n+1)))))`
@@ -9698,29 +9668,6 @@ namespace A257282
 /-- `A056926(A256944(n+1))` -/
 def P15877593261492453229.Spec : Prop :=
   ∀ n, P15877593261492453229.a n = A257282 (n + 1)
-
-end A257282
-
-/-! ## A257282.P8981139482624314639
-
-`A262689(A256944(n+1)%A027789(n+1))`
--/
-
-namespace A257282.P8981139482624314639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A262689 (Int.tmod (A256944 (n + 1)) (A027789 (n + 1))).toNat
-
-end
-
-end A257282.P8981139482624314639
-
-namespace A257282
-
-/-- `A262689(A256944(n+1)%A027789(n+1))` -/
-def P8981139482624314639.Spec : Prop :=
-  ∀ n, P8981139482624314639.a n = A257282 (n + 1)
 
 end A257282
 

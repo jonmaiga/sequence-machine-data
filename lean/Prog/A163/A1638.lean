@@ -11542,18 +11542,3 @@ end
 
 end A163899.P7080699543762092897
 
-/-! ## A163899.P12406787258091517031
-
-`A163898(A054239(A163357(n)%A000302(n)))`
--/
-
-namespace A163899.P12406787258091517031
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163898 (A054239 (Int.tmod (A163357 n) (A000302 n)).toNat).toNat
-
-end
-
-end A163899.P12406787258091517031
-

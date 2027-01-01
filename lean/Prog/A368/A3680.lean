@@ -3429,21 +3429,6 @@ end A368070.P17440250693210478316
 The programs for A368071, there is no canonical definition to state claims against.
 -/
 
-/-! ## A368071.P12281232512003987602
-
-`A005599(A064989(n+1)%A382298(3*n+4))`
--/
-
-namespace A368071.P12281232512003987602
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005599 (Int.tmod (A064989 (n + 1)) (A382298 (3 * n + 4))).toNat
-
-end
-
-end A368071.P12281232512003987602
-
 /-! ## A368071.P12222240049461378569
 
 `A169747(A077168(n))`
@@ -3911,21 +3896,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A368084.P2062906038997667873
-
-/-! ## A368084.P11813839920971607365
-
-`A014206(A368083(n+1)%A044329(n+1))-1`
--/
-
-namespace A368084.P11813839920971607365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014206 (Int.tmod (A368083 (n + 1)) (A044329 (n + 1))).toNat - 1
-
-end
-
-end A368084.P11813839920971607365
 
 /-! ## A368084.P11789558272733357250
 

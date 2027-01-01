@@ -174,26 +174,26 @@ def P12722261769587576838.Spec : Prop :=
 
 end A306300
 
-/-! ## A306300.P10715064058179283861
+/-! ## A306300.P7492490742259480900
 
-`A083346(A003658(1+n)%A017224(n))`
+`A083346(A003658(1+n))`
 -/
 
-namespace A306300.P10715064058179283861
+namespace A306300.P7492490742259480900
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083346 (Int.tmod (A003658 (1 + n)) (A017224 n)).toNat
+  A083346 (A003658 (1 + n)).toNat
 
 end
 
-end A306300.P10715064058179283861
+end A306300.P7492490742259480900
 
 namespace A306300
 
-/-- `A083346(A003658(1+n)%A017224(n))` -/
-def P10715064058179283861.Spec : Prop :=
-  ∀ n, P10715064058179283861.a n = A306300 (n + 1)
+/-- `A083346(A003658(1+n))` -/
+def P7492490742259480900.Spec : Prop :=
+  ∀ n, P7492490742259480900.a n = A306300 (n + 1)
 
 end A306300
 
@@ -8341,21 +8341,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306383.P14884790592564667348
-
-/-! ## A306383.P16108135418272643955
-
-`A055088(A029931(n+2)%A251545(2*n+3))`
--/
-
-namespace A306383.P16108135418272643955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055088 (Int.tmod (A029931 (n + 2)) (A251545 (2 * n + 3))).toNat
-
-end
-
-end A306383.P16108135418272643955
 
 /-!
 # A306385: a(n) is the maximum number of distinct distances possible between points in a hyperrectangular grid the sum of whose dimensions is n.

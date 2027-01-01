@@ -722,52 +722,6 @@ def P13334897578182530637.Spec : Prop :=
 
 end A228207
 
-/-! ## A228207.P6454732280315577776
-
-`A228210(n+1)+A228210((n+1)%A008458(n+1))`
--/
-
-namespace A228207.P6454732280315577776
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228210 (n + 1) + A228210 (Int.tmod (n + 1 : ℤ) (A008458 (n + 1))).toNat
-
-end
-
-end A228207.P6454732280315577776
-
-namespace A228207
-
-/-- `A228210(n+1)+A228210((n+1)%A008458(n+1))` -/
-def P6454732280315577776.Spec : Prop :=
-  ∀ n, P6454732280315577776.a n = A228207 (n + 1)
-
-end A228207
-
-/-! ## A228207.P8386600598455685763
-
-`A228210(n+1)+A228210(n+1)%A042612(n)`
--/
-
-namespace A228207.P8386600598455685763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A228210 (n + 1) + Int.tmod (A228210 (n + 1)) (A042612 n)
-
-end
-
-end A228207.P8386600598455685763
-
-namespace A228207
-
-/-- `A228210(n+1)+A228210(n+1)%A042612(n)` -/
-def P8386600598455685763.Spec : Prop :=
-  ∀ n, P8386600598455685763.a n = A228207 (n + 1)
-
-end A228207
-
 /-!
 # A228208: y-values in the solution to x^2 - 20*y^2 = 176.
 

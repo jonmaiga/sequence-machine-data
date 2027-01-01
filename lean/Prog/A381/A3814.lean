@@ -78,7 +78,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -1456,21 +1455,6 @@ end
 
 end A381426.P2082307670418766286
 
-/-! ## A381426.P4597475675674687636
-
-`A122155(A336573(n)%A006203(n+1))`
--/
-
-namespace A381426.P4597475675674687636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A122155 (Int.tmod (A336573 n) (A006203 (n + 1))).toNat
-
-end
-
-end A381426.P4597475675674687636
-
 /-! ## A381426.P15308178725077441280
 
 `and(A002472(A241793(n+1)), A156953(n))`
@@ -2757,21 +2741,6 @@ end A381452.P4469871410360752401
 The programs for A381453, there is no canonical definition to state claims against.
 -/
 
-/-! ## A381453.P10005723354741906552
-
-`A000793(A355733(n+1)%A270613(n+1))`
--/
-
-namespace A381453.P10005723354741906552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000793 (Int.tmod (A355733 (n + 1)) (A270613 (n + 1))).toNat
-
-end
-
-end A381453.P10005723354741906552
-
 /-! ## A381453.P9002503377665891023
 
 `A355733(n+1)+A025426(A319990(2*n+5))`
@@ -3728,29 +3697,6 @@ namespace A381481
 /-- `A008683(A000688(n+1)*A119379(n+1))` -/
 def P2834591475795362988.Spec : Prop :=
   ∀ n, P2834591475795362988.a n = A381481 (n + 1)
-
-end A381481
-
-/-! ## A381481.P2350780431139140990
-
-`A131038(A000688(n+1)%A184885(n+1))`
--/
-
-namespace A381481.P2350780431139140990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131038 (Int.tmod (A000688 (n + 1)) (A184885 (n + 1))).toNat
-
-end
-
-end A381481.P2350780431139140990
-
-namespace A381481
-
-/-- `A131038(A000688(n+1)%A184885(n+1))` -/
-def P2350780431139140990.Spec : Prop :=
-  ∀ n, P2350780431139140990.a n = A381481 (n + 1)
 
 end A381481
 

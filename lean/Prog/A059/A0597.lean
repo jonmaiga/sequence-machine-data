@@ -12072,21 +12072,6 @@ end
 
 end A059796.P3515409429860347083
 
-/-! ## A059796.P5542692481757537988
-
-`A060717(A008619(n))%A008619(A060717(n+3))`
--/
-
-namespace A059796.P5542692481757537988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A060717 (A008619 n).toNat) (A008619 (A060717 (n + 3)).toNat)
-
-end
-
-end A059796.P5542692481757537988
-
 /-!
 # A059797: Second in a series of arrays counting standard tableaux by partition type.
 

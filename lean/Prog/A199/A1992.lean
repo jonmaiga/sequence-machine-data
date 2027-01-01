@@ -6626,27 +6626,6 @@ end
 end A199245.P4379799436075476903
 
 /-!
-# A199246: T(n,k)=Number of nXk 0..2 arrays with values 0..2 introduced in row major order, the number of instances of each value within one of each other, and every element equal to zero or two horizontal or vertical neighbors.
-
-The programs for A199246, there is no canonical definition to state claims against.
--/
-
-/-! ## A199246.P5799024402128008190
-
-`A085824(A199133(n+1)%A035064(2*n+5))`
--/
-
-namespace A199246.P5799024402128008190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A085824 (Int.tmod (A199133 (n + 1)) (A035064 (2 * n + 5))).toNat
-
-end
-
-end A199246.P5799024402128008190
-
-/-!
 # A199247: G.f. satisfies: A(x) = (1 + x*A(x))*(1 + x^2*A(x)^3 + x^3*A(x)^4).
 
 The programs for A199247, there is no canonical definition to state claims against.

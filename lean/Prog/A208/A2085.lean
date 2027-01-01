@@ -2238,21 +2238,6 @@ end
 
 end A208516.P4122136793872587959
 
-/-! ## A208516.P14018646295280906759
-
-`A163563(A033877(n+1)%A259807(n+4))`
--/
-
-namespace A208516.P14018646295280906759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163563 (Int.tmod (A033877 (n + 1)) (A259807 (n + 4))).toNat
-
-end
-
-end A208516.P14018646295280906759
-
 /-!
 # A208517: Triangle of coefficients of polynomials v(n,x) jointly generated with A208516; see the Formula section.
 
@@ -3065,21 +3050,6 @@ end A208521
 The programs for A208522, there is no canonical definition to state claims against.
 -/
 
-/-! ## A208522.P14671022750792516207
-
-`A003056(A193635(n)%A198196(n+1))`
--/
-
-namespace A208522.P14671022750792516207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A193635 n) (A198196 (n + 1))).toNat
-
-end
-
-end A208522.P14671022750792516207
-
 /-! ## A208522.P10890163291532781238
 
 `A303953(A136555(n))`
@@ -3094,21 +3064,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A208522.P10890163291532781238
-
-/-! ## A208522.P12244496642914568559
-
-`row(A193722(n)%A062928(2*n+5))`
--/
-
-namespace A208522.P12244496642914568559
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.triRow (Int.tmod (A193722 n) (A062928 (2 * n + 5))).toNat
-
-end
-
-end A208522.P12244496642914568559
 
 /-!
 # A208523: Triangle of coefficients of polynomials v(n,x) jointly generated with A208522; see the Formula section.

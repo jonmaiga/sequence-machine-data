@@ -104,6 +104,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -8568,35 +8569,6 @@ namespace A173141
 /-- `lcm(49*(n+1)+1, n+1)` -/
 def P6587997102984594585.Spec : Prop :=
   ∀ n, (P6587997102984594585.a n : ℤ) = A173141 (n + 1)
-
-end A173141
-
-/-! ## A173141.P12980772443234684209
-
-`∑[1+Δ[n%(n+1)*49*n]]`
--/
-
-namespace A173141.P12980772443234684209
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % (n + 1) * (49 * n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 + ((f2 (n + 1) : ℤ) - (f2 n : ℤ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173141.P12980772443234684209
-
-namespace A173141
-
-/-- `∑[1+Δ[n%(n+1)*49*n]]` -/
-def P12980772443234684209.Spec : Prop :=
-  ∀ n, P12980772443234684209.a n = A173141 (n + 1)
 
 end A173141
 

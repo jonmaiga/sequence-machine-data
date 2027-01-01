@@ -654,21 +654,6 @@ end
 
 end A271805.P6959881317590798090
 
-/-! ## A271805.P152165480419538230
-
-`a(n-1)+A271803(n)%A022816(n+1)` with `a(0)=1`
--/
-
-namespace A271805.P152165480419538230
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A271803 n) (A022816 (n + 1))
-
-end
-
-end A271805.P152165480419538230
-
 /-!
 # A271806: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 401", based on the 5-celled von Neumann neighborhood.
 

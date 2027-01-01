@@ -34,7 +34,6 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
@@ -84,6 +83,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -7160,24 +7160,6 @@ end A282075.P8811158443057336949
 The programs for A282076, there is no canonical definition to state claims against.
 -/
 
-/-! ## A282076.P10340816553223886434
-
-`A282553(n)%p?[2^n-1]`
--/
-
-namespace A282076.P10340816553223886434
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282553 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A282076.P10340816553223886434
-
 /-! ## A282076.P3778357032060322737
 
 `A282553(A004890(n+1))`
@@ -8385,29 +8367,6 @@ theorem P11413017079100609461.correct : P11413017079100609461.Spec := by
 
 end A282081
 
-/-! ## A282081.P781727642119200965
-
-`A282080(n%(1+n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A282081.P781727642119200965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A282080 (n % (1 + n)) + a (n - 1)
-
-end
-
-end A282081.P781727642119200965
-
-namespace A282081
-
-/-- `A282080(n%(1+n))+a(n-1)` -/
-def P781727642119200965.Spec : Prop :=
-  ∀ n, P781727642119200965.a n = A282081 n
-
-end A282081
-
 /-! ## A282081.P623485255312521632
 
 `A282080(round(sqrt(n²+1)))+a(n-1)` with `a(0)=1`
@@ -8768,29 +8727,6 @@ def P6413110280234280549.Spec : Prop :=
 
 end A282083
 
-/-! ## A282083.P18188296017056612841
-
-`a(n-1)+A282082(n)%A133190(2*n)` with `a(0)=1, a(1)=4`
--/
-
-namespace A282083.P18188296017056612841
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) + Int.tmod (A282082 n) (A133190 (2 * n))
-
-end
-
-end A282083.P18188296017056612841
-
-namespace A282083
-
-/-- `a(n-1)+A282082(n)%A133190(2*n)` -/
-def P18188296017056612841.Spec : Prop :=
-  ∀ n, P18188296017056612841.a n = A282083 n
-
-end A282083
-
 /-! ## A282083.P14489768833836766897
 
 `∑[A282011(eq[6, A025581(n)])]`
@@ -8950,24 +8886,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A282085.P7523456252840890103
-
-/-! ## A282085.P7400723588200406708
-
-`A282084(n)+a(n%Δ[A007504(n)]-1)` with `a(0)=1`
--/
-
-namespace A282085.P7400723588200406708
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007504 n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A282084 n + a (Int.tmod (n : ℤ) (f1 (n + 1) - f1 n) - 1).toNat
-
-end
-
-end A282085.P7400723588200406708
 
 /-! ## A282085.P2039763349097384925
 

@@ -5614,20 +5614,20 @@ end
 
 end A339660.P8601538227895058102
 
-/-! ## A339660.P18418788604182191626
+/-! ## A339660.P17103950641379750668
 
-`A000009(n)-a(n-1)-(A343382(n)-A343380(n)%(n+1))` with `a(0)=1`
+`A000009(n)-a(n-1)-(A343382(n)-A343380(n))` with `a(0)=1`
 -/
 
-namespace A339660.P18418788604182191626
+namespace A339660.P17103950641379750668
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A000009 n - a (n - 1) - (A343382 n - Int.tmod (A343380 n) (n + 1 : ℤ))
+  A000009 n - a (n - 1) - (A343382 n - A343380 n)
 
 end
 
-end A339660.P18418788604182191626
+end A339660.P17103950641379750668
 
 /-!
 # A339661: Number of factorizations of n into distinct squarefree semiprimes.
@@ -8550,21 +8550,6 @@ end A339692.P7225549283710508857
 The programs for A339694, there is no canonical definition to state claims against.
 -/
 
-/-! ## A339694.P3560095231147869216
-
-`A035327(A284459(n+1)%A000043(3*n+1))`
--/
-
-namespace A339694.P3560095231147869216
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035327 (Int.tmod (A284459 (n + 1)) (A000043 (3 * n + 1))).toNat
-
-end
-
-end A339694.P3560095231147869216
-
 /-! ## A339694.P7737805577148798005
 
 `A014963(A158117(n))*A035327(A284459(n+1))`
@@ -8594,36 +8579,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A339694.P3515806542800280968
-
-/-! ## A339694.P12842621524209776321
-
-`A035327(A284459(n+1))%A000203(A007283(n))`
--/
-
-namespace A339694.P12842621524209776321
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A035327 (A284459 (n + 1)).toNat) (A000203 (A007283 n).toNat)
-
-end
-
-end A339694.P12842621524209776321
-
-/-! ## A339694.P17027168604618461687
-
-`floor(A321905(n+2)/2)%A077079(n+1)`
--/
-
-namespace A339694.P17027168604618461687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(A321905 (n + 2) : ℚ) / 2⌋ (A077079 (n + 1))
-
-end
-
-end A339694.P17027168604618461687
 
 /-!
 # A339695: Let G be the undirected graph with nodes {g_k, k >= 0} such that for any k >= 0, g_k is connected to g_{k+1} and g_{A006068(k)} is connected to g_{A006068(k+1)}; a(n) is the distance between g_0 and g_n.
@@ -8750,21 +8705,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339697.P18294780031006656321
-
-/-! ## A339697.P5565333323149955960
-
-`A075357(A204143(n+1)%A080533(n))`
--/
-
-namespace A339697.P5565333323149955960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075357 (Int.tmod (A204143 (n + 1)) (A080533 n)).toNat
-
-end
-
-end A339697.P5565333323149955960
 
 /-! ## A339697.P10741279886234181606
 

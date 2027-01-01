@@ -96,6 +96,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1825,21 +1826,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A141020.P2034014940515349333
-
-/-! ## A141020.P12290881050624644519
-
-`A057728(n+1)%A002907(n)`
--/
-
-namespace A141020.P12290881050624644519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057728 (n + 1)) (A002907 n)
-
-end
-
-end A141020.P12290881050624644519
 
 /-!
 # A141021: Pascal-like triangle with index of asymmetry y = 4 and index of obliqueness z = 1.

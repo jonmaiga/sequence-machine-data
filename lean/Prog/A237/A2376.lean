@@ -3359,21 +3359,6 @@ end
 
 end A237627.P8005698471859875638
 
-/-! ## A237627.P8736547088087077140
-
-`((A127435(n+1)-1)²+1)%A002952(3*(n+1))*A127435(n+1)`
--/
-
-namespace A237627.P8736547088087077140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((A127435 (n + 1) - 1) ^ 2 + 1) (A002952 (3 * (n + 1))) * A127435 (n + 1)
-
-end
-
-end A237627.P8736547088087077140
-
 /-! ## A237627.P1822288084262480156
 
 `record[A002496(n+1)*A020639(A005574(n+1)+1)]`
@@ -5337,21 +5322,6 @@ end A237661.P13913661053358048689
 
 The programs for A237662, there is no canonical definition to state claims against.
 -/
-
-/-! ## A237662.P2747114768898944311
-
-`A246655(A141207(n+1)%A057175(n+3))`
--/
-
-namespace A237662.P2747114768898944311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A246655 (Int.tmod (A141207 (n + 1)) (A057175 (n + 3))).toNat
-
-end
-
-end A237662.P2747114768898944311
 
 /-! ## A237662.P3597077609559949500
 
@@ -7859,21 +7829,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A237686.P4263723486399584509
-
-/-! ## A237686.P260609864090759900
-
-`a(n-1)+A237711(n)%A126239(n+1)` with `a(0)=1`
--/
-
-namespace A237686.P260609864090759900
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A237711 n) (A126239 (n + 1))
-
-end
-
-end A237686.P260609864090759900
 
 /-! ## A237686.P8995980145954547290
 

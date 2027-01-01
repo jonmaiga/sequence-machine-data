@@ -472,24 +472,6 @@ end
 
 end A033609.P1172172024980718393
 
-/-! ## A033609.P3673345076598706856
-
-`A033614(n)%Δ[A143702(2*(n+1))]`
--/
-
-namespace A033609.P3673345076598706856
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A143702 (2 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033614 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A033609.P3673345076598706856
-
 /-! ## A033609.P3573834224294905690
 
 `A033614(n)+A000007(A001006(n))`
@@ -897,27 +879,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033617.P2135983833152399232
-
-/-! ## A033617.P6174860066287004273
-
-`∑[∑[A055092(n)%A108776(n)]]`
--/
-
-namespace A033617.P6174860066287004273
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A055092 n) (A108776 n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A033617.P6174860066287004273
 
 /-!
 # A033618: Number of ways n-th repdigit number, A010785(n), can be expressed as a polygonal number.
@@ -1345,21 +1306,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033620.P8111191248579257029
-
-/-! ## A033620.P2279943786259289015
-
-`A376858(n+1)%A002189(n)`
--/
-
-namespace A033620.P2279943786259289015
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A376858 (n + 1)) (A002189 n)
-
-end
-
-end A033620.P2279943786259289015
 
 /-!
 # A033621: Numbers k such that k-1 is a palindrome in base 10, and k+1 is a palindrome in base 17.
@@ -3724,6 +3670,21 @@ end
 
 end A033643.P4238170005164537208
 
+/-! ## A033643.P12192535032175577426
+
+`A325640(11*n!)`
+-/
+
+namespace A033643.P12192535032175577426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325640 (11 * Nat.factorial n)
+
+end
+
+end A033643.P12192535032175577426
+
 /-! ## A033643.P12237487341578495499
 
 `gcd(n!, A084920(n!))`
@@ -3753,21 +3714,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033643.P16747916850610873803
-
-/-! ## A033643.P3944803747214350388
-
-`A325640(11*lcm(2*n%9-n, gcd(11, n))!)`
--/
-
-namespace A033643.P3944803747214350388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325640 (11 * Nat.factorial (Int.lcm (((2 * (n % 9) : ℕ) : ℤ) - (n : ℤ)) (Nat.gcd 11 n : ℤ)))
-
-end
-
-end A033643.P3944803747214350388
 
 /-!
 # A033644: Base 7 digital convolution sequence.

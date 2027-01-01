@@ -4122,21 +4122,6 @@ end
 
 end A321346.P17531144093186836219
 
-/-! ## A321346.P16611898002613503857
-
-`a(n-1)+A321378(n)%A000041(n)` with `a(0)=1`
--/
-
-namespace A321346.P16611898002613503857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A321378 n) (A000041 n)
-
-end
-
-end A321346.P16611898002613503857
-
 /-!
 # A321347: Number of strict integer partitions of n containing no prime powers (including 1).
 
@@ -5711,21 +5696,6 @@ end
 
 end A321369.P17096549784133425769
 
-/-! ## A321369.P15315390760896495371
-
-`A127674(A007092(n)%A030163(n+1))`
--/
-
-namespace A321369.P15315390760896495371
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A127674 (Int.tmod (A007092 n) (A030163 (n + 1))).toNat
-
-end
-
-end A321369.P15315390760896495371
-
 /-! ## A321369.P9168661959214691601
 
 `A127674(A061128(n+1)+A007092(n))`
@@ -6326,29 +6296,6 @@ def P17223196133765449898.Spec : Prop :=
 
 end A321372
 
-/-! ## A321372.P6232308515020864527
-
-`A188222(n+1)+A059995(n)%A098652(n+1)`
--/
-
-namespace A321372.P6232308515020864527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A188222 (n + 1) + Int.tmod (A059995 n) (A098652 (n + 1))
-
-end
-
-end A321372.P6232308515020864527
-
-namespace A321372
-
-/-- `A188222(n+1)+A059995(n)%A098652(n+1)` -/
-def P6232308515020864527.Spec : Prop :=
-  ∀ n, P6232308515020864527.a n = A321372 (n + 1)
-
-end A321372
-
 /-! ## A321372.P7043539900487676225
 
 `A319710(A059328(n))+A285375(n+1)`
@@ -6443,36 +6390,6 @@ end A321374.P18382716944308652467
 
 The programs for A321375, there is no canonical definition to state claims against.
 -/
-
-/-! ## A321375.P6606851504167334808
-
-`A112314(3*n)%A002764(n)`
--/
-
-namespace A321375.P6606851504167334808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112314 (3 * n)) (A002764 n)
-
-end
-
-end A321375.P6606851504167334808
-
-/-! ## A321375.P17028375351499366230
-
-`A112315(6*n)%A034083(n+2)`
--/
-
-namespace A321375.P17028375351499366230
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112315 (6 * n)) (A034083 (n + 2))
-
-end
-
-end A321375.P17028375351499366230
 
 /-! ## A321375.P15574201560405225432
 
@@ -6800,21 +6717,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321379.P11831422185314974400
-
-/-! ## A321379.P7974434527041630354
-
-`A100682(A167688(n+1)%A178832(n))`
--/
-
-namespace A321379.P7974434527041630354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100682 (Int.tmod (A167688 (n + 1)) (A178832 n)).toNat
-
-end
-
-end A321379.P7974434527041630354
 
 /-!
 # A321382: Number of permutations of 6 copies of 1..n with no element equal to another within a distance of 1.

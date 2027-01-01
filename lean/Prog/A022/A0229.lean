@@ -91,6 +91,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -5068,32 +5069,6 @@ def P8157679736229075816.Spec : Prop :=
 
 end A022934
 
-/-! ## A022934.P8542952531379698644
-
-`Δ[floor(n*log2(e))]%3`
--/
-
-namespace A022934.P8542952531379698644
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.logb 2 (Real.exp 1)⌋
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (n + 1) - f1 n) 3
-
-end
-
-end A022934.P8542952531379698644
-
-namespace A022934
-
-/-- `Δ[floor(n*log2(e))]%3` -/
-def P8542952531379698644.Spec : Prop :=
-  ∀ n, P8542952531379698644.a n = A022934 n
-
-end A022934
-
 /-! ## A022934.P18120475211325749973
 
 `and(3, Δ[floor(n*log2(e))])`
@@ -5578,24 +5553,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022938.P1522724021380295760
-
-/-! ## A022938.P1483361120771592417
-
-`∑[A247935(n)%A094679(3*n+5)]+5`
--/
-
-namespace A022938.P1483361120771592417
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A247935 n) (A094679 (3 * n + 5))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 5
-
-end
-
-end A022938.P1483361120771592417
 
 /-! ## A022938.P7381592438325297604
 

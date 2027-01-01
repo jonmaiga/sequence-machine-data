@@ -25,7 +25,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C039
@@ -95,21 +95,6 @@ set_option linter.unreachableTactic false
 
 The programs for A242800, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242800.P6297097356257497753
-
-`A015924(n+3)-3%A277371(n+3)`
--/
-
-namespace A242800.P6297097356257497753
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A015924 (n + 3) - Int.tmod 3 (A277371 (n + 3))
-
-end
-
-end A242800.P6297097356257497753
 
 /-! ## A242800.P17411477037148500960
 
@@ -715,27 +700,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242823.P8196271078128495005
-
-/-!
-# A242825: Minimum positive value of n^3 - x^3 - y^3 for positive integers x,y.
-
-The programs for A242825, there is no canonical definition to state claims against.
--/
-
-/-! ## A242825.P4240794518630652929
-
-`A055400(A003215(n+1)%A003211(2*(n+1)))`
--/
-
-namespace A242825.P4240794518630652929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055400 (Int.tmod (A003215 (n + 1)) (A003211 (2 * (n + 1)))).toNat
-
-end
-
-end A242825.P4240794518630652929
 
 /-!
 # A242830: For p = prime(n), a(n) = number of bases 1 < b < p such that b^(p-1) == 1 (mod p^2).

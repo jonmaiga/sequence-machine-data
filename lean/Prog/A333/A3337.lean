@@ -940,21 +940,6 @@ end A333708.P13359781939615092938
 The programs for A333709, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333709.P7146756628796443599
-
-`A155213(n+1)%A382520(n+1)+A000217(n)`
--/
-
-namespace A333709.P7146756628796443599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A155213 (n + 1)) (A382520 (n + 1)) + A000217 n
-
-end
-
-end A333709.P7146756628796443599
-
 /-! ## A333709.P6318118454119686252
 
 `A000195(1+Δ[A000045(n)])+∑[n]`

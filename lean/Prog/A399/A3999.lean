@@ -77,7 +77,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1000,25 +999,25 @@ end A399924
 /-!
 # A399925: Numbers k such that A007429(k) is even.
 
-The programs for A399925, the canonical program `A399925.P15039413478081315609` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399925 has offset 1).
+The programs for A399925, the canonical program `A399925.P1342539424330042855` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399925 has offset 1).
 
 The definition of A399925 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A399925.P15039413478081315609
+/-! ## A399925.P1342539424330042855
 
-`eq[1, (2/gcd(2, A007429(n+1)))%2]+1`
+`eq[1, 2/gcd(2, A007429(n+1))]+1`
 
 The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A399925
 
-/-- `eq[1, (2/gcd(2, A007429(n+1)))%2]+1` -/
-def P15039413478081315609.Spec : Prop :=
-  ∀ n, (P15039413478081315609.a n : ℤ) = A399925 (n + 1)
+/-- `eq[1, 2/gcd(2, A007429(n+1))]+1` -/
+def P1342539424330042855.Spec : Prop :=
+  ∀ n, (P1342539424330042855.a n : ℤ) = A399925 (n + 1)
 
-theorem P15039413478081315609.correct : P15039413478081315609.Spec := by
+theorem P1342539424330042855.correct : P1342539424330042855.Spec := by
   intro n
   simp only [A399925, Nat.add_sub_cancel]
 

@@ -4407,27 +4407,6 @@ end
 end A228849.P3935264373317609242
 
 /-!
-# A228850: a(n) is the smallest prime which starts a record-length of "alternating" consecutive prime gaps.
-
-The programs for A228850, there is no canonical definition to state claims against.
--/
-
-/-! ## A228850.P14306087769887798709
-
-`A065994(A160463(n)%A065963(n+1))`
--/
-
-namespace A228850.P14306087769887798709
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065994 (Int.tmod (A160463 n) (A065963 (n + 1))).toNat
-
-end
-
-end A228850.P14306087769887798709
-
-/-!
 # A228852: G.f.: exp( Sum_{n>=1} x^n/n * Sum_{k=0..n} binomial(n^2, k*(n-k))/2 ).
 
 The programs for A228852, there is no canonical definition to state claims against.

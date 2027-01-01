@@ -106,7 +106,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -1330,24 +1329,6 @@ end A309925.P18322120268475958676
 
 The programs for A309931, there is no canonical definition to state claims against.
 -/
-
-/-! ## A309931.P5295070573225876874
-
-`A048996(∑[A008284(n+1)%A170923(n+1)])`
--/
-
-namespace A309931.P5295070573225876874
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008284 (n + 1)) (A170923 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048996 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A309931.P5295070573225876874
 
 /-! ## A309931.P8890216332287650117
 
@@ -2643,29 +2624,6 @@ def P13065889826899679288.Spec : Prop :=
 
 end A309945
 
-/-! ## A309945.P7792963604145396341
-
-`ceil(n-sqrt(2*n))%(n+1)`
--/
-
-namespace A309945.P7792963604145396341
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌈(n : ℝ) - Real.sqrt (2 * n : ℝ)⌉ (n + 1 : ℤ)
-
-end
-
-end A309945.P7792963604145396341
-
-namespace A309945
-
-/-- `ceil(n-sqrt(2*n))%(n+1)` -/
-def P7792963604145396341.Spec : Prop :=
-  ∀ n, P7792963604145396341.a n = A309945 (n + 1)
-
-end A309945
-
 /-! ## A309945.P394744217640094237
 
 `abs(floor(sqrt(or(1, n)+n-1))-n)`
@@ -3021,21 +2979,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309951.P11877309556222410299
-
-/-! ## A309951.P16713142907260778557
-
-`A325305(n)%A229402(A167499(n))`
--/
-
-namespace A309951.P16713142907260778557
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325305 n) (A229402 (A167499 n).toNat)
-
-end
-
-end A309951.P16713142907260778557
 
 /-! ## A309951.P11083599744795332704
 
@@ -6269,24 +6212,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309982.P8749587997663032969
-
-/-! ## A309982.P18426844037610137180
-
-`∑[A036621(n+1)%A048161(ceil(4*3^(n-2)))]`
--/
-
-namespace A309982.P18426844037610137180
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A036621 (n + 1)) (A048161 ⌈4 * (3 : ℚ) ^ ((n : ℤ) - 2 : ℤ)⌉.toNat)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A309982.P18426844037610137180
 
 /-! ## A309982.P8224835979270675
 

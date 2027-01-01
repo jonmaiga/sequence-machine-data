@@ -90,7 +90,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -99,7 +98,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
@@ -8378,21 +8376,6 @@ end
 
 end A130349.P2478160229368731723
 
-/-! ## A130349.P219163449574877537
-
-`A130353(A130353(n)%A324702(n+1))`
--/
-
-namespace A130349.P219163449574877537
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130353 (Int.tmod (A130353 n) (A324702 (n + 1))).toNat
-
-end
-
-end A130349.P219163449574877537
-
 /-! ## A130349.P1553588003177723669
 
 `and(A130354(n), A359082(n+1))`
@@ -9251,21 +9234,6 @@ end
 
 end A130361.P4246505803789544109
 
-/-! ## A130361.P1559468653486813229
-
-`A074685(A122306(n)%A335297(n+1))`
--/
-
-namespace A130361.P1559468653486813229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074685 (Int.tmod (A122306 n) (A335297 (n + 1))).toNat
-
-end
-
-end A130361.P1559468653486813229
-
 /-!
 # A130362: Row 20 of A122204.
 
@@ -9857,36 +9825,6 @@ end
 
 end A130370.P2243849033415923347
 
-/-! ## A130370.P9549326649387980601
-
-`A069767(A089856(n)%A232929(3*(n+2)))`
--/
-
-namespace A130370.P9549326649387980601
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069767 (Int.tmod (A089856 n) (A232929 (3 * (n + 2)))).toNat
-
-end
-
-end A130370.P9549326649387980601
-
-/-! ## A130370.P7940082383743349722
-
-`A154452(A123713(n)%A232929(3*(n+2)))`
--/
-
-namespace A130370.P7940082383743349722
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154452 (Int.tmod (A123713 n) (A232929 (3 * (n + 2)))).toNat
-
-end
-
-end A130370.P7940082383743349722
-
 /-!
 # A130371: Signature permutation of a Catalan automorphism: apply *A074685 to the last subtree, if the root degree (A057515(n)) is odd.
 
@@ -9941,21 +9879,6 @@ end
 
 end A130371.P2025058756048007906
 
-/-! ## A130371.P8412734596434249333
-
-`A057501(A131171(n)%A080315(n))`
--/
-
-namespace A130371.P8412734596434249333
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057501 (Int.tmod (A131171 n) (A080315 n)).toNat
-
-end
-
-end A130371.P8412734596434249333
-
 /-!
 # A130372: Signature permutation of a Catalan automorphism: apply *A074686 to the last subtree, if the root degree (A057515(n)) is odd.
 
@@ -10009,21 +9932,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130372.P1737100890274974138
-
-/-! ## A130372.P15422024997883378323
-
-`A131172(A057502(n)%A128383(n+1))`
--/
-
-namespace A130372.P15422024997883378323
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131172 (Int.tmod (A057502 n) (A128383 (n + 1))).toNat
-
-end
-
-end A130372.P15422024997883378323
 
 /-!
 # A130373: Signature permutation of a Catalan automorphism: flip the positions of even- and odd-indexed elements at the top level of the list, leaving the first element in place if the length (A057515(n)) is odd.
@@ -10172,21 +10080,6 @@ end
 
 end A130374.P5732774821833432609
 
-/-! ## A130374.P12767065979209296254
-
-`A129606(A127287(n)%A243497(n))`
--/
-
-namespace A130374.P12767065979209296254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129606 (Int.tmod (A127287 n) (A243497 n)).toNat
-
-end
-
-end A130374.P12767065979209296254
-
 /-!
 # A130375: Signature permutation of a Catalan automorphism: apply *A074685 after the first nil on the top-level of list, if any present, otherwise leave the structure intact.
 
@@ -10294,21 +10187,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130376.P9915835722862358361
-
-/-! ## A130376.P8479263335399210826
-
-`A074679(A122331(n)%A215731(n+2))`
--/
-
-namespace A130376.P8479263335399210826
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A074679 (Int.tmod (A122331 n) (A215731 (n + 2))).toNat
-
-end
-
-end A130376.P8479263335399210826
 
 /-!
 # A130378: Maximum cycle size in range [A014137(n-1)..A014138(n-1)] of permutation A130369/A130370.
@@ -10878,21 +10756,6 @@ end
 
 end A130381.P14807193409733661866
 
-/-! ## A130381.P7375307508087953136
-
-`A130948(n)%A003064(n)`
--/
-
-namespace A130381.P7375307508087953136
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130948 n) (A003064 n)
-
-end
-
-end A130381.P7375307508087953136
-
 /-! ## A130381.P5886505134406862563
 
 `lcm(A123271(n+2), A130948(n))`
@@ -10977,21 +10840,6 @@ end
 
 end A130382.P3542679911711826767
 
-/-! ## A130382.P18014565484209603753
-
-`A130947(n)%A001668(n)`
--/
-
-namespace A130382.P18014565484209603753
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130947 n) (A001668 n)
-
-end
-
-end A130382.P18014565484209603753
-
 /-! ## A130382.P12528521609745791284
 
 `and(A130947(n), A387415(n+1))`
@@ -11045,21 +10893,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130383.P12505859755029562900
-
-/-! ## A130383.P7546647477486804223
-
-`A130950(n)%A003064(n)`
--/
-
-namespace A130383.P7546647477486804223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130950 n) (A003064 n)
-
-end
-
-end A130383.P7546647477486804223
 
 /-! ## A130383.P17160264133973321382
 
@@ -11145,21 +10978,6 @@ end
 
 end A130384.P7647268876959654131
 
-/-! ## A130384.P690354283835682694
-
-`A130949(n)%A001668(n)`
--/
-
-namespace A130384.P690354283835682694
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130949 n) (A001668 n)
-
-end
-
-end A130384.P690354283835682694
-
 /-! ## A130384.P13807128645804972055
 
 `and(A130949(n), A387415(n+1))`
@@ -11213,21 +11031,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130385.P4815167143821284491
-
-/-! ## A130385.P17311068553556508681
-
-`A130952(n)%A003064(n)`
--/
-
-namespace A130385.P17311068553556508681
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130952 n) (A003064 n)
-
-end
-
-end A130385.P17311068553556508681
 
 /-! ## A130385.P14458830874719651403
 
@@ -11313,21 +11116,6 @@ end
 
 end A130386.P16719047552693963794
 
-/-! ## A130386.P4343330373103026924
-
-`A130951(n)%A001668(n)`
--/
-
-namespace A130386.P4343330373103026924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130951 n) (A001668 n)
-
-end
-
-end A130386.P4343330373103026924
-
 /-! ## A130386.P4644255138376519817
 
 `and(A130951(n), A387415(n+1))`
@@ -11381,21 +11169,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130387.P16908691164001671372
-
-/-! ## A130387.P16043637805298638103
-
-`A130938(n)%A003064(n)`
--/
-
-namespace A130387.P16043637805298638103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130938 n) (A003064 n)
-
-end
-
-end A130387.P16043637805298638103
 
 /-! ## A130387.P17870464053151479179
 
@@ -11466,21 +11239,6 @@ end
 
 end A130388.P4822462804737877836
 
-/-! ## A130388.P3552850356579426790
-
-`A130937(n)%A003064(n)`
--/
-
-namespace A130388.P3552850356579426790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130937 n) (A003064 n)
-
-end
-
-end A130388.P3552850356579426790
-
 /-! ## A130388.P9010925049234060547
 
 `lcm(A123271(n+2), A130937(n))`
@@ -11549,21 +11307,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130389.P2749787070976908958
-
-/-! ## A130389.P10464878687911230410
-
-`A130940(n)%A003064(n)`
--/
-
-namespace A130389.P10464878687911230410
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130940 n) (A003064 n)
-
-end
-
-end A130389.P10464878687911230410
 
 /-! ## A130389.P2114444021637538852
 
@@ -11634,21 +11377,6 @@ end
 
 end A130390.P9955763194860038133
 
-/-! ## A130390.P11999437733103322047
-
-`A130939(n)%A003064(n)`
--/
-
-namespace A130390.P11999437733103322047
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130939 n) (A003064 n)
-
-end
-
-end A130390.P11999437733103322047
-
 /-! ## A130390.P12902594575815622302
 
 `lcm(A123271(n+2), A130939(n))`
@@ -11717,21 +11445,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130391.P14689847341203324072
-
-/-! ## A130391.P325565603780956276
-
-`A130942(n)%A003064(n)`
--/
-
-namespace A130391.P325565603780956276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A130942 n) (A003064 n)
-
-end
-
-end A130391.P325565603780956276
 
 /-! ## A130391.P12317091714447703958
 
@@ -12170,19 +11883,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A130398.P2398359016766254646
-
-/-! ## A130398.P14544907780828100100
-
-`A154450(A131000(n)%A157695(n+1))`
--/
-
-namespace A130398.P14544907780828100100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154450 (Int.tmod (A131000 n) (A157695 (n + 1))).toNat
-
-end
-
-end A130398.P14544907780828100100
 

@@ -2816,21 +2816,6 @@ end
 
 end A392757.P2929994411658456621
 
-/-! ## A392757.P17764963208389514580
-
-`A000040(A018561(n+1)%A018582(n+5))`
--/
-
-namespace A392757.P17764963208389514580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (Int.tmod (A018561 (n + 1)) (A018582 (n + 5))).toNat
-
-end
-
-end A392757.P17764963208389514580
-
 /-!
 # A392758: Number of divisors of n which are not primorials.
 
@@ -3310,27 +3295,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392773.P17687571092484509541
-
-/-!
-# A392774: Irregular triangle read by rows; integers with identical (tau, sigma) values occurring at least twice, rows ordered by their smallest term.
-
-The programs for A392774, there is no canonical definition to state claims against.
--/
-
-/-! ## A392774.P7010559624503764580
-
-`A162283(A334436(n)%A193664(2*(n+2)))`
--/
-
-namespace A392774.P7010559624503764580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162283 (Int.tmod (A334436 n) (A193664 (2 * (n + 2)))).toNat
-
-end
-
-end A392774.P7010559624503764580
 
 /-!
 # A392776: a(n) is the number of solutions of (x^2+y^2+z^2)/(x*y + x*z + y*z) = A331605(n), such that 0 < |x| <= |y| <= z <= A331605(n), gcd(|x|,|y|,z) = 1.
@@ -4332,21 +4296,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392796.P14206591680348960205
-
-/-! ## A392796.P14590562063801959899
-
-`A392793(n)%A397707(n+1)`
--/
-
-namespace A392796.P14590562063801959899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A392793 n) (A397707 (n + 1))
-
-end
-
-end A392796.P14590562063801959899
 
 /-!
 # A392797: Number of alpha-labelings of trees on n vertices.

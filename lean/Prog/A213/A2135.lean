@@ -89,6 +89,7 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -5880,29 +5881,6 @@ namespace A213541
 /-- `or(and(n, n^2), char[1])` -/
 def P5276162354533538390.Spec : Prop :=
   ∀ n, (P5276162354533538390.a n : ℤ) = A213541 n
-
-end A213541
-
-/-! ## A213541.P9599114569748754867
-
-`and(n, n^2)%(n+1)`
--/
-
-namespace A213541.P9599114569748754867
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.land n (n ^ 2) % (n + 1)
-
-end
-
-end A213541.P9599114569748754867
-
-namespace A213541
-
-/-- `and(n, n^2)%(n+1)` -/
-def P9599114569748754867.Spec : Prop :=
-  ∀ n, (P9599114569748754867.a n : ℤ) = A213541 n
 
 end A213541
 

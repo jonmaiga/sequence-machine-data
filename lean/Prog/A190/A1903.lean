@@ -25,7 +25,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -908,29 +907,6 @@ def P14808622137117696665.Spec : Prop :=
 
 end A190306
 
-/-! ## A190306.P2397924451521851650
-
-`A164088(A164086(n+1)%A164074(n+1))+A109231(n+1)+n+1`
--/
-
-namespace A190306.P2397924451521851650
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A164088 (Int.tmod (A164086 (n + 1)) (A164074 (n + 1))).toNat + A109231 (n + 1) + (n + 1 : ℤ)
-
-end
-
-end A190306.P2397924451521851650
-
-namespace A190306
-
-/-- `A164088(A164086(n+1)%A164074(n+1))+A109231(n+1)+n+1` -/
-def P2397924451521851650.Spec : Prop :=
-  ∀ n, P2397924451521851650.a n = A190306 (n + 1)
-
-end A190306
-
 /-! ## A190306.P3485008678537161058
 
 `A177151(A214067(n+1))`
@@ -1790,27 +1766,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190318.P742305459815325322
-
-/-!
-# A190319: Numbers with prime factorization pq^2r^2s^4.
-
-The programs for A190319, there is no canonical definition to state claims against.
--/
-
-/-! ## A190319.P4959180575046773163
-
-`A391090(n+5)%A087716(n+1)²`
--/
-
-namespace A190319.P4959180575046773163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A391090 (n + 5)) (A087716 (n + 1) ^ 2)
-
-end
-
-end A190319.P4959180575046773163
 
 /-!
 # A190321: Number of nonzero digits when writing n in base where place values are squares, cf. A007961.
@@ -2688,36 +2643,6 @@ namespace A190328
 /-- `A047253(1+n)+∑[A168185(A195142(n))]` -/
 def P626906173902225818.Spec : Prop :=
   ∀ n, P626906173902225818.a n = A190328 (n + 1)
-
-end A190328
-
-/-! ## A190328.P2981875426467447306
-
-`∑[A168185(n)]+comp[6*n]%A230995(n+2)`
--/
-
-namespace A190328.P2981875426467447306
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168185 n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  6 * n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n : ℤ) (A230995 (n + 2))
-
-end
-
-end A190328.P2981875426467447306
-
-namespace A190328
-
-/-- `∑[A168185(n)]+comp[6*n]%A230995(n+2)` -/
-def P2981875426467447306.Spec : Prop :=
-  ∀ n, P2981875426467447306.a n = A190328 (n + 1)
 
 end A190328
 
@@ -5613,29 +5538,6 @@ namespace A190343
 /-- `ceil(sqrt(A001333(n)+(n+1)^n))-1` -/
 def P9644508028176908758.Spec : Prop :=
   ∀ n, P9644508028176908758.a n = A190343 (n + 1)
-
-end A190343
-
-/-! ## A190343.P15817653892152581049
-
-`floor(sqrt((n+1)^n))%A332148(n)`
--/
-
-namespace A190343.P15817653892152581049
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.sqrt ((n + 1) ^ n) : ℤ) (A332148 n)
-
-end
-
-end A190343.P15817653892152581049
-
-namespace A190343
-
-/-- `floor(sqrt((n+1)^n))%A332148(n)` -/
-def P15817653892152581049.Spec : Prop :=
-  ∀ n, P15817653892152581049.a n = A190343 (n + 1)
 
 end A190343
 

@@ -12062,27 +12062,6 @@ end
 
 end A173397.P18137166135662821167
 
-/-! ## A173397.P7584406225749637855
-
-`∑[A000019(Δ[n²]-n)%A016791(n)]`
--/
-
-namespace A173397.P7584406225749637855
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000019 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) (A016791 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173397.P7584406225749637855
-
 /-! ## A173397.P18408815110726708486
 
 `A102705(A053096(n+1))`

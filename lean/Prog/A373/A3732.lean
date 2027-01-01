@@ -93,6 +93,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -253,21 +254,6 @@ end A373209.P15929324330710782217
 The programs for A373211, there is no canonical definition to state claims against.
 -/
 
-/-! ## A373211.P15632035058148198530
-
-`A381963(n+1)%A063048(A373706(n))`
--/
-
-namespace A373211.P15632035058148198530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381963 (n + 1)) (A063048 (A373706 n).toNat)
-
-end
-
-end A373211.P15632035058148198530
-
 /-! ## A373211.P1094848740319576039
 
 `A381963(n+1)+A377131(A161700(n+1))`
@@ -297,36 +283,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A373211.P7677534033116908375
-
-/-! ## A373211.P10486373675882773826
-
-`A381963(n+1)%or(A195191(n+2), n)`
--/
-
-namespace A373211.P10486373675882773826
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381963 (n + 1)) (Int.lor (A195191 (n + 2)) (n : ℤ))
-
-end
-
-end A373211.P10486373675882773826
-
-/-! ## A373211.P13156668087915068857
-
-`A381963(n+1)%A101247(2*n+3)`
--/
-
-namespace A373211.P13156668087915068857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381963 (n + 1)) (A101247 (2 * n + 3))
-
-end
-
-end A373211.P13156668087915068857
 
 /-!
 # A373212: Signature sequence of log(2).
@@ -1370,36 +1326,6 @@ end
 
 end A373219.P7588353288282902708
 
-/-! ## A373219.P6243288897023737223
-
-`A128762(A004277(n))%A069802(A393565(n))`
--/
-
-namespace A373219.P6243288897023737223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A128762 (A004277 n).toNat) (A069802 (A393565 n).toNat)
-
-end
-
-end A373219.P6243288897023737223
-
-/-! ## A373219.P8010422538507803475
-
-`A128762(A004277(n))%A069802(A373220(n))`
--/
-
-namespace A373219.P8010422538507803475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A128762 (A004277 n).toNat) (A069802 (A373220 n).toNat)
-
-end
-
-end A373219.P8010422538507803475
-
 /-! ## A373219.P11202198216987360677
 
 `A128762(2*n)+A000122(A264244(n+1))`
@@ -1546,21 +1472,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A373221.P16977700542484214813
-
-/-! ## A373221.P4938932089454338482
-
-`A093950(n)%A002762(n)`
--/
-
-namespace A373221.P4938932089454338482
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A093950 n) (A002762 n)
-
-end
-
-end A373221.P4938932089454338482
 
 /-!
 # A373223: Gauss's triangle read by rows: T(n, k) = KP(n, k) * KP(k, n) where KP(n, k) = KroneckerSymbol(prime(n), prime(k)). (Law of Quadratic Reciprocity.)
@@ -3179,21 +3090,6 @@ end A373249
 The programs for A373250, there is no canonical definition to state claims against.
 -/
 
-/-! ## A373250.P17328034784884815808
-
-`A319337(n+1)%A212074(n+1)`
--/
-
-namespace A373250.P17328034784884815808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319337 (n + 1)) (A212074 (n + 1))
-
-end
-
-end A373250.P17328034784884815808
-
 /-! ## A373250.P17657515457150869587
 
 `A319337(n+1)+A000038(A000032(n))`
@@ -3208,21 +3104,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A373250.P17657515457150869587
-
-/-! ## A373250.P14246592781933263882
-
-`A319337(n+1)%A000203(A022390(n))`
--/
-
-namespace A373250.P14246592781933263882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A319337 (n + 1)) (A000203 (A022390 n).toNat)
-
-end
-
-end A373250.P14246592781933263882
 
 /-! ## A373250.P17933084386891435175
 

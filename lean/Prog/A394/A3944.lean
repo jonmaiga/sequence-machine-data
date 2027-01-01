@@ -100,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -570,21 +569,6 @@ end A394412.P2114330627061046774
 The programs for A394413, there is no canonical definition to state claims against.
 -/
 
-/-! ## A394413.P5850460031085198530
-
-`A394514(n+1)%A157426(3*n+4)`
--/
-
-namespace A394413.P5850460031085198530
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394514 (n + 1)) (A157426 (3 * n + 4))
-
-end
-
-end A394413.P5850460031085198530
-
 /-! ## A394413.P9320027262542370865
 
 `A394514(n+1)+A000007(A327000(n))`
@@ -599,21 +583,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A394413.P9320027262542370865
-
-/-! ## A394413.P10778281062037466762
-
-`A394514(n+1)%A008486(A001405(n))`
--/
-
-namespace A394413.P10778281062037466762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394514 (n + 1)) (A008486 (A001405 n).toNat)
-
-end
-
-end A394413.P10778281062037466762
 
 /-! ## A394413.P6199556249276577657
 
@@ -789,36 +758,6 @@ end A394420.P3242586100857362419
 
 The programs for A394421, there is no canonical definition to state claims against.
 -/
-
-/-! ## A394421.P13903693650183340687
-
-`A394416(n+1)%A061931(n+2)`
--/
-
-namespace A394421.P13903693650183340687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394416 (n + 1)) (A061931 (n + 2))
-
-end
-
-end A394421.P13903693650183340687
-
-/-! ## A394421.P1318803665264297392
-
-`A394416(n+1)%A185413(A005893(n))`
--/
-
-namespace A394421.P1318803665264297392
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A394416 (n + 1)) (A185413 (A005893 n).toNat)
-
-end
-
-end A394421.P1318803665264297392
 
 /-! ## A394421.P17238806498110162697
 
@@ -1636,32 +1575,6 @@ namespace A394426
 /-- `filter[A049419(n+1), A328479(#)]` -/
 def P16961047748531103068.Spec : Prop :=
   ∀ n, P16961047748531103068.a n = A394426 (n + 1)
-
-end A394426
-
-/-! ## A394426.P15376895615730732375
-
-`A034968(A368474(n+1)%record[A048784(n)]+1)`
--/
-
-namespace A394426.P15376895615730732375
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048784 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034968 (Int.tmod (A368474 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) + 1).toNat
-
-end
-
-end A394426.P15376895615730732375
-
-namespace A394426
-
-/-- `A034968(A368474(n+1)%record[A048784(n)]+1)` -/
-def P15376895615730732375.Spec : Prop :=
-  ∀ n, P15376895615730732375.a n = A394426 (n + 1)
 
 end A394426
 

@@ -3959,21 +3959,6 @@ end
 
 end A368870.P18317461374281589621
 
-/-! ## A368870.P7361795841976526862
-
-`A369340(n)%A002764(n)`
--/
-
-namespace A368870.P7361795841976526862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369340 n) (A002764 n)
-
-end
-
-end A368870.P7361795841976526862
-
 /-! ## A368870.P6171175030405619706
 
 `and(A359082(n+1), A369340(n))`
@@ -4156,21 +4141,6 @@ end A368872.P16267058482568721278
 
 The programs for A368873, there is no canonical definition to state claims against.
 -/
-
-/-! ## A368873.P1575711598296752097
-
-`A369342(n)%A002764(n)`
--/
-
-namespace A368873.P1575711598296752097
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369342 n) (A002764 n)
-
-end
-
-end A368873.P1575711598296752097
 
 /-! ## A368873.P15896016138438268367
 

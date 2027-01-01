@@ -39,7 +39,6 @@ import Seq.B000.C042
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -90,7 +89,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -840,21 +838,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273206.P17929589575233391208
-
-/-! ## A273206.P9111036458489789750
-
-`a(n-1)+A273204(n)%A005891(n)` with `a(0)=1`
--/
-
-namespace A273206.P9111036458489789750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273204 n) (A005891 n)
-
-end
-
-end A273206.P9111036458489789750
 
 /-! ## A273206.P9192478631381293790
 
@@ -1614,51 +1597,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273214.P14023572264196263392
-
-/-! ## A273214.P12269437897167910325
-
-`A273212(n)+a(n-1)%A008421(n)` with `a(0)=1`
--/
-
-namespace A273214.P12269437897167910325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273212 n + Int.tmod (a (n - 1)) (A008421 n)
-
-end
-
-end A273214.P12269437897167910325
-
-/-! ## A273214.P12202930805086455426
-
-`a(n-1)+A273212(n)%A001248(n+1)` with `a(0)=1`
--/
-
-namespace A273214.P12202930805086455426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273212 n) (A001248 (n + 1))
-
-end
-
-end A273214.P12202930805086455426
-
-/-! ## A273214.P8872911432171327469
-
-`A273212(n%A003959(n+1))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273214.P8872911432171327469
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273212 (Int.tmod (n : ℤ) (A003959 (n + 1))).toNat + a (n - 1)
-
-end
-
-end A273214.P8872911432171327469
 
 /-! ## A273214.P15623786812095138210
 
@@ -3189,21 +3127,6 @@ end
 
 end A273239.P5985060932958576787
 
-/-! ## A273239.P8871479687772295345
-
-`10*A281625(n+1)%A265973(n+1)`
--/
-
-namespace A273239.P8871479687772295345
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  10 * Int.tmod (A281625 (n + 1)) (A265973 (n + 1))
-
-end
-
-end A273239.P8871479687772295345
-
 /-! ## A273239.P4501705271247743328
 
 `A195140(4*A281625(n+1))`
@@ -3496,21 +3419,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273243.P6247958402532486896
-
-/-! ## A273243.P9288726137607101734
-
-`a(n-1)+A273241(n)%A273222(n+1)` with `a(0)=1`
--/
-
-namespace A273243.P9288726137607101734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273241 n) (A273222 (n + 1))
-
-end
-
-end A273243.P9288726137607101734
 
 /-! ## A273243.P17281648328300430456
 
@@ -4091,21 +3999,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273248.P12224489027551512700
-
-/-! ## A273248.P8681961668708655849
-
-`A273246(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273248.P8681961668708655849
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273246 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A273248.P8681961668708655849
 
 /-! ## A273248.P16785565645517965754
 
@@ -4779,21 +4672,6 @@ end
 
 end A273252.P14142965071201532752
 
-/-! ## A273252.P5361759748714575708
-
-`A273250(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273252.P5361759748714575708
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273250 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A273252.P5361759748714575708
-
 /-! ## A273252.P11081410949304153114
 
 `∑[A273253(n-1)+a(n-1)]` with `a(0)=1`
@@ -5298,21 +5176,6 @@ end
 
 end A273261.P6080524005114879279
 
-/-! ## A273261.P2827642204079901138
-
-`A274531(n+1)%A002762(n)`
--/
-
-namespace A273261.P2827642204079901138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A274531 (n + 1)) (A002762 n)
-
-end
-
-end A273261.P2827642204079901138
-
 /-! ## A273261.P5090555456782276591
 
 `and(A274531(n+1), A362531(n+1))`
@@ -5394,21 +5257,6 @@ end
 
 end A273262.P17820010906759461080
 
-/-! ## A273262.P7178993615625660560
-
-`A274532(n+1)%A002762(n)`
--/
-
-namespace A273262.P7178993615625660560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A274532 (n + 1)) (A002762 n)
-
-end
-
-end A273262.P7178993615625660560
-
 /-! ## A273262.P10108343739804061794
 
 `and(A274532(n+1), A362531(n+1))`
@@ -5444,21 +5292,6 @@ end A273262.P1742698158480079649
 
 The programs for A273263, there is no canonical definition to state claims against.
 -/
-
-/-! ## A273263.P14860867448465889286
-
-`A274533(n+1)%A249540(n+2)`
--/
-
-namespace A273263.P14860867448465889286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A274533 (n + 1)) (A249540 (n + 2))
-
-end
-
-end A273263.P14860867448465889286
 
 /-! ## A273263.P2299898663483161892
 
@@ -5504,21 +5337,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273263.P8071337765153508873
-
-/-! ## A273263.P9896086043956128412
-
-`A274533(n+1)%A005101(A001522(n))`
--/
-
-namespace A273263.P9896086043956128412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A274533 (n + 1)) (A005101 (A001522 n).toNat)
-
-end
-
-end A273263.P9896086043956128412
 
 /-!
 # A273264: Volume of unit n-ball, rounded to the nearest integer.
@@ -5828,36 +5646,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273268.P12557361120234942731
-
-/-! ## A273268.P17362149748764257552
-
-`A273266(n%A000040(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273268.P17362149748764257552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273266 (Int.tmod (n : ℤ) (A000040 n)).toNat + a (n - 1)
-
-end
-
-end A273268.P17362149748764257552
-
-/-! ## A273268.P2300125460831066065
-
-`a(n-1)+A273266(n)%A008423(A008574(n))` with `a(0)=1`
--/
-
-namespace A273268.P2300125460831066065
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273266 n) (A008423 (A008574 n).toNat)
-
-end
-
-end A273268.P2300125460831066065
 
 /-!
 # A273269: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 621", based on the 5-celled von Neumann neighborhood.
@@ -6246,36 +6034,6 @@ end
 
 end A273272.P16842966940544738874
 
-/-! ## A273272.P15343020096879128863
-
-`A273270(n%A004770(n))+a(n-1)` with `a(0)=1`
--/
-
-namespace A273272.P15343020096879128863
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273270 (Int.tmod (n : ℤ) (A004770 n)).toNat + a (n - 1)
-
-end
-
-end A273272.P15343020096879128863
-
-/-! ## A273272.P6223677396716711525
-
-`a(n-1)+A273270(n)%A079704(n+1)` with `a(0)=1`
--/
-
-namespace A273272.P6223677396716711525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273270 n) (A079704 (n + 1))
-
-end
-
-end A273272.P6223677396716711525
-
 /-! ## A273272.P15454875102721953108
 
 `∑[A273273(n-1)+a(n-1)]` with `a(0)=1`
@@ -6329,21 +6087,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273272.P9305793649504033065
-
-/-! ## A273272.P18018204861555103527
-
-`A273270(n)+a(n-1)%A006234(n+3)` with `a(0)=1`
--/
-
-namespace A273272.P18018204861555103527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A273270 n + Int.tmod (a (n - 1)) (A006234 (n + 3))
-
-end
-
-end A273272.P18018204861555103527
 
 /-!
 # A273273: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 625", based on the 5-celled von Neumann neighborhood.
@@ -6662,21 +6405,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A273276.P16047930463894263634
-
-/-! ## A273276.P9705777447351448071
-
-`a(n-1)+A273274(n)%A160817(n)` with `a(0)=1`
--/
-
-namespace A273276.P9705777447351448071
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A273274 n) (A160817 n)
-
-end
-
-end A273276.P9705777447351448071
 
 /-!
 # A273277: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 627", based on the 5-celled von Neumann neighborhood.
@@ -7388,21 +7116,6 @@ end
 
 end A273288.P3554141075111581877
 
-/-! ## A273288.P1799618579834857999
-
-`A273282(A273290(n+2)%A027688(n))`
--/
-
-namespace A273288.P1799618579834857999
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273282 (Int.tmod (A273290 (n + 2)) (A027688 n)).toNat
-
-end
-
-end A273288.P1799618579834857999
-
 /-! ## A273288.P2892339217351083470
 
 `A079866(2*A273290(n+2)-A273290(n+2))`
@@ -7522,21 +7235,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273289.P240517172897776854
-
-/-! ## A273289.P11957755084715076030
-
-`A007947(A273291(n+2)%A001359(n+1))`
--/
-
-namespace A273289.P11957755084715076030
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007947 (Int.tmod (A273291 (n + 2)) (A001359 (n + 1))).toNat
-
-end
-
-end A273289.P11957755084715076030
 
 /-! ## A273289.P17753030313023452574
 

@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -4733,32 +4732,6 @@ namespace A104859
 /-- `∑[A007226(n)-A006013(n)]` -/
 def P17096162241983792245.Spec : Prop :=
   ∀ n, P17096162241983792245.a n = A104859 n
-
-end A104859
-
-/-! ## A104859.P5193206350732505265
-
-`∑[A047749(A004277(n))%A060170(n+1)]`
--/
-
-namespace A104859.P5193206350732505265
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A047749 (A004277 n).toNat) (A060170 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A104859.P5193206350732505265
-
-namespace A104859
-
-/-- `∑[A047749(A004277(n))%A060170(n+1)]` -/
-def P5193206350732505265.Spec : Prop :=
-  ∀ n, P5193206350732505265.a n = A104859 n
 
 end A104859
 

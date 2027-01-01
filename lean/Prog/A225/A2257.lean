@@ -1080,21 +1080,6 @@ end
 
 end A225732.P7873490201197279698
 
-/-! ## A225732.P17449789027625096945
-
-`A225733(n+1)%A002762(n)`
--/
-
-namespace A225732.P17449789027625096945
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225733 (n + 1)) (A002762 n)
-
-end
-
-end A225732.P17449789027625096945
-
 /-! ## A225732.P11326575130546385002
 
 `gcd(A225733(n+1), A330771(n+1))`
@@ -4546,21 +4531,6 @@ end A225779.P8146098387300011411
 The programs for A225780, there is no canonical definition to state claims against.
 -/
 
-/-! ## A225780.P2769099653415051329
-
-`A225782(n+1)%A016825(A000292(n))`
--/
-
-namespace A225780.P2769099653415051329
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225782 (n + 1)) (A016825 (A000292 n).toNat)
-
-end
-
-end A225780.P2769099653415051329
-
 /-! ## A225780.P3097147913754577937
 
 `A225782(n+1)+A007814(A260554(2*(n+2)))`
@@ -4575,21 +4545,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A225780.P3097147913754577937
-
-/-! ## A225780.P6591868082000149555
-
-`A225782(n+1)%A276413(7*(n+6))`
--/
-
-namespace A225780.P6591868082000149555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A225782 (n + 1)) (A276413 (7 * (n + 6)))
-
-end
-
-end A225780.P6591868082000149555
 
 /-! ## A225780.P15404440962095377083
 

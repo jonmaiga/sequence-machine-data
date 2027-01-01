@@ -525,21 +525,6 @@ end
 
 end A290807.P15905007949435153752
 
-/-! ## A290807.P15899595075986866120
-
-`A029016(n)%A002907(n)`
--/
-
-namespace A290807.P15899595075986866120
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029016 n) (A002907 n)
-
-end
-
-end A290807.P15899595075986866120
-
 /-! ## A290807.P9313666124310487320
 
 `and(A029016(n), A359085(n+1))`
@@ -3790,21 +3775,6 @@ end
 
 end A290848.P503741788310181229
 
-/-! ## A290848.P13055696186450671228
-
-`A038585(A290850(n)%A050248(n+1))`
--/
-
-namespace A290848.P13055696186450671228
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038585 (Int.tmod (A290850 n) (A050248 (n + 1))).toNat
-
-end
-
-end A290848.P13055696186450671228
-
 /-! ## A290848.P2729072543045775759
 
 `A130556(A302704(floor(2*n/5)))`
@@ -5432,16 +5402,16 @@ end A290867.P14333394033700305277
 The programs for A290869, there is no canonical definition to state claims against.
 -/
 
-/-! ## A290869.P4458583978304613484
+/-! ## A290869.P4459851351849077502
 
-`∪[A326382(n+1)%A326705(2*n+3), A326705(n+1)]`
+`∪[A326382(n+1), A326705(n+1)]`
 -/
 
-namespace A290869.P4458583978304613484
+namespace A290869.P4459851351849077502
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326382 (n + 1)) (A326705 (2 * n + 3))
+  A326382 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A326705 (n + 1)
@@ -5452,7 +5422,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A290869.P4458583978304613484
+end A290869.P4459851351849077502
 
 /-!
 # A290870: a(n) is the number of ways to represent n as n = x*y + y*z + z*x where 0 < x < y < z.

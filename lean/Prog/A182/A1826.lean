@@ -4977,21 +4977,6 @@ end
 
 end A182657.P10345479754258587455
 
-/-! ## A182657.P6457858692722321960
-
-`(A158932(n+1)%A321638(n))²`
--/
-
-namespace A182657.P6457858692722321960
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A158932 (n + 1)) (A321638 n) ^ 2
-
-end
-
-end A182657.P6457858692722321960
-
 /-!
 # A182659: A canonical permutation designed to thwart a certain naive attempt to guess whether sequences are permutations.
 

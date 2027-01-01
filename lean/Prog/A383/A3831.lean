@@ -1027,21 +1027,6 @@ end
 
 end A383110.P17871671749274401487
 
-/-! ## A383110.P6398580679464849374
-
-`A383014(n+1)%A002762(n)`
--/
-
-namespace A383110.P6398580679464849374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A383014 (n + 1)) (A002762 n)
-
-end
-
-end A383110.P6398580679464849374
-
 /-!
 # A383112: Numbers whose multiset of prime indices has exactly one permutation with all equal run-lengths.
 
@@ -3197,21 +3182,6 @@ end
 
 end A383157.P5906580978248100985
 
-/-! ## A383157.P1345223561460083791
-
-`A056434(A000005(n+1)%A217857(2*n+5))`
--/
-
-namespace A383157.P1345223561460083791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056434 (Int.tmod (A000005 (n + 1)) (A217857 (2 * n + 5))).toNat
-
-end
-
-end A383157.P1345223561460083791
-
 /-! ## A383157.P3110436569162973704
 
 `A113908(A100587(n+1))`
@@ -3278,12 +3248,12 @@ end
 
 end A383158.P9327132377368516759
 
-/-! ## A383158.P906682887830536684
+/-! ## A383158.P17713127471034738498
 
-`gcd(∏{e}[n+1, #+1], A338005(∏{p}[n+1, 2%#²]-1))`
+`gcd(∏{e}[n+1, #+1], A338005(∏{p}[n+1, 2]-1))`
 -/
 
-namespace A383158.P906682887830536684
+namespace A383158.P17713127471034738498
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -3293,11 +3263,11 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ) (A338005 (∏ p ∈ Nat.primeFactors (f2 n), 2 % p ^ 2 - 1))
+  Int.gcd ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ) (A338005 (∏ p ∈ Nat.primeFactors (f2 n), 2 - 1))
 
 end
 
-end A383158.P906682887830536684
+end A383158.P17713127471034738498
 
 /-! ## A383158.P10622551475062220261
 

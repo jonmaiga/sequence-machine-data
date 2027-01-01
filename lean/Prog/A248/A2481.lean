@@ -46,6 +46,7 @@ import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1785,21 +1786,6 @@ end
 
 end A248107.P17235192031145076623
 
-/-! ## A248107.P15537103572096852369
-
-`A352561(n+1)%A004733(n)`
--/
-
-namespace A248107.P15537103572096852369
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A352561 (n + 1)) (A004733 n)
-
-end
-
-end A248107.P15537103572096852369
-
 /-! ## A248107.P17114493579862615082
 
 `and(A099035(n+1), A352561(n+1))`
@@ -2644,6 +2630,39 @@ theorem P2132029456549680472.correct : P2132029456549680472.Spec := by
 
 end A248121
 
+/-! ## A248121.P13473113394904856778
+
+`∑[∑[a(n-3)]]` with `a(0)=2, a(1)=5, a(2)=4, a(3)=3`
+-/
+
+namespace A248121.P13473113394904856778
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 5, 4, 3] fun n f2 =>
+  f2 (n - 3)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A248121.P13473113394904856778
+
+namespace A248121
+
+/-- `∑[∑[a(n-3)]]` -/
+def P13473113394904856778.Spec : Prop :=
+  ∀ n, (P13473113394904856778.a n : ℤ) = A248121 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13473113394904856778.correct : P13473113394904856778.Spec := by
+  sequence_tactic Tactics.keepers_merged [A248121] [A248121.P13473113394904856778.f2, A248121.P13473113394904856778.f1, A248121.P13473113394904856778.a, A248121.P15643120696981523922.a] []
+
+end A248121
+
 /-! ## A248121.P10835231594114071411
 
 `∑[record[xor(3, n)]-char[3*n]]`
@@ -2677,41 +2696,6 @@ def P10835231594114071411.Spec : Prop :=
 
 end A248121
 
-/-! ## A248121.P8049271168502104656
-
-`∑[∑[floor(a(n-3))]]` with `a(0)=2, a(1)=5, a(2)=4, a(3)=3`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A248121.P8049271168502104656
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 5, 4, 3] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A248121.P8049271168502104656
-
-namespace A248121
-
-/-- `∑[∑[floor(a(n-3))]]` -/
-def P8049271168502104656.Spec : Prop :=
-  ∀ n, (P8049271168502104656.a n : ℤ) = A248121 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8049271168502104656.correct : P8049271168502104656.Spec := by
-  sequence_tactic Tactics.keepers_merged [A248121] [A248121.P8049271168502104656.f2, A248121.P8049271168502104656.f1, A248121.P8049271168502104656.a, A248121.P15643120696981523922.a] []
-
-end A248121
-
 /-! ## A248121.P13175281646946890262
 
 `∑[2+4*n+n²%3]`
@@ -2735,39 +2719,6 @@ namespace A248121
 /-- `∑[2+4*n+n²%3]` -/
 def P13175281646946890262.Spec : Prop :=
   ∀ n, (P13175281646946890262.a n : ℤ) = A248121 (n + 1)
-
-end A248121
-
-/-! ## A248121.P11782471727337219522
-
-`∑[∑[a(n-3)%6]]` with `a(0)=2, a(1)=5, a(2)=4, a(3)=3`
--/
-
-namespace A248121.P11782471727337219522
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 5, 4, 3] fun n f2 =>
-  f2 (n - 3) % 6
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A248121.P11782471727337219522
-
-namespace A248121
-
-/-- `∑[∑[a(n-3)%6]]` -/
-def P11782471727337219522.Spec : Prop :=
-  ∀ n, (P11782471727337219522.a n : ℤ) = A248121 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P11782471727337219522.correct : P11782471727337219522.Spec := by
-  sequence_tactic Tactics.keepers_merged [A248121] [A248121.P11782471727337219522.f2, A248121.P11782471727337219522.f1, A248121.P11782471727337219522.a, A248121.P15643120696981523922.a] []
 
 end A248121
 
@@ -9176,29 +9127,6 @@ namespace A248178
 /-- `A020705(∑[A052005(2+n)])` -/
 def P6311693815049667940.Spec : Prop :=
   ∀ n, P6311693815049667940.a n = A248178 (n + 1)
-
-end A248178
-
-/-! ## A248178.P9768299277737854127
-
-`A072633(n)%A155469(n+1)+5`
--/
-
-namespace A248178.P9768299277737854127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A072633 n) (A155469 (n + 1)) + 5
-
-end
-
-end A248178.P9768299277737854127
-
-namespace A248178
-
-/-- `A072633(n)%A155469(n+1)+5` -/
-def P9768299277737854127.Spec : Prop :=
-  ∀ n, P9768299277737854127.a n = A248178 (n + 1)
 
 end A248178
 

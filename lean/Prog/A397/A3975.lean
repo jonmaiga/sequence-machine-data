@@ -18,7 +18,6 @@ import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C045
@@ -731,21 +730,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397516.P3535555754131224030
-
-/-! ## A397516.P17053996238900952623
-
-`(A397513(n)%A182421(n))%A397508(n)`
--/
-
-namespace A397516.P17053996238900952623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A397513 n) (A182421 n)) (A397508 n)
-
-end
-
-end A397516.P17053996238900952623
 
 /-!
 # A397518: a(n) is the number of integer solutions of x^2 + 7*y^2 = 2*n + 1.
@@ -2821,29 +2805,6 @@ namespace A397567
 /-- `2*A397512(n)-A397507(n)` -/
 def P5691117010842447954.Spec : Prop :=
   ∀ n, P5691117010842447954.a n = A397567 n
-
-end A397567
-
-/-! ## A397567.P14534219443799137801
-
-`A397515(n)%A397539(n)+A397515(n)+A397507(n)`
--/
-
-namespace A397567.P14534219443799137801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A397515 n) (A397539 n) + (A397515 n + A397507 n)
-
-end
-
-end A397567.P14534219443799137801
-
-namespace A397567
-
-/-- `A397515(n)%A397539(n)+A397515(n)+A397507(n)` -/
-def P14534219443799137801.Spec : Prop :=
-  ∀ n, P14534219443799137801.a n = A397567 n
 
 end A397567
 

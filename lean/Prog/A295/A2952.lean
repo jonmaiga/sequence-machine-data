@@ -322,21 +322,6 @@ end A295204.P9544929732624442986
 The programs for A295205, there is no canonical definition to state claims against.
 -/
 
-/-! ## A295205.P16723959033042365611
-
-`A100719(A001263(n+1)%A210895(n+1))`
--/
-
-namespace A295205.P16723959033042365611
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100719 (Int.tmod (A001263 (n + 1)) (A210895 (n + 1))).toNat
-
-end
-
-end A295205.P16723959033042365611
-
 /-! ## A295205.P12971905721215718775
 
 `A184956(A176560(n)+2)`
@@ -3914,21 +3899,6 @@ end
 
 end A295279.P15865119894674493418
 
-/-! ## A295279.P4993971956619908974
-
-`A072378(A342084(n+1)%A102531(2*n+1))`
--/
-
-namespace A295279.P4993971956619908974
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072378 (Int.tmod (A342084 (n + 1)) (A102531 (2 * n + 1))).toNat
-
-end
-
-end A295279.P4993971956619908974
-
 /-! ## A295279.P8074773269058262776
 
 `A097576(A122977(n+1))`
@@ -4523,32 +4493,6 @@ namespace A295284
 /-- `A294239(n+1)/(n+1)-Δ[A294234(n)]` -/
 def P1794228680375221136.Spec : Prop :=
   ∀ n, P1794228680375221136.a n = (A295284 (n + 1) : ℚ)
-
-end A295284
-
-/-! ## A295284.P14598231187297171693
-
-`A294235(-xor(n, -1))-Δ[A294234(n)]%2`
--/
-
-namespace A295284.P14598231187297171693
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294234 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294235 (-Int.xor (n : ℤ) (-1)).toNat - Int.tmod (f1 (n + 1) - f1 n) 2
-
-end
-
-end A295284.P14598231187297171693
-
-namespace A295284
-
-/-- `A294235(-xor(n, -1))-Δ[A294234(n)]%2` -/
-def P14598231187297171693.Spec : Prop :=
-  ∀ n, P14598231187297171693.a n = A295284 (n + 1)
 
 end A295284
 

@@ -39,7 +39,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B000.C053
@@ -2210,21 +2209,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A137710.P3852537008586931619
-
-/-! ## A137710.P7744351926095887351
-
-`A068009(A333921(n)%A396636(2*n+5))`
--/
-
-namespace A137710.P7744351926095887351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068009 (Int.tmod (A333921 n) (A396636 (2 * n + 5))).toNat
-
-end
-
-end A137710.P7744351926095887351
 
 /-!
 # A137711: Row sums of triangle A137710.
@@ -5103,29 +5087,6 @@ namespace A137725
 /-- `A137726(n+1)+A137726(A028310(n)+1)` -/
 def P2837562373152443230.Spec : Prop :=
   ∀ n, P2837562373152443230.a n = A137725 (n + 1)
-
-end A137725
-
-/-! ## A137725.P17169892701160494654
-
-`A137726(n+1)+A137726(n+1)%A306447(n+1)`
--/
-
-namespace A137725.P17169892701160494654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137726 (n + 1) + Int.tmod (A137726 (n + 1)) (A306447 (n + 1))
-
-end
-
-end A137725.P17169892701160494654
-
-namespace A137725
-
-/-- `A137726(n+1)+A137726(n+1)%A306447(n+1)` -/
-def P17169892701160494654.Spec : Prop :=
-  ∀ n, P17169892701160494654.a n = A137725 (n + 1)
 
 end A137725
 
@@ -9522,21 +9483,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137777.P10679810637793178128
-
-/-! ## A137777.P1751921964883555117
-
-`A048998(n)+A048998(n)%A000032(n+2)`
--/
-
-namespace A137777.P1751921964883555117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048998 n + Int.tmod (A048998 n) (A000032 (n + 2))
-
-end
-
-end A137777.P1751921964883555117
 
 /-! ## A137777.P4546606312987320385
 

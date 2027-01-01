@@ -2943,28 +2943,6 @@ end A204212.P14275311441950825401
 The programs for A204213, there is no canonical definition to state claims against.
 -/
 
-/-! ## A204213.P16912310848783383480
-
-`A098447(comp[∑[n-1]]%A193940(n))`
--/
-
-namespace A204213.P16912310848783383480
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A098447 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A193940 n)).toNat
-
-end
-
-end A204213.P16912310848783383480
-
 /-! ## A204213.P12519724432365321110
 
 `A072649(n^A136431(n))`

@@ -1187,45 +1187,6 @@ end
 end A347706.P191116292715026340
 
 /-!
-# A347707: Number of distinct possible integer reverse-alternating products of integer partitions of n.
-
-The programs for A347707, there is no canonical definition to state claims against.
--/
-
-/-! ## A347707.P1829899204452163927
-
-`A008620(A096276(n+1)%A155348(n+5))`
--/
-
-namespace A347707.P1829899204452163927
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008620 (Int.tmod (A096276 (n + 1)) (A155348 (n + 5))).toNat
-
-end
-
-end A347707.P1829899204452163927
-
-/-! ## A347707.P1075507706855313149
-
-`A008619(∑[A294892(n+1)%A294915(n+1)])`
--/
-
-namespace A347707.P1075507706855313149
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294892 (n + 1)) (A294915 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008619 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A347707.P1075507706855313149
-
-/-!
 # A347708: Number of distinct possible alternating products of odd-length factorizations of n.
 
 The programs for A347708, there is no canonical definition to state claims against.
@@ -3157,27 +3118,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347726.P8992301732688091928
-
-/-!
-# A347728: Number of compositions (ordered partitions) of n into at most 5 cubes.
-
-The programs for A347728, there is no canonical definition to state claims against.
--/
-
-/-! ## A347728.P848515817118816028
-
-`gcd(A347716(n)%A119324(n+1), A173679(n))`
--/
-
-namespace A347728.P848515817118816028
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (Int.tmod (A347716 n) (A119324 (n + 1))) (A173679 n)
-
-end
-
-end A347728.P848515817118816028
 
 /-!
 # A347730: Number of compositions (ordered partitions) of n into at most 2 triangular numbers.
@@ -6097,20 +6037,20 @@ end
 
 end A347762.P3036858094218094821
 
-/-! ## A347762.P12358550165222250659
+/-! ## A347762.P15547683741069565481
 
-`A010055(A257088(n))+A282062(n)%(n+1)`
+`A010055(A257088(n))+A282062(n)`
 -/
 
-namespace A347762.P12358550165222250659
+namespace A347762.P15547683741069565481
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010055 (A257088 n).toNat + Int.tmod (A282062 n) (n + 1 : ℤ)
+  A010055 (A257088 n).toNat + A282062 n
 
 end
 
-end A347762.P12358550165222250659
+end A347762.P15547683741069565481
 
 /-! ## A347762.P16549019479179992486
 

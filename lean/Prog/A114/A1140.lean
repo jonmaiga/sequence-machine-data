@@ -56,7 +56,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
@@ -3069,21 +3068,6 @@ end
 
 end A114034.P11709130570930504762
 
-/-! ## A114034.P9776765272563040439
-
-`A007931(A267111(n+1)%A109432(n+2))`
--/
-
-namespace A114034.P9776765272563040439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007931 (Int.tmod (A267111 (n + 1)) (A109432 (n + 2))).toNat
-
-end
-
-end A114034.P9776765272563040439
-
 /-!
 # A114035: Self-describing sequence: a(n) gives the number of even integers in the sequence which are strictly < [a(n)]^2.
 
@@ -4394,24 +4378,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A114044.P70721063983118658
-
-/-! ## A114044.P2675708334048227268
-
-`A351724(n)%A001248(Δ[n²]²)`
--/
-
-namespace A114044.P2675708334048227268
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351724 n) (A001248 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat)
-
-end
-
-end A114044.P2675708334048227268
 
 /-! ## A114044.P7875869028472346191
 

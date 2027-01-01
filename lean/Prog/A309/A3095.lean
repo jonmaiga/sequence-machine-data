@@ -107,7 +107,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -2267,36 +2266,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309521.P9235032595094583003
-
-/-! ## A309521.P12228373538021435286
-
-`A309529(n+2)%A096283(n+1)`
--/
-
-namespace A309521.P12228373538021435286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A309529 (n + 2)) (A096283 (n + 1))
-
-end
-
-end A309521.P12228373538021435286
-
-/-! ## A309521.P6966216952384663072
-
-`abs(A309529(n+2))%A309540(2*n+1)`
--/
-
-namespace A309521.P6966216952384663072
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod |A309529 (n + 2)| (A309540 (2 * n + 1))
-
-end
-
-end A309521.P6966216952384663072
 
 /-! ## A309521.P16465169063550555399
 

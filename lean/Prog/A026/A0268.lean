@@ -301,21 +301,6 @@ end
 
 end A026802.P6286389161810301022
 
-/-! ## A026802.P9641888255932108692
-
-`A026828(A128557(n+1)%A128557(2*(n+2)))`
--/
-
-namespace A026802.P9641888255932108692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026828 (Int.tmod (A128557 (n + 1)) (A128557 (2 * (n + 2)))).toNat
-
-end
-
-end A026802.P9641888255932108692
-
 /-!
 # A026803: Number of partitions of n in which the least part is 10.
 
@@ -1425,21 +1410,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026807.P8468544870860490323
-
-/-! ## A026807.P5808022148542013205
-
-`A027200(n+1)+A027193(A010766(n+1)%A335389(n+1))`
--/
-
-namespace A026807.P5808022148542013205
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027200 (n + 1) + A027193 (Int.tmod (A010766 (n + 1)) (A335389 (n + 1))).toNat
-
-end
-
-end A026807.P5808022148542013205
 
 /-!
 # A026808: a(n) is the number of products P of distinct positive integers satisfying P <= n.
@@ -4510,21 +4480,6 @@ end
 
 end A026821.P6677143267505090621
 
-/-! ## A026821.P3771114999485547818
-
-`A096765(A120885(n+1)%A166537(n+1))`
--/
-
-namespace A026821.P3771114999485547818
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096765 (Int.tmod (A120885 (n + 1)) (A166537 (n + 1))).toNat
-
-end
-
-end A026821.P3771114999485547818
-
 /-! ## A026821.P17707783131059396521
 
 `A102669(2^A137585(n+1))`
@@ -5973,21 +5928,6 @@ end A026834
 
 The programs for A026835, there is no canonical definition to state claims against.
 -/
-
-/-! ## A026835.P14399709048775187963
-
-`A054846(A195825(n)%A166537(n+1))`
--/
-
-namespace A026835.P14399709048775187963
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054846 (Int.tmod (A195825 n) (A166537 (n + 1))).toNat
-
-end
-
-end A026835.P14399709048775187963
 
 /-! ## A026835.P18326416607379166419
 

@@ -65,6 +65,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -426,21 +427,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094502.P16272413737217993962
-
-/-! ## A094502.P13876987857782035773
-
-`A186949(A048947(n+1)%(n+5))`
--/
-
-namespace A094502.P13876987857782035773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A186949 (Int.tmod (A048947 (n + 1)) (n + 5 : ℤ)).toNat
-
-end
-
-end A094502.P13876987857782035773
 
 /-!
 # A094503: Triangle read by rows: coefficients d(n,k) of André polynomials D(x,n) = Sum_{k>0} d(n,k)*x^k.

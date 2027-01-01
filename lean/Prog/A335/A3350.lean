@@ -6942,36 +6942,6 @@ end A335078.P17085623776776269867
 The programs for A335079, there is no canonical definition to state claims against.
 -/
 
-/-! ## A335079.P10452434037419701540
-
-`A001462(A296121(n+2)%A033864(n+1))`
--/
-
-namespace A335079.P10452434037419701540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001462 (Int.tmod (A296121 (n + 2)) (A033864 (n + 1))).toNat
-
-end
-
-end A335079.P10452434037419701540
-
-/-! ## A335079.P13725643792125216161
-
-`A036042(A104725(n+2)%A240897(n+1))`
--/
-
-namespace A335079.P13725643792125216161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036042 (Int.tmod (A104725 (n + 2)) (A240897 (n + 1))).toNat
-
-end
-
-end A335079.P13725643792125216161
-
 /-! ## A335079.P15917962913827437999
 
 `A216599(A216601(n+2)^7+1)+A001055(n+2)`
@@ -6986,36 +6956,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A335079.P15917962913827437999
-
-/-! ## A335079.P11889378884186256845
-
-`A000961(A001055(n+2)%A164517(n+1))`
--/
-
-namespace A335079.P11889378884186256845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000961 (Int.tmod (A001055 (n + 2)) (A164517 (n + 1))).toNat
-
-end
-
-end A335079.P11889378884186256845
-
-/-! ## A335079.P621486083055925601
-
-`A081832(A281113(n+2)%A260993(n+1))`
--/
-
-namespace A335079.P621486083055925601
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081832 (Int.tmod (A281113 (n + 2)) (A260993 (n + 1))).toNat
-
-end
-
-end A335079.P621486083055925601
 
 /-!
 # A335080: First elements of maximal isospectral chains of length 1, or, equivalently, numbers with spectral basis of index 1.

@@ -64,6 +64,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -75,7 +76,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
@@ -2498,114 +2498,27 @@ end A223448.P15753259841375784629
 /-!
 # A223451: Number of idempotent 2X2 -n..n matrices of rank 1.
 
-The programs for A223451, the canonical program `A223451.P10772190599680636962` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223451 has offset 1).
+The programs for A223451, the canonical program `A223451.P5230391111335702441` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223451 has offset 1).
 
 The definition of A223451 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 210 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A223451.P16710728592301474419
+/-! ## A223451.P5230391111335702441
 
-`8*∑[∏{p}[n+1, ceil(atan(#))]]+2`
--/
-
-namespace A223451.P16710728592301474419
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), ⌈Real.arctan (p : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  8 * (∑ j ∈ Finset.range (n + 1), f1 j) + 2
-
-end
-
-end A223451.P16710728592301474419
-
-namespace A223451
-
-/-- `8*∑[∏{p}[n+1, ceil(atan(#))]]+2` -/
-def P16710728592301474419.Spec : Prop :=
-  ∀ n, P16710728592301474419.a n = A223451 (n + 1)
-
-end A223451
-
-/-! ## A223451.P10772190599680636962
-
-`8*∑[∏{p}[n+1, 2%#²]]+2`
+`8*∑[∏{p}[n+1, 2]]+2`
 
 The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A223451
 
-/-- `8*∑[∏{p}[n+1, 2%#²]]+2` -/
-def P10772190599680636962.Spec : Prop :=
-  ∀ n, (P10772190599680636962.a n : ℤ) = A223451 (n + 1)
+/-- `8*∑[∏{p}[n+1, 2]]+2` -/
+def P5230391111335702441.Spec : Prop :=
+  ∀ n, (P5230391111335702441.a n : ℤ) = A223451 (n + 1)
 
-theorem P10772190599680636962.correct : P10772190599680636962.Spec := by
+theorem P5230391111335702441.correct : P5230391111335702441.Spec := by
   intro n
   simp only [A223451, Nat.add_sub_cancel]
-
-end A223451
-
-/-! ## A223451.P11694279729740908287
-
-`8*∑[∏{p}[n+1, gcd(n, #)+1]]+2`
--/
-
-namespace A223451.P11694279729740908287
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), (Nat.gcd n p + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8 * (∑ j ∈ Finset.range (n + 1), f1 j) + 2
-
-end
-
-end A223451.P11694279729740908287
-
-namespace A223451
-
-/-- `8*∑[∏{p}[n+1, gcd(n, #)+1]]+2` -/
-def P11694279729740908287.Spec : Prop :=
-  ∀ n, (P11694279729740908287.a n : ℤ) = A223451 (n + 1)
-
-end A223451
-
-/-! ## A223451.P8425759651948192572
-
-`8*∑[∏{p}[n+1, xor(#, xor(2, #))]]+2`
--/
-
-namespace A223451.P8425759651948192572
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), Nat.xor p (Nat.xor 2 p)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8 * (∑ j ∈ Finset.range (n + 1), f1 j) + 2
-
-end
-
-end A223451.P8425759651948192572
-
-namespace A223451
-
-/-- `8*∑[∏{p}[n+1, xor(#, xor(2, #))]]+2` -/
-def P8425759651948192572.Spec : Prop :=
-  ∀ n, (P8425759651948192572.a n : ℤ) = A223451 (n + 1)
 
 end A223451
 
@@ -2704,35 +2617,6 @@ namespace A223451
 /-- `∑[2^(A001221(n+1)+3)]+2` -/
 def P9372283374172827314.Spec : Prop :=
   ∀ n, P9372283374172827314.a n = (A223451 (n + 1) : ℚ)
-
-end A223451
-
-/-! ## A223451.P17599760661283314733
-
-`8*∑[A000005(∏{p}[n+1, #])]+2`
--/
-
-namespace A223451.P17599760661283314733
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (∏ p ∈ Nat.primeFactors (f2 n), p)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  8 * (∑ j ∈ Finset.range (n + 1), f1 j) + 2
-
-end
-
-end A223451.P17599760661283314733
-
-namespace A223451
-
-/-- `8*∑[A000005(∏{p}[n+1, #])]+2` -/
-def P17599760661283314733.Spec : Prop :=
-  ∀ n, P17599760661283314733.a n = A223451 (n + 1)
 
 end A223451
 

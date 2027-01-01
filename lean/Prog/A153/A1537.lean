@@ -104,7 +104,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
@@ -3226,72 +3225,26 @@ def P10906018818074943262.Spec : Prop :=
 
 end A153760
 
-/-! ## A153760.P4142640236547566058
+/-! ## A153760.P10702104530850664405
 
-`xor(1, A053497(C(n+1, n)))`
+`xor(1, A053497(n+1))`
 -/
 
-namespace A153760.P4142640236547566058
+namespace A153760.P10702104530850664405
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 1 (A053497 (Nat.choose (n + 1) n))
+  Int.xor 1 (A053497 (n + 1))
 
 end
 
-end A153760.P4142640236547566058
+end A153760.P10702104530850664405
 
 namespace A153760
 
-/-- `xor(1, A053497(C(n+1, n)))` -/
-def P4142640236547566058.Spec : Prop :=
-  ∀ n, P4142640236547566058.a n = A153760 (n + 1)
-
-end A153760
-
-/-! ## A153760.P7092852048756576791
-
-`xor(1, A053497((n+1)%(6^n)))`
--/
-
-namespace A153760.P7092852048756576791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 1 (A053497 ((n + 1) % 6 ^ n))
-
-end
-
-end A153760.P7092852048756576791
-
-namespace A153760
-
-/-- `xor(1, A053497((n+1)%(6^n)))` -/
-def P7092852048756576791.Spec : Prop :=
-  ∀ n, P7092852048756576791.a n = A153760 (n + 1)
-
-end A153760
-
-/-! ## A153760.P15202638043773140242
-
-`xor(1, A053497(A004526(2*(n+1))))`
--/
-
-namespace A153760.P15202638043773140242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 1 (A053497 (A004526 (2 * (n + 1))).toNat)
-
-end
-
-end A153760.P15202638043773140242
-
-namespace A153760
-
-/-- `xor(1, A053497(A004526(2*(n+1))))` -/
-def P15202638043773140242.Spec : Prop :=
-  ∀ n, P15202638043773140242.a n = A153760 (n + 1)
+/-- `xor(1, A053497(n+1))` -/
+def P10702104530850664405.Spec : Prop :=
+  ∀ n, P10702104530850664405.a n = A153760 (n + 1)
 
 end A153760
 

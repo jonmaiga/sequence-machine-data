@@ -41,7 +41,7 @@ import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
+import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -2846,21 +2846,6 @@ end
 
 end A107821.P1027211910249694183
 
-/-! ## A107821.P17274275475708341560
-
-`A003963(A107801(n+1)%A158443(n+1))`
--/
-
-namespace A107821.P17274275475708341560
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003963 (Int.tmod (A107801 (n + 1)) (A158443 (n + 1))).toNat
-
-end
-
-end A107821.P17274275475708341560
-
 /-! ## A107821.P3394977023376039723
 
 `A321648(2*A107801(1+n))`
@@ -3674,21 +3659,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A107830.P13818785454388922114
-
-/-! ## A107830.P11047281188959200997
-
-`A056239(A107810(n+1)%A184457(n+1))`
--/
-
-namespace A107830.P11047281188959200997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (Int.tmod (A107810 (n + 1)) (A184457 (n + 1))).toNat
-
-end
-
-end A107830.P11047281188959200997
 
 /-! ## A107830.P7039581957229496918
 
@@ -7889,21 +7859,6 @@ end A107857
 
 The programs for A107858, there is no canonical definition to state claims against.
 -/
-
-/-! ## A107858.P1897445656805811116
-
-`floor(((n+1)%2+ϕ)*a(n-1))%(2^n)` with `a(0)=1`
--/
-
-namespace A107858.P1897445656805811116
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod ⌊((((n + 1) % 2 : ℕ) : ℝ) + Real.goldenRatio) * (a (n - 1) : ℝ)⌋ (2 ^ n : ℤ)
-
-end
-
-end A107858.P1897445656805811116
 
 /-! ## A107858.P13044492411146484503
 

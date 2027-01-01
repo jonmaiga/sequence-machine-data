@@ -65,7 +65,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.generating_function
@@ -1266,21 +1265,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196933.P3065178941086077404
-
-/-! ## A196933.P17412998517134755247
-
-`A210964(A007095(n)%A164288(n+1))`
--/
-
-namespace A196933.P17412998517134755247
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A210964 (Int.tmod (A007095 n) (A164288 (n + 1))).toNat
-
-end
-
-end A196933.P17412998517134755247
 
 /-! ## A196933.P1027114053821622326
 

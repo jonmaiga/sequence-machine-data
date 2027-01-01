@@ -2558,52 +2558,6 @@ def P535158694061119685.Spec : Prop :=
 
 end A381738
 
-/-! ## A381738.P2632958153773608354
-
-`A334166(n+1)%A041192(n)`
--/
-
-namespace A381738.P2632958153773608354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334166 (n + 1)) (A041192 n)
-
-end
-
-end A381738.P2632958153773608354
-
-namespace A381738
-
-/-- `A334166(n+1)%A041192(n)` -/
-def P2632958153773608354.Spec : Prop :=
-  ∀ n, P2632958153773608354.a n = A381738 (n + 1)
-
-end A381738
-
-/-! ## A381738.P15648832933909486382
-
-`A334166(n+1)%A002042(n)`
--/
-
-namespace A381738.P15648832933909486382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A334166 (n + 1)) (A002042 n)
-
-end
-
-end A381738.P15648832933909486382
-
-namespace A381738
-
-/-- `A334166(n+1)%A002042(n)` -/
-def P15648832933909486382.Spec : Prop :=
-  ∀ n, P15648832933909486382.a n = A381738 (n + 1)
-
-end A381738
-
 /-! ## A381738.P11325597474179909196
 
 `and(A198694(n), A334166(n+1))`
@@ -3864,21 +3818,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A381750.P18187956435901490681
-
-/-! ## A381750.P5402465550114003020
-
-`A396967(n+1)%A217320(n+1)²`
--/
-
-namespace A381750.P5402465550114003020
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A396967 (n + 1)) (A217320 (n + 1) ^ 2)
-
-end
-
-end A381750.P5402465550114003020
 
 /-!
 # A381754: Numbers k such that k and 3*k have the same number of zeros in their binary expansions.

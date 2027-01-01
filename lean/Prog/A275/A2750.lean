@@ -4990,21 +4990,6 @@ end A275068
 The programs for A275069, there is no canonical definition to state claims against.
 -/
 
-/-! ## A275069.P5446640336881539794
-
-`A028310(A375924(n)%A096547(n+1))`
--/
-
-namespace A275069.P5446640336881539794
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028310 (Int.tmod (A375924 n) (A096547 (n + 1))).toNat
-
-end
-
-end A275069.P5446640336881539794
-
 /-! ## A275069.P5038295331498069702
 
 `A341001(A034368(n+1))+A274835(n)`

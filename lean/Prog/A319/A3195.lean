@@ -1064,21 +1064,6 @@ end A319515.P14209235726610478229
 The programs for A319516, there is no canonical definition to state claims against.
 -/
 
-/-! ## A319516.P2131085665760915311
-
-`or(A003557(n+1)%A113058(n+1), A321029(n+1))`
--/
-
-namespace A319516.P2131085665760915311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor (Int.tmod (A003557 (n + 1)) (A113058 (n + 1))) (A321029 (n + 1))
-
-end
-
-end A319516.P2131085665760915311
-
 /-! ## A319516.P9089045901243827752
 
 `A319534(A187829(n+1))-A106799(n+1)`

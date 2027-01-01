@@ -381,21 +381,6 @@ end
 
 end A091204.P7793949384448231390
 
-/-! ## A091204.P537203374269070902
-
-`A106446(n)%A001665(n)`
--/
-
-namespace A091204.P537203374269070902
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106446 n) (A001665 n)
-
-end
-
-end A091204.P537203374269070902
-
 /-! ## A091204.P3667869654069314403
 
 `A106446(A106445(A106445(A091202(A091202(n)))))`
@@ -494,21 +479,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091205.P16735649265693954075
-
-/-! ## A091205.P3357628815307913468
-
-`A106447(n)%A001665(n)`
--/
-
-namespace A091205.P3357628815307913468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106447 n) (A001665 n)
-
-end
-
-end A091205.P3357628815307913468
 
 /-!
 # A091206: Primes whose binary representation encodes a polynomial irreducible over GF(2).
@@ -9582,21 +9552,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A091251.P1667885115174255345
-
-/-! ## A091251.P16347654581557690324
-
-`A091227(A091252(n+1)%A058796(n))`
--/
-
-namespace A091251.P16347654581557690324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A091227 (Int.tmod (A091252 (n + 1)) (A058796 n)).toNat
-
-end
-
-end A091251.P16347654581557690324
 
 /-! ## A091251.P16204707462204494176
 

@@ -116,21 +116,6 @@ set_option linter.unreachableTactic false
 The programs for A333600, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333600.P11625397766138237259
-
-`A038567(A055396(n+1)%A003865(n+1))`
--/
-
-namespace A333600.P11625397766138237259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038567 (Int.tmod (A055396 (n + 1)) (A003865 (n + 1))).toNat
-
-end
-
-end A333600.P11625397766138237259
-
 /-! ## A333600.P2815675107461096662
 
 `A070939(A117367(n+1)%A117332(3*n+2))`
@@ -5610,35 +5595,6 @@ def P3069393793981751764.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3069393793981751764.correct : P3069393793981751764.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A333688] [A333688.P3069393793981751764.f1, A333688.P3069393793981751764.a, A333688.P2137507987355429149.f1, A333688.P2137507987355429149.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A070748, A070748.P9957700921087628630.a]
-
-end A333688
-
-/-! ## A333688.P15954077014979551161
-
-`∑[A070748(Δ[n²]-n)%2]`
--/
-
-namespace A333688.P15954077014979551161
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A070748 ((f2 (n + 1) : ℤ) - (f2 n : ℤ) - (n : ℤ)).toNat) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A333688.P15954077014979551161
-
-namespace A333688
-
-/-- `∑[A070748(Δ[n²]-n)%2]` -/
-def P15954077014979551161.Spec : Prop :=
-  ∀ n, P15954077014979551161.a n = A333688 (n + 1)
 
 end A333688
 

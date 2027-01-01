@@ -623,29 +623,6 @@ def P15665415412427421846.Spec : Prop :=
 
 end A133805
 
-/-! ## A133805.P970072190054006510
-
-`A049780(n)%A158009(n+4)+1`
--/
-
-namespace A133805.P970072190054006510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A049780 n) (A158009 (n + 4)) + 1
-
-end
-
-end A133805.P970072190054006510
-
-namespace A133805
-
-/-- `A049780(n)%A158009(n+4)+1` -/
-def P970072190054006510.Spec : Prop :=
-  ∀ n, P970072190054006510.a n = A133805 n
-
-end A133805
-
 /-! ## A133805.P10968641878227793087
 
 `A152822(A048776(n))+A049780(n)`
@@ -5972,39 +5949,20 @@ end
 
 end A133829.P9303224172132546616
 
-/-! ## A133829.P9571212357302641980
+/-! ## A133829.P5358272089627215212
 
-`round(sqrt(2*A115017(n+1)))+1`
+`floor(sqrt(2*A115017(n+1)))+1`
 -/
 
-namespace A133829.P9571212357302641980
+namespace A133829.P5358272089627215212
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (2 * A115017 (n + 1) : ℝ)) + 1
+  Int.sqrt (2 * A115017 (n + 1)) + 1
 
 end
 
-end A133829.P9571212357302641980
-
-/-! ## A133829.P13370744035398555090
-
-`floor(sqrt(2*A115017(1-char[1]+n)))+1`
--/
-
-namespace A133829.P13370744035398555090
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (2 * A115017 (1 - ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + (n : ℤ)).toNat) + 1
-
-end
-
-end A133829.P13370744035398555090
+end A133829.P5358272089627215212
 
 /-! ## A133829.P14627098619216747958
 
@@ -6080,21 +6038,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133829.P17255619873792488227
-
-/-! ## A133829.P5957615332745233532
-
-`floor(sqrt(2*A115017(n+1)))%A000040(n+1)+1`
--/
-
-namespace A133829.P5957615332745233532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.sqrt (2 * A115017 (n + 1))) (A000040 (n + 1)) + 1
-
-end
-
-end A133829.P5957615332745233532
 
 /-!
 # A133830: Least positive number k < n such that the binary trinomial 1 + 2^n + 2^k is prime, or 0 if there is no such k.

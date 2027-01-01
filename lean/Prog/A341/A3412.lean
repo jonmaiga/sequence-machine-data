@@ -25,7 +25,6 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
@@ -40,7 +39,7 @@ import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C051
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -7827,21 +7826,6 @@ end A341292.P3602128766096666750
 
 The programs for A341296, there is no canonical definition to state claims against.
 -/
-
-/-! ## A341296.P10002248552553216785
-
-`A334759(A163866(n+1)%A216424(n+1))`
--/
-
-namespace A341296.P10002248552553216785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A334759 (Int.tmod (A163866 (n + 1)) (A216424 (n + 1))).toNat
-
-end
-
-end A341296.P10002248552553216785
 
 /-! ## A341296.P11175028518126723428
 

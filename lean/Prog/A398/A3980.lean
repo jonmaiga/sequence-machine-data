@@ -555,21 +555,6 @@ end
 
 end A398006.P3507033232101597793
 
-/-! ## A398006.P7232261932062494832
-
-`dr(A007623(A397851(n))%A245753(n))`
--/
-
-namespace A398006.P7232261932062494832
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (Int.tmod (A007623 (A397851 n).toNat) (A245753 (n + 30)))
-
-end
-
-end A398006.P7232261932062494832
-
 /-!
 # A398021: Number of values of k for which n eventually enters a non-elementary loop under a trajectory x -> x / k if k divides x and x -> x + ceiling(x / k) otherwise.
 

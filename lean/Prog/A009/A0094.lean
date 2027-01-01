@@ -55,7 +55,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C014
@@ -141,21 +140,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009403.P9777277306984307128
-
-/-! ## A009403.P92475133782703684
-
-`A024299(n)+A024299(n)%A002436(n)`
--/
-
-namespace A009403.P92475133782703684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024299 n + Int.tmod (A024299 n) (A002436 n)
-
-end
-
-end A009403.P92475133782703684
 
 /-! ## A009403.P3735591969750418830
 
@@ -1023,21 +1007,6 @@ end
 
 end A009423.P15239918507440149089
 
-/-! ## A009423.P17131314449614558989
-
-`A024331(n)+A024331(n)%A000142(n)`
--/
-
-namespace A009423.P17131314449614558989
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024331 n + Int.tmod (A024331 n) (A000142 n)
-
-end
-
-end A009423.P17131314449614558989
-
 /-!
 # A009424: Expansion of log(1+x)/cos(log(1+x)).
 
@@ -1230,44 +1199,11 @@ end
 
 end A009428.P13948525720339854804
 
-/-! ## A009428.P9993705290800176647
-
-`A009412(n)%A007865(A001045(n))`
--/
-
-namespace A009428.P9993705290800176647
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A009412 n) (A007865 (A001045 n).toNat)
-
-end
-
-end A009428.P9993705290800176647
-
 /-!
 # A009429: E.g.f. log(1+x)/cos(x).
 
 The programs for A009429, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009429.P7968205347298645595
-
-`A009413(n)%Δ[A079731(n)]`
--/
-
-namespace A009429.P7968205347298645595
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079731 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A009413 n) (f1 (n + 1) - f1 n)
-
-end
-
-end A009429.P7968205347298645595
 
 /-! ## A009429.P2207369605114804908
 
@@ -1416,21 +1352,6 @@ end
 
 end A009433.P4194854227256705456
 
-/-! ## A009433.P14020732096276302009
-
-`A009407(n)%A000203(A003947(n))`
--/
-
-namespace A009433.P14020732096276302009
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A009407 n) (A000203 (A003947 n).toNat)
-
-end
-
-end A009433.P14020732096276302009
-
 /-! ## A009433.P853267493135678473
 
 `A009407(n)+A000007(A125248(n+1))`
@@ -1451,21 +1372,6 @@ end A009433.P853267493135678473
 
 The programs for A009435, there is no canonical definition to state claims against.
 -/
-
-/-! ## A009435.P16378972994783627131
-
-`A009406(n)%A115931(n+1)`
--/
-
-namespace A009435.P16378972994783627131
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A009406 n) (A115931 (n + 1))
-
-end
-
-end A009435.P16378972994783627131
 
 /-! ## A009435.P14706199323965547779
 
@@ -2148,21 +2054,6 @@ end
 
 end A009458.P6707137523922288323
 
-/-! ## A009458.P5130392825997703930
-
-`A024332(n)+A024332(n)%A000142(n)`
--/
-
-namespace A009458.P5130392825997703930
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024332 n + Int.tmod (A024332 n) (A000142 n)
-
-end
-
-end A009458.P5130392825997703930
-
 /-!
 # A009461: Expansion of e.g.f.: sin(log(1+x))/exp(x).
 
@@ -2276,21 +2167,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009468.P6469875380496278545
-
-/-! ## A009468.P6953278638923247114
-
-`A024334(n)+A024334(n%(n+1))`
--/
-
-namespace A009468.P6953278638923247114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024334 n + A024334 (n % (n + 1))
-
-end
-
-end A009468.P6953278638923247114
 
 /-! ## A009468.P5502140657916283784
 
@@ -2618,21 +2494,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009479.P14862301541533420063
-
-/-! ## A009479.P3177742152780168495
-
-`((-1)^n)%A005117(2*(n+1))*A009226(2*n+1)`
--/
-
-namespace A009479.P3177742152780168495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((-1) ^ n) (A005117 (2 * (n + 1))) * A009226 (2 * n + 1)
-
-end
-
-end A009479.P3177742152780168495
 
 /-!
 # A009480: E.g.f. sin(sin(x))/cosh(x) (odd powers only).

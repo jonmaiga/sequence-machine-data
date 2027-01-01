@@ -2166,66 +2166,6 @@ end
 
 end A072412.P3221585261327374290
 
-/-! ## A072412.P12182943804855128477
-
-`A402677(n+1)%A089686(n)`
--/
-
-namespace A072412.P12182943804855128477
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A402677 (n + 1)) (A089686 n)
-
-end
-
-end A072412.P12182943804855128477
-
-/-! ## A072412.P16896845014764535067
-
-`A402677(n+1)%A063058(n)`
--/
-
-namespace A072412.P16896845014764535067
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A402677 (n + 1)) (A063058 n)
-
-end
-
-end A072412.P16896845014764535067
-
-/-! ## A072412.P14166810683838316704
-
-`A402677(n+1)%A054738(n)`
--/
-
-namespace A072412.P14166810683838316704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A402677 (n + 1)) (A054738 n)
-
-end
-
-end A072412.P14166810683838316704
-
-/-! ## A072412.P5354877973635998795
-
-`A402677(n+1)%A034820(n)`
--/
-
-namespace A072412.P5354877973635998795
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A402677 (n + 1)) (A034820 n)
-
-end
-
-end A072412.P5354877973635998795
-
 /-!
 # A072413: Numbers k such that the LCM of exponents in the prime factorization of k does not equal the product of the exponents.
 

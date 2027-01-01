@@ -67,7 +67,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -227,21 +226,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389005.P15360109872652514714
-
-/-! ## A389005.P12920378451735960307
-
-`A076641(A002264(n)%A354694(n+1))`
--/
-
-namespace A389005.P12920378451735960307
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076641 (Int.tmod (A002264 n) (A354694 (n + 1))).toNat
-
-end
-
-end A389005.P12920378451735960307
 
 /-! ## A389005.P12115674804786040511
 
@@ -3236,21 +3220,6 @@ end
 
 end A389088.P18240314823872036126
 
-/-! ## A389088.P7139286679886917661
-
-`A332808(A246278(n+2)%A248902(n+1))`
--/
-
-namespace A389088.P7139286679886917661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332808 (Int.tmod (A246278 (n + 2)) (A248902 (n + 1))).toNat
-
-end
-
-end A389088.P7139286679886917661
-
 /-! ## A389088.P4154984077769441529
 
 `A246278(n+2)+A063725(A354464(n+1))`
@@ -4386,29 +4355,6 @@ namespace A389099
 /-- `col(n)/gcd(col(n), A003992(n))` -/
 def P9230315243633049860.Spec : Prop :=
   ∀ n, P9230315243633049860.a n = (A389099 n : ℚ)
-
-end A389099
-
-/-! ## A389099.P554311616504118353
-
-`col(n)/gcd(col(n)%(n+8), A080955(n))`
--/
-
-namespace A389099.P554311616504118353
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.triCol n : ℚ) / (Int.gcd ((SequenceMachineLib.triCol n % (n + 8) : ℕ) : ℤ) (A080955 n) : ℚ)
-
-end
-
-end A389099.P554311616504118353
-
-namespace A389099
-
-/-- `col(n)/gcd(col(n)%(n+8), A080955(n))` -/
-def P554311616504118353.Spec : Prop :=
-  ∀ n, P554311616504118353.a n = (A389099 n : ℚ)
 
 end A389099
 

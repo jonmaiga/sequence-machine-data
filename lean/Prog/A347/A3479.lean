@@ -342,21 +342,6 @@ end
 
 end A347908.P8039518013118578869
 
-/-! ## A347908.P1241251234441701497
-
-`A347907(n+1)+A347907(n%(n+1)+1)`
--/
-
-namespace A347908.P1241251234441701497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347907 (n + 1) + A347907 (n % (n + 1) + 1)
-
-end
-
-end A347908.P1241251234441701497
-
 /-! ## A347908.P4251288447936337373
 
 `A347907(A000027(n+1))+A347907(n+1)`
@@ -3415,32 +3400,6 @@ def P12358943178127503278.Spec : Prop :=
 
 end A347954
 
-/-! ## A347954.P12749663495034764004
-
-`∑{d}[A000265(n+1)%A007991(n+2), A347234((n+1)/#)]`
--/
-
-namespace A347954.P12749663495034764004
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000265 (n + 1)) (A007991 (n + 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A347234 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A347954.P12749663495034764004
-
-namespace A347954
-
-/-- `∑{d}[A000265(n+1)%A007991(n+2), A347234((n+1)/#)]` -/
-def P12749663495034764004.Spec : Prop :=
-  ∀ n, P12749663495034764004.a n = A347954 (n + 1)
-
-end A347954
-
 /-!
 # A347955: Dirichlet convolution of A003415 (arithmetic derivative) with A003602 (a Kimberling paraphrase).
 
@@ -4014,29 +3973,6 @@ def P14183155756221439325.Spec : Prop :=
 theorem P14183155756221439325.correct : P14183155756221439325.Spec := by
   intro n
   simp only [A347958, Nat.add_sub_cancel]
-
-end A347958
-
-/-! ## A347958.P9215545010245265088
-
-`A206225(A326306(n+1)%A295865(3*n+2))`
--/
-
-namespace A347958.P9215545010245265088
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A206225 (Int.tmod (A326306 (n + 1)) (A295865 (3 * n + 2))).toNat
-
-end
-
-end A347958.P9215545010245265088
-
-namespace A347958
-
-/-- `A206225(A326306(n+1)%A295865(3*n+2))` -/
-def P9215545010245265088.Spec : Prop :=
-  ∀ n, P9215545010245265088.a n = A347958 (n + 1)
 
 end A347958
 

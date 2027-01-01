@@ -81,7 +81,6 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -478,34 +477,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134606.P7895010350008261804
-
-/-!
-# A134608: Composite numbers such that the cube root of the sum of cubes of their prime factors is an integer.
-
-The programs for A134608, there is no canonical definition to state claims against.
--/
-
-/-! ## A134608.P9148546085982157022
-
-`∪[A134609(n+1), A134610(n+1)]%A134610(n+1)`
--/
-
-namespace A134608.P9148546085982157022
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134609 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134610 (n + 1)
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A134610 (n + 1))
-
-end
-
-end A134608.P9148546085982157022
 
 /-!
 # A134609: Numbers such that the cube root of the sum of cubes of their prime factors is a nonprime integer.
@@ -4862,21 +4833,6 @@ end
 
 end A134661.P10593292403840863545
 
-/-! ## A134661.P2489889433311450746
-
-`A060462(A278222(n)%A292154(3*n+2))`
--/
-
-namespace A134661.P2489889433311450746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060462 (Int.tmod (A278222 n) (A292154 (3 * n + 2))).toNat
-
-end
-
-end A134661.P2489889433311450746
-
 /-!
 # A134664: Number of 3-stack sortable permutations on n letters.
 
@@ -8075,19 +8031,4 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134699.P3370862719783072399
-
-/-! ## A134699.P12637692001502575743
-
-`A175589(A135539(n+1)%A268660(n+1))`
--/
-
-namespace A134699.P12637692001502575743
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175589 (Int.tmod (A135539 (n + 1)) (A268660 (n + 1))).toNat
-
-end
-
-end A134699.P12637692001502575743
 

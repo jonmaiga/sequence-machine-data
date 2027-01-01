@@ -91,7 +91,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -4127,21 +4126,6 @@ end A256749.P17089639968515311026
 
 The programs for A256750, there is no canonical definition to state claims against.
 -/
-
-/-! ## A256750.P7757024832813997099
-
-`A361869(n)%A122853(n+1)`
--/
-
-namespace A256750.P7757024832813997099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A361869 n) (A122853 (n + 1))
-
-end
-
-end A256750.P7757024832813997099
 
 /-! ## A256750.P16295140373301014575
 

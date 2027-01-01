@@ -91,7 +91,6 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -862,27 +861,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A259916.P16134491890738194165
-
-/-!
-# A259918: Friendly numbers that are smallest in their clubs, ordered by the second-smallest member of the clubs.
-
-The programs for A259918, there is no canonical definition to state claims against.
--/
-
-/-! ## A259918.P3938413066670861263
-
-`A050972(A190218(n+1)%A050956(n+1))`
--/
-
-namespace A259918.P3938413066670861263
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A050972 (Int.tmod (A190218 (n + 1)) (A050956 (n + 1))).toNat
-
-end
-
-end A259918.P3938413066670861263
 
 /-!
 # A259919: Number of n X n upper triangular matrices (m_{i,j}) of nonnegative integers with 2 = Sum_{j=h..n} m_{h,j} - Sum_{i=1..h-1} m_{i,h} for all h in {1,...,n}.
@@ -3000,29 +2978,6 @@ namespace A259936
 /-- `A385416(A336643((n+1)²))` -/
 def P11580187677773923071.Spec : Prop :=
   ∀ n, P11580187677773923071.a n = A259936 (n + 1)
-
-end A259936
-
-/-! ## A259936.P12339509674579855854
-
-`A354870(n+1)%A005030(n)`
--/
-
-namespace A259936.P12339509674579855854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354870 (n + 1)) (A005030 n)
-
-end
-
-end A259936.P12339509674579855854
-
-namespace A259936
-
-/-- `A354870(n+1)%A005030(n)` -/
-def P12339509674579855854.Spec : Prop :=
-  ∀ n, P12339509674579855854.a n = A259936 (n + 1)
 
 end A259936
 

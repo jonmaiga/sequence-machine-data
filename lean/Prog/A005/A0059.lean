@@ -7991,36 +7991,6 @@ end
 
 end A005926.P17303852164854230615
 
-/-! ## A005926.P18251010173239905403
-
-`A045840(n)+A045840(n)%A000203(n+1)`
--/
-
-namespace A005926.P18251010173239905403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045840 n + Int.tmod (A045840 n) (A000203 (n + 1))
-
-end
-
-end A005926.P18251010173239905403
-
-/-! ## A005926.P14640235594192520591
-
-`A045840(n)+A045840(n%A008578(n+1))`
--/
-
-namespace A005926.P14640235594192520591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045840 n + A045840 (Int.tmod (n : ℤ) (A008578 (n + 1))).toNat
-
-end
-
-end A005926.P14640235594192520591
-
 /-!
 # A005927: Theta series of diamond with respect to deep hole.
 

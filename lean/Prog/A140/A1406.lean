@@ -111,6 +111,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -14988,6 +14989,33 @@ theorem P6821184278077143935.correct : P6821184278077143935.Spec := by
 
 end A140653
 
+/-! ## A140653.P14237192527665317586
+
+`char[A193732(floor(n/a(2)))]` with `a(0)=-1, a(1)=0, a(2)=2`
+-/
+
+namespace A140653.P14237192527665317586
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.rec [-1, 0, 2] fun n f1 =>
+  A193732 ⌊(n : ℚ) / (f1 2 : ℚ)⌋.toNat
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f1 j = (n : ℤ) then 1 else 0
+
+end
+
+end A140653.P14237192527665317586
+
+namespace A140653
+
+/-- `char[A193732(floor(n/a(2)))]` -/
+def P14237192527665317586.Spec : Prop :=
+  ∀ n, (P14237192527665317586.a n : ℤ) = A140653 (n + 1)
+
+end A140653
+
 /-! ## A140653.P8027998573476073348
 
 `1-char[A175969(n+2)+n+1]`
@@ -15012,33 +15040,6 @@ namespace A140653
 /-- `1-char[A175969(n+2)+n+1]` -/
 def P8027998573476073348.Spec : Prop :=
   ∀ n, P8027998573476073348.a n = A140653 (n + 1)
-
-end A140653
-
-/-! ## A140653.P12168241116822939090
-
-`char[A193732(floor(n/a(2%n)))]` with `a(0)=-1, a(1)=0, a(2)=2`
--/
-
-namespace A140653.P12168241116822939090
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [-1, 0, 2] fun n f1 =>
-  A193732 ⌊(n : ℚ) / (f1 (2 % n) : ℚ)⌋.toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A140653.P12168241116822939090
-
-namespace A140653
-
-/-- `char[A193732(floor(n/a(2%n)))]` -/
-def P12168241116822939090.Spec : Prop :=
-  ∀ n, (P12168241116822939090.a n : ℤ) = A140653 (n + 1)
 
 end A140653
 

@@ -11924,32 +11924,6 @@ theorem P10528364190642794885.correct : P10528364190642794885.Spec := by
 
 end A055852
 
-/-! ## A055852.P9560554807504625433
-
-`∑[A169793(n)]-A169793(n%(n+1))`
--/
-
-namespace A055852.P9560554807504625433
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A169793 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - A169793 (n % (n + 1))
-
-end
-
-end A055852.P9560554807504625433
-
-namespace A055852
-
-/-- `∑[A169793(n)]-A169793(n%(n+1))` -/
-def P9560554807504625433.Spec : Prop :=
-  ∀ n, P9560554807504625433.a n = A055852 n
-
-end A055852
-
 /-! ## A055852.P2010501837732011528
 
 `2*A055853(n)-∑[A055853(n)]`
@@ -16104,24 +16078,6 @@ end A055884.P11011404729364018669
 
 The programs for A055885, there is no canonical definition to state claims against.
 -/
-
-/-! ## A055885.P425389463910619840
-
-`round((A091438(n+1)%p?[A159284(n)])^ϕ)`
--/
-
-namespace A055885.P425389463910619840
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A159284 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((Int.tmod (A091438 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) : ℝ) ^ Real.goldenRatio)
-
-end
-
-end A055885.P425389463910619840
 
 /-! ## A055885.P9091369348528675987
 

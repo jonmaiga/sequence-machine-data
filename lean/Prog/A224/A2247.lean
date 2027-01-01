@@ -46,6 +46,7 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -6072,21 +6073,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A224764.P13267169720386825441
-
-/-! ## A224764.P492162206908239205
-
-`A008687(A092486(n+1)%A342546(n+2))`
--/
-
-namespace A224764.P492162206908239205
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008687 (Int.tmod (A092486 (n + 1)) (A342546 (n + 2))).toNat
-
-end
-
-end A224764.P492162206908239205
 
 /-!
 # A224765: Denominator of fractional curling number of binary expansion of n.

@@ -32,7 +32,6 @@ import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -9510,21 +9509,6 @@ end
 
 end A365466.P18342597477485866121
 
-/-! ## A365466.P9599917230482812887
-
-`A366792(floor(n/(xor(n, n+1)+1))%A350207(2*n+5))`
--/
-
-namespace A365466.P9599917230482812887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366792 (Int.tmod ⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋ (A350207 (2 * n + 5))).toNat
-
-end
-
-end A365466.P9599917230482812887
-
 /-! ## A365466.P9646122837943677065
 
 `A003602(A016116(n)*A322250(n+1))`
@@ -9746,21 +9730,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365470.P12854917575143395269
-
-/-! ## A365470.P10639875281152380907
-
-`A093687(A000961(n+4)%A223608(n+1))`
--/
-
-namespace A365470.P10639875281152380907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093687 (Int.tmod (A000961 (n + 4)) (A223608 (n + 1))).toNat
-
-end
-
-end A365470.P10639875281152380907
 
 /-!
 # A365471: Numbers whose digits are not all primes.

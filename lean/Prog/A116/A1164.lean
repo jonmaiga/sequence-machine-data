@@ -8637,21 +8637,6 @@ end
 
 end A116461.P4696611250035792140
 
-/-! ## A116461.P16236652870454053064
-
-`A104699(n+1)%A116462(A165810(2*n+3))`
--/
-
-namespace A116461.P16236652870454053064
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104699 (n + 1)) (A116462 (A165810 (2 * n + 3)).toNat)
-
-end
-
-end A116461.P16236652870454053064
-
 /-! ## A116461.P5577750763799882306
 
 `A104699(n+1)+C(A027441(n+2), A116463(n+2))`
@@ -8666,21 +8651,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116461.P5577750763799882306
-
-/-! ## A116461.P8563169317365841670
-
-`A104699(n+1)%A104699(A345735(n+1))`
--/
-
-namespace A116461.P8563169317365841670
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104699 (n + 1)) (A104699 (A345735 (n + 1)).toNat)
-
-end
-
-end A116461.P8563169317365841670
 
 /-! ## A116461.P6665946995816441377
 
@@ -8717,24 +8687,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116464.P16848842908120427258
-
-/-! ## A116464.P7705474371927557145
-
-`A046951(A072011(n+1))%p?[A045506(n)]`
--/
-
-namespace A116464.P7705474371927557145
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045506 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046951 (A072011 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
-
-end
-
-end A116464.P7705474371927557145
 
 /-!
 # A116465: Sum of the sizes of the Durfee squares of all partitions of n into odd parts.
@@ -10963,21 +10915,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A116479.P12156510957060664778
-
-/-! ## A116479.P18385696001138627430
-
-`A086436(A178210(n+1)%A242956(n+1))`
--/
-
-namespace A116479.P18385696001138627430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086436 (Int.tmod (A178210 (n + 1)) (A242956 (n + 1))).toNat
-
-end
-
-end A116479.P18385696001138627430
 
 /-! ## A116479.P17032515755421581385
 

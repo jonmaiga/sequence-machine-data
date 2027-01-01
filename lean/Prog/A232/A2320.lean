@@ -631,27 +631,6 @@ end
 
 end A232010.P14669269299845048708
 
-/-! ## A232010.P15131106359931356018
-
-`lt[2, A000005(A085099(n+1)%A046048(n+1))]+1`
--/
-
-namespace A232010.P15131106359931356018
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (Int.tmod (A085099 (n + 1)) (A046048 (n + 1))).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n + 1
-
-end
-
-end A232010.P15131106359931356018
-
 /-! ## A232010.P14167099916683799295
 
 `eq[0, A232009(n+1)]+1`
@@ -4121,21 +4100,6 @@ end A232064.P13964117479025507078
 
 The programs for A232065, there is no canonical definition to state claims against.
 -/
-
-/-! ## A232065.P4327918589003425349
-
-`A027383(A059036(n)%A208733(n))`
--/
-
-namespace A232065.P4327918589003425349
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027383 (Int.tmod (A059036 n) (A208733 n)).toNat
-
-end
-
-end A232065.P4327918589003425349
 
 /-! ## A232065.P1772942901580669541
 

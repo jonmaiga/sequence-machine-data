@@ -97,9 +97,11 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -6216,29 +6218,6 @@ def P11712278196667640381.Spec : Prop :=
 theorem P11712278196667640381.correct : P11712278196667640381.Spec := by
   intro n
   simp only [A046840, Nat.add_sub_cancel]
-
-end A046840
-
-/-! ## A046840.P5916033046183471660
-
-`A003159(A129657(n+1)%A329318(n+5))`
--/
-
-namespace A046840.P5916033046183471660
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003159 (Int.tmod (A129657 (n + 1)) (A329318 (n + 5))).toNat
-
-end
-
-end A046840.P5916033046183471660
-
-namespace A046840
-
-/-- `A003159(A129657(n+1)%A329318(n+5))` -/
-def P5916033046183471660.Spec : Prop :=
-  ∀ n, P5916033046183471660.a n = A046840 (n + 1)
 
 end A046840
 

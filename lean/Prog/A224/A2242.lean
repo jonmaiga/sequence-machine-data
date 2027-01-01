@@ -74,6 +74,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -710,29 +711,6 @@ namespace A224213
 /-- `A014110(round(sqrt(n²+1)))+a(n-1)` -/
 def P1139534667067532083.Spec : Prop :=
   ∀ n, P1139534667067532083.a n = A224213 n
-
-end A224213
-
-/-! ## A224213.P6623329761341246957
-
-`a(n-1)+A014110(n)%A014088(n+1)` with `a(0)=1`
--/
-
-namespace A224213.P6623329761341246957
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A014110 n) (A014088 (n + 1))
-
-end
-
-end A224213.P6623329761341246957
-
-namespace A224213
-
-/-- `a(n-1)+A014110(n)%A014088(n+1)` -/
-def P6623329761341246957.Spec : Prop :=
-  ∀ n, P6623329761341246957.a n = A224213 n
 
 end A224213
 

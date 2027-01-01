@@ -95,7 +95,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -879,21 +878,6 @@ end
 
 end A091408.P17471066999080175044
 
-/-! ## A091408.P12364412512445063128
-
-`n-lcm(A090822(n+1), A091407(n+1))%A094005(n+1)`
--/
-
-namespace A091408.P12364412512445063128
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - Int.tmod (Int.lcm (A090822 (n + 1)) (A091407 (n + 1)) : ℤ) (A094005 (n + 1))
-
-end
-
-end A091408.P12364412512445063128
-
 /-! ## A091408.P16280105947089269553
 
 `A001222(A000079(n))-A091407(n+1)*A091975(n+1)`
@@ -1657,21 +1641,6 @@ end
 
 end A091420.P17246742646544593422
 
-/-! ## A091420.P12997900034827177936
-
-`A037213(A091419(n+1)%A073337(n+1))`
--/
-
-namespace A091420.P12997900034827177936
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037213 (Int.tmod (A091419 (n + 1)) (A073337 (n + 1))).toNat
-
-end
-
-end A091420.P12997900034827177936
-
 /-! ## A091420.P18421783700035079793
 
 `A000196(A091419(n+1)+1)`
@@ -1957,21 +1926,6 @@ end
 
 end A091423.P6864574232613325438
 
-/-! ## A091423.P2723303042615932988
-
-`floor(sqrt(A089596(n)%A089592(n+1)))`
--/
-
-namespace A091423.P2723303042615932988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (Int.tmod (A089596 n) (A089592 (n + 1)))
-
-end
-
-end A091423.P2723303042615932988
-
 /-! ## A091423.P11947117266302398161
 
 `A000700(n)-A000035(A024629(n))`
@@ -2011,12 +1965,12 @@ end
 
 end A091425.P14182093162550546619
 
-/-! ## A091425.P7298911850867621648
+/-! ## A091425.P4976727286610371367
 
-`∑[Δ[A007376(∑[n])]%10]`
+`∑[Δ[A007376(∑[n])]]`
 -/
 
-namespace A091425.P7298911850867621648
+namespace A091425.P4976727286610371367
 noncomputable section
 
 def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -2026,14 +1980,14 @@ def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   A007376 (∑ j ∈ Finset.range (n + 1), f3 j)
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n) 10
+  f2 (n + 1) - f2 n
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A091425.P7298911850867621648
+end A091425.P4976727286610371367
 
 /-! ## A091425.P824649569482556899
 
@@ -5231,36 +5185,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091451.P11823175831705472050
-
-/-! ## A091451.P16066603888405019250
-
-`A091452(A038722(n+1))%A336262(n+1)`
--/
-
-namespace A091451.P16066603888405019250
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A091452 (A038722 (n + 1)).toNat) (A336262 (n + 1))
-
-end
-
-end A091451.P16066603888405019250
-
-/-! ## A091451.P13399651451946430659
-
-`A091452(A038722(n+1))%A219039(n+1)`
--/
-
-namespace A091451.P13399651451946430659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A091452 (A038722 (n + 1)).toNat) (A219039 (n + 1))
-
-end
-
-end A091451.P13399651451946430659
 
 /-!
 # A091452: Transpose of array in A091451 associated with period lengths of square roots of positive integers.

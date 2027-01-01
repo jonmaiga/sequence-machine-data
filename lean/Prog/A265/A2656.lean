@@ -5301,29 +5301,6 @@ def P9388788351629872765.Spec : Prop :=
 
 end A265652
 
-/-! ## A265652.P5818769146887604495
-
-`A222085(A051173(n+1)%A222086(n+3))`
--/
-
-namespace A265652.P5818769146887604495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222085 (Int.tmod (A051173 (n + 1)) (A222086 (n + 3))).toNat
-
-end
-
-end A265652.P5818769146887604495
-
-namespace A265652
-
-/-- `A222085(A051173(n+1)%A222086(n+3))` -/
-def P5818769146887604495.Spec : Prop :=
-  ∀ n, P5818769146887604495.a n = A265652 (n + 1)
-
-end A265652
-
 /-!
 # A265653: Integers k such that (k-1)^3 + 1 is a Fermat pseudoprime to base 2 (A001567).
 

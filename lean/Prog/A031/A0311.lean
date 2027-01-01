@@ -100,7 +100,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
@@ -5153,21 +5152,6 @@ end
 
 end A031145.P3211871085240408291
 
-/-! ## A031145.P2037924010939395793
-
-`A000142(A031144(n+1)%A031126(n))`
--/
-
-namespace A031145.P2037924010939395793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000142 (Int.tmod (A031144 (n + 1)) (A031126 n)).toNat
-
-end
-
-end A031145.P2037924010939395793
-
 /-!
 # A031146: Exponent of the least power of 2 having exactly n zeros in its decimal representation.
 
@@ -7975,21 +7959,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031162.P15351829389924881374
-
-/-! ## A031162.P5319990916612698093
-
-`A031163(n+1)%A201182(n+1)*A031163(n+1)`
--/
-
-namespace A031162.P5319990916612698093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A031163 (n + 1)) (A201182 (n + 1)) * A031163 (n + 1)
-
-end
-
-end A031162.P5319990916612698093
 
 /-! ## A031162.P12772795185659316973
 

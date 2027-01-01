@@ -4,7 +4,7 @@ import Seq.B000.C007
 import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C015
-import Seq.B001.C004
+import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B003.C003
 import Seq.B004.C001
@@ -14,7 +14,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
-import Seq.Opaque.C022
+import Seq.Opaque.C021
 
 /-!
 # A169400: Number of reduced words of length n in Coxeter group on 3 generators S_i with relations (S_i)^2 = (S_i S_j)^32 = I.

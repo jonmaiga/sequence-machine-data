@@ -1589,21 +1589,6 @@ end
 
 end A275531.P16491144365653869046
 
-/-! ## A275531.P3306917817039877161
-
-`A275532(n+1)%A002762(n)`
--/
-
-namespace A275531.P3306917817039877161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A275532 (n + 1)) (A002762 n)
-
-end
-
-end A275531.P3306917817039877161
-
 /-! ## A275531.P16650083173421362459
 
 `and(A275532(n+1), A359082(n+1))`
@@ -5366,27 +5351,6 @@ def P13110974462211991183.Spec : Prop :=
   ∀ n, P13110974462211991183.a n = A275580 n
 
 end A275580
-
-/-!
-# A275583: The multiples of 3 of the sequence appear in blocks. The successive sizes of these blocks are given by the sequence itself.
-
-The programs for A275583, there is no canonical definition to state claims against.
--/
-
-/-! ## A275583.P17187602474805032487
-
-`A381627(A380184(n+1))%A375375(A374447(3*(n+1)))`
--/
-
-namespace A275583.P17187602474805032487
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A381627 (A380184 (n + 1)).toNat) (A375375 (A374447 (3 * (n + 1))).toNat)
-
-end
-
-end A275583.P17187602474805032487
 
 /-!
 # A275584: Primes p such that S_e(p-1)/S_o(p-1) is an integer, where S_e(x) is the sum of the even numbers and S_o(x) is the sum of the odd numbers in the Collatz iteration of x.

@@ -38,7 +38,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1181,57 +1180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328112.P16465932309624049491
-
-/-!
-# A328113: Lexicographically earliest infinite sequence such that a(i) = a(j) => A327963(i) = A327963(j) for all i, j.
-
-The programs for A328113, there is no canonical definition to state claims against.
--/
-
-/-! ## A328113.P11431947904749196012
-
-`A389896(A300833(n+1))%A158035(A014752(n+1))`
--/
-
-namespace A328113.P11431947904749196012
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389896 (A300833 (n + 1)).toNat) (A158035 (A014752 (n + 1)).toNat)
-
-end
-
-end A328113.P11431947904749196012
-
-/-! ## A328113.P1869788682579522442
-
-`A389896(A305895(n+1))%A034012(A001462(n+5))`
--/
-
-namespace A328113.P1869788682579522442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389896 (A305895 (n + 1)).toNat) (A034012 (A001462 (n + 5)).toNat)
-
-end
-
-end A328113.P1869788682579522442
-
-/-! ## A328113.P13827158953568000697
-
-`A389896(A300833(n+1)%A080558(n))`
--/
-
-namespace A328113.P13827158953568000697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A389896 (Int.tmod (A300833 (n + 1)) (A080558 n)).toNat
-
-end
-
-end A328113.P13827158953568000697
 
 /-!
 # A328114: Maximum digit value used when n is written in primorial base (cf. A049345).
@@ -3550,7 +3498,7 @@ end A328140.P10387772553613772524
 /-!
 # A328141: a(n) = a(n-1) - (n-2)*a(n-2), with a(0)=1, a(1)=2.
 
-The programs for A328141, the canonical program `A328141.P9358867042792165201` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328141 has offset 0).
+The programs for A328141, the canonical program `A328141.P9358867042792165201` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328141 has offset 0).
 
 The definition of A328141 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)-(n-2)*a(n-2)` (program `A328141.P9358867042792165201`, by `A328141.P9358867042792165201.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3559,7 +3507,7 @@ The definition of A328141 is `verified`: the Lean definition is proven equivalen
 
 `a(n-1)-(n-2)*a(n-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A328141
@@ -7211,21 +7159,6 @@ end
 
 end A328172.P676507326295771225
 
-/-! ## A328172.P7002978344811891791
-
-`A252474(A051424(n)%A337670(3*(n+1)))`
--/
-
-namespace A328172.P7002978344811891791
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252474 (Int.tmod (A051424 n) (A337670 (3 * (n + 1)))).toNat
-
-end
-
-end A328172.P7002978344811891791
-
 /-!
 # A328173: Numbers k such that decimal expansion of k^2 can be split into two parts whose sum is a number with repeated digits.
 
@@ -7246,99 +7179,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328173.P13442312782538697600
-
-/-!
-# A328176: a(n) is the maximal value of the expression d AND (n/d) where d runs through the divisors of n and AND denotes the bitwise AND operator.
-
-The programs for A328176, there is no canonical definition to state claims against.
--/
-
-/-! ## A328176.P13247131814007729166
-
-`A328177(n+1)%A328174(n+1)-A328178(n+1)`
--/
-
-namespace A328176.P13247131814007729166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328177 (n + 1)) (A328174 (n + 1)) - A328178 (n + 1)
-
-end
-
-end A328176.P13247131814007729166
-
-/-! ## A328176.P7507762895064159077
-
-`A328177(n+1)-A328178(n+1)%A327989(n+1)`
--/
-
-namespace A328176.P7507762895064159077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328177 (n + 1) - Int.tmod (A328178 (n + 1)) (A327989 (n + 1))
-
-end
-
-end A328176.P7507762895064159077
-
-/-!
-# A328177: a(n) is the minimal value of the expression d OR (n/d) where d runs through the divisors of n and OR denotes the bitwise OR operator.
-
-The programs for A328177, there is no canonical definition to state claims against.
--/
-
-/-! ## A328177.P18101775146922330893
-
-`A328176(n+1)+A328178(n+1)%A328174(n+1)`
--/
-
-namespace A328177.P18101775146922330893
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328176 (n + 1) + Int.tmod (A328178 (n + 1)) (A328174 (n + 1))
-
-end
-
-end A328177.P18101775146922330893
-
-/-!
-# A328178: a(n) is the minimal value of the expression d XOR (n/d) where d runs through the divisors of n and XOR denotes the bitwise XOR operator.
-
-The programs for A328178, there is no canonical definition to state claims against.
--/
-
-/-! ## A328178.P8507626540849475902
-
-`A328177(n+1)%A328174(n+1)-A328176(n+1)`
--/
-
-namespace A328178.P8507626540849475902
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328177 (n + 1)) (A328174 (n + 1)) - A328176 (n + 1)
-
-end
-
-end A328178.P8507626540849475902
-
-/-! ## A328178.P11918051146889608368
-
-`A328177(n+1)-A328176(n+1)%A327989(n+1)`
--/
-
-namespace A328178.P11918051146889608368
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A328177 (n + 1) - Int.tmod (A328176 (n + 1)) (A327989 (n + 1))
-
-end
-
-end A328178.P11918051146889608368
 
 /-!
 # A328179: Number of distinct primes required to satisfy the Strong Goldbach Conjecture for all even numbers <= 2n.

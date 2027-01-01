@@ -13770,21 +13770,6 @@ end
 
 end A313578.P9580107718365136875
 
-/-! ## A313578.P5310512852642557316
-
-`A003136(2*n+3)-2%A062860(3*n+4)`
--/
-
-namespace A313578.P5310512852642557316
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003136 (2 * n + 3) - Int.tmod 2 (A062860 (3 * n + 4))
-
-end
-
-end A313578.P5310512852642557316
-
 /-!
 # A313579: Coordination sequence Gal.6.494.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 

@@ -51,7 +51,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
@@ -497,35 +496,6 @@ def P5511390214211633106.Spec : Prop :=
 /-- Found by the tactic `recursion_induction`. -/
 theorem P5511390214211633106.correct : P5511390214211633106.Spec := by
   sequence_tactic Tactics.recursion_induction [A014901] [A014901.P5511390214211633106.a, A014901.P9583659100584473357.a] [] {seeds := 1, shifts := [1], recursive := "canonical"}
-
-end A014901
-
-/-! ## A014901.P2312305861063033172
-
-`∑[∑[18^(n%81)]]`
--/
-
-namespace A014901.P2312305861063033172
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  18 ^ (n % 81)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014901.P2312305861063033172
-
-namespace A014901
-
-/-- `∑[∑[18^(n%81)]]` -/
-def P2312305861063033172.Spec : Prop :=
-  ∀ n, (P2312305861063033172.a n : ℤ) = A014901 (n + 1)
 
 end A014901
 
@@ -6647,32 +6617,6 @@ namespace A014926
 /-- `∑[record[11^col(n)]*(n+1)]` -/
 def P82417100098013434.Spec : Prop :=
   ∀ n, (P82417100098013434.a n : ℤ) = A014926 (n + 1)
-
-end A014926
-
-/-! ## A014926.P10311235394264866938
-
-`∑[(n+1)%211*11^n]`
--/
-
-namespace A014926.P10311235394264866938
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) % 211 * 11 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A014926.P10311235394264866938
-
-namespace A014926
-
-/-- `∑[(n+1)%211*11^n]` -/
-def P10311235394264866938.Spec : Prop :=
-  ∀ n, (P10311235394264866938.a n : ℤ) = A014926 (n + 1)
 
 end A014926
 
@@ -13955,51 +13899,6 @@ end
 
 end A014966.P11897487347365708973
 
-/-! ## A014966.P9593182881123635737
-
-`A015032(n)%A139092(n+4)`
--/
-
-namespace A014966.P9593182881123635737
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015032 n) (A139092 (n + 4))
-
-end
-
-end A014966.P9593182881123635737
-
-/-! ## A014966.P5040741443889597235
-
-`A015230(n)%A139092(n+4)`
--/
-
-namespace A014966.P5040741443889597235
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015230 n) (A139092 (n + 4))
-
-end
-
-end A014966.P5040741443889597235
-
-/-! ## A014966.P12543229181923212624
-
-`A015362(n)%A139092(n+4)`
--/
-
-namespace A014966.P12543229181923212624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015362 n) (A139092 (n + 4))
-
-end
-
-end A014966.P12543229181923212624
-
 /-!
 # A014968: Expansion of (1/theta_4 - 1)/2.
 
@@ -20782,66 +20681,6 @@ end
 
 end A014997.P15359104349419413084
 
-/-! ## A014997.P1617895111301425218
-
-`A015205(n)%A260651(n+2)`
--/
-
-namespace A014997.P1617895111301425218
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015205 n) (A260651 (n + 2))
-
-end
-
-end A014997.P1617895111301425218
-
-/-! ## A014997.P13593619256964420712
-
-`A015517(n)%A260651(n+2)`
--/
-
-namespace A014997.P13593619256964420712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015517 n) (A260651 (n + 2))
-
-end
-
-end A014997.P13593619256964420712
-
-/-! ## A014997.P14093672826028163746
-
-`A015621(n)%A260651(n+2)`
--/
-
-namespace A014997.P14093672826028163746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015621 n) (A260651 (n + 2))
-
-end
-
-end A014997.P14093672826028163746
-
-/-! ## A014997.P2740973889605368767
-
-`A015933(n)%A260651(n+2)`
--/
-
-namespace A014997.P2740973889605368767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015933 n) (A260651 (n + 2))
-
-end
-
-end A014997.P2740973889605368767
-
 /-!
 # A014998: Inverse of 989th cyclotomic polynomial.
 
@@ -20907,21 +20746,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014998.P16160777490067649660
-
-/-! ## A014998.P5346068046949073452
-
-`A014256(A109167(2*n)%A095181(n+1))`
--/
-
-namespace A014998.P5346068046949073452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014256 (Int.tmod (A109167 (2 * n)) (A095181 (n + 1))).toNat
-
-end
-
-end A014998.P5346068046949073452
 
 /-!
 # A014999: Inverse of 990th cyclotomic polynomial.

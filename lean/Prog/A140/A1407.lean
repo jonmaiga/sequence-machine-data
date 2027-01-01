@@ -42,7 +42,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -71,7 +70,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -112,7 +110,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -601,21 +598,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A140704.P14661265314806620117
-
-/-! ## A140704.P6480799718208233510
-
-`A000292(A135539(n+1)%A075978(n))`
--/
-
-namespace A140704.P6480799718208233510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000292 (Int.tmod (A135539 (n + 1)) (A075978 n)).toNat
-
-end
-
-end A140704.P6480799718208233510
 
 /-!
 # A140705: A000012 * A051731^4.
@@ -3110,26 +3092,26 @@ theorem P2315291438354390300.correct : P2315291438354390300.Spec := by
 
 end A140725
 
-/-! ## A140725.P8540012672948872956
+/-! ## A140725.P6631925582319295668
 
-`round(3^((n-1)%or(2, n)))+abs(A091005(n))`
+`round(3^(n-1))+abs(A091005(n))`
 -/
 
-namespace A140725.P8540012672948872956
+namespace A140725.P6631925582319295668
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((3 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (Nat.lor 2 n : ℤ) : ℤ)) + |A091005 n|
+  SequenceMachineLib.roundAway ((3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)) + |A091005 n|
 
 end
 
-end A140725.P8540012672948872956
+end A140725.P6631925582319295668
 
 namespace A140725
 
-/-- `round(3^((n-1)%or(2, n)))+abs(A091005(n))` -/
-def P8540012672948872956.Spec : Prop :=
-  ∀ n, P8540012672948872956.a n = A140725 n
+/-- `round(3^(n-1))+abs(A091005(n))` -/
+def P6631925582319295668.Spec : Prop :=
+  ∀ n, P6631925582319295668.a n = A140725 n
 
 end A140725
 
@@ -3325,29 +3307,6 @@ namespace A140725
 /-- `A110593(n+1)%A140796(n)` -/
 def P11468630367554565276.Spec : Prop :=
   ∀ n, P11468630367554565276.a n = A140725 n
-
-end A140725
-
-/-! ## A140725.P13501906831733025848
-
-`round(A277104(n+1)/81)+abs(A091005(n))`
--/
-
-namespace A140725.P13501906831733025848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((A277104 (n + 1) : ℚ) / 81) + |A091005 n|
-
-end
-
-end A140725.P13501906831733025848
-
-namespace A140725
-
-/-- `round(A277104(n+1)/81)+abs(A091005(n))` -/
-def P13501906831733025848.Spec : Prop :=
-  ∀ n, P13501906831733025848.a n = A140725 n
 
 end A140725
 
@@ -6811,21 +6770,6 @@ end
 
 end A140750.P4863543996833248092
 
-/-! ## A140750.P6915608399924774731
-
-`A355773(A249095(n)%A249092(n+1))`
--/
-
-namespace A140750.P6915608399924774731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A355773 (Int.tmod (A249095 n) (A249092 (n + 1))).toNat
-
-end
-
-end A140750.P6915608399924774731
-
 /-!
 # A140751: Triangle read by rows, X^n * [1,0,0,0,...] where X = an infinite tridiagonal matrix with (1,0,1,0,1,...) in the main and subdiagonals and (1,1,1,...) in the subsubdiagonal.
 
@@ -7081,21 +7025,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A140752.P15387512771141636365
-
-/-! ## A140752.P14379428247725843920
-
-`A138394(A275164(n+1)%A138400(n+1))`
--/
-
-namespace A140752.P14379428247725843920
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A138394 (Int.tmod (A275164 (n + 1)) (A138400 (n + 1))).toNat
-
-end
-
-end A140752.P14379428247725843920
 
 /-!
 # A140753: Subsequence of elements of A005179 that appear in A134865.
@@ -7920,6 +7849,29 @@ def P6014466670131005258.Spec : Prop :=
 
 end A140757
 
+/-! ## A140757.P8088502524334874650
+
+`a(n-1)+A140756(n+1)` with `a(0)=1`
+-/
+
+namespace A140757.P8088502524334874650
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + A140756 (n + 1)
+
+end
+
+end A140757.P8088502524334874650
+
+namespace A140757
+
+/-- `a(n-1)+A140756(n+1)` -/
+def P8088502524334874650.Spec : Prop :=
+  ∀ n, P8088502524334874650.a n = A140757 (n + 1)
+
+end A140757
+
 /-! ## A140757.P6145836599229413801
 
 `∑[(and(2, comp[∑[n]]+n)-1)*A002260(n+1)]`
@@ -8009,32 +7961,6 @@ namespace A140757
 /-- `∑[-A140756(comp[∑[n]])]` -/
 def P8789962338850778301.Spec : Prop :=
   ∀ n, P8789962338850778301.a n = A140757 (n + 1)
-
-end A140757
-
-/-! ## A140757.P14757369223452241513
-
-`a(n-1)+A140756(n+1)%record[A000010(n+1)]` with `a(0)=1`
--/
-
-namespace A140757.P14757369223452241513
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A140756 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A140757.P14757369223452241513
-
-namespace A140757
-
-/-- `a(n-1)+A140756(n+1)%record[A000010(n+1)]` -/
-def P14757369223452241513.Spec : Prop :=
-  ∀ n, P14757369223452241513.a n = A140757 (n + 1)
 
 end A140757
 
@@ -8286,29 +8212,6 @@ namespace A140758
 /-- `ceil(n*atan(n-2+ϕ))` -/
 def P5463983379171133692.Spec : Prop :=
   ∀ n, P5463983379171133692.a n = A140758 n
-
-end A140758
-
-/-! ## A140758.P16165684148905135167
-
-`floor(2*n*atan(1))%(2*n+1)`
--/
-
-namespace A140758.P16165684148905135167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(2 * n : ℝ) * Real.arctan (1 : ℝ)⌋ (2 * n + 1 : ℤ)
-
-end
-
-end A140758.P16165684148905135167
-
-namespace A140758
-
-/-- `floor(2*n*atan(1))%(2*n+1)` -/
-def P16165684148905135167.Spec : Prop :=
-  ∀ n, P16165684148905135167.a n = A140758 n
 
 end A140758
 

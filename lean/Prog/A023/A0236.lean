@@ -75,6 +75,7 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -95,7 +96,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -12658,21 +12658,6 @@ end A023678.P1830621136534885682
 
 The programs for A023679, there is no canonical definition to state claims against.
 -/
-
-/-! ## A023679.P13267968364384267335
-
-`A106312(A325360(n+1)%A374337(2*n+5))`
--/
-
-namespace A023679.P13267968364384267335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A106312 (Int.tmod (A325360 (n + 1)) (A374337 (2 * n + 5))).toNat
-
-end
-
-end A023679.P13267968364384267335
 
 /-! ## A023679.P13648002998508648114
 

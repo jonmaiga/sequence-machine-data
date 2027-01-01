@@ -10,7 +10,6 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -30,6 +29,7 @@ import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
@@ -677,21 +677,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278108.P4055946406286268269
-
-/-! ## A278108.P8793865899458123497
-
-`A065120(A107326(n+1)%A093037(3*(n+1)))`
--/
-
-namespace A278108.P8793865899458123497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065120 (Int.tmod (A107326 (n + 1)) (A093037 (3 * (n + 1)))).toNat
-
-end
-
-end A278108.P8793865899458123497
 
 /-!
 # A278109: Irregular triangle read by rows: T(n,k) = floor(n/prime(k)^2) for 1 <= prime(k)^2 <= n.
@@ -6725,16 +6710,16 @@ end
 
 end A278169.P8443901185759468575
 
-/-! ## A278169.P2755876126136249439
+/-! ## A278169.P1961415384177381404
 
-`char[A278503(C(n+1, 2)+1)%(n+2)²-1]`
+`char[A278503(C(n+1, 2)+1)-1]`
 -/
 
-namespace A278169.P2755876126136249439
+namespace A278169.P1961415384177381404
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A278503 (Nat.choose (n + 1) 2 + 1)) ((n + 2) ^ 2 : ℤ) - 1
+  A278503 (Nat.choose (n + 1) 2 + 1) - 1
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -6742,7 +6727,7 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A278169.P2755876126136249439
+end A278169.P1961415384177381404
 
 /-! ## A278169.P17022128447035364128
 

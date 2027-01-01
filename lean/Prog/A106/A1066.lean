@@ -12062,21 +12062,6 @@ end
 
 end A106693.P18413500841312334737
 
-/-! ## A106693.P15600445915813596529
-
-`A186412(A137843(2*n+1)%A045345(n+2))`
--/
-
-namespace A106693.P15600445915813596529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A186412 (Int.tmod (A137843 (2 * n + 1)) (A045345 (n + 2))).toNat
-
-end
-
-end A106693.P15600445915813596529
-
 /-! ## A106693.P3370489432061770131
 
 `A013632(and(A200926(2*(n+2)), A225770(2*n+1)))`
@@ -12214,21 +12199,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A106698.P12744229565412379633
-
-/-! ## A106698.P15273555702680902083
-
-`A274528(A194868(n+1)%A030052(n+1))`
--/
-
-namespace A106698.P15273555702680902083
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274528 (Int.tmod (A194868 (n + 1)) (A030052 (n + 1))).toNat
-
-end
-
-end A106698.P15273555702680902083
 
 /-! ## A106698.P15415424925068325137
 

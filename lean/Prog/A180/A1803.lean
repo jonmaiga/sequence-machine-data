@@ -4024,21 +4024,6 @@ end
 
 end A180344.P11690963892059884689
 
-/-! ## A180344.P1953457423082418793
-
-`A243749(n+3)%A153406(A000991(n))`
--/
-
-namespace A180344.P1953457423082418793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243749 (n + 3)) (A153406 (A000991 n).toNat)
-
-end
-
-end A180344.P1953457423082418793
-
 /-! ## A180344.P12642616526681413179
 
 `A089608(A195278(n+1))*A243749(n+3)`
@@ -4757,36 +4742,6 @@ def P37795036942639152.Spec : Prop :=
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P37795036942639152.correct : P37795036942639152.Spec := by
   sequence_tactic Tactics.unfold_norm_num [A180354] [A180354.P37795036942639152.a, A180354.P5694400749555281173.a] []
-
-end A180354
-
-/-! ## A180354.P6378752114113687536
-
-`(4+n%comp[∑[n]]*n²)*n`
--/
-
-namespace A180354.P6378752114113687536
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (4 + n % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n * n ^ 2) * n
-
-end
-
-end A180354.P6378752114113687536
-
-namespace A180354
-
-/-- `(4+n%comp[∑[n]]*n²)*n` -/
-def P6378752114113687536.Spec : Prop :=
-  ∀ n, (P6378752114113687536.a n : ℤ) = A180354 n
 
 end A180354
 

@@ -47,9 +47,8 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C005
+import Seq.B001.C004
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
@@ -3784,21 +3783,6 @@ end
 
 end A365830.P8626540308731626540
 
-/-! ## A365830.P3702993032106291233
-
-`A325798(n+1)%A002189(n)`
--/
-
-namespace A365830.P3702993032106291233
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325798 (n + 1)) (A002189 n)
-
-end
-
-end A365830.P3702993032106291233
-
 /-! ## A365830.P876118438971951831
 
 `A325798(A325794(A325780(n+1))+n)`
@@ -4539,7 +4523,7 @@ end A365844
 /-!
 # A365845: Expansion of (1/x) * Series_Reversion( x*(1-x)^5/(1+x)^3 ).
 
-The programs for A365845, the canonical program `A365845.P10430551511783894178` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365845 has offset 0).
+The programs for A365845, the canonical program `A365845.P10430551511783894178` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365845 has offset 0).
 
 The definition of A365845 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4548,7 +4532,7 @@ The definition of A365845 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/(n+1)*∑{#}[n, C(5*n+#+4, #)*C(3*(n+1), n-#)]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A365845
@@ -4562,7 +4546,7 @@ end A365845
 /-!
 # A365846: Expansion of (1/x) * Series_Reversion( x*(1-x)^3/(1+x)^4 ).
 
-The programs for A365846, the canonical program `A365846.P5333320014079457197` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365846 has offset 0).
+The programs for A365846, the canonical program `A365846.P5333320014079457197` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365846 has offset 0).
 
 The definition of A365846 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4571,7 +4555,7 @@ The definition of A365846 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/(n+1)*∑{#}[n, C(3*n+#+2, #)*C(4*(n+1), n-#)]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A365846
@@ -4585,7 +4569,7 @@ end A365846
 /-!
 # A365847: Expansion of (1/x) * Series_Reversion( x*(1-x)^4/(1+x)^4 ).
 
-The programs for A365847, the canonical program `A365847.P17180918797090149791` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365847 has offset 0).
+The programs for A365847, the canonical program `A365847.P17180918797090149791` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365847 has offset 0).
 
 The definition of A365847 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4594,7 +4578,7 @@ The definition of A365847 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/(n+1)*∑{#}[n, C(4*n+#+3, #)*C(4*(n+1), n-#)]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A365847
@@ -4608,7 +4592,7 @@ end A365847
 /-!
 # A365848: Expansion of (1/x) * Series_Reversion( x*(1-x)^5/(1+x)^4 ).
 
-The programs for A365848, the canonical program `A365848.P4191451388274570566` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365848 has offset 0).
+The programs for A365848, the canonical program `A365848.P4191451388274570566` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365848 has offset 0).
 
 The definition of A365848 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4617,7 +4601,7 @@ The definition of A365848 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/(n+1)*∑{#}[n, C(5*n+#+4, #)*C(4*(n+1), n-#)]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A365848
@@ -6037,29 +6021,6 @@ def P14883380932903169649.Spec : Prop :=
 theorem P14883380932903169649.correct : P14883380932903169649.Spec := by
   intro n
   simp only [A365867, Nat.add_sub_cancel]
-
-end A365867
-
-/-! ## A365867.P940375257540653210
-
-`A068140(A184522(n+1)%A003216(n+5))`
--/
-
-namespace A365867.P940375257540653210
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068140 (Int.tmod (A184522 (n + 1)) (A003216 (n + 5))).toNat
-
-end
-
-end A365867.P940375257540653210
-
-namespace A365867
-
-/-- `A068140(A184522(n+1)%A003216(n+5))` -/
-def P940375257540653210.Spec : Prop :=
-  ∀ n, P940375257540653210.a n = A365867 (n + 1)
 
 end A365867
 

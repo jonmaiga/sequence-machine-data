@@ -2667,24 +2667,6 @@ end
 
 end A155833.P8577535115489203432
 
-/-! ## A155833.P16228906031314773919
-
-`p?[A032907(n+1)%A357030(n)²]`
--/
-
-namespace A155833.P16228906031314773919
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032907 (n + 1)) (A357030 n ^ 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A155833.P16228906031314773919
-
 /-!
 # A155836: 2^(2^n) mod n.
 

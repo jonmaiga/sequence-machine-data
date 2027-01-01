@@ -48,7 +48,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -6990,29 +6989,6 @@ namespace A324161
 /-- `A000194(n²)-floor(n/10)` -/
 def P3252072542585215079.Spec : Prop :=
   ∀ n, P3252072542585215079.a n = A324161 n
-
-end A324161
-
-/-! ## A324161.P6842704797052088832
-
-`n%A004277(n²+1)-floor(n/10)`
--/
-
-namespace A324161.P6842704797052088832
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (n : ℤ) (A004277 (n ^ 2 + 1)) - ⌊(n : ℚ) / 10⌋
-
-end
-
-end A324161.P6842704797052088832
-
-namespace A324161
-
-/-- `n%A004277(n²+1)-floor(n/10)` -/
-def P6842704797052088832.Spec : Prop :=
-  ∀ n, P6842704797052088832.a n = A324161 n
 
 end A324161
 

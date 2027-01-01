@@ -6462,36 +6462,6 @@ end
 
 end A238099.P15196623827210670051
 
-/-! ## A238099.P9355279531283925100
-
-`A163393(n+2)%A163401(n+1)`
--/
-
-namespace A238099.P9355279531283925100
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A163393 (n + 2)) (A163401 (n + 1))
-
-end
-
-end A238099.P9355279531283925100
-
-/-! ## A238099.P3652154718715443639
-
-`sqrt(A163392(n+2))%A163401(n+1)`
--/
-
-namespace A238099.P3652154718715443639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A163392 (n + 2) : ℝ))) (A163401 (n + 1))
-
-end
-
-end A238099.P3652154718715443639
-
 /-! ## A238099.P1706037659869959607
 
 `A163393(n+2)+A000007((1-6*n)²)`

@@ -84,6 +84,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -3774,35 +3775,6 @@ def P14991557331929056027.Spec : Prop :=
 
 end A365645
 
-/-! ## A365645.P11926596547775519643
-
-`round(∑[10^((n-1)%(n+2))])*∑[n]`
--/
-
-namespace A365645.P11926596547775519643
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (10 : ℚ) ^ (Int.tmod ((n : ℤ) - 1) (n + 2 : ℤ) : ℤ)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j) * ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ)
-
-end
-
-end A365645.P11926596547775519643
-
-namespace A365645
-
-/-- `round(∑[10^((n-1)%(n+2))])*∑[n]` -/
-def P11926596547775519643.Spec : Prop :=
-  ∀ n, P11926596547775519643.a n = A365645 n
-
-end A365645
-
 /-! ## A365645.P16681619129967371060
 
 `∑[n]*A002275(n)`
@@ -5679,29 +5651,6 @@ def P6053629051487311761.Spec : Prop :=
 
 end A365674
 
-/-! ## A365674.P6941852957957106565
-
-`A371186(A001498(n)%A280102(n))`
--/
-
-namespace A365674.P6941852957957106565
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A371186 (Int.tmod (A001498 n) (A280102 n)).toNat
-
-end
-
-end A365674.P6941852957957106565
-
-namespace A365674
-
-/-- `A371186(A001498(n)%A280102(n))` -/
-def P6941852957957106565.Spec : Prop :=
-  ∀ n, P6941852957957106565.a n = A365674 n
-
-end A365674
-
 /-! ## A365674.P9017617207285621209
 
 `A096078(n)-A096094(A000700(3*(n+1)))`
@@ -7159,12 +7108,12 @@ end A365686.P12045700594408532315
 The programs for A365687, there is no canonical definition to state claims against.
 -/
 
-/-! ## A365687.P16443175714637569008
+/-! ## A365687.P2229801584268754869
 
-`(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]/A109673(∏{p}[n+1, 5%(#+4)])`
+`(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]/A109673(∏{p}[n+1, 5])`
 -/
 
-namespace A365687.P16443175714637569008
+namespace A365687.P2229801584268754869
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -7177,11 +7126,11 @@ def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) / (A109673 (∏ p ∈ Nat.primeFactors (f3 n), 5 % (p + 4)) : ℚ)
+  (n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) / (A109673 (∏ p ∈ Nat.primeFactors (f3 n), 5) : ℚ)
 
 end
 
-end A365687.P16443175714637569008
+end A365687.P2229801584268754869
 
 /-! ## A365687.P7799321270033319034
 

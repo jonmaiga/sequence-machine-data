@@ -100,7 +100,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -9603,21 +9602,6 @@ end A089177.P16643829533139701727
 
 The programs for A089178, there is no canonical definition to state claims against.
 -/
-
-/-! ## A089178.P11970907120424491989
-
-`A256544(A321878(n)%A095377(n+1))`
--/
-
-namespace A089178.P11970907120424491989
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256544 (Int.tmod (A321878 n) (A095377 (n + 1))).toNat
-
-end
-
-end A089178.P11970907120424491989
 
 /-! ## A089178.P9945930507772311893
 

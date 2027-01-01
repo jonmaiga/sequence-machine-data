@@ -2606,21 +2606,6 @@ end
 
 end A341024.P11815820735734573966
 
-/-! ## A341024.P6671906240301800799
-
-`A000161(A096690(n+1)%A096660(n+4))`
--/
-
-namespace A341024.P6671906240301800799
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000161 (Int.tmod (A096690 (n + 1)) (A096660 (n + 4))).toNat
-
-end
-
-end A341024.P6671906240301800799
-
 /-! ## A341024.P4483853236149441117
 
 `A359430(((2*n+1)*gcd(n, C(2, n²))+n-1)*2*(n+1))`
@@ -2752,21 +2737,6 @@ end A341025.P8803860138840552882
 
 The programs for A341026, there is no canonical definition to state claims against.
 -/
-
-/-! ## A341026.P9073708082451306192
-
-`A341027(A052419(n+1)%A124132(n+4))`
--/
-
-namespace A341026.P9073708082451306192
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A341027 ((Int.tmod (A052419 (n + 1)) (A124132 (n + 4))).toNat + 220)
-
-end
-
-end A341026.P9073708082451306192
 
 /-! ## A341026.P6134427310857950702
 
@@ -3089,36 +3059,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A341035.P7934962737835099148
-
-/-! ## A341035.P11667595529299599037
-
-`A341034(n+1)%A066085(n+1)`
--/
-
-namespace A341035.P11667595529299599037
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341034 (n + 1)) (A066085 (n + 1))
-
-end
-
-end A341035.P11667595529299599037
-
-/-! ## A341035.P11327633683363734322
-
-`A341034(1+n)%A007088(A055235(n))`
--/
-
-namespace A341035.P11327633683363734322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341034 (1 + n)) (A007088 (A055235 n).toNat)
-
-end
-
-end A341035.P11327633683363734322
 
 /-! ## A341035.P908683779933858808
 

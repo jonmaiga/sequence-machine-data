@@ -85,7 +85,6 @@ import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
-import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -11034,23 +11033,23 @@ end
 
 end A345383.P5975781694847446679
 
-/-! ## A345383.P7091840441868268894
+/-! ## A345383.P3709490741479894816
 
-`2^(∑[n]-n%11)-A317631(A038146(n+1))`
+`2^(∑[n]-n)-A317631(A038146(n+1))`
 -/
 
-namespace A345383.P7091840441868268894
+namespace A345383.P3709490741479894816
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - ((n % 11 : ℕ) : ℤ) : ℤ) - (A317631 (A038146 (n + 1)).toNat : ℚ)
+  (2 : ℚ) ^ (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (n : ℤ) : ℤ) - (A317631 (A038146 (n + 1)).toNat : ℚ)
 
 end
 
-end A345383.P7091840441868268894
+end A345383.P3709490741479894816
 
 /-!
 # A345386: Non-palindromes whose largest proper divisor is a nontrivial (not a single-digit) palindrome.
@@ -11123,21 +11122,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A345388.P15999968228606800245
-
-/-! ## A345388.P6991679942540184755
-
-`A080843(A091263(n+4)%A106312(3*n+2))`
--/
-
-namespace A345388.P6991679942540184755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080843 (Int.tmod (A091263 (n + 4)) (A106312 (3 * n + 2))).toNat
-
-end
-
-end A345388.P6991679942540184755
 
 /-! ## A345388.P11415234052225728321
 

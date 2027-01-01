@@ -8749,29 +8749,6 @@ theorem P636957110904328099.correct : P636957110904328099.Spec := by
 
 end A288575
 
-/-! ## A288575.P302486856096473721
-
-`A104324(n%A064804(n))+a(n-1)` with `a(0)=0`
--/
-
-namespace A288575.P302486856096473721
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A104324 (Int.tmod (n : ℤ) (A064804 n)).toNat + a (n - 1)
-
-end
-
-end A288575.P302486856096473721
-
-namespace A288575
-
-/-- `A104324(n%A064804(n))+a(n-1)` -/
-def P302486856096473721.Spec : Prop :=
-  ∀ n, P302486856096473721.a n = A288575 n
-
-end A288575
-
 /-! ## A288575.P15653143238862610506
 
 `∑[A213911(A004956(n))+A213911(n)]`

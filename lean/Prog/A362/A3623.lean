@@ -5459,27 +5459,6 @@ end
 end A362372.P5744809701805969338
 
 /-!
-# A362373: a(0) = 0; for n > 0, if n appears in the sequence then a(n) is the sum of the indices of all previous appearances of n. Otherwise a(n) = a(n-1) - n if nonnegative and not already in the sequence, otherwise a(n) = a(n-1) + n.
-
-The programs for A362373, there is no canonical definition to state claims against.
--/
-
-/-! ## A362373.P13178524199590435820
-
-`A340612(A263273(n)%A075029(n+1))`
--/
-
-namespace A362373.P13178524199590435820
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340612 (Int.tmod (A263273 n) (A075029 (n + 1))).toNat
-
-end
-
-end A362373.P13178524199590435820
-
-/-!
 # A362374: Number of solutions of y^2 + y = x^3 + x where x and y are in GF(2^n).
 
 The programs for A362374, the canonical program `A362374.P1336041189902333353` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362374 has offset 1).

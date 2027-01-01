@@ -95,7 +95,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -3147,60 +3146,6 @@ end A302433.P6550877036228476650
 The programs for A302436, there is no canonical definition to state claims against.
 -/
 
-/-! ## A302436.P8942145756234826850
-
-`A283167(A090077(n)%p?[A064665(n+1)])`
--/
-
-namespace A302436.P8942145756234826850
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064665 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283167 (Int.tmod (A090077 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
-
-end
-
-end A302436.P8942145756234826850
-
-/-! ## A302436.P1748532376821385247
-
-`A283167(A090077(n))%record[A300291(n+2)]`
--/
-
-namespace A302436.P1748532376821385247
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300291 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A283167 (A090077 n).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A302436.P1748532376821385247
-
-/-! ## A302436.P13100678327428640768
-
-`A283167(A325402(n))%record[A300291(n+2)]`
--/
-
-namespace A302436.P13100678327428640768
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300291 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A283167 (A325402 n).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
-
-end
-
-end A302436.P13100678327428640768
-
 /-! ## A302436.P68441349609471780
 
 `A001221(A087384(n+2))*A283167(A325402(n))`
@@ -4780,21 +4725,6 @@ end
 
 end A302460.P5949726120819659021
 
-/-! ## A302460.P2821141339416661106
-
-`A303242(n+1)%A034313(n)`
--/
-
-namespace A302460.P2821141339416661106
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303242 (n + 1)) (A034313 n)
-
-end
-
-end A302460.P2821141339416661106
-
 /-! ## A302460.P2144231061115723535
 
 `A303242(A242474(n+1))`
@@ -5166,21 +5096,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302472.P5159944447554638160
-
-/-! ## A302472.P13867719769476732985
-
-`A303254(n+1)%A002920(n)`
--/
-
-namespace A302472.P13867719769476732985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303254 (n + 1)) (A002920 n)
-
-end
-
-end A302472.P13867719769476732985
 
 /-! ## A302472.P2462209524248265183
 

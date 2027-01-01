@@ -95,7 +95,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -4865,52 +4864,6 @@ namespace A160825
 /-- `A160824(n+1)+a(A028310(n)-1)` -/
 def P17331565656483710266.Spec : Prop :=
   ∀ n, P17331565656483710266.a n = A160825 (n + 1)
-
-end A160825
-
-/-! ## A160825.P4067859799712782700
-
-`a(n-1)+A160824(n+1)%(A175660(n)+A027934(n))` with `a(0)=1, a(1)=6`
--/
-
-namespace A160825.P4067859799712782700
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6] fun n a =>
-  a (n - 1) + Int.tmod (A160824 (n + 1)) (A175660 n + A027934 n)
-
-end
-
-end A160825.P4067859799712782700
-
-namespace A160825
-
-/-- `a(n-1)+A160824(n+1)%(A175660(n)+A027934(n))` -/
-def P4067859799712782700.Spec : Prop :=
-  ∀ n, P4067859799712782700.a n = A160825 (n + 1)
-
-end A160825
-
-/-! ## A160825.P14541068814097850190
-
-`a(n-1)+A160824(n+1)%A077985(n)` with `a(0)=1, a(1)=6`
--/
-
-namespace A160825.P14541068814097850190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6] fun n a =>
-  a (n - 1) + Int.tmod (A160824 (n + 1)) (A077985 n)
-
-end
-
-end A160825.P14541068814097850190
-
-namespace A160825
-
-/-- `a(n-1)+A160824(n+1)%A077985(n)` -/
-def P14541068814097850190.Spec : Prop :=
-  ∀ n, P14541068814097850190.a n = A160825 (n + 1)
 
 end A160825
 

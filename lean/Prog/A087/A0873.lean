@@ -5844,36 +5844,6 @@ end A087363.P9402792088037490444
 The programs for A087364, there is no canonical definition to state claims against.
 -/
 
-/-! ## A087364.P5663325971250590491
-
-`A256048(A056525(n+1)%A128945(n+1))`
--/
-
-namespace A087364.P5663325971250590491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256048 (Int.tmod (A056525 (n + 1)) (A128945 (n + 1))).toNat
-
-end
-
-end A087364.P5663325971250590491
-
-/-! ## A087364.P17733708436268708987
-
-`A256048(A056525(n+1)%A303500(n))`
--/
-
-namespace A087364.P17733708436268708987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A256048 (Int.tmod (A056525 (n + 1)) (A303500 n)).toNat
-
-end
-
-end A087364.P17733708436268708987
-
 /-! ## A087364.P4718605992987406692
 
 `A003967(A256048(n+1))`
@@ -6971,21 +6941,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A087372.P18063860364663649847
-
-/-! ## A087372.P213676496759510001
-
-`A087508(A052126(2*n+5)%A077797(2*n+1))`
--/
-
-namespace A087372.P213676496759510001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087508 (Int.tmod (A052126 (2 * n + 5)) (A077797 (2 * n + 1))).toNat
-
-end
-
-end A087372.P213676496759510001
 
 /-! ## A087372.P6591415352380085829
 

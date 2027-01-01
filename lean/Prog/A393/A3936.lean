@@ -2498,21 +2498,6 @@ end A393665.P9040727166549353170
 The programs for A393670, there is no canonical definition to state claims against.
 -/
 
-/-! ## A393670.P18018559444205208467
-
-`A001402(A237260(n+1)%A324840(n+1))`
--/
-
-namespace A393670.P18018559444205208467
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001402 (Int.tmod (A237260 (n + 1)) (A324840 (n + 1))).toNat
-
-end
-
-end A393670.P18018559444205208467
-
 /-! ## A393670.P15563996623042520291
 
 `A113452(A400111(2*(n+1)))+A028422(A178197(n))`

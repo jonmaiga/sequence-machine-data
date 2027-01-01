@@ -52,7 +52,6 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -873,21 +872,6 @@ end
 
 end A337618.P9986239073234732899
 
-/-! ## A337618.P12937356299016074485
-
-`A356233(A051037(n+1)%A255832(n+5))`
--/
-
-namespace A337618.P12937356299016074485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A356233 (Int.tmod (A051037 (n + 1)) (A255832 (n + 5))).toNat
-
-end
-
-end A337618.P12937356299016074485
-
 /-! ## A337618.P7136724074650732766
 
 `A001055(lt[A304714(n+2), A329071(n+1)])`
@@ -1397,24 +1381,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A337627.P1652286378320338369
-
-/-! ## A337627.P13583101252585616733
-
-`A335670(∑[and(1, n)+1]%A141464(n+1))`
--/
-
-namespace A337627.P13583101252585616733
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.land 1 n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335670 (Int.tmod ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) (A141464 (n + 1))).toNat
-
-end
-
-end A337627.P13583101252585616733
 
 /-!
 # A337628: Odd composite integers m such that U(m)^2 == 1 (mod m) and V(m) == 5 (mod m), where U(m) and V(m) are the m-th generalized Lucas and Pell-Lucas numbers of parameters a=5 and b=-1, respectively.
@@ -5457,24 +5423,6 @@ end
 
 end A337684.P1903979873197857706
 
-/-! ## A337684.P2977156189369646815
-
-`C(n+1-∏{e}[n+1, #+1], 2)%A158901(n+1)²-A337679(n+1)`
--/
-
-namespace A337684.P2977156189369646815
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.choose ((n + 1 : ℤ) - ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ)).toNat 2 : ℤ) (A158901 (n + 1) ^ 2) - A337679 (n + 1)
-
-end
-
-end A337684.P2977156189369646815
-
 /-! ## A337684.P3941659337919296083
 
 `A161680(A049820(n+1))-A337679(n+1)`
@@ -6274,66 +6222,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A337694.P8414394840409044009
-
-/-! ## A337694.P9172798922872330195
-
-`A328336(n+1)%A033650(n)`
--/
-
-namespace A337694.P9172798922872330195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328336 (n + 1)) (A033650 n)
-
-end
-
-end A337694.P9172798922872330195
-
-/-! ## A337694.P1379448611494667899
-
-`A328336(n+1)%A005522(n)`
--/
-
-namespace A337694.P1379448611494667899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328336 (n + 1)) (A005522 n)
-
-end
-
-end A337694.P1379448611494667899
-
-/-! ## A337694.P5639767555319260727
-
-`A328336(n+1)%A005248(n)`
--/
-
-namespace A337694.P5639767555319260727
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328336 (n + 1)) (A005248 n)
-
-end
-
-end A337694.P5639767555319260727
-
-/-! ## A337694.P7287571641633481652
-
-`A328336(n+1)%A001550(n)`
--/
-
-namespace A337694.P7287571641633481652
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328336 (n + 1)) (A001550 n)
-
-end
-
-end A337694.P7287571641633481652
 
 /-! ## A337694.P15639710767820513224
 

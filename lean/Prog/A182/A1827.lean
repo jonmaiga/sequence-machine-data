@@ -7929,21 +7929,6 @@ end
 
 end A182740.P4352278997930482274
 
-/-! ## A182740.P2883562914923880017
-
-`A007814(A247813(2*n+3)%A355602(n+1))`
--/
-
-namespace A182740.P2883562914923880017
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007814 (Int.tmod (A247813 (2 * n + 3)) (A355602 (n + 1))).toNat
-
-end
-
-end A182740.P2883562914923880017
-
 /-! ## A182740.P15423298218065467067
 
 `val(A247813(2*n+3), A000005(A144487(n+1)))`
@@ -13005,35 +12990,6 @@ theorem P5824549114817049724.correct : P5824549114817049724.Spec := by
 
 end A182769
 
-/-! ## A182769.P17533979068112088906
-
-`∑[(Δ[floor(n/sqrt(2))]+2)%4]`
--/
-
-namespace A182769.P17533979068112088906
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.sqrt (2 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f2 (n + 1) - f2 n + 2) 4
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A182769.P17533979068112088906
-
-namespace A182769
-
-/-- `∑[(Δ[floor(n/sqrt(2))]+2)%4]` -/
-def P17533979068112088906.Spec : Prop :=
-  ∀ n, P17533979068112088906.a n = A182769 (n + 1)
-
-end A182769
-
 /-! ## A182769.P17247839996156162168
 
 `comp[floor(n*sqrt(2))+n]-xor(n, -1)`
@@ -13058,36 +13014,6 @@ namespace A182769
 /-- `comp[floor(n*sqrt(2))+n]-xor(n, -1)` -/
 def P17247839996156162168.Spec : Prop :=
   ∀ n, P17247839996156162168.a n = A182769 (n + 1)
-
-end A182769
-
-/-! ## A182769.P2866311035476680761
-
-`∑[(1+char[floor(n*sqrt(2))])%3]+n`
--/
-
-namespace A182769.P2866311035476680761
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (2 : ℝ)⌋
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (1 + (if ∃ j, f2 j = (n : ℤ) then 1 else 0)) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + n
-
-end
-
-end A182769.P2866311035476680761
-
-namespace A182769
-
-/-- `∑[(1+char[floor(n*sqrt(2))])%3]+n` -/
-def P2866311035476680761.Spec : Prop :=
-  ∀ n, (P2866311035476680761.a n : ℤ) = A182769 (n + 1)
 
 end A182769
 

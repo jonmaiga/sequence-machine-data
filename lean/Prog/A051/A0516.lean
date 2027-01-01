@@ -41,7 +41,6 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -702,21 +701,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051602.P16600007952054280601
-
-/-! ## A051602.P241112033656888171
-
-`A348469(n)%(2*n+1)`
--/
-
-namespace A051602.P241112033656888171
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A348469 n) (2 * n + 1 : ℤ)
-
-end
-
-end A051602.P241112033656888171
 
 /-!
 # A051603: Expansion of square of g.f. for A051573.
@@ -7908,30 +7892,30 @@ theorem P7104359655006365426.correct : P7104359655006365426.Spec := by
 
 end A051633
 
-/-! ## A051633.P77322477619876321
+/-! ## A051633.P5452609072088947598
 
-`(a(n-1)+1)/(1-1/2)` with `a(0)=3`
+`a(n-1)+a(n-1)+2` with `a(0)=3`
 -/
 
-namespace A051633.P77322477619876321
+namespace A051633.P5452609072088947598
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [3] fun n a =>
-  (a (n - 1) + 1) / (1 - (1 : ℚ) / 2)
+def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
+  a (n - 1) + a (n - 1) + 2
 
 end
 
-end A051633.P77322477619876321
+end A051633.P5452609072088947598
 
 namespace A051633
 
-/-- `(a(n-1)+1)/(1-1/2)` -/
-def P77322477619876321.Spec : Prop :=
-  ∀ n, P77322477619876321.a n = (A051633 n : ℚ)
+/-- `a(n-1)+a(n-1)+2` -/
+def P5452609072088947598.Spec : Prop :=
+  ∀ n, (P5452609072088947598.a n : ℤ) = A051633 n
 
 /-- Found by the tactic `recursion_induction`. -/
-theorem P77322477619876321.correct : P77322477619876321.Spec := by
-  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P77322477619876321.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
+theorem P5452609072088947598.correct : P5452609072088947598.Spec := by
+  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P5452609072088947598.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A051633
 
@@ -7962,163 +7946,30 @@ theorem P15887122003377206091.correct : P15887122003377206091.Spec := by
 
 end A051633
 
-/-! ## A051633.P17335297458337202598
+/-! ## A051633.P15294556101468501272
 
-`abs(a(n-1)+a(n-1)+2)` with `a(0)=3`
+`3-(1-a(n-1)-a(n-1))` with `a(0)=3`
 -/
 
-namespace A051633.P17335297458337202598
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + (a (n - 1) + 2)
-
-end
-
-end A051633.P17335297458337202598
-
-namespace A051633
-
-/-- `abs(a(n-1)+a(n-1)+2)` -/
-def P17335297458337202598.Spec : Prop :=
-  ∀ n, (P17335297458337202598.a n : ℤ) = A051633 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P17335297458337202598.correct : P17335297458337202598.Spec := by
-  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P17335297458337202598.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A051633
-
-/-! ## A051633.P10912801519405890509
-
-`floor(a(n-1)+a(n-1)+2)` with `a(0)=3`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A051633.P10912801519405890509
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + (a (n - 1) + 2)
-
-end
-
-end A051633.P10912801519405890509
-
-namespace A051633
-
-/-- `floor(a(n-1)+a(n-1)+2)` -/
-def P10912801519405890509.Spec : Prop :=
-  ∀ n, (P10912801519405890509.a n : ℤ) = A051633 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P10912801519405890509.correct : P10912801519405890509.Spec := by
-  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P10912801519405890509.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A051633
-
-/-! ## A051633.P5839409582307621220
-
-`ceil(a(n-1)+a(n-1)+2)` with `a(0)=3`
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A051633.P5839409582307621220
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + (a (n - 1) + 2)
-
-end
-
-end A051633.P5839409582307621220
-
-namespace A051633
-
-/-- `ceil(a(n-1)+a(n-1)+2)` -/
-def P5839409582307621220.Spec : Prop :=
-  ∀ n, (P5839409582307621220.a n : ℤ) = A051633 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P5839409582307621220.correct : P5839409582307621220.Spec := by
-  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P5839409582307621220.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A051633
-
-/-! ## A051633.P16719154138639891524
-
-`round(a(n-1)+a(n-1)+2)` with `a(0)=3`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A051633.P16719154138639891524
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + (a (n - 1) + 2)
-
-end
-
-end A051633.P16719154138639891524
-
-namespace A051633
-
-/-- `round(a(n-1)+a(n-1)+2)` -/
-def P16719154138639891524.Spec : Prop :=
-  ∀ n, (P16719154138639891524.a n : ℤ) = A051633 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P16719154138639891524.correct : P16719154138639891524.Spec := by
-  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P16719154138639891524.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A051633
-
-/-! ## A051633.P13373881230548838639
-
-`a((n-1)%n)+a(n-1)+2` with `a(0)=3`
--/
-
-namespace A051633.P13373881230548838639
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
-  a (Int.tmod ((n : ℤ) - 1) (n : ℤ)).toNat + a (n - 1) + 2
-
-end
-
-end A051633.P13373881230548838639
-
-namespace A051633
-
-/-- `a((n-1)%n)+a(n-1)+2` -/
-def P13373881230548838639.Spec : Prop :=
-  ∀ n, (P13373881230548838639.a n : ℤ) = A051633 n
-
-end A051633
-
-/-! ## A051633.P11078863545237915395
-
-`3-((1-a(n-1))%a(n-1)-a(n-1))` with `a(0)=3`
--/
-
-namespace A051633.P11078863545237915395
+namespace A051633.P15294556101468501272
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  3 - (Int.tmod (1 - a (n - 1)) (a (n - 1)) - a (n - 1))
+  3 - (1 - a (n - 1) - a (n - 1))
 
 end
 
-end A051633.P11078863545237915395
+end A051633.P15294556101468501272
 
 namespace A051633
 
-/-- `3-((1-a(n-1))%a(n-1)-a(n-1))` -/
-def P11078863545237915395.Spec : Prop :=
-  ∀ n, P11078863545237915395.a n = A051633 n
+/-- `3-(1-a(n-1)-a(n-1))` -/
+def P15294556101468501272.Spec : Prop :=
+  ∀ n, P15294556101468501272.a n = A051633 n
+
+/-- Found by the tactic `recursion_induction`. -/
+theorem P15294556101468501272.correct : P15294556101468501272.Spec := by
+  sequence_tactic Tactics.recursion_induction [A051633] [A051633.P15294556101468501272.a, A051633.P11921586248056556725.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A051633
 
@@ -12753,23 +12604,23 @@ end
 
 end A051664.P13368501302619886151
 
-/-! ## A051664.P14253058355174809822
+/-! ## A051664.P552715729267079259
 
-`A346088((∏{p}[n+1, #]-1)%(n+1)+1)+A070536(n+1)`
+`A346088(∏{p}[n+1, #]-1+1)+A070536(n+1)`
 -/
 
-namespace A051664.P14253058355174809822
+namespace A051664.P552715729267079259
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A346088 (Int.tmod (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1) (n + 1 : ℤ) + 1).toNat + A070536 (n + 1)
+  A346088 (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1 + 1).toNat + A070536 (n + 1)
 
 end
 
-end A051664.P14253058355174809822
+end A051664.P552715729267079259
 
 /-! ## A051664.P17367405550654367936
 
@@ -19273,21 +19124,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051693.P7813267880321921712
-
-/-! ## A051693.P3097853937502320887
-
-`A070941(A372968(n+1)%A000978(3*n+2))`
--/
-
-namespace A051693.P3097853937502320887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070941 (Int.tmod (A372968 (n + 1)) (A000978 (3 * n + 2))).toNat
-
-end
-
-end A051693.P3097853937502320887
 
 /-! ## A051693.P9244803921787173654
 

@@ -3781,29 +3781,29 @@ theorem P363613384465024841.correct : P363613384465024841.Spec := by
 
 end A361025
 
-/-! ## A361025.P11273635102556055315
+/-! ## A361025.P8823798168662942759
 
-`(val(∑{d}[1+n, #], 2)+1-log2((xor(2*(n+1), 2*(n+1)-1)+1)/2))%(n+1)`
+`val(∑{d}[1+n, #], 2)+1-log2((xor(2*(n+1), 2*(n+1)-1)+1)/2)`
 -/
 
-namespace A361025.P11273635102556055315
+namespace A361025.P8823798168662942759
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   1 + n
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((SequenceMachineLib.valuation (∑ d ∈ Nat.divisors (f1 n), d) 2 + 1 : ℝ) - Real.logb 2 ((Int.xor (2 * (n + 1) : ℤ) ((2 * (n + 1) : ℤ) - 1) + 1 : ℚ) / 2 : ℝ))) (n + 1 : ℤ)
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (SequenceMachineLib.valuation (∑ d ∈ Nat.divisors (f1 n), d) 2 + 1 : ℝ) - Real.logb 2 ((Int.xor (2 * (n + 1) : ℤ) ((2 * (n + 1) : ℤ) - 1) + 1 : ℚ) / 2 : ℝ)
 
 end
 
-end A361025.P11273635102556055315
+end A361025.P8823798168662942759
 
 namespace A361025
 
-/-- `(val(∑{d}[1+n, #], 2)+1-log2((xor(2*(n+1), 2*(n+1)-1)+1)/2))%(n+1)` -/
-def P11273635102556055315.Spec : Prop :=
-  ∀ n, P11273635102556055315.a n = A361025 (n + 1)
+/-- `val(∑{d}[1+n, #], 2)+1-log2((xor(2*(n+1), 2*(n+1)-1)+1)/2)` -/
+def P8823798168662942759.Spec : Prop :=
+  ∀ n, P8823798168662942759.a n = (A361025 (n + 1) : ℝ)
 
 end A361025
 
@@ -5863,29 +5863,6 @@ namespace A361063
 /-- `∏{p}[n+1, A001157(val(n+1, #))]` -/
 def P6053315281851911721.Spec : Prop :=
   ∀ n, P6053315281851911721.a n = A361063 (n + 1)
-
-end A361063
-
-/-! ## A361063.P10671995405193728685
-
-`A001157(A072411(n+1)%A291718(n+3))`
--/
-
-namespace A361063.P10671995405193728685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001157 (Int.tmod (A072411 (n + 1)) (A291718 (n + 3))).toNat
-
-end
-
-end A361063.P10671995405193728685
-
-namespace A361063
-
-/-- `A001157(A072411(n+1)%A291718(n+3))` -/
-def P10671995405193728685.Spec : Prop :=
-  ∀ n, P10671995405193728685.a n = A361063 (n + 1)
 
 end A361063
 

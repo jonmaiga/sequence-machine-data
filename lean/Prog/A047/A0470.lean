@@ -100,7 +100,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
@@ -3244,21 +3243,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A047050.P13026189572562777465
-
-/-! ## A047050.P17402084705679199595
-
-`A050167(n)%A002907(n)`
--/
-
-namespace A047050.P17402084705679199595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A050167 n) (A002907 n)
-
-end
-
-end A047050.P17402084705679199595
 
 /-!
 # A047051: Prime alternating tangle types (of knots) with n crossings.

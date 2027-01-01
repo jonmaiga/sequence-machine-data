@@ -1394,27 +1394,6 @@ end
 end A166403.P16764010025443907751
 
 /-!
-# A166404: Self-inverse permutation of natural numbers obtained by exchanging the run lengths of adjacent runs of ones and zeros in the binary expansion of n, starting from the most significant run of 1's. (See the example lines).
-
-The programs for A166404, there is no canonical definition to state claims against.
--/
-
-/-! ## A166404.P15826400438125909326
-
-`A336963(A322464(n)%A054573(n+1))`
--/
-
-namespace A166404.P15826400438125909326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A336963 (Int.tmod (A322464 n) (A054573 (n + 1))).toNat
-
-end
-
-end A166404.P15826400438125909326
-
-/-!
 # A166405: Sum of those positive i <= 2n+1, for which J(i,2n+1)=-1. Here J(i,k) is the Jacobi symbol.
 
 The programs for A166405, there is no canonical definition to state claims against.
@@ -12894,50 +12873,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A166498.P15789587108358249194
-
-/-! ## A166498.P8459360190703832370
-
-`∪[A046030(n+1)%A001605(3*n+4), n²]`
--/
-
-namespace A166498.P8459360190703832370
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046030 (n + 1)) (A001605 (3 * n + 4))
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = x) n
-
-end
-
-end A166498.P8459360190703832370
-
-/-! ## A166498.P3880033975634568159
-
-`∪[(n+4)²%A280307(n+1), A046030(n+1)]`
--/
-
-namespace A166498.P3880033975634568159
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((n + 4) ^ 2 : ℤ) (A280307 (n + 1))
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046030 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A166498.P3880033975634568159
 
 /-!
 # A166499: Concatenation of the rightmost digit of the n-th prime and the leftmost digit of the (n+1)th prime.

@@ -2795,21 +2795,6 @@ end
 
 end A259039.P129047384330818765
 
-/-! ## A259039.P7979577953969065314
-
-`A329884(A060151(3*n+5)%A218207(n+5))`
--/
-
-namespace A259039.P7979577953969065314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329884 (Int.tmod (A060151 (3 * n + 5)) (A218207 (n + 5))).toNat
-
-end
-
-end A259039.P7979577953969065314
-
 /-!
 # A259040: Numbers k such that digital root of k is 3*(digital root of k-th prime).
 

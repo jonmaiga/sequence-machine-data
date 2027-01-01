@@ -5760,21 +5760,6 @@ end
 
 end A288058.P2543590156564131205
 
-/-! ## A288058.P16101679182530210784
-
-`A288129(n)%A119753(n+5)²`
--/
-
-namespace A288058.P16101679182530210784
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288129 n) (A119753 (n + 5) ^ 2)
-
-end
-
-end A288058.P16101679182530210784
-
 /-! ## A288058.P13988722023131577272
 
 `A288129(n)+A185284(A010893(n))`
@@ -5825,21 +5810,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288059.P128487593627187647
-
-/-! ## A288059.P1843650799280718085
-
-`A288130(n)%A119753(n+5)²`
--/
-
-namespace A288059.P1843650799280718085
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288130 n) (A119753 (n + 5) ^ 2)
-
-end
-
-end A288059.P1843650799280718085
 
 /-! ## A288059.P12515598029238459158
 
@@ -6661,21 +6631,6 @@ end
 
 end A288069.P6841075643551357771
 
-/-! ## A288069.P4565574569728982637
-
-`A007602(n+1)/A007954(A007602(n+1))%A180484(n+5)`
--/
-
-namespace A288069.P4565574569728982637
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A007602 (n + 1) : ℚ) / (Int.tmod (A007954 (A007602 (n + 1)).toNat) (A180484 (n + 5)) : ℚ)
-
-end
-
-end A288069.P4565574569728982637
-
 /-!
 # A288071: a(n) is the number of rooted maps with n edges and 4 faces on an orientable surface of genus 1.
 
@@ -7404,21 +7359,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288099.P8428461348977946765
-
-/-! ## A288099.P5020894764480430405
-
-`A288103(n+1)%A123660(n)`
--/
-
-namespace A288099.P5020894764480430405
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288103 (n + 1)) (A123660 (n + 35))
-
-end
-
-end A288099.P5020894764480430405
 
 /-! ## A288099.P17821331547597156714
 

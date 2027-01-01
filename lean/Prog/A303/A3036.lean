@@ -5525,21 +5525,6 @@ end
 
 end A303667.P15681131217449278178
 
-/-! ## A303667.P8813200583676570576
-
-`A006456(n%n²)+a(n-1)` with `a(0)=1`
--/
-
-namespace A303667.P8813200583676570576
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A006456 (n % n ^ 2) + a (n - 1)
-
-end
-
-end A303667.P8813200583676570576
-
 /-! ## A303667.P12756549015060082478
 
 `∑[A339419(n)+A339418(n)]`
@@ -5620,21 +5605,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A303667.P14729599805933031060
-
-/-! ## A303667.P14209869756548084761
-
-`A006456(n)+a(n-1)%A037444(n+1)` with `a(0)=1`
--/
-
-namespace A303667.P14209869756548084761
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A006456 n + Int.tmod (a (n - 1)) (A037444 (n + 1))
-
-end
-
-end A303667.P14209869756548084761
 
 /-!
 # A303668: Expansion of 1/((1 - x)*(2 - theta_2(sqrt(x))/(2*x^(1/8)))), where theta_2() is the Jacobi theta function.
@@ -5725,21 +5695,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A303668.P1392785196711028560
-
-/-! ## A303668.P6390501175344354021
-
-`a(n-1)+A023361(n)%A000032(n+2)` with `a(0)=1`
--/
-
-namespace A303668.P6390501175344354021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Int.tmod (A023361 n) (A000032 (n + 2))
-
-end
-
-end A303668.P6390501175344354021
 
 /-!
 # A303671: a(n) = [x^n] (6 / Sum_{k=0..n} (k+3)!*x^k)^(1/2).
@@ -5842,21 +5797,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303674.P9417157316168752048
-
-/-! ## A303674.P1830622767795207210
-
-`A003056(A318885(n+1)%A327919(n+1))`
--/
-
-namespace A303674.P1830622767795207210
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003056 (Int.tmod (A318885 (n + 1)) (A327919 (n + 1))).toNat
-
-end
-
-end A303674.P1830622767795207210
 
 /-! ## A303674.P11075319308266750729
 
@@ -7344,27 +7284,6 @@ end A303694.P48968785848452462
 
 The programs for A303695, there is no canonical definition to state claims against.
 -/
-
-/-! ## A303695.P1682050750044686936
-
-`(∑{p}[n+1, #]+1+n)%A336493(3*n+1)-∑{p}[n+1, C(#, n)]`
--/
-
-namespace A303695.P1682050750044686936
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ((∑ p ∈ Nat.primeFactors (f1 n), p + 1 + n : ℕ) : ℤ) (A336493 (3 * n + 1)) - ((∑ p ∈ Nat.primeFactors (f2 n), Nat.choose p n : ℕ) : ℤ)
-
-end
-
-end A303695.P1682050750044686936
 
 /-! ## A303695.P9281513885944557764
 

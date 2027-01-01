@@ -16,7 +16,7 @@ import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
@@ -56,7 +56,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2156,23 +2155,23 @@ end
 
 end A198590.P8988820988157944254
 
-/-! ## A198590.P13958818711873043646
+/-! ## A198590.P16592370486619516822
 
-`record[A093411(A062057(n+1)%A198588(n+1))]`
+`record[A093411(A062057(n+1))]`
 -/
 
-namespace A198590.P13958818711873043646
+namespace A198590.P16592370486619516822
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093411 (Int.tmod (A062057 (n + 1)) (A198588 (n + 1))).toNat
+  A093411 (A062057 (n + 1)).toNat
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
 
 end
 
-end A198590.P13958818711873043646
+end A198590.P16592370486619516822
 
 /-! ## A198590.P12176600973422897335
 

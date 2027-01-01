@@ -26,7 +26,6 @@ import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
@@ -881,21 +880,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331215.P1513038981812697659
-
-/-! ## A331215.P14226060814233614183
-
-`A276766(n+1)%A000217(A029611(n))`
--/
-
-namespace A331215.P14226060814233614183
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A276766 (n + 1)) (A000217 (A029611 n).toNat)
-
-end
-
-end A331215.P14226060814233614183
 
 /-! ## A331215.P5502996063036922118
 
@@ -2425,24 +2409,6 @@ end
 
 end A331246.P17439231713943874990
 
-/-! ## A331246.P10677870205979412534
-
-`Δ[A118103(n+1)%A229092(n+1)]`
--/
-
-namespace A331246.P10677870205979412534
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118103 (n + 1)) (A229092 (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A331246.P10677870205979412534
-
 /-! ## A331246.P3846378111422067153
 
 `A056556(A233473(n)+A000034(n))`
@@ -3539,21 +3505,6 @@ end
 
 end A331262.P3046532818969980529
 
-/-! ## A331262.P1075370955704917888
-
-`A067772(n+1)+A067772(n+1)%A000041(n)`
--/
-
-namespace A331262.P1075370955704917888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A067772 (n + 1) + Int.tmod (A067772 (n + 1)) (A000041 n)
-
-end
-
-end A331262.P1075370955704917888
-
 /-! ## A331262.P10589302487130356090
 
 `A047993(n+1)+A330644(n+1)-A000041(n+1)`
@@ -3607,21 +3558,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A331266.P9738384373288615349
-
-/-! ## A331266.P6186599518790980618
-
-`A331219(n+1)/A033677(A331219(n+1))%A002808(A008118(n))`
--/
-
-namespace A331266.P6186599518790980618
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A331219 (n + 1) : ℚ) / (Int.tmod (A033677 (A331219 (n + 1)).toNat) (A002808 (A008118 n).toNat) : ℚ)
-
-end
-
-end A331266.P6186599518790980618
 
 /-!
 # A331267: a(n) is the greatest divisor v of A331219(n) such that the binary representations of v and of A331219(n)/v have the same number of 0's and the same number of 1's.
@@ -5496,21 +5432,6 @@ end
 
 end A331284.P15974755268444720014
 
-/-! ## A331284.P2029906608282051775
-
-`A105560(A339877(n+1)%A361848(n+3))`
--/
-
-namespace A331284.P2029906608282051775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A105560 (Int.tmod (A339877 (n + 1)) (A361848 (n + 3))).toNat
-
-end
-
-end A331284.P2029906608282051775
-
 /-! ## A331284.P1076424321383346092
 
 `A105560(A336467(A122111(n+1)))`
@@ -6872,21 +6793,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331297.P10052279659322497951
-
-/-! ## A331297.P12102808749758503710
-
-`A194237(A061070(2*(n+3))+(A285329(n+1)+1)%A129079(2*n+5))`
--/
-
-namespace A331297.P12102808749758503710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194237 (A061070 (2 * (n + 3)) + Int.tmod (A285329 (n + 1) + 1) (A129079 (2 * n + 5))).toNat
-
-end
-
-end A331297.P12102808749758503710
 
 /-!
 # A331299: a(n) = min(n, A241909(n)).

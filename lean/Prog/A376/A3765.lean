@@ -37,7 +37,6 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
@@ -210,12 +209,12 @@ def P15753287643060630011.Spec : Prop :=
 
 end A376504
 
-/-! ## A376504.P17980562735927599460
+/-! ## A376504.P12980589082998010909
 
-`∏{p}[n+1, 2%#²]-(∑{e}[n+1, ceil(1/#)]+1)`
+`∏{p}[n+1, 2]-(∑{e}[n+1, ceil(1/#)]+1)`
 -/
 
-namespace A376504.P17980562735927599460
+namespace A376504.P12980589082998010909
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -225,17 +224,17 @@ def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 % p ^ 2 : ℕ) : ℤ) - (∑ p ∈ Nat.primeFactors (f2 n), ⌈1 / (Nat.factorization (f2 n) p : ℚ)⌉ + 1)
+  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - (∑ p ∈ Nat.primeFactors (f2 n), ⌈1 / (Nat.factorization (f2 n) p : ℚ)⌉ + 1)
 
 end
 
-end A376504.P17980562735927599460
+end A376504.P12980589082998010909
 
 namespace A376504
 
-/-- `∏{p}[n+1, 2%#²]-(∑{e}[n+1, ceil(1/#)]+1)` -/
-def P17980562735927599460.Spec : Prop :=
-  ∀ n, P17980562735927599460.a n = A376504 (n + 1)
+/-- `∏{p}[n+1, 2]-(∑{e}[n+1, ceil(1/#)]+1)` -/
+def P12980589082998010909.Spec : Prop :=
+  ∀ n, P12980589082998010909.a n = A376504 (n + 1)
 
 end A376504
 
@@ -705,21 +704,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A376505.P15974743480632020371
-
-/-! ## A376505.P1752138201954702689
-
-`A029837(A014649(n+1)%A219939(2*n+3))`
--/
-
-namespace A376505.P1752138201954702689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029837 (Int.tmod (A014649 (n + 1)) (A219939 (2 * n + 3))).toNat
-
-end
-
-end A376505.P1752138201954702689
 
 /-! ## A376505.P1268369047991603501
 
@@ -2012,6 +1996,35 @@ def P965479188361294047.Spec : Prop :=
 
 end A376508
 
+/-! ## A376508.P3458854218068492204
+
+`eq[A373387(n), A093178(n)]`
+-/
+
+namespace A376508.P3458854218068492204
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373387 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093178 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A376508.P3458854218068492204
+
+namespace A376508
+
+/-- `eq[A373387(n), A093178(n)]` -/
+def P3458854218068492204.Spec : Prop :=
+  ∀ n, (P3458854218068492204.a n : ℤ) = A376508 (n + 1)
+
+end A376508
+
 /-! ## A376508.P8908668671696757076
 
 `eq[A373387(n)+1, A088667(n)]`
@@ -2096,35 +2109,6 @@ namespace A376508
 /-- `eq[2, A266256(n)*A373387(n)]` -/
 def P12347069842163684334.Spec : Prop :=
   ∀ n, (P12347069842163684334.a n : ℤ) = A376508 (n + 1)
-
-end A376508
-
-/-! ## A376508.P5507458709461779279
-
-`eq[A373387(n)%7, A093178(n)]`
--/
-
-namespace A376508.P5507458709461779279
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A373387 n) 7
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093178 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A376508.P5507458709461779279
-
-namespace A376508
-
-/-- `eq[A373387(n)%7, A093178(n)]` -/
-def P5507458709461779279.Spec : Prop :=
-  ∀ n, (P5507458709461779279.a n : ℤ) = A376508 (n + 1)
 
 end A376508
 
@@ -3253,29 +3237,6 @@ namespace A376517
 /-- `n!*∑{#}[floor(n/2), (#+1)^(#-1)*C(#, n-2*#)/#!]` -/
 def P5301932339225910950.Spec : Prop :=
   ∀ n, P5301932339225910950.a n = (A376517 n : ℚ)
-
-end A376517
-
-/-! ## A376517.P11648818065976267989
-
-`C(n, 2)%A099337(2*n+1)*a(n-1)` with `a(0)=1, a(1)=0, a(2)=2`
--/
-
-namespace A376517.P11648818065976267989
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 2] fun n a =>
-  Int.tmod (Nat.choose n 2 : ℤ) (A099337 (2 * n + 1)) * a (n - 1)
-
-end
-
-end A376517.P11648818065976267989
-
-namespace A376517
-
-/-- `C(n, 2)%A099337(2*n+1)*a(n-1)` -/
-def P11648818065976267989.Spec : Prop :=
-  ∀ n, P11648818065976267989.a n = A376517 n
 
 end A376517
 
@@ -5004,27 +4965,6 @@ end
 end A376540.P2784958419956244408
 
 /-!
-# A376541: Natural numbers whose iterated squaring modulo 1000 eventually enters the 4-cycle 201, 401, 801, 601.
-
-The programs for A376541, there is no canonical definition to state claims against.
--/
-
-/-! ## A376541.P8351394841324282480
-
-`A376506(A000961(n+2)%A376502(3*n+5))`
--/
-
-namespace A376541.P8351394841324282480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A376506 (Int.tmod (A000961 (n + 2)) (A376502 (3 * n + 5))).toNat
-
-end
-
-end A376541.P8351394841324282480
-
-/-!
 # A376542: G.f.: Sum_{k>=0} x^(k^2) * Product_{j=1..k} (1 + x^(2*j))^2.
 
 The programs for A376542, there is no canonical definition to state claims against.
@@ -6275,21 +6215,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A376555.P6521767635758278160
-
-/-! ## A376555.P8010341331458629996
-
-`A366763(A376554(n)%A108660(n+1))`
--/
-
-namespace A376555.P8010341331458629996
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366763 (Int.tmod (A376554 n) (A108660 (n + 1))).toNat
-
-end
-
-end A376555.P8010341331458629996
 
 /-!
 # A376556: The number of non-unitary square divisors of binomial(n, floor(n/2)).
