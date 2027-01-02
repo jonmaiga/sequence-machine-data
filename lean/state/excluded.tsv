@@ -199,3 +199,14 @@ A321536.P785688843830008010	failed the check of the terms after its matched term
 A379421.P17566647080812889774	failed the check of the terms after its matched terms (2027-01-02)	A133872(A005563(n))+A063247(n+1)	108	344	343	terms		efcfba08718
 A399787.P2495405610167651069	failed the check of the terms after its matched terms (2027-01-02)	A055642(n-n*(1-val(∏{p}[n^3, #], 11)))	100	1	2	terms		efcfba08718
 A024650.P3687610059153069877	only holds below 100: A118759(102)%20 is 7, so the program lists 102, but the next term is 210 (pull request #51, 2027-01-02)	lt[A118759(n)%20, 9]	45	102	210	terms	McCune1	3f27b5d0d5d
+A053831.P1172953342308976068	x%99 is at most 98, the sum of the digits is 99 at n = 10*11^9-1 (issue #52, 2027-01-02)	A055649(n)%99					McCune1
+A053832.P14148536859792279717	x%99 is at most 98, the sum of the digits is 99 at n = 12^9-1 (issue #52, 2027-01-02)	A049872(n)%99					McCune1
+A053833.P116533015556538588	x%99 is at most 98, the sum of the digits is 99 at n = 4*13^8-1 (issue #52, 2027-01-02)	A055648(n)%99					McCune1
+A053836.P1977813341315966630	x%99 is at most 98, the sum of the digits is 99 at n = 10*16^6-1 (issue #52, 2027-01-02)	A055645(n)%99					McCune1
+A070958.P1013298056193573603	x%30 is at most 29, the digit sum of 39999 is 39 (issue #52, 2027-01-02)	eq[A004185(n)%30, A007953(n)]	4002	40000	39999	terms	McCune1	c5b1423f96e
+A073729.P13001008578134957951	only holds for n+1 below 100: %100 gives the last two digits of n+1, not the first and the last (issue #52, 2027-01-02)	A055438((n+1)*(1+10^(1+floor(log(n+1)/log(10)))))%100	99	0	10	terms	McCune1	c5b1423f96e
+A073729.P13329739554512088554	only holds for n+1 below 100: %100 gives the last two digits of n+1, not the first and the last (issue #52, 2027-01-02)	A020338(A020338(n+1))%100	99	0	10	terms	McCune1	c5b1423f96e
+A073729.P13693797263766646411	only holds for n+1 below 100: %100 gives the last two digits of n+1, not the first and the last (issue #52, 2027-01-02)	A055436((n+1)*(1+10^(1+floor(log(n+1)/log(10)))))%100	99	0	10	terms	McCune1	c5b1423f96e
+A143473.P11870365934322494624	A022167 is 40 at both 11 and 13, so the program is wrong at one of them (issue #52, 2027-01-02)	A128113(A022167(n))+(99-n)%90+1	13	89	93	terms	McCune1	c5b1423f96e
+A184802.P14932491564715475245	the prime at n = 15023426 is 646007381, more than 43*(n+1), so the program gives 20 (issue #52, 2027-01-02)	p?[floor(n*root(5, 2))]%(43*(n+1))					McCune1
+A358847.P7753609001849384364	A217140(5005) is 96 and 96^4%29 is 7, which 8 does not divide (issue #52, 2027-01-02)	val((A217140(n+1)^4)%29, 8)	5004	0	1	terms	McCune1	c5b1423f96e
