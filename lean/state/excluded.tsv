@@ -198,3 +198,4 @@ A287957.P9450790223427472973	failed the check of the terms after its matched ter
 A321536.P785688843830008010	failed the check of the terms after its matched terms (2027-01-02)	A106612(A338754(n)-n)+n	100	110000	11000	terms		efcfba08718
 A379421.P17566647080812889774	failed the check of the terms after its matched terms (2027-01-02)	A133872(A005563(n))+A063247(n+1)	108	344	343	terms		efcfba08718
 A399787.P2495405610167651069	failed the check of the terms after its matched terms (2027-01-02)	A055642(n-n*(1-val(∏{p}[n^3, #], 11)))	100	1	2	terms		efcfba08718
+A024650.P3687610059153069877	only holds below 100: A118759(102)%20 is 7, so the program lists 102, but the next term is 210 (pull request #51, 2027-01-02)	lt[A118759(n)%20, 9]	45	102	210	terms	McCune1	3f27b5d0d5d
