@@ -1704,21 +1704,6 @@ end A355222
 The programs for A355223, there is no canonical definition to state claims against.
 -/
 
-/-! ## A355223.P15932527383909960999
-
-`A087019(A087019(n))%100`
--/
-
-namespace A355223.P15932527383909960999
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A087019 (A087019 n).toNat) 100
-
-end
-
-end A355223.P15932527383909960999
-
 /-! ## A355223.P6907966947366240264
 
 `A286326(16*A108782(n))+A118759(A265525(n))`

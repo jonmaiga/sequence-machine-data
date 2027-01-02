@@ -6237,36 +6237,6 @@ theorem P11075422488400980893.correct : P11075422488400980893.Spec := by
 
 end A054966
 
-/-! ## A054966.P10283444041863642005
-
-`∑[a(n-3)]` with `a(0)=0, a(1)=1, a(2)=7, a(3)=1`
--/
-
-namespace A054966.P10283444041863642005
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 7, 1] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A054966.P10283444041863642005
-
-namespace A054966
-
-/-- `∑[a(n-3)]` -/
-def P10283444041863642005.Spec : Prop :=
-  ∀ n, (P10283444041863642005.a n : ℤ) = A054966 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P10283444041863642005.correct : P10283444041863642005.Spec := by
-  sequence_tactic Tactics.keepers_merged [A054966] [A054966.P10283444041863642005.f1, A054966.P10283444041863642005.a, A054966.P11387275613647003379.a] []
-
-end A054966
-
 /-! ## A054966.P17071760489788791057
 
 `lt[n*(dr(n+2)-3), 1]`
@@ -6614,36 +6584,6 @@ def P10279753591968880685.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P10279753591968880685.correct : P10279753591968880685.Spec := by
   sequence_tactic Tactics.keepers_merged [A054967] [A054967.P10279753591968880685.a, A054967.P871829399426824494.a] []
-
-end A054967
-
-/-! ## A054967.P10627333413367630356
-
-`∑[a(n-3)]` with `a(0)=0, a(1)=1, a(2)=8, a(3)=1`
--/
-
-namespace A054967.P10627333413367630356
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 8, 1] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A054967.P10627333413367630356
-
-namespace A054967
-
-/-- `∑[a(n-3)]` -/
-def P10627333413367630356.Spec : Prop :=
-  ∀ n, (P10627333413367630356.a n : ℤ) = A054967 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P10627333413367630356.correct : P10627333413367630356.Spec := by
-  sequence_tactic Tactics.keepers_merged [A054967] [A054967.P10627333413367630356.f1, A054967.P10627333413367630356.a, A054967.P871829399426824494.a] []
 
 end A054967
 

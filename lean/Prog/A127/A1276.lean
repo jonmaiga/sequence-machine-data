@@ -48,6 +48,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -7596,21 +7597,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127656.P11379705524180168628
-
-/-! ## A127656.P13454820542755007504
-
-`A108077(A006241(n+1))%4`
--/
-
-namespace A127656.P13454820542755007504
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A108077 (A006241 (n + 1)).toNat) 4
-
-end
-
-end A127656.P13454820542755007504
 
 /-!
 # A127657: Integers whose exponential aliquot sequences end in an e-perfect number.

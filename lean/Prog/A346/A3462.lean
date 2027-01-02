@@ -76,7 +76,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -5733,24 +5732,6 @@ end
 
 end A346274.P16851005372263609537
 
-/-! ## A346274.P7443815943638482542
-
-`∑[A000384(A027187(3*n))]%4`
--/
-
-namespace A346274.P7443815943638482542
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000384 (A027187 (3 * n)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 4
-
-end
-
-end A346274.P7443815943638482542
-
 /-! ## A346274.P6549829396486567520
 
 `C(A136757(A254751(3*(n+1))), A001222(2*n+5))`
@@ -5765,21 +5746,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A346274.P6549829396486567520
-
-/-! ## A346274.P13733884425281332238
-
-`A153439(A018018(n))%4`
--/
-
-namespace A346274.P13733884425281332238
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153439 (A018018 n).toNat) 4
-
-end
-
-end A346274.P13733884425281332238
 
 /-!
 # A346277: Primitive terms of A108569.

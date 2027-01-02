@@ -75,7 +75,6 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -1887,21 +1886,6 @@ end
 
 end A282714.P4238761840770139138
 
-/-! ## A282714.P5198228258818632140
-
-`A340877(A113370(n))%3`
--/
-
-namespace A282714.P5198228258818632140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A340877 (A113370 n).toNat) 3
-
-end
-
-end A282714.P5198228258818632140
-
 /-!
 # A282715: Number of nonzero entries in row n of the base-3 generalized Pascal triangle P_3.
 
@@ -2330,7 +2314,7 @@ end A282719.P14113940991875321959
 /-!
 # A282720: Number of nonzero terms in first n rows of the base-2 generalized Pascal triangle P_2 (see A282714).
 
-The programs for A282720, the canonical program `A282720.P8202406451560366855` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282720 has offset 0).
+The programs for A282720, the canonical program `A282720.P8202406451560366855` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282720 has offset 0).
 
 The definition of A282720 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2339,7 +2323,7 @@ The definition of A282720 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A007306(n)]-1`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A282720

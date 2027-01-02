@@ -5411,7 +5411,7 @@ end A105133
 /-!
 # A105134: Numbers k such that 16*k + 9 is prime.
 
-The programs for A105134, the canonical program `A105134.P9999481128794597694` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105134 has offset 1).
+The programs for A105134, the canonical program `A105134.P9999481128794597694` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105134 has offset 1).
 
 The definition of A105134 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5420,7 +5420,7 @@ The definition of A105134 is `conjectured`: the Lean definition is a formula tha
 
 `floor(A105126(1+n)/16)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A105134
@@ -9295,6 +9295,29 @@ namespace A105163
 /-- `∑[∑[n]-and(1, 2*n+1)]+2` -/
 def P445144049259154897.Spec : Prop :=
   ∀ n, P445144049259154897.a n = A105163 (n + 1)
+
+end A105163
+
+/-! ## A105163.P14564620324538497147
+
+`(n+1)*n/2+a(n-1)-1` with `a(0)=1`
+-/
+
+namespace A105163.P14564620324538497147
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+  ((n + 1) * n : ℚ) / 2 + (a (n - 1) - 1)
+
+end
+
+end A105163.P14564620324538497147
+
+namespace A105163
+
+/-- `(n+1)*n/2+a(n-1)-1` -/
+def P14564620324538497147.Spec : Prop :=
+  ∀ n, P14564620324538497147.a n = (A105163 (n + 1) : ℚ)
 
 end A105163
 

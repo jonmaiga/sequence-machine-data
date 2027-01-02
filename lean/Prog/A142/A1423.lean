@@ -3071,7 +3071,7 @@ end A142304
 /-!
 # A142305: Primes congruent to 29 mod 44.
 
-The programs for A142305, the canonical program `A142305.P14501484807531580135` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142305 has offset 1).
+The programs for A142305, the canonical program `A142305.P14501484807531580135` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142305 has offset 1).
 
 The definition of A142305 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5011 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3080,7 +3080,7 @@ The definition of A142305 is `conjectured`: the Lean definition is a formula tha
 
 `A141854(eq[1, and(3, A141854(n+1))]+1)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142305
@@ -22832,7 +22832,7 @@ end A142346.P2326472542677879254
 /-!
 # A142348: Primes of the form (p(n)+r(n)), where p(n)=n-th prime and r(n)=n-th nonprime.
 
-The programs for A142348, the canonical program `A142348.P7541731852378196357` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142348 has offset 1).
+The programs for A142348, the canonical program `A142348.P7541731852378196357` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142348 has offset 1).
 
 The definition of A142348 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -22841,7 +22841,7 @@ The definition of A142348 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A141468(n+1)+p?[xor(1, n)+1]]`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142348

@@ -72,9 +72,9 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -5847,6 +5847,32 @@ namespace A127736
 /-- `floor(C(∑[n+3+n], 2)/(n+3))` -/
 def P7128180557630540677.Spec : Prop :=
   ∀ n, P7128180557630540677.a n = A127736 (n + 1)
+
+end A127736
+
+/-! ## A127736.P3435694495080270333
+
+`∑{#}[n, (#+1)*(n+1)+#]`
+-/
+
+namespace A127736.P3435694495080270333
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), ((k + 1) * (n + 1) + k)
+
+end
+
+end A127736.P3435694495080270333
+
+namespace A127736
+
+/-- `∑{#}[n, (#+1)*(n+1)+#]` -/
+def P3435694495080270333.Spec : Prop :=
+  ∀ n, (P3435694495080270333.a n : ℤ) = A127736 (n + 1)
 
 end A127736
 

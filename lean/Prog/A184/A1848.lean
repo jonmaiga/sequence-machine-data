@@ -6412,27 +6412,6 @@ end
 
 end A184849.P16667260897396677252
 
-/-! ## A184849.P15927095355338629548
-
-`A184848(eq[6, A131818(n+1)])%20`
--/
-
-namespace A184849.P15927095355338629548
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  6
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A131818 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A184848 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n)) 20
-
-end
-
-end A184849.P15927095355338629548
-
 /-! ## A184849.P10699978701072074123
 
 `A184848(eq[6, A131818(n+1)])*A304042(n)`

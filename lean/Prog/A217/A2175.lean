@@ -2665,24 +2665,6 @@ end A217539.P4324730584412711644
 The programs for A217540, there is no canonical definition to state claims against.
 -/
 
-/-! ## A217540.P6245088753242388262
-
-`(A342926(A000045(n+2)+1)²-∑[n])%3`
--/
-
-namespace A217540.P6245088753242388262
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A342926 (A000045 (n + 2) + 1).toNat ^ 2 - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)) 3
-
-end
-
-end A217540.P6245088753242388262
-
 /-! ## A217540.P13055679239683747753
 
 `A374133(A186422(n)+A096900(3*n+5))`
@@ -4067,32 +4049,6 @@ namespace A217562
 /-- `a(n-4)+10` -/
 def P2166545788805802926.Spec : Prop :=
   ∀ n, (P2166545788805802926.a n : ℤ) = A217562 (n + 1)
-
-end A217562
-
-/-! ## A217562.P4163893353751316012
-
-`∑[a(n-4)]` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A217562.P4163893353751316012
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2, 2, 4] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A217562.P4163893353751316012
-
-namespace A217562
-
-/-- `∑[a(n-4)]` -/
-def P4163893353751316012.Spec : Prop :=
-  ∀ n, (P4163893353751316012.a n : ℤ) = A217562 (n + 1)
 
 end A217562
 

@@ -73,7 +73,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -2888,23 +2887,6 @@ end A360626.P1783903150203708525
 
 The programs for A360627, there is no canonical definition to state claims against.
 -/
-
-/-! ## A360627.P15332875541653204616
-
-`A360613(2*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A360627.P15332875541653204616
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A360613 (2 * n + 1)
-
-end
-
-end A360627.P15332875541653204616
 
 /-! ## A360627.P12899692410750975602
 

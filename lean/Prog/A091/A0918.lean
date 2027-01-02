@@ -4766,44 +4766,40 @@ end A091854.P12702183843283838127
 /-!
 # A091855: Odious numbers (see A000069) in A003159.
 
-The programs for A091855, the canonical program `A091855.P1047884060551790839` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091855 has offset 1).
+The programs for A091855, the canonical program `A091855.P5608761426499694844` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091855 has offset 1).
 
-The definition of A091855 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003159, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A091855 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A036554, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A091855.P1047884060551790839
+/-! ## A091855.P6382466761199813227
 
-`A003159(2*n+1)`
-
-The canonical program, it is in `Seq.B001.C004`.
+`A003159(2*(n+1)-1)`
 -/
+
+namespace A091855.P6382466761199813227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003159 (2 * (n + 1) - 1)
+
+end
+
+end A091855.P6382466761199813227
 
 namespace A091855
 
-/-- `A003159(2*n+1)` -/
-def P1047884060551790839.Spec : Prop :=
-  ∀ n, P1047884060551790839.a n = A091855 (n + 1)
-
-theorem P1047884060551790839.correct : P1047884060551790839.Spec := by
-  intro n
-  simp only [A091855, Nat.add_sub_cancel]
+/-- `A003159(2*(n+1)-1)` -/
+def P6382466761199813227.Spec : Prop :=
+  ∀ n, P6382466761199813227.a n = A091855 (n + 1)
 
 end A091855
 
 /-! ## A091855.P5608761426499694844
 
 `A036554(2*(n+1)-1)/2`
+
+The canonical program, it is in `Seq.B002.C002`.
 -/
-
-namespace A091855.P5608761426499694844
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A036554 (2 * (n + 1) - 1) : ℚ) / 2
-
-end
-
-end A091855.P5608761426499694844
 
 namespace A091855
 
@@ -4969,10 +4965,6 @@ namespace A091855
 def P15715358124794849084.Spec : Prop :=
   ∀ n, P15715358124794849084.a n = (A091855 (n + 1) : ℚ)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P15715358124794849084.correct : P15715358124794849084.Spec := by
-  sequence_tactic Tactics.unfold_references [A091855] [A091855.P15715358124794849084.a, A091855.P1047884060551790839.a] [A003159, A003159.P11089210282787626786.f1, A003159.P11089210282787626786.f2, A003159.P11089210282787626786.a, A248057, A248057.P14508397276911672393.a, A157971, A157971.P3473186245332457378.a] {features := []}
-
 end A091855
 
 /-! ## A091855.P14755557369263411672
@@ -5024,10 +5016,6 @@ namespace A091855
 /-- `ceil(A157971(n+1)/2)` -/
 def P11119445059434067552.Spec : Prop :=
   ∀ n, P11119445059434067552.a n = A091855 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11119445059434067552.correct : P11119445059434067552.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A091855] [A091855.P11119445059434067552.a, A091855.P1047884060551790839.a] [A003159, A003159.P11089210282787626786.f1, A003159.P11089210282787626786.f2, A003159.P11089210282787626786.a, A157971, A157971.P3473186245332457378.a]
 
 end A091855
 

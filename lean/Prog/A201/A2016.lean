@@ -68,8 +68,8 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -6080,54 +6080,6 @@ def P13019360519730318797.Spec : Prop :=
   ∀ n, P13019360519730318797.a n = A201695 (n + 1)
 
 end A201695
-
-/-!
-# A201696: Number of n X 4 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
-
-The programs for A201696, there is no canonical definition to state claims against.
--/
-
-/-! ## A201696.P8915134094737208603
-
-`A201700(∑[7-(6-a(n-1))])` with `a(0)=1, a(1)=13, a(2)=5`
--/
-
-namespace A201696.P8915134094737208603
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 13, 5] fun n f1 =>
-  7 - (6 - f1 (n - 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201700 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A201696.P8915134094737208603
-
-/-!
-# A201697: Number of nX5 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
-
-The programs for A201697, there is no canonical definition to state claims against.
--/
-
-/-! ## A201697.P13329255770555531902
-
-`A201700(∑[7-(6-a(n-1))])` with `a(0)=15, a(1)=5`
--/
-
-namespace A201697.P13329255770555531902
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [15, 5] fun n f1 =>
-  7 - (6 - f1 (n - 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A201700 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A201697.P13329255770555531902
 
 /-!
 # A201698: Number of nX6 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.

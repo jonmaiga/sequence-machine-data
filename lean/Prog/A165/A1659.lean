@@ -10797,29 +10797,6 @@ The programs for A165993, the canonical program `A165993.P7077248038088714617` i
 The definition of A165993 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[A000040(n+1)-2, floor((#+1)²/A000040(n+1))]` (program `A165993.P7077248038088714617`, by `A165993.P7077248038088714617.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A165993.P2803893869073791806
-
-`A166375(A000040(n+1))`
--/
-
-namespace A165993.P2803893869073791806
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166375 (A000040 (n + 1)).toNat
-
-end
-
-end A165993.P2803893869073791806
-
-namespace A165993
-
-/-- `A166375(A000040(n+1))` -/
-def P2803893869073791806.Spec : Prop :=
-  ∀ n, P2803893869073791806.a n = A165993 (n + 1)
-
-end A165993
-
 /-! ## A165993.P7077248038088714617
 
 `∑{#}[A000040(n+1)-2, floor((#+1)²/A000040(n+1))]`
@@ -10868,6 +10845,29 @@ def P16323604319855290187.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16323604319855290187.correct : P16323604319855290187.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A165993] [A165993.P16323604319855290187.f1, A165993.P16323604319855290187.a, A165993.P7077248038088714617.f1, A165993.P7077248038088714617.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
+
+end A165993
+
+/-! ## A165993.P2803893869073791806
+
+`A166375(A000040(n+1))`
+-/
+
+namespace A165993.P2803893869073791806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166375 (A000040 (n + 1)).toNat
+
+end
+
+end A165993.P2803893869073791806
+
+namespace A165993
+
+/-- `A166375(A000040(n+1))` -/
+def P2803893869073791806.Spec : Prop :=
+  ∀ n, P2803893869073791806.a n = A165993 (n + 1)
 
 end A165993
 

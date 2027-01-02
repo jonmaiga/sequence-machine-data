@@ -13936,27 +13936,8 @@ end A053395.P631603280277484122
 
 The programs for A053398, the canonical program `A053398.P10674164959808445662` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A053398 has offset 1).
 
-The definition of A053398 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003986, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A053398 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A053398.P10674164959808445662
-
-`A007814(A003986(n)+1)`
-
-The canonical program, it is in `Seq.B005.C000`.
--/
-
-namespace A053398
-
-/-- `A007814(A003986(n)+1)` -/
-def P10674164959808445662.Spec : Prop :=
-  ∀ n, P10674164959808445662.a n = A053398 (n + 1)
-
-theorem P10674164959808445662.correct : P10674164959808445662.Spec := by
-  intro n
-  simp only [A053398, Nat.add_sub_cancel]
-
-end A053398
 
 /-! ## A053398.P9831695565608035740
 
@@ -13978,6 +13959,25 @@ namespace A053398
 /-- `val(1+A003986(n), 2)` -/
 def P9831695565608035740.Spec : Prop :=
   ∀ n, (P9831695565608035740.a n : ℤ) = A053398 (n + 1)
+
+end A053398
+
+/-! ## A053398.P10674164959808445662
+
+`A007814(A003986(n)+1)`
+
+The canonical program, it is in `Seq.B005.C000`.
+-/
+
+namespace A053398
+
+/-- `A007814(A003986(n)+1)` -/
+def P10674164959808445662.Spec : Prop :=
+  ∀ n, P10674164959808445662.a n = A053398 (n + 1)
+
+theorem P10674164959808445662.correct : P10674164959808445662.Spec := by
+  intro n
+  simp only [A053398, Nat.add_sub_cancel]
 
 end A053398
 

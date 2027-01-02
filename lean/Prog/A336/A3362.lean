@@ -6084,21 +6084,6 @@ end A336279
 The programs for A336280, there is no canonical definition to state claims against.
 -/
 
-/-! ## A336280.P4027068752503938151
-
-`A289628(A000085(n))%7`
--/
-
-namespace A336280.P4027068752503938151
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A289628 (A000085 n).toNat) 7
-
-end
-
-end A336280.P4027068752503938151
-
 /-! ## A336280.P14064208034788596212
 
 `A001222(A033491(n*a(n-1)*a(n-1)))` with `a(0)=1`

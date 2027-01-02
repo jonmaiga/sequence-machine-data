@@ -7,6 +7,62 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A071951.P7797725548044215023
+
+`T(n-1,k-1)+(col(n)+1)*(col(n)+2)*T(n-1,k)` with `a(0)=1`
+-/
+
+namespace A071951.P7797725548044215023
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  SequenceMachineLib.triUpLeft a n + (SequenceMachineLib.triCol n + 1) * (SequenceMachineLib.triCol n + 2) * SequenceMachineLib.triUp a n
+
+end
+
+end A071951.P7797725548044215023
+
+noncomputable section
+
+/-- A071951: Triangle of Legendre-Stirling numbers of the second kind T(n,j), n >= 1, 1 <= j <= n, read by rows.
+
+Offset 1, canonical program `A071951.P7797725548044215023`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1553 terms. -/
+def A071951 (n : ℕ) : ℤ :=
+  (A071951.P7797725548044215023.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1553 terms. -/
+def A071951.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A071952.P14020120436541480615
+
+`2^(n-3)*(20*3^(n+4)-7*6^(n+4)+10^(n+4)-28)/315`
+-/
+
+namespace A071952.P14020120436541480615
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ ((n : ℤ) - 3 : ℤ) * ((20 * 3 ^ (n + 4) : ℤ) - (7 * 6 ^ (n + 4) : ℤ) + (10 ^ (n + 4) : ℤ) - 28 : ℚ) / 315
+
+end
+
+end A071952.P14020120436541480615
+
+noncomputable section
+
+/-- A071952: Diagonal T(n, 4) of triangle in A071951.
+
+Offset 4, canonical program `A071952.P14020120436541480615`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A071952 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A071952.P14020120436541480615.a (n - 4))
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A071952.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A071953.P880928148515290614
 
 `ogf((4+24x+12x^2)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
@@ -934,34 +990,34 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `6*a(n-1)-a(n-2)+2` (program `A072221.P2930931014994446438`, by `A072221.P2930931014994446438.correct`). Lean does not check the parsing of the name. -/
 def A072221.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A072222.P2093412111704809128
+/-! ## A072222.P17330753950925311592
 
-`abs(n-1-a(n-2))%n+abs(n-1-a(n-1))` with `a(0)=1, a(1)=1, a(2)=0, a(3)=1`
+`abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` with `a(0)=1, a(1)=1`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A072222.P2093412111704809128
+namespace A072222.P17330753950925311592
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 0, 1] fun n a =>
-  Int.tmod |(n : ℤ) - 1 - a (n - 2)| (n : ℤ) + |(n : ℤ) - 1 - a (n - 1)|
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+  Int.tmod |(n : ℤ) - 1 - a (n - 2)| (n : ℤ) + Int.tmod |(n : ℤ) - 1 - a (n - 1)| ((n : ℤ) - 1)
 
 end
 
-end A072222.P2093412111704809128
+end A072222.P17330753950925311592
 
 noncomputable section
 
 /-- A072222: a(n) = (abs(n-1-a(n-2)) mod n) + (abs(n-1-a(n-1)) mod (n-1)), a(0) = 1, a(1) = 1.
 
-Offset 0, canonical program `A072222.P2093412111704809128`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))` (program `A072222.P2093412111704809128`, by `A072222.P2093412111704809128.correct`). Lean does not check the parsing of the name. -/
+Offset 0, canonical program `A072222.P17330753950925311592`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` (program `A072222.P17330753950925311592`, by `A072222.P17330753950925311592.correct`). Lean does not check the parsing of the name. -/
 def A072222 (n : ℕ) : ℤ :=
-  A072222.P2093412111704809128.a n
+  A072222.P17330753950925311592.a n
 
 end
 
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))` (program `A072222.P2093412111704809128`, by `A072222.P2093412111704809128.correct`). Lean does not check the parsing of the name. -/
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` (program `A072222.P17330753950925311592`, by `A072222.P17330753950925311592.correct`). Lean does not check the parsing of the name. -/
 def A072222.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A072229.P7082952697567616856
@@ -12780,34 +12836,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A074784.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A074787.P9804747614210587281
+/-! ## A074787.P1309848571624635711
 
-`∑[∏{p}[n+1, 2²]]`
+`∑[∏{e}[∏{p}[n+1, #], #+3]]`
 -/
 
-namespace A074787.P9804747614210587281
+namespace A074787.P1309848571624635711
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f3 n), p
+
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), 2 ^ 2
+  ∏ p ∈ Nat.primeFactors (f2 n), (Nat.factorization (f2 n) p + 3)
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A074787.P9804747614210587281
+end A074787.P1309848571624635711
 
 noncomputable section
 
 /-- A074787: Sum of squares of the number of unitary divisors of k from 1 to n.
 
-Offset 1, canonical program `A074787.P9804747614210587281`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A074787.P1309848571624635711`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A074787 (n : ℕ) : ℤ :=
-  (A074787.P9804747614210587281.a (n - 1) : ℤ)
+  (A074787.P1309848571624635711.a (n - 1) : ℤ)
 
 end
 
@@ -13993,34 +14052,31 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A075328.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A075349.P13532689279492605963
+/-! ## A075349.P1849138333422038831
 
-`∑[∑[T(n-1,k)]]` with `a(0)=1, a(1)=0, a(2)=1`
+`∑[1+row(row(C(n, 2)))]`
 -/
 
-namespace A075349.P13532689279492605963
+namespace A075349.P1849138333422038831
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 1] fun n f2 =>
-  SequenceMachineLib.triUp f2 n
-
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
+  1 + SequenceMachineLib.triRow (SequenceMachineLib.triRow (Nat.choose n 2))
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A075349.P13532689279492605963
+end A075349.P1849138333422038831
 
 noncomputable section
 
 /-- A075349: a(1) = 1; first differences follow the pattern 1,2,2,3,3,3,4,4,4,4,5,5,5,5,5,..., i.e., the next n differences are n.
 
-Offset 1, canonical program `A075349.P13532689279492605963`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A075349.P1849138333422038831`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A075349 (n : ℕ) : ℤ :=
-  (A075349.P13532689279492605963.a (n - 1) : ℤ)
+  (A075349.P1849138333422038831.a (n - 1) : ℤ)
 
 end
 
@@ -29465,69 +29521,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 626 terms. -/
 def A078308.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A078309.P6453942409018077993
-
-`a(n-3)+10` with `a(0)=1, a(1)=4, a(2)=7`
--/
-
-namespace A078309.P6453942409018077993
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 7] fun n a =>
-  a (n - 3) + 10
-
-end
-
-end A078309.P6453942409018077993
-
-noncomputable section
-
-/-- A078309: Numbers that are congruent to {1, 4, 7} mod 10.
-
-Offset 1, canonical program `A078309.P6453942409018077993`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A078309.anchor (n : ℕ) (hn : 1 ≤ n) : A078309 n = (Nat.nth (fun k => k % 10 ∈ ({1, 4, 7} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A078.A078309`. -/
-def A078309 (n : ℕ) : ℤ :=
-  (A078309.P6453942409018077993.a (n - 1) : ℤ)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A078309.anchor (n : ℕ) (hn : 1 ≤ n) : A078309 n = (Nat.nth (fun k => k % 10 ∈ ({1, 4, 7} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A078.A078309`. -/
-def A078309.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A078313.P10644425319254952965
-
-`∑{e}[∏{p}[(1+n)*∏{p}[1+n, #]+1, #], #]`
--/
-
-namespace A078313.P10644425319254952965
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (1 + n) * (∏ p ∈ Nat.primeFactors (f3 n), p) + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), p
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p
-
-end
-
-end A078313.P10644425319254952965
-
-noncomputable section
-
-/-- A078313: Number of distinct prime factors of n*rad(n)+1, where rad=A007947 (squarefree kernel).
-
-Offset 1, canonical program `A078313.P10644425319254952965`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A078313 (n : ℕ) : ℤ :=
-  (A078313.P10644425319254952965.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A078313.provenance : SequenceMachineLib.Provenance := .conjectured
 

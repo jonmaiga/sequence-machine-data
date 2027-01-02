@@ -6,144 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A380246: Elimination order of the first person in a variation of the Josephus problem, where the number of skipped people correspond to the number of letters in consecutive numbers, called SpellUnder-Down. -/
-opaque A380246 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380246.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380248: The order of the 13 cards of one suit such that after the SpellUnder-Down deal the cards are in order; a(n) is the n-th card in the deck. -/
-opaque A380248 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380248.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380250: a(n) is the maximum value of A377091(k) with k in 0..n. -/
-opaque A380250 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380250.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380251: a(n) is the minimum value, negated, of A377091(k) with k in 0..n. -/
-opaque A380251 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380251.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380252: Triangular array read by rows: T(n,k) is the number of labeled acyclic digraphs on n vertices with exactly k weakly connected components, n>=0, 0<=k<=n. -/
-opaque A380252 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380252.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380254: Number of powerful numbers (in A001694) that do not exceed primorial A002110(n). -/
-opaque A380254 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380254.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380256: Number of rooted binary normal unlabeled galled trees with n leaves and exactly 1 gall. -/
-opaque A380256 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380256.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380257: Expansion of e.g.f. exp( (1/(1-3*x)^(2/3) - 1)/2 ). -/
-opaque A380257 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380257.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380258: Expansion of e.g.f. exp( (1/(1-5*x)^(2/5) - 1)/2 ). -/
-opaque A380258 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380258.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380259: Expansion of e.g.f. exp( (1/(1-2*x)^(3/2) - 1)/3 ). -/
-opaque A380259 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380259.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380260: Expansion of e.g.f. exp( ((1+2*x)^(3/2) - 1)/3 ). -/
-opaque A380260 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380260.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380261: Expansion of e.g.f. exp( ((1+3*x)^(2/3) - 1)/2 ). -/
-opaque A380261 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380261.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380262: Expansion of e.g.f. exp( ((1+5*x)^(2/5) - 1)/2 ). -/
-opaque A380262 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380262.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380263: a(n) is the minimum number of elements to add to the set {A377091(k), k = 0..n} in order to obtain an integer interval. -/
-opaque A380263 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380263.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380267: a(n) is the denominator of the mean value of A051904(k) at the range k = 1..n. -/
-opaque A380267 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380267.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380268: a(n) is the number of positive values minus the number of negative values in the set {A377091(k), k = 0..n}. -/
-opaque A380268 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380268.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380271: Denominators of coefficients in expansion of exp(-1 + 1 / Product_{k>=1} (1 - x^k)). -/
-opaque A380271 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380271.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380272: a(n) is the number of integers k in 0..n such that the nonadjacent forms for n-k and k can be added without carries (see Comments section for exact definition). -/
-opaque A380272 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380272.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380273: Irregular table T(n, k), n >= 0, k = 1..A380272(n), read by rows; the n-th row lists the integers m in 0..n such that the nonadjacent forms for m-n and m can be added without carries. -/
-opaque A380273 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380273.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380274: Sum of cubes of coefficients of q in the q-factorials. -/
-opaque A380274 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380274.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380275: Sum of the fourth powers of the coefficients of q in the q-factorials. -/
-opaque A380275 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380275.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380277: A version of the array A229607 without duplicates, read by antidiagonals: each row starts with the least prime not in a previous row, and each number p in a row is followed by the greatest prime q in the interval p < q < 2*p not in a previous row (or 0 if no such q exists). -/
-opaque A380277 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380277.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A380279: Numbers k such that A377091(k) corresponds to a tie. -/
-opaque A380279 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A380279.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A380280: Values corresponding to ties in A377091, in order of appearance. -/
 opaque A380280 : ℕ → ℤ
 
@@ -24354,12 +24216,6 @@ opaque A387378 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A387378.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A387379: a(n) = number of quartets (n,u,v,w) of type 4; see Comments. -/
-opaque A387379 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A387379.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A387381: Least prime p such that p+x_1, ..., p+x_1+...+x_k are prime, where (x_1, ..., x_k) is the n-th composition in graded reverse lexicographic order ("standard order", see A066099); or 0 if no such prime exists. -/
 opaque A387381 : ℕ → ℤ
 
@@ -34326,12 +34182,6 @@ opaque A389993 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A389993.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A389995: Third smallest order m > 0 for which there are n nonisomorphic finite groups of order m, or 0 if no such order exists. -/
-opaque A389995 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A389995.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A389998: Number of partitions of the faces of the n-th Johnson solid into connected subsets. -/
 opaque A389998 : ℕ → ℤ
 
@@ -35699,12 +35549,6 @@ opaque A390419 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A390419.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A390420: Numbers k such that sigma(k) = psi(k) + tau(k)^5. -/
-opaque A390420 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A390420.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A390422: Norms of irreducible elements of Z[(1+sqrt(-15))/2], the ring of integers of Q(sqrt(-15)). -/
 opaque A390422 : ℕ → ℤ
@@ -60005,4 +59849,160 @@ opaque A397877 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A397877.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397879: Largest integer of the form r^k whose base-n alternating digital root is r and whose number of base-n digits is k. -/
+opaque A397879 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397879.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397881: E.g.f. A(x) satisfies A(x) = 1 + x * exp(x) * A(x * exp(2*x)). -/
+opaque A397881 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397881.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397882: E.g.f. A(x) satisfies A(x) = 1 + x * exp(2*x) * A(x * exp(2*x)). -/
+opaque A397882 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397882.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397883: a(n) = r(2,n,2) where r(m,n,k) is the number of possible outcomes in a race with n participants that contains exactly k ties of size at least m. -/
+opaque A397883 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397883.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397884: Irregular triangle of divisors of prime(n)^2 + 1. -/
+opaque A397884 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397884.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397886: The smallest number k such that the digit reversals of k, when written in all bases 2 to n, are prime. -/
+opaque A397886 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397886.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397889: Maximum size of a 3-symmetric tripod packing of order n. -/
+opaque A397889 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397889.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397894: E.g.f. A(x) satisfies A(x) = 1 + x * exp(-x) * A(x * exp(x)). -/
+opaque A397894 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397894.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397895: a(n) is the least prime q such that gcd(q+1, A400109(n)+1) = 2*n. -/
+opaque A397895 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397895.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397898: Values of the discriminant b^2 - 4*a*c of the quadratic equation a*x^2 + b*x + c = 0 for triples (a, b, c) of positive numbers, ordered first by their sum and then component-wise. -/
+opaque A397898 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397898.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397903: a(n) is the minimum number of terms in a representation of prime(n) as a sum of distinct primes, each of which is itself recursively representable as a sum of distinct primes. The recursion starts with 2 and 3. a(n)=0 if no such representation exists. -/
+opaque A397903 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397903.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397906: Row sums of triangle A152795. -/
+opaque A397906 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397906.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397907: Central terms of triangle A152795. -/
+opaque A397907 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397907.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397909: Largest prime factor of 1 + (product of first n semiprimes). -/
+opaque A397909 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397909.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397911: Primes p such that the sum of the primes <= p exceeds li(p^2), where li is the logarithmic integral. -/
+opaque A397911 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397911.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397912: Number of toroidal n X n binary arrays with exactly n 1's, allowing rotation and/or reflection of rows and/or columns as well as matrix transposition. -/
+opaque A397912 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397912.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397914: a(n) is the signed count of consecutive monotonic prime gaps starting after the n-th prime (increasing = +1, decreasing = -1, constant = 0). -/
+opaque A397914 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397914.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397915: Number of labeled loopless simple regular digraphs on n vertices. -/
+opaque A397915 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397915.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397916: Number of equivalence classes of n X n {-1,1} matrices that are equivalent to their transposes under independent permutations of rows and columns and multiplication of rows and columns by -1. -/
+opaque A397916 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397916.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397917: Number of connected bipartite multigraphs with n vertices of maximum degree 3, where the two parts are distinguished. -/
+opaque A397917 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397917.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397919: Decimal expansion of binomial(9, 9/2). -/
+opaque A397919 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397919.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397922: Array read by antidiagonals: T(n,k) is the number of nonnegative integer matrices with a total of n rows and columns with each row sum and column sum nonzero and at most k, up to permutations of rows and columns, n >= 0, k >= 0. -/
+opaque A397922 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397922.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397923: Number of nonnegative integer matrices with a total of n rows and columns with each row sum and column sum nonzero and at most n, up to permutations of rows and columns. -/
+opaque A397923 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397923.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397924: Number of nonnegative integer matrices with a total of n rows and columns with each row sum and column sum nonzero and at most 3, up to permutations of rows and columns. -/
+opaque A397924 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397924.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397925: Number of bicolored multigraphs on n unlabeled vertices with vertex degrees at most 3. -/
+opaque A397925 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397925.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A397926: Array read by antidiagonals: T(n,k) is the number of nonnegative integer matrices with a total of n rows and columns with each row sum and column sum nonzero and at most k, n >= 0, k >= 0. -/
+opaque A397926 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A397926.provenance : SequenceMachineLib.Provenance := .undefined
 

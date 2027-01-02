@@ -8594,50 +8594,50 @@ end A026241.P2439097522886879367
 /-!
 # A026242: a(n) = j if n is L(j), else a(n) = k if n is U(k), where L = A000201, U = A001950 (lower and upper Wythoff sequences).
 
-The programs for A026242, the canonical program `A026242.P14627616473925988182` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A026242 has offset 1).
+The programs for A026242, the canonical program `A026242.P9408290313780244692` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A026242 has offset 1).
 
-The definition of A026242 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002251, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A026242 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A026242.P14627616473925988182
+/-! ## A026242.P14448619420280611913
 
-`abs(n+1-A002251(n+1))`
-
-The canonical program, it is in `Seq.B003.C000`.
+`abs(A002251(n+1)-(n+1))`
 -/
+
+namespace A026242.P14448619420280611913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A002251 (n + 1) - (n + 1 : ℤ)|
+
+end
+
+end A026242.P14448619420280611913
 
 namespace A026242
 
-/-- `abs(n+1-A002251(n+1))` -/
-def P14627616473925988182.Spec : Prop :=
-  ∀ n, P14627616473925988182.a n = A026242 (n + 1)
-
-theorem P14627616473925988182.correct : P14627616473925988182.Spec := by
-  intro n
-  simp only [A026242, Nat.add_sub_cancel]
+/-- `abs(A002251(n+1)-(n+1))` -/
+def P14448619420280611913.Spec : Prop :=
+  ∀ n, P14448619420280611913.a n = A026242 (n + 1)
 
 end A026242
 
 /-! ## A026242.P9408290313780244692
 
 `A019446(n+1)*A005614(n)+A189663(n+2)*A003849(n)`
+
+The canonical program, it is in `Seq.B002.C000`.
 -/
-
-namespace A026242.P9408290313780244692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A019446 (n + 1) * A005614 n + A189663 (n + 2) * A003849 n
-
-end
-
-end A026242.P9408290313780244692
 
 namespace A026242
 
 /-- `A019446(n+1)*A005614(n)+A189663(n+2)*A003849(n)` -/
 def P9408290313780244692.Spec : Prop :=
   ∀ n, P9408290313780244692.a n = A026242 (n + 1)
+
+theorem P9408290313780244692.correct : P9408290313780244692.Spec := by
+  intro n
+  simp only [A026242, Nat.add_sub_cancel]
 
 end A026242
 
@@ -8736,6 +8736,29 @@ def P9806711041379309741.Spec : Prop :=
 
 end A026242
 
+/-! ## A026242.P14627616473925988182
+
+`abs(n+1-A002251(n+1))`
+-/
+
+namespace A026242.P14627616473925988182
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |(n + 1 : ℤ) - A002251 (n + 1)|
+
+end
+
+end A026242.P14627616473925988182
+
+namespace A026242
+
+/-- `abs(n+1-A002251(n+1))` -/
+def P14627616473925988182.Spec : Prop :=
+  ∀ n, P14627616473925988182.a n = A026242 (n + 1)
+
+end A026242
+
 /-! ## A026242.P12591696839412449648
 
 `abs(n+1-Δ[(n+1)*A005206(n)])`
@@ -8808,7 +8831,7 @@ def P11451156546403099216.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11451156546403099216.correct : P11451156546403099216.Spec := by
-  sequence_tactic Tactics.unfold_references [A026242] [A026242.P11451156546403099216.a, A026242.P14627616473925988182.a] [A002251, A002251.P8899938186717577679.a, A003849, A003849.P15070805603138295355.a, A064786, A064786.P10676103472922795577.a, A019444, A019444.P809029338349565677.f1, A019444.P809029338349565677.a, A114986, A114986.P15200504815217216274.f1, A114986.P15200504815217216274.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A026242] [A026242.P11451156546403099216.a, A026242.P9408290313780244692.a] [A003849, A003849.P15070805603138295355.a, A005614, A005614.P5927283876123815402.a, A019446, A019446.P15799228485202285486.a, A064786, A064786.P10676103472922795577.a, A189663, A189663.P2701264429035756382.a, A005206, A005206.P7910201692454662432.a] {features := ["sqrt"]}
 
 end A026242
 
@@ -12848,16 +12871,16 @@ end A026271
 /-!
 # A026272: a(n) = smallest k such that k=a(n-k-1) is the only appearance of k so far; if there is no such k, then a(n) = least positive integer that has not yet appeared.
 
-The programs for A026272, the canonical program `A026272.P3028833638085150316` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A026272 has offset 1).
+The programs for A026272, the canonical program `A026272.P3028833638085150316` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A026272 has offset 1).
 
-The definition of A026272 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A026242, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A026272 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A026272.P3028833638085150316
 
 `A026242(n+3)-1`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A026272
@@ -12990,10 +13013,6 @@ namespace A026272
 /-- `A023443(A026242(n+3))` -/
 def P13764770655193497050.Spec : Prop :=
   ∀ n, P13764770655193497050.a n = A026272 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13764770655193497050.correct : P13764770655193497050.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A026272] [A026272.P13764770655193497050.a, A026272.P3028833638085150316.a] [A023443, A023443.P2966051066474347068.a, A026242, A026242.P14627616473925988182.a, A002251, A002251.P8899938186717577679.a, A019444, A019444.P809029338349565677.f1, A019444.P809029338349565677.a, A114986, A114986.P15200504815217216274.f1, A114986.P15200504815217216274.a]
 
 end A026272
 

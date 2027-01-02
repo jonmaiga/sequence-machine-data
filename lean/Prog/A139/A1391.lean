@@ -404,25 +404,25 @@ end A139106.P13366836054658306172
 /-!
 # A139107: Bisection of A139102.
 
-The programs for A139107, the canonical program `A139107.P14608379276421399089` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139107 has offset 1).
+The programs for A139107, the canonical program `A139107.P2029865400260172453` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139107 has offset 1).
 
 The definition of A139107 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A139107.P14608379276421399089
+/-! ## A139107.P2029865400260172453
 
-`A139102(2*n+1)`
+`A139102(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A139107
 
-/-- `A139102(2*n+1)` -/
-def P14608379276421399089.Spec : Prop :=
-  ∀ n, P14608379276421399089.a n = A139107 (n + 1)
+/-- `A139102(2*(n+1)-1)` -/
+def P2029865400260172453.Spec : Prop :=
+  ∀ n, P2029865400260172453.a n = A139107 (n + 1)
 
-theorem P14608379276421399089.correct : P14608379276421399089.Spec := by
+theorem P2029865400260172453.correct : P2029865400260172453.Spec := by
   intro n
   simp only [A139107, Nat.add_sub_cancel]
 

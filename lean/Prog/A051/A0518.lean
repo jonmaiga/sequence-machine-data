@@ -6485,26 +6485,26 @@ The programs for A051847, the canonical program `A051847.P18058728621329617621` 
 The definition of A051847 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A051847.P16968846633416067937
+/-! ## A051847.P17213099040994235221
 
-`A221740(2*n+1)`
+`A221740(2*(n+1)-1)`
 -/
 
-namespace A051847.P16968846633416067937
+namespace A051847.P17213099040994235221
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221740 (2 * n + 1)
+  A221740 (2 * (n + 1) - 1)
 
 end
 
-end A051847.P16968846633416067937
+end A051847.P17213099040994235221
 
 namespace A051847
 
-/-- `A221740(2*n+1)` -/
-def P16968846633416067937.Spec : Prop :=
-  ∀ n, P16968846633416067937.a n = A051847 (n + 1)
+/-- `A221740(2*(n+1)-1)` -/
+def P17213099040994235221.Spec : Prop :=
+  ∀ n, P17213099040994235221.a n = A051847 (n + 1)
 
 end A051847
 
@@ -6607,20 +6607,20 @@ end A051847
 The programs for A051848, there is no canonical definition to state claims against.
 -/
 
-/-! ## A051848.P18149540472848899830
+/-! ## A051848.P11322029478014908449
 
-`A221741(2*n+1)`
+`A221741(2*(n+1)-1)`
 -/
 
-namespace A051848.P18149540472848899830
+namespace A051848.P11322029478014908449
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A221741 (2 * n + 1)
+  A221741 (2 * (n + 1) - 1)
 
 end
 
-end A051848.P18149540472848899830
+end A051848.P11322029478014908449
 
 /-! ## A051848.P10595625703854225619
 

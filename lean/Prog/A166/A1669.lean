@@ -2565,6 +2565,32 @@ def P1176956157742804785.Spec : Prop :=
 
 end A166920
 
+/-! ## A166920.P6114850665720047759
+
+`∑{#}[floor((n+1)/2)-1, C(n+1, 2*(#+1)-1)]`
+-/
+
+namespace A166920.P6114850665720047759
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n + 1 : ℚ) / 2⌋ - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose (n + 1) ((2 * (k + 1) : ℤ) - 1).toNat
+
+end
+
+end A166920.P6114850665720047759
+
+namespace A166920
+
+/-- `∑{#}[floor((n+1)/2)-1, C(n+1, 2*(#+1)-1)]` -/
+def P6114850665720047759.Spec : Prop :=
+  ∀ n, (P6114850665720047759.a n : ℤ) = A166920 n
+
+end A166920
+
 /-!
 # A166921: Least prime with exactly n prime anagrams not equal to itself.
 

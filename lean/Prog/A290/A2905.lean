@@ -22,7 +22,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
@@ -4054,21 +4053,6 @@ end A290545.P5388182991126688878
 
 The programs for A290546, there is no canonical definition to state claims against.
 -/
-
-/-! ## A290546.P121453471629544380
-
-`A264304(A002265(n)!)%40`
--/
-
-namespace A290546.P121453471629544380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A264304 (Nat.factorial (A002265 n).toNat)) 40
-
-end
-
-end A290546.P121453471629544380
 
 /-! ## A290546.P1079722024297269811
 

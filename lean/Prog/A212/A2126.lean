@@ -55,7 +55,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C007
+import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -654,20 +654,20 @@ end A212610.P6111365428325410228
 The programs for A212611, there is no canonical definition to state claims against.
 -/
 
-/-! ## A212611.P1693811792187317920
+/-! ## A212611.P15137939370616427887
 
-`A212610(2*n+1)`
+`A212610(2*(n+1)-1)`
 -/
 
-namespace A212611.P1693811792187317920
+namespace A212611.P15137939370616427887
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212610 (2 * n + 1)
+  A212610 (2 * (n + 1) - 1)
 
 end
 
-end A212611.P1693811792187317920
+end A212611.P15137939370616427887
 
 /-!
 # A212612: The larger companion to the primitive deficient numbers in A212611.
@@ -1253,36 +1253,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212627.P6038051208924573274
-
-/-! ## A212627.P8324051268449843740
-
-`A136230(A002371(n+1))%4`
--/
-
-namespace A212627.P8324051268449843740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A136230 (A002371 (n + 1)).toNat) 4
-
-end
-
-end A212627.P8324051268449843740
-
-/-! ## A212627.P9268271713109860911
-
-`A168389(A263007(3*n+4))%4`
--/
-
-namespace A212627.P9268271713109860911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A168389 (A263007 (3 * n + 4)).toNat) 4
-
-end
-
-end A212627.P9268271713109860911
 
 /-! ## A212627.P16800862030857899261
 

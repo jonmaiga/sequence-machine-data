@@ -31,6 +31,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C047
 import Seq.B001.C000
@@ -43,7 +44,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -3535,10 +3535,6 @@ namespace A177452
 /-- `∑[A257888(n+3)/4]` -/
 def P1655996454428012954.Spec : Prop :=
   ∀ n, P1655996454428012954.a n = (A177452 (n + 5) : ℚ)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1655996454428012954.correct : P1655996454428012954.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A177452] [A177452.P1655996454428012954.f1, A177452.P1655996454428012954.a, A177452.P7115906065145340262.f1, A177452.P7115906065145340262.a] [A002055, A002055.P3140109373292398109.a, A257888, A257888.P17485197680427452743.a]
 
 end A177452
 

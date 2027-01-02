@@ -1468,35 +1468,6 @@ theorem P6041066512751082017.correct : P6041066512751082017.Spec := by
 
 end A248211
 
-/-! ## A248211.P9735949731948727688
-
-`Δ[log2(∏{p}[n+1, 2])]`
--/
-
-namespace A248211.P9735949731948727688
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 ((∏ p ∈ Nat.primeFactors (f2 n), 2 : ℕ) : ℝ)
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A248211.P9735949731948727688
-
-namespace A248211
-
-/-- `Δ[log2(∏{p}[n+1, 2])]` -/
-def P9735949731948727688.Spec : Prop :=
-  ∀ n, P9735949731948727688.a n = (A248211 (n + 1) : ℝ)
-
-end A248211
-
 /-! ## A248211.P14245616530010727143
 
 `Δ[∑{p}[1+n, gcd(n, #)]]`

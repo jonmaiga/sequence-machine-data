@@ -72,7 +72,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C003
@@ -4069,21 +4068,6 @@ end A076846.P3698411320455392428
 
 The programs for A076847, there is no canonical definition to state claims against.
 -/
-
-/-! ## A076847.P12781601357811366412
-
-`A000594(A000040(n+1))`
--/
-
-namespace A076847.P12781601357811366412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000594 (A000040 (n + 1)).toNat
-
-end
-
-end A076847.P12781601357811366412
 
 /-! ## A076847.P15133650890023636899
 

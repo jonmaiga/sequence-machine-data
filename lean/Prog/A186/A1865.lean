@@ -937,27 +937,8 @@ end A186513
 
 The programs for A186514, the canonical program `A186514.P2717258701859519625` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186514 has offset 1).
 
-The definition of A186514 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A186514 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A186514.P2717258701859519625
-
-`n+1+floor(sqrt(5*(n+1)²+4))`
-
-The canonical program, it is in `Seq.B000.C031`.
--/
-
-namespace A186514
-
-/-- `n+1+floor(sqrt(5*(n+1)²+4))` -/
-def P2717258701859519625.Spec : Prop :=
-  ∀ n, (P2717258701859519625.a n : ℤ) = A186514 (n + 1)
-
-theorem P2717258701859519625.correct : P2717258701859519625.Spec := by
-  intro n
-  simp only [A186514, Nat.add_sub_cancel]
-
-end A186514
 
 /-! ## A186514.P1859674774320347929
 
@@ -1002,6 +983,25 @@ namespace A186514
 /-- `floor((sqrt(5)+1)/acot(n+1))` -/
 def P4739926102231380343.Spec : Prop :=
   ∀ n, P4739926102231380343.a n = A186514 (n + 1)
+
+end A186514
+
+/-! ## A186514.P2717258701859519625
+
+`n+1+floor(sqrt(5*(n+1)²+4))`
+
+The canonical program, it is in `Seq.B000.C031`.
+-/
+
+namespace A186514
+
+/-- `n+1+floor(sqrt(5*(n+1)²+4))` -/
+def P2717258701859519625.Spec : Prop :=
+  ∀ n, (P2717258701859519625.a n : ℤ) = A186514 (n + 1)
+
+theorem P2717258701859519625.correct : P2717258701859519625.Spec := by
+  intro n
+  simp only [A186514, Nat.add_sub_cancel]
 
 end A186514
 
@@ -2677,25 +2677,25 @@ end A186537.P18003679898018644561
 /-!
 # A186539: Adjusted joint rank sequence of (f(i)) and (g(j)) with f(i) before g(j) when f(i)=g(j), where f(i)=i^2 and g(j)=-2+3j^2. Complement of A186540.
 
-The programs for A186539, the canonical program `A186539.P4529541868566530237` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186539 has offset 1).
+The programs for A186539, the canonical program `A186539.P15836322397338665707` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186539 has offset 1).
 
 The definition of A186539 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A186539.P4529541868566530237
+/-! ## A186539.P15836322397338665707
 
-`n+1+floor(sqrt(1/3*(n+1)²))`
+`n+1+floor(sqrt(1/3*(n+1)²+1/24))`
 
 The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A186539
 
-/-- `n+1+floor(sqrt(1/3*(n+1)²))` -/
-def P4529541868566530237.Spec : Prop :=
-  ∀ n, P4529541868566530237.a n = A186539 (n + 1)
+/-- `n+1+floor(sqrt(1/3*(n+1)²+1/24))` -/
+def P15836322397338665707.Spec : Prop :=
+  ∀ n, P15836322397338665707.a n = A186539 (n + 1)
 
-theorem P4529541868566530237.correct : P4529541868566530237.Spec := by
+theorem P15836322397338665707.correct : P15836322397338665707.Spec := by
   intro n
   simp only [A186539, Nat.add_sub_cancel]
 
@@ -2771,6 +2771,29 @@ namespace A186539
 /-- `floor((n+1)/sqrt(3))+C(n+1, n)` -/
 def P5369675109997323674.Spec : Prop :=
   ∀ n, P5369675109997323674.a n = A186539 (n + 1)
+
+end A186539
+
+/-! ## A186539.P2451987858713874163
+
+`n+1+floor((n+1)/(2*sin(π/3)))`
+-/
+
+namespace A186539.P2451987858713874163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) + ⌊(n + 1 : ℝ) / (2 * Real.sin (Real.pi / 3))⌋
+
+end
+
+end A186539.P2451987858713874163
+
+namespace A186539
+
+/-- `n+1+floor((n+1)/(2*sin(π/3)))` -/
+def P2451987858713874163.Spec : Prop :=
+  ∀ n, P2451987858713874163.a n = A186539 (n + 1)
 
 end A186539
 

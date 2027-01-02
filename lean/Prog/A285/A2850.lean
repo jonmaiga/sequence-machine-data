@@ -82,7 +82,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -6773,24 +6772,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A285052.P18246743880453508376
-
-/-! ## A285052.P15955612122883097611
-
-`∏{p}[n+1, 4]`
--/
-
-namespace A285052.P15955612122883097611
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), 4
-
-end
-
-end A285052.P15955612122883097611
 
 /-! ## A285052.P9522247255891173068
 

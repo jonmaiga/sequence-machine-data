@@ -62,6 +62,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -2524,21 +2525,6 @@ end
 
 end A297431.P9428759291524156542
 
-/-! ## A297431.P2241247468140481830
-
-`A270831(A284308(n+1))%15`
--/
-
-namespace A297431.P2241247468140481830
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A270831 (A284308 (n + 1)).toNat) 15
-
-end
-
-end A297431.P2241247468140481830
-
 /-! ## A297431.P706591056712192179
 
 `A256221(A084268(n+1)+1)-1`
@@ -4630,32 +4616,6 @@ namespace A297464
 /-- `a(n-3)+10` -/
 def P13436266963700618657.Spec : Prop :=
   ∀ n, (P13436266963700618657.a n : ℤ) = A297464 n
-
-end A297464
-
-/-! ## A297464.P10454262110064190458
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=3, a(2)=4, a(3)=3`
--/
-
-namespace A297464.P10454262110064190458
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 4, 3] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A297464.P10454262110064190458
-
-namespace A297464
-
-/-- `∑[a(n-3)]` -/
-def P10454262110064190458.Spec : Prop :=
-  ∀ n, (P10454262110064190458.a n : ℤ) = A297464 n
 
 end A297464
 

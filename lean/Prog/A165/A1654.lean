@@ -2218,52 +2218,6 @@ def P14063157843805846830.Spec : Prop :=
 
 end A165414
 
-/-! ## A165414.P11789160928486724161
-
-`A063113(A022096(n))%3`
--/
-
-namespace A165414.P11789160928486724161
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A063113 (A022096 n).toNat) 3
-
-end
-
-end A165414.P11789160928486724161
-
-namespace A165414
-
-/-- `A063113(A022096(n))%3` -/
-def P11789160928486724161.Spec : Prop :=
-  ∀ n, P11789160928486724161.a n = A165414 (n + 1)
-
-end A165414
-
-/-! ## A165414.P18279609895211824370
-
-`A000005(A000032(A260116(n)))%3`
--/
-
-namespace A165414.P18279609895211824370
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000005 (A000032 (A260116 n).toNat).toNat) 3
-
-end
-
-end A165414.P18279609895211824370
-
-namespace A165414
-
-/-- `A000005(A000032(A260116(n)))%3` -/
-def P18279609895211824370.Spec : Prop :=
-  ∀ n, P18279609895211824370.a n = A165414 (n + 1)
-
-end A165414
-
 /-!
 # A165416: Irregular array read by rows: The n-th row contains those distinct positive integers that each, when written in binary, occurs as a substring in binary n.
 

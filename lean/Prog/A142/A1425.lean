@@ -61,7 +61,6 @@ import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -8993,7 +8992,7 @@ end A142514
 /-!
 # A142515: Primes congruent to 17 mod 52.
 
-The programs for A142515, the canonical program `A142515.P6396351685030339680` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142515 has offset 1).
+The programs for A142515, the canonical program `A142515.P6396351685030339680` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142515 has offset 1).
 
 The definition of A142515 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9002,7 +9001,7 @@ The definition of A142515 is `conjectured`: the Lean definition is a formula tha
 
 `record[A093191(n+1)/A093191(n+1)%4]`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142515
@@ -10179,7 +10178,7 @@ end A142516
 /-!
 # A142517: Primes congruent to 21 mod 52.
 
-The programs for A142517, the canonical program `A142517.P2418825759442637778` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142517 has offset 1).
+The programs for A142517, the canonical program `A142517.P2418825759442637778` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142517 has offset 1).
 
 The definition of A142517 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5017 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10188,7 +10187,7 @@ The definition of A142517 is `conjectured`: the Lean definition is a formula tha
 
 `A092178(eq[1, A092178(n+1)%4]+1)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142517

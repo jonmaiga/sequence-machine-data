@@ -5465,32 +5465,6 @@ def P1098001082068220569.Spec : Prop :=
 
 end A083922
 
-/-! ## A083922.P7654179227784518029
-
-`∑[a(a(n-1)*A288932(n+2))]` with `a(0)=1, a(1)=2`
--/
-
-namespace A083922.P7654179227784518029
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n f1 =>
-  f1 ((f1 (n - 1) : ℤ) * A288932 (n + 2)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A083922.P7654179227784518029
-
-namespace A083922
-
-/-- `∑[a(a(n-1)*A288932(n+2))]` -/
-def P7654179227784518029.Spec : Prop :=
-  ∀ n, (P7654179227784518029.a n : ℤ) = A083922 (n + 1)
-
-end A083922
-
 /-!
 # A083923: Characteristic function for A057548.
 

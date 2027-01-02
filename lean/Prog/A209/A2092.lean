@@ -83,7 +83,6 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -4474,7 +4473,7 @@ end A209267
 /-!
 # A209268: Inverse permutation A054582.
 
-The programs for A209268, the canonical program `A209268.P13650169059364209089` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209268 has offset 1).
+The programs for A209268, the canonical program `A209268.P13650169059364209089` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209268 has offset 1).
 
 The definition of A209268 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4502,7 +4501,7 @@ def P13271935762057879963.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13271935762057879963.correct : P13271935762057879963.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A209268] [A209268.P13271935762057879963.a, A209268.P13650169059364209089.a] [A000217, A000217.P10269402890581615239.a, A003602, A003602.P7612175048291952394.a, A007814, A007814.P13537437864234730737.a, A075301, A075301.P8797905166001653221.a, A001511, A001511.P17146462531039486101.a, A110963, A110963.P3344771894533151408.a, A006519, A006519.P10435570611646570274.a, A025480, A025480.P15873863116418380882.a, A171977, A171977.P14092944863121073856.a]
+  sequence_tactic Tactics.keepers_merged_references [A209268] [A209268.P13271935762057879963.a, A209268.P13650169059364209089.a] [A000217, A000217.P10269402890581615239.a, A003602, A003602.P14361908234991488244.a, A007814, A007814.P13537437864234730737.a, A075301, A075301.P8797905166001653221.a, A001511, A001511.P17146462531039486101.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A209268
 
@@ -4602,7 +4601,7 @@ end A209268
 
 `A000217(A007814(n+1)+A003602(n+1))-A007814(n+1)`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A209268

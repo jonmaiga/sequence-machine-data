@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -4816,44 +4817,17 @@ end A346632.P6906445395670838902
 /-!
 # A346633: Sum of even-indexed parts (even bisection) of the n-th composition in standard order.
 
-The programs for A346633, the canonical program `A346633.P1782636682428832130` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A346633 has offset 0).
+The programs for A346633, the canonical program `A346633.P4413553687222726041` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A346633 has offset 0).
 
 The definition of A346633 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A346633.P1782636682428832130
-
-`A029837(n+1)-A209281(n+1)`
-
-The canonical program, it is in `Seq.B006.C002`.
--/
-
-namespace A346633
-
-/-- `A029837(n+1)-A209281(n+1)` -/
-def P1782636682428832130.Spec : Prop :=
-  ∀ n, P1782636682428832130.a n = A346633 n
-
-theorem P1782636682428832130.correct : P1782636682428832130.Spec := by
-  intro n
-  simp only [A346633]
-
-end A346633
-
 /-! ## A346633.P4413553687222726041
 
 `(A029837(n+1)-A124754(n))/2`
+
+The canonical program, it is in `Seq.B005.C002`.
 -/
-
-namespace A346633.P4413553687222726041
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A029837 (n + 1) - A124754 n : ℚ) / 2
-
-end
-
-end A346633.P4413553687222726041
 
 namespace A346633
 
@@ -5029,6 +5003,29 @@ namespace A346633
 /-- `A209281(n+1)-A124754(n)` -/
 def P11716758136690185271.Spec : Prop :=
   ∀ n, P11716758136690185271.a n = A346633 n
+
+end A346633
+
+/-! ## A346633.P1782636682428832130
+
+`A029837(n+1)-A209281(n+1)`
+-/
+
+namespace A346633.P1782636682428832130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029837 (n + 1) - A209281 (n + 1)
+
+end
+
+end A346633.P1782636682428832130
+
+namespace A346633
+
+/-- `A029837(n+1)-A209281(n+1)` -/
+def P1782636682428832130.Spec : Prop :=
+  ∀ n, P1782636682428832130.a n = A346633 n
 
 end A346633
 

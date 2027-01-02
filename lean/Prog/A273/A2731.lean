@@ -287,21 +287,6 @@ end
 
 end A273104.P15015937739698463306
 
-/-! ## A273104.P5267162793808870685
-
-`sqrt(A273102(n+1)²)`
--/
-
-namespace A273104.P5267162793808870685
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A273102 (n + 1) ^ 2 : ℝ)
-
-end
-
-end A273104.P5267162793808870685
-
 /-! ## A273104.P14486012207593552799
 
 `lcm((-1)^n, A273102(C(2, C(3, n²))+n))`
@@ -2579,21 +2564,6 @@ end
 
 end A273126.P9780648109029182574
 
-/-! ## A273126.P13199060708363728946
-
-`A300223(A101692(n))%8`
--/
-
-namespace A273126.P13199060708363728946
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300223 (A101692 n).toNat) 8
-
-end
-
-end A273126.P13199060708363728946
-
 /-! ## A273126.P17934622336539395803
 
 `A007302(A058331(A053645(n+1)²))`
@@ -3413,21 +3383,6 @@ end
 
 end A273132.P4994903067963538036
 
-/-! ## A273132.P13073535736495466248
-
-`sqrt(A272210(n+1)²)`
--/
-
-namespace A273132.P13073535736495466248
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A272210 (n + 1) ^ 2 : ℝ)
-
-end
-
-end A273132.P13073535736495466248
-
 /-! ## A273132.P14900483316391829075
 
 `A000194(A272210(n+1)²)`
@@ -3946,21 +3901,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273137.P16429264325876980382
-
-/-! ## A273137.P8913261410409743759
-
-`sqrt(A273136(n+1)²)`
--/
-
-namespace A273137.P8913261410409743759
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A273136 (n + 1) ^ 2 : ℝ)
-
-end
-
-end A273137.P8913261410409743759
 
 /-! ## A273137.P7726475663572312704
 

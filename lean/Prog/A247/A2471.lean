@@ -3230,36 +3230,6 @@ def P1880954413810172335.Spec : Prop :=
 
 end A247128
 
-/-! ## A247128.P1288081735114048017
-
-`∑[a(n-5)]` with `a(0)=5, a(1)=4, a(2)=4, a(3)=4, a(4)=5`
--/
-
-namespace A247128.P1288081735114048017
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [5, 4, 4, 4, 5] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A247128.P1288081735114048017
-
-namespace A247128
-
-/-- `∑[a(n-5)]` -/
-def P1288081735114048017.Spec : Prop :=
-  ∀ n, (P1288081735114048017.a n : ℤ) = A247128 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P1288081735114048017.correct : P1288081735114048017.Spec := by
-  sequence_tactic Tactics.keepers_merged [A247128] [A247128.P1288081735114048017.f1, A247128.P1288081735114048017.a, A247128.P13409766879198222715.a] []
-
-end A247128
-
 /-! ## A247128.P2456921573474115655
 
 `∑[ceil((gcd(5, ∑[n])+9)/3)]`

@@ -4823,39 +4823,6 @@ end
 
 end A054528.P15216466437413782760
 
-/-! ## A054528.P18126821731224107213
-
-`A190241(A061497(n+1))%3`
--/
-
-namespace A054528.P18126821731224107213
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A190241 (A061497 (n + 1)).toNat) 3
-
-end
-
-end A054528.P18126821731224107213
-
-/-! ## A054528.P15328406226776713216
-
-`A020655(∑[A299905(n)!])%3`
--/
-
-namespace A054528.P15328406226776713216
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (A299905 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A020655 (∑ j ∈ Finset.range (n + 1), f1 j)) 3
-
-end
-
-end A054528.P15328406226776713216
-
 /-! ## A054528.P5804824183461249367
 
 `A076826(lcm(A008126(n), A190098(n+1)))`
@@ -4870,27 +4837,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A054528.P5804824183461249367
-
-/-! ## A054528.P8225471150075503151
-
-`lt[7, A321391(2*(n+2))]%3`
--/
-
-namespace A054528.P8225471150075503151
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  7
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A321391 (2 * (n + 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n % 3
-
-end
-
-end A054528.P8225471150075503151
 
 /-!
 # A054531: Triangular array T read by rows: T(n,k) = n/gcd(n,k) (n >= 1, 1 <= k <= n).

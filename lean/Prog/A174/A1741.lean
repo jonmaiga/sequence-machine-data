@@ -1050,7 +1050,7 @@ end A174111.P6642142447774456438
 /-!
 # A174114: Even central polygonal numbers (A193868) divided by 2.
 
-The programs for A174114, the canonical program `A174114.P14655313204998795187` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174114 has offset 1).
+The programs for A174114, the canonical program `A174114.P15957563226568582985` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174114 has offset 1).
 
 The definition of A174114 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1058,17 +1058,9 @@ The definition of A174114 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A174114.P15957563226568582985
 
 `ogf((1+x+4x^2+x^3+x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C030`.
 -/
-
-namespace A174114.P15957563226568582985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 4, 1, 1] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A174114.P15957563226568582985
 
 namespace A174114
 
@@ -1076,20 +1068,36 @@ namespace A174114
 def P15957563226568582985.Spec : Prop :=
   ∀ n, P15957563226568582985.a n = A174114 (n + 1)
 
+theorem P15957563226568582985.correct : P15957563226568582985.Spec := by
+  intro n
+  simp only [A174114, Nat.add_sub_cancel]
+
 end A174114
 
 /-! ## A174114.P14655313204998795187
 
 `A193868(n+1)/2`
-
-The canonical program, it is in `Seq.B002.C004`.
 -/
+
+namespace A174114.P14655313204998795187
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A193868 (n + 1) : ℚ) / 2
+
+end
+
+end A174114.P14655313204998795187
 
 namespace A174114
 
 /-- `A193868(n+1)/2` -/
 def P14655313204998795187.Spec : Prop :=
   ∀ n, P14655313204998795187.a n = (A174114 (n + 1) : ℚ)
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P14655313204998795187.correct : P14655313204998795187.Spec := by
+  sequence_tactic Tactics.common_recurrence [A174114] [A174114.P14655313204998795187.a, A174114.P15957563226568582985.a] [A193868, A193868.P8369499930880152726.a] {expansion := "canonical", numerator := [1, 1, 4, 1, 1], denominator := [1, -1, -2, 2, 1, -1], common := [1, -1, -2, 2, 1, -1], part := [1, -1, -2, 2, 1, -1], cofactor := [1], base := 5, partial_sum := 0, terms := [[[2, 2, 8, 2, 2], [1, -1, -2, 2, 1, -1], [1], 1, 1, []]]}
 
 end A174114
 
@@ -4139,29 +4147,6 @@ def P5601242593431551153.Spec : Prop :=
 
 end A174126
 
-/-! ## A174126.P171867663953187434
-
-`A000290(A155865(n)-1+1)`
--/
-
-namespace A174126.P171867663953187434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (A155865 n - 1 + 1).toNat
-
-end
-
-end A174126.P171867663953187434
-
-namespace A174126
-
-/-- `A000290(A155865(n)-1+1)` -/
-def P171867663953187434.Spec : Prop :=
-  ∀ n, P171867663953187434.a n = A174126 n
-
-end A174126
-
 /-! ## A174126.P4930424698407553522
 
 `A028310(A025581(n)*A097805(n))²`
@@ -4613,29 +4598,6 @@ theorem P12808780710944972804.correct : P12808780710944972804.Spec := by
 
 end A174132
 
-/-! ## A174132.P8699177768048753836
-
-`A062547(A042963(n+1))`
--/
-
-namespace A174132.P8699177768048753836
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062547 (A042963 (n + 1)).toNat
-
-end
-
-end A174132.P8699177768048753836
-
-namespace A174132
-
-/-- `A062547(A042963(n+1))` -/
-def P8699177768048753836.Spec : Prop :=
-  ∀ n, P8699177768048753836.a n = A174132 (n + 1)
-
-end A174132
-
 /-! ## A174132.P8978795885308644369
 
 `Δ[3^n+n%2]`
@@ -4994,6 +4956,29 @@ def P12464078119485213816.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12464078119485213816.correct : P12464078119485213816.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A174132] [A174132.P12464078119485213816.a, A174132.P14414292469521708599.a] [A080923, A080923.P12954978958879900802.a]
+
+end A174132
+
+/-! ## A174132.P8699177768048753836
+
+`A062547(A042963(n+1))`
+-/
+
+namespace A174132.P8699177768048753836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062547 (A042963 (n + 1)).toNat
+
+end
+
+end A174132.P8699177768048753836
+
+namespace A174132
+
+/-- `A062547(A042963(n+1))` -/
+def P8699177768048753836.Spec : Prop :=
+  ∀ n, P8699177768048753836.a n = A174132 (n + 1)
 
 end A174132
 

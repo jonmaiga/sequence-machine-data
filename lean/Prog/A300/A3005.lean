@@ -3458,43 +3458,6 @@ end A300573.P8857084620982586390
 The programs for A300574, there is no canonical definition to state claims against.
 -/
 
-/-! ## A300574.P15333078691038113895
-
-`A294758(∑[n+2]-1)%4`
--/
-
-namespace A300574.P15333078691038113895
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294758 (∑ j ∈ Finset.range (n + 1), f1 j - 1)) 4
-
-end
-
-end A300574.P15333078691038113895
-
-/-! ## A300574.P15388607106274495357
-
-`(A294758(A034856(n+1))+char[30])%4`
--/
-
-namespace A300574.P15388607106274495357
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  30
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A294758 (A034856 (n + 1)).toNat + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)) 4
-
-end
-
-end A300574.P15388607106274495357
-
 /-! ## A300574.P2593502668416458606
 
 `A067553(n)%A040314(A277323(n))`
@@ -4374,20 +4337,20 @@ end
 
 end A300587.P13901849847402702494
 
-/-! ## A300587.P3573893110752526342
+/-! ## A300587.P12564235611799828097
 
-`A239621(2*n+1)`
+`A239621(2*(n+1)-1)`
 -/
 
-namespace A300587.P3573893110752526342
+namespace A300587.P12564235611799828097
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239621 (2 * n + 1)
+  A239621 (2 * (n + 1) - 1)
 
 end
 
-end A300587.P3573893110752526342
+end A300587.P12564235611799828097
 
 /-! ## A300587.P2199625720725881033
 
@@ -4503,20 +4466,20 @@ end
 
 end A300588.P15759732089316958524
 
-/-! ## A300588.P15163215561846935990
+/-! ## A300588.P2438716353686789925
 
-`A239397(4*n+1)`
+`A239397(4*(n+1)-3)`
 -/
 
-namespace A300588.P15163215561846935990
+namespace A300588.P2438716353686789925
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239397 (4 * n + 1)
+  A239397 (4 * (n + 1) - 3)
 
 end
 
-end A300588.P15163215561846935990
+end A300588.P2438716353686789925
 
 /-! ## A300588.P12326373136708244418
 

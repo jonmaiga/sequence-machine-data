@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -1014,21 +1015,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019509.P8589926544134108936
-
-/-! ## A019509.P9410905976383795473
-
-`A240438(A299261(n))%4`
--/
-
-namespace A019509.P9410905976383795473
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A240438 (A299261 n).toNat) 4
-
-end
-
-end A019509.P9410905976383795473
 
 /-!
 # A019510: a(n) = gcd( binomial(n+3, n) + binomial(n+4, n+1), binomial(n+5, n+2) ).

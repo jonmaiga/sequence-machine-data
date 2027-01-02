@@ -48,14 +48,13 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
-import Seq.B001.C013
+import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B004.C000
@@ -629,36 +628,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096810.P6740857066944057448
-
-/-! ## A096810.P16013582087732284325
-
-`A122853(A029653(n))%3`
--/
-
-namespace A096810.P16013582087732284325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A122853 (A029653 n).toNat) 3
-
-end
-
-end A096810.P16013582087732284325
-
-/-! ## A096810.P8904176841718360130
-
-`A161197(A093562(n))%3`
--/
-
-namespace A096810.P8904176841718360130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161197 (A093562 n).toNat) 3
-
-end
-
-end A096810.P8904176841718360130
 
 /-! ## A096810.P16083055270186183805
 
@@ -2249,21 +2218,6 @@ end A096833.P18444704630802478170
 The programs for A096836, there is no canonical definition to state claims against.
 -/
 
-/-! ## A096836.P17222161560148950303
-
-`A174805(A001405(n))%4`
--/
-
-namespace A096836.P17222161560148950303
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A174805 (A001405 n).toNat) 4
-
-end
-
-end A096836.P17222161560148950303
-
 /-! ## A096836.P13171771025749861307
 
 `A152735(A028338(n+1)+1)`
@@ -2293,21 +2247,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096836.P16003936161569455123
-
-/-! ## A096836.P16206616820479435606
-
-`A090499(A090670(n+1))%4`
--/
-
-namespace A096836.P16206616820479435606
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A090499 (A090670 (n + 1)).toNat) 4
-
-end
-
-end A096836.P16206616820479435606
 
 /-! ## A096836.P15372625517118791451
 
@@ -4587,33 +4526,6 @@ theorem P7606799314622879845.correct : P7606799314622879845.Spec := by
 
 end A096856
 
-/-! ## A096856.P12165108605935377358
-
-`A000203(A000010(1+2^n))`
--/
-
-namespace A096856.P12165108605935377358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (A000010 (1 + 2 ^ n)).toNat
-
-end
-
-end A096856.P12165108605935377358
-
-namespace A096856
-
-/-- `A000203(A000010(1+2^n))` -/
-def P12165108605935377358.Spec : Prop :=
-  ∀ n, P12165108605935377358.a n = A096856 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P12165108605935377358.correct : P12165108605935377358.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A096856] [A096856.P12165108605935377358.a, A096856.P6825072489695385686.a] [A000010, A000010.P4673923239450215316.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A062402, A062402.P8156864134052788222.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
-
-end A096856
-
 /-! ## A096856.P6825072489695385686
 
 `A062402(2^n+1)`
@@ -5966,21 +5878,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096874.P5354640617639613174
-
-/-! ## A096874.P17449744019078259892
-
-`(A010054(A326079(n))-A266213(n))%3+1`
--/
-
-namespace A096874.P17449744019078259892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A010054 (A326079 n).toNat - A266213 n) 3 + 1
-
-end
-
-end A096874.P17449744019078259892
 
 /-!
 # A096875: Matrix square of inverse triangle A096651; transforms n-dimensional partitions into (n-2)-dimensional partitions.

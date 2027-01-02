@@ -590,27 +590,6 @@ def P14706195234182673419.Spec : Prop :=
 end A203905
 
 /-!
-# A203906: Array: row n shows the coefficients of the characteristic polynomial of the n-th principal submatrix of A203905.
-
-The programs for A203906, there is no canonical definition to state claims against.
--/
-
-/-! ## A203906.P13318314613106055766
-
-`A202671(A187829(n+1))%16`
--/
-
-namespace A203906.P13318314613106055766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202671 (A187829 (n + 1)).toNat) 16
-
-end
-
-end A203906.P13318314613106055766
-
-/-!
 # A203908: Multiplicative with a(p^e) = abs(p-e).
 
 The programs for A203908, the canonical program `A203908.P3226581722548573154` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A203908 has offset 1).
@@ -2066,36 +2045,6 @@ end
 
 end A203946.P9082074789249738150
 
-/-! ## A203946.P11683306847411348902
-
-`A202678(A187829(n+1))%9`
--/
-
-namespace A203946.P11683306847411348902
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202678 (A187829 (n + 1)).toNat) 9
-
-end
-
-end A203946.P11683306847411348902
-
-/-! ## A203946.P549707924286521683
-
-`A202678(A077168(n))%9`
--/
-
-namespace A203946.P549707924286521683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202678 (A077168 n).toNat) 9
-
-end
-
-end A203946.P549707924286521683
-
 /-! ## A203946.P14499527264047693071
 
 `A202678(n+1)%A094327(A007283(n))`
@@ -2227,21 +2176,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A203949.P17518801295269059760
-
-/-! ## A203949.P15580822162550139529
-
-`(A203001(n+1)+A002978(n+1))%4`
--/
-
-namespace A203949.P15580822162550139529
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A203001 (n + 1) + A002978 (n + 1)) 4
-
-end
-
-end A203949.P15580822162550139529
 
 /-! ## A203949.P12269788146511979969
 

@@ -87,7 +87,6 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -1444,33 +1443,6 @@ def P13593660134208013447.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P13593660134208013447.correct : P13593660134208013447.Spec := by
   sequence_tactic Tactics.generating_function [A000910] [A000910.P13593660134208013447.a, A000910.P14640695646812070873.a] [] {numerator := [0, 0, 0, 0, 0, 0, 5], denominator := [1, -7, 21, -35, 35, -21, 7, -1], expansion := "program", features := ["choose"]}
-
-end A000910
-
-/-! ## A000910.P8055511922014532968
-
-`5*A000579(n)`
--/
-
-namespace A000910.P8055511922014532968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 * A000579 n
-
-end
-
-end A000910.P8055511922014532968
-
-namespace A000910
-
-/-- `5*A000579(n)` -/
-def P8055511922014532968.Spec : Prop :=
-  ∀ n, P8055511922014532968.a n = A000910 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P8055511922014532968.correct : P8055511922014532968.Spec := by
-  sequence_tactic Tactics.unfold_references [A000910] [A000910.P8055511922014532968.a, A000910.P14640695646812070873.a] [A000579, A000579.P13663713855180125612.a] {features := ["choose"]}
 
 end A000910
 

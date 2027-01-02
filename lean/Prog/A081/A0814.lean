@@ -6459,6 +6459,33 @@ theorem P18260345130951028241.correct : P18260345130951028241.Spec := by
 
 end A081436
 
+/-! ## A081436.P17273227741768907696
+
+`2*A000330(n)+A000330(n+1)`
+-/
+
+namespace A081436.P17273227741768907696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A000330 n + A000330 (n + 1)
+
+end
+
+end A081436.P17273227741768907696
+
+namespace A081436
+
+/-- `2*A000330(n)+A000330(n+1)` -/
+def P17273227741768907696.Spec : Prop :=
+  ∀ n, P17273227741768907696.a n = A081436 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17273227741768907696.correct : P17273227741768907696.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A081436] [A081436.P17273227741768907696.a, A081436.P12179939582776937322.a] [A000330, A000330.P6574240937923917945.a]
+
+end A081436
+
 /-!
 # A081437: Diagonal in array of n-gonal numbers A081422.
 

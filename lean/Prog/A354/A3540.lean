@@ -8713,42 +8713,6 @@ end
 
 end A354058.P13060714743715150415
 
-/-! ## A354058.P13181252308122535844
-
-`A007088(∑[A047874(n+1)])%2`
--/
-
-namespace A354058.P13181252308122535844
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047874 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007088 (∑ j ∈ Finset.range (n + 1), f1 j).toNat) 2
-
-end
-
-end A354058.P13181252308122535844
-
-/-! ## A354058.P7632736114386978899
-
-`A106108(∑[A047874(n+1)])%2`
--/
-
-namespace A354058.P7632736114386978899
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047874 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106108 (∑ j ∈ Finset.range (n + 1), f1 j).toNat) 2
-
-end
-
-end A354058.P7632736114386978899
-
 /-! ## A354058.P13085452599080255884
 
 `A098725(A163672(n+1)*A326476(n))`

@@ -95,11 +95,12 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
-import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
+import Tactics.generating_function
 import Tactics.generating_function_floor
 import Tactics.unfold_references
 
@@ -110,27 +111,23 @@ set_option linter.unreachableTactic false
 /-!
 # A191900: Number of compositions of odd natural numbers into 7 parts <=n.
 
-The programs for A191900, the canonical program `A191900.P2982938712156587726` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191900 has offset 0).
+The programs for A191900, the canonical program `A191900.P12526596364081301305` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191900 has offset 0).
 
 The definition of A191900 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A191900.P2982938712156587726
+/-! ## A191900.P12526596364081301305
 
-`floor(1/2*(n+1)^7)`
+`((n+1)^7-(1+(-1)^n)/2)/2`
 
 The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A191900
 
-/-- `floor(1/2*(n+1)^7)` -/
-def P2982938712156587726.Spec : Prop :=
-  ∀ n, P2982938712156587726.a n = A191900 n
-
-theorem P2982938712156587726.correct : P2982938712156587726.Spec := by
-  intro n
-  simp only [A191900]
+/-- `((n+1)^7-(1+(-1)^n)/2)/2` -/
+def P12526596364081301305.Spec : Prop :=
+  ∀ n, P12526596364081301305.a n = (A191900 n : ℚ)
 
 end A191900
 
@@ -373,27 +370,23 @@ end A191900
 /-!
 # A191901: Number of compositions of odd natural numbers into 6 parts <= n.
 
-The programs for A191901, the canonical program `A191901.P12339139261325296151` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191901 has offset 0).
+The programs for A191901, the canonical program `A191901.P7393622237067803199` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191901 has offset 0).
 
 The definition of A191901 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A191901.P12339139261325296151
+/-! ## A191901.P7393622237067803199
 
-`floor(1/2*(n+1)^6)`
+`((n+1)^6-(1+(-1)^n)/2)/2`
 
 The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A191901
 
-/-- `floor(1/2*(n+1)^6)` -/
-def P12339139261325296151.Spec : Prop :=
-  ∀ n, P12339139261325296151.a n = A191901 n
-
-theorem P12339139261325296151.correct : P12339139261325296151.Spec := by
-  intro n
-  simp only [A191901]
+/-- `((n+1)^6-(1+(-1)^n)/2)/2` -/
+def P7393622237067803199.Spec : Prop :=
+  ∀ n, P7393622237067803199.a n = (A191901 n : ℚ)
 
 end A191901
 
@@ -440,10 +433,6 @@ namespace A191901
 /-- `floor(xor(n, -1)^6/2)` -/
 def P3224864607147998075.Spec : Prop :=
   ∀ n, P3224864607147998075.a n = A191901 n
-
-/-- Found by the tactic `bitwise_constants`. -/
-theorem P3224864607147998075.correct : P3224864607147998075.Spec := by
-  sequence_tactic Tactics.bitwise_constants [A191901] [A191901.P3224864607147998075.a, A191901.P12339139261325296151.a] []
 
 end A191901
 
@@ -540,10 +529,6 @@ namespace A191901
 def P17169478183987640365.Spec : Prop :=
   ∀ n, P17169478183987640365.a n = (A191901 n : ℚ)
 
-/-- Found by the tactic `floor_residues`. -/
-theorem P17169478183987640365.correct : P17169478183987640365.Spec := by
-  sequence_tactic Tactics.floor_residues [A191901] [A191901.P17169478183987640365.a, A191901.P12339139261325296151.a] []
-
 end A191901
 
 /-! ## A191901.P9633746216293954913
@@ -566,10 +551,6 @@ namespace A191901
 /-- `ceil(A123866(n+1)/2)` -/
 def P9633746216293954913.Spec : Prop :=
   ∀ n, P9633746216293954913.a n = A191901 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P9633746216293954913.correct : P9633746216293954913.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191901] [A191901.P9633746216293954913.a, A191901.P12339139261325296151.a] [A123866, A123866.P11621378827014358143.a]
 
 end A191901
 
@@ -616,10 +597,6 @@ namespace A191901
 /-- `ceil((A000578(n+1)²-1)/2)` -/
 def P6248544383515412056.Spec : Prop :=
   ∀ n, P6248544383515412056.a n = A191901 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P6248544383515412056.correct : P6248544383515412056.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191901] [A191901.P6248544383515412056.a, A191901.P12339139261325296151.a] [A000578, A000578.P12162961755414704816.a]
 
 end A191901
 
@@ -692,10 +669,6 @@ namespace A191901
 /-- `A036487(n+1)*A245996(n+1)` -/
 def P2922829786405336168.Spec : Prop :=
   ∀ n, P2922829786405336168.a n = A191901 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P2922829786405336168.correct : P2922829786405336168.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191901] [A191901.P2922829786405336168.a, A191901.P12339139261325296151.a] [A036487, A036487.P9713645422185084787.a, A245996, A245996.P6658475829123258914.a]
 
 end A191901
 
@@ -815,10 +788,6 @@ namespace A191901
 def P244618495519613486.Spec : Prop :=
   ∀ n, P244618495519613486.a n = A191901 n
 
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P244618495519613486.correct : P244618495519613486.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191901] [A191901.P244618495519613486.a, A191901.P12339139261325296151.a] [A036486, A036486.P17548178815895887309.a, A301647, A301647.P13721159424983545998.a]
-
 end A191901
 
 /-! ## A191901.P17502166630158027211
@@ -847,50 +816,54 @@ end A191901
 /-!
 # A191902: Number of compositions of odd positive integers into 5 parts <= n.
 
-The programs for A191902, the canonical program `A191902.P9978335066386867345` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191902 has offset 0).
+The programs for A191902, the canonical program `A191902.P5912976546847473532` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191902 has offset 0).
 
 The definition of A191902 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A191902.P9978335066386867345
+/-! ## A191902.P17077133966722738114
 
-`floor(1/2*(n+1)^5)`
-
-The canonical program, it is in `Seq.B000.C032`.
+`((n+1)^5-(1+(-1)^n)/2)/2`
 -/
+
+namespace A191902.P17077133966722738114
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) ^ 5 : ℚ) - (1 + (-1) ^ n : ℚ) / 2) / 2
+
+end
+
+end A191902.P17077133966722738114
 
 namespace A191902
 
-/-- `floor(1/2*(n+1)^5)` -/
-def P9978335066386867345.Spec : Prop :=
-  ∀ n, P9978335066386867345.a n = A191902 n
+/-- `((n+1)^5-(1+(-1)^n)/2)/2` -/
+def P17077133966722738114.Spec : Prop :=
+  ∀ n, P17077133966722738114.a n = (A191902 n : ℚ)
 
-theorem P9978335066386867345.correct : P9978335066386867345.Spec := by
-  intro n
-  simp only [A191902]
+/-- Found by the tactic `generating_function`. -/
+theorem P17077133966722738114.correct : P17077133966722738114.Spec := by
+  sequence_tactic Tactics.generating_function [A191902] [A191902.P17077133966722738114.a, A191902.P5912976546847473532.a] [] {numerator := [0, 16, 41, 51, 11, 1], denominator := [1, -5, 9, -5, -5, 9, -5, 1], expansion := "canonical", features := []}
 
 end A191902
 
 /-! ## A191902.P5912976546847473532
 
 `ogf((16x+41x^2+51x^3+11x^4+x^5)/(1-5x+9x^2-5x^3-5x^4+9x^5-5x^6+x^7))`
+
+The canonical program, it is in `Seq.B000.C032`.
 -/
-
-namespace A191902.P5912976546847473532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 16, 41, 51, 11, 1] [1, -5, 9, -5, -5, 9, -5, 1] n
-
-end
-
-end A191902.P5912976546847473532
 
 namespace A191902
 
 /-- `ogf((16x+41x^2+51x^3+11x^4+x^5)/(1-5x+9x^2-5x^3-5x^4+9x^5-5x^6+x^7))` -/
 def P5912976546847473532.Spec : Prop :=
   ∀ n, P5912976546847473532.a n = A191902 n
+
+theorem P5912976546847473532.correct : P5912976546847473532.Spec := by
+  intro n
+  simp only [A191902]
 
 end A191902
 
@@ -983,10 +956,6 @@ namespace A191902
 /-- `ceil(A258807(n+1)/2)` -/
 def P78479510374620166.Spec : Prop :=
   ∀ n, P78479510374620166.a n = A191902 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P78479510374620166.correct : P78479510374620166.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191902] [A191902.P78479510374620166.a, A191902.P9978335066386867345.a] [A258807, A258807.P3833737994083168200.a]
 
 end A191902
 
@@ -1155,10 +1124,6 @@ namespace A191902
 def P14545509736043416411.Spec : Prop :=
   ∀ n, P14545509736043416411.a n = A191902 n
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P14545509736043416411.correct : P14545509736043416411.Spec := by
-  sequence_tactic Tactics.unfold_references [A191902] [A191902.P14545509736043416411.a, A191902.P9978335066386867345.a] [A274325, A274325.P6992868875536074226.a, A008619, A008619.P16053834178911111118.a] {features := []}
-
 end A191902
 
 /-! ## A191902.P14699134710154005060
@@ -1181,10 +1146,6 @@ namespace A191902
 /-- `ceil((A000584(n+1)-1)/2)` -/
 def P14699134710154005060.Spec : Prop :=
   ∀ n, P14699134710154005060.a n = A191902 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P14699134710154005060.correct : P14699134710154005060.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191902] [A191902.P14699134710154005060.a, A191902.P9978335066386867345.a] [A000584, A000584.P5477385692209315495.a]
 
 end A191902
 
@@ -6892,6 +6853,10 @@ namespace A191993
 def P12195963018711695191.Spec : Prop :=
   ∀ n, (P12195963018711695191.a n : ℤ) = A191993 (n + 1)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12195963018711695191.correct : P12195963018711695191.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A191993] [A191993.P12195963018711695191.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P13563887325105027121.a]
+
 end A191993
 
 /-! ## A191993.P14394507396502297223
@@ -6968,7 +6933,7 @@ def P6971471808480113202.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6971471808480113202.correct : P6971471808480113202.Spec := by
-  sequence_tactic Tactics.unfold_references [A191993] [A191993.P6971471808480113202.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P11212155124506223364.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A191993] [A191993.P6971471808480113202.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P13563887325105027121.a] {features := ["choose"]}
 
 end A191993
 
@@ -6995,7 +6960,7 @@ def P34512386786871617.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P34512386786871617.correct : P34512386786871617.Spec := by
-  sequence_tactic Tactics.unfold_references [A191993] [A191993.P34512386786871617.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P11212155124506223364.a, A010763, A010763.P16190016592179271421.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A191993] [A191993.P34512386786871617.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P13563887325105027121.a, A010763, A010763.P16190016592179271421.a] {features := ["choose"]}
 
 end A191993
 
@@ -7042,10 +7007,6 @@ namespace A191993
 /-- `A001405(2*n+1)+3^n` -/
 def P15382503270996584470.Spec : Prop :=
   ∀ n, P15382503270996584470.a n = A191993 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P15382503270996584470.correct : P15382503270996584470.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A191993] [A191993.P15382503270996584470.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001405, A001405.P5205018418992951678.a, A001700, A001700.P11212155124506223364.a]
 
 end A191993
 
@@ -7127,7 +7088,7 @@ def P8306048824998698389.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8306048824998698389.correct : P8306048824998698389.Spec := by
-  sequence_tactic Tactics.unfold_references [A191993] [A191993.P8306048824998698389.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P11212155124506223364.a, A010763, A010763.P16190016592179271421.a, A034472, A034472.P6935477064191477456.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A191993] [A191993.P8306048824998698389.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P13563887325105027121.a, A010763, A010763.P16190016592179271421.a, A034472, A034472.P6935477064191477456.a] {features := ["choose"]}
 
 end A191993
 
@@ -7151,6 +7112,10 @@ namespace A191993
 /-- `A323229(n)+A081670(n)` -/
 def P16224073424699686778.Spec : Prop :=
   ∀ n, P16224073424699686778.a n = A191993 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16224073424699686778.correct : P16224073424699686778.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A191993] [A191993.P16224073424699686778.a, A191993.P16234544476290657069.a] [A000244, A000244.P17162167222172810417.a, A001700, A001700.P13563887325105027121.a, A081670, A081670.P6689484876117185084.a, A323229, A323229.P2576164808709639097.a]
 
 end A191993
 

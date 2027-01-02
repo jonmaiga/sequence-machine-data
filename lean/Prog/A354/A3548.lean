@@ -7318,35 +7318,6 @@ def P3238675740458915186.Spec : Prop :=
 
 end A354870
 
-/-! ## A354870.P9293695836507311145
-
-`∏{p}[n+1, 2]-∑{e}[n+1, ceil(1/#)]`
--/
-
-namespace A354870.P9293695836507311145
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - ∑ p ∈ Nat.primeFactors (f2 n), ⌈1 / (Nat.factorization (f2 n) p : ℚ)⌉
-
-end
-
-end A354870.P9293695836507311145
-
-namespace A354870
-
-/-- `∏{p}[n+1, 2]-∑{e}[n+1, ceil(1/#)]` -/
-def P9293695836507311145.Spec : Prop :=
-  ∀ n, P9293695836507311145.a n = A354870 (n + 1)
-
-end A354870
-
 /-! ## A354870.P5926785865680757462
 
 `2^∑{p}[n+1, gcd(n, #)]-∑{p}[n+1, gcd(n, #)]`

@@ -41,6 +41,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -51,6 +52,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -1946,7 +1948,7 @@ end A161413.P13470460476876372996
 /-!
 # A161415: First differences of A160414.
 
-The programs for A161415, the canonical program `A161415.P7323052650352942249` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161415 has offset 1).
+The programs for A161415, the canonical program `A161415.P7323052650352942249` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161415 has offset 1).
 
 The definition of A161415 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8191 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2004,7 +2006,7 @@ end A161415
 
 `(2%(n+2))!*A151566(A071051(n))`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A161415
@@ -10066,7 +10068,7 @@ end A161463
 /-!
 # A161464: Sum of all digits of primes from n-th prime to (2*n-1)-th prime.
 
-The programs for A161464, the canonical program `A161464.P870720688420773945` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161464 has offset 1).
+The programs for A161464, the canonical program `A161464.P870720688420773945` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161464 has offset 1).
 
 The definition of A161464 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10075,7 +10077,7 @@ The definition of A161464 is `conjectured`: the Lean definition is a formula tha
 
 `A051351(Δ[n²])-A051351(n)`
 
-The canonical program, it is in `Seq.B003.C002`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A161464

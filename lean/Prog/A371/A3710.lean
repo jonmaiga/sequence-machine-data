@@ -953,7 +953,7 @@ end A371011.P10346952849958595725
 
 The programs for A371012, the canonical program `A371012.P16977232108696174586` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371012 has offset 2).
 
-The definition of A371012 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A001481, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A371012 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A371012.P16977232108696174586
@@ -8375,10 +8375,6 @@ namespace A371092
 def P6266770049959804626.Spec : Prop :=
   ∀ n, P6266770049959804626.a n = A371092 n
 
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P6266770049959804626.correct : P6266770049959804626.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A371092] [A371092.P6266770049959804626.a, A371092.P362407384602994436.a] [A000265, A000265.P16482698636471710744.a, A067745, A067745.P11467522278281817014.a]
-
 end A371092
 
 /-! ## A371092.P15919955939456391271
@@ -9129,9 +9125,9 @@ end A371097.P9436961266364183932
 /-!
 # A371098: a(n) = gcd(2n+1, A276086(2n+1)), where A276086 is the primorial base exp-function.
 
-The programs for A371098, the canonical program `A371098.P1484971539305867927` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371098 has offset 0).
+The programs for A371098, the canonical program `A371098.P18049894779714331695` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371098 has offset 0).
 
-The definition of A371098 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(2*n+1, A276086(2*n))` (program `A371098.P1484971539305867927`, by `A371098.P1484971539305867927.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A371098 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(2*n+1, A276086(2*n+1))` (program `A371098.P18049894779714331695`, by `A371098.P18049894779714331695.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A371098.P3018448202097454328
@@ -9155,14 +9151,26 @@ namespace A371098
 def P3018448202097454328.Spec : Prop :=
   ∀ n, P3018448202097454328.a n = A371098 n
 
+/-- Found by the tactic `unfold_references`. -/
+theorem P3018448202097454328.correct : P3018448202097454328.Spec := by
+  sequence_tactic Tactics.unfold_references [A371098] [A371098.P3018448202097454328.a, A371098.P18049894779714331695.a] [A276086, A276086.P2628529171982043184.a, A324198, A324198.P3143808062619626115.a, A002110, A002110.P13704446489392701398.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A276084, A276084.P15799807898370521007.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A257993, A257993.P18260690725132556195.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a] {features := ["zpow", "choose"]}
+
 end A371098
 
 /-! ## A371098.P1484971539305867927
 
 `gcd(2*n+1, A276086(2*n))`
-
-The canonical program, it is in `Seq.B004.C004`.
 -/
+
+namespace A371098.P1484971539305867927
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (2 * n + 1 : ℤ) (A276086 (2 * n))
+
+end
+
+end A371098.P1484971539305867927
 
 namespace A371098
 
@@ -9170,34 +9178,24 @@ namespace A371098
 def P1484971539305867927.Spec : Prop :=
   ∀ n, (P1484971539305867927.a n : ℤ) = A371098 n
 
-theorem P1484971539305867927.correct : P1484971539305867927.Spec := by
-  intro n
-  simp only [A371098]
-
 end A371098
 
 /-! ## A371098.P18049894779714331695
 
 `gcd(2*n+1, A276086(2*n+1))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B004.C004`.
 -/
-
-namespace A371098.P18049894779714331695
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (2 * n + 1 : ℤ) (A276086 (2 * n + 1))
-
-end
-
-end A371098.P18049894779714331695
 
 namespace A371098
 
 /-- `gcd(2*n+1, A276086(2*n+1))` -/
 def P18049894779714331695.Spec : Prop :=
   ∀ n, (P18049894779714331695.a n : ℤ) = A371098 n
+
+theorem P18049894779714331695.correct : P18049894779714331695.Spec := by
+  intro n
+  simp only [A371098]
 
 end A371098
 
@@ -9224,10 +9222,6 @@ namespace A371098
 /-- `A324646(Δ[n²])` -/
 def P10218434447404585719.Spec : Prop :=
   ∀ n, P10218434447404585719.a n = A371098 n
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P10218434447404585719.correct : P10218434447404585719.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A371098] [A371098.P10218434447404585719.f1, A371098.P10218434447404585719.a, A371098.P1484971539305867927.a] [A276086, A276086.P2628529171982043184.a, A324646, A324646.P12832863063281471246.a, A002110, A002110.P13704446489392701398.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A276084, A276084.P15799807898370521007.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A257993, A257993.P18260690725132556195.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A371098
 
@@ -9706,6 +9700,10 @@ namespace A371099
 /-- `A371098(A350521(n))` -/
 def P10405632698051705612.Spec : Prop :=
   ∀ n, P10405632698051705612.a n = A371099 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P10405632698051705612.correct : P10405632698051705612.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A371099] [A371099.P10405632698051705612.a, A371099.P15014661802858807569.a] [A276086, A276086.P2628529171982043184.a, A350521, A350521.P8283092138613523292.a, A371098, A371098.P18049894779714331695.a, A002110, A002110.P13704446489392701398.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A276084, A276084.P15799807898370521007.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A257993, A257993.P18260690725132556195.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A371099
 

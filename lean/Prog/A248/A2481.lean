@@ -2630,39 +2630,6 @@ theorem P2132029456549680472.correct : P2132029456549680472.Spec := by
 
 end A248121
 
-/-! ## A248121.P13473113394904856778
-
-`∑[∑[a(n-3)]]` with `a(0)=2, a(1)=5, a(2)=4, a(3)=3`
--/
-
-namespace A248121.P13473113394904856778
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 5, 4, 3] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A248121.P13473113394904856778
-
-namespace A248121
-
-/-- `∑[∑[a(n-3)]]` -/
-def P13473113394904856778.Spec : Prop :=
-  ∀ n, (P13473113394904856778.a n : ℤ) = A248121 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P13473113394904856778.correct : P13473113394904856778.Spec := by
-  sequence_tactic Tactics.keepers_merged [A248121] [A248121.P13473113394904856778.f2, A248121.P13473113394904856778.f1, A248121.P13473113394904856778.a, A248121.P15643120696981523922.a] []
-
-end A248121
-
 /-! ## A248121.P10835231594114071411
 
 `∑[record[xor(3, n)]-char[3*n]]`

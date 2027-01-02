@@ -4021,21 +4021,6 @@ end
 
 end A274858.P10792151042174227662
 
-/-! ## A274858.P8021352707398617970
-
-`A161980(A207997(n+1))%90`
--/
-
-namespace A274858.P8021352707398617970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A161980 (A207997 (n + 1)).toNat) 90
-
-end
-
-end A274858.P8021352707398617970
-
 /-!
 # A274859: Number A(n,k) of set partitions of [n] such that the difference between each element and its index (in the partition) is a multiple of k; square array A(n,k), n>=0, k>=0, read by antidiagonals.
 

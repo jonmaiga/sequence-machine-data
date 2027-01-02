@@ -10981,6 +10981,29 @@ theorem P5893501797948586297.correct : P5893501797948586297.Spec := by
 
 end A025192
 
+/-! ## A025192.P800703292083978032
+
+`a(n-1)²/a(n-2)` with `a(0)=1, a(1)=2, a(2)=6`
+-/
+
+namespace A025192.P800703292083978032
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 2, 6] fun n a =>
+  a (n - 1) ^ 2 / a (n - 2)
+
+end
+
+end A025192.P800703292083978032
+
+namespace A025192
+
+/-- `a(n-1)²/a(n-2)` -/
+def P800703292083978032.Spec : Prop :=
+  ∀ n, P800703292083978032.a n = (A025192 n : ℚ)
+
+end A025192
+
 /-!
 # A025193: a(n) = [ 2nd elementary symmetric function of {sqrt(k)} ], k = 1,2,...,n.
 

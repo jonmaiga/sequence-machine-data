@@ -3235,21 +3235,6 @@ end A308347
 The programs for A308349, there is no canonical definition to state claims against.
 -/
 
-/-! ## A308349.P5113848848311540526
-
-`a(4)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=1, a(5)=1, a(6)=3, a(7)=13, a(8)=55`
--/
-
-namespace A308349.P5113848848311540526
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 0, 1, 1, 1, 3, 13, 55] fun n a =>
-  a 4
-
-end
-
-end A308349.P5113848848311540526
-
 /-! ## A308349.P5882557167780165639
 
 `floor((∏[(n+1)/2]+12)/13)`

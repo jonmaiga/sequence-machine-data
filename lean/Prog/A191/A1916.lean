@@ -6509,27 +6509,35 @@ end A191678.P16499885028401953847
 /-!
 # A191680: Number of compositions of odd natural numbers into 9 parts <= n.
 
-The programs for A191680, the canonical program `A191680.P16764621605857169803` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191680 has offset 0).
+The programs for A191680, the canonical program `A191680.P6849615869766857672` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191680 has offset 0).
 
 The definition of A191680 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A191680.P16764621605857169803
+/-! ## A191680.P9844833565972727397
 
-`floor(1/2*(n+1)^9)`
-
-The canonical program, it is in `Seq.B000.C032`.
+`((n+1)^9-(1+(-1)^n)/2)/2`
 -/
+
+namespace A191680.P9844833565972727397
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) ^ 9 : ℚ) - (1 + (-1) ^ n : ℚ) / 2) / 2
+
+end
+
+end A191680.P9844833565972727397
 
 namespace A191680
 
-/-- `floor(1/2*(n+1)^9)` -/
-def P16764621605857169803.Spec : Prop :=
-  ∀ n, P16764621605857169803.a n = A191680 n
+/-- `((n+1)^9-(1+(-1)^n)/2)/2` -/
+def P9844833565972727397.Spec : Prop :=
+  ∀ n, P9844833565972727397.a n = (A191680 n : ℚ)
 
-theorem P16764621605857169803.correct : P16764621605857169803.Spec := by
-  intro n
-  simp only [A191680]
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P9844833565972727397.correct : P9844833565972727397.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A191680] [A191680.P9844833565972727397.a, A191680.P6849615869766857672.a] [A258810, A258810.P14322939412107731444.a]
 
 end A191680
 
@@ -6582,17 +6590,9 @@ end A191680
 /-! ## A191680.P6849615869766857672
 
 `ceil(A258810(n+1)/2)`
+
+The canonical program, it is in `Seq.B001.C009`.
 -/
-
-namespace A191680.P6849615869766857672
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A258810 (n + 1) : ℚ) / 2⌉
-
-end
-
-end A191680.P6849615869766857672
 
 namespace A191680
 
@@ -6600,9 +6600,9 @@ namespace A191680
 def P6849615869766857672.Spec : Prop :=
   ∀ n, P6849615869766857672.a n = A191680 n
 
-/-- Found by the tactic `floor_residues_references`. -/
 theorem P6849615869766857672.correct : P6849615869766857672.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191680] [A191680.P6849615869766857672.a, A191680.P16764621605857169803.a] [A258810, A258810.P14322939412107731444.a]
+  intro n
+  simp only [A191680]
 
 end A191680
 
@@ -6652,10 +6652,6 @@ namespace A191680
 /-- `A191496(n)-A059841(n)` -/
 def P10544839589931038250.Spec : Prop :=
   ∀ n, P10544839589931038250.a n = A191680 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P10544839589931038250.correct : P10544839589931038250.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191680] [A191680.P10544839589931038250.a, A191680.P16764621605857169803.a] [A059841, A059841.P7264174615531153985.a, A191496, A191496.P9491658011978494250.a, A258810, A258810.P14322939412107731444.a]
 
 end A191680
 

@@ -7108,30 +7108,6 @@ end A365686.P12045700594408532315
 The programs for A365687, there is no canonical definition to state claims against.
 -/
 
-/-! ## A365687.P2229801584268754869
-
-`(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]/A109673(∏{p}[n+1, 5])`
--/
-
-namespace A365687.P2229801584268754869
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) / (A109673 (∏ p ∈ Nat.primeFactors (f3 n), 5) : ℚ)
-
-end
-
-end A365687.P2229801584268754869
-
 /-! ## A365687.P7799321270033319034
 
 `gcd(A070306(n+1), A096001(n))`

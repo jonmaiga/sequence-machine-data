@@ -1437,33 +1437,6 @@ def P12693191943485196022.Spec : Prop :=
 
 end A034008
 
-/-! ## A034008.P14888045528036805813
-
-`2-(2-a(n-1)-a(n-1))` with `a(0)=1, a(1)=0, a(2)=1`
--/
-
-namespace A034008.P14888045528036805813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1] fun n a =>
-  2 - (2 - a (n - 1) - a (n - 1))
-
-end
-
-end A034008.P14888045528036805813
-
-namespace A034008
-
-/-- `2-(2-a(n-1)-a(n-1))` -/
-def P14888045528036805813.Spec : Prop :=
-  ∀ n, P14888045528036805813.a n = A034008 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P14888045528036805813.correct : P14888045528036805813.Spec := by
-  sequence_tactic Tactics.generating_function [A034008] [A034008.P14888045528036805813.a, A034008.P3865077651518371232.a] [] {numerator := [1, -2, 1], denominator := [1, -2], expansion := "canonical", seeds := 3, shifts := [1], features := []}
-
-end A034008
-
 /-! ## A034008.P9092633602968578606
 
 `A131577(abs(1-n))`

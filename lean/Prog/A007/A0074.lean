@@ -1985,7 +1985,7 @@ end A007412
 /-!
 # A007413: A squarefree (or Thue-Morse) ternary sequence: closed under 1->123, 2->13, 3->2. Start with 1.
 
-The programs for A007413, the canonical program `A007413.P5220170299432131247` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A007413 has offset 1).
+The programs for A007413, the canonical program `A007413.P6186433651301165388` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A007413 has offset 1).
 
 The definition of A007413 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2013,7 +2013,7 @@ def P11805666468338058002.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11805666468338058002.correct : P11805666468338058002.Spec := by
-  sequence_tactic Tactics.unfold_references [A007413] [A007413.P11805666468338058002.a, A007413.P5220170299432131247.a] [A029883, A029883.P16402799982168113119.a, A036585, A036585.P17220132576541787484.a, A001969, A001969.P9139304774861292784.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A007413] [A007413.P11805666468338058002.a, A007413.P6186433651301165388.a] [A029883, A029883.P16402799982168113119.a, A033485, A033485.P18242505491920379627.a] {features := []}
 
 end A007413
 
@@ -2040,49 +2040,26 @@ def P7733455613205640730.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P7733455613205640730.correct : P7733455613205640730.Spec := by
-  sequence_tactic Tactics.unfold_references [A007413] [A007413.P7733455613205640730.a, A007413.P5220170299432131247.a] [A036577, A036577.P861720372246105226.a, A036585, A036585.P17220132576541787484.a, A001969, A001969.P9139304774861292784.a, A029883, A029883.P16402799982168113119.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a] {features := []}
-
-end A007413
-
-/-! ## A007413.P5220170299432131247
-
-`4-A036585(n+1)`
-
-The canonical program, it is in `Seq.B005.C000`.
--/
-
-namespace A007413
-
-/-- `4-A036585(n+1)` -/
-def P5220170299432131247.Spec : Prop :=
-  ∀ n, P5220170299432131247.a n = A007413 (n + 1)
-
-theorem P5220170299432131247.correct : P5220170299432131247.Spec := by
-  intro n
-  simp only [A007413, Nat.add_sub_cancel]
+  sequence_tactic Tactics.unfold_references [A007413] [A007413.P7733455613205640730.a, A007413.P6186433651301165388.a] [A033485, A033485.P18242505491920379627.a, A036577, A036577.P861720372246105226.a, A029883, A029883.P16402799982168113119.a] {features := []}
 
 end A007413
 
 /-! ## A007413.P6186433651301165388
 
 `A033485(n+1)%4`
+
+The canonical program, it is in `Seq.B001.C000`.
 -/
-
-namespace A007413.P6186433651301165388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033485 (n + 1)) 4
-
-end
-
-end A007413.P6186433651301165388
 
 namespace A007413
 
 /-- `A033485(n+1)%4` -/
 def P6186433651301165388.Spec : Prop :=
   ∀ n, P6186433651301165388.a n = A007413 (n + 1)
+
+theorem P6186433651301165388.correct : P6186433651301165388.Spec := by
+  intro n
+  simp only [A007413, Nat.add_sub_cancel]
 
 end A007413
 
@@ -2339,10 +2316,6 @@ namespace A007413
 def P13243552564780929053.Spec : Prop :=
   ∀ n, P13243552564780929053.a n = A007413 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P13243552564780929053.correct : P13243552564780929053.Spec := by
-  sequence_tactic Tactics.unfold_references [A007413] [A007413.P13243552564780929053.f1, A007413.P13243552564780929053.a, A007413.P5220170299432131247.a] [A010059, A010059.P6338678923093357896.a, A036585, A036585.P17220132576541787484.a, A001969, A001969.P9139304774861292784.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A005187, A005187.P3874015513960485494.a] {features := []}
-
 end A007413
 
 /-! ## A007413.P776610848173621338
@@ -2369,10 +2342,6 @@ namespace A007413
 def P776610848173621338.Spec : Prop :=
   ∀ n, P776610848173621338.a n = A007413 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P776610848173621338.correct : P776610848173621338.Spec := by
-  sequence_tactic Tactics.unfold_references [A007413] [A007413.P776610848173621338.f1, A007413.P776610848173621338.a, A007413.P5220170299432131247.a] [A001285, A001285.P11616636227895161122.a, A036585, A036585.P17220132576541787484.a, A001969, A001969.P9139304774861292784.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A005187, A005187.P3874015513960485494.a] {features := []}
-
 end A007413
 
 /-! ## A007413.P17153762381979134981
@@ -2398,10 +2367,6 @@ namespace A007413
 /-- `2-Δ[A010060(n)]` -/
 def P17153762381979134981.Spec : Prop :=
   ∀ n, P17153762381979134981.a n = A007413 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P17153762381979134981.correct : P17153762381979134981.Spec := by
-  sequence_tactic Tactics.unfold_references [A007413] [A007413.P17153762381979134981.f1, A007413.P17153762381979134981.a, A007413.P5220170299432131247.a] [A010060, A010060.P3080921269106500717.a, A036585, A036585.P17220132576541787484.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A001969, A001969.P9139304774861292784.a, A005187, A005187.P3874015513960485494.a] {features := []}
 
 end A007413
 
@@ -2448,6 +2413,29 @@ namespace A007413
 /-- `3-A316826(n+1)` -/
 def P17922694513449301192.Spec : Prop :=
   ∀ n, P17922694513449301192.a n = A007413 (n + 1)
+
+end A007413
+
+/-! ## A007413.P5220170299432131247
+
+`4-A036585(n+1)`
+-/
+
+namespace A007413.P5220170299432131247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 - A036585 (n + 1)
+
+end
+
+end A007413.P5220170299432131247
+
+namespace A007413
+
+/-- `4-A036585(n+1)` -/
+def P5220170299432131247.Spec : Prop :=
+  ∀ n, P5220170299432131247.a n = A007413 (n + 1)
 
 end A007413
 
@@ -2741,26 +2729,26 @@ The programs for A007417, the canonical program `A007417.P14396701096105327663` 
 The definition of A007417 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A007417.P7405100586835769677
+/-! ## A007417.P11636405996099427260
 
-`A092401(2*n+1)`
+`A092401(2*(n+1)-1)`
 -/
 
-namespace A007417.P7405100586835769677
+namespace A007417.P11636405996099427260
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092401 (2 * n + 1)
+  A092401 (2 * (n + 1) - 1)
 
 end
 
-end A007417.P7405100586835769677
+end A007417.P11636405996099427260
 
 namespace A007417
 
-/-- `A092401(2*n+1)` -/
-def P7405100586835769677.Spec : Prop :=
-  ∀ n, P7405100586835769677.a n = A007417 (n + 1)
+/-- `A092401(2*(n+1)-1)` -/
+def P11636405996099427260.Spec : Prop :=
+  ∀ n, P11636405996099427260.a n = A007417 (n + 1)
 
 end A007417
 
@@ -12018,7 +12006,7 @@ end A007439.P8964347005168014809
 
 The programs for A007440, the canonical program `A007440.P17997219923662574142` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A007440 has offset 1).
 
-The definition of A007440 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A007440 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 298 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A007440.P17997219923662574142

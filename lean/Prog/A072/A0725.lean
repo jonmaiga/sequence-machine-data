@@ -109,9 +109,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -5505,36 +5503,6 @@ def P12193368760261981115.Spec : Prop :=
 theorem P12193368760261981115.correct : P12193368760261981115.Spec := by
   intro n
   simp only [A072557, Nat.add_sub_cancel]
-
-end A072557
-
-/-! ## A072557.P6231571264255152674
-
-`∑[a(n-5)]` with `a(0)=5, a(1)=6, a(2)=5, a(3)=1, a(4)=1`
--/
-
-namespace A072557.P6231571264255152674
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [5, 6, 5, 1, 1] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A072557.P6231571264255152674
-
-namespace A072557
-
-/-- `∑[a(n-5)]` -/
-def P6231571264255152674.Spec : Prop :=
-  ∀ n, (P6231571264255152674.a n : ℤ) = A072557 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P6231571264255152674.correct : P6231571264255152674.Spec := by
-  sequence_tactic Tactics.keepers_merged [A072557] [A072557.P6231571264255152674.f1, A072557.P6231571264255152674.a, A072557.P12193368760261981115.a] []
 
 end A072557
 

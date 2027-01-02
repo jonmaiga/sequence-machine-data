@@ -80,10 +80,10 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -10629,7 +10629,7 @@ end A020961.P6105599185013334715
 /-!
 # A020962: a(n) = Sum_{k >= 1} floor((1+sqrt(2))^(n-k)).
 
-The programs for A020962, the canonical program `A020962.P14053905570023298632` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020962 has offset 1).
+The programs for A020962, the canonical program `A020962.P14053905570023298632` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A020962 has offset 1).
 
 The definition of A020962 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 261 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10668,7 +10668,7 @@ end A020962
 
 `∑[a(n-2)+2*(a(n-1)+n%2)]` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C005`.
+The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A020962
@@ -14259,30 +14259,30 @@ The programs for A020979, the canonical program `A020979.P9921577355019025596` i
 The definition of A020979 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-29x+278x^2-880x^3))` (program `A020979.P9921577355019025596`, by `A020979.P9921577355019025596.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A020979.P5564430262261042235
+/-! ## A020979.P17919535645251607300
 
-`21*a(n-1)-110*a(n-2)+8^n` with `a(0)=1, a(1)=29`
+`29*a(n-1)-278*a(n-2)+880*a(n-3)` with `a(0)=1, a(1)=29, a(2)=563`
 -/
 
-namespace A020979.P5564430262261042235
+namespace A020979.P17919535645251607300
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 29] fun n a =>
-  21 * a (n - 1) - 110 * a (n - 2) + (8 ^ n : ℤ)
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 29, 563] fun n a =>
+  29 * a (n - 1) - 278 * a (n - 2) + 880 * a (n - 3)
 
 end
 
-end A020979.P5564430262261042235
+end A020979.P17919535645251607300
 
 namespace A020979
 
-/-- `21*a(n-1)-110*a(n-2)+8^n` -/
-def P5564430262261042235.Spec : Prop :=
-  ∀ n, P5564430262261042235.a n = A020979 n
+/-- `29*a(n-1)-278*a(n-2)+880*a(n-3)` -/
+def P17919535645251607300.Spec : Prop :=
+  ∀ n, P17919535645251607300.a n = A020979 n
 
 /-- Found by the tactic `generating_function`. -/
-theorem P5564430262261042235.correct : P5564430262261042235.Spec := by
-  sequence_tactic Tactics.generating_function [A020979] [A020979.P5564430262261042235.a, A020979.P9921577355019025596.a] [] {numerator := [1], denominator := [1, -29, 278, -880], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
+theorem P17919535645251607300.correct : P17919535645251607300.Spec := by
+  sequence_tactic Tactics.generating_function [A020979] [A020979.P17919535645251607300.a, A020979.P9921577355019025596.a] [] {numerator := [1], denominator := [1, -29, 278, -880], expansion := "canonical", seeds := 3, shifts := [1, 2, 3], features := []}
 
 end A020979
 
@@ -14329,6 +14329,33 @@ def P7267691350736385352.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P7267691350736385352.correct : P7267691350736385352.Spec := by
   sequence_tactic Tactics.generating_function [A020979] [A020979.P7267691350736385352.a, A020979.P9921577355019025596.a] [] {numerator := [1], denominator := [1, -29, 278, -880], expansion := "canonical", features := ["zpow"]}
+
+end A020979
+
+/-! ## A020979.P5564430262261042235
+
+`21*a(n-1)-110*a(n-2)+8^n` with `a(0)=1, a(1)=29`
+-/
+
+namespace A020979.P5564430262261042235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 29] fun n a =>
+  21 * a (n - 1) - 110 * a (n - 2) + (8 ^ n : ℤ)
+
+end
+
+end A020979.P5564430262261042235
+
+namespace A020979
+
+/-- `21*a(n-1)-110*a(n-2)+8^n` -/
+def P5564430262261042235.Spec : Prop :=
+  ∀ n, P5564430262261042235.a n = A020979 n
+
+/-- Found by the tactic `generating_function`. -/
+theorem P5564430262261042235.correct : P5564430262261042235.Spec := by
+  sequence_tactic Tactics.generating_function [A020979] [A020979.P5564430262261042235.a, A020979.P9921577355019025596.a] [] {numerator := [1], denominator := [1, -29, 278, -880], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
 
 end A020979
 
@@ -16231,29 +16258,6 @@ namespace A020987
 /-- `((floor(n/2)+a(floor(n/2)))%(lcm(2, n)/2))%2` -/
 def P790616216314738560.Spec : Prop :=
   ∀ n, P790616216314738560.a n = A020987 n
-
-end A020987
-
-/-! ## A020987.P13489316573926755081
-
-`and(1, a(floor(n/2))+n-floor(n/(n%2+1))-n)` with `a(0)=0`
--/
-
-namespace A020987.P13489316573926755081
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  Int.land 1 (a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ) - ⌊(n : ℚ) / ((n % 2 + 1 : ℕ) : ℚ)⌋ - (n : ℤ))
-
-end
-
-end A020987.P13489316573926755081
-
-namespace A020987
-
-/-- `and(1, a(floor(n/2))+n-floor(n/(n%2+1))-n)` -/
-def P13489316573926755081.Spec : Prop :=
-  ∀ n, P13489316573926755081.a n = A020987 n
 
 end A020987
 

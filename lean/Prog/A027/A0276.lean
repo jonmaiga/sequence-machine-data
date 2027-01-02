@@ -12700,6 +12700,33 @@ theorem P18292224817934160803.correct : P18292224817934160803.Spec := by
 
 end A027688
 
+/-! ## A027688.P12650508264611615848
+
+`A118403(n+2)`
+-/
+
+namespace A027688.P12650508264611615848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118403 (n + 2)
+
+end
+
+end A027688.P12650508264611615848
+
+namespace A027688
+
+/-- `A118403(n+2)` -/
+def P12650508264611615848.Spec : Prop :=
+  ∀ n, P12650508264611615848.a n = A027688 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12650508264611615848.correct : P12650508264611615848.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A027688] [A027688.P12650508264611615848.a, A027688.P8661981911705810589.a] [A118403, A118403.P18439019156631755414.a]
+
+end A027688
+
 /-!
 # A027689: a(n) = n^2 + n + 4.
 

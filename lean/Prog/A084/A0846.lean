@@ -1231,23 +1231,23 @@ end A084622.P7442671914524459955
 /-!
 # A084623: Numerator of 2^(n-1)/n.
 
-The programs for A084623, the canonical program `A084623.P2915288955471641731` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084623 has offset 1).
+The programs for A084623, the canonical program `A084623.P14843257314532484267` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084623 has offset 1).
 
 The definition of A084623 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A084623.P2915288955471641731
+/-! ## A084623.P14843257314532484267
 
-`2^(n-A007814(n+1))`
+`2^(n+1-A007814(n+1)-1)`
 
 The canonical program, it is in `Seq.B005.C000`.
 -/
 
 namespace A084623
 
-/-- `2^(n-A007814(n+1))` -/
-def P2915288955471641731.Spec : Prop :=
-  ∀ n, P2915288955471641731.a n = (A084623 (n + 1) : ℚ)
+/-- `2^(n+1-A007814(n+1)-1)` -/
+def P14843257314532484267.Spec : Prop :=
+  ∀ n, P14843257314532484267.a n = (A084623 (n + 1) : ℚ)
 
 end A084623
 
@@ -1467,6 +1467,29 @@ def P20930843680067754.Spec : Prop :=
 
 end A084623
 
+/-! ## A084623.P2915288955471641731
+
+`2^(n-A007814(n+1))`
+-/
+
+namespace A084623.P2915288955471641731
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ ((n : ℤ) - A007814 (n + 1) : ℤ)
+
+end
+
+end A084623.P2915288955471641731
+
+namespace A084623
+
+/-- `2^(n-A007814(n+1))` -/
+def P2915288955471641731.Spec : Prop :=
+  ∀ n, P2915288955471641731.a n = (A084623 (n + 1) : ℚ)
+
+end A084623
+
 /-! ## A084623.P14254454325810966905
 
 `2^(A101921(n+1)-n)`
@@ -1674,29 +1697,6 @@ namespace A084623
 /-- `A011782(A093048(n+1))` -/
 def P1507900082102449815.Spec : Prop :=
   ∀ n, P1507900082102449815.a n = A084623 (n + 1)
-
-end A084623
-
-/-! ## A084623.P11733703241728034442
-
-`A048896(n)*A060818(n)`
--/
-
-namespace A084623.P11733703241728034442
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048896 n * A060818 n
-
-end
-
-end A084623.P11733703241728034442
-
-namespace A084623
-
-/-- `A048896(n)*A060818(n)` -/
-def P11733703241728034442.Spec : Prop :=
-  ∀ n, P11733703241728034442.a n = A084623 (n + 1)
 
 end A084623
 

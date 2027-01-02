@@ -818,24 +818,6 @@ end
 
 end A047811.P2460936643730547363
 
-/-! ## A047811.P4406008782868997733
-
-`record[A016038(n-a(2))]` with `a(0)=4, a(1)=1, a(2)=1, a(3)=1, a(4)=0`
--/
-
-namespace A047811.P4406008782868997733
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [4, 1, 1, 1, 0] fun n f1 =>
-  A016038 ((n : ℤ) - f1 2).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A047811.P4406008782868997733
-
 /-! ## A047811.P8574905147461219385
 
 `eq[A135551(n), A356162(n)]`

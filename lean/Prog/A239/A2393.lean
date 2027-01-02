@@ -5925,21 +5925,6 @@ end
 
 end A239366.P13295670229917509155
 
-/-! ## A239366.P18291457908693765154
-
-`A112470(A145878(n))%4`
--/
-
-namespace A239366.P18291457908693765154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A112470 (A145878 n).toNat) 4
-
-end
-
-end A239366.P18291457908693765154
-
 /-!
 # A239367: The bisection of A238315 that remains constant with changes in the offset of the exponent of the second term.
 

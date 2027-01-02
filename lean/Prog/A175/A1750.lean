@@ -11906,26 +11906,26 @@ The programs for A175078, the canonical program `A175078.P8983791659663241691` i
 The definition of A175078 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A175078.P15786744378952557020
+/-! ## A175078.P15563398135877038582
 
-`1+a(n%A007917(n))` with `a(0)=0, a(1)=0`
+`1+a((n+1)%A007917(n)-1)` with `a(0)=0, a(1)=0`
 -/
 
-namespace A175078.P15786744378952557020
+namespace A175078.P15563398135877038582
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [0, 0] fun n a =>
-  1 + a (Int.tmod (n : ℤ) (A007917 n)).toNat
+  1 + a (Int.tmod (n + 1 : ℤ) (A007917 n) - 1).toNat
 
 end
 
-end A175078.P15786744378952557020
+end A175078.P15563398135877038582
 
 namespace A175078
 
-/-- `1+a(n%A007917(n))` -/
-def P15786744378952557020.Spec : Prop :=
-  ∀ n, (P15786744378952557020.a n : ℤ) = A175078 (n + 1)
+/-- `1+a((n+1)%A007917(n)-1)` -/
+def P15563398135877038582.Spec : Prop :=
+  ∀ n, (P15563398135877038582.a n : ℤ) = A175078 (n + 1)
 
 end A175078
 

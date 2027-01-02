@@ -5372,20 +5372,20 @@ end A232747.P2310198422935215672
 The programs for A232748, there is no canonical definition to state claims against.
 -/
 
-/-! ## A232748.P18000680456754578481
+/-! ## A232748.P10273032029451179767
 
-`n+1-A232746(n+1)`
+`a(n-1)+1-(A232746(n+1)-A232746(n))` with `a(0)=0`
 -/
 
-namespace A232748.P18000680456754578481
+namespace A232748.P10273032029451179767
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - A232746 (n + 1)
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  a (n - 1) + (1 - (A232746 (n + 1) - A232746 n))
 
 end
 
-end A232748.P18000680456754578481
+end A232748.P10273032029451179767
 
 /-! ## A232748.P1438623666455736101
 

@@ -1646,27 +1646,6 @@ end
 
 end A320829.P2695909254413313746
 
-/-! ## A320829.P15859361654743252522
-
-`∑[Δ[floor(n*atan(8))]]`
--/
-
-namespace A320829.P15859361654743252522
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.arctan (8 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A320829.P15859361654743252522
-
 /-! ## A320829.P13169709232300293201
 
 `floor(81*(n+1)/56)`
@@ -2110,21 +2089,6 @@ end
 
 end A320838.P4932520530768144485
 
-/-! ## A320838.P4384373657329790117
-
-`A163915(A007179(n))%5`
--/
-
-namespace A320838.P4384373657329790117
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A163915 (A007179 n).toNat) 5
-
-end
-
-end A320838.P4384373657329790117
-
 /-! ## A320838.P5232541990103758575
 
 `A332202(A332206(gcd(n, ∑[n])))`
@@ -2367,29 +2331,6 @@ namespace A320841
 /-- `A037876(A193592(n))^A301999(n+1)` -/
 def P6833778677543351840.Spec : Prop :=
   ∀ n, P6833778677543351840.a n = (A320841 n : ℚ)
-
-end A320841
-
-/-! ## A320841.P18302792705519010697
-
-`A102506(A185782(n+1)+1)%2`
--/
-
-namespace A320841.P18302792705519010697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A102506 (A185782 (n + 1) + 1).toNat) 2
-
-end
-
-end A320841.P18302792705519010697
-
-namespace A320841
-
-/-- `A102506(A185782(n+1)+1)%2` -/
-def P18302792705519010697.Spec : Prop :=
-  ∀ n, P18302792705519010697.a n = A320841 n
 
 end A320841
 

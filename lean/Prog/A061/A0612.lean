@@ -4351,21 +4351,6 @@ end
 
 end A061226.P10786128988931764377
 
-/-! ## A061226.P820039115297002182
-
-`lcm(C(2, n+2)-1, A056964(n^2))`
--/
-
-namespace A061226.P820039115297002182
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm ((Nat.choose 2 (n + 2) : ℤ) - 1) (A056964 (n ^ 2))
-
-end
-
-end A061226.P820039115297002182
-
 /-!
 # A061227: a(n) = p + R(p) where R(p) is the digit reversal of n-th prime p.
 
@@ -14444,7 +14429,7 @@ end A061265
 
 The programs for A061266, the canonical program `A061266.P15189106547569459537` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A061266 has offset 1).
 
-The definition of A061266 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A061266 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A061266.P15189106547569459537

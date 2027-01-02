@@ -6859,32 +6859,6 @@ theorem P1918104767288043109.correct : P1918104767288043109.Spec := by
 
 end A277267
 
-/-! ## A277267.P5045363162920999056
-
-`∑[a(ceil(n/2)-1)]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
--/
-
-namespace A277267.P5045363162920999056
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
-  f1 (⌈(n : ℚ) / 2⌉ - 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A277267.P5045363162920999056
-
-namespace A277267
-
-/-- `∑[a(ceil(n/2)-1)]` -/
-def P5045363162920999056.Spec : Prop :=
-  ∀ n, (P5045363162920999056.a n : ℤ) = A277267 (n + 1)
-
-end A277267
-
 /-! ## A277267.P986039825703428098
 
 `∑[abs(a(floor((n-1)/2)))]` with `a(0)=0, a(1)=0, a(2)=1`

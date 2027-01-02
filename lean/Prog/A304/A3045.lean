@@ -63,6 +63,7 @@ import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C006
+import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
@@ -3743,7 +3744,7 @@ def P11677490709937373398.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11677490709937373398.correct : P11677490709937373398.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A304513] [A304513.P11677490709937373398.a, A304513.P16006271646380684943.a] [A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.keepers_merged_references [A304513] [A304513.P11677490709937373398.a, A304513.P16006271646380684943.a] [A027383, A027383.P15123048933633255872.a]
 
 end A304513
 

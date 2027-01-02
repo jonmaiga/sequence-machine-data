@@ -80,7 +80,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B010.C000
@@ -8289,27 +8288,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A225570.P5390457689737828568
-
-/-! ## A225570.P7953525575462283635
-
-`A018416(∑[∑{p}[n+1, gcd(n, #)]]+1)%41`
--/
-
-namespace A225570.P7953525575462283635
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), Nat.gcd n p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018416 (∑ j ∈ Finset.range (n + 1), f1 j + 1)) 41
-
-end
-
-end A225570.P7953525575462283635
 
 /-! ## A225570.P12405893680355975727
 

@@ -27,7 +27,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
@@ -7374,21 +7373,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A076266.P14368873537174525031
-
-/-! ## A076266.P7366017921699362574
-
-`A212511(A117642(n))%6`
--/
-
-namespace A076266.P7366017921699362574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212511 (A117642 n).toNat) 6
-
-end
-
-end A076266.P7366017921699362574
 
 /-!
 # A076267: Numbers k such that A005185(k) divides k.

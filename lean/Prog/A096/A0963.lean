@@ -2240,29 +2240,8 @@ end A096312
 /-!
 # A096313: a(n) = determinant of n X n matrix m(i,j) = Product_{k=1..i} k+j.
 
-The programs for A096313, the canonical program `A096313.P13862714613683682245` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A096313 has offset 0).
-
-The definition of A096313 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The programs for A096313, there is no canonical definition to state claims against.
 -/
-
-/-! ## A096313.P13862714613683682245
-
-`(n+1)*A000178(n)`
-
-The canonical program, it is in `Seq.B001.C004`.
--/
-
-namespace A096313
-
-/-- `(n+1)*A000178(n)` -/
-def P13862714613683682245.Spec : Prop :=
-  ∀ n, P13862714613683682245.a n = A096313 n
-
-theorem P13862714613683682245.correct : P13862714613683682245.Spec := by
-  intro n
-  simp only [A096313]
-
-end A096313
 
 /-! ## A096313.P9273940990626049876
 
@@ -2282,14 +2261,6 @@ end
 
 end A096313.P9273940990626049876
 
-namespace A096313
-
-/-- `(1+n)*∏[n!]` -/
-def P9273940990626049876.Spec : Prop :=
-  ∀ n, (P9273940990626049876.a n : ℤ) = A096313 n
-
-end A096313
-
 /-! ## A096313.P14546167344672242800
 
 `(n+1)*exp(∑[log(n!)])`
@@ -2307,14 +2278,6 @@ def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
 end
 
 end A096313.P14546167344672242800
-
-namespace A096313
-
-/-- `(n+1)*exp(∑[log(n!)])` -/
-def P14546167344672242800.Spec : Prop :=
-  ∀ n, P14546167344672242800.a n = (A096313 n : ℝ)
-
-end A096313
 
 /-! ## A096313.P1673148537467989080
 
@@ -2334,14 +2297,6 @@ end
 
 end A096313.P1673148537467989080
 
-namespace A096313
-
-/-- `(n+1)*2^∑[log2(n!)]` -/
-def P1673148537467989080.Spec : Prop :=
-  ∀ n, P1673148537467989080.a n = (A096313 n : ℝ)
-
-end A096313
-
 /-! ## A096313.P9048991073582185157
 
 `(n+1)!*a(n-1)/n` with `a(0)=1`
@@ -2357,13 +2312,20 @@ end
 
 end A096313.P9048991073582185157
 
-namespace A096313
+/-! ## A096313.P13862714613683682245
 
-/-- `(n+1)!*a(n-1)/n` -/
-def P9048991073582185157.Spec : Prop :=
-  ∀ n, P9048991073582185157.a n = (A096313 n : ℚ)
+`(n+1)*A000178(n)`
+-/
 
-end A096313
+namespace A096313.P13862714613683682245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A000178 n
+
+end
+
+end A096313.P13862714613683682245
 
 /-!
 # A096314: a(n) = Sum_{1<=k<=n, gcd(n,k)=1} (-1)^(n-k)*Stirling1(n,k).
@@ -6916,7 +6878,7 @@ def P10713339537230280020.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P10713339537230280020.correct : P10713339537230280020.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A096367] [A096367.P10713339537230280020.f1, A096367.P10713339537230280020.a, A096367.P9143124297708682896.a] [A176027, A176027.P5107042245820206540.a, A001793, A001793.P3369788768665076817.a]
+  sequence_tactic Tactics.keepers_merged_references [A096367] [A096367.P10713339537230280020.f1, A096367.P10713339537230280020.a, A096367.P9143124297708682896.a] [A176027, A176027.P4612106982334563612.a, A001792, A001792.P8277491211121309808.a]
 
 end A096367
 

@@ -939,7 +939,7 @@ end A284815.P4501518729418981325
 /-!
 # A284816: Sum of entries in the first cycles of all permutations of [n].
 
-The programs for A284816, the canonical program `A284816.P9637811502053019596` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284816 has offset 1).
+The programs for A284816, the canonical program `A284816.P9637811502053019596` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284816 has offset 1).
 
 The definition of A284816 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -971,7 +971,7 @@ end A284816
 
 `(n+1)*A006595(n)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284816
@@ -3522,7 +3522,7 @@ end A284840
 /-!
 # A284841: Number of primitive (aperiodic) palindromic structures of length n using an infinite alphabet.
 
-The programs for A284841, the canonical program `A284841.P17448436426460729053` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284841 has offset 1).
+The programs for A284841, the canonical program `A284841.P17448436426460729053` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284841 has offset 1).
 
 The definition of A284841 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3531,7 +3531,7 @@ The definition of A284841 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A008683((n+1)/#)*A000110(ceil(#/2))]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284841
@@ -4030,7 +4030,7 @@ end A284845
 /-!
 # A284847: Positions of 1 in the {1100->0}-transform of A010060; complement of A284820.
 
-The programs for A284847, the canonical program `A284847.P9193682019044104553` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284847 has offset 1).
+The programs for A284847, the canonical program `A284847.P9193682019044104553` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284847 has offset 1).
 
 The definition of A284847 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4039,7 +4039,7 @@ The definition of A284847 is `conjectured`: the Lean definition is a formula tha
 
 `A003159(A004525(n+1))+A004525(n+2)+n`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284847
@@ -5451,7 +5451,7 @@ end A284852
 /-!
 # A284853: Positions of 1 in A284851; complement of A284852.
 
-The programs for A284853, the canonical program `A284853.P3894203280212817045` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284853 has offset 1).
+The programs for A284853, the canonical program `A284853.P3894203280212817045` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284853 has offset 1).
 
 The definition of A284853 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A026367, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5460,7 +5460,7 @@ The definition of A284853 is `conditional`: the Lean definition is an OEIS formu
 
 `2*A026367(n+1)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284853
@@ -6172,7 +6172,7 @@ end A284858.P8594638339945116926
 /-!
 # A284859: Row sums of the Sheffer triangle (exp(x), exp(3*x)-1) given in A282629.
 
-The programs for A284859, the canonical program `A284859.P16440731531686467436` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284859 has offset 0).
+The programs for A284859, the canonical program `A284859.P16440731531686467436` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284859 has offset 0).
 
 The definition of A284859 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6181,7 +6181,7 @@ The definition of A284859 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, A282629(C(n+1, 2)+#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284859
@@ -6225,7 +6225,7 @@ end A284859
 /-!
 # A284860: Alternating row sums of the Sheffer triangle (exp(x), exp(3*x) - 1) given in A282629.
 
-The programs for A284860, the canonical program `A284860.P12412488532163579021` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284860 has offset 0).
+The programs for A284860, the canonical program `A284860.P12412488532163579021` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284860 has offset 0).
 
 The definition of A284860 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6234,7 +6234,7 @@ The definition of A284860 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^#*A282629(C(n+1, 2)+#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284860
@@ -7976,7 +7976,7 @@ end A284878
 /-!
 # A284879: Positions of 0 in A284878; complement of A284880.
 
-The programs for A284879, the canonical program `A284879.P14776545962612258173` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284879 has offset 1).
+The programs for A284879, the canonical program `A284879.P14776545962612258173` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284879 has offset 1).
 
 The definition of A284879 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7985,7 +7985,7 @@ The definition of A284879 is `conjectured`: the Lean definition is a formula tha
 
 `A189628(1+n)+Δ[n²]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284879

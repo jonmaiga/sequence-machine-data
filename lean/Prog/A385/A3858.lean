@@ -3149,21 +3149,6 @@ end
 
 end A385860.P8360279492963968032
 
-/-! ## A385860.P12279302196696841114
-
-`floor((A084268(3*n+1)+A084268(3*n+1))/9)%2`
--/
-
-namespace A385860.P12279302196696841114
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod ⌊(A084268 (3 * n + 1) + A084268 (3 * n + 1) : ℚ) / 9⌋ 2
-
-end
-
-end A385860.P12279302196696841114
-
 /-! ## A385860.P8133785695385033539
 
 `A254206(3*n+1)%A046951(A064189(3*n))`
@@ -3768,21 +3753,6 @@ end A385870.P6247175350486944110
 
 The programs for A385873, there is no canonical definition to state claims against.
 -/
-
-/-! ## A385873.P17180046149459574585
-
-`A093918((A127547(2*n)+n)*(n+2)+1)%5`
--/
-
-namespace A385873.P17180046149459574585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A093918 ((A127547 (2 * n) + (n : ℤ)) * (n + 2 : ℤ) + 1).toNat) 5
-
-end
-
-end A385873.P17180046149459574585
 
 /-! ## A385873.P13591441759445620055
 

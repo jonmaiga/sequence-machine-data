@@ -9331,6 +9331,29 @@ theorem P3555599569593962447.correct : P3555599569593962447.Spec := by
 
 end A056838
 
+/-! ## A056838.P15904155207644305054
+
+`A262397(2*n)`
+-/
+
+namespace A056838.P15904155207644305054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262397 (2 * n)
+
+end
+
+end A056838.P15904155207644305054
+
+namespace A056838
+
+/-- `A262397(2*n)` -/
+def P15904155207644305054.Spec : Prop :=
+  ∀ n, P15904155207644305054.a n = A056838 n
+
+end A056838
+
 /-!
 # A056839: Squarefree part of lcm(1,...,n).
 

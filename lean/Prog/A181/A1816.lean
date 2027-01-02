@@ -8130,21 +8130,6 @@ end
 
 end A181656.P1901414773486377326
 
-/-! ## A181656.P740491500849480001
-
-`round(sqrt(((A251636(n)+2+2)%4)%3))`
--/
-
-namespace A181656.P740491500849480001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (Int.tmod (Int.tmod (A251636 n + 2 + 2) 4) 3 : ℝ))
-
-end
-
-end A181656.P740491500849480001
-
 /-! ## A181656.P670405595912386312
 
 `C(∑[char[∑[n]]]%2, A000045(C(comp[∑[n]]-n, 2)-(n+1)))`

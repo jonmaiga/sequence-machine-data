@@ -4131,50 +4131,27 @@ end A193928.P1762077810238419925
 /-!
 # A193929: Number of prime factors of n^4 + 1, counted with multiplicity.
 
-The programs for A193929, the canonical program `A193929.P1130408973914528788` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193929 has offset 0).
+The programs for A193929, the canonical program `A193929.P3146889812751375872` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193929 has offset 0).
 
 The definition of A193929 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A193929.P1130408973914528788
+/-! ## A193929.P3146889812751375872
 
-`A001221(n^4+1)`
+`A001222(n^4+1)`
 
 The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A193929
 
-/-- `A001221(n^4+1)` -/
-def P1130408973914528788.Spec : Prop :=
-  ∀ n, P1130408973914528788.a n = A193929 n
-
-theorem P1130408973914528788.correct : P1130408973914528788.Spec := by
-  intro n
-  simp only [A193929]
-
-end A193929
-
-/-! ## A193929.P3146889812751375872
-
-`A001222(n^4+1)`
--/
-
-namespace A193929.P3146889812751375872
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (n ^ 4 + 1)
-
-end
-
-end A193929.P3146889812751375872
-
-namespace A193929
-
 /-- `A001222(n^4+1)` -/
 def P3146889812751375872.Spec : Prop :=
   ∀ n, P3146889812751375872.a n = A193929 n
+
+theorem P3146889812751375872.correct : P3146889812751375872.Spec := by
+  intro n
+  simp only [A193929]
 
 end A193929
 
@@ -4339,6 +4316,10 @@ namespace A193929
 /-- `A193330(n²)` -/
 def P5514124017247970735.Spec : Prop :=
   ∀ n, P5514124017247970735.a n = A193929 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P5514124017247970735.correct : P5514124017247970735.Spec := by
+  sequence_tactic Tactics.unfold_references [A193929] [A193929.P5514124017247970735.a, A193929.P3146889812751375872.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A193330, A193330.P9900295145735797977.a] {features := []}
 
 end A193929
 

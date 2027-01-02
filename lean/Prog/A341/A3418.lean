@@ -1141,24 +1141,6 @@ end A341828.P17831341702203024597
 The programs for A341829, there is no canonical definition to state claims against.
 -/
 
-/-! ## A341829.P10898139982692642876
-
-`p?[A245163(3*(n+1))]%5`
--/
-
-namespace A341829.P10898139982692642876
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245163 (3 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) 5
-
-end
-
-end A341829.P10898139982692642876
-
 /-! ## A341829.P13799228953537876101
 
 `A047726(p?[A245163(3*(n+1))])+1`

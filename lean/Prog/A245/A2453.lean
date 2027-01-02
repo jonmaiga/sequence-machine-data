@@ -4181,26 +4181,26 @@ The programs for A245328, the canonical program `A245328.P12193568129889617601` 
 The definition of A245328 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284459, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A245328.P5829599611651101716
+/-! ## A245328.P6090485337126379466
 
-`A245327(2*(n+1))`
+`A245327(2*n+1+1)`
 -/
 
-namespace A245328.P5829599611651101716
+namespace A245328.P6090485337126379466
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245327 (2 * (n + 1))
+  A245327 (2 * n + 1 + 1)
 
 end
 
-end A245328.P5829599611651101716
+end A245328.P6090485337126379466
 
 namespace A245328
 
-/-- `A245327(2*(n+1))` -/
-def P5829599611651101716.Spec : Prop :=
-  ∀ n, P5829599611651101716.a n = A245328 (n + 1)
+/-- `A245327(2*n+1+1)` -/
+def P6090485337126379466.Spec : Prop :=
+  ∀ n, P6090485337126379466.a n = A245328 (n + 1)
 
 end A245328
 

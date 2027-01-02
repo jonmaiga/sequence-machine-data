@@ -3387,29 +3387,6 @@ theorem P1454632241236243002.correct : P1454632241236243002.Spec := by
 
 end A138340
 
-/-! ## A138340.P6364204206096009085
-
-`2*4^n*cos(π*(n+1)/3)`
--/
-
-namespace A138340.P6364204206096009085
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (2 * 4 ^ n : ℝ) * Real.cos (Real.pi * (n + 1 : ℝ) / 3)
-
-end
-
-end A138340.P6364204206096009085
-
-namespace A138340
-
-/-- `2*4^n*cos(π*(n+1)/3)` -/
-def P6364204206096009085.Spec : Prop :=
-  ∀ n, P6364204206096009085.a n = (A138340 n : ℝ)
-
-end A138340
-
 /-! ## A138340.P930459986582559878
 
 `4*a(n-1)-16*a(n-2)` with `a(0)=1, a(1)=-4`
@@ -3487,6 +3464,29 @@ namespace A138340
 /-- `4^n*∑{#}[n, A121314(C(n+1, 2)+#)*(-1)^#*3^(n-#)]` -/
 def P18014391567970603740.Spec : Prop :=
   ∀ n, P18014391567970603740.a n = (A138340 n : ℚ)
+
+end A138340
+
+/-! ## A138340.P6364204206096009085
+
+`2*4^n*cos(π*(n+1)/3)`
+-/
+
+namespace A138340.P6364204206096009085
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (2 * 4 ^ n : ℝ) * Real.cos (Real.pi * (n + 1 : ℝ) / 3)
+
+end
+
+end A138340.P6364204206096009085
+
+namespace A138340
+
+/-- `2*4^n*cos(π*(n+1)/3)` -/
+def P6364204206096009085.Spec : Prop :=
+  ∀ n, P6364204206096009085.a n = (A138340 n : ℝ)
 
 end A138340
 

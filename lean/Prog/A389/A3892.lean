@@ -4330,7 +4330,7 @@ end A389226.P15091351530495759399
 /-!
 # A389227: Numbers in A126706 that are less than the square of their squarefree kernel.
 
-The programs for A389227, the canonical program `A389227.P12429541221648021924` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389227 has offset 1).
+The programs for A389227, the canonical program `A389227.P12429541221648021924` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389227 has offset 1).
 
 The definition of A389227 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3711 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4339,7 +4339,7 @@ The definition of A389227 is `conjectured`: the Lean definition is a formula tha
 
 `filter[A341646(n+1), A087049(#)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A389227

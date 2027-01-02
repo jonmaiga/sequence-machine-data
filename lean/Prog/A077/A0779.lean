@@ -17131,29 +17131,6 @@ theorem P6066158313527650964.correct : P6066158313527650964.Spec := by
 
 end A077953
 
-/-! ## A077953.P11656144037597956834
-
-`A077925(floor(n/2))`
--/
-
-namespace A077953.P11656144037597956834
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A077925 ⌊(n : ℚ) / 2⌋.toNat
-
-end
-
-end A077953.P11656144037597956834
-
-namespace A077953
-
-/-- `A077925(floor(n/2))` -/
-def P11656144037597956834.Spec : Prop :=
-  ∀ n, P11656144037597956834.a n = A077953 n
-
-end A077953
-
 /-! ## A077953.P1453778459304298513
 
 `a(n-1)-2*a(n-2)+2*a(n-3)` with `a(0)=1, a(1)=1, a(2)=-1`
@@ -17371,6 +17348,29 @@ def P7656989057669350929.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P7656989057669350929.correct : P7656989057669350929.Spec := by
   sequence_tactic Tactics.generating_function [A077953] [A077953.P7656989057669350929.a, A077953.P6066158313527650964.a] [] {numerator := [1], denominator := [1, -1, 2, -2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
+
+end A077953
+
+/-! ## A077953.P11656144037597956834
+
+`A077925(floor(n/2))`
+-/
+
+namespace A077953.P11656144037597956834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077925 ⌊(n : ℚ) / 2⌋.toNat
+
+end
+
+end A077953.P11656144037597956834
+
+namespace A077953
+
+/-- `A077925(floor(n/2))` -/
+def P11656144037597956834.Spec : Prop :=
+  ∀ n, P11656144037597956834.a n = A077953 n
 
 end A077953
 

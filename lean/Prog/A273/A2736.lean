@@ -40,6 +40,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -48,7 +49,6 @@ import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
@@ -3101,21 +3101,6 @@ end A273632.P859468416254271701
 
 The programs for A273638, there is no canonical definition to state claims against.
 -/
-
-/-! ## A273638.P10572525032011402091
-
-`A218550(A273632(n+1))%14`
--/
-
-namespace A273638.P10572525032011402091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A218550 (A273632 (n + 1)).toNat) 14
-
-end
-
-end A273638.P10572525032011402091
 
 /-! ## A273638.P16875710366602915866
 
@@ -7630,7 +7615,7 @@ end A273670
 /-!
 # A273671: Permutation of natural numbers: a(n) = A270436(A007305(n+1)) * A270437(A047679(n-1)).
 
-The programs for A273671, the canonical program `A273671.P14240235763284364340` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273671 has offset 1).
+The programs for A273671, the canonical program `A273671.P14240235763284364340` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273671 has offset 1).
 
 The definition of A273671 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A007305, A047679, A270436, A270437, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -7639,7 +7624,7 @@ The definition of A273671 is `conditional`: the Lean definition is an OEIS formu
 
 `A270436(A007305(n+2))*A270437(A047679(n))`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C000`.
 -/
 
 namespace A273671

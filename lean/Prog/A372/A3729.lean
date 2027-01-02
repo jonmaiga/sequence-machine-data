@@ -3538,20 +3538,20 @@ end A372957.P17658788532653384732
 The programs for A372960, there is no canonical definition to state claims against.
 -/
 
-/-! ## A372960.P12085288956738774090
+/-! ## A372960.P9942319927818836747
 
-`A037916(2*n+1)`
+`A037916(2*(n+1)-1)`
 -/
 
-namespace A372960.P12085288956738774090
+namespace A372960.P9942319927818836747
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A037916 (2 * n + 1)
+  A037916 (2 * (n + 1) - 1)
 
 end
 
-end A372960.P12085288956738774090
+end A372960.P9942319927818836747
 
 /-! ## A372960.P7340944469149737601
 

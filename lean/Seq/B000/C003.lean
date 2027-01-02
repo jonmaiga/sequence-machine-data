@@ -7,34 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A014524.P3685930230095476994
-
-`7*a(n-1)-9*a(n-2)+7*a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=8, a(3)=47`
--/
-
-namespace A014524.P3685930230095476994
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 8, 47] fun n a =>
-  7 * a (n - 1) - 9 * a (n - 2) + 7 * a (n - 3) - a (n - 4)
-
-end
-
-end A014524.P3685930230095476994
-
-noncomputable section
-
-/-- A014524: Number of Hamiltonian paths from NW to SW corners in a grid with 2n rows and 4 columns.
-
-Offset 0, canonical program `A014524.P3685930230095476994`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A014524 (n : ℕ) : ℤ :=
-  A014524.P3685930230095476994.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A014524.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A014532.P3526046777584140773
 
 `∑{#}[floor(n/2), C(n+3, n-#)*C(n-#, #)]`
@@ -29621,4 +29593,34 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*n+2` (program `A017293.P18006279673560884615`, by `A017293.P18006279673560884615.correct`). Lean does not check the parsing of the name. -/
 def A017293.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A017294.P377073045484030866
+
+`(10*n+2)²`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A017294.P377073045484030866
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (10 * n + 2) ^ 2
+
+end
+
+end A017294.P377073045484030866
+
+noncomputable section
+
+/-- A017294: a(n) = (10*n + 2)^2.
+
+Offset 0, canonical program `A017294.P377073045484030866`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10*n+2)²` (program `A017294.P377073045484030866`, by `A017294.P377073045484030866.correct`). Lean does not check the parsing of the name. -/
+def A017294 (n : ℕ) : ℤ :=
+  (A017294.P377073045484030866.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10*n+2)²` (program `A017294.P377073045484030866`, by `A017294.P377073045484030866.correct`). Lean does not check the parsing of the name. -/
+def A017294.provenance : SequenceMachineLib.Provenance := .verified
 

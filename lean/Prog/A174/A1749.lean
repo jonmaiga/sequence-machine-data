@@ -71,7 +71,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -1114,35 +1113,6 @@ def P10036638559640661707.Spec : Prop :=
 theorem P10036638559640661707.correct : P10036638559640661707.Spec := by
   intro n
   simp only [A174910, Nat.add_sub_cancel]
-
-end A174910
-
-/-! ## A174910.P11128093752879451469
-
-`∑[∑[a(n-4)]]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A174910.P11128093752879451469
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f2 =>
-  f2 (n - 4)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A174910.P11128093752879451469
-
-namespace A174910
-
-/-- `∑[∑[a(n-4)]]` -/
-def P11128093752879451469.Spec : Prop :=
-  ∀ n, (P11128093752879451469.a n : ℤ) = A174910 (n + 1)
 
 end A174910
 
@@ -7691,35 +7661,6 @@ theorem P1264316870813768578.correct : P1264316870813768578.Spec := by
 
 end A174941
 
-/-! ## A174941.P6875980901144371455
-
-`∏{p}[n+1, -1]*A174940(∏{p}[n+1, #])`
--/
-
-namespace A174941.P6875980901144371455
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n), (-1)) * A174940 (∏ p ∈ Nat.primeFactors (f2 n), p)
-
-end
-
-end A174941.P6875980901144371455
-
-namespace A174941
-
-/-- `∏{p}[n+1, -1]*A174940(∏{p}[n+1, #])` -/
-def P6875980901144371455.Spec : Prop :=
-  ∀ n, P6875980901144371455.a n = A174941 (n + 1)
-
-end A174941
-
 /-! ## A174941.P80960394666270015
 
 `∑{d}[n+1, A008683(#)*A183103(#)]`
@@ -9473,9 +9414,9 @@ namespace A174959
 def P5832128991889077080.Spec : Prop :=
   ∀ n, P5832128991889077080.a n = A174959 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `window7_closers_references`. -/
 theorem P5832128991889077080.correct : P5832128991889077080.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A174959] [A174959.P5832128991889077080.f1, A174959.P5832128991889077080.a, A174959.P10307397227822754556.a] [A001611, A001611.P16593652898942925329.a, A027383, A027383.P10469167402787846246.a, A000045, A000045.P1633355882836688186.a]
+  sequence_tactic Tactics.window7_closers_references [A174959] [A174959.P5832128991889077080.f1, A174959.P5832128991889077080.a, A174959.P10307397227822754556.a] [A001611, A001611.P16593652898942925329.a, A027383, A027383.P15123048933633255872.a, A000045, A000045.P1633355882836688186.a]
 
 end A174959
 
@@ -9602,9 +9543,9 @@ namespace A174959
 def P14789505264787278046.Spec : Prop :=
   ∀ n, P14789505264787278046.a n = A174959 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `window7_closers_references`. -/
 theorem P14789505264787278046.correct : P14789505264787278046.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A174959] [A174959.P14789505264787278046.f1, A174959.P14789505264787278046.a, A174959.P10307397227822754556.a] [A000045, A000045.P1633355882836688186.a, A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.window7_closers_references [A174959] [A174959.P14789505264787278046.f1, A174959.P14789505264787278046.a, A174959.P10307397227822754556.a] [A000045, A000045.P1633355882836688186.a, A027383, A027383.P15123048933633255872.a]
 
 end A174959
 
@@ -9766,7 +9707,7 @@ def P2177516749436054467.Spec : Prop :=
 
 /-- Found by the tactic `window7_closers_references`. -/
 theorem P2177516749436054467.correct : P2177516749436054467.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A174959] [A174959.P2177516749436054467.a, A174959.P10307397227822754556.a] [A000045, A000045.P1633355882836688186.a, A027383, A027383.P10469167402787846246.a, A052551, A052551.P12451787209951696191.a]
+  sequence_tactic Tactics.window7_closers_references [A174959] [A174959.P2177516749436054467.a, A174959.P10307397227822754556.a] [A000045, A000045.P1633355882836688186.a, A027383, A027383.P15123048933633255872.a, A052551, A052551.P12451787209951696191.a]
 
 end A174959
 

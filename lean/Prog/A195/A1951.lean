@@ -4646,27 +4646,6 @@ end
 end A195130.P15970745573853981136
 
 /-!
-# A195131: Numbers k such that 666k-1 is prime.
-
-The programs for A195131, there is no canonical definition to state claims against.
--/
-
-/-! ## A195131.P11723217464874841542
-
-`A000203(A063472(n+1))%665`
--/
-
-namespace A195131.P11723217464874841542
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000203 (A063472 (n + 1)).toNat) 665
-
-end
-
-end A195131.P11723217464874841542
-
-/-!
 # A195133: Partial sums of A194577.
 
 The programs for A195133, there is no canonical definition to state claims against.

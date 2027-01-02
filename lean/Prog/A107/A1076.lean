@@ -8919,29 +8919,6 @@ end
 
 end A107686.P1756469629401659000
 
-/-! ## A107686.P2772534230312185105
-
-`comp[comp[A241816(n*(2-n%2))]]`
--/
-
-namespace A107686.P2772534230312185105
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A241816 ((n : ℤ) * (2 - ((n % 2 : ℕ) : ℤ))).toNat
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A107686.P2772534230312185105
-
 /-! ## A107686.P6990617607031451737
 
 `comp[eq[A004200(n)-1, and(2, n+1)]]`

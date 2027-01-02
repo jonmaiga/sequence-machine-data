@@ -697,32 +697,6 @@ def P1634880051571580755.Spec : Prop :=
 
 end A352104
 
-/-! ## A352104.P10151442079915324402
-
-`record[A352103(A002262(n))]%9`
--/
-
-namespace A352104.P10151442079915324402
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A352103 (A002262 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) 9
-
-end
-
-end A352104.P10151442079915324402
-
-namespace A352104
-
-/-- `record[A352103(A002262(n))]%9` -/
-def P10151442079915324402.Spec : Prop :=
-  ∀ n, P10151442079915324402.a n = A352104 n
-
-end A352104
-
 /-!
 # A352105: Numbers whose maximal tribonacci representation (A352103) is palindromic.
 

@@ -41,6 +41,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -71,7 +72,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -1087,25 +1087,25 @@ end A086706
 /-!
 # A086707: Smallest mode of the sequences (n/(n-k)) * binomial(n,n-k).
 
-The programs for A086707, the canonical program `A086707.P12983992211245231064` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A086707 has offset 1).
+The programs for A086707, the canonical program `A086707.P17440565733227222775` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A086707 has offset 1).
 
 The definition of A086707 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A086707.P12983992211245231064
+/-! ## A086707.P17440565733227222775
 
-`ceil(1/10*(5*(n+1)-4-sqrt(5*(n+1)²)))`
+`ceil(1/10*(5*(n+1)-4-sqrt(5*(n+1)²-4)))`
 
 The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A086707
 
-/-- `ceil(1/10*(5*(n+1)-4-sqrt(5*(n+1)²)))` -/
-def P12983992211245231064.Spec : Prop :=
-  ∀ n, P12983992211245231064.a n = A086707 (n + 1)
+/-- `ceil(1/10*(5*(n+1)-4-sqrt(5*(n+1)²-4)))` -/
+def P17440565733227222775.Spec : Prop :=
+  ∀ n, P17440565733227222775.a n = A086707 (n + 1)
 
-theorem P12983992211245231064.correct : P12983992211245231064.Spec := by
+theorem P17440565733227222775.correct : P17440565733227222775.Spec := by
   intro n
   simp only [A086707, Nat.add_sub_cancel]
 

@@ -7591,27 +7591,6 @@ end
 end A165356.P3188566086789821867
 
 /-!
-# A165357: Left-justified Wythoff array, read by descending antidiagonals.
-
-The programs for A165357, there is no canonical definition to state claims against.
--/
-
-/-! ## A165357.P247225314897021322
-
-`A325430(A316834(n+1)+A109960(3*n))%5`
--/
-
-namespace A165357.P247225314897021322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325430 (A316834 (n + 1) + A109960 (3 * n)).toNat) 5
-
-end
-
-end A165357.P247225314897021322
-
-/-!
 # A165359: Column 1 of Left-justified Wythoff Array.
 
 The programs for A165359, there is no canonical definition to state claims against.

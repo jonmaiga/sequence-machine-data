@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A181218: Number of n X n binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally. -/
-opaque A181218 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A181218.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A181219: Number of n X 3 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally. -/
-opaque A181219 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A181219.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A181220: Number of n X 4 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally. -/
-opaque A181220 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A181220.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A181221: Number of nX5 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally. -/
-opaque A181221 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A181221.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A181222: Number of nX6 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally. -/
-opaque A181222 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A181222.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A181223: Number of nX7 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally. -/
 opaque A181223 : ℕ → ℤ
 
@@ -51840,12 +51810,6 @@ opaque A195130 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A195130.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A195131: Numbers k such that 666k-1 is prime. -/
-opaque A195131 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A195131.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A195133: Partial sums of A194577. -/
 opaque A195133 : ℕ → ℤ
 
@@ -60005,4 +59969,40 @@ opaque A197249 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A197249.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A197250: T(n,k)=Number of nXk 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 0,0,1,1,1 for x=0,1,2,3,4. -/
+opaque A197250 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A197250.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A197255: Decimal expansion of least x>0 having sin(2x)=(sin 4x)^2. -/
+opaque A197255 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A197255.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A197257: Decimal expansion of least x>0 having sin(2x)=(sin 6x)^2. -/
+opaque A197257 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A197257.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A197259: Decimal expansion of least x>0 having sin(2x)=(sin 8x)^2. -/
+opaque A197259 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A197259.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A197260: Decimal expansion of least x>0 having sin(3x) = sin(x)^2. -/
+opaque A197260 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A197260.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A197261: Decimal expansion of least x>0 having sin(3x) = sin(2x)^2. -/
+opaque A197261 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A197261.provenance : SequenceMachineLib.Provenance := .undefined
 

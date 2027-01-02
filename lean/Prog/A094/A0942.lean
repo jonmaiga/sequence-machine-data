@@ -1382,33 +1382,6 @@ The programs for A094207, the canonical program `A094207.P9191304721494663514` i
 The definition of A094207 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(4*(n+1)-3)+A000040(4*(n+1)-2)+A000040(4*(n+1)-1)+A000040(4*(n+1))` (program `A094207.P9191304721494663514`, by `A094207.P9191304721494663514.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A094207.P5621931072805257674
-
-`A034963(4*n+1)`
--/
-
-namespace A094207.P5621931072805257674
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034963 (4 * n + 1)
-
-end
-
-end A094207.P5621931072805257674
-
-namespace A094207
-
-/-- `A034963(4*n+1)` -/
-def P5621931072805257674.Spec : Prop :=
-  ∀ n, P5621931072805257674.a n = A094207 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P5621931072805257674.correct : P5621931072805257674.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A094207] [A094207.P5621931072805257674.a, A094207.P9191304721494663514.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A034963, A034963.P3386161184861838566.f1, A034963.P3386161184861838566.a]
-
-end A094207
-
 /-! ## A094207.P9191304721494663514
 
 `A000040(4*(n+1)-3)+A000040(4*(n+1)-2)+A000040(4*(n+1)-1)+A000040(4*(n+1))`
@@ -1531,6 +1504,33 @@ def P8199734974368834466.Spec : Prop :=
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P8199734974368834466.correct : P8199734974368834466.Spec := by
   sequence_tactic Tactics.unfold_grind_references [A094207] [A094207.P8199734974368834466.a, A094207.P9191304721494663514.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A100479, A100479.P2671842593850112912.a]
+
+end A094207
+
+/-! ## A094207.P5621931072805257674
+
+`A034963(4*n+1)`
+-/
+
+namespace A094207.P5621931072805257674
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034963 (4 * n + 1)
+
+end
+
+end A094207.P5621931072805257674
+
+namespace A094207
+
+/-- `A034963(4*n+1)` -/
+def P5621931072805257674.Spec : Prop :=
+  ∀ n, P5621931072805257674.a n = A094207 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5621931072805257674.correct : P5621931072805257674.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A094207] [A094207.P5621931072805257674.a, A094207.P9191304721494663514.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A034963, A034963.P3386161184861838566.f1, A034963.P3386161184861838566.a]
 
 end A094207
 

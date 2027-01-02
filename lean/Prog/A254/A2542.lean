@@ -604,25 +604,6 @@ end A254217.P7167058667688802419
 The programs for A254218, there is no canonical definition to state claims against.
 -/
 
-/-! ## A254218.P2849246267231730711
-
-`A153565(comp[xor(2, 6*n)+3])%4`
--/
-
-namespace A254218.P2849246267231730711
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.xor 2 (6 * n) + 3
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153565 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) 4
-
-end
-
-end A254218.P2849246267231730711
-
 /-! ## A254218.P1412415766433161436
 
 `and(3, A139755(n+1)+A100492(3*(n+1)))`
@@ -652,21 +633,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A254218.P14847731638452770120
-
-/-! ## A254218.P1842755106917860833
-
-`A176352(A064699(n+1))%4`
--/
-
-namespace A254218.P1842755106917860833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A176352 (A064699 (n + 1)).toNat) 4
-
-end
-
-end A254218.P1842755106917860833
 
 /-!
 # A254219: Number of length 2 1..(n+2) arrays with no leading or trailing partial sum equal to a prime and no consecutive values equal.

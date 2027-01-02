@@ -3900,7 +3900,7 @@ end A163058
 /-!
 # A163059: An alternating sum from 4*n-3 up to the smaller of the n-th twin primes.
 
-The programs for A163059, the canonical program `A163059.P8481546915683529169` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163059 has offset 1).
+The programs for A163059, the canonical program `A163059.P18235212949963574998` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163059 has offset 1).
 
 The definition of A163059 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A001359, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3928,20 +3928,20 @@ def P841139502148761403.Spec : Prop :=
 
 end A163059
 
-/-! ## A163059.P8481546915683529169
+/-! ## A163059.P18235212949963574998
 
-`A001057(A001359(n+1))-A001057(4*n)`
+`A001057(A001359(n+1))-A001057(4*(n+1)-4)`
 
 The canonical program, it is in `Seq.B010.C000`.
 -/
 
 namespace A163059
 
-/-- `A001057(A001359(n+1))-A001057(4*n)` -/
-def P8481546915683529169.Spec : Prop :=
-  ∀ n, P8481546915683529169.a n = A163059 (n + 1)
+/-- `A001057(A001359(n+1))-A001057(4*(n+1)-4)` -/
+def P18235212949963574998.Spec : Prop :=
+  ∀ n, P18235212949963574998.a n = A163059 (n + 1)
 
-theorem P8481546915683529169.correct : P8481546915683529169.Spec := by
+theorem P18235212949963574998.correct : P18235212949963574998.Spec := by
   intro n
   simp only [A163059, Nat.add_sub_cancel]
 

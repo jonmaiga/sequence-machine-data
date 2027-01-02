@@ -10735,21 +10735,6 @@ end A059691.P10681932587226395272
 The programs for A059692, there is no canonical definition to state claims against.
 -/
 
-/-! ## A059692.P13340072508031701607
-
-`A341620(A175840(n))%10`
--/
-
-namespace A059692.P13340072508031701607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341620 (A175840 n).toNat) 10
-
-end
-
-end A059692.P13340072508031701607
-
 /-! ## A059692.P10138100338399679581
 
 `A004247(n%A010946(n))`

@@ -65,6 +65,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -2387,7 +2388,7 @@ end A352446.P5226986983894310260
 /-!
 # A352447: Numbers k such that BarnesG(k) is divisible by Gamma(k).
 
-The programs for A352447, the canonical program `A352447.P12399154391892548307` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352447 has offset 1).
+The programs for A352447, the canonical program `A352447.P12399154391892548307` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352447 has offset 1).
 
 The definition of A352447 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2396,7 +2397,7 @@ The definition of A352447 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A175787(1+n)]+1`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352447
@@ -4570,7 +4571,7 @@ end A352477.P15424108657532152427
 /-!
 # A352482: Denominator of (n-d)/n*d where d = A000005(n) is the number of divisors of n.
 
-The programs for A352482, the canonical program `A352482.P1047364551664792945` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352482 has offset 1).
+The programs for A352482, the canonical program `A352482.P1047364551664792945` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352482 has offset 1).
 
 The definition of A352482 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4579,7 +4580,7 @@ The definition of A352482 is `conjectured`: the Lean definition is a formula tha
 
 `A038040(n+1)/gcd(A038040(n+1), A049820(n+1))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352482
@@ -6607,7 +6608,7 @@ end A352490
 /-!
 # A352491: n minus the Heinz number of the conjugate of the integer partition with Heinz number n.
 
-The programs for A352491, the canonical program `A352491.P13151427470145142033` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352491 has offset 1).
+The programs for A352491, the canonical program `A352491.P13151427470145142033` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352491 has offset 1).
 
 The definition of A352491 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6616,7 +6617,7 @@ The definition of A352491 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n+1-A122111(n+1)`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352491

@@ -56,8 +56,8 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -93,27 +93,6 @@ import Tactics.unfold_references
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-
-/-!
-# A200606: Decimal expansion of the greatest of three values of x satisfying 4*x^2-3*x+1 = tan(x) and 0 < x < Pi/2.
-
-The programs for A200606, there is no canonical definition to state claims against.
--/
-
-/-! ## A200606.P4567306160873955115
-
-`A374789(A298770(3*n+4))%6`
--/
-
-namespace A200606.P4567306160873955115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A374789 (A298770 (3 * n + 4)).toNat) 6
-
-end
-
-end A200606.P4567306160873955115
 
 /-!
 # A200612: The arithmetic mean of the prime factors (with multiplicity) of n is 3.

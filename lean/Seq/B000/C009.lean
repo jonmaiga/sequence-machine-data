@@ -7,34 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A041425.P13591571119236176478
-
-`ogf((1+10x-x^2)/(1-302x^2+x^4))`
--/
-
-namespace A041425.P13591571119236176478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 10, -1] [1, 0, -302, 0, 1] n
-
-end
-
-end A041425.P13591571119236176478
-
-noncomputable section
-
-/-- A041425: Denominators of continued fraction convergents to sqrt(228).
-
-Offset 0, canonical program `A041425.P13591571119236176478`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041425.anchor (n : ℕ) : (A041425 n : ℝ) = (GenContFract.of (√228 : ℝ)).dens n` in `Proof.A041.A041425`. -/
-def A041425 (n : ℕ) : ℤ :=
-  A041425.P13591571119236176478.a n
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041425.anchor (n : ℕ) : (A041425 n : ℝ) = (GenContFract.of (√228 : ℝ)).dens n` in `Proof.A041.A041425`. -/
-def A041425.provenance : SequenceMachineLib.Provenance := .verified
-
 /-! ## A041428.P1622638234478473699
 
 `ogf((15+91x+15x^2-x^3)/(1-182x^2+x^4))`
@@ -24591,6 +24563,34 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A047462.anchor (n : ℕ) (hn : 1 ≤ n) : A047462 n = (Nat.nth (fun k => k % 8 ∈ ({0, 1, 4} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A047.A047462`. -/
 def A047462.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A047463.P9315225940981667231
+
+`ogf((2+2x+4x^2)/(1-x-x^2+x^3))`
+-/
+
+namespace A047463.P9315225940981667231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 2, 4] [1, -1, -1, 1] n
+
+end
+
+end A047463.P9315225940981667231
+
+noncomputable section
+
+/-- A047463: Numbers that are congruent to {2, 4} mod 8.
+
+Offset 1, canonical program `A047463.P9315225940981667231`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A047463 (n : ℕ) : ℤ :=
+  A047463.P9315225940981667231.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A047463.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A047464.P2470719041468066032
 

@@ -6333,7 +6333,7 @@ end A163551
 /-!
 # A163553: First differences of A024816.
 
-The programs for A163553, the canonical program `A163553.P3851183957942676447` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163553 has offset 1).
+The programs for A163553, the canonical program `A163553.P3851183957942676447` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163553 has offset 1).
 
 The definition of A163553 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6342,7 +6342,7 @@ The definition of A163553 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n+2+A000203(n+1)-A000203(n+2)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163553
@@ -8953,7 +8953,7 @@ end A163574.P4717345750012612248
 /-!
 # A163575: Remove all trailing bits equal to (n mod 2) in binary representation of n.
 
-The programs for A163575, the canonical program `A163575.P3456227262057770014` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163575 has offset 1).
+The programs for A163575, the canonical program `A163575.P3456227262057770014` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163575 has offset 1).
 
 The definition of A163575 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A136480, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -8962,7 +8962,7 @@ The definition of A163575 is `conditional`: the Lean definition is an OEIS formu
 
 `floor((n+1)/2^A136480(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163575
@@ -11651,7 +11651,7 @@ end A163594.P1208196802691687409
 /-!
 # A163595: Numbers k such that prime(k) == 5 (mod 9).
 
-The programs for A163595, the canonical program `A163595.P15993234825003165298` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163595 has offset 1).
+The programs for A163595, the canonical program `A163595.P15993234825003165298` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163595 has offset 1).
 
 The definition of A163595 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11660,7 +11660,7 @@ The definition of A163595 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000720(A061240(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163595
@@ -12183,27 +12183,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A163598.P10183062594446457792
-
-/-! ## A163598.P7476806276326489030
-
-`Δ[∑[A062690(n)]]`
--/
-
-namespace A163598.P7476806276326489030
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062690 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A163598.P7476806276326489030
 
 /-! ## A163598.P7492275020541433998
 

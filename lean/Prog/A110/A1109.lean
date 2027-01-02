@@ -69,7 +69,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B009.C000
@@ -1285,7 +1284,7 @@ end A110913.P11030674673827631491
 /-!
 # A110914: "Self-convolution mod 3" of central Delannoy numbers (see comment).
 
-The programs for A110914, the canonical program `A110914.P2878250641217037902` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110914 has offset 0).
+The programs for A110914, the canonical program `A110914.P2878250641217037902` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110914 has offset 0).
 
 The definition of A110914 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 313 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1344,7 +1343,7 @@ end A110914
 
 `A120880(floor((3*n+1)/2))-a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A110914
@@ -4670,16 +4669,16 @@ end A110961.P9303273757606905006
 /-!
 # A110962: Fractalization of A025480, zero-based version of Kimberling's paraphrase of the binary number system.
 
-The programs for A110962, the canonical program `A110962.P12597645411815953892` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110962 has offset 0).
+The programs for A110962, the canonical program `A110962.P12597645411815953892` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110962 has offset 0).
 
-The definition of A110962 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A110963, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A110962 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A110962.P12597645411815953892
 
 `A110963(1+n)-1`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A110962
@@ -4784,10 +4783,6 @@ namespace A110962
 def P10189270977780157358.Spec : Prop :=
   ∀ n, P10189270977780157358.a n = A110962 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10189270977780157358.correct : P10189270977780157358.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A110962] [A110962.P10189270977780157358.a, A110962.P12597645411815953892.a] [A025480, A025480.P15873863116418380882.a, A110963, A110963.P3344771894533151408.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a, A038712, A038712.P3404197303190209645.a]
-
 end A110962
 
 /-! ## A110962.P2598758007236059027
@@ -4856,6 +4851,10 @@ namespace A110962
 /-- `A003602(A003602(n+1))-1` -/
 def P8667156655942437763.Spec : Prop :=
   ∀ n, P8667156655942437763.a n = A110962 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8667156655942437763.correct : P8667156655942437763.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110962] [A110962.P8667156655942437763.a, A110962.P12597645411815953892.a] [A003602, A003602.P14361908234991488244.a, A110963, A110963.P15648693193599479166.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A110962
 
@@ -5138,9 +5137,9 @@ end A110962
 /-!
 # A110963: Fractalization of Kimberling's paraphrase of the binary number system beginning with 1.
 
-The programs for A110963, the canonical program `A110963.P3344771894533151408` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110963 has offset 1).
+The programs for A110963, the canonical program `A110963.P15648693193599479166` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110963 has offset 1).
 
-The definition of A110963 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A110963 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A110963.P15802449338698112298
@@ -5166,30 +5165,26 @@ def P15802449338698112298.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15802449338698112298.correct : P15802449338698112298.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A110963] [A110963.P15802449338698112298.a, A110963.P3344771894533151408.a] [A025480, A025480.P15873863116418380882.a, A110962, A110962.P12597645411815953892.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a, A038712, A038712.P3404197303190209645.a]
+  sequence_tactic Tactics.keepers_merged_references [A110963] [A110963.P15802449338698112298.a, A110963.P15648693193599479166.a] [A003602, A003602.P14361908234991488244.a, A110962, A110962.P12597645411815953892.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A110963
 
 /-! ## A110963.P15648693193599479166
 
 `A003602(A003602(n+1))`
+
+The canonical program, it is in `Seq.B005.C001`.
 -/
-
-namespace A110963.P15648693193599479166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003602 (A003602 (n + 1)).toNat
-
-end
-
-end A110963.P15648693193599479166
 
 namespace A110963
 
 /-- `A003602(A003602(n+1))` -/
 def P15648693193599479166.Spec : Prop :=
   ∀ n, P15648693193599479166.a n = A110963 (n + 1)
+
+theorem P15648693193599479166.correct : P15648693193599479166.Spec := by
+  intro n
+  simp only [A110963, Nat.add_sub_cancel]
 
 end A110963
 
@@ -5242,19 +5237,23 @@ end A110963
 /-! ## A110963.P3344771894533151408
 
 `A025480(floor(n/(xor(n, n+1)+1)))+1`
-
-The canonical program, it is in `Seq.B004.C001`.
 -/
+
+namespace A110963.P3344771894533151408
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025480 ⌊(n : ℚ) / (Nat.xor n (n + 1) + 1 : ℚ)⌋.toNat + 1
+
+end
+
+end A110963.P3344771894533151408
 
 namespace A110963
 
 /-- `A025480(floor(n/(xor(n, n+1)+1)))+1` -/
 def P3344771894533151408.Spec : Prop :=
   ∀ n, P3344771894533151408.a n = A110963 (n + 1)
-
-theorem P3344771894533151408.correct : P3344771894533151408.Spec := by
-  intro n
-  simp only [A110963, Nat.add_sub_cancel]
 
 end A110963
 
@@ -5647,7 +5646,7 @@ end A110968.P6446453702236468905
 /-!
 # A110969: Length of the runs of ones in A014963.
 
-The programs for A110969, the canonical program `A110969.P16632424768012697550` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110969 has offset 1).
+The programs for A110969, the canonical program `A110969.P16632424768012697550` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110969 has offset 1).
 
 The definition of A110969 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9689 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5735,7 +5734,7 @@ end A110969
 
 `Δ[record[A008475(n+1)-A025528(n+1)]]`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A110969

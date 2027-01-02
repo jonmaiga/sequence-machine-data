@@ -5611,21 +5611,6 @@ end A069847.P10575572737132485502
 The programs for A069848, there is no canonical definition to state claims against.
 -/
 
-/-! ## A069848.P8573774994313922532
-
-`A098005(A266067(2*(n+2))+n+1)%3`
--/
-
-namespace A069848.P8573774994313922532
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A098005 (A266067 (2 * (n + 2)) + (n + 1 : ℤ)).toNat) 3
-
-end
-
-end A069848.P8573774994313922532
-
 /-! ## A069848.P8720763273157821677
 
 `A319954(A400928(n)+A333033(n+1))`
@@ -5673,21 +5658,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069848.P12252691192301873794
-
-/-! ## A069848.P4456529408455480035
-
-`A289284(A072079(n+2))%3`
--/
-
-namespace A069848.P4456529408455480035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A289284 (A072079 (n + 2)).toNat) 3
-
-end
-
-end A069848.P4456529408455480035
 
 /-!
 # A069849: Number of distinct primes obtained by inserting an 8 at all possible places in n. This includes prefixing.

@@ -6557,38 +6557,6 @@ def P15139666065265190603.Spec : Prop :=
 
 end A109453
 
-/-! ## A109453.P4668466462309667716
-
-`∑[∑[Δ[A000030(n)]]]`
--/
-
-namespace A109453.P4668466462309667716
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000030 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f3 (n + 1) - f3 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109453.P4668466462309667716
-
-namespace A109453
-
-/-- `∑[∑[Δ[A000030(n)]]]` -/
-def P4668466462309667716.Spec : Prop :=
-  ∀ n, P4668466462309667716.a n = A109453 (n + 1)
-
-end A109453
-
 /-! ## A109453.P8634269225441373892
 
 `∑[val(A061509(1+n), 2)]`

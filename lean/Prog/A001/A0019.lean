@@ -2493,33 +2493,6 @@ def P1912107473379997380.Spec : Prop :=
 
 end A001911
 
-/-! ## A001911.P5929201866571150831
-
-`3-(1-a(n-1)-a(n-2))` with `a(0)=0, a(1)=1`
--/
-
-namespace A001911.P5929201866571150831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  3 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A001911.P5929201866571150831
-
-namespace A001911
-
-/-- `3-(1-a(n-1)-a(n-2))` -/
-def P5929201866571150831.Spec : Prop :=
-  ∀ n, P5929201866571150831.a n = A001911 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P5929201866571150831.correct : P5929201866571150831.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A001911] [A001911.P5929201866571150831.a, A001911.P2299546665043418976.a] [A000045, A000045.P1633355882836688186.a]
-
-end A001911
-
 /-! ## A001911.P16587922804492133759
 
 `A020695(n)-2`
@@ -2621,6 +2594,33 @@ def P11086619476318449759.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P11086619476318449759.correct : P11086619476318449759.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A001911] [A001911.P11086619476318449759.a, A001911.P2299546665043418976.a] [A000045, A000045.P1633355882836688186.a, A018910, A018910.P6801859677616987351.a]
+
+end A001911
+
+/-! ## A001911.P3301392781998778997
+
+`A168193(n)/2`
+-/
+
+namespace A001911.P3301392781998778997
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A168193 n : ℚ) / 2
+
+end
+
+end A001911.P3301392781998778997
+
+namespace A001911
+
+/-- `A168193(n)/2` -/
+def P3301392781998778997.Spec : Prop :=
+  ∀ n, P3301392781998778997.a n = (A001911 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3301392781998778997.correct : P3301392781998778997.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A001911] [A001911.P3301392781998778997.a, A001911.P2299546665043418976.a] [A000045, A000045.P1633355882836688186.a, A168193, A168193.P10033512296613066054.a]
 
 end A001911
 

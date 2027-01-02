@@ -864,7 +864,7 @@ end A248513.P5354318727961396988
 /-!
 # A248514: Fractal sequence of the dispersion of the "odious numbers".
 
-The programs for A248514, the canonical program `A248514.P12001065706870817028` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248514 has offset 1).
+The programs for A248514, the canonical program `A248514.P12001065706870817028` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248514 has offset 1).
 
 The definition of A248514 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1004,7 +1004,7 @@ end A248514
 
 `ceil(A003602(eq[1, A010060(n)])/2)`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A248514

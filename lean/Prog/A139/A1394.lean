@@ -15,6 +15,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -122,7 +123,7 @@ set_option linter.unreachableTactic false
 /-!
 # A139400: Number of spanning trees in the graph P_6 x P_n.
 
-The programs for A139400, the canonical program `A139400.P14784510160108739967` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139400 has offset 1).
+The programs for A139400, the canonical program `A139400.P14784510160108739967` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139400 has offset 1).
 
 The definition of A139400 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -131,7 +132,7 @@ The definition of A139400 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001906(n+1)*A001353(n+1)*A004254(n+1)*A161498(n+1)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139400
@@ -1864,7 +1865,7 @@ end A139404
 /-!
 # A139405: Numbers k such that 8*k+1 and 8*k+7 are primes.
 
-The programs for A139405, the canonical program `A139405.P15348069204411684963` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139405 has offset 1).
+The programs for A139405, the canonical program `A139405.P15348069204411684963` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139405 has offset 1).
 
 The definition of A139405 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2214 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1951,7 +1952,7 @@ end A139405
 
 `floor(p?[xor(6, A045382(n+1))]/8)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139405
@@ -6074,7 +6075,7 @@ end A139476.P15490007388071751975
 /-!
 # A139477: Number of binary digits in A001109(n).
 
-The programs for A139477, the canonical program `A139477.P7115954098944831996` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139477 has offset 0).
+The programs for A139477, the canonical program `A139477.P7115954098944831996` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139477 has offset 0).
 
 The definition of A139477 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 132 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6106,7 +6107,7 @@ end A139477
 
 `floor(log2(A126869(n)+A001542(n)+1))`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139477
@@ -7019,7 +7020,7 @@ end A139482
 /-!
 # A139483: Numbers k such that 24*k + 7 is prime.
 
-The programs for A139483, the canonical program `A139483.P11022289344286057292` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139483 has offset 1).
+The programs for A139483, the canonical program `A139483.P11022289344286057292` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139483 has offset 1).
 
 The definition of A139483 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7028,7 +7029,7 @@ The definition of A139483 is `conjectured`: the Lean definition is a formula tha
 
 `(A107006(n+1)-7)/24`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139483
@@ -7818,7 +7819,7 @@ end A139486.P10425078971252274595
 /-!
 # A139487: Numbers k such that 8k + 7 is prime.
 
-The programs for A139487, the canonical program `A139487.P1787232498596544969` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139487 has offset 1).
+The programs for A139487, the canonical program `A139487.P1787232498596544969` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139487 has offset 1).
 
 The definition of A139487 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139487.anchor (n : ℕ) (hn : 1 ≤ n) : A139487 n = (Nat.nth (fun k => (8 * k + 7).Prime) (n - 1) : ℤ)` in `Proof.A139.A139487`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -7827,7 +7828,7 @@ The definition of A139487 is `verified`: an anchor theorem with a hand-written p
 
 `(A007522(n+1)-7)/8`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139487

@@ -7191,21 +7191,6 @@ end A115861.P9382389912711814312
 The programs for A115862, there is no canonical definition to state claims against.
 -/
 
-/-! ## A115862.P15455992504991658438
-
-`A237600(A340156(n+2)+1)%3`
--/
-
-namespace A115862.P15455992504991658438
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A237600 (A340156 (n + 2) + 1).toNat) 3
-
-end
-
-end A115862.P15455992504991658438
-
 /-! ## A115862.P5588901636344112449
 
 `A309004(A005934(n+1))%A013612(n)`

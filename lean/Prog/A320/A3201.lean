@@ -243,21 +243,6 @@ end A320104.P3948150260897624293
 The programs for A320105, there is no canonical definition to state claims against.
 -/
 
-/-! ## A320105.P8214317025723245077
-
-`A335750(A285572(n+1))%13`
--/
-
-namespace A320105.P8214317025723245077
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335750 (A285572 (n + 1)).toNat) 13
-
-end
-
-end A320105.P8214317025723245077
-
 /-! ## A320105.P6729905060832030572
 
 `A262813(A033273(n+1)^(∏{e}[n+1, #+1]-∑{e}[n+1, #+1]))`

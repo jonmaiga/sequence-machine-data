@@ -2028,6 +2028,29 @@ def P8817739525664707135.Spec : Prop :=
 
 end A050605
 
+/-! ## A050605.P4576186566743392596
+
+`A007814(floor(n/2)+1)`
+-/
+
+namespace A050605.P4576186566743392596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007814 (⌊(n : ℚ) / 2⌋ + 1).toNat
+
+end
+
+end A050605.P4576186566743392596
+
+namespace A050605
+
+/-- `A007814(floor(n/2)+1)` -/
+def P4576186566743392596.Spec : Prop :=
+  ∀ n, P4576186566743392596.a n = A050605 n
+
+end A050605
+
 /-!
 # A050606: Column/row 3 of A050602: a(n) = add3c(n,3).
 

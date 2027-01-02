@@ -13571,32 +13571,6 @@ def P722170419847088740.Spec : Prop :=
 
 end A082186
 
-/-! ## A082186.P9274515268959899799
-
-`a(n-1)+∑{p}[n+1, 2]/2` with `a(0)=1`
--/
-
-namespace A082186.P9274515268959899799
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + ((∑ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2
-
-end
-
-end A082186.P9274515268959899799
-
-namespace A082186
-
-/-- `a(n-1)+∑{p}[n+1, 2]/2` -/
-def P9274515268959899799.Spec : Prop :=
-  ∀ n, P9274515268959899799.a n = (A082186 (n + 1) : ℚ)
-
-end A082186
-
 /-! ## A082186.P17436342635614170913
 
 `∑{e}[∏{p}[n+1, #], #]+a(n-1)` with `a(0)=1`

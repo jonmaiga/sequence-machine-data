@@ -6377,33 +6377,6 @@ theorem P3623999968168277282.correct : P3623999968168277282.Spec := by
 end A083456
 
 /-!
-# A083457: Smallest nontrivial k such that k^n - 1 is a palindrome (k >1 for n>1).
-
-The programs for A083457, the canonical program `A083457.P4355752671530419359` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083457 has offset 1).
-
-The definition of A083457 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9749 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
--/
-
-/-! ## A083457.P4355752671530419359
-
-`a(3)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=10, a(4)=3`
-
-The canonical program, it is in `Seq.B000.C015`.
--/
-
-namespace A083457
-
-/-- `a(3)` -/
-def P4355752671530419359.Spec : Prop :=
-  ∀ n, (P4355752671530419359.a n : ℤ) = A083457 (n + 1)
-
-theorem P4355752671530419359.correct : P4355752671530419359.Spec := by
-  intro n
-  simp only [A083457, Nat.add_sub_cancel]
-
-end A083457
-
-/-!
 # A083458: Numbers n such that n^5 + 1 is a palindrome.
 
 The programs for A083458, there is no canonical definition to state claims against.
@@ -6559,29 +6532,23 @@ end A083460
 /-!
 # A083461: Palindromes arising in A083457.
 
-The programs for A083461, the canonical program `A083461.P7183069756666971818` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083461 has offset 1).
-
-The definition of A083461 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A083457, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The programs for A083461, there is no canonical definition to state claims against.
 -/
 
 /-! ## A083461.P7183069756666971818
 
 `A083457(n+1)^(n+1)-1`
-
-The canonical program, it is in `Seq.B001.C004`.
 -/
 
-namespace A083461
+namespace A083461.P7183069756666971818
+noncomputable section
 
-/-- `A083457(n+1)^(n+1)-1` -/
-def P7183069756666971818.Spec : Prop :=
-  ∀ n, P7183069756666971818.a n = A083461 (n + 1)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A083457 (n + 1) ^ (n + 1) - 1
 
-theorem P7183069756666971818.correct : P7183069756666971818.Spec := by
-  intro n
-  simp only [A083461, Nat.add_sub_cancel]
+end
 
-end A083461
+end A083461.P7183069756666971818
 
 /-!
 # A083463: a(n) = smallest number k such that 2^n + k is a palindrome.

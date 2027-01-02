@@ -68,7 +68,6 @@ import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
@@ -4383,20 +4382,20 @@ end
 
 end A287731.P14127378414155485585
 
-/-! ## A287731.P15234318031590875812
+/-! ## A287731.P11120057469178118533
 
-`A287729(2*n+1)`
+`A287729(2*(n+1)-1)`
 -/
 
-namespace A287731.P15234318031590875812
+namespace A287731.P11120057469178118533
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287729 (2 * n + 1)
+  A287729 (2 * (n + 1) - 1)
 
 end
 
-end A287731.P15234318031590875812
+end A287731.P11120057469178118533
 
 /-! ## A287731.P17837078495986499789
 
@@ -4632,20 +4631,20 @@ end A287731.P5735462602162330661
 The programs for A287732, there is no canonical definition to state claims against.
 -/
 
-/-! ## A287732.P9230522613793592317
+/-! ## A287732.P15405441392913737595
 
-`A287730(2*n+1)`
+`A287730(2*(n+1)-1)`
 -/
 
-namespace A287732.P9230522613793592317
+namespace A287732.P15405441392913737595
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287730 (2 * n + 1)
+  A287730 (2 * (n + 1) - 1)
 
 end
 
-end A287732.P9230522613793592317
+end A287732.P15405441392913737595
 
 /-! ## A287732.P11852066225420539285
 

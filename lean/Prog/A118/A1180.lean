@@ -3997,35 +3997,6 @@ def P3999476649123918618.Spec : Prop :=
 
 end A118015
 
-/-! ## A118015.P8071277139466527282
-
-`∑[∑[a(n-5)]]` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=1`
--/
-
-namespace A118015.P8071277139466527282
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 0, 1, 1] fun n f2 =>
-  f2 (n - 5)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A118015.P8071277139466527282
-
-namespace A118015
-
-/-- `∑[∑[a(n-5)]]` -/
-def P8071277139466527282.Spec : Prop :=
-  ∀ n, (P8071277139466527282.a n : ℤ) = A118015 n
-
-end A118015
-
 /-! ## A118015.P54503137762120481
 
 `round(or(2, (n+2)*(n-2))/5)`

@@ -111,7 +111,6 @@ import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
-import Tactics.Generated.unfold_simp
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -4098,46 +4097,17 @@ end A121926
 /-!
 # A121928: a(n) = ceiling(n*(e^Pi - Pi^e)).
 
-The programs for A121928, the canonical program `A121928.P6163887505123670755` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121928 has offset 0).
+The programs for A121928, the canonical program `A121928.P12779351506216530742` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121928 has offset 0).
 
 The definition of A121928 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ceil(n*(e^π-π^e))` (program `A121928.P12779351506216530742`, by `A121928.P12779351506216530742.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A121928.P6163887505123670755
-
-`ceil(n*(exp(π)-π^e))`
-
-The canonical program, it is in `Seq.B000.C021`.
--/
-
-namespace A121928
-
-/-- `ceil(n*(exp(π)-π^e))` -/
-def P6163887505123670755.Spec : Prop :=
-  ∀ n, P6163887505123670755.a n = A121928 n
-
-theorem P6163887505123670755.correct : P6163887505123670755.Spec := by
-  intro n
-  simp only [A121928]
-
-end A121928
 
 /-! ## A121928.P12779351506216530742
 
 `ceil(n*(e^π-π^e))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A121928.P12779351506216530742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n : ℝ) * (Real.exp 1 ^ Real.pi - Real.pi ^ (Real.exp 1))⌉
-
-end
-
-end A121928.P12779351506216530742
 
 namespace A121928
 
@@ -4145,9 +4115,9 @@ namespace A121928
 def P12779351506216530742.Spec : Prop :=
   ∀ n, P12779351506216530742.a n = A121928 n
 
-/-- Found by the tactic `unfold_simp`. -/
 theorem P12779351506216530742.correct : P12779351506216530742.Spec := by
-  sequence_tactic Tactics.unfold_simp [A121928] [A121928.P12779351506216530742.a, A121928.P6163887505123670755.a] []
+  intro n
+  simp only [A121928]
 
 end A121928
 
@@ -4579,46 +4549,17 @@ end A121929
 /-!
 # A121930: a(n) = floor(n*(e^Pi - Pi^e)).
 
-The programs for A121930, the canonical program `A121930.P11086668406027745670` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121930 has offset 0).
+The programs for A121930, the canonical program `A121930.P10942907542367929480` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121930 has offset 0).
 
 The definition of A121930 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(n*(e^π-π^e))` (program `A121930.P10942907542367929480`, by `A121930.P10942907542367929480.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A121930.P11086668406027745670
-
-`floor(n*(exp(π)-π^e))`
-
-The canonical program, it is in `Seq.B000.C021`.
--/
-
-namespace A121930
-
-/-- `floor(n*(exp(π)-π^e))` -/
-def P11086668406027745670.Spec : Prop :=
-  ∀ n, P11086668406027745670.a n = A121930 n
-
-theorem P11086668406027745670.correct : P11086668406027745670.Spec := by
-  intro n
-  simp only [A121930]
-
-end A121930
 
 /-! ## A121930.P10942907542367929480
 
 `floor(n*(e^π-π^e))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A121930.P10942907542367929480
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * (Real.exp 1 ^ Real.pi - Real.pi ^ (Real.exp 1))⌋
-
-end
-
-end A121930.P10942907542367929480
 
 namespace A121930
 
@@ -4626,9 +4567,9 @@ namespace A121930
 def P10942907542367929480.Spec : Prop :=
   ∀ n, P10942907542367929480.a n = A121930 n
 
-/-- Found by the tactic `unfold_simp`. -/
 theorem P10942907542367929480.correct : P10942907542367929480.Spec := by
-  sequence_tactic Tactics.unfold_simp [A121930] [A121930.P10942907542367929480.a, A121930.P11086668406027745670.a] []
+  intro n
+  simp only [A121930]
 
 end A121930
 

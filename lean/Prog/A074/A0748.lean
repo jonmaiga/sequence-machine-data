@@ -1047,21 +1047,6 @@ end
 
 end A074813.P14923127790176502131
 
-/-! ## A074813.P16935677902217968142
-
-`A321464(A361413(n+1))%7`
--/
-
-namespace A074813.P16935677902217968142
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A321464 (A361413 (n + 1)).toNat) 7
-
-end
-
-end A074813.P16935677902217968142
-
 /-! ## A074813.P2867802329888927072
 
 `A000290(A025504(3*n+5))%A025502(n)`
@@ -1161,32 +1146,6 @@ namespace A074816
 /-- `abs(∑{d}[n+1, A000005(#^3)*A008683(#)])` -/
 def P7510426989699281914.Spec : Prop :=
   ∀ n, P7510426989699281914.a n = A074816 (n + 1)
-
-end A074816
-
-/-! ## A074816.P87385636425942282
-
-`∏{p}[n+1, 3]`
--/
-
-namespace A074816.P87385636425942282
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), 3
-
-end
-
-end A074816.P87385636425942282
-
-namespace A074816
-
-/-- `∏{p}[n+1, 3]` -/
-def P87385636425942282.Spec : Prop :=
-  ∀ n, (P87385636425942282.a n : ℤ) = A074816 (n + 1)
 
 end A074816
 
@@ -1369,6 +1328,58 @@ namespace A074816
 /-- `floor(∏{e}[n+1, #/(n+2)+3])` -/
 def P11825480963078320360.Spec : Prop :=
   ∀ n, P11825480963078320360.a n = A074816 (n + 1)
+
+end A074816
+
+/-! ## A074816.P1979313415807692634
+
+`∑{d}[n+1, A074823(#)]`
+-/
+
+namespace A074816.P1979313415807692634
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A074823 d
+
+end
+
+end A074816.P1979313415807692634
+
+namespace A074816
+
+/-- `∑{d}[n+1, A074823(#)]` -/
+def P1979313415807692634.Spec : Prop :=
+  ∀ n, P1979313415807692634.a n = A074816 (n + 1)
+
+end A074816
+
+/-! ## A074816.P6908213883025098870
+
+`∑{d}[n+1, A008683(#)²*A000005(#)]`
+-/
+
+namespace A074816.P6908213883025098870
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A008683 d ^ 2 * A000005 d
+
+end
+
+end A074816.P6908213883025098870
+
+namespace A074816
+
+/-- `∑{d}[n+1, A008683(#)²*A000005(#)]` -/
+def P6908213883025098870.Spec : Prop :=
+  ∀ n, P6908213883025098870.a n = A074816 (n + 1)
 
 end A074816
 

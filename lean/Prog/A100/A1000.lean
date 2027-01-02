@@ -1366,73 +1366,73 @@ end A100006
 /-!
 # A100007: Number of unitary divisors of 2n-1 (d such that d divides 2n-1, GCD(d,(2n-1)/d)=1). Bisection of A034444.
 
-The programs for A100007, the canonical program `A100007.P3347003901490045030` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100007 has offset 1).
+The programs for A100007, the canonical program `A100007.P3490180315404892212` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100007 has offset 1).
 
 The definition of A100007 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A100007.P17343715693326975069
+/-! ## A100007.P1054704420726448828
 
-`2^A001221(2*n+1)`
+`2^A001221(2*(n+1)-1)`
 -/
 
-namespace A100007.P17343715693326975069
+namespace A100007.P1054704420726448828
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A001221 (2 * n + 1) : ℤ)
+  (2 : ℚ) ^ (A001221 (2 * (n + 1) - 1) : ℤ)
 
 end
 
-end A100007.P17343715693326975069
+end A100007.P1054704420726448828
 
 namespace A100007
 
-/-- `2^A001221(2*n+1)` -/
-def P17343715693326975069.Spec : Prop :=
-  ∀ n, P17343715693326975069.a n = (A100007 (n + 1) : ℚ)
+/-- `2^A001221(2*(n+1)-1)` -/
+def P1054704420726448828.Spec : Prop :=
+  ∀ n, P1054704420726448828.a n = (A100007 (n + 1) : ℚ)
 
 end A100007
 
-/-! ## A100007.P14372566891152224996
+/-! ## A100007.P3490180315404892212
 
-`A034444(2*n+1)`
+`A034444(2*(n+1)-1)`
+
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
-namespace A100007.P14372566891152224996
+namespace A100007
+
+/-- `A034444(2*(n+1)-1)` -/
+def P3490180315404892212.Spec : Prop :=
+  ∀ n, P3490180315404892212.a n = A100007 (n + 1)
+
+theorem P3490180315404892212.correct : P3490180315404892212.Spec := by
+  intro n
+  simp only [A100007, Nat.add_sub_cancel]
+
+end A100007
+
+/-! ## A100007.P10841410900945299629
+
+`A068068(2*(n+1)-1)`
+-/
+
+namespace A100007.P10841410900945299629
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034444 (2 * n + 1)
+  A068068 (2 * (n + 1) - 1)
 
 end
 
-end A100007.P14372566891152224996
+end A100007.P10841410900945299629
 
 namespace A100007
 
-/-- `A034444(2*n+1)` -/
-def P14372566891152224996.Spec : Prop :=
-  ∀ n, P14372566891152224996.a n = A100007 (n + 1)
-
-end A100007
-
-/-! ## A100007.P3347003901490045030
-
-`A068068(2*n+1)`
-
-The canonical program, it is in `Seq.B003.C001`.
--/
-
-namespace A100007
-
-/-- `A068068(2*n+1)` -/
-def P3347003901490045030.Spec : Prop :=
-  ∀ n, P3347003901490045030.a n = A100007 (n + 1)
-
-theorem P3347003901490045030.correct : P3347003901490045030.Spec := by
-  intro n
-  simp only [A100007, Nat.add_sub_cancel]
+/-- `A068068(2*(n+1)-1)` -/
+def P10841410900945299629.Spec : Prop :=
+  ∀ n, P10841410900945299629.a n = A100007 (n + 1)
 
 end A100007
 
@@ -1968,32 +1968,6 @@ def P16264910543011822497.Spec : Prop :=
 
 end A100008
 
-/-! ## A100008.P1324417016119316582
-
-`∏{p}[2*(1+n), 2]`
--/
-
-namespace A100008.P1324417016119316582
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (1 + n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), 2
-
-end
-
-end A100008.P1324417016119316582
-
-namespace A100008
-
-/-- `∏{p}[2*(1+n), 2]` -/
-def P1324417016119316582.Spec : Prop :=
-  ∀ n, (P1324417016119316582.a n : ℤ) = A100008 (n + 1)
-
-end A100008
-
 /-! ## A100008.P109984930649865798
 
 `∏{e}[2*(n+1), ceil(root(2, #))]`
@@ -2233,6 +2207,29 @@ namespace A100008
 /-- `4^(A001221(n+2+n)/2)` -/
 def P3963964464783186357.Spec : Prop :=
   ∀ n, P3963964464783186357.a n = (A100008 (n + 1) : ℝ)
+
+end A100008
+
+/-! ## A100008.P543232804683613978
+
+`A034444(2*(n+1))`
+-/
+
+namespace A100008.P543232804683613978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034444 (2 * (n + 1))
+
+end
+
+end A100008.P543232804683613978
+
+namespace A100008
+
+/-- `A034444(2*(n+1))` -/
+def P543232804683613978.Spec : Prop :=
+  ∀ n, P543232804683613978.a n = A100008 (n + 1)
 
 end A100008
 
@@ -5576,6 +5573,10 @@ namespace A100033
 /-- `A001700(Δ[n²])` -/
 def P1364304060324292890.Spec : Prop :=
   ∀ n, P1364304060324292890.a n = A100033 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P1364304060324292890.correct : P1364304060324292890.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A100033] [A100033.P1364304060324292890.f1, A100033.P1364304060324292890.a, A100033.P3961227300071630067.a] [A001700, A001700.P13563887325105027121.a]
 
 end A100033
 

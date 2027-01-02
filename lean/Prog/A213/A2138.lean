@@ -59,7 +59,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -75,6 +74,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
+import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
@@ -18318,21 +18318,6 @@ end
 
 end A213890.P11127091525038367345
 
-/-! ## A213890.P3979863728358840312
-
-`A033569(A023744(n+1))%6`
--/
-
-namespace A213890.P3979863728358840312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A033569 (A023744 (n + 1)).toNat) 6
-
-end
-
-end A213890.P3979863728358840312
-
 /-! ## A213890.P3758421272155446595
 
 `A195664(∑[n]+n)`
@@ -18350,21 +18335,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A213890.P3758421272155446595
-
-/-! ## A213890.P11409795732616257752
-
-`(4*A178475(n+1))%5`
--/
-
-namespace A213890.P11409795732616257752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (4 * A178475 (n + 1)) 5
-
-end
-
-end A213890.P11409795732616257752
 
 /-! ## A213890.P4799312151524225445
 

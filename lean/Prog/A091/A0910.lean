@@ -4969,44 +4969,17 @@ end A091027
 /-!
 # A091030: Partial sums of powers of 13 (A001022).
 
-The programs for A091030, the canonical program `A091030.P17678457236857780542` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091030 has offset 1).
+The programs for A091030, the canonical program `A091030.P10715508544333725905` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091030 has offset 1).
 
 The definition of A091030 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A091030.P17678457236857780542
-
-`∑[13^n]`
-
-The canonical program, it is in `Seq.B000.C017`.
--/
-
-namespace A091030
-
-/-- `∑[13^n]` -/
-def P17678457236857780542.Spec : Prop :=
-  ∀ n, (P17678457236857780542.a n : ℤ) = A091030 (n + 1)
-
-theorem P17678457236857780542.correct : P17678457236857780542.Spec := by
-  intro n
-  simp only [A091030, Nat.add_sub_cancel]
-
-end A091030
-
 /-! ## A091030.P10715508544333725905
 
 `ogf(1/(1-14x+13x^2))`
+
+The canonical program, it is in `Seq.B000.C017`.
 -/
-
-namespace A091030.P10715508544333725905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1] [1, -14, 13] n
-
-end
-
-end A091030.P10715508544333725905
 
 namespace A091030
 
@@ -5014,9 +4987,9 @@ namespace A091030
 def P10715508544333725905.Spec : Prop :=
   ∀ n, P10715508544333725905.a n = A091030 (n + 1)
 
-/-- Found by the tactic `generating_function`. -/
 theorem P10715508544333725905.correct : P10715508544333725905.Spec := by
-  sequence_tactic Tactics.generating_function [A091030] [A091030.P10715508544333725905.a, A091030.P17678457236857780542.f1, A091030.P17678457236857780542.a] [] {numerator := [1], denominator := [1, -14, 13], expansion := "program", features := ["sum"]}
+  intro n
+  simp only [A091030, Nat.add_sub_cancel]
 
 end A091030
 
@@ -5041,9 +5014,36 @@ namespace A091030
 def P5621042649199888348.Spec : Prop :=
   ∀ n, (P5621042649199888348.a n : ℤ) = A091030 (n + 1)
 
-/-- Found by the tactic `keepers_merged`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P5621042649199888348.correct : P5621042649199888348.Spec := by
-  sequence_tactic Tactics.keepers_merged [A091030] [A091030.P5621042649199888348.a, A091030.P17678457236857780542.f1, A091030.P17678457236857780542.a] []
+  sequence_tactic Tactics.generating_function [A091030] [A091030.P5621042649199888348.a, A091030.P10715508544333725905.a] [] {numerator := [1], denominator := [1, -14, 13], expansion := "canonical", seeds := 1, shifts := [1], features := []}
+
+end A091030
+
+/-! ## A091030.P14839921217218357881
+
+`(13^(n+1)-1)/12`
+-/
+
+namespace A091030.P14839921217218357881
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((13 ^ (n + 1) : ℤ) - 1 : ℚ) / 12
+
+end
+
+end A091030.P14839921217218357881
+
+namespace A091030
+
+/-- `(13^(n+1)-1)/12` -/
+def P14839921217218357881.Spec : Prop :=
+  ∀ n, P14839921217218357881.a n = (A091030 (n + 1) : ℚ)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P14839921217218357881.correct : P14839921217218357881.Spec := by
+  sequence_tactic Tactics.generating_function [A091030] [A091030.P14839921217218357881.a, A091030.P10715508544333725905.a] [] {numerator := [1], denominator := [1, -14, 13], expansion := "canonical", features := ["zpow"]}
 
 end A091030
 
@@ -5177,7 +5177,7 @@ def P14404750492312742567.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged`. -/
 theorem P14404750492312742567.correct : P14404750492312742567.Spec := by
-  sequence_tactic Tactics.keepers_merged [A091030] [A091030.P14404750492312742567.f1, A091030.P14404750492312742567.a, A091030.P17678457236857780542.f1, A091030.P17678457236857780542.a] []
+  sequence_tactic Tactics.keepers_merged [A091030] [A091030.P14404750492312742567.f1, A091030.P14404750492312742567.a, A091030.P10715508544333725905.a] []
 
 end A091030
 
@@ -5225,9 +5225,9 @@ namespace A091030
 def P17692623286795652327.Spec : Prop :=
   ∀ n, (P17692623286795652327.a n : ℤ) = A091030 (n + 1)
 
-/-- Found by the tactic `keepers_merged`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P17692623286795652327.correct : P17692623286795652327.Spec := by
-  sequence_tactic Tactics.keepers_merged [A091030] [A091030.P17692623286795652327.a, A091030.P17678457236857780542.f1, A091030.P17678457236857780542.a] []
+  sequence_tactic Tactics.generating_function [A091030] [A091030.P17692623286795652327.a, A091030.P10715508544333725905.a] [] {numerator := [1], denominator := [1, -14, 13], expansion := "canonical", seeds := 1, shifts := [1], features := []}
 
 end A091030
 

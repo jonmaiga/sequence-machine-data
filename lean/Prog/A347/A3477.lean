@@ -106,9 +106,9 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
+import Tactics.common_recurrence
 import Tactics.generating_function
 
 set_option linter.unusedSimpArgs false
@@ -6466,36 +6466,6 @@ end A347771.P2424743287797721298
 The programs for A347773, there is no canonical definition to state claims against.
 -/
 
-/-! ## A347773.P6384099141346851323
-
-`A263977(A173588(n))%6`
--/
-
-namespace A347773.P6384099141346851323
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A263977 (A173588 n).toNat) 6
-
-end
-
-end A347773.P6384099141346851323
-
-/-! ## A347773.P14584230626482444091
-
-`A078129(A337883(n+2))%7`
--/
-
-namespace A347773.P14584230626482444091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A078129 (A337883 (n + 2)).toNat) 7
-
-end
-
-end A347773.P14584230626482444091
-
 /-! ## A347773.P17648654902011276756
 
 `A337886(n+2)%A291161(A173538(n))`
@@ -7739,7 +7709,7 @@ end A347788
 /-!
 # A347789: a(n) is the number of times that only 2 pegs have disks on them during the optimal solution to a Towers of Hanoi problem with n disks.
 
-The programs for A347789, the canonical program `A347789.P16837584105902591356` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A347789 has offset 1).
+The programs for A347789, the canonical program `A347789.P15734752240979385133` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A347789 has offset 1).
 
 The definition of A347789 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7747,17 +7717,9 @@ The definition of A347789 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A347789.P15734752240979385133
 
 `ogf((2x+2x^2)/(1-x-2x^2+2x^3))`
+
+The canonical program, it is in `Seq.B000.C048`.
 -/
-
-namespace A347789.P15734752240979385133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 2, 2] [1, -1, -2, 2] n
-
-end
-
-end A347789.P15734752240979385133
 
 namespace A347789
 
@@ -7765,28 +7727,36 @@ namespace A347789
 def P15734752240979385133.Spec : Prop :=
   ∀ n, P15734752240979385133.a n = A347789 (n + 1)
 
-/-- Found by the tactic `generating_function`. -/
 theorem P15734752240979385133.correct : P15734752240979385133.Spec := by
-  sequence_tactic Tactics.generating_function [A347789] [A347789.P15734752240979385133.a, A347789.P16837584105902591356.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "program", seeds := 2, shifts := [2], features := []}
+  intro n
+  simp only [A347789, Nat.add_sub_cancel]
 
 end A347789
 
-/-! ## A347789.P16837584105902591356
+/-! ## A347789.P6059045139768572722
 
-`2*(2+a(n-2))` with `a(0)=0, a(1)=2`
-
-The canonical program, it is in `Seq.B000.C048`.
+`2*(a(n-2)+2)` with `a(0)=0, a(1)=2`
 -/
+
+namespace A347789.P6059045139768572722
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n a =>
+  2 * (a (n - 2) + 2)
+
+end
+
+end A347789.P6059045139768572722
 
 namespace A347789
 
-/-- `2*(2+a(n-2))` -/
-def P16837584105902591356.Spec : Prop :=
-  ∀ n, (P16837584105902591356.a n : ℤ) = A347789 (n + 1)
+/-- `2*(a(n-2)+2)` -/
+def P6059045139768572722.Spec : Prop :=
+  ∀ n, (P6059045139768572722.a n : ℤ) = A347789 (n + 1)
 
-theorem P16837584105902591356.correct : P16837584105902591356.Spec := by
-  intro n
-  simp only [A347789, Nat.add_sub_cancel]
+/-- Found by the tactic `generating_function`. -/
+theorem P6059045139768572722.correct : P6059045139768572722.Spec := by
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P6059045139768572722.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -7834,9 +7804,9 @@ namespace A347789
 def P16511751162098622609.Spec : Prop :=
   ∀ n, P16511751162098622609.a n = A347789 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P16511751162098622609.correct : P16511751162098622609.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A347789] [A347789.P16511751162098622609.a, A347789.P16837584105902591356.a] [A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.common_recurrence [A347789] [A347789.P16511751162098622609.a, A347789.P15734752240979385133.a] [A027383, A027383.P15123048933633255872.a] {expansion := "canonical", numerator := [0, 2, 2], denominator := [1, -1, -2, 2], common := [1, -1, -2, 2], part := [1, -1, -2, 2], cofactor := [1], base := 3, partial_sum := 0, terms := [[[1, 1], [1, -1, -2, 2], [1], 1, 0, []]]}
 
 end A347789
 
@@ -7968,9 +7938,9 @@ namespace A347789
 def P9315957150939520934.Spec : Prop :=
   ∀ n, P9315957150939520934.a n = A347789 (n + 1)
 
-/-- Found by the tactic `keepers_merged`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P9315957150939520934.correct : P9315957150939520934.Spec := by
-  sequence_tactic Tactics.keepers_merged [A347789] [A347789.P9315957150939520934.f1, A347789.P9315957150939520934.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.common_recurrence [A347789] [A347789.P9315957150939520934.f1, A347789.P9315957150939520934.a, A347789.P15734752240979385133.a] [] {expansion := "canonical", numerator := [0, 2, 2], denominator := [1, -1, -2, 2], common := [1, -1, -2, 2], part := [1, 0, -2], cofactor := [1], base := 3, partial_sum := 1, terms := [[[0, 2, 2], [1, 0, -2], [1], 0, 0, []]]}
 
 end A347789
 
@@ -8000,7 +7970,7 @@ def P5296774089442844926.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged`. -/
 theorem P5296774089442844926.correct : P5296774089442844926.Spec := by
-  sequence_tactic Tactics.keepers_merged [A347789] [A347789.P5296774089442844926.f1, A347789.P5296774089442844926.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.keepers_merged [A347789] [A347789.P5296774089442844926.f1, A347789.P5296774089442844926.a, A347789.P15734752240979385133.a] []
 
 end A347789
 
@@ -8054,9 +8024,9 @@ namespace A347789
 def P18158127670460165390.Spec : Prop :=
   ∀ n, P18158127670460165390.a n = A347789 (n + 1)
 
-/-- Found by the tactic `keepers_merged`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P18158127670460165390.correct : P18158127670460165390.Spec := by
-  sequence_tactic Tactics.keepers_merged [A347789] [A347789.P18158127670460165390.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P18158127670460165390.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -8133,9 +8103,9 @@ namespace A347789
 def P7552909671000373506.Spec : Prop :=
   ∀ n, P7552909671000373506.a n = (A347789 (n + 1) : ℚ)
 
-/-- Found by the tactic `offset_window_closers`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P7552909671000373506.correct : P7552909671000373506.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A347789] [A347789.P7552909671000373506.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P7552909671000373506.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -8160,9 +8130,9 @@ namespace A347789
 def P16300394423992543599.Spec : Prop :=
   ∀ n, P16300394423992543599.a n = (A347789 (n + 1) : ℚ)
 
-/-- Found by the tactic `offset_window_closers`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P16300394423992543599.correct : P16300394423992543599.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A347789] [A347789.P16300394423992543599.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P16300394423992543599.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -8187,9 +8157,9 @@ namespace A347789
 def P6124405555718444544.Spec : Prop :=
   ∀ n, (P6124405555718444544.a n : ℤ) = A347789 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P6124405555718444544.correct : P6124405555718444544.Spec := by
-  sequence_tactic Tactics.unfold_ring [A347789] [A347789.P6124405555718444544.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P6124405555718444544.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -8216,9 +8186,9 @@ namespace A347789
 def P12290883993994234931.Spec : Prop :=
   ∀ n, (P12290883993994234931.a n : ℤ) = A347789 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P12290883993994234931.correct : P12290883993994234931.Spec := by
-  sequence_tactic Tactics.unfold_ring [A347789] [A347789.P12290883993994234931.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P12290883993994234931.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -8245,9 +8215,9 @@ namespace A347789
 def P6379023539545354416.Spec : Prop :=
   ∀ n, (P6379023539545354416.a n : ℤ) = A347789 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P6379023539545354416.correct : P6379023539545354416.Spec := by
-  sequence_tactic Tactics.unfold_ring [A347789] [A347789.P6379023539545354416.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P6379023539545354416.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 
@@ -8274,9 +8244,9 @@ namespace A347789
 def P18342115679744082932.Spec : Prop :=
   ∀ n, (P18342115679744082932.a n : ℤ) = A347789 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P18342115679744082932.correct : P18342115679744082932.Spec := by
-  sequence_tactic Tactics.unfold_ring [A347789] [A347789.P18342115679744082932.a, A347789.P16837584105902591356.a] []
+  sequence_tactic Tactics.generating_function [A347789] [A347789.P18342115679744082932.a, A347789.P15734752240979385133.a] [] {numerator := [0, 2, 2], denominator := [1, -1, -2, 2], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A347789
 

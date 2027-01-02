@@ -10604,21 +10604,6 @@ end A059882.P12185015345089098790
 The programs for A059883, there is no canonical definition to state claims against.
 -/
 
-/-! ## A059883.P1207999410847901494
-
-`A046923(A289978(n)²)%3`
--/
-
-namespace A059883.P1207999410847901494
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046923 (A289978 n ^ 2).toNat) 3
-
-end
-
-end A059883.P1207999410847901494
-
 /-! ## A059883.P15160241804623302478
 
 `∑{e}[A159285(A106234(n+1)), #]`

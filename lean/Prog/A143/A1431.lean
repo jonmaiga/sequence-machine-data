@@ -4691,35 +4691,6 @@ def P9998338147087646535.Spec : Prop :=
 
 end A143127
 
-/-! ## A143127.P15151594541694366409
-
-`∑[∑{d}[n+1, n+1]]`
--/
-
-namespace A143127.P15151594541694366409
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A143127.P15151594541694366409
-
-namespace A143127
-
-/-- `∑[∑{d}[n+1, n+1]]` -/
-def P15151594541694366409.Spec : Prop :=
-  ∀ n, (P15151594541694366409.a n : ℤ) = A143127 (n + 1)
-
-end A143127
-
 /-! ## A143127.P5174358729572426277
 
 `∑[(1+n)*∏{e}[1+n, #+1]]`

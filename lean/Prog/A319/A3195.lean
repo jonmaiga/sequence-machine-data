@@ -29,6 +29,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -46,6 +47,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -908,21 +910,6 @@ end
 
 end A319514.P15963288374651559707
 
-/-! ## A319514.P5153170025243800928
-
-`A011371(A326172(n))%3`
--/
-
-namespace A319514.P5153170025243800928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A011371 (A326172 n).toNat) 3
-
-end
-
-end A319514.P5153170025243800928
-
 /-! ## A319514.P13106485133336666592
 
 `A001179(A010027(∑[A331310(n+1)]))`
@@ -1514,7 +1501,7 @@ end A319525.P5507123456173786778
 /-!
 # A319526: Square array read by antidiagonals upwards: T(n,k) = sigma(n*k), n >= 1, k >= 1.
 
-The programs for A319526, the canonical program `A319526.P16514822566422269295` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319526 has offset 1).
+The programs for A319526, the canonical program `A319526.P16514822566422269295` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319526 has offset 1).
 
 The definition of A319526 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000203((col(n)+1)*(row(n)-col(n)+1))` (program `A319526.P16514822566422269295`, by `A319526.P16514822566422269295.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1523,7 +1510,7 @@ The definition of A319526 is `verified`: the Lean definition is proven equivalen
 
 `A000203((col(n)+1)*(row(n)-col(n)+1))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319526
@@ -1776,7 +1763,7 @@ end A319526
 /-!
 # A319527: a(n) = 7 * sigma(n).
 
-The programs for A319527, the canonical program `A319527.P18010082604810730284` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319527 has offset 1).
+The programs for A319527, the canonical program `A319527.P18010082604810730284` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319527 has offset 1).
 
 The definition of A319527 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `7*A000203(n+1)` (program `A319527.P18010082604810730284`, by `A319527.P18010082604810730284.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1785,7 +1772,7 @@ The definition of A319527 is `verified`: the Lean definition is proven equivalen
 
 `7*A000203(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319527
@@ -2306,7 +2293,7 @@ end A319527
 /-!
 # A319528: a(n) = 8 * sigma(n).
 
-The programs for A319528, the canonical program `A319528.P5610714732727847470` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319528 has offset 1).
+The programs for A319528, the canonical program `A319528.P5610714732727847470` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319528 has offset 1).
 
 The definition of A319528 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `8*A000203(n+1)` (program `A319528.P5610714732727847470`, by `A319528.P5610714732727847470.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2369,7 +2356,7 @@ end A319528
 
 `8*A000203(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319528
@@ -3259,7 +3246,7 @@ end A319535.P8303769893137410558
 /-!
 # A319536: Number of signed permutations of length n where numbers occur in consecutive order.
 
-The programs for A319536, the canonical program `A319536.P16022269160005628560` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319536 has offset 1).
+The programs for A319536, the canonical program `A319536.P16022269160005628560` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319536 has offset 1).
 
 The definition of A319536 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3268,7 +3255,7 @@ The definition of A319536 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000165(n+1)-A271212(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319536

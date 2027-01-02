@@ -57,7 +57,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -147,9 +146,9 @@ end A288001.P12371920039976159406
 /-!
 # A288002: L-fusc, sequence l of the mutual diatomic recurrence pair: l(1)=0, r(1)=1, l(2n) = l(n), r(2n) = r(n), l(2n+1) = l(n)+r(n), r(2n+1) = l(n+1)+r(n+1), where r(n) = A288003(n).
 
-The programs for A288002, the canonical program `A288002.P13918482005494738107` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288002 has offset 1).
+The programs for A288002, the canonical program `A288002.P13918482005494738107` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288002 has offset 1).
 
-The definition of A288002 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A007306, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A288002 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A288002.P15457764666504012791
@@ -175,7 +174,7 @@ def P15457764666504012791.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P15457764666504012791.correct : P15457764666504012791.Spec := by
-  sequence_tactic Tactics.unfold_references [A288002] [A288002.P15457764666504012791.a, A288002.P13918482005494738107.a] [A002487, A002487.P14011177000981426228.a, A007306, A007306.P17183682227013142410.a, A287896, A287896.P4517701552711881970.a, A288003, A288003.P13602552641808821543.a, A001511, A001511.P17146462531039486101.a, A003602, A003602.P7612175048291952394.a, A006519, A006519.P10435570611646570274.a, A110963, A110963.P3344771894533151408.a, A025480, A025480.P15873863116418380882.a, A171977, A171977.P14092944863121073856.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A288002] [A288002.P15457764666504012791.a, A288002.P13918482005494738107.a] [A002487, A002487.P14011177000981426228.a, A007306, A007306.P17183682227013142410.a, A287896, A287896.P4517701552711881970.a, A288003, A288003.P13602552641808821543.a, A001511, A001511.P17146462531039486101.a, A003602, A003602.P14361908234991488244.a, A006519, A006519.P10435570611646570274.a, A025480, A025480.P15873863116418380882.a, A171977, A171977.P14092944863121073856.a] {features := []}
 
 end A288002
 
@@ -183,7 +182,7 @@ end A288002
 
 `A007306(n+1)-A287896(n+1)`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A288002
@@ -618,16 +617,16 @@ end A288002
 /-!
 # A288003: R-fusc, sequence r of the mutual diatomic recurrence pair: l(1)=0, r(1)=1, l(2n) = l(n), r(2n) = r(n), l(2n+1) = l(n)+r(n), r(2n+1) = l(n+1)+r(n+1), where l(n) = A288002(n).
 
-The programs for A288003, the canonical program `A288003.P13602552641808821543` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288003 has offset 1).
+The programs for A288003, the canonical program `A288003.P13602552641808821543` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288003 has offset 1).
 
-The definition of A288003 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A288002, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A288003 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A288003.P13602552641808821543
 
 `A002487(n+1)-A288002(n+1)`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A288003

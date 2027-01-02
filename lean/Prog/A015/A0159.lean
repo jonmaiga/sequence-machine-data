@@ -8356,7 +8356,7 @@ end A015977.P12137842289798143082
 /-!
 # A015978: Inverse of 1969th cyclotomic polynomial.
 
-The programs for A015978, the canonical program `A015978.P5896666385813148863` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015978 has offset 0).
+The programs for A015978, the canonical program `A015978.P7407286584259217695` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015978 has offset 0).
 
 The definition of A015978 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 179 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8559,25 +8559,6 @@ def P16989606690835648452.Spec : Prop :=
 
 end A015978
 
-/-! ## A015978.P5896666385813148863
-
-`A063524(A103378(n+1))`
-
-The canonical program, it is in `Seq.B002.C000`.
--/
-
-namespace A015978
-
-/-- `A063524(A103378(n+1))` -/
-def P5896666385813148863.Spec : Prop :=
-  ∀ n, P5896666385813148863.a n = A015978 n
-
-theorem P5896666385813148863.correct : P5896666385813148863.Spec := by
-  intro n
-  simp only [A015978]
-
-end A015978
-
 /-! ## A015978.P7850544975909265150
 
 `A322327(A210964(n))%2`
@@ -8604,23 +8585,19 @@ end A015978
 /-! ## A015978.P7407286584259217695
 
 `A010052(C(A230980(n), 3))`
+
+The canonical program, it is in `Seq.B001.C000`.
 -/
-
-namespace A015978.P7407286584259217695
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010052 (Nat.choose (A230980 n).toNat 3)
-
-end
-
-end A015978.P7407286584259217695
 
 namespace A015978
 
 /-- `A010052(C(A230980(n), 3))` -/
 def P7407286584259217695.Spec : Prop :=
   ∀ n, P7407286584259217695.a n = A015978 n
+
+theorem P7407286584259217695.correct : P7407286584259217695.Spec := by
+  intro n
+  simp only [A015978]
 
 end A015978
 

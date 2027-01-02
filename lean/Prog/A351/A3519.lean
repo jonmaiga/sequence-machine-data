@@ -53,9 +53,8 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C007
+import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -2542,7 +2541,7 @@ end A351940.P7555644211417296928
 /-!
 # A351942: Arithmetic derivative of A181819(n), where A181819(n) = Product prime(e(i)) when n = Product prime(i)^e(i).
 
-The programs for A351942, the canonical program `A351942.P16038131348684486371` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351942 has offset 1).
+The programs for A351942, the canonical program `A351942.P16038131348684486371` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351942 has offset 1).
 
 The definition of A351942 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2551,7 +2550,7 @@ The definition of A351942 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A003415(A181819(n+1))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351942
@@ -2756,7 +2755,7 @@ end A351942
 /-!
 # A351943: a(n) = A069359(A181819(n)).
 
-The programs for A351943, the canonical program `A351943.P14893176643367496958` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351943 has offset 1).
+The programs for A351943, the canonical program `A351943.P14893176643367496958` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351943 has offset 1).
 
 The definition of A351943 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2765,7 +2764,7 @@ The definition of A351943 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A069359(A181819(n+1))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351943
@@ -2832,7 +2831,7 @@ end A351943
 /-!
 # A351944: a(n) = A003557(A181819(n)).
 
-The programs for A351944, the canonical program `A351944.P14291555514904537231` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351944 has offset 1).
+The programs for A351944, the canonical program `A351944.P14291555514904537231` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351944 has offset 1).
 
 The definition of A351944 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2841,7 +2840,7 @@ The definition of A351944 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A003557(A181819(n+1))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351944
@@ -3176,7 +3175,7 @@ end A351944
 /-!
 # A351945: a(n) = A342001(A181819(n)).
 
-The programs for A351945, the canonical program `A351945.P12059152478053479325` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351945 has offset 1).
+The programs for A351945, the canonical program `A351945.P12059152478053479325` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351945 has offset 1).
 
 The definition of A351945 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3185,7 +3184,7 @@ The definition of A351945 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A342001(A181819(n+1))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351945
@@ -3318,7 +3317,7 @@ end A351945
 /-!
 # A351946: a(n) = A051903(A181819(n)).
 
-The programs for A351946, the canonical program `A351946.P12489339685632914551` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351946 has offset 1).
+The programs for A351946, the canonical program `A351946.P12489339685632914551` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351946 has offset 1).
 
 The definition of A351946 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3327,7 +3326,7 @@ The definition of A351946 is `conjectured`: the Lean definition is a formula tha
 
 `A051903(A181819(1+n))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351946
@@ -3644,7 +3643,7 @@ end A351949.P8067960845657881829
 /-!
 # A351950: Arithmetic derivative of the factorial base exp-function: a(n) = A003415(A276076(n)).
 
-The programs for A351950, the canonical program `A351950.P14265277843346123773` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351950 has offset 0).
+The programs for A351950, the canonical program `A351950.P14265277843346123773` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351950 has offset 0).
 
 The definition of A351950 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A276076, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3676,7 +3675,7 @@ end A351950
 
 `A003415(A276076(n))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351950
@@ -3855,7 +3854,7 @@ end A351950
 /-!
 # A351951: a(n) = A069359(A276076(n)).
 
-The programs for A351951, the canonical program `A351951.P4205231245911444634` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351951 has offset 0).
+The programs for A351951, the canonical program `A351951.P4205231245911444634` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351951 has offset 0).
 
 The definition of A351951 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A276076, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3887,7 +3886,7 @@ end A351951
 
 `A069359(A276076(n))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351951
@@ -4329,7 +4328,7 @@ end A351953
 /-!
 # A351954: Arithmetic derivative without its inherited divisor applied to the prime shadow of the factorial base exp-function: a(n) = A342001(A181819(A276076(n))).
 
-The programs for A351954, the canonical program `A351954.P8229627452442876681` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351954 has offset 0).
+The programs for A351954, the canonical program `A351954.P8229627452442876681` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351954 has offset 0).
 
 The definition of A351954 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A276076, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4415,7 +4414,7 @@ end A351954
 
 `A342001(A181819(A276076(n)))`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A351954

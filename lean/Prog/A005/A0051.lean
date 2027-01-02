@@ -6681,6 +6681,32 @@ theorem P6176392980315965534.correct : P6176392980315965534.Spec := by
 
 end A005126
 
+/-! ## A005126.P15418776218886791531
+
+`∑{#}[n, 1+C(n, #)]`
+-/
+
+namespace A005126.P15418776218886791531
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (1 + Nat.choose n k)
+
+end
+
+end A005126.P15418776218886791531
+
+namespace A005126
+
+/-- `∑{#}[n, 1+C(n, #)]` -/
+def P15418776218886791531.Spec : Prop :=
+  ∀ n, (P15418776218886791531.a n : ℤ) = A005126 n
+
+end A005126
+
 /-!
 # A005127: Number of k for which n does not divide Stirling cycle numbers [ {n \atop k} ].
 
@@ -11648,10 +11674,6 @@ namespace A005173
 def P14828453394630908676.Spec : Prop :=
   ∀ n, P14828453394630908676.a n = A005173 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14828453394630908676.correct : P14828453394630908676.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A005173] [A005173.P14828453394630908676.a, A005173.P1945891269379355515.a] [A027383, A027383.P10469167402787846246.a, A134063, A134063.P4682340820159510411.a]
-
 end A005173
 
 /-! ## A005173.P7337375709932248256
@@ -14025,29 +14047,6 @@ theorem P2030078629339781446.correct : P2030078629339781446.Spec := by
 
 end A005187
 
-/-! ## A005187.P4749109977083784897
-
-`A011371(2*n)`
--/
-
-namespace A005187.P4749109977083784897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A011371 (2 * n)
-
-end
-
-end A005187.P4749109977083784897
-
-namespace A005187
-
-/-- `A011371(2*n)` -/
-def P4749109977083784897.Spec : Prop :=
-  ∀ n, P4749109977083784897.a n = A005187 n
-
-end A005187
-
 /-! ## A005187.P16111315070489677542
 
 `n+val(n!, 2)`
@@ -14408,6 +14407,29 @@ namespace A005187
 /-- `fp[A123390(n+1)]` -/
 def P16981948505999642855.Spec : Prop :=
   ∀ n, (P16981948505999642855.a n : ℤ) = A005187 n
+
+end A005187
+
+/-! ## A005187.P4749109977083784897
+
+`A011371(2*n)`
+-/
+
+namespace A005187.P4749109977083784897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011371 (2 * n)
+
+end
+
+end A005187.P4749109977083784897
+
+namespace A005187
+
+/-- `A011371(2*n)` -/
+def P4749109977083784897.Spec : Prop :=
+  ∀ n, P4749109977083784897.a n = A005187 n
 
 end A005187
 

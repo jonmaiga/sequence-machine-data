@@ -4934,9 +4934,9 @@ end A072221
 /-!
 # A072222: a(n) = (abs(n-1-a(n-2)) mod n) + (abs(n-1-a(n-1)) mod (n-1)), a(0) = 1, a(1) = 1.
 
-The programs for A072222, the canonical program `A072222.P2093412111704809128` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072222 has offset 0).
+The programs for A072222, the canonical program `A072222.P17330753950925311592` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072222 has offset 0).
 
-The definition of A072222 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))` (program `A072222.P2093412111704809128`, by `A072222.P2093412111704809128.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A072222 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` (program `A072222.P17330753950925311592`, by `A072222.P17330753950925311592.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A072222.P2693099119287992099
@@ -4962,72 +4962,22 @@ def P2693099119287992099.Spec : Prop :=
 
 end A072222
 
-/-! ## A072222.P2093412111704809128
+/-! ## A072222.P17330753950925311592
 
-`abs(n-1-a(n-2))%n+abs(n-1-a(n-1))` with `a(0)=1, a(1)=1, a(2)=0, a(3)=1`
+`abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` with `a(0)=1, a(1)=1`
 
 The canonical program, it is in `Seq.B000.C014`.
 -/
 
 namespace A072222
 
-/-- `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))` -/
-def P2093412111704809128.Spec : Prop :=
-  ∀ n, P2093412111704809128.a n = A072222 n
-
-theorem P2093412111704809128.correct : P2093412111704809128.Spec := by
-  intro n
-  simp only [A072222]
-
-end A072222
-
-/-! ## A072222.P17670984722615809758
-
-`abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%n` with `a(0)=1, a(1)=1, a(2)=0, a(3)=1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A072222.P17670984722615809758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 0, 1] fun n a =>
-  Int.tmod |(n : ℤ) - 1 - a (n - 2)| (n : ℤ) + Int.tmod |(n : ℤ) - 1 - a (n - 1)| (n : ℤ)
-
-end
-
-end A072222.P17670984722615809758
-
-namespace A072222
-
-/-- `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%n` -/
-def P17670984722615809758.Spec : Prop :=
-  ∀ n, P17670984722615809758.a n = A072222 n
-
-end A072222
-
-/-! ## A072222.P17330753950925311592
-
-`abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` with `a(0)=1, a(1)=1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A072222.P17330753950925311592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod |(n : ℤ) - 1 - a (n - 2)| (n : ℤ) + Int.tmod |(n : ℤ) - 1 - a (n - 1)| ((n : ℤ) - 1)
-
-end
-
-end A072222.P17330753950925311592
-
-namespace A072222
-
 /-- `abs(n-1-a(n-2))%n+abs(n-1-a(n-1))%(n-1)` -/
 def P17330753950925311592.Spec : Prop :=
   ∀ n, P17330753950925311592.a n = A072222 n
+
+theorem P17330753950925311592.correct : P17330753950925311592.Spec := by
+  intro n
+  simp only [A072222]
 
 end A072222
 
@@ -6677,7 +6627,7 @@ end A072230
 
 The programs for A072231, the canonical program `A072231.P5944342534428297672` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072231 has offset 1).
 
-The definition of A072231 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)²/A005185(n+1))` (program `A072231.P5944342534428297672`, by `A072231.P5944342534428297672.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A072231 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A072231.P5944342534428297672

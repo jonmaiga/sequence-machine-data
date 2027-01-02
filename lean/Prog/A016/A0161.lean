@@ -3223,36 +3223,6 @@ The programs for A016125, the canonical program `A016125.P3021173108386415644` i
 The definition of A016125 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-13x+12x^2))` (program `A016125.P3021173108386415644`, by `A016125.P3021173108386415644.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A016125.P13310118144162396173
-
-`∑[12^n]`
--/
-
-namespace A016125.P13310118144162396173
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A016125.P13310118144162396173
-
-namespace A016125
-
-/-- `∑[12^n]` -/
-def P13310118144162396173.Spec : Prop :=
-  ∀ n, (P13310118144162396173.a n : ℤ) = A016125 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P13310118144162396173.correct : P13310118144162396173.Spec := by
-  sequence_tactic Tactics.generating_function [A016125] [A016125.P13310118144162396173.f1, A016125.P13310118144162396173.a, A016125.P3021173108386415644.a] [] {numerator := [1], denominator := [1, -13, 12], expansion := "canonical", features := ["sum"]}
-
-end A016125
-
 /-! ## A016125.P3021173108386415644
 
 `ogf(1/(1-13x+12x^2))`
@@ -3322,6 +3292,33 @@ namespace A016125
 /-- `∑{#}[n, 11^#*C(n+1, n-#)]` -/
 def P14428438632735785980.Spec : Prop :=
   ∀ n, (P14428438632735785980.a n : ℤ) = A016125 n
+
+end A016125
+
+/-! ## A016125.P9354097694920549744
+
+`(12^(n+1)-1)/11`
+-/
+
+namespace A016125.P9354097694920549744
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((12 ^ (n + 1) : ℤ) - 1 : ℚ) / 11
+
+end
+
+end A016125.P9354097694920549744
+
+namespace A016125
+
+/-- `(12^(n+1)-1)/11` -/
+def P9354097694920549744.Spec : Prop :=
+  ∀ n, P9354097694920549744.a n = (A016125 n : ℚ)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P9354097694920549744.correct : P9354097694920549744.Spec := by
+  sequence_tactic Tactics.generating_function [A016125] [A016125.P9354097694920549744.a, A016125.P3021173108386415644.a] [] {numerator := [1], denominator := [1, -13, 12], expansion := "canonical", features := ["zpow"]}
 
 end A016125
 

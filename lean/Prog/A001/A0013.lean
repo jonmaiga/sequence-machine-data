@@ -6378,50 +6378,27 @@ end A001340
 /-!
 # A001341: Expansion of e.g.f. 6*exp(x)/(1-x)^4.
 
-The programs for A001341, the canonical program `A001341.P10495814968844526569` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001341 has offset 0).
+The programs for A001341, the canonical program `A001341.P10459431464872568827` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001341 has offset 0).
 
-The definition of A001341 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A001341 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A095000, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
-
-/-! ## A001341.P10495814968844526569
-
-`ceil(n!*(n^3+3*n²+5*n+2)*e)`
-
-The canonical program, it is in `Seq.B000.C000`.
--/
-
-namespace A001341
-
-/-- `ceil(n!*(n^3+3*n²+5*n+2)*e)` -/
-def P10495814968844526569.Spec : Prop :=
-  ∀ n, P10495814968844526569.a n = A001341 n
-
-theorem P10495814968844526569.correct : P10495814968844526569.Spec := by
-  intro n
-  simp only [A001341]
-
-end A001341
 
 /-! ## A001341.P10459431464872568827
 
 `6*A095000(n)`
+
+The canonical program, it is in `Seq.B002.C000`.
 -/
-
-namespace A001341.P10459431464872568827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A095000 n
-
-end
-
-end A001341.P10459431464872568827
 
 namespace A001341
 
 /-- `6*A095000(n)` -/
 def P10459431464872568827.Spec : Prop :=
   ∀ n, P10459431464872568827.a n = A001341 n
+
+theorem P10459431464872568827.correct : P10459431464872568827.Spec := by
+  intro n
+  simp only [A001341]
 
 end A001341
 
@@ -6550,6 +6527,29 @@ def P3278838886057318717.Spec : Prop :=
 
 end A001341
 
+/-! ## A001341.P10495814968844526569
+
+`ceil(n!*(n^3+3*n²+5*n+2)*e)`
+-/
+
+namespace A001341.P10495814968844526569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(Nat.factorial n * (n ^ 3 + 3 * n ^ 2 + 5 * n + 2) : ℝ) * Real.exp 1⌉
+
+end
+
+end A001341.P10495814968844526569
+
+namespace A001341
+
+/-- `ceil(n!*(n^3+3*n²+5*n+2)*e)` -/
+def P10495814968844526569.Spec : Prop :=
+  ∀ n, P10495814968844526569.a n = A001341 n
+
+end A001341
+
 /-! ## A001341.P6537983243595842823
 
 `Δ[A001340(n)]`
@@ -6666,7 +6666,7 @@ end A001341
 /-!
 # A001342: E.g.f.: 24*exp(x)/(1-x)^5.
 
-The programs for A001342, the canonical program `A001342.P12426315628778309873` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001342 has offset 0).
+The programs for A001342, the canonical program `A001342.P2363750415410775645` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001342 has offset 0).
 
 The definition of A001342 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6674,20 +6674,9 @@ The definition of A001342 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A001342.P2363750415410775645
 
 `∑{#}[n, C(n, #)*(#+4)!]`
+
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001342.P2363750415410775645
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), Nat.choose n k * Nat.factorial (k + 4)
-
-end
-
-end A001342.P2363750415410775645
 
 namespace A001342
 
@@ -6695,22 +6684,7 @@ namespace A001342
 def P2363750415410775645.Spec : Prop :=
   ∀ n, (P2363750415410775645.a n : ℤ) = A001342 n
 
-end A001342
-
-/-! ## A001342.P12426315628778309873
-
-`floor(n!*(n^4+6*n^3+17*n²+20*n+9)*e)`
-
-The canonical program, it is in `Seq.B000.C000`.
--/
-
-namespace A001342
-
-/-- `floor(n!*(n^4+6*n^3+17*n²+20*n+9)*e)` -/
-def P12426315628778309873.Spec : Prop :=
-  ∀ n, P12426315628778309873.a n = A001342 n
-
-theorem P12426315628778309873.correct : P12426315628778309873.Spec := by
+theorem P2363750415410775645.correct : P2363750415410775645.Spec := by
   intro n
   simp only [A001342]
 
@@ -6745,6 +6719,29 @@ namespace A001342
 /-- `Δ[Δ[∏[n+3-(n-1)/a(n-1)]]]` -/
 def P2136706694141184607.Spec : Prop :=
   ∀ n, P2136706694141184607.a n = (A001342 n : ℚ)
+
+end A001342
+
+/-! ## A001342.P12426315628778309873
+
+`floor(n!*(n^4+6*n^3+17*n²+20*n+9)*e)`
+-/
+
+namespace A001342.P12426315628778309873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(Nat.factorial n * (n ^ 4 + 6 * n ^ 3 + 17 * n ^ 2 + 20 * n + 9) : ℝ) * Real.exp 1⌋
+
+end
+
+end A001342.P12426315628778309873
+
+namespace A001342
+
+/-- `floor(n!*(n^4+6*n^3+17*n²+20*n+9)*e)` -/
+def P12426315628778309873.Spec : Prop :=
+  ∀ n, P12426315628778309873.a n = A001342 n
 
 end A001342
 
@@ -9226,6 +9223,10 @@ namespace A001354
 def P4891785923179629132.Spec : Prop :=
   ∀ n, P4891785923179629132.a n = A001354 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P4891785923179629132.correct : P4891785923179629132.Spec := by
+  sequence_tactic Tactics.common_recurrence [A001354] [A001354.P4891785923179629132.a, A001354.P1126506820623691267.a] [A001906, A001906.P15149022156944616941.a, A054888, A054888.P9028438536470739413.a] {expansion := "canonical", numerator := [1, 4, 1], denominator := [1, -3, 1], common := [1, -3, 1], part := [1, -3, 1], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -3, 1], [1], 0, 0, [2, 1, 2]], [[1, 2, 1], [1, -3, 1], [1], 0, 0, []]]}
+
 end A001354
 
 /-! ## A001354.P9035366175494883934
@@ -10253,25 +10254,25 @@ end A001358
 /-!
 # A001359: Lesser of twin primes.
 
-The programs for A001359, the canonical program `A001359.P8865495035699438537` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001359 has offset 1).
+The programs for A001359, the canonical program `A001359.P6694703919863420206` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001359 has offset 1).
 
 The definition of A001359 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A077800, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A001359.P8865495035699438537
+/-! ## A001359.P6694703919863420206
 
-`A077800(2*n+1)`
+`A077800(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B010.C000`.
 -/
 
 namespace A001359
 
-/-- `A077800(2*n+1)` -/
-def P8865495035699438537.Spec : Prop :=
-  ∀ n, P8865495035699438537.a n = A001359 (n + 1)
+/-- `A077800(2*(n+1)-1)` -/
+def P6694703919863420206.Spec : Prop :=
+  ∀ n, P6694703919863420206.a n = A001359 (n + 1)
 
-theorem P8865495035699438537.correct : P8865495035699438537.Spec := by
+theorem P6694703919863420206.correct : P6694703919863420206.Spec := by
   intro n
   simp only [A001359, Nat.add_sub_cancel]
 
@@ -10323,7 +10324,7 @@ def P5361211192707744503.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P5361211192707744503.correct : P5361211192707744503.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A001359] [A001359.P5361211192707744503.a, A001359.P8865495035699438537.a] [A077800, A077800.P16009445446139691322.a, A144834, A144834.P8121320371945032170.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a]
+  sequence_tactic Tactics.keepers_merged_references [A001359] [A001359.P5361211192707744503.a, A001359.P6694703919863420206.a] [A077800, A077800.P16009445446139691322.a, A144834, A144834.P8121320371945032170.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a]
 
 end A001359
 
@@ -10373,7 +10374,7 @@ def P5429482330893405519.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5429482330893405519.correct : P5429482330893405519.Spec := by
-  sequence_tactic Tactics.unfold_references [A001359] [A001359.P5429482330893405519.a, A001359.P8865495035699438537.a] [A006512, A006512.P8157243218962949380.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A001359] [A001359.P5429482330893405519.a, A001359.P6694703919863420206.a] [A006512, A006512.P8157243218962949380.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a] {features := []}
 
 end A001359
 
@@ -10400,7 +10401,7 @@ def P8620806606557200127.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8620806606557200127.correct : P8620806606557200127.Spec := by
-  sequence_tactic Tactics.unfold_references [A001359] [A001359.P8620806606557200127.a, A001359.P8865495035699438537.a] [A077800, A077800.P16009445446139691322.a, A108605, A108605.P8129486271106036592.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A001359] [A001359.P8620806606557200127.a, A001359.P6694703919863420206.a] [A077800, A077800.P16009445446139691322.a, A108605, A108605.P8129486271106036592.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a] {features := []}
 
 end A001359
 
@@ -10634,7 +10635,7 @@ def P6714966365382852332.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6714966365382852332.correct : P6714966365382852332.Spec := by
-  sequence_tactic Tactics.unfold_references [A001359] [A001359.P6714966365382852332.a, A001359.P8865495035699438537.a] [A077800, A077800.P16009445446139691322.a, A084290, A084290.P2513378409261515287.a, A088175, A088175.P12781284401154350566.a, A096281, A096281.P9870488552655544131.a, A151799, A151799.P1836476777957611455.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A001359] [A001359.P6714966365382852332.a, A001359.P6694703919863420206.a] [A077800, A077800.P16009445446139691322.a, A084290, A084290.P2513378409261515287.a, A088175, A088175.P12781284401154350566.a, A096281, A096281.P9870488552655544131.a, A151799, A151799.P1836476777957611455.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a] {features := ["choose"]}
 
 end A001359
 

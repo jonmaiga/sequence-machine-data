@@ -3934,29 +3934,6 @@ def P712894094869268913.Spec : Prop :=
 
 end A014420
 
-/-! ## A014420.P93266292591747659
-
-`A014418(A118759(n))%9`
--/
-
-namespace A014420.P93266292591747659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014418 (A118759 n).toNat) 9
-
-end
-
-end A014420.P93266292591747659
-
-namespace A014420
-
-/-- `A014418(A118759(n))%9` -/
-def P93266292591747659.Spec : Prop :=
-  ∀ n, P93266292591747659.a n = A014420 n
-
-end A014420
-
 /-!
 # A014421: Odd elements in Pascal's triangle.
 
@@ -15349,6 +15326,10 @@ namespace A014493
 /-- `A193868(n+1)-1` -/
 def P15377313219519889224.Spec : Prop :=
   ∀ n, P15377313219519889224.a n = A014493 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15377313219519889224.correct : P15377313219519889224.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A014493] [A014493.P15377313219519889224.a, A014493.P3969749634927987271.a] [A193868, A193868.P8369499930880152726.a]
 
 end A014493
 

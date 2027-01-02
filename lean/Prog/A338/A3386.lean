@@ -46,7 +46,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -972,35 +971,6 @@ The programs for A338623, the canonical program `A338623.P15101146364006255465` 
 
 The definition of A338623 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A338623.P6035799507870532948
-
-`∑[a(floor(∑[n%3]/2))]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A338623.P6035799507870532948
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 3
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  f1 ⌊((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℚ) / 2⌋.toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A338623.P6035799507870532948
-
-namespace A338623
-
-/-- `∑[a(floor(∑[n%3]/2))]` -/
-def P6035799507870532948.Spec : Prop :=
-  ∀ n, (P6035799507870532948.a n : ℤ) = A338623 (n + 1)
-
-end A338623
 
 /-! ## A338623.P15101146364006255465
 

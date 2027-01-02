@@ -40,7 +40,6 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
@@ -726,7 +725,7 @@ end A271208
 /-!
 # A271209: a(n) = n^5 + n + 1.
 
-The programs for A271209, the canonical program `A271209.P2605828759882047682` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271209 has offset 0).
+The programs for A271209, the canonical program `A271209.P2605828759882047682` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271209 has offset 0).
 
 The definition of A271209 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n^5+n+1` (program `A271209.P2605828759882047682`, by `A271209.P2605828759882047682.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -735,7 +734,7 @@ The definition of A271209 is `verified`: the Lean definition is proven equivalen
 
 `n^5+n+1`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271209
@@ -1350,7 +1349,7 @@ end A271211
 /-!
 # A271212: a(n) = (2n-1)*a(n-1) + 2*(n-2)*a(n-2).
 
-The programs for A271212, the canonical program `A271212.P9179117133548350631` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271212 has offset 0).
+The programs for A271212, the canonical program `A271212.P9179117133548350631` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271212 has offset 0).
 
 The definition of A271212 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2*n-1)*a(n-1)+2*(n-2)*a(n-2)` (program `A271212.P9179117133548350631`, by `A271212.P9179117133548350631.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1359,7 +1358,7 @@ The definition of A271212 is `verified`: the Lean definition is proven equivalen
 
 `(2*n-1)*a(n-1)+2*(n-2)*a(n-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A271212

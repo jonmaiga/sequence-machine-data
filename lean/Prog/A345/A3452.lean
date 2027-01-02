@@ -3491,24 +3491,6 @@ end
 
 end A345250.P6902000929315120442
 
-/-! ## A345250.P12511938251715172199
-
-`∑{d}[A344422(n+1), A014536(n+1)]`
--/
-
-namespace A345250.P12511938251715172199
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344422 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n).natAbs, A014536 (n + 1)
-
-end
-
-end A345250.P12511938251715172199
-
 /-! ## A345250.P15595317102307354949
 
 `∑{d}[A344422(n+1), gcd(#, A050664(n+1))]`

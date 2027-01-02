@@ -88,7 +88,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
-import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -3216,36 +3215,6 @@ namespace A204542
 /-- `floor(15*(n+1)/4)-(n+2)%4` -/
 def P946159808144891848.Spec : Prop :=
   ∀ n, P946159808144891848.a n = A204542 (n + 1)
-
-end A204542
-
-/-! ## A204542.P8896058471407026540
-
-`∑[a(n-4)]` with `a(0)=1, a(1)=3, a(2)=7, a(3)=3, a(4)=2`
--/
-
-namespace A204542.P8896058471407026540
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 7, 3, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A204542.P8896058471407026540
-
-namespace A204542
-
-/-- `∑[a(n-4)]` -/
-def P8896058471407026540.Spec : Prop :=
-  ∀ n, (P8896058471407026540.a n : ℤ) = A204542 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8896058471407026540.correct : P8896058471407026540.Spec := by
-  sequence_tactic Tactics.keepers_merged [A204542] [A204542.P8896058471407026540.f1, A204542.P8896058471407026540.a, A204542.P11306374575866041083.a] []
 
 end A204542
 

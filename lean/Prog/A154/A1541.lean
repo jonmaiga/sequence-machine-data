@@ -70,6 +70,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -2792,33 +2793,6 @@ def P5272153568934429322.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P5272153568934429322.correct : P5272153568934429322.Spec := by
   sequence_tactic Tactics.generating_function [A154117] [A154117.P5272153568934429322.a, A154117.P13320697860926190376.a] [] {numerator := [1, -1, 3], denominator := [1, -3, 2], expansion := "canonical", seeds := 2, shifts := [1], features := []}
-
-end A154117
-
-/-! ## A154117.P9406665888333247104
-
-`4-(1-a(n-1)-a(n-1))` with `a(0)=1, a(1)=2`
--/
-
-namespace A154117.P9406665888333247104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  4 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A154117.P9406665888333247104
-
-namespace A154117
-
-/-- `4-(1-a(n-1)-a(n-1))` -/
-def P9406665888333247104.Spec : Prop :=
-  ∀ n, P9406665888333247104.a n = A154117 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P9406665888333247104.correct : P9406665888333247104.Spec := by
-  sequence_tactic Tactics.generating_function [A154117] [A154117.P9406665888333247104.a, A154117.P13320697860926190376.a] [] {numerator := [1, -1, 3], denominator := [1, -3, 2], expansion := "canonical", seeds := 2, shifts := [1], features := []}
 
 end A154117
 

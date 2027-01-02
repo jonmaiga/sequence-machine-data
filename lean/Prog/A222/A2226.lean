@@ -1701,42 +1701,6 @@ end
 end A222634.P11251702676341293759
 
 /-!
-# A222635: T(n,k)=Number of nXk 0..1 arrays with no more than floor(nXk/2) elements unequal to at least one horizontal, vertical or antidiagonal neighbor, with new values introduced in row major 0..1 order.
-
-The programs for A222635, there is no canonical definition to state claims against.
--/
-
-/-! ## A222635.P6411424198965297381
-
-`A032555(A222616(n+1))%12`
--/
-
-namespace A222635.P6411424198965297381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032555 (A222616 (n + 1)).toNat) 12
-
-end
-
-end A222635.P6411424198965297381
-
-/-! ## A222635.P14904387432732679389
-
-`A032555(A222649(n+1))%12`
--/
-
-namespace A222635.P14904387432732679389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032555 (A222649 (n + 1)).toNat) 12
-
-end
-
-end A222635.P14904387432732679389
-
-/-!
 # A222636: Poly-Cauchy numbers c_n^(-3).
 
 The programs for A222636, there is no canonical definition to state claims against.
@@ -3751,32 +3715,6 @@ namespace A222657
 /-- `a(n-3)+4` -/
 def P11650452845531213169.Spec : Prop :=
   ∀ n, (P11650452845531213169.a n : ℤ) = A222657 n
-
-end A222657
-
-/-! ## A222657.P3614926913958988056
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=2, a(2)=0, a(3)=2`
--/
-
-namespace A222657.P3614926913958988056
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 0, 2] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A222657.P3614926913958988056
-
-namespace A222657
-
-/-- `∑[a(n-3)]` -/
-def P3614926913958988056.Spec : Prop :=
-  ∀ n, (P3614926913958988056.a n : ℤ) = A222657 n
 
 end A222657
 

@@ -16562,36 +16562,6 @@ def P987252412436665372.Spec : Prop :=
 
 end A003485
 
-/-! ## A003485.P3204324014095972040
-
-`∑[a(n-4)]` with `a(0)=1, a(1)=1, a(2)=2, a(3)=4`
--/
-
-namespace A003485.P3204324014095972040
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 2, 4] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A003485.P3204324014095972040
-
-namespace A003485
-
-/-- `∑[a(n-4)]` -/
-def P3204324014095972040.Spec : Prop :=
-  ∀ n, (P3204324014095972040.a n : ℤ) = A003485 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P3204324014095972040.correct : P3204324014095972040.Spec := by
-  sequence_tactic Tactics.keepers_merged [A003485] [A003485.P3204324014095972040.f1, A003485.P3204324014095972040.a, A003485.P11545397103152559337.a] []
-
-end A003485
-
 /-! ## A003485.P9312276330214636582
 
 `∑[gcd(4, ∑[1-n^3])]`

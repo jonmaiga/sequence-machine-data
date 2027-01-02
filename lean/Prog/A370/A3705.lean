@@ -62,6 +62,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -2225,7 +2226,7 @@ end A370561.P1885853554654678316
 /-!
 # A370564: Size of the group Q_2*/(Q_2*)^n, where Q_2 is the field of 2-adic numbers.
 
-The programs for A370564, the canonical program `A370564.P2151838547854107065` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370564 has offset 1).
+The programs for A370564, the canonical program `A370564.P2151838547854107065` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A370564 has offset 1).
 
 The definition of A370564 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2234,7 +2235,7 @@ The definition of A370564 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A297402(n+1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A370564

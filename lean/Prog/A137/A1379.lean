@@ -10202,24 +10202,3 @@ end
 
 end A137995.P16105788871718042020
 
-/-!
-# A137998: Least k such that floor(16^n / 10^k) = 1, 2, 4 or 8 (mod 10), or zero if no such k exists.
-
-The programs for A137998, there is no canonical definition to state claims against.
--/
-
-/-! ## A137998.P16867220562133277997
-
-`A302492(A018638(n+1))%6`
--/
-
-namespace A137998.P16867220562133277997
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A302492 (A018638 (n + 1)).toNat) 6
-
-end
-
-end A137998.P16867220562133277997
-

@@ -14099,36 +14099,6 @@ theorem P12669668048945000313.correct : P12669668048945000313.Spec := by
 
 end A266297
 
-/-! ## A266297.P11361194490389328089
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=5, a(4)=1`
--/
-
-namespace A266297.P11361194490389328089
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 5, 1] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A266297.P11361194490389328089
-
-namespace A266297
-
-/-- `∑[a(n-4)]` -/
-def P11361194490389328089.Spec : Prop :=
-  ∀ n, (P11361194490389328089.a n : ℤ) = A266297 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P11361194490389328089.correct : P11361194490389328089.Spec := by
-  sequence_tactic Tactics.keepers_merged [A266297] [A266297.P11361194490389328089.f1, A266297.P11361194490389328089.a, A266297.P15127227699961619725.a] []
-
-end A266297
-
 /-! ## A266297.P10557533108786762615
 
 `and(3*n, -3)-and(n, -4)/2`

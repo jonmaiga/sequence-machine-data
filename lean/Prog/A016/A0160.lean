@@ -48,7 +48,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -5314,7 +5314,7 @@ end A016039.P6969217117652498219
 
 The programs for A016040, the canonical program `A016040.P16668472596033548107` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A016040 has offset 1).
 
-The definition of A016040 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A016040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A016040.P16668472596033548107
@@ -6291,24 +6291,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A016042.P17982229756885746063
-
-/-! ## A016042.P13988287183998751186
-
-`C(A174965(∏{p}[n+1, 5]), A326548(n))`
--/
-
-namespace A016042.P13988287183998751186
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (A174965 (∏ p ∈ Nat.primeFactors (f1 n), 5)).toNat (A326548 n).toNat
-
-end
-
-end A016042.P13988287183998751186
 
 /-! ## A016042.P17200354862805049608
 

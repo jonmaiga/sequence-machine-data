@@ -4357,27 +4357,6 @@ end
 
 end A180026.P15422259532936471579
 
-/-! ## A180026.P5849222757001479297
-
-`A329315(∏{p}[n+1, 5])-∏{p}[n+1, C(#%n, #)]`
--/
-
-namespace A180026.P5849222757001479297
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A329315 (∏ p ∈ Nat.primeFactors (f1 n), 5) - ((∏ p ∈ Nat.primeFactors (f2 n), Nat.choose (p % n) p : ℕ) : ℤ)
-
-end
-
-end A180026.P5849222757001479297
-
 /-! ## A180026.P13539578429859020635
 
 `A328615(∏{e}[n+1, ceil(2/#)]^∏{e}[n+1, #+1])`

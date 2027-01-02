@@ -459,27 +459,6 @@ end
 
 end A326502.P13092363509212824471
 
-/-! ## A326502.P4896301229274541972
-
-`∑[Δ[A254297(n+1)]]`
--/
-
-namespace A326502.P4896301229274541972
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A254297 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A326502.P4896301229274541972
-
 /-! ## A326502.P3164092787261544344
 
 `A023443(A254297(n+2))`

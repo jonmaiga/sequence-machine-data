@@ -13416,6 +13416,12 @@ opaque A093881 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A093881.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A093882: Sum of all the numbers formed by deleting one digit from n. -/
+opaque A093882 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A093882.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A093883: Product of all possible sums of two distinct numbers taken from among first n natural numbers. -/
 opaque A093883 : ℕ → ℤ
 
@@ -21527,6 +21533,12 @@ opaque A096310 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A096310.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A096313: a(n) = determinant of n X n matrix m(i,j) = Product_{k=1..i} k+j. -/
+opaque A096313 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A096313.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A096314: a(n) = Sum_{1<=k<=n, gcd(n,k)=1} (-1)^(n-k)*Stirling1(n,k). -/
 opaque A096314 : ℕ → ℤ
@@ -37056,12 +37068,6 @@ opaque A101270 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A101270.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A101273: Theorems from propositional calculus, translated into decimal digits. -/
-opaque A101273 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A101273.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A101274: a(1)=1; for n>1, a(n) is the smallest positive integer such that the set of all sums of adjacent elements up to and including a(n) contains no number more than once. -/
 opaque A101274 : ℕ → ℤ
 
@@ -38303,12 +38309,6 @@ opaque A101636 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A101636.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A101640: Positive integers n for which n = f(n), where f(n) is the total number of 3's required when writing out all numbers between 0 and n. -/
-opaque A101640 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A101640.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A101643: First row of array in A101385. -/
 opaque A101643 : ℕ → ℤ
@@ -41777,12 +41777,6 @@ opaque A102505 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A102505.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A102506: Numbers n such that for some positive number k, z=n+ik is a complex multiperfect number; that is, z divides sigma(z), where sigma is the sum of divisors function extended to the complex numbers. -/
-opaque A102506 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A102506.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A102508: Suppose there are equally spaced chairs around a round table. Then a(n) is the maximum number of chairs for which there exists a seating arrangement of n people around the table such that if a waiter puts two glasses (randomly) on the table in front of two (different) chairs, it is always possible to turn the table so that the two glasses end up in front of two seated persons. -/
 opaque A102508 : ℕ → ℤ
@@ -60005,4 +59999,10 @@ opaque A107913 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A107913.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A107914: Numbers k that require four iterations of the sigma function to be >= 2*k. -/
+opaque A107914 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A107914.provenance : SequenceMachineLib.Provenance := .undefined
 

@@ -3901,39 +3901,6 @@ def P1111011399008326075.Spec : Prop :=
 
 end A171834
 
-/-! ## A171834.P11125848856871891168
-
-`∑[∑[a(n-4)]]` with `a(0)=1, a(1)=1, a(2)=5, a(3)=1`
--/
-
-namespace A171834.P11125848856871891168
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 5, 1] fun n f2 =>
-  f2 (n - 4)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A171834.P11125848856871891168
-
-namespace A171834
-
-/-- `∑[∑[a(n-4)]]` -/
-def P11125848856871891168.Spec : Prop :=
-  ∀ n, (P11125848856871891168.a n : ℤ) = A171834 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P11125848856871891168.correct : P11125848856871891168.Spec := by
-  sequence_tactic Tactics.keepers_merged [A171834] [A171834.P11125848856871891168.f2, A171834.P11125848856871891168.f1, A171834.P11125848856871891168.a, A171834.P4299336234983529602.a] []
-
-end A171834
-
 /-! ## A171834.P6417365397866172283
 
 `∑[and(3, 1-n)+2*n]`
@@ -8226,29 +8193,6 @@ theorem P15014064995140033292.correct : P15014064995140033292.Spec := by
 
 end A171869
 
-/-! ## A171869.P9165707641701670311
-
-`a(2)^(n-3)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=2`
--/
-
-namespace A171869.P9165707641701670311
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [1, 2, 2, 2] fun n a =>
-  a 2 ^ ((n : ℤ) - 3 : ℤ)
-
-end
-
-end A171869.P9165707641701670311
-
-namespace A171869
-
-/-- `a(2)^(n-3)` -/
-def P9165707641701670311.Spec : Prop :=
-  ∀ n, P9165707641701670311.a n = (A171869 (n + 1) : ℚ)
-
-end A171869
-
 /-! ## A171869.P15852163525569997046
 
 `2*a(n-1)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=2, a(4)=2`
@@ -8921,36 +8865,6 @@ end A171871.P7341120378436533907
 
 The programs for A171872, there is no canonical definition to state claims against.
 -/
-
-/-! ## A171872.P6299756424712580214
-
-`A001965(A283709(n))%4`
--/
-
-namespace A171872.P6299756424712580214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001965 (A283709 n).toNat) 4
-
-end
-
-end A171872.P6299756424712580214
-
-/-! ## A171872.P12745781520718661910
-
-`A056898(A201631(n+1))%6`
--/
-
-namespace A171872.P12745781520718661910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056898 (A201631 (n + 1)).toNat) 6
-
-end
-
-end A171872.P12745781520718661910
 
 /-! ## A171872.P8186635276364443439
 

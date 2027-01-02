@@ -5760,32 +5760,6 @@ theorem P12626979591801992929.correct : P12626979591801992929.Spec := by
 
 end A339183
 
-/-! ## A339183.P12917511955804328158
-
-`∑[T(n-2,k-1)]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A339183.P12917511955804328158
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A339183.P12917511955804328158
-
-namespace A339183
-
-/-- `∑[T(n-2,k-1)]` -/
-def P12917511955804328158.Spec : Prop :=
-  ∀ n, (P12917511955804328158.a n : ℤ) = A339183 n
-
-end A339183
-
 /-! ## A339183.P11363210520501339601
 
 `fp[2*(n+1)²]`
@@ -5982,6 +5956,32 @@ namespace A339183
 /-- `∑[char[∑[xor(2, 4*n)]]]` -/
 def P15587559267549105869.Spec : Prop :=
   ∀ n, (P15587559267549105869.a n : ℤ) = A339183 n
+
+end A339183
+
+/-! ## A339183.P10470946566237241094
+
+`∑{#}[floor(n/2)-1, A010052(#+1)]`
+-/
+
+namespace A339183.P10470946566237241094
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℚ) / 2⌋ - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, A010052 (k + 1)
+
+end
+
+end A339183.P10470946566237241094
+
+namespace A339183
+
+/-- `∑{#}[floor(n/2)-1, A010052(#+1)]` -/
+def P10470946566237241094.Spec : Prop :=
+  ∀ n, P10470946566237241094.a n = A339183 n
 
 end A339183
 

@@ -104,7 +104,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
-import Tactics.Generated.bitwise_constants_window
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
@@ -7195,36 +7194,6 @@ def P10414102471152365286.Spec : Prop :=
 /-- Found by the tactic `offset_window_closers`. -/
 theorem P10414102471152365286.correct : P10414102471152365286.Spec := by
   sequence_tactic Tactics.offset_window_closers [A343177] [A343177.P10414102471152365286.f1, A343177.P10414102471152365286.a, A343177.P17472342937869106038.a] []
-
-end A343177
-
-/-! ## A343177.P10749954604859385721
-
-`∑[a(n-2)-xor(3-3, -a(n-2))]` with `a(0)=4, a(1)=2, a(2)=1, a(3)=2`
--/
-
-namespace A343177.P10749954604859385721
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [4, 2, 1, 2] fun n f1 =>
-  f1 (n - 2) - Int.xor ((3 : ℤ) - 3) (-f1 (n - 2))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A343177.P10749954604859385721
-
-namespace A343177
-
-/-- `∑[a(n-2)-xor(3-3, -a(n-2))]` -/
-def P10749954604859385721.Spec : Prop :=
-  ∀ n, P10749954604859385721.a n = A343177 n
-
-/-- Found by the tactic `bitwise_constants_window`. -/
-theorem P10749954604859385721.correct : P10749954604859385721.Spec := by
-  sequence_tactic Tactics.bitwise_constants_window [A343177] [A343177.P10749954604859385721.f1, A343177.P10749954604859385721.a, A343177.P17472342937869106038.a] []
 
 end A343177
 

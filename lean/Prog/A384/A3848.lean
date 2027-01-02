@@ -206,36 +206,6 @@ end
 
 end A384808.P7715466921806236856
 
-/-! ## A384808.P2793140843402602574
-
-`A072088(A379168(n))%24`
--/
-
-namespace A384808.P2793140843402602574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A072088 (A379168 n).toNat) 24
-
-end
-
-end A384808.P2793140843402602574
-
-/-! ## A384808.P17216009572697994413
-
-`A072088(A384985(n))%24`
--/
-
-namespace A384808.P17216009572697994413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A072088 (A384985 n).toNat) 24
-
-end
-
-end A384808.P17216009572697994413
-
 /-! ## A384808.P1815485198609893456
 
 `2*A384813(n)-A072088(A379168(n))`

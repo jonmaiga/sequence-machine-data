@@ -21199,6 +21199,33 @@ theorem P11175388879531976037.correct : P11175388879531976037.Spec := by
 
 end A008778
 
+/-! ## A008778.P12117431012336011718
+
+`A000292(n)+(n+1)²`
+-/
+
+namespace A008778.P12117431012336011718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000292 n + ((n + 1) ^ 2 : ℤ)
+
+end
+
+end A008778.P12117431012336011718
+
+namespace A008778
+
+/-- `A000292(n)+(n+1)²` -/
+def P12117431012336011718.Spec : Prop :=
+  ∀ n, P12117431012336011718.a n = A008778 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P12117431012336011718.correct : P12117431012336011718.Spec := by
+  sequence_tactic Tactics.unfold_references [A008778] [A008778.P12117431012336011718.a, A008778.P5727098079324999072.a] [A000217, A000217.P10269402890581615239.a, A000292, A000292.P18322089543142633594.a] {features := ["choose"]}
+
+end A008778
+
 /-!
 # A008779: Number of n-dimensional partitions of 5.
 

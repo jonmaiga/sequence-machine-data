@@ -1666,21 +1666,6 @@ end A364414.P3336180734452050325
 The programs for A364419, there is no canonical definition to state claims against.
 -/
 
-/-! ## A364419.P1995129608206884252
-
-`(A337934(n+1)%3)%2`
--/
-
-namespace A364419.P1995129608206884252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A337934 (n + 1)) 3) 2
-
-end
-
-end A364419.P1995129608206884252
-
 /-! ## A364419.P18101197980397316007
 
 `char[3*A237273(n+1)+8]`

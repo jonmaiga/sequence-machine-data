@@ -2282,32 +2282,6 @@ def P13358219392320068001.Spec : Prop :=
 
 end A173633
 
-/-! ## A173633.P15115774447174600949
-
-`A065033(∑[a(n-5)])` with `a(0)=0, a(1)=1, a(2)=0, a(3)=3, a(4)=0, a(5)=1, a(6)=2, a(7)=1, a(8)=3, a(9)=1`
--/
-
-namespace A173633.P15115774447174600949
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 0, 3, 0, 1, 2, 1, 3, 1] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A065033 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A173633.P15115774447174600949
-
-namespace A173633
-
-/-- `A065033(∑[a(n-5)])` -/
-def P15115774447174600949.Spec : Prop :=
-  ∀ n, P15115774447174600949.a n = A173633 n
-
-end A173633
-
 /-! ## A173633.P8848090248903318863
 
 `A004524(A037915(a(n-2))+n)` with `a(0)=1, a(1)=1`
@@ -5513,31 +5487,27 @@ end A173666.P13968073887835910784
 /-!
 # A173667: Number of real zeros of the polynomial whose coefficients are the decimal expansion of n.
 
-The programs for A173667, the canonical program `A173667.P1180978088914052584` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173667 has offset 1).
+The programs for A173667, the canonical program `A173667.P13075878220953617574` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173667 has offset 1).
 
-The definition of A173667 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 105 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A173667 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 112 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A173667.P13075878220953617574
 
 `val(n+1, 10)+3%A160093(n+1)`
+
+The canonical program, it is in `Seq.B003.C003`.
 -/
-
-namespace A173667.P13075878220953617574
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.valuation (n + 1) 10 : ℤ) + Int.tmod 3 (A160093 (n + 1))
-
-end
-
-end A173667.P13075878220953617574
 
 namespace A173667
 
 /-- `val(n+1, 10)+3%A160093(n+1)` -/
 def P13075878220953617574.Spec : Prop :=
   ∀ n, P13075878220953617574.a n = A173667 (n + 1)
+
+theorem P13075878220953617574.correct : P13075878220953617574.Spec := by
+  intro n
+  simp only [A173667, Nat.add_sub_cancel]
 
 end A173667
 
@@ -5800,25 +5770,6 @@ namespace A173667
 /-- `and(A004216(n+1), A187894(A296076(n+1)))` -/
 def P1523341060056459063.Spec : Prop :=
   ∀ n, P1523341060056459063.a n = A173667 (n + 1)
-
-end A173667
-
-/-! ## A173667.P1180978088914052584
-
-`A004216(n+1)-A199560(n)%A055642(n)`
-
-The canonical program, it is in `Seq.B003.C003`.
--/
-
-namespace A173667
-
-/-- `A004216(n+1)-A199560(n)%A055642(n)` -/
-def P1180978088914052584.Spec : Prop :=
-  ∀ n, P1180978088914052584.a n = A173667 (n + 1)
-
-theorem P1180978088914052584.correct : P1180978088914052584.Spec := by
-  intro n
-  simp only [A173667, Nat.add_sub_cancel]
 
 end A173667
 

@@ -110,6 +110,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.generating_function_floor
@@ -2931,7 +2932,7 @@ end A171620.P17813186621139177367
 /-!
 # A171621: Numerator of 1/4 - 1/n^2, each fourth term multiplied by 4.
 
-The programs for A171621, the canonical program `A171621.P19222282852191136` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171621 has offset 2).
+The programs for A171621, the canonical program `A171621.P1088095573336266819` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171621 has offset 2).
 
 The definition of A171621 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2939,17 +2940,9 @@ The definition of A171621 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A171621.P1088095573336266819
 
 `ogf((5x+3x^2+6x^3-x^4-3x^5)/(1-3x^2+3x^4-x^6))`
+
+The canonical program, it is in `Seq.B000.C029`.
 -/
-
-namespace A171621.P1088095573336266819
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 5, 3, 6, -1, -3] [1, 0, -3, 0, 3, 0, -1] n
-
-end
-
-end A171621.P1088095573336266819
 
 namespace A171621
 
@@ -2957,24 +2950,32 @@ namespace A171621
 def P1088095573336266819.Spec : Prop :=
   ∀ n, P1088095573336266819.a n = A171621 (n + 2)
 
+theorem P1088095573336266819.correct : P1088095573336266819.Spec := by
+  intro n
+  simp only [A171621, Nat.add_sub_cancel]
+
 end A171621
 
-/-! ## A171621.P19222282852191136
+/-! ## A171621.P7986566659825419497
 
-`A061037(n+2)*A010121(n)`
-
-The canonical program, it is in `Seq.B001.C008`.
+`A061037(n+2)*A010121(n+4)`
 -/
+
+namespace A171621.P7986566659825419497
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061037 (n + 2) * A010121 (n + 4)
+
+end
+
+end A171621.P7986566659825419497
 
 namespace A171621
 
-/-- `A061037(n+2)*A010121(n)` -/
-def P19222282852191136.Spec : Prop :=
-  ∀ n, P19222282852191136.a n = A171621 (n + 2)
-
-theorem P19222282852191136.correct : P19222282852191136.Spec := by
-  intro n
-  simp only [A171621, Nat.add_sub_cancel]
+/-- `A061037(n+2)*A010121(n+4)` -/
+def P7986566659825419497.Spec : Prop :=
+  ∀ n, P7986566659825419497.a n = A171621 (n + 2)
 
 end A171621
 
@@ -3117,6 +3118,10 @@ namespace A171621
 def P14320252405703756503.Spec : Prop :=
   ∀ n, P14320252405703756503.a n = (A171621 (n + 2) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14320252405703756503.correct : P14320252405703756503.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A171621] [A171621.P14320252405703756503.a, A171621.P1088095573336266819.a] [A064680, A064680.P14625774430786589521.a]
+
 end A171621
 
 /-! ## A171621.P3756577074072292687
@@ -3163,6 +3168,10 @@ namespace A171621
 def P13049219983688979838.Spec : Prop :=
   ∀ n, P13049219983688979838.a n = A171621 (n + 2)
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P13049219983688979838.correct : P13049219983688979838.Spec := by
+  sequence_tactic Tactics.common_recurrence [A171621] [A171621.P13049219983688979838.a, A171621.P1088095573336266819.a] [A064680, A064680.P14625774430786589521.a, A142705, A142705.P17851004561113384569.a] {expansion := "canonical", numerator := [0, 5, 3, 6, -1, -3], denominator := [1, 0, -3, 0, 3, 0, -1], common := [1, 0, -3, 0, 3, 0, -1], part := [1, 0, -3, 0, 3, 0, -1], cofactor := [1], base := 6, partial_sum := 0, terms := [[[0, 0, 0, 0], [1, 0, -2, 0, 1], [1, 0, -1], 0, 0, [4, 2, 4]], [[0, 0, 0, 0, 0, 0], [1, 0, -3, 0, 3, 0, -1], [1], 1, 1, [6, 2, 4, 6]]]}
+
 end A171621
 
 /-! ## A171621.P2975277110933166742
@@ -3185,6 +3194,10 @@ namespace A171621
 /-- `A168077(n)+2*A064680(n)` -/
 def P2975277110933166742.Spec : Prop :=
   ∀ n, P2975277110933166742.a n = A171621 (n + 2)
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P2975277110933166742.correct : P2975277110933166742.Spec := by
+  sequence_tactic Tactics.common_recurrence [A171621] [A171621.P2975277110933166742.a, A171621.P1088095573336266819.a] [A064680, A064680.P14625774430786589521.a, A168077, A168077.P7958937707597585952.a] {expansion := "canonical", numerator := [0, 5, 3, 6, -1, -3], denominator := [1, 0, -3, 0, 3, 0, -1], common := [1, 0, -3, 0, 3, 0, -1], part := [1, 0, -3, 0, 3, 0, -1], cofactor := [1], base := 6, partial_sum := 0, terms := [[[0, 0, 0, 0], [1, 0, -2, 0, 1], [1, 0, -1], 0, 0, [4, 2, 4]], [[0, 0, 0, 0, 0, 0], [1, 0, -3, 0, 3, 0, -1], [1], 0, 0, [6, 2, 4, 6]]]}
 
 end A171621
 
@@ -3255,6 +3268,10 @@ namespace A171621
 def P2516313026188030370.Spec : Prop :=
   ∀ n, P2516313026188030370.a n = (A171621 (n + 2) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2516313026188030370.correct : P2516313026188030370.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A171621] [A171621.P2516313026188030370.a, A171621.P1088095573336266819.a] [A028347, A028347.P8641798902418417454.a, A040005, A040005.P11792526141849010732.a]
+
 end A171621
 
 /-! ## A171621.P9956636541343347119
@@ -3300,6 +3317,10 @@ namespace A171621
 /-- `A168077(n)+n*A010685(n)` -/
 def P10738080786739802311.Spec : Prop :=
   ∀ n, P10738080786739802311.a n = A171621 (n + 2)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10738080786739802311.correct : P10738080786739802311.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A171621] [A171621.P10738080786739802311.a, A171621.P1088095573336266819.a] [A010685, A010685.P2143068417057673313.a, A168077, A168077.P7958937707597585952.a]
 
 end A171621
 
@@ -3392,6 +3413,10 @@ namespace A171621
 /-- `A028347(n+2)/A010121(2*n)` -/
 def P14084646454889886829.Spec : Prop :=
   ∀ n, P14084646454889886829.a n = (A171621 (n + 2) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14084646454889886829.correct : P14084646454889886829.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A171621] [A171621.P14084646454889886829.a, A171621.P1088095573336266819.a] [A010121, A010121.P12688679297124374582.a, A028347, A028347.P8641798902418417454.a]
 
 end A171621
 
@@ -4993,7 +5018,7 @@ end A171637.P16862158591845195788
 /-!
 # A171638: Denominator of 1/(n-2)^2 - 1/(n+2)^2.
 
-The programs for A171638, the canonical program `A171638.P8823395210099823483` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171638 has offset 2).
+The programs for A171638, the canonical program `A171638.P8823395210099823483` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171638 has offset 2).
 
 The definition of A171638 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5002,7 +5027,7 @@ The definition of A171638 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A171621(n+2)²`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A171638
@@ -5129,10 +5154,6 @@ namespace A171638
 /-- `(A010121(n)*A061037(n+2))²` -/
 def P4446574469024388525.Spec : Prop :=
   ∀ n, P4446574469024388525.a n = A171638 (n + 2)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P4446574469024388525.correct : P4446574469024388525.Spec := by
-  sequence_tactic Tactics.unfold_references [A171638] [A171638.P4446574469024388525.a, A171638.P8823395210099823483.a] [A010121, A010121.P12688679297124374582.a, A061037, A061037.P80081350164223039.a, A171621, A171621.P19222282852191136.a] {features := []}
 
 end A171638
 
@@ -5363,10 +5384,6 @@ namespace A171638
 /-- `A061037(n+2)*A171621(n+2)*A010121(n)` -/
 def P13801078079887934831.Spec : Prop :=
   ∀ n, P13801078079887934831.a n = A171638 (n + 2)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P13801078079887934831.correct : P13801078079887934831.Spec := by
-  sequence_tactic Tactics.unfold_references [A171638] [A171638.P13801078079887934831.a, A171638.P8823395210099823483.a] [A010121, A010121.P12688679297124374582.a, A061037, A061037.P80081350164223039.a, A171621, A171621.P19222282852191136.a] {features := []}
 
 end A171638
 

@@ -1843,29 +1843,6 @@ def P5828769699419812648.Spec : Prop :=
 
 end A152423
 
-/-! ## A152423.P10213639989699187198
-
-`2-(1-a(n-1)-1)%n` with `a(0)=1`
--/
-
-namespace A152423.P10213639989699187198
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  2 - Int.tmod (1 - a (n - 1) - 1) (n : ℤ)
-
-end
-
-end A152423.P10213639989699187198
-
-namespace A152423
-
-/-- `2-(1-a(n-1)-1)%n` -/
-def P10213639989699187198.Spec : Prop :=
-  ∀ n, P10213639989699187198.a n = A152423 (n + 1)
-
-end A152423
-
 /-! ## A152423.P13926611250914220423
 
 `-xor(-2, and(2*n, a(n-1)))` with `a(0)=1`

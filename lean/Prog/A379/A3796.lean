@@ -9,7 +9,6 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -63,7 +62,6 @@ import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -2644,21 +2642,6 @@ end A379652.P15592165070145142832
 
 The programs for A379654, there is no canonical definition to state claims against.
 -/
-
-/-! ## A379654.P13727789604580827617
-
-`A246281(A051286(n))%6`
--/
-
-namespace A379654.P13727789604580827617
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A246281 (A051286 n).toNat) 6
-
-end
-
-end A379654.P13727789604580827617
 
 /-! ## A379654.P13143334399002724625
 

@@ -14191,33 +14191,6 @@ def P10562464348940615794.Spec : Prop :=
 
 end A027961
 
-/-! ## A027961.P1655909375653794312
-
-`4-(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=4`
--/
-
-namespace A027961.P1655909375653794312
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
-  4 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A027961.P1655909375653794312
-
-namespace A027961
-
-/-- `4-(1-a(n-1)-a(n-2))` -/
-def P1655909375653794312.Spec : Prop :=
-  ∀ n, P1655909375653794312.a n = A027961 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1655909375653794312.correct : P1655909375653794312.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A027961] [A027961.P1655909375653794312.a, A027961.P13202310482480175231.a] [A000032, A000032.P8352177345629330861.a]
-
-end A027961
-
 /-!
 # A027963: T(n,n+3), T given by A027960.
 

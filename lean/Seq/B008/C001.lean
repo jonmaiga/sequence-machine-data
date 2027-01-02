@@ -2,7 +2,6 @@ import SequenceMachineLib.Basic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C011
 import Seq.B000.C028
 import Seq.B000.C044
@@ -37,6 +36,69 @@ import Seq.B007.C001
 
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
+
+/-! ## A374473.P16675953149575422784
+
+`∪[A026424(n+1), A066427(n+1)]`
+-/
+
+namespace A374473.P16675953149575422784
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026424 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066427 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A374473.P16675953149575422784
+
+noncomputable section
+
+/-- A374473: Numbers k such that bigomega(k) and A064547(k) are not both even, where A064547 is the count of 1-bits in the exponents of the prime factorization of n, and bigomega is the number of prime factors of n (with multiplicity).
+
+Offset 1, canonical program `A374473.P16675953149575422784`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A374473 (n : ℕ) : ℤ :=
+  (A374473.P16675953149575422784.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A374473.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A375034.P14557958102364292036
+
+`A375032(n+1)-A375033(n+1)`
+-/
+
+namespace A375034.P14557958102364292036
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375032 (n + 1) - A375033 (n + 1)
+
+end
+
+end A375034.P14557958102364292036
+
+noncomputable section
+
+/-- A375034: The difference between the maximum odd exponent and the maximum even exponent in the prime factorization of n, where 0 is assigned to each maximum exponent if no such exponent exists.
+
+Offset 1, canonical program `A375034.P14557958102364292036`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A375032, A375033, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+def A375034 (n : ℕ) : ℤ :=
+  A375034.P14557958102364292036.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A375032, A375033, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+def A375034.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A375144.P11032156288611190920
 
@@ -1216,34 +1278,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7009 terms. -/
 def A381823.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A381848.P12239694092902384723
-
-`A245188(n)+A036577(A014681(n+1))`
--/
-
-namespace A381848.P12239694092902384723
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A245188 n + A036577 (A014681 (n + 1)).toNat
-
-end
-
-end A381848.P12239694092902384723
-
-noncomputable section
-
-/-- A381848: Sequence obtained by replacing 3-term subwords of A010060 by 0,1,2,3,4,5 as described in Comments.
-
-Offset 1, canonical program `A381848.P12239694092902384723`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A381848 (n : ℕ) : ℤ :=
-  A381848.P12239694092902384723.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A381848.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A382133.P15663710745626438162
 

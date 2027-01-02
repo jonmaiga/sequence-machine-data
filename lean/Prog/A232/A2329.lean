@@ -56,7 +56,6 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C003
-import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C000
@@ -1549,7 +1548,7 @@ end A232920.P12250653005294084787
 /-!
 # A232921: Number of 2 X n 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, diagonally or antidiagonally.
 
-The programs for A232921, the canonical program `A232921.P5382062113630533139` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232921 has offset 1).
+The programs for A232921, the canonical program `A232921.P5382062113630533139` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A232921 has offset 1).
 
 The definition of A232921 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 228 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1612,7 +1611,7 @@ end A232921
 
 `2*(a(n-1)+a(n-2))` with `a(0)=9, a(1)=18`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C038`.
 -/
 
 namespace A232921

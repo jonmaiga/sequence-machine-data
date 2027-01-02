@@ -2682,36 +2682,6 @@ The programs for A165621, the canonical program `A165621.P2440575893113926756` i
 The definition of A165621 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A165621.P17613925773208446147
-
-`A053121(n+1-(2-gcd(2, comp[∑[4*n]])))`
--/
-
-namespace A165621.P17613925773208446147
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053121 ((n + 1 : ℤ) - (2 - (Nat.gcd 2 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n) : ℤ))).toNat
-
-end
-
-end A165621.P17613925773208446147
-
-namespace A165621
-
-/-- `A053121(n+1-(2-gcd(2, comp[∑[4*n]])))` -/
-def P17613925773208446147.Spec : Prop :=
-  ∀ n, P17613925773208446147.a n = A165621 n
-
-end A165621
-
 /-! ## A165621.P16831011394743337625
 
 `gcd(A053121(n), Δ[A053121(n)])`

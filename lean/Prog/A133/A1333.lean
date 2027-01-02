@@ -152,21 +152,6 @@ end
 
 end A133300.P14438825063343553150
 
-/-! ## A133300.P4813527036367292552
-
-`A000217(A155998(n)^A119467(n))%4`
--/
-
-namespace A133300.P4813527036367292552
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000217 (SequenceMachineLib.roundAway ((A155998 n : ℚ) ^ (A119467 n : ℤ))).toNat) 4
-
-end
-
-end A133300.P4813527036367292552
-
 /-! ## A133300.P6504363492502569070
 
 `A072170(n)%A123285(A099390(n+1))`
@@ -747,33 +732,6 @@ def P9949807608182110852.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P9949807608182110852.correct : P9949807608182110852.Spec := by
   sequence_tactic Tactics.keepers_merged [A133310] [A133310.P9949807608182110852.f1, A133310.P9949807608182110852.a, A133310.P8393006786652813398.a] []
-
-end A133310
-
-/-! ## A133310.P930330362092595839
-
-`3-(1-a(n-3))` with `a(0)=1, a(1)=2, a(2)=1`
--/
-
-namespace A133310.P930330362092595839
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 1] fun n a =>
-  3 - (1 - a (n - 3))
-
-end
-
-end A133310.P930330362092595839
-
-namespace A133310
-
-/-- `3-(1-a(n-3))` -/
-def P930330362092595839.Spec : Prop :=
-  ∀ n, P930330362092595839.a n = A133310 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P930330362092595839.correct : P930330362092595839.Spec := by
-  sequence_tactic Tactics.generating_function [A133310] [A133310.P930330362092595839.a, A133310.P8393006786652813398.a] [] {numerator := [1, 1, -1, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
 
 end A133310
 

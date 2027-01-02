@@ -8062,35 +8062,6 @@ theorem P8816888282701470973.correct : P8816888282701470973.Spec := by
 
 end A152053
 
-/-! ## A152053.P14838621916041563061
-
-`A144433(3*n+1+1)+A144433(3*n+2+1)+A144433(3*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A152053.P14838621916041563061
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144433 (3 * n + 1 + 1) + A144433 (3 * n + 2 + 1) + A144433 (3 * n + 1)
-
-end
-
-end A152053.P14838621916041563061
-
-namespace A152053
-
-/-- `A144433(3*n+1+1)+A144433(3*n+2+1)+A144433(3*n+1)` -/
-def P14838621916041563061.Spec : Prop :=
-  ∀ n, P14838621916041563061.a n = A152053 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P14838621916041563061.correct : P14838621916041563061.Spec := by
-  sequence_tactic Tactics.unfold_ring [A152053] [A152053.P14838621916041563061.a, A152053.P8816888282701470973.a] []
-
-end A152053
-
 /-! ## A152053.P14293402144367506594
 
 `∑[9*(Δ[lcm(2, n)]+1)]`

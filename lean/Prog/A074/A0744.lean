@@ -5795,25 +5795,25 @@ end A074465
 /-!
 # A074466: a(n) = gcd(n^3, sigma(n^3), phi(n^3)).
 
-The programs for A074466, the canonical program `A074466.P8210630444006144669` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074466 has offset 1).
+The programs for A074466, the canonical program `A074466.P11615389751159278523` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074466 has offset 1).
 
-The definition of A074466 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd((n+1)^3, A000203((n+1)^3))` (program `A074466.P8210630444006144669`, by `A074466.P8210630444006144669.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A074466 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A074466.P8210630444006144669
+/-! ## A074466.P11615389751159278523
 
-`gcd((n+1)^3, A000203((n+1)^3))`
+`gcd((n+1)^3, gcd(A000203((n+1)^3), A000010((n+1)^3)))`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A074466
 
-/-- `gcd((n+1)^3, A000203((n+1)^3))` -/
-def P8210630444006144669.Spec : Prop :=
-  ∀ n, (P8210630444006144669.a n : ℤ) = A074466 (n + 1)
+/-- `gcd((n+1)^3, gcd(A000203((n+1)^3), A000010((n+1)^3)))` -/
+def P11615389751159278523.Spec : Prop :=
+  ∀ n, (P11615389751159278523.a n : ℤ) = A074466 (n + 1)
 
-theorem P8210630444006144669.correct : P8210630444006144669.Spec := by
+theorem P11615389751159278523.correct : P11615389751159278523.Spec := by
   intro n
   simp only [A074466, Nat.add_sub_cancel]
 
@@ -5840,6 +5840,10 @@ namespace A074466
 def P10130737045183487036.Spec : Prop :=
   ∀ n, P10130737045183487036.a n = A074466 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10130737045183487036.correct : P10130737045183487036.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A074466] [A074466.P10130737045183487036.a, A074466.P11615389751159278523.a] [A000010, A000010.P4673923239450215316.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A074389, A074389.P8050335013716147164.a, A003557, A003557.P6364735403900941810.a, A009223, A009223.P16138447125390320102.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A074466
 
 /-! ## A074466.P8281466185940969662
@@ -5862,6 +5866,29 @@ namespace A074466
 /-- `gcd(A000027(A175926(n+1)), A066023(n+1))` -/
 def P8281466185940969662.Spec : Prop :=
   ∀ n, (P8281466185940969662.a n : ℤ) = A074466 (n + 1)
+
+end A074466
+
+/-! ## A074466.P8210630444006144669
+
+`gcd((n+1)^3, A000203((n+1)^3))`
+-/
+
+namespace A074466.P8210630444006144669
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd ((n + 1) ^ 3 : ℤ) (A000203 ((n + 1) ^ 3))
+
+end
+
+end A074466.P8210630444006144669
+
+namespace A074466
+
+/-- `gcd((n+1)^3, A000203((n+1)^3))` -/
+def P8210630444006144669.Spec : Prop :=
+  ∀ n, (P8210630444006144669.a n : ℤ) = A074466 (n + 1)
 
 end A074466
 
@@ -5888,29 +5915,6 @@ namespace A074466
 /-- `gcd(A000203((n+1)^3), Δ[A000537(n)])` -/
 def P4146937185149820363.Spec : Prop :=
   ∀ n, (P4146937185149820363.a n : ℤ) = A074466 (n + 1)
-
-end A074466
-
-/-! ## A074466.P6246116393291088525
-
-`gcd(A000203(A000578(n+1)), A000578(n+1))`
--/
-
-namespace A074466.P6246116393291088525
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A000203 (A000578 (n + 1)).toNat) (A000578 (n + 1))
-
-end
-
-end A074466.P6246116393291088525
-
-namespace A074466
-
-/-- `gcd(A000203(A000578(n+1)), A000578(n+1))` -/
-def P6246116393291088525.Spec : Prop :=
-  ∀ n, (P6246116393291088525.a n : ℤ) = A074466 (n + 1)
 
 end A074466
 

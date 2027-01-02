@@ -1984,7 +1984,7 @@ end A079522.P12197336519760295104
 /-!
 # A079523: Utterly odd numbers: numbers whose binary representation ends in an odd number of ones.
 
-The programs for A079523, the canonical program `A079523.P16371928625451652770` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079523 has offset 1).
+The programs for A079523, the canonical program `A079523.P2938032064425532214` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079523 has offset 1).
 
 The definition of A079523 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A081706, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2058,18 +2058,18 @@ def P15181487404393082329.Spec : Prop :=
 
 end A079523
 
-/-! ## A079523.P16371928625451652770
+/-! ## A079523.P2938032064425532214
 
-`1/2*A081706(2*n+1)`
+`1/2*A081706(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A079523
 
-/-- `1/2*A081706(2*n+1)` -/
-def P16371928625451652770.Spec : Prop :=
-  ∀ n, P16371928625451652770.a n = (A079523 (n + 1) : ℚ)
+/-- `1/2*A081706(2*(n+1)-1)` -/
+def P2938032064425532214.Spec : Prop :=
+  ∀ n, P2938032064425532214.a n = (A079523 (n + 1) : ℚ)
 
 end A079523
 
@@ -2779,33 +2779,6 @@ theorem P11620597675687132524.correct : P11620597675687132524.Spec := by
 
 end A079524
 
-/-! ## A079524.P2439197830947751707
-
-`a(n-2)-(2-n-4)` with `a(0)=0, a(1)=1`
--/
-
-namespace A079524.P2439197830947751707
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a (n - 2) - (2 - (n : ℤ) - 4)
-
-end
-
-end A079524.P2439197830947751707
-
-namespace A079524
-
-/-- `a(n-2)-(2-n-4)` -/
-def P2439197830947751707.Spec : Prop :=
-  ∀ n, P2439197830947751707.a n = A079524 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P2439197830947751707.correct : P2439197830947751707.Spec := by
-  sequence_tactic Tactics.keepers_merged [A079524] [A079524.P2439197830947751707.a, A079524.P3834706986573524991.a] []
-
-end A079524
-
 /-! ## A079524.P3550520427078543764
 
 `∪[(n+2)²-3, n*(n+3)]`
@@ -2909,6 +2882,29 @@ def P15197724756261105840.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15197724756261105840.correct : P15197724756261105840.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A079524] [A079524.P15197724756261105840.f1, A079524.P15197724756261105840.a, A079524.P3834706986573524991.a] [A361272, A361272.P14191919975553562926.a]
+
+end A079524
+
+/-! ## A079524.P10875661541233631631
+
+`floor(n/2)+A024206(n+1)`
+-/
+
+namespace A079524.P10875661541233631631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℚ) / 2⌋ + A024206 (n + 1)
+
+end
+
+end A079524.P10875661541233631631
+
+namespace A079524
+
+/-- `floor(n/2)+A024206(n+1)` -/
+def P10875661541233631631.Spec : Prop :=
+  ∀ n, P10875661541233631631.a n = A079524 n
 
 end A079524
 

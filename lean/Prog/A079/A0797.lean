@@ -11521,29 +11521,6 @@ theorem P9832097835762832949.correct : P9832097835762832949.Spec := by
 
 end A079777
 
-/-! ## A079777.P1133368763015201801
-
-`(a(n-1)--a(n-2))%n` with `a(0)=0, a(1)=1`
--/
-
-namespace A079777.P1133368763015201801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  Int.tmod (a (n - 1) - (-a (n - 2))) (n : ℤ)
-
-end
-
-end A079777.P1133368763015201801
-
-namespace A079777
-
-/-- `(a(n-1)--a(n-2))%n` -/
-def P1133368763015201801.Spec : Prop :=
-  ∀ n, P1133368763015201801.a n = A079777 n
-
-end A079777
-
 /-! ## A079777.P4717825602763701594
 
 `(2-(4/2-a(n-1)-a(n-2)))%n` with `a(0)=0, a(1)=1`
@@ -13188,21 +13165,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A079790.P10011691185099312935
-
-/-! ## A079790.P13416849263560645924
-
-`A351653(n+1)%4`
--/
-
-namespace A079790.P13416849263560645924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351653 (n + 1)) 4
-
-end
-
-end A079790.P13416849263560645924
 
 /-!
 # A079791: a(1) = 1, a(n) = a(n-1)/n if a(n-1) is divisible by n else a(n) is the concatenation of a(n-1) and n.

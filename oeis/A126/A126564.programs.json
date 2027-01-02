@@ -2,22 +2,6 @@
   "oi": 126564,
   "ps": [
     {
-      "a": "Wesley Ivan Hurt",
-      "d": "2021-11-01",
-      "ix": "floor(sin(2*n))",
-      "mt": 10000,
-      "px": [
-        "2",
-        "n",
-        "*",
-        "sin",
-        "floor"
-      ],
-      "tags": [
-        "proven"
-      ]
-    },
-    {
       "a": "Rick L. Shepherd",
       "d": "2025-04-13",
       "ix": "floor(sin(n)*cos(n))",

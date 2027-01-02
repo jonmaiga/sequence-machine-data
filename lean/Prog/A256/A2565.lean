@@ -1279,21 +1279,6 @@ end A256515.P13300931806931580768
 The programs for A256517, there is no canonical definition to state claims against.
 -/
 
-/-! ## A256517.P16966051536825242259
-
-`A185103(A002808(n+1))`
--/
-
-namespace A256517.P16966051536825242259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A185103 (A002808 (n + 1)).toNat
-
-end
-
-end A256517.P16966051536825242259
-
 /-! ## A256517.P14507119875139235138
 
 `A185103(Δ[A053767(n)])`

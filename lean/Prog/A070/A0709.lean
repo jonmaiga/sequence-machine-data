@@ -82,7 +82,6 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -9791,27 +9790,6 @@ end A070971.P3910399911871665964
 The programs for A070974, there is no canonical definition to state claims against.
 -/
 
-/-! ## A070974.P7536030660396901756
-
-`∑[Δ[A081613(n)]]`
--/
-
-namespace A070974.P7536030660396901756
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A081613 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A070974.P7536030660396901756
-
 /-! ## A070974.P12900510340929849035
 
 `A081613(1+n)-1`
@@ -11265,50 +11243,27 @@ end A070991.P8191141393805117221
 /-!
 # A070992: Partial sums of A002487.
 
-The programs for A070992, the canonical program `A070992.P7086830500474053848` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070992 has offset 0).
+The programs for A070992, the canonical program `A070992.P2806594395239810977` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A070992 has offset 0).
 
 The definition of A070992 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A070992.P7086830500474053848
+/-! ## A070992.P2806594395239810977
 
-`∑[Δ[A007729(n)]]`
+`A007729(1+n)-1`
 
 The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A070992
 
-/-- `∑[Δ[A007729(n)]]` -/
-def P7086830500474053848.Spec : Prop :=
-  ∀ n, P7086830500474053848.a n = A070992 n
-
-theorem P7086830500474053848.correct : P7086830500474053848.Spec := by
-  intro n
-  simp only [A070992]
-
-end A070992
-
-/-! ## A070992.P2806594395239810977
-
-`A007729(1+n)-1`
--/
-
-namespace A070992.P2806594395239810977
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007729 (1 + n) - 1
-
-end
-
-end A070992.P2806594395239810977
-
-namespace A070992
-
 /-- `A007729(1+n)-1` -/
 def P2806594395239810977.Spec : Prop :=
   ∀ n, P2806594395239810977.a n = A070992 n
+
+theorem P2806594395239810977.correct : P2806594395239810977.Spec := by
+  intro n
+  simp only [A070992]
 
 end A070992
 
@@ -11413,7 +11368,7 @@ def P1721088169827239614.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1721088169827239614.correct : P1721088169827239614.Spec := by
-  sequence_tactic Tactics.unfold_references [A070992] [A070992.P1721088169827239614.a, A070992.P7086830500474053848.f2, A070992.P7086830500474053848.f1, A070992.P7086830500474053848.a] [A007729, A007729.P12288070540205902374.f1, A007729.P12288070540205902374.a, A174868, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a, A301977, A301977.P124265642836154627.a, A002487, A002487.P14011177000981426228.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A070992] [A070992.P1721088169827239614.a, A070992.P2806594395239810977.a] [A007729, A007729.P12288070540205902374.f1, A007729.P12288070540205902374.a, A174868, A174868.P8863606013298281785.f1, A174868.P8863606013298281785.a, A301977, A301977.P124265642836154627.a, A002487, A002487.P14011177000981426228.a] {features := []}
 
 end A070992
 

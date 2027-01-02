@@ -25,6 +25,7 @@ import Seq.B000.C035
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -2091,7 +2092,7 @@ end A043428.P1724317235017737959
 /-!
 # A043429: Numbers having one 2 in base 8.
 
-The programs for A043429, the canonical program `A043429.P14873849050402735361` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043429 has offset 1).
+The programs for A043429, the canonical program `A043429.P14873849050402735361` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043429 has offset 1).
 
 The definition of A043429 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1372 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2100,7 +2101,7 @@ The definition of A043429 is `conjectured`: the Lean definition is a formula tha
 
 `eq[1, A316863(A007094(n))]`
 
-The canonical program, it is in `Seq.B002.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A043429
@@ -2885,7 +2886,7 @@ end A043433
 /-!
 # A043434: Numbers having two 3's in base 8.
 
-The programs for A043434, the canonical program `A043434.P9059207754723185637` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043434 has offset 1).
+The programs for A043434, the canonical program `A043434.P9059207754723185637` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043434 has offset 1).
 
 The definition of A043434 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 294 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2894,7 +2895,7 @@ The definition of A043434 is `conjectured`: the Lean definition is a formula tha
 
 `eq[2, A316864(A007094(n))]`
 
-The canonical program, it is in `Seq.B002.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A043434

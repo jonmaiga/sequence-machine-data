@@ -51,7 +51,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -5210,27 +5209,6 @@ end A160657.P4346754204621860025
 
 The programs for A160663, there is no canonical definition to state claims against.
 -/
-
-/-! ## A160663.P9460837825352382665
-
-`∑[Δ[A047800(n)]]`
--/
-
-namespace A160663.P9460837825352382665
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047800 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160663.P9460837825352382665
 
 /-! ## A160663.P9552289657509294036
 

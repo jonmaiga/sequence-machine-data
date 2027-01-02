@@ -9019,33 +9019,6 @@ theorem P206251050893968105.correct : P206251050893968105.Spec := by
 
 end A147590
 
-/-! ## A147590.P1861525701591571951
-
-`A083332(2*n)`
--/
-
-namespace A147590.P1861525701591571951
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A083332 (2 * n)
-
-end
-
-end A147590.P1861525701591571951
-
-namespace A147590
-
-/-- `A083332(2*n)` -/
-def P1861525701591571951.Spec : Prop :=
-  ∀ n, P1861525701591571951.a n = A147590 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1861525701591571951.correct : P1861525701591571951.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A147590] [A147590.P1861525701591571951.a, A147590.P206251050893968105.a] [A083332, A083332.P5259686986981900542.a]
-
-end A147590
-
 /-! ## A147590.P17359315787005279145
 
 `A147537(n+1)/2`
@@ -9070,6 +9043,33 @@ def P17359315787005279145.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P17359315787005279145.correct : P17359315787005279145.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A147590] [A147590.P17359315787005279145.a, A147590.P206251050893968105.a] [A147537, A147537.P4208647685951691406.a]
+
+end A147590
+
+/-! ## A147590.P11253857631437421540
+
+`A083332(2*(n+1)-2)`
+-/
+
+namespace A147590.P11253857631437421540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A083332 (2 * (n + 1) - 2)
+
+end
+
+end A147590.P11253857631437421540
+
+namespace A147590
+
+/-- `A083332(2*(n+1)-2)` -/
+def P11253857631437421540.Spec : Prop :=
+  ∀ n, P11253857631437421540.a n = A147590 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11253857631437421540.correct : P11253857631437421540.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A147590] [A147590.P11253857631437421540.a, A147590.P206251050893968105.a] [A083332, A083332.P5259686986981900542.a]
 
 end A147590
 

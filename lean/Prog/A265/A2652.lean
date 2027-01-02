@@ -2936,36 +2936,6 @@ theorem P12845627008466990187.correct : P12845627008466990187.Spec := by
 
 end A265227
 
-/-! ## A265227.P17811132006611536304
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3, a(4)=2, a(5)=1`
--/
-
-namespace A265227.P17811132006611536304
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 3, 2, 1] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265227.P17811132006611536304
-
-namespace A265227
-
-/-- `∑[a(n-5)]` -/
-def P17811132006611536304.Spec : Prop :=
-  ∀ n, (P17811132006611536304.a n : ℤ) = A265227 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17811132006611536304.correct : P17811132006611536304.Spec := by
-  sequence_tactic Tactics.keepers_merged [A265227] [A265227.P17811132006611536304.f1, A265227.P17811132006611536304.a, A265227.P9793585144549180262.a] []
-
-end A265227
-
 /-! ## A265227.P12526408746890980518
 
 `comp[A056527(n+1)]`

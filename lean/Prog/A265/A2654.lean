@@ -2196,25 +2196,25 @@ end A265409
 /-!
 # A265410: a(n) = one-based index to the nearest horizontally or vertically adjacent inner neighbor in square-grid spirals, and to the nearest diagonally adjacent inner neighbor when n is one of the corner cases A033638.
 
-The programs for A265410, the canonical program `A265410.P7138294630023427214` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265410 has offset 1).
+The programs for A265410, the canonical program `A265410.P15416491848191627393` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265410 has offset 1).
 
 The definition of A265410 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A240025, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A265410.P7138294630023427214
+/-! ## A265410.P15416491848191627393
 
-`a(n-1)+(1-A240025(n-1))*(1-A240025(n))` with `a(0)=0, a(1)=1`
+`a(n-1)+(1-A240025(n))*(1-A240025(n-1))` with `a(0)=0, a(1)=1`
 
 The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A265410
 
-/-- `a(n-1)+(1-A240025(n-1))*(1-A240025(n))` -/
-def P7138294630023427214.Spec : Prop :=
-  ∀ n, P7138294630023427214.a n = A265410 (n + 1)
+/-- `a(n-1)+(1-A240025(n))*(1-A240025(n-1))` -/
+def P15416491848191627393.Spec : Prop :=
+  ∀ n, P15416491848191627393.a n = A265410 (n + 1)
 
-theorem P7138294630023427214.correct : P7138294630023427214.Spec := by
+theorem P15416491848191627393.correct : P15416491848191627393.Spec := by
   intro n
   simp only [A265410, Nat.add_sub_cancel]
 
@@ -3651,21 +3651,6 @@ end
 
 end A265417.P12660757783762323840
 
-/-! ## A265417.P6469326633061768007
-
-`A304472(A184137(n+1))%58`
--/
-
-namespace A265417.P6469326633061768007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304472 (A184137 (n + 1)).toNat) 58
-
-end
-
-end A265417.P6469326633061768007
-
 /-! ## A265417.P3012827763757346862
 
 `A344543(A218319(n+1)+1)-A305104(A131060(n))`
@@ -4750,32 +4735,6 @@ def P1979303964089733519.Spec : Prop :=
 
 end A265428
 
-/-! ## A265428.P6740695253820209063
-
-`∑[a(n-4)]` with `a(0)=1, a(1)=1, a(2)=0, a(3)=2, a(4)=0`
--/
-
-namespace A265428.P6740695253820209063
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 0, 2, 0] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265428.P6740695253820209063
-
-namespace A265428
-
-/-- `∑[a(n-4)]` -/
-def P6740695253820209063.Spec : Prop :=
-  ∀ n, (P6740695253820209063.a n : ℤ) = A265428 n
-
-end A265428
-
 /-! ## A265428.P14226023327374675935
 
 `ceil(xor(1, 3*(1+n))/4)`
@@ -5071,35 +5030,6 @@ namespace A265429
 /-- `∑[3+a(n-4)]` -/
 def P2821092423076732332.Spec : Prop :=
   ∀ n, (P2821092423076732332.a n : ℤ) = A265429 n
-
-end A265429
-
-/-! ## A265429.P13784606541280864817
-
-`∑[∑[a(n-4)]]` with `a(0)=1, a(1)=1, a(2)=0, a(3)=2, a(4)=0`
--/
-
-namespace A265429.P13784606541280864817
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 0, 2, 0] fun n f2 =>
-  f2 (n - 4)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265429.P13784606541280864817
-
-namespace A265429
-
-/-- `∑[∑[a(n-4)]]` -/
-def P13784606541280864817.Spec : Prop :=
-  ∀ n, (P13784606541280864817.a n : ℤ) = A265429 n
 
 end A265429
 
@@ -5413,32 +5343,6 @@ def P15023387409031451606.Spec : Prop :=
 
 end A265430
 
-/-! ## A265430.P13604620434272968527
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=0, a(4)=2`
--/
-
-namespace A265430.P13604620434272968527
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 0, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265430.P13604620434272968527
-
-namespace A265430
-
-/-- `∑[a(n-4)]` -/
-def P13604620434272968527.Spec : Prop :=
-  ∀ n, (P13604620434272968527.a n : ℤ) = A265430 n
-
-end A265430
-
 /-! ## A265430.P4931025369263597369
 
 `floor((1+xor(1, 5*n))/4)`
@@ -5748,35 +5652,6 @@ namespace A265431
 /-- `∑[a(n-4)+5]` -/
 def P9029146830634067138.Spec : Prop :=
   ∀ n, (P9029146830634067138.a n : ℤ) = A265431 n
-
-end A265431
-
-/-! ## A265431.P4316900098207522996
-
-`∑[∑[a(n-4)]]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=0, a(4)=2`
--/
-
-namespace A265431.P4316900098207522996
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 0, 2] fun n f2 =>
-  f2 (n - 4)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265431.P4316900098207522996
-
-namespace A265431
-
-/-- `∑[∑[a(n-4)]]` -/
-def P4316900098207522996.Spec : Prop :=
-  ∀ n, (P4316900098207522996.a n : ℤ) = A265431 n
 
 end A265431
 

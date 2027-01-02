@@ -2478,35 +2478,6 @@ theorem P17542945262600061485.correct : P17542945262600061485.Spec := by
 
 end A109234
 
-/-! ## A109234.P3541527109462203733
-
-`∑[Δ[floor(n*sinh(1))]]`
--/
-
-namespace A109234.P3541527109462203733
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sinh (1 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109234.P3541527109462203733
-
-namespace A109234
-
-/-- `∑[Δ[floor(n*sinh(1))]]` -/
-def P3541527109462203733.Spec : Prop :=
-  ∀ n, P3541527109462203733.a n = A109234 (n + 1)
-
-end A109234
-
 /-! ## A109234.P15276570837407730967
 
 `fp[floor((n+1)/sinh(1))]`

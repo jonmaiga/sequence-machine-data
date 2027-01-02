@@ -1064,21 +1064,6 @@ end
 
 end A327618.P9496856357224626612
 
-/-! ## A327618.P1638920091947829699
-
-`A151511(A219209(n))%8`
--/
-
-namespace A327618.P1638920091947829699
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A151511 (A219209 n).toNat) 8
-
-end
-
-end A327618.P1638920091947829699
-
 /-! ## A327618.P14933315681514267748
 
 `A121314(n)%A345670(n)`
@@ -4028,38 +4013,6 @@ namespace A327666
 /-- `∑[(-1)^∑{e}[1+n, #-1]]` -/
 def P12348804663230693634.Spec : Prop :=
   ∀ n, P12348804663230693634.a n = (A327666 (n + 1) : ℚ)
-
-end A327666
-
-/-! ## A327666.P13863439883891666919
-
-`∑[(-1)^∑{e}[n+1, #]*∏{p}[n+1, -1]]`
--/
-
-namespace A327666.P13863439883891666919
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ (∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p) * (∏ p ∈ Nat.primeFactors (f3 n), (-1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A327666.P13863439883891666919
-
-namespace A327666
-
-/-- `∑[(-1)^∑{e}[n+1, #]*∏{p}[n+1, -1]]` -/
-def P13863439883891666919.Spec : Prop :=
-  ∀ n, P13863439883891666919.a n = A327666 (n + 1)
 
 end A327666
 

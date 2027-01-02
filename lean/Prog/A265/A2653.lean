@@ -226,21 +226,6 @@ end A265311.P18126260695874521548
 The programs for A265312, there is no canonical definition to state claims against.
 -/
 
-/-! ## A265312.P10558755630086347109
-
-`A382159(A306209(n))%22`
--/
-
-namespace A265312.P10558755630086347109
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A382159 (A306209 n).toNat) 22
-
-end
-
-end A265312.P10558755630086347109
-
 /-! ## A265312.P12872143479448974311
 
 `∏{p}[A051295(A287417(n)), #]`

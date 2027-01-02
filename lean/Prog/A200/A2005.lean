@@ -902,21 +902,6 @@ end
 
 end A200515.P10024782273745648894
 
-/-! ## A200515.P12697881963840683450
-
-`A200505(A187829(n+1))%6`
--/
-
-namespace A200515.P12697881963840683450
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A200505 (A187829 (n + 1)).toNat) 6
-
-end
-
-end A200515.P12697881963840683450
-
 /-!
 # A200517: Least m>0 such that n = y^2 - 7^x (mod m) has no solution, or 0 if no such m exists.
 
@@ -1532,36 +1517,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A200524.P8022569323432205812
-
-/-! ## A200524.P14307004185563702383
-
-`A200514(A014105(n))%32`
--/
-
-namespace A200524.P14307004185563702383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A200514 (A014105 n).toNat) 32
-
-end
-
-end A200524.P14307004185563702383
-
-/-! ## A200524.P11890892005376604335
-
-`A200514(A000217(2*n))%32`
--/
-
-namespace A200524.P11890892005376604335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A200514 (A000217 (2 * n)).toNat) 32
-
-end
-
-end A200524.P11890892005376604335
 
 /-! ## A200524.P17214823215631115389
 

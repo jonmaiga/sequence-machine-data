@@ -3612,6 +3612,21 @@ end
 
 end A361664.P7135186798439183487
 
+/-! ## A361664.P15043663189588386029
+
+`A361665(A361666(n+1))/(n+1)`
+-/
+
+namespace A361664.P15043663189588386029
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A361665 (A361666 (n + 1)).toNat : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A361664.P15043663189588386029
+
 /-!
 # A361665: Number of ordered factorizations of p_1^x_1 * ... * p_k^x_k, where (x_1, ..., x_k) is the partition with Heinz number n and p_1, ..., p_k are distinct primes.
 

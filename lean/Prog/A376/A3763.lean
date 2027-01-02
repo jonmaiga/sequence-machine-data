@@ -4737,56 +4737,27 @@ end A376354
 /-!
 # A376355: Numbers that end in 1 when written in base of triangular numbers (cf. A000462).
 
-The programs for A376355, the canonical program `A376355.P14627438285204056783` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376355 has offset 1).
+The programs for A376355, the canonical program `A376355.P6623223404584247642` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376355 has offset 1).
 
 The definition of A376355 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A376355.P14627438285204056783
+/-! ## A376355.P6623223404584247642
 
-`eq[1, a(col(n))]` with `a(0)=-2, a(1)=1, a(2)=-3`
+`lt[n*a(col(n)), n]` with `a(0)=1, a(1)=0, a(2)=5`
 
 The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A376355
 
-/-- `eq[1, a(col(n))]` -/
-def P14627438285204056783.Spec : Prop :=
-  ∀ n, (P14627438285204056783.a n : ℤ) = A376355 (n + 1)
-
-theorem P14627438285204056783.correct : P14627438285204056783.Spec := by
-  intro n
-  simp only [A376355, Nat.add_sub_cancel]
-
-end A376355
-
-/-! ## A376355.P6623223404584247642
-
-`lt[n*a(col(n)), n]` with `a(0)=1, a(1)=0, a(2)=5`
--/
-
-namespace A376355.P6623223404584247642
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 5] fun n f1 =>
-  n * f1 (SequenceMachineLib.triCol n)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A376355.P6623223404584247642
-
-namespace A376355
-
 /-- `lt[n*a(col(n)), n]` -/
 def P6623223404584247642.Spec : Prop :=
   ∀ n, (P6623223404584247642.a n : ℤ) = A376355 (n + 1)
+
+theorem P6623223404584247642.correct : P6623223404584247642.Spec := by
+  intro n
+  simp only [A376355, Nat.add_sub_cancel]
 
 end A376355
 
@@ -4993,56 +4964,27 @@ end A376355
 /-!
 # A376356: Positions of numbers in A000462 that end in 2.
 
-The programs for A376356, the canonical program `A376356.P16164425411173019030` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376356 has offset 1).
+The programs for A376356, the canonical program `A376356.P17261983041762545721` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376356 has offset 1).
 
 The definition of A376356 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A376356.P16164425411173019030
+/-! ## A376356.P17261983041762545721
 
-`eq[0, a(col(n))]` with `a(0)=-1, a(1)=1, a(2)=0`
+`lt[0, n*a(col(n))]` with `a(0)=0, a(1)=0, a(2)=1`
 
 The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A376356
 
-/-- `eq[0, a(col(n))]` -/
-def P16164425411173019030.Spec : Prop :=
-  ∀ n, (P16164425411173019030.a n : ℤ) = A376356 (n + 1)
-
-theorem P16164425411173019030.correct : P16164425411173019030.Spec := by
-  intro n
-  simp only [A376356, Nat.add_sub_cancel]
-
-end A376356
-
-/-! ## A376356.P17261983041762545721
-
-`lt[0, n*a(col(n))]` with `a(0)=0, a(1)=0, a(2)=1`
--/
-
-namespace A376356.P17261983041762545721
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1] fun n f2 =>
-  n * f2 (SequenceMachineLib.triCol n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A376356.P17261983041762545721
-
-namespace A376356
-
 /-- `lt[0, n*a(col(n))]` -/
 def P17261983041762545721.Spec : Prop :=
   ∀ n, (P17261983041762545721.a n : ℤ) = A376356 (n + 1)
+
+theorem P17261983041762545721.correct : P17261983041762545721.Spec := by
+  intro n
+  simp only [A376356, Nat.add_sub_cancel]
 
 end A376356
 

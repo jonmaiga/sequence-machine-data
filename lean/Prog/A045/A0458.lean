@@ -10456,21 +10456,6 @@ end
 
 end A045887.P7837811235910225678
 
-/-! ## A045887.P17042973428772887048
-
-`((A342845(n)^A119350(n+1))^4)%7`
--/
-
-namespace A045887.P17042973428772887048
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway (((A342845 n : ℚ) ^ (A119350 (n + 1) : ℤ)) ^ 4)) 7
-
-end
-
-end A045887.P17042973428772887048
-
 /-! ## A045887.P17549380820846352303
 
 `A002088(A342845(n)^A119350(n+1))`
@@ -10605,21 +10590,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045887.P9658423050373642522
-
-/-! ## A045887.P2067196281313334734
-
-`A000583(A342845(n)^A119350(n+1))%7`
--/
-
-namespace A045887.P2067196281313334734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000583 (SequenceMachineLib.roundAway ((A342845 n : ℚ) ^ (A119350 (n + 1) : ℤ))).toNat) 7
-
-end
-
-end A045887.P2067196281313334734
 
 /-! ## A045887.P5579667685358525258
 

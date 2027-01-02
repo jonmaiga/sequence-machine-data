@@ -7043,6 +7043,29 @@ def P8587737295101524035.Spec : Prop :=
 
 end A263086
 
+/-! ## A263086.P957943352573575215
+
+`A006218(n+1)+A060831(n+1)`
+-/
+
+namespace A263086.P957943352573575215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006218 (n + 1) + A060831 (n + 1)
+
+end
+
+end A263086.P957943352573575215
+
+namespace A263086
+
+/-- `A006218(n+1)+A060831(n+1)` -/
+def P957943352573575215.Spec : Prop :=
+  ∀ n, P957943352573575215.a n = A263086 (n + 1)
+
+end A263086
+
 /-!
 # A263087: a(n) = A060990(n^2); number of solutions to x - d(x) = n^2, where d(x) is the number of divisors of x (A000005).
 

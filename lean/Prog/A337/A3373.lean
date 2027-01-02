@@ -2550,27 +2550,6 @@ end A337327.P15036049381175914016
 The programs for A337328, there is no canonical definition to state claims against.
 -/
 
-/-! ## A337328.P15926455319588499325
-
-`∑{#}[∏{p}[n+1, 2], #]`
--/
-
-namespace A337328.P15926455319588499325
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), k
-
-end
-
-end A337328.P15926455319588499325
-
 /-! ## A337328.P13884633056770985255
 
 `∑{#}[∏{e}[n+1, ceil(root(2, #))], #]`
@@ -6417,7 +6396,7 @@ end A337348
 /-!
 # A337349: To get a(n), take 3*n+1 and divide out any power of 2; then multiply by 3, subtract 1 and divide out any power of 2.
 
-The programs for A337349, the canonical program `A337349.P3623951952315938329` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337349 has offset 0).
+The programs for A337349, the canonical program `A337349.P3623951952315938329` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337349 has offset 0).
 
 The definition of A337349 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6426,7 +6405,7 @@ The definition of A337349 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A075677(A067745(n+1))`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A337349

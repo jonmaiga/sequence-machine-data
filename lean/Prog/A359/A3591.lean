@@ -62,7 +62,6 @@ import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B003.C006
@@ -2614,51 +2613,6 @@ end A359127.P15778084175060649916
 
 The programs for A359128, there is no canonical definition to state claims against.
 -/
-
-/-! ## A359128.P11424317003794211766
-
-`A000196(A007598(n))%30`
--/
-
-namespace A359128.P11424317003794211766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000196 (A007598 n).toNat) 30
-
-end
-
-end A359128.P11424317003794211766
-
-/-! ## A359128.P12276938242631340938
-
-`A003056(A033192(n))%30`
--/
-
-namespace A359128.P12276938242631340938
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003056 (A033192 n).toNat) 30
-
-end
-
-end A359128.P12276938242631340938
-
-/-! ## A359128.P6556066288807658979
-
-`A118759(A000045(n))%30`
--/
-
-namespace A359128.P6556066288807658979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118759 (A000045 n).toNat) 30
-
-end
-
-end A359128.P6556066288807658979
 
 /-! ## A359128.P14666990568031537459
 
@@ -11902,16 +11856,16 @@ end A359163
 /-!
 # A359164: Difference between Kimberling's paraphrase, A003602, and its Möbius transform.
 
-The programs for A359164, the canonical program `A359164.P14566603840914614086` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359164 has offset 1).
+The programs for A359164, the canonical program `A359164.P14566603840914614086` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359164 has offset 1).
 
-The definition of A359164 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, A349136, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A359164 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A359164.P14566603840914614086
 
 `A003602(n+1)-A349136(n+1)`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A359164
@@ -11993,6 +11947,10 @@ namespace A359164
 def P879807244128629552.Spec : Prop :=
   ∀ n, P879807244128629552.a n = A359164 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P879807244128629552.correct : P879807244128629552.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359164] [A359164.P879807244128629552.a, A359164.P14566603840914614086.a] [A003602, A003602.P14361908234991488244.a, A025480, A025480.P15873863116418380882.a, A349136, A349136.P665510647861232205.f1, A349136.P665510647861232205.a, A006519, A006519.P10435570611646570274.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A171977, A171977.P14092944863121073856.a, A038712, A038712.P3404197303190209645.a]
+
 end A359164
 
 /-! ## A359164.P13110415817233514798
@@ -12039,10 +11997,6 @@ namespace A359164
 def P8901145852606745360.Spec : Prop :=
   ∀ n, P8901145852606745360.a n = A359164 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8901145852606745360.correct : P8901145852606745360.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A359164] [A359164.P8901145852606745360.a, A359164.P14566603840914614086.a] [A003602, A003602.P7612175048291952394.a, A110962, A110962.P12597645411815953892.a, A349136, A349136.P665510647861232205.f1, A349136.P665510647861232205.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A110963, A110963.P3344771894533151408.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a]
-
 end A359164
 
 /-! ## A359164.P10426542413361931104
@@ -12065,10 +12019,6 @@ namespace A359164
 /-- `A110963(2*n+1)-A349136(n+1)` -/
 def P10426542413361931104.Spec : Prop :=
   ∀ n, P10426542413361931104.a n = A359164 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P10426542413361931104.correct : P10426542413361931104.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A359164] [A359164.P10426542413361931104.a, A359164.P14566603840914614086.a] [A003602, A003602.P7612175048291952394.a, A110963, A110963.P3344771894533151408.a, A349136, A349136.P665510647861232205.f1, A349136.P665510647861232205.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A359164
 

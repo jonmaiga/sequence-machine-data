@@ -70,7 +70,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -5185,27 +5184,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A343958.P14273729071377731978
-
-/-! ## A343958.P14663463744977675960
-
-`∑{d}[∑[A233543(n)+A020639(n+2)], #]%2`
--/
-
-namespace A343958.P14663463744977675960
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233543 n + A020639 (n + 2)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ d ∈ Nat.divisors (f1 n).natAbs, d) % 2
-
-end
-
-end A343958.P14663463744977675960
 
 /-! ## A343958.P9170237965790037600
 

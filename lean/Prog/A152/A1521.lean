@@ -54,7 +54,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -1963,33 +1962,6 @@ theorem P6665379440970141223.correct : P6665379440970141223.Spec := by
 
 end A152110
 
-/-! ## A152110.P5175259963345926856
-
-`A152133(2*n+1)`
--/
-
-namespace A152110.P5175259963345926856
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152133 (2 * n + 1)
-
-end
-
-end A152110.P5175259963345926856
-
-namespace A152110
-
-/-- `A152133(2*n+1)` -/
-def P5175259963345926856.Spec : Prop :=
-  ∀ n, P5175259963345926856.a n = A152110 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P5175259963345926856.correct : P5175259963345926856.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A152110] [A152110.P5175259963345926856.a, A152110.P6665379440970141223.a] [A152133, A152133.P17817758232064912030.a]
-
-end A152110
-
 /-! ## A152110.P3095597017621512684
 
 `∑[2+∑[32*n]]+2`
@@ -2257,6 +2229,33 @@ def P3178351701536181034.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3178351701536181034.correct : P3178351701536181034.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A152110] [A152110.P3178351701536181034.a, A152110.P6665379440970141223.a] [A006071, A006071.P736388771912850176.a]
+
+end A152110
+
+/-! ## A152110.P5175259963345926856
+
+`A152133(2*n+1)`
+-/
+
+namespace A152110.P5175259963345926856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152133 (2 * n + 1)
+
+end
+
+end A152110.P5175259963345926856
+
+namespace A152110
+
+/-- `A152133(2*n+1)` -/
+def P5175259963345926856.Spec : Prop :=
+  ∀ n, P5175259963345926856.a n = A152110 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5175259963345926856.correct : P5175259963345926856.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A152110] [A152110.P5175259963345926856.a, A152110.P6665379440970141223.a] [A152133, A152133.P17817758232064912030.a]
 
 end A152110
 

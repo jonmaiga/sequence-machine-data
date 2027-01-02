@@ -3231,29 +3231,6 @@ theorem P6716721430726769045.correct : P6716721430726769045.Spec := by
 
 end A096535
 
-/-! ## A096535.P18271178485778690601
-
-`(a(n-1)--a(n-2))%n` with `a(0)=1, a(1)=1`
--/
-
-namespace A096535.P18271178485778690601
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (a (n - 1) - (-a (n - 2))) (n : ℤ)
-
-end
-
-end A096535.P18271178485778690601
-
-namespace A096535
-
-/-- `(a(n-1)--a(n-2))%n` -/
-def P18271178485778690601.Spec : Prop :=
-  ∀ n, P18271178485778690601.a n = A096535 n
-
-end A096535
-
 /-! ## A096535.P2762170053574246552
 
 `(a(n-1)-(char[1]-a(n-2)))%n` with `a(0)=1, a(1)=1`
@@ -3278,29 +3255,6 @@ namespace A096535
 /-- `(a(n-1)-(char[1]-a(n-2)))%n` -/
 def P2762170053574246552.Spec : Prop :=
   ∀ n, P2762170053574246552.a n = A096535 n
-
-end A096535
-
-/-! ## A096535.P9974021727493264586
-
-`(1-(1-a(n-1)-a(n-2)))%n` with `a(0)=1, a(1)=1`
--/
-
-namespace A096535.P9974021727493264586
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  Int.tmod (1 - (1 - a (n - 1) - a (n - 2))) (n : ℤ)
-
-end
-
-end A096535.P9974021727493264586
-
-namespace A096535
-
-/-- `(1-(1-a(n-1)-a(n-2)))%n` -/
-def P9974021727493264586.Spec : Prop :=
-  ∀ n, P9974021727493264586.a n = A096535 n
 
 end A096535
 
@@ -5355,21 +5309,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096589.P2185970744413652680
-
-/-! ## A096589.P4590509477524199856
-
-`A328447(A167040(n))%13`
--/
-
-namespace A096589.P4590509477524199856
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328447 (A167040 n).toNat) 13
-
-end
-
-end A096589.P4590509477524199856
 
 /-! ## A096589.P11128337226301242289
 

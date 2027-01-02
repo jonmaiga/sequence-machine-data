@@ -1398,21 +1398,6 @@ end A309012.P7246894636698674816
 The programs for A309013, there is no canonical definition to state claims against.
 -/
 
-/-! ## A309013.P9419450737196703282
-
-`A005836(A333997(n+1))%4`
--/
-
-namespace A309013.P9419450737196703282
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005836 (A333997 (n + 1)).toNat) 4
-
-end
-
-end A309013.P9419450737196703282
-
 /-! ## A309013.P10340261759925452307
 
 `and(3, A005836(record[A333997(n+1)]))`

@@ -4729,21 +4729,6 @@ end
 
 end A138953.P15348777209335611256
 
-/-! ## A138953.P14144346096018024069
-
-`A093882(A118759(n))%23`
--/
-
-namespace A138953.P14144346096018024069
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A093882 (A118759 n).toNat) 23
-
-end
-
-end A138953.P14144346096018024069
-
 /-!
 # A138954: Number of complement symmetries in the rotations of the binary expansion of a number.
 

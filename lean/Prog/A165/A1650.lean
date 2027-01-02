@@ -3124,21 +3124,6 @@ end A165052.P15258629480364045183
 The programs for A165053, there is no canonical definition to state claims against.
 -/
 
-/-! ## A165053.P12637211793065928541
-
-`(A023330(n+1)+A165054(n))%5`
--/
-
-namespace A165053.P12637211793065928541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023330 (n + 1) + A165054 n) 5
-
-end
-
-end A165053.P12637211793065928541
-
 /-! ## A165053.P16937696156176256180
 
 `A030494(n+1)%A165054(n)`

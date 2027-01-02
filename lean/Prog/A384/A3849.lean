@@ -292,21 +292,6 @@ end
 
 end A384905.P13989651383162271746
 
-/-! ## A384905.P16731206975898633958
-
-`A212974(A322278(n+1))%3`
--/
-
-namespace A384905.P16731206975898633958
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A212974 (A322278 (n + 1)).toNat) 3
-
-end
-
-end A384905.P16731206975898633958
-
 /-! ## A384905.P16399363818846659744
 
 `A345197(A002088(n)+A001877(n))`
@@ -2744,7 +2729,7 @@ end A384979.P5439369509011827231
 /-!
 # A384980: Number of proper vertex colorings of the n-complete bipartite graph using exactly 4 interchangeable colors.
 
-The programs for A384980, the canonical program `A384980.P3824832553157891283` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A384980 has offset 1).
+The programs for A384980, the canonical program `A384980.P3824832553157891283` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A384980 has offset 1).
 
 The definition of A384980 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2753,7 +2738,7 @@ The definition of A384980 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2-2^(n+2)+3^n+4^n`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A384980

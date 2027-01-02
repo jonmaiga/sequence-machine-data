@@ -5639,36 +5639,6 @@ end A203398
 The programs for A203399, there is no canonical definition to state claims against.
 -/
 
-/-! ## A203399.P18397469520326172862
-
-`A088362(A024757(n+1))%3`
--/
-
-namespace A203399.P18397469520326172862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088362 (A024757 (n + 1)).toNat) 3
-
-end
-
-end A203399.P18397469520326172862
-
-/-! ## A203399.P3367930112086235078
-
-`A058305(A232106(n+1))%3`
--/
-
-namespace A203399.P3367930112086235078
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A058305 (A232106 (n + 1)).toNat) 3
-
-end
-
-end A203399.P3367930112086235078
-
 /-! ## A203399.P3761120684768186061
 
 `val(A048793(A305370(n))+3, 2)`

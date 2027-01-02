@@ -8845,33 +8845,6 @@ theorem P12836197224144041484.correct : P12836197224144041484.Spec := by
 
 end A048573
 
-/-! ## A048573.P14700067162333980149
-
-`A062510(n+1)-A078008(n)`
--/
-
-namespace A048573.P14700067162333980149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062510 (n + 1) - A078008 n
-
-end
-
-end A048573.P14700067162333980149
-
-namespace A048573
-
-/-- `A062510(n+1)-A078008(n)` -/
-def P14700067162333980149.Spec : Prop :=
-  ∀ n, P14700067162333980149.a n = A048573 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14700067162333980149.correct : P14700067162333980149.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A048573] [A048573.P14700067162333980149.a, A048573.P2715505086605759479.a] [A062510, A062510.P5158205566425357391.a, A078008, A078008.P1209086084566211837.a]
-
-end A048573
-
 /-! ## A048573.P4047883625357723942
 
 `A014551(n)+2*A001045(n)`
@@ -9127,6 +9100,29 @@ def P14866103464004582639.Spec : Prop :=
 /-- Found by the tactic `recursion_induction`. -/
 theorem P14866103464004582639.correct : P14866103464004582639.Spec := by
   sequence_tactic Tactics.recursion_induction [A048573] [A048573.P14866103464004582639.a, A048573.P2715505086605759479.a] [] {seeds := 2, shifts := [1, 2], recursive := "canonical"}
+
+end A048573
+
+/-! ## A048573.P12162928880396465176
+
+`A001045(n+4)-A340627(n)`
+-/
+
+namespace A048573.P12162928880396465176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001045 (n + 4) - A340627 n
+
+end
+
+end A048573.P12162928880396465176
+
+namespace A048573
+
+/-- `A001045(n+4)-A340627(n)` -/
+def P12162928880396465176.Spec : Prop :=
+  ∀ n, P12162928880396465176.a n = A048573 n
 
 end A048573
 

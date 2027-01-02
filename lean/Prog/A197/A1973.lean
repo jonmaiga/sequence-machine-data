@@ -2146,21 +2146,6 @@ end
 
 end A197342.P11263301007207824463
 
-/-! ## A197342.P12902929511427887488
-
-`A144328(A156765(n))%23`
--/
-
-namespace A197342.P12902929511427887488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A144328 (A156765 n).toNat) 23
-
-end
-
-end A197342.P12902929511427887488
-
 /-!
 # A197343: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,3,1,1,0 for x=0,1,2,3,4.
 

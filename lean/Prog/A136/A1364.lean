@@ -5570,21 +5570,6 @@ end
 
 end A136438.P6703664103937613894
 
-/-! ## A136438.P8427387749505844004
-
-`A335678(A335545(n))%6`
--/
-
-namespace A136438.P8427387749505844004
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A335678 (A335545 n).toNat) 6
-
-end
-
-end A136438.P8427387749505844004
-
 /-! ## A136438.P7675364457418095404
 
 `A175267(A274293(n))`
@@ -12472,36 +12457,6 @@ end A136492.P7797263629180601253
 
 The programs for A136493, there is no canonical definition to state claims against.
 -/
-
-/-! ## A136493.P6821439247051293361
-
-`A163945(A020485(n))%5`
--/
-
-namespace A136493.P6821439247051293361
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A163945 (A020485 n).toNat) 5
-
-end
-
-end A136493.P6821439247051293361
-
-/-! ## A136493.P10532832337806832050
-
-`A163945(A004917(n+1))%5`
--/
-
-namespace A136493.P10532832337806832050
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A163945 (A004917 (n + 1)).toNat) 5
-
-end
-
-end A136493.P10532832337806832050
 
 /-! ## A136493.P15617374058135387809
 

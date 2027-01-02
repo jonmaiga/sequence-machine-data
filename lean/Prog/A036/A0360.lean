@@ -3111,6 +3111,21 @@ end
 
 end A036035.P8338572610168306629
 
+/-! ## A036035.P10407587382654859296
+
+`A059900(A059902(n))`
+-/
+
+namespace A036035.P10407587382654859296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059900 (A059902 n).toNat
+
+end
+
+end A036035.P10407587382654859296
+
 /-!
 # A036036: Triangle read by rows in which row n lists all the parts of all reversed partitions of n, sorted first by length and then lexicographically.
 

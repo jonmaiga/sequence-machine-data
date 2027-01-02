@@ -63,7 +63,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1607,25 +1606,6 @@ end A070111.P10466950923118091048
 
 The programs for A070112, there is no canonical definition to state claims against.
 -/
-
-/-! ## A070112.P15642251426000324894
-
-`comp[A070115(a(2)+n)]` with `a(0)=1, a(1)=2, a(2)=0`
--/
-
-namespace A070112.P15642251426000324894
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 0] fun n f1 =>
-  A070115 (f1 2 + (n : ℤ)).toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n
-
-end
-
-end A070112.P15642251426000324894
 
 /-! ## A070112.P4593071261139285088
 

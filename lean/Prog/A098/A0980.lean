@@ -3476,20 +3476,20 @@ end A098015
 The programs for A098016, there is no canonical definition to state claims against.
 -/
 
-/-! ## A098016.P14596677572965746080
+/-! ## A098016.P691060405364163919
 
-`A000720(2*A118134(n+1))`
+`A000720(2*A118134(n+1)-1)`
 -/
 
-namespace A098016.P14596677572965746080
+namespace A098016.P691060405364163919
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (2 * A118134 (n + 1)).toNat
+  A000720 (2 * A118134 (n + 1) - 1).toNat
 
 end
 
-end A098016.P14596677572965746080
+end A098016.P691060405364163919
 
 /-! ## A098016.P7781139290603213353
 

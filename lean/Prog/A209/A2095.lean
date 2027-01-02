@@ -2675,10 +2675,6 @@ namespace A209530
 def P1835788879836583289.Spec : Prop :=
   ∀ n, P1835788879836583289.a n = A209530 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P1835788879836583289.correct : P1835788879836583289.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A209530] [A209530.P1835788879836583289.a, A209530.P9279751461220515330.a] [A027383, A027383.P10469167402787846246.a]
-
 end A209530
 
 /-! ## A209530.P10570827639985130800
@@ -2755,10 +2751,6 @@ namespace A209530
 /-- `A347789(3*(n+1))+5` -/
 def P8707584359950776957.Spec : Prop :=
   ∀ n, P8707584359950776957.a n = A209530 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8707584359950776957.correct : P8707584359950776957.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A209530] [A209530.P8707584359950776957.a, A209530.P9279751461220515330.a] [A347789, A347789.P16837584105902591356.a]
 
 end A209530
 

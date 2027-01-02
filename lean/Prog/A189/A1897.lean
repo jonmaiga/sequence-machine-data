@@ -17852,7 +17852,7 @@ def P14951031285640096677.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P14951031285640096677.correct : P14951031285640096677.Spec := by
-  sequence_tactic Tactics.unfold_references [A189769] [A189769.P14951031285640096677.a, A189769.P5701703840364148688.a] [A000292, A000292.P18322089543142633594.a, A001700, A001700.P11212155124506223364.a, A085374, A085374.P1484823377386656750.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A189769] [A189769.P14951031285640096677.a, A189769.P5701703840364148688.a] [A000292, A000292.P18322089543142633594.a, A001700, A001700.P13563887325105027121.a, A085374, A085374.P1484823377386656750.a] {features := ["choose"]}
 
 end A189769
 
@@ -19214,53 +19214,27 @@ end A189785
 /-!
 # A189786: a(n) = n + [nr/t] + [ns/t]; r=Pi/2, s=arcsin(5/13), t=arcsin(12/13).
 
-The programs for A189786, the canonical program `A189786.P10687679129082034515` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189786 has offset 1).
+The programs for A189786, the canonical program `A189786.P12031605121343612721` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189786 has offset 1).
 
 The definition of A189786 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 142 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A189786.P10687679129082034515
+/-! ## A189786.P12031605121343612721
 
-`∑[A069705(C(n, 2)+1)]`
+`∑[A130784(C(n, 2))+1]`
 
 The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A189786
 
-/-- `∑[A069705(C(n, 2)+1)]` -/
-def P10687679129082034515.Spec : Prop :=
-  ∀ n, P10687679129082034515.a n = A189786 (n + 1)
-
-theorem P10687679129082034515.correct : P10687679129082034515.Spec := by
-  intro n
-  simp only [A189786, Nat.add_sub_cancel]
-
-end A189786
-
-/-! ## A189786.P12031605121343612721
-
-`∑[A130784(C(n, 2))+1]`
--/
-
-namespace A189786.P12031605121343612721
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130784 (Nat.choose n 2) + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A189786.P12031605121343612721
-
-namespace A189786
-
 /-- `∑[A130784(C(n, 2))+1]` -/
 def P12031605121343612721.Spec : Prop :=
   ∀ n, P12031605121343612721.a n = A189786 (n + 1)
+
+theorem P12031605121343612721.correct : P12031605121343612721.Spec := by
+  intro n
+  simp only [A189786, Nat.add_sub_cancel]
 
 end A189786
 

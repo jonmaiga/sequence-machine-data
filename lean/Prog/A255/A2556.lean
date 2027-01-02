@@ -7072,32 +7072,6 @@ def P6449956696390004491.Spec : Prop :=
 
 end A255671
 
-/-! ## A255671.P7910061446585670704
-
-`val(record[xor(n, ceil(n/2))+1], 2)+1+1`
--/
-
-namespace A255671.P7910061446585670704
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (n : ℤ) ⌈(n : ℚ) / 2⌉ + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat 2 + 1 + 1
-
-end
-
-end A255671.P7910061446585670704
-
-namespace A255671
-
-/-- `val(record[xor(n, ceil(n/2))+1], 2)+1+1` -/
-def P7910061446585670704.Spec : Prop :=
-  ∀ n, (P7910061446585670704.a n : ℤ) = A255671 (n + 1)
-
-end A255671
-
 /-! ## A255671.P4863838098029332064
 
 `val(A048297(n), 2)+2`

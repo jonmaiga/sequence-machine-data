@@ -5488,24 +5488,6 @@ end
 
 end A397178.P12550712114904197263
 
-/-! ## A397178.P7400040088475482819
-
-`∑[A005282(A268375(n+1)-1+(n+8)^3)]%3`
--/
-
-namespace A397178.P7400040088475482819
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005282 (A268375 (n + 1) - 1 + ((n + 8) ^ 3 : ℤ)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 3
-
-end
-
-end A397178.P7400040088475482819
-
 /-! ## A397178.P8058009114235764017
 
 `A379144(∑[n+1]+1)`

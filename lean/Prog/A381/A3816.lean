@@ -258,29 +258,6 @@ The programs for A381605, the canonical program `A381605.P16693958635226337192` 
 The definition of A381605 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A381605.P388302922632996966
-
-`A001221((n+2)/3^val(n+2, 3))+A001221((n+1)²-(n+1)+1)`
--/
-
-namespace A381605.P388302922632996966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001221 (SequenceMachineLib.roundAway ((n + 2 : ℚ) / (3 ^ SequenceMachineLib.valuation (n + 2) 3 : ℚ))).toNat + A001221 (((n + 1) ^ 2 : ℤ) - (n + 1 : ℤ) + 1).toNat
-
-end
-
-end A381605.P388302922632996966
-
-namespace A381605
-
-/-- `A001221((n+2)/3^val(n+2, 3))+A001221((n+1)²-(n+1)+1)` -/
-def P388302922632996966.Spec : Prop :=
-  ∀ n, P388302922632996966.a n = A381605 (n + 1)
-
-end A381605
-
 /-! ## A381605.P16693958635226337192
 
 `A001221((n+1)^3+1)`

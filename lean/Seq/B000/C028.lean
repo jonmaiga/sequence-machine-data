@@ -7,6 +7,62 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A159696.P5868012659454096791
+
+`ogf((8-15x)/(1-4x+4x^2))`
+-/
+
+namespace A159696.P5868012659454096791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, -15] [1, -4, 4] n
+
+end
+
+end A159696.P5868012659454096791
+
+noncomputable section
+
+/-- A159696: a(0)=8, a(n) = 2*a(n-1) + 2^(n-1) for n > 0.
+
+Offset 0, canonical program `A159696.P5868012659454096791`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)+2^(n-1)` (program `A159696.P4942676170014587737`, by `A159696.P4942676170014587737.correct`). Lean does not check the parsing of the name. -/
+def A159696 (n : ℕ) : ℤ :=
+  A159696.P5868012659454096791.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)+2^(n-1)` (program `A159696.P4942676170014587737`, by `A159696.P4942676170014587737.correct`). Lean does not check the parsing of the name. -/
+def A159696.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A159697.P14266705930450479715
+
+`ogf((9-17x)/(1-4x+4x^2))`
+-/
+
+namespace A159697.P14266705930450479715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [9, -17] [1, -4, 4] n
+
+end
+
+end A159697.P14266705930450479715
+
+noncomputable section
+
+/-- A159697: a(0) = 9, a(n) = 2*a(n-1) + 2^(n-1) for n > 0.
+
+Offset 0, canonical program `A159697.P14266705930450479715`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)+2^(n-1)` (program `A159697.P14136187288223976151`, by `A159697.P14136187288223976151.correct`). Lean does not check the parsing of the name. -/
+def A159697 (n : ℕ) : ℤ :=
+  A159697.P14266705930450479715.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)+2^(n-1)` (program `A159697.P14136187288223976151`, by `A159697.P14136187288223976151.correct`). Lean does not check the parsing of the name. -/
+def A159697.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A159710.P7824580904571070182
 
 `ogf((8x^4-32x^5+16x^6)/(1-14x+76x^2-200x^3+256x^4-128x^5))`
@@ -22324,14 +22380,14 @@ noncomputable section
 
 /-- A164514: 1 followed by numbers that are not squares.
 
-Offset 1, canonical program `A164514.P17971794028303969051`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A164514.P17971794028303969051`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A164514 (n : ℕ) : ℤ :=
   (A164514.P17971794028303969051.a (n - 1) : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A164514.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A164514.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A164515.P993297685034074251
 
@@ -28788,60 +28844,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A165717.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A165718.P10052520348555012362
-
-`a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=3, a(1)=5, a(2)=10, a(3)=13, a(4)=20`
--/
-
-namespace A165718.P10052520348555012362
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 5, 10, 13, 20] fun n a =>
-  a (n - 1) + 2 * a (n - 2) - 2 * a (n - 3) - a (n - 4) + a (n - 5)
-
-end
-
-end A165718.P10052520348555012362
-
-noncomputable section
-
-/-- A165718: Integers of the form k*(k+7)/6.
-
-Offset 1, canonical program `A165718.P10052520348555012362`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165718 (n : ℕ) : ℤ :=
-  A165718.P10052520348555012362.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165718.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A165719.P269901681559896732
-
-`a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=14, a(1)=17, a(2)=45, a(3)=50, a(4)=92`
--/
-
-namespace A165719.P269901681559896732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [14, 17, 45, 50, 92] fun n a =>
-  a (n - 1) + 2 * a (n - 2) - 2 * a (n - 3) - a (n - 4) + a (n - 5)
-
-end
-
-end A165719.P269901681559896732
-
-noncomputable section
-
-/-- A165719: Integers of the form k*(k+9)/8.
-
-Offset 1, canonical program `A165719.P269901681559896732`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165719 (n : ℕ) : ℤ :=
-  A165719.P269901681559896732.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165719.provenance : SequenceMachineLib.Provenance := .assumedProven
 

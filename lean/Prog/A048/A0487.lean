@@ -19535,7 +19535,7 @@ def P17784153225171814758.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P17784153225171814758.correct : P17784153225171814758.Spec := by
-  sequence_tactic Tactics.unfold_references [A048775] [A048775.P17784153225171814758.a, A048775.P7735171850741508940.a] [A001700, A001700.P11212155124506223364.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A048775] [A048775.P17784153225171814758.a, A048775.P7735171850741508940.a] [A001700, A001700.P13563887325105027121.a] {features := ["choose"]}
 
 end A048775
 

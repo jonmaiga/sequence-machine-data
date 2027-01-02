@@ -7,6 +7,66 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A271209.P2605828759882047682
+
+`n^5+n+1`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A271209.P2605828759882047682
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 5 + n + 1
+
+end
+
+end A271209.P2605828759882047682
+
+noncomputable section
+
+/-- A271209: a(n) = n^5 + n + 1.
+
+Offset 0, canonical program `A271209.P2605828759882047682`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n^5+n+1` (program `A271209.P2605828759882047682`, by `A271209.P2605828759882047682.correct`). Lean does not check the parsing of the name. -/
+def A271209 (n : ℕ) : ℤ :=
+  (A271209.P2605828759882047682.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n^5+n+1` (program `A271209.P2605828759882047682`, by `A271209.P2605828759882047682.correct`). Lean does not check the parsing of the name. -/
+def A271209.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A271212.P9179117133548350631
+
+`(2*n-1)*a(n-1)+2*(n-2)*a(n-2)` with `a(0)=1, a(1)=2`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A271212.P9179117133548350631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  ((2 * n : ℤ) - 1) * a (n - 1) + 2 * ((n : ℤ) - 2) * a (n - 2)
+
+end
+
+end A271212.P9179117133548350631
+
+noncomputable section
+
+/-- A271212: a(n) = (2n-1)*a(n-1) + 2*(n-2)*a(n-2).
+
+Offset 0, canonical program `A271212.P9179117133548350631`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2*n-1)*a(n-1)+2*(n-2)*a(n-2)` (program `A271212.P9179117133548350631`, by `A271212.P9179117133548350631.correct`). Lean does not check the parsing of the name. -/
+def A271212 (n : ℕ) : ℤ :=
+  A271212.P9179117133548350631.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2*n-1)*a(n-1)+2*(n-2)*a(n-2)` (program `A271212.P9179117133548350631`, by `A271212.P9179117133548350631.correct`). Lean does not check the parsing of the name. -/
+def A271212.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A271216.P5674590348362660801
 
 `2^n*floor(n/2)!`
@@ -28998,66 +29058,4 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A280021.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A280022.P14357542867709837807
-
-`n^4*∑{d}[n, #]`
--/
-
-namespace A280022.P14357542867709837807
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 4 * (∑ d ∈ Nat.divisors (f1 n), d)
-
-end
-
-end A280022.P14357542867709837807
-
-noncomputable section
-
-/-- A280022: Expansion of phi_{5, 4}(x) where phi_{r, s}(x) = Sum_{n, m>0} m^r * n^s * x^{m*n}.
-
-Offset 0, canonical program `A280022.P14357542867709837807`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A280022 (n : ℕ) : ℤ :=
-  (A280022.P14357542867709837807.a n : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A280022.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A280025.P14944939746828360361
-
-`n*∑{d}[n, (n*#)^3]`
--/
-
-namespace A280025.P14944939746828360361
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (∑ d ∈ Nat.divisors (f1 n), (n * d) ^ 3)
-
-end
-
-end A280025.P14944939746828360361
-
-noncomputable section
-
-/-- A280025: Expansion of phi_{7, 4}(x) where phi_{r, s}(x) = Sum_{n, m>0} m^r * n^s * x^{m*n}.
-
-Offset 0, canonical program `A280025.P14944939746828360361`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A280025 (n : ℕ) : ℤ :=
-  (A280025.P14944939746828360361.a n : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A280025.provenance : SequenceMachineLib.Provenance := .conjectured
 

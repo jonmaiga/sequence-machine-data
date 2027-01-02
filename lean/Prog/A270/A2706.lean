@@ -4081,21 +4081,6 @@ end A270653.P17151507016973610848
 The programs for A270655, there is no canonical definition to state claims against.
 -/
 
-/-! ## A270655.P282024359753507783
-
-`A006694(A256645(n))%4`
--/
-
-namespace A270655.P282024359753507783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006694 (A256645 n).toNat) 4
-
-end
-
-end A270655.P282024359753507783
-
 /-! ## A270655.P12997649972135598583
 
 `A308427(or(A118891(n), A335059(n+3)))`

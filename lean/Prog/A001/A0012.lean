@@ -51,7 +51,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -772,27 +771,6 @@ end A001207.P12585360526958959490
 
 The programs for A001208, there is no canonical definition to state claims against.
 -/
-
-/-! ## A001208.P10301400147363866052
-
-`∑[Δ[A195618(n)]]`
--/
-
-namespace A001208.P10301400147363866052
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A195618 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A001208.P10301400147363866052
 
 /-! ## A001208.P162754385086531319
 
@@ -6934,6 +6912,32 @@ namespace A001249
 /-- `a(n-1)/(n/(n+3))²` -/
 def P14659443241971731727.Spec : Prop :=
   ∀ n, P14659443241971731727.a n = (A001249 n : ℚ)
+
+end A001249
+
+/-! ## A001249.P4665819756424393155
+
+`∑{#}[n, A000217(n+1-#)*A000292(n+1)]`
+-/
+
+namespace A001249.P4665819756424393155
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A000217 (n + 1 - k) * A000292 (n + 1)
+
+end
+
+end A001249.P4665819756424393155
+
+namespace A001249
+
+/-- `∑{#}[n, A000217(n+1-#)*A000292(n+1)]` -/
+def P4665819756424393155.Spec : Prop :=
+  ∀ n, P4665819756424393155.a n = A001249 n
 
 end A001249
 

@@ -25,7 +25,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -3156,21 +3155,6 @@ end A349916.P2364702764762576305
 
 The programs for A349918, there is no canonical definition to state claims against.
 -/
-
-/-! ## A349918.P12559878915866549559
-
-`A314541(A142474(n+1))%4`
--/
-
-namespace A349918.P12559878915866549559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A314541 (A142474 (n + 1)).toNat) 4
-
-end
-
-end A349918.P12559878915866549559
 
 /-! ## A349918.P8301843251818654223
 

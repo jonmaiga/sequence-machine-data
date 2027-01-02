@@ -12419,32 +12419,6 @@ def P8775078010584060146.Spec : Prop :=
 
 end A086071
 
-/-! ## A086071.P13894077145734019079
-
-`A348783(∑[n])%5`
--/
-
-namespace A086071.P13894077145734019079
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A348783 (∑ j ∈ Finset.range (n + 1), f1 j)) 5
-
-end
-
-end A086071.P13894077145734019079
-
-namespace A086071
-
-/-- `A348783(∑[n])%5` -/
-def P13894077145734019079.Spec : Prop :=
-  ∀ n, P13894077145734019079.a n = A086071 n
-
-end A086071
-
 /-! ## A086071.P10419549230254426256
 
 `A064692(A064770(∑[n]))`

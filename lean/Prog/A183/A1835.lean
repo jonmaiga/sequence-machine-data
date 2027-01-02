@@ -2350,27 +2350,6 @@ end A183543.P3056615656147536728
 The programs for A183544, there is no canonical definition to state claims against.
 -/
 
-/-! ## A183544.P2626744038647782178
-
-`eq[1, a(floor(n/ϕ))]` with `a(0)=0, a(1)=1, a(2)=1, a(3)=0, a(4)=1, a(5)=1`
--/
-
-namespace A183544.P2626744038647782178
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1, 0, 1, 1] fun n f2 =>
-  f2 ⌊(n : ℝ) / Real.goldenRatio⌋.toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183544.P2626744038647782178
-
 /-! ## A183544.P13000218693645433154
 
 `comp[A345347(n)-1]`
@@ -5763,35 +5742,6 @@ def P15039593679889350833.Spec : Prop :=
 theorem P15039593679889350833.correct : P15039593679889350833.Spec := by
   intro n
   simp only [A183572, Nat.add_sub_cancel]
-
-end A183572
-
-/-! ## A183572.P11365372802838281476
-
-`eq[0, T(n-2,k-1)]` with `a(0)=1, a(1)=1`
--/
-
-namespace A183572.P11365372802838281476
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f2 =>
-  SequenceMachineLib.triUp2Left f2 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A183572.P11365372802838281476
-
-namespace A183572
-
-/-- `eq[0, T(n-2,k-1)]` -/
-def P11365372802838281476.Spec : Prop :=
-  ∀ n, (P11365372802838281476.a n : ℤ) = A183572 (n + 1)
 
 end A183572
 

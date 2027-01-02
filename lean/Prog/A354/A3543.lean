@@ -2219,6 +2219,10 @@ namespace A354336
 def P9050192003894500744.Spec : Prop :=
   ∀ n, P9050192003894500744.a n = A354336 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9050192003894500744.correct : P9050192003894500744.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A354336] [A354336.P9050192003894500744.a, A354336.P242940925303812282.a] [A052995, A052995.P10505697446290579928.a, A054888, A054888.P9028438536470739413.a]
+
 end A354336
 
 /-! ## A354336.P1075539233474440005
@@ -4272,24 +4276,6 @@ end A354346
 
 The programs for A354347, there is no canonical definition to state claims against.
 -/
-
-/-! ## A354347.P17134066237204546750
-
-`∏{p}[n+1, -1]%A366487(2^n)`
--/
-
-namespace A354347.P17134066237204546750
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∏ p ∈ Nat.primeFactors (f1 n), (-1)) (A366487 (2 ^ n))
-
-end
-
-end A354347.P17134066237204546750
 
 /-! ## A354347.P6383879900210137414
 

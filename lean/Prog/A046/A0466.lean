@@ -16470,56 +16470,6 @@ def P9019788629881825975.Spec : Prop :=
 
 end A046698
 
-/-! ## A046698.P16215011140649265158
-
-`1+a(a(a(n-1)))` with `a(0)=0, a(1)=1, a(2)=1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A046698.P16215011140649265158
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  1 + a (a (a (n - 1)))
-
-end
-
-end A046698.P16215011140649265158
-
-namespace A046698
-
-/-- `1+a(a(a(n-1)))` -/
-def P16215011140649265158.Spec : Prop :=
-  ∀ n, (P16215011140649265158.a n : ℤ) = A046698 n
-
-end A046698
-
-/-! ## A046698.P12138239371150468814
-
-`1+a(a(a(a(n-1))))` with `a(0)=0, a(1)=1, a(2)=1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A046698.P12138239371150468814
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  1 + a (a (a (a (n - 1))))
-
-end
-
-end A046698.P12138239371150468814
-
-namespace A046698
-
-/-- `1+a(a(a(a(n-1))))` -/
-def P12138239371150468814.Spec : Prop :=
-  ∀ n, (P12138239371150468814.a n : ℤ) = A046698 n
-
-end A046698
-
 /-! ## A046698.P5448304770090406625
 
 `a(a(n-1))+a(a(n-2))` with `a(0)=0, a(1)=1`

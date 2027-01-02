@@ -10834,33 +10834,6 @@ theorem P17346510221991733169.correct : P17346510221991733169.Spec := by
 
 end A033484
 
-/-! ## A033484.P3840017295417862396
-
-`3-(1-a(n-1)-a(n-1))` with `a(0)=1`
--/
-
-namespace A033484.P3840017295417862396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  3 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A033484.P3840017295417862396
-
-namespace A033484
-
-/-- `3-(1-a(n-1)-a(n-1))` -/
-def P3840017295417862396.Spec : Prop :=
-  ∀ n, P3840017295417862396.a n = A033484 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P3840017295417862396.correct : P3840017295417862396.Spec := by
-  sequence_tactic Tactics.recursion_induction [A033484] [A033484.P3840017295417862396.a, A033484.P10856640375789116383.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A033484
-
 /-! ## A033484.P11747454294912318198
 
 `∑[A003945(n)]`
@@ -10941,7 +10914,7 @@ def P9289237850382950727.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9289237850382950727.correct : P9289237850382950727.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A033484] [A033484.P9289237850382950727.a, A033484.P10856640375789116383.a] [A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.keepers_merged_references [A033484] [A033484.P9289237850382950727.a, A033484.P10856640375789116383.a] [A027383, A027383.P15123048933633255872.a]
 
 end A033484
 

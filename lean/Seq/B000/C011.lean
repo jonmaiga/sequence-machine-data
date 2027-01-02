@@ -7689,6 +7689,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A054886.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A054888.P9028438536470739413
+
+`ogf((1+2x+x^2)/(1-3x+x^2))`
+-/
+
+namespace A054888.P9028438536470739413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, 1] [1, -3, 1] n
+
+end
+
+end A054888.P9028438536470739413
+
+noncomputable section
+
+/-- A054888: Layer counting sequence for hyperbolic tessellation by regular pentagons of angle Pi/2.
+
+Offset 0, canonical program `A054888.P9028438536470739413`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A054888 (n : ℕ) : ℤ :=
+  A054888.P9028438536470739413.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A054888.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A054889.P8416841726405278341
 
 `ogf((1+2x+4x^2+2x^3+x^4)/(1-3x-x^2-3x^3+x^4))`
@@ -19229,28 +19257,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A057539.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A057543.P5843633314234588472
+/-! ## A057543.P9119234087088912604
 
-`n*a(2)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
+`2+a(n-1)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3, a(4)=8`
 -/
 
-namespace A057543.P5843633314234588472
+namespace A057543.P9119234087088912604
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 2, 3] fun n a =>
-  n * a 2
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 2, 3, 8] fun n a =>
+  2 + a (n - 1)
 
 end
 
-end A057543.P5843633314234588472
+end A057543.P9119234087088912604
 
 noncomputable section
 
 /-- A057543: Maximum cycle length (orbit size) in the rotation permutation of 2n non-crossing handshakes.
 
-Offset 0, canonical program `A057543.P5843633314234588472`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A057543.P9119234087088912604`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A057543 (n : ℕ) : ℤ :=
-  (A057543.P5843633314234588472.a n : ℤ)
+  (A057543.P9119234087088912604.a n : ℤ)
 
 end
 
@@ -28930,34 +28958,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A060226.anchor (n : ℕ) : (A060226 n : ℚ) = (n ^ n : ℚ) - (n : ℚ) * ((n : ℤ) - 1 : ℚ) ^ ((n : ℤ) - 1 : ℤ)` in `Proof.A060.A060226`. -/
 def A060226.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A060242.P628711798503248840
-
-`(2^n-1)*(4^n-1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A060242.P628711798503248840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((2 ^ n : ℤ) - 1) * ((4 ^ n : ℤ) - 1)
-
-end
-
-end A060242.P628711798503248840
-
-noncomputable section
-
-/-- A060242: a(n) = (2^n - 1)*(4^n - 1).
-
-Offset 0, canonical program `A060242.P628711798503248840`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2^n-1)*(4^n-1)` (program `A060242.P628711798503248840`, by `A060242.P628711798503248840.correct`). Lean does not check the parsing of the name. -/
-def A060242 (n : ℕ) : ℤ :=
-  A060242.P628711798503248840.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2^n-1)*(4^n-1)` (program `A060242.P628711798503248840`, by `A060242.P628711798503248840.correct`). Lean does not check the parsing of the name. -/
-def A060242.provenance : SequenceMachineLib.Provenance := .verified
 

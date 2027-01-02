@@ -49,8 +49,8 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
+import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -4509,7 +4509,7 @@ end A353077.P4892473161078120501
 /-!
 # A353078: Inverse Moebius transform of odd primes.
 
-The programs for A353078, the canonical program `A353078.P7937938695635798735` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353078 has offset 1).
+The programs for A353078, the canonical program `A353078.P7937938695635798735` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353078 has offset 1).
 
 The definition of A353078 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4518,7 +4518,7 @@ The definition of A353078 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A000040(#+1)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353078

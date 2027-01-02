@@ -8383,7 +8383,7 @@ end A100855
 /-!
 # A100856: a(n) = (prime(n) - 1)! + prime(n).
 
-The programs for A100856, the canonical program `A100856.P12179607147672489084` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100856 has offset 1).
+The programs for A100856, the canonical program `A100856.P12179607147672489084` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100856 has offset 1).
 
 The definition of A100856 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(A000040(n+1)-1)!+A000040(n+1)` (program `A100856.P12179607147672489084`, by `A100856.P12179607147672489084.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8392,7 +8392,7 @@ The definition of A100856 is `verified`: the Lean definition is proven equivalen
 
 `(A000040(n+1)-1)!+A000040(n+1)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100856
@@ -10066,7 +10066,7 @@ end A100877.P2779280441814095242
 /-!
 # A100879: a(n) = n^sigma(n).
 
-The programs for A100879, the canonical program `A100879.P18333379165810020226` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100879 has offset 1).
+The programs for A100879, the canonical program `A100879.P18333379165810020226` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100879 has offset 1).
 
 The definition of A100879 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100879.anchor (n : ℕ) : (A100879 (n + 1) : ℚ) = (n + 1 : ℚ) ^ (A000203 (n + 1) : ℤ)` in `Proof.A100.A100879`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10075,7 +10075,7 @@ The definition of A100879 is `verified`: an anchor theorem with a hand-written p
 
 `(n+1)^A000203(n+1)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100879

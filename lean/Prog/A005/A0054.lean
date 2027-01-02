@@ -1889,6 +1889,33 @@ def P13629719920525219099.Spec : Prop :=
 
 end A005420
 
+/-! ## A005420.P18307865672958459263
+
+`A006530(2^(n+2)-1)`
+-/
+
+namespace A005420.P18307865672958459263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (2 ^ (n + 2) - 1)
+
+end
+
+end A005420.P18307865672958459263
+
+namespace A005420
+
+/-- `A006530(2^(n+2)-1)` -/
+def P18307865672958459263.Spec : Prop :=
+  ∀ n, P18307865672958459263.a n = A005420 (n + 2)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P18307865672958459263.correct : P18307865672958459263.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A005420] [A005420.P18307865672958459263.a, A005420.P17976102140661701259.a] [A000225, A000225.P6535533121115206393.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
+
+end A005420
+
 /-!
 # A005421: Number of numbers of complexity n, i.e., that can be built from n ones using + and *, and require at least that many ones.
 
@@ -11245,27 +11272,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A005490.P733869122169601826
-
-/-! ## A005490.P15240282758445635001
-
-`∑[Δ[A347420(n)]]`
--/
-
-namespace A005490.P15240282758445635001
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A347420 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A005490.P15240282758445635001
 
 /-! ## A005490.P8510434540509182955
 

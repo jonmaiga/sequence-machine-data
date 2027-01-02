@@ -3166,7 +3166,7 @@ def P8369332814574122474.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8369332814574122474.correct : P8369332814574122474.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A060229] [A060229.P8369332814574122474.a, A060229.P2803371139708944737.f1, A060229.P2803371139708944737.f2, A060229.P2803371139708944737.a] [A001359, A001359.P8865495035699438537.a, A030433, A030433.P5160408850318071491.a, A282326, A282326.P2518890365526221914.a, A077800, A077800.P16009445446139691322.a, A102700, A102700.P373409811137575195.a, A096281, A096281.P9870488552655544131.a, A105042, A105042.P10666840312701966561.f1, A105042.P10666840312701966561.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a]
+  sequence_tactic Tactics.keepers_merged_references [A060229] [A060229.P8369332814574122474.a, A060229.P2803371139708944737.f1, A060229.P2803371139708944737.f2, A060229.P2803371139708944737.a] [A001359, A001359.P6694703919863420206.a, A030433, A030433.P5160408850318071491.a, A282326, A282326.P2518890365526221914.a, A077800, A077800.P16009445446139691322.a, A102700, A102700.P373409811137575195.a, A096281, A096281.P9870488552655544131.a, A105042, A105042.P10666840312701966561.f1, A105042.P10666840312701966561.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a]
 
 end A060229
 
@@ -5695,7 +5695,7 @@ end A060239.P5338062870854177225
 /-!
 # A060242: a(n) = (2^n - 1)*(4^n - 1).
 
-The programs for A060242, the canonical program `A060242.P628711798503248840` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060242 has offset 0).
+The programs for A060242, the canonical program `A060242.P628711798503248840` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060242 has offset 0).
 
 The definition of A060242 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2^n-1)*(4^n-1)` (program `A060242.P628711798503248840`, by `A060242.P628711798503248840.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5704,7 +5704,7 @@ The definition of A060242 is `verified`: the Lean definition is proven equivalen
 
 `(2^n-1)*(4^n-1)`
 
-The canonical program, it is in `Seq.B000.C011`.
+The canonical program, it is in `Seq.B000.C012`.
 -/
 
 namespace A060242
@@ -9128,26 +9128,26 @@ The programs for A060265, the canonical program `A060265.P16861797515286908946` 
 The definition of A060265 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A060265.P9470967359991943160
+/-! ## A060265.P3987850762543156333
 
-`A007917(2*(n+2))`
+`A007917(2*(n+2)-1)`
 -/
 
-namespace A060265.P9470967359991943160
+namespace A060265.P3987850762543156333
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007917 (2 * (n + 2))
+  A007917 (2 * (n + 2) - 1)
 
 end
 
-end A060265.P9470967359991943160
+end A060265.P3987850762543156333
 
 namespace A060265
 
-/-- `A007917(2*(n+2))` -/
-def P9470967359991943160.Spec : Prop :=
-  ∀ n, P9470967359991943160.a n = A060265 (n + 2)
+/-- `A007917(2*(n+2)-1)` -/
+def P3987850762543156333.Spec : Prop :=
+  ∀ n, P3987850762543156333.a n = A060265 (n + 2)
 
 end A060265
 

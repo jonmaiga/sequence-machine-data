@@ -4191,24 +4191,6 @@ end
 
 end A366844.P6431638985423839319
 
-/-! ## A366844.P9480292290994279010
-
-`A390420(Δ[n²])%3`
--/
-
-namespace A366844.P9480292290994279010
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A390420 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat) 3
-
-end
-
-end A366844.P9480292290994279010
-
 /-! ## A366844.P17741435882614380200
 
 `A115201(A064154(n+1))`

@@ -3352,32 +3352,6 @@ def P16996190484893506409.Spec : Prop :=
 
 end A187322
 
-/-! ## A187322.P5997481266032447808
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=0, a(2)=2, a(3)=1, a(4)=2`
--/
-
-namespace A187322.P5997481266032447808
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 2, 1, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A187322.P5997481266032447808
-
-namespace A187322
-
-/-- `∑[a(n-4)]` -/
-def P5997481266032447808.Spec : Prop :=
-  ∀ n, (P5997481266032447808.a n : ℤ) = A187322 n
-
-end A187322
-
 /-! ## A187322.P5849241491426735784
 
 `floor((xor(1, 5*n)-1)/4)`
@@ -4406,32 +4380,6 @@ def P10658227618639938710.Spec : Prop :=
 
 end A187326
 
-/-! ## A187326.P17751324285640639833
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=0, a(2)=2, a(3)=1, a(4)=3`
--/
-
-namespace A187326.P17751324285640639833
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 2, 1, 3] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A187326.P17751324285640639833
-
-namespace A187326
-
-/-- `∑[a(n-4)]` -/
-def P17751324285640639833.Spec : Prop :=
-  ∀ n, (P17751324285640639833.a n : ℤ) = A187326 n
-
-end A187326
-
 /-! ## A187326.P12307459151423047288
 
 `(gcd(4, n)+3*n)/2-2`
@@ -4720,32 +4668,6 @@ namespace A187327
 /-- `6+a(n-5)` -/
 def P10791227502575811567.Spec : Prop :=
   ∀ n, (P10791227502575811567.a n : ℤ) = A187327 n
-
-end A187327
-
-/-! ## A187327.P13553488457992409530
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=1, a(5)=3`
--/
-
-namespace A187327.P13553488457992409530
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 1, 1, 3] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A187327.P13553488457992409530
-
-namespace A187327
-
-/-- `∑[a(n-5)]` -/
-def P13553488457992409530.Spec : Prop :=
-  ∀ n, (P13553488457992409530.a n : ℤ) = A187327 n
 
 end A187327
 
@@ -6425,32 +6347,6 @@ def P3002522090681983905.Spec : Prop :=
 
 end A187331
 
-/-! ## A187331.P8221607480597892050
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=2, a(4)=4`
--/
-
-namespace A187331.P8221607480597892050
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 2, 4] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A187331.P8221607480597892050
-
-namespace A187331
-
-/-- `∑[a(n-4)]` -/
-def P8221607480597892050.Spec : Prop :=
-  ∀ n, (P8221607480597892050.a n : ℤ) = A187331 n
-
-end A187331
-
 /-! ## A187331.P2648830887126000830
 
 `∑[4^(n%2)]-4/gcd(4, n)`
@@ -7342,32 +7238,6 @@ def P6179111134106888956.Spec : Prop :=
 
 end A187333
 
-/-! ## A187333.P12244866739089414656
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=0, a(2)=2, a(3)=2, a(4)=2, a(5)=4`
--/
-
-namespace A187333.P12244866739089414656
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 2, 2, 2, 4] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A187333.P12244866739089414656
-
-namespace A187333
-
-/-- `∑[a(n-5)]` -/
-def P12244866739089414656.Spec : Prop :=
-  ∀ n, (P12244866739089414656.a n : ℤ) = A187333 n
-
-end A187333
-
 /-! ## A187333.P1223930314624598695
 
 `2*n-gcd(10, 2*n)%5`
@@ -7651,32 +7521,6 @@ namespace A187334
 /-- `a(n-5)+15` -/
 def P16064379249954887131.Spec : Prop :=
   ∀ n, (P16064379249954887131.a n : ℤ) = A187334 n
-
-end A187334
-
-/-! ## A187334.P8472969010834618944
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=3, a(4)=3, a(5)=5`
--/
-
-namespace A187334.P8472969010834618944
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 3, 3, 5] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A187334.P8472969010834618944
-
-namespace A187334
-
-/-- `∑[a(n-5)]` -/
-def P8472969010834618944.Spec : Prop :=
-  ∀ n, (P8472969010834618944.a n : ℤ) = A187334 n
 
 end A187334
 
@@ -13371,7 +13215,7 @@ end A187362
 /-!
 # A187364: Trisection of A000984 (central binomial coefficients): binomial(2(3n+1),3n+1)/2, n>=0.
 
-The programs for A187364, the canonical program `A187364.P14292930378940509851` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187364 has offset 0).
+The programs for A187364, the canonical program `A187364.P11556725099099655231` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187364 has offset 0).
 
 The definition of A187364 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -13402,20 +13246,20 @@ def P9494141776109112663.Spec : Prop :=
 
 end A187364
 
-/-! ## A187364.P14292930378940509851
+/-! ## A187364.P11556725099099655231
 
-`C(2*3*n+1, 3*n)`
+`C(2*3*n+1, 3*n+1)`
 
 The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A187364
 
-/-- `C(2*3*n+1, 3*n)` -/
-def P14292930378940509851.Spec : Prop :=
-  ∀ n, (P14292930378940509851.a n : ℤ) = A187364 n
+/-- `C(2*3*n+1, 3*n+1)` -/
+def P11556725099099655231.Spec : Prop :=
+  ∀ n, (P11556725099099655231.a n : ℤ) = A187364 n
 
-theorem P14292930378940509851.correct : P14292930378940509851.Spec := by
+theorem P11556725099099655231.correct : P11556725099099655231.Spec := by
   intro n
   simp only [A187364]
 
@@ -13515,7 +13359,7 @@ def P12047212166199396973.Spec : Prop :=
 
 /-- Found by the tactic `offset_window_closers`. -/
 theorem P12047212166199396973.correct : P12047212166199396973.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A187364] [A187364.P12047212166199396973.a, A187364.P14292930378940509851.a] []
+  sequence_tactic Tactics.offset_window_closers [A187364] [A187364.P12047212166199396973.a, A187364.P11556725099099655231.a] []
 
 end A187364
 
@@ -13565,7 +13409,7 @@ def P4257008398516709904.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4257008398516709904.correct : P4257008398516709904.Spec := by
-  sequence_tactic Tactics.unfold_references [A187364] [A187364.P4257008398516709904.a, A187364.P14292930378940509851.a] [A010763, A010763.P16190016592179271421.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A187364] [A187364.P4257008398516709904.a, A187364.P11556725099099655231.a] [A010763, A010763.P16190016592179271421.a] {features := ["choose"]}
 
 end A187364
 

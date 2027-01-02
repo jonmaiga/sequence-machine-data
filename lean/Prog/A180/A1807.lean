@@ -614,36 +614,6 @@ theorem P9731974938972155115.correct : P9731974938972155115.Spec := by
 
 end A180713
 
-/-! ## A180713.P3799834230869975920
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=4, a(2)=2, a(3)=5, a(4)=1`
--/
-
-namespace A180713.P3799834230869975920
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 4, 2, 5, 1] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A180713.P3799834230869975920
-
-namespace A180713
-
-/-- `∑[a(n-4)]` -/
-def P3799834230869975920.Spec : Prop :=
-  ∀ n, (P3799834230869975920.a n : ℤ) = A180713 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3799834230869975920.correct : P3799834230869975920.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A180713] [A180713.P3799834230869975920.f1, A180713.P3799834230869975920.a, A180713.P7632895049826476937.a] [A131743, A131743.P15251528054321007648.a]
-
-end A180713
-
 /-! ## A180713.P4663033563854841748
 
 `log2(gcd(4, n+1))+3*n`
@@ -1822,26 +1792,26 @@ theorem P9375854494318249923.correct : P9375854494318249923.Spec := by
 
 end A180724
 
-/-! ## A180724.P13336819120972798648
+/-! ## A180724.P9824398932642136123
 
-`(n+2)²+A007917((n+2)²)`
+`(n+2)²+A007917((n+2)²-1)`
 -/
 
-namespace A180724.P13336819120972798648
+namespace A180724.P9824398932642136123
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n + 2) ^ 2 : ℤ) + A007917 ((n + 2) ^ 2)
+  ((n + 2) ^ 2 : ℤ) + A007917 ((n + 2) ^ 2 - 1)
 
 end
 
-end A180724.P13336819120972798648
+end A180724.P9824398932642136123
 
 namespace A180724
 
-/-- `(n+2)²+A007917((n+2)²)` -/
-def P13336819120972798648.Spec : Prop :=
-  ∀ n, P13336819120972798648.a n = A180724 (n + 2)
+/-- `(n+2)²+A007917((n+2)²-1)` -/
+def P9824398932642136123.Spec : Prop :=
+  ∀ n, P9824398932642136123.a n = A180724 (n + 2)
 
 end A180724
 

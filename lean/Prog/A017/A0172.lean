@@ -32655,7 +32655,7 @@ end A017293
 /-!
 # A017294: a(n) = (10*n + 2)^2.
 
-The programs for A017294, the canonical program `A017294.P377073045484030866` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017294 has offset 0).
+The programs for A017294, the canonical program `A017294.P377073045484030866` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017294 has offset 0).
 
 The definition of A017294 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10*n+2)²` (program `A017294.P377073045484030866`, by `A017294.P377073045484030866.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -32664,7 +32664,7 @@ The definition of A017294 is `verified`: the Lean definition is proven equivalen
 
 `(10*n+2)²`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A017294

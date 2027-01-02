@@ -1457,21 +1457,6 @@ end
 
 end A144407.P15157535009575563340
 
-/-! ## A144407.P1375295430610118140
-
-`A058529(n+2)*A058529(n+1+1)`
--/
-
-namespace A144407.P1375295430610118140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058529 (n + 2) * A058529 (n + 1 + 1)
-
-end
-
-end A144407.P1375295430610118140
-
 /-! ## A144407.P11430926803217381865
 
 `A253408(n+3)²`
@@ -3768,7 +3753,7 @@ end A144417.P11146520130012649720
 /-!
 # A144419: Primes of the form prime(k) - 2*k (terms can be repeated).
 
-The programs for A144419, the canonical program `A144419.P7004838141369626204` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144419 has offset 1).
+The programs for A144419, the canonical program `A144419.P7004838141369626204` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144419 has offset 1).
 
 The definition of A144419 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1943 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3803,7 +3788,7 @@ end A144419
 
 `p?[Δ[A135267(n+1)]]`
 
-The canonical program, it is in `Seq.B004.C002`.
+The canonical program, it is in `Seq.B004.C001`.
 -/
 
 namespace A144419
@@ -4834,36 +4819,6 @@ def P15657421324113036226.Spec : Prop :=
 
 end A144429
 
-/-! ## A144429.P7000304006421565524
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2, a(5)=3`
--/
-
-namespace A144429.P7000304006421565524
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 1, 1, 2, 3] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A144429.P7000304006421565524
-
-namespace A144429
-
-/-- `∑[a(n-3)]` -/
-def P7000304006421565524.Spec : Prop :=
-  ∀ n, (P7000304006421565524.a n : ℤ) = A144429 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P7000304006421565524.correct : P7000304006421565524.Spec := by
-  sequence_tactic Tactics.keepers_merged [A144429] [A144429.P7000304006421565524.f1, A144429.P7000304006421565524.a, A144429.P14733041582403829773.a] []
-
-end A144429
-
 /-! ## A144429.P13143023304712754327
 
 `eq[1, gcd((1-n)%3, n)]+1`
@@ -5230,36 +5185,6 @@ def P375800706036090337.Spec : Prop :=
 theorem P375800706036090337.correct : P375800706036090337.Spec := by
   intro n
   simp only [A144430, Nat.add_sub_cancel]
-
-end A144430
-
-/-! ## A144430.P8880153282521844713
-
-`∑[a(n-3)]` with `a(0)=2, a(1)=1, a(2)=1, a(3)=1, a(4)=2, a(5)=3`
--/
-
-namespace A144430.P8880153282521844713
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 1, 1, 2, 3] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A144430.P8880153282521844713
-
-namespace A144430
-
-/-- `∑[a(n-3)]` -/
-def P8880153282521844713.Spec : Prop :=
-  ∀ n, (P8880153282521844713.a n : ℤ) = A144430 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8880153282521844713.correct : P8880153282521844713.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A144430] [A144430.P8880153282521844713.f1, A144430.P8880153282521844713.a, A144430.P375800706036090337.a] [A144429, A144429.P14733041582403829773.a]
 
 end A144430
 
@@ -7251,26 +7176,26 @@ def P14554718737342184540.Spec : Prop :=
 
 end A144448
 
-/-! ## A144448.P2347593069389687582
+/-! ## A144448.P7627301723933587081
 
-`A061039(2*n+3)`
+`A061039(2*(n+1)+1)`
 -/
 
-namespace A144448.P2347593069389687582
+namespace A144448.P7627301723933587081
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061039 (2 * n + 3)
+  A061039 (2 * (n + 1) + 1)
 
 end
 
-end A144448.P2347593069389687582
+end A144448.P7627301723933587081
 
 namespace A144448
 
-/-- `A061039(2*n+3)` -/
-def P2347593069389687582.Spec : Prop :=
-  ∀ n, P2347593069389687582.a n = A144448 (n + 1)
+/-- `A061039(2*(n+1)+1)` -/
+def P7627301723933587081.Spec : Prop :=
+  ∀ n, P7627301723933587081.a n = A144448 (n + 1)
 
 end A144448
 
@@ -12448,46 +12373,17 @@ end A144482.P108879854515631886
 /-!
 # A144483: A144481(4n-3).
 
-The programs for A144483, the canonical program `A144483.P3915174990611328427` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144483 has offset 1).
+The programs for A144483, the canonical program `A144483.P16159891087040551368` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144483 has offset 1).
 
-The definition of A144483 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A144481(4*n+1)` (program `A144483.P3915174990611328427`, by `A144483.P3915174990611328427.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A144483 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A144481(4*(n+1)-3)` (program `A144483.P16159891087040551368`, by `A144483.P16159891087040551368.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A144483.P3915174990611328427
-
-`A144481(4*n+1)`
-
-The canonical program, it is in `Seq.B002.C004`.
--/
-
-namespace A144483
-
-/-- `A144481(4*n+1)` -/
-def P3915174990611328427.Spec : Prop :=
-  ∀ n, P3915174990611328427.a n = A144483 (n + 1)
-
-theorem P3915174990611328427.correct : P3915174990611328427.Spec := by
-  intro n
-  simp only [A144483, Nat.add_sub_cancel]
-
-end A144483
 
 /-! ## A144483.P16159891087040551368
 
 `A144481(4*(n+1)-3)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B002.C004`.
 -/
-
-namespace A144483.P16159891087040551368
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144481 (4 * (n + 1) - 3)
-
-end
-
-end A144483.P16159891087040551368
 
 namespace A144483
 
@@ -12495,9 +12391,9 @@ namespace A144483
 def P16159891087040551368.Spec : Prop :=
   ∀ n, P16159891087040551368.a n = A144483 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
 theorem P16159891087040551368.correct : P16159891087040551368.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A144483] [A144483.P16159891087040551368.a, A144483.P3915174990611328427.a] [A144481, A144481.P15102508255709043975.a, A078371, A078371.P2557264616226656584.a]
+  intro n
+  simp only [A144483, Nat.add_sub_cancel]
 
 end A144483
 
@@ -12522,9 +12418,9 @@ namespace A144483
 def P6642406313234210644.Spec : Prop :=
   ∀ n, (P6642406313234210644.a n : ℤ) = A144483 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P6642406313234210644.correct : P6642406313234210644.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A144483] [A144483.P6642406313234210644.a, A144483.P3915174990611328427.a] [A144481, A144481.P15102508255709043975.a, A078371, A078371.P2557264616226656584.a]
+  sequence_tactic Tactics.unfold_grind_references [A144483] [A144483.P6642406313234210644.a, A144483.P16159891087040551368.a] [A144481, A144481.P15102508255709043975.a, A078371, A078371.P2557264616226656584.a]
 
 end A144483
 

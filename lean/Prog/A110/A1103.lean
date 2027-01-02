@@ -110,6 +110,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
@@ -8275,6 +8276,10 @@ namespace A110349
 def P14356143013874066898.Spec : Prop :=
   ∀ n, P14356143013874066898.a n = A110349 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P14356143013874066898.correct : P14356143013874066898.Spec := by
+  sequence_tactic Tactics.common_recurrence [A110349] [A110349.P14356143013874066898.f1, A110349.P14356143013874066898.a, A110349.P15180403928101657067.a] [A064455, A064455.P3714870622696839645.a] {expansion := "canonical", numerator := [1, 4, 2, 1], denominator := [1, -1, -2, 2, 1, -1], common := [1, -1, -2, 2, 1, -1], part := [1, 0, -2, 0, 1], cofactor := [1], base := 5, partial_sum := 1, terms := [[[1, 3], [1, 0, -2, 0, 1], [1], 1, 1, []]]}
+
 end A110349
 
 /-! ## A110349.P18157602968579930008
@@ -11462,27 +11467,50 @@ end A110383
 /-!
 # A110384: a(1) = 1; a(n+1) = a(n)*(a(n) + n).
 
-The programs for A110384, the canonical program `A110384.P17260831095699422876` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110384 has offset 1).
+The programs for A110384, the canonical program `A110384.P1583658418375891970` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110384 has offset 1).
 
 The definition of A110384 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A110384.P17260831095699422876
+/-! ## A110384.P1583658418375891970
 
-`a(n-1)*(a(n-1)+n)` with `a(0)=1`
+`a(n-1)*(a(n-1)+n+1-1)` with `a(0)=1`
 
 The canonical program, it is in `Seq.B000.C020`.
 -/
 
 namespace A110384
 
+/-- `a(n-1)*(a(n-1)+n+1-1)` -/
+def P1583658418375891970.Spec : Prop :=
+  ∀ n, P1583658418375891970.a n = A110384 (n + 1)
+
+theorem P1583658418375891970.correct : P1583658418375891970.Spec := by
+  intro n
+  simp only [A110384, Nat.add_sub_cancel]
+
+end A110384
+
+/-! ## A110384.P17260831095699422876
+
+`a(n-1)*(a(n-1)+n)` with `a(0)=1`
+-/
+
+namespace A110384.P17260831095699422876
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) * (a (n - 1) + n)
+
+end
+
+end A110384.P17260831095699422876
+
+namespace A110384
+
 /-- `a(n-1)*(a(n-1)+n)` -/
 def P17260831095699422876.Spec : Prop :=
   ∀ n, (P17260831095699422876.a n : ℤ) = A110384 (n + 1)
-
-theorem P17260831095699422876.correct : P17260831095699422876.Spec := by
-  intro n
-  simp only [A110384, Nat.add_sub_cancel]
 
 end A110384
 
@@ -11532,6 +11560,10 @@ namespace A110384
 def P11317932981535085605.Spec : Prop :=
   ∀ n, P11317932981535085605.a n = A110384 (n + 1)
 
+/-- Found by the tactic `unfold_grind`. -/
+theorem P11317932981535085605.correct : P11317932981535085605.Spec := by
+  sequence_tactic Tactics.unfold_grind [A110384] [A110384.P11317932981535085605.a, A110384.P1583658418375891970.a] []
+
 end A110384
 
 /-! ## A110384.P3027486790325831683
@@ -11557,28 +11589,9 @@ namespace A110384
 def P3027486790325831683.Spec : Prop :=
   ∀ n, P3027486790325831683.a n = A110384 (n + 1)
 
-end A110384
-
-/-! ## A110384.P13262681991682154278
-
-`abs(xor(-n, a(n-1)))*a(n-1)` with `a(0)=1`
--/
-
-namespace A110384.P13262681991682154278
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  |Int.xor (-(n : ℤ)) (a (n - 1))| * a (n - 1)
-
-end
-
-end A110384.P13262681991682154278
-
-namespace A110384
-
-/-- `abs(xor(-n, a(n-1)))*a(n-1)` -/
-def P13262681991682154278.Spec : Prop :=
-  ∀ n, P13262681991682154278.a n = A110384 (n + 1)
+/-- Found by the tactic `unfold_grind`. -/
+theorem P3027486790325831683.correct : P3027486790325831683.Spec := by
+  sequence_tactic Tactics.unfold_grind [A110384] [A110384.P3027486790325831683.a, A110384.P1583658418375891970.a] []
 
 end A110384
 

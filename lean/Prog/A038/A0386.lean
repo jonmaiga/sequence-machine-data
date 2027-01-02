@@ -16596,10 +16596,6 @@ namespace A038697
 def P15951780587578401299.Spec : Prop :=
   ∀ n, P15951780587578401299.a n = A038697 n
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P15951780587578401299.correct : P15951780587578401299.Spec := by
-  sequence_tactic Tactics.unfold_references [A038697] [A038697.P15951780587578401299.a, A038697.P8064279646356004251.a] [A001700, A001700.P11212155124506223364.a] {features := ["zpow", "choose"]}
-
 end A038697
 
 /-! ## A038697.P7972908225119144099

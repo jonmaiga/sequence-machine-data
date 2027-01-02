@@ -96,7 +96,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
@@ -6628,35 +6627,6 @@ def P3811081529198837784.Spec : Prop :=
 theorem P3811081529198837784.correct : P3811081529198837784.Spec := by
   intro n
   simp only [A124087, Nat.add_sub_cancel]
-
-end A124087
-
-/-! ## A124087.P11149973726019711341
-
-`∑[Δ[A115133(n)]]`
--/
-
-namespace A124087.P11149973726019711341
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115133 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A124087.P11149973726019711341
-
-namespace A124087
-
-/-- `∑[Δ[A115133(n)]]` -/
-def P11149973726019711341.Spec : Prop :=
-  ∀ n, P11149973726019711341.a n = A124087 (n + 15)
 
 end A124087
 

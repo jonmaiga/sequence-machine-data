@@ -7409,9 +7409,9 @@ namespace A052762
 def P7145892844047837193.Spec : Prop :=
   ∀ n, P7145892844047837193.a n = (A052762 n : ℚ)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P7145892844047837193.correct : P7145892844047837193.Spec := by
-  sequence_tactic Tactics.unfold_references [A052762] [A052762.P7145892844047837193.a, A052762.P17182617027547716710.a] [A134175, A134175.P6211711537471988831.a] {features := []}
+  sequence_tactic Tactics.keepers_merged_references [A052762] [A052762.P7145892844047837193.a, A052762.P17182617027547716710.a] [A134175, A134175.P12602891025654694779.a]
 
 end A052762
 

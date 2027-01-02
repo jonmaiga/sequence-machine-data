@@ -1436,32 +1436,6 @@ def P2251062442645378634.Spec : Prop :=
 
 end A048106
 
-/-! ## A048106.P9933093869018645685
-
-`∏{p}[n+1, 2]-A048105(n+1)`
--/
-
-namespace A048106.P9933093869018645685
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - A048105 (n + 1)
-
-end
-
-end A048106.P9933093869018645685
-
-namespace A048106
-
-/-- `∏{p}[n+1, 2]-A048105(n+1)` -/
-def P9933093869018645685.Spec : Prop :=
-  ∀ n, P9933093869018645685.a n = A048106 (n + 1)
-
-end A048106
-
 /-! ## A048106.P1981914233340463199
 
 `∑{d}[n+1, -(-1)^A008683(#)]`
@@ -12498,29 +12472,6 @@ theorem P4544986144483275083.correct : P4544986144483275083.Spec := by
 
 end A048162
 
-/-! ## A048162.P4557919911081076998
-
-`A000032(n)+a(2)` with `a(0)=1, a(1)=1, a(2)=2`
--/
-
-namespace A048162.P4557919911081076998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2] fun n a =>
-  A000032 n + a 2
-
-end
-
-end A048162.P4557919911081076998
-
-namespace A048162
-
-/-- `A000032(n)+a(2)` -/
-def P4557919911081076998.Spec : Prop :=
-  ∀ n, P4557919911081076998.a n = A048162 n
-
-end A048162
-
 /-! ## A048162.P9768508057438332679
 
 `Δ[A000032(n+1)]+3%(n+1)-1`
@@ -12601,26 +12552,26 @@ The programs for A048163, the canonical program `A048163.P14216558959593657210` 
 The definition of A048163 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A048163.P13783350083776273505
+/-! ## A048163.P2014623231627560474
 
-`A266695(2*n)`
+`A266695(2*(n+1)-2)`
 -/
 
-namespace A048163.P13783350083776273505
+namespace A048163.P2014623231627560474
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A266695 (2 * n)
+  A266695 (2 * (n + 1) - 2)
 
 end
 
-end A048163.P13783350083776273505
+end A048163.P2014623231627560474
 
 namespace A048163
 
-/-- `A266695(2*n)` -/
-def P13783350083776273505.Spec : Prop :=
-  ∀ n, P13783350083776273505.a n = A048163 (n + 1)
+/-- `A266695(2*(n+1)-2)` -/
+def P2014623231627560474.Spec : Prop :=
+  ∀ n, P2014623231627560474.a n = A048163 (n + 1)
 
 end A048163
 

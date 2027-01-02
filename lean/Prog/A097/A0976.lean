@@ -957,21 +957,6 @@ end A097607.P648837399082514556
 The programs for A097608, there is no canonical definition to state claims against.
 -/
 
-/-! ## A097608.P676253507276582954
-
-`A137752(A313988(n))%6`
--/
-
-namespace A097608.P676253507276582954
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A137752 (A313988 n).toNat) 6
-
-end
-
-end A097608.P676253507276582954
-
 /-! ## A097608.P4325836334526776431
 
 `A351837(A206417(n+4)-1+n)%A143976(n+3)`

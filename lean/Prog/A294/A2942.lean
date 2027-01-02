@@ -109,7 +109,6 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -3986,44 +3985,17 @@ end A294237
 /-!
 # A294238: Sum of the parts in the partitions of n into two parts with smaller part nonsquarefree.
 
-The programs for A294238, the canonical program `A294238.P4005406964197566576` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294238 has offset 1).
+The programs for A294238, the canonical program `A294238.P14426607928353577179` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A294238 has offset 1).
 
 The definition of A294238 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A294238.P4005406964197566576
-
-`∑[Δ[n*A294234(n)]]`
-
-The canonical program, it is in `Seq.B002.C006`.
--/
-
-namespace A294238
-
-/-- `∑[Δ[n*A294234(n)]]` -/
-def P4005406964197566576.Spec : Prop :=
-  ∀ n, P4005406964197566576.a n = A294238 (n + 1)
-
-theorem P4005406964197566576.correct : P4005406964197566576.Spec := by
-  intro n
-  simp only [A294238, Nat.add_sub_cancel]
-
-end A294238
-
 /-! ## A294238.P14426607928353577179
 
 `(1+n)*A294234(1+n)`
+
+The canonical program, it is in `Seq.B002.C006`.
 -/
-
-namespace A294238.P14426607928353577179
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (1 + n : ℤ) * A294234 (1 + n)
-
-end
-
-end A294238.P14426607928353577179
 
 namespace A294238
 
@@ -4031,9 +4003,9 @@ namespace A294238
 def P14426607928353577179.Spec : Prop :=
   ∀ n, P14426607928353577179.a n = A294238 (n + 1)
 
-/-- Found by the tactic `offset_window_closers`. -/
 theorem P14426607928353577179.correct : P14426607928353577179.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A294238] [A294238.P14426607928353577179.a, A294238.P4005406964197566576.f2, A294238.P4005406964197566576.f1, A294238.P4005406964197566576.a] []
+  intro n
+  simp only [A294238, Nat.add_sub_cancel]
 
 end A294238
 

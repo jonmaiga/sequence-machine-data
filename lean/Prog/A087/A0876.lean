@@ -207,24 +207,6 @@ end A087603
 The programs for A087604, there is no canonical definition to state claims against.
 -/
 
-/-! ## A087604.P7656697510944118197
-
-`dr(Δ[A271299(a(n-3))])²%7` with `a(0)=0, a(1)=1, a(2)=0, a(3)=0`
--/
-
-namespace A087604.P7656697510944118197
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 0, 0] fun n f1 =>
-  A271299 (f1 (n - 3)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (f1 (n + 1) - f1 n) ^ 2 % 7
-
-end
-
-end A087604.P7656697510944118197
-
 /-! ## A087604.P2744235672268382574
 
 `A122606(A154117(n))`

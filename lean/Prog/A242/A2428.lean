@@ -44,6 +44,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C004
@@ -1210,16 +1211,16 @@ end A242848.P18430692071760360169
 /-!
 # A242849: Triangle read by rows: T(n,k) = A060828(n)/(A060828(k) * A060828(n-k)).
 
-The programs for A242849, the canonical program `A242849.P11065894602312194591` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242849 has offset 0).
+The programs for A242849, the canonical program `A242849.P11065894602312194591` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A242849 has offset 0).
 
-The definition of A242849 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A060828, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A242849 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A242849.P11065894602312194591
 
 `A060828(row(n))/(A060828(col(n))*A060828(row(n)-col(n)))`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A242849
@@ -4264,21 +4265,6 @@ end A242894.P16782654096212131297
 
 The programs for A242896, there is no canonical definition to state claims against.
 -/
-
-/-! ## A242896.P11017098487816816703
-
-`A029275(A062392(n))%4`
--/
-
-namespace A242896.P11017098487816816703
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A029275 (A062392 n).toNat) 4
-
-end
-
-end A242896.P11017098487816816703
 
 /-! ## A242896.P16753847785873359828
 

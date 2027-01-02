@@ -6598,21 +6598,6 @@ end
 
 end A307296.P10712340187081757687
 
-/-! ## A307296.P1954575557615677160
-
-`(A004489(n)*A133687(A133687(n)))%9`
--/
-
-namespace A307296.P1954575557615677160
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004489 n * A133687 (A133687 n).toNat) 9
-
-end
-
-end A307296.P1954575557615677160
-
 /-!
 # A307297: Array read by antidiagonals: Sprague-Grundy values for the game NimHof with 4 rules [1,0], [2,1], [3,3], [0,1].
 

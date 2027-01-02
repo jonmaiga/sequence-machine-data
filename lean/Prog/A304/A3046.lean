@@ -45,6 +45,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C008
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
@@ -4978,27 +4979,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A304650.P4941924791291914604
-
-/-! ## A304650.P17077154782809117686
-
-`∏{p}[n+1, 2]-1-A325616(∏{e}[n+1, C(2*#, #)])`
--/
-
-namespace A304650.P17077154782809117686
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - 1 - A325616 (∏ p ∈ Nat.primeFactors (f2 n), Nat.choose (2 * Nat.factorization (f2 n) p) (Nat.factorization (f2 n) p))
-
-end
-
-end A304650.P17077154782809117686
 
 /-! ## A304650.P18118540764377368636
 

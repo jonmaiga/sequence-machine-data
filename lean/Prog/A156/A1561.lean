@@ -3470,33 +3470,6 @@ theorem P3179522873226950296.correct : P3179522873226950296.Spec := by
 
 end A156127
 
-/-! ## A156127.P12906069089076057734
-
-`4-(1-a(n-1)-a(n-1))` with `a(0)=4`
--/
-
-namespace A156127.P12906069089076057734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  4 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A156127.P12906069089076057734
-
-namespace A156127
-
-/-- `4-(1-a(n-1)-a(n-1))` -/
-def P12906069089076057734.Spec : Prop :=
-  ∀ n, P12906069089076057734.a n = A156127 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P12906069089076057734.correct : P12906069089076057734.Spec := by
-  sequence_tactic Tactics.recursion_induction [A156127] [A156127.P12906069089076057734.a, A156127.P15965805001650796563.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A156127
-
 /-! ## A156127.P18302525830093574517
 
 `A133257(2*n)`

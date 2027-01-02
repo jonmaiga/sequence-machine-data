@@ -49,6 +49,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -67,6 +68,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -9921,59 +9923,27 @@ end A074784
 /-!
 # A074787: Sum of squares of the number of unitary divisors of k from 1 to n.
 
-The programs for A074787, the canonical program `A074787.P9804747614210587281` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074787 has offset 1).
+The programs for A074787, the canonical program `A074787.P1309848571624635711` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074787 has offset 1).
 
 The definition of A074787 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A074787.P9804747614210587281
+/-! ## A074787.P1309848571624635711
 
-`∑[∏{p}[n+1, 2²]]`
+`∑[∏{e}[∏{p}[n+1, #], #+3]]`
 
 The canonical program, it is in `Seq.B000.C014`.
 -/
 
 namespace A074787
 
-/-- `∑[∏{p}[n+1, 2²]]` -/
-def P9804747614210587281.Spec : Prop :=
-  ∀ n, (P9804747614210587281.a n : ℤ) = A074787 (n + 1)
-
-theorem P9804747614210587281.correct : P9804747614210587281.Spec := by
-  intro n
-  simp only [A074787, Nat.add_sub_cancel]
-
-end A074787
-
-/-! ## A074787.P1309848571624635711
-
-`∑[∏{e}[∏{p}[n+1, #], #+3]]`
--/
-
-namespace A074787.P1309848571624635711
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f3 n), p
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f2 n), (Nat.factorization (f2 n) p + 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A074787.P1309848571624635711
-
-namespace A074787
-
 /-- `∑[∏{e}[∏{p}[n+1, #], #+3]]` -/
 def P1309848571624635711.Spec : Prop :=
   ∀ n, (P1309848571624635711.a n : ℤ) = A074787 (n + 1)
+
+theorem P1309848571624635711.correct : P1309848571624635711.Spec := by
+  intro n
+  simp only [A074787, Nat.add_sub_cancel]
 
 end A074787
 

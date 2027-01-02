@@ -3,8 +3,8 @@
   "ps": [
     {
       "a": "Michel Marcus",
-      "d": "2026-10-19",
-      "ix": "n+1+floor(log(n+2+floor(log(n+1))))",
+      "d": "2027-01-01",
+      "ix": "n+1+floor(log(n+2+floor(log(n+2))))",
       "mt": 10000,
       "px": [
         "n",
@@ -14,7 +14,7 @@
         "2",
         "+",
         "n",
-        "1",
+        "2",
         "+",
         "log",
         "floor",

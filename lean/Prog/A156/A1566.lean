@@ -4695,29 +4695,6 @@ The programs for A156641, the canonical program `A156641.P15244691751198412398` 
 The definition of A156641 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156641.anchor (n : ℕ) : (A156641 n : ℚ) = (13 * ((100 ^ (n + 1) : ℤ) - 1) : ℚ) / 99` in `Proof.A156.A156641`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A156641.P17900009512747102704
-
-`13*A094028(n)`
--/
-
-namespace A156641.P17900009512747102704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  13 * A094028 n
-
-end
-
-end A156641.P17900009512747102704
-
-namespace A156641
-
-/-- `13*A094028(n)` -/
-def P17900009512747102704.Spec : Prop :=
-  ∀ n, P17900009512747102704.a n = A156641 n
-
-end A156641
-
 /-! ## A156641.P15244691751198412398
 
 `13*(100^(n+1)-1)/99`
@@ -4814,6 +4791,29 @@ namespace A156641
 /-- `13*(∑[record[or(1, (-10)^n)]]-n)` -/
 def P14255110314203057340.Spec : Prop :=
   ∀ n, P14255110314203057340.a n = A156641 n
+
+end A156641
+
+/-! ## A156641.P17900009512747102704
+
+`13*A094028(n)`
+-/
+
+namespace A156641.P17900009512747102704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  13 * A094028 n
+
+end
+
+end A156641.P17900009512747102704
+
+namespace A156641
+
+/-- `13*A094028(n)` -/
+def P17900009512747102704.Spec : Prop :=
+  ∀ n, P17900009512747102704.a n = A156641 n
 
 end A156641
 

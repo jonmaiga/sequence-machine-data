@@ -9956,7 +9956,7 @@ end A116754
 /-!
 # A116755: Number of permutations of length n which avoid the patterns 1234, 2431, 3412.
 
-The programs for A116755, the canonical program `A116755.P3581855954582260099` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A116755 has offset 1).
+The programs for A116755, the canonical program `A116755.P3581855954582260099` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A116755 has offset 1).
 
 The definition of A116755 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9965,7 +9965,7 @@ The definition of A116755 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-5x+13x^2-14x^3+15x^4-4x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A116755
@@ -10029,7 +10029,7 @@ end A116755
 /-!
 # A116756: Number of permutations of length n which avoid the patterns 1234, 3421, 4312.
 
-The programs for A116756, the canonical program `A116756.P9900442326005064342` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A116756 has offset 1).
+The programs for A116756, the canonical program `A116756.P9900442326005064342` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A116756 has offset 1).
 
 The definition of A116756 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10038,7 +10038,7 @@ The definition of A116756 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x+3x^2+8x^3+23x^4+24x^5-9x^6)/(1-3x+3x^2-x^3))`
 
-The canonical program, it is in `Seq.B000.C020`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A116756

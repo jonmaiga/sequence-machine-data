@@ -9139,6 +9139,29 @@ def P60665120132399742.Spec : Prop :=
 
 end A255270
 
+/-! ## A255270.P14751363357427710269
+
+`A000196(A000196(n))`
+-/
+
+namespace A255270.P14751363357427710269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A000196 n).toNat
+
+end
+
+end A255270.P14751363357427710269
+
+namespace A255270
+
+/-- `A000196(A000196(n))` -/
+def P14751363357427710269.Spec : Prop :=
+  ∀ n, P14751363357427710269.a n = A255270 n
+
+end A255270
+
 /-!
 # A255271: G.f.: Product_{k>=1} 1/(1-x^k)^(3*k+1).
 

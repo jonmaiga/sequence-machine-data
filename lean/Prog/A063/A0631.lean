@@ -17,6 +17,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -2565,36 +2566,6 @@ def P5455928878559464136.Spec : Prop :=
 theorem P5455928878559464136.correct : P5455928878559464136.Spec := by
   intro n
   simp only [A063111, Nat.add_sub_cancel]
-
-end A063111
-
-/-! ## A063111.P2807299126210080441
-
-`∑[a(n-3)]` with `a(0)=3, a(1)=7, a(2)=8, a(3)=6, a(4)=8`
--/
-
-namespace A063111.P2807299126210080441
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [3, 7, 8, 6, 8] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A063111.P2807299126210080441
-
-namespace A063111
-
-/-- `∑[a(n-3)]` -/
-def P2807299126210080441.Spec : Prop :=
-  ∀ n, (P2807299126210080441.a n : ℤ) = A063111 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P2807299126210080441.correct : P2807299126210080441.Spec := by
-  sequence_tactic Tactics.keepers_merged [A063111] [A063111.P2807299126210080441.f1, A063111.P2807299126210080441.a, A063111.P5455928878559464136.a] []
 
 end A063111
 
@@ -8612,9 +8583,9 @@ namespace A063133
 def P11477727943173676987.Spec : Prop :=
   ∀ n, P11477727943173676987.a n = A063133 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P11477727943173676987.correct : P11477727943173676987.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A063133] [A063133.P11477727943173676987.a, A063133.P15656392345892152410.a] [A047463, A047463.P15818593353227516967.a, A063136, A063136.P6380083900433685356.a, A042963, A042963.P14067673700417363869.a]
+  sequence_tactic Tactics.common_recurrence [A063133] [A063133.P11477727943173676987.a, A063133.P15656392345892152410.a] [A047463, A047463.P9315225940981667231.a, A063136, A063136.P6380083900433685356.a] {expansion := "canonical", numerator := [5, 15, 7, 1], denominator := [1, -1, -1, 1], common := [1, -1, -1, 1], part := [1, -1, -1, 1], cofactor := [1], base := 4, partial_sum := 0, terms := [[[2, 2, 4], [1, -1, -1, 1], [1], 1, 1, []], [[7, 10, 1], [1, -2, 1], [1, 1], 1, 1, []]]}
 
 end A063133
 

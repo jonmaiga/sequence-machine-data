@@ -48,7 +48,6 @@ import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
@@ -12504,26 +12503,26 @@ The programs for A266498, the canonical program `A266498.P14967402616786672958` 
 The definition of A266498 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A266498.P13243492481828049953
+/-! ## A266498.P7824941391793999575
 
-`round(sqrt(2*3^n+1))`
+`round(sqrt(2*3^n+1/4))`
 -/
 
-namespace A266498.P13243492481828049953
+namespace A266498.P7824941391793999575
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt (2 * 3 ^ n + 1 : ℝ))
+  SequenceMachineLib.roundAway (Real.sqrt ((2 * 3 ^ n : ℚ) + (1 : ℚ) / 4 : ℝ))
 
 end
 
-end A266498.P13243492481828049953
+end A266498.P7824941391793999575
 
 namespace A266498
 
-/-- `round(sqrt(2*3^n+1))` -/
-def P13243492481828049953.Spec : Prop :=
-  ∀ n, P13243492481828049953.a n = A266498 n
+/-- `round(sqrt(2*3^n+1/4))` -/
+def P7824941391793999575.Spec : Prop :=
+  ∀ n, P7824941391793999575.a n = A266498 n
 
 end A266498
 

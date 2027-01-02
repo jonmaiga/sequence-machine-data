@@ -1357,29 +1357,6 @@ def P17154810908336169911.Spec : Prop :=
 
 end A112817
 
-/-! ## A112817.P14615559049715686805
-
-`A124107(n+1)%57+32`
--/
-
-namespace A112817.P14615559049715686805
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A124107 (n + 1)) 57 + 32
-
-end
-
-end A112817.P14615559049715686805
-
-namespace A112817
-
-/-- `A124107(n+1)%57+32` -/
-def P14615559049715686805.Spec : Prop :=
-  ∀ n, P14615559049715686805.a n = A112817 (n + 1)
-
-end A112817
-
 /-!
 # A112823: Greatest p less than or equal to n with p and q both prime, p+q = 2n.
 
@@ -4781,7 +4758,7 @@ def P3228358790011960006.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P3228358790011960006.correct : P3228358790011960006.Spec := by
-  sequence_tactic Tactics.unfold_references [A112849] [A112849.P3228358790011960006.a, A112849.P15650256239364234113.a] [A001700, A001700.P11212155124506223364.a, A010763, A010763.P16190016592179271421.a, A057427, A057427.P17645173493419391152.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A112849] [A112849.P3228358790011960006.a, A112849.P15650256239364234113.a] [A001700, A001700.P13563887325105027121.a, A010763, A010763.P16190016592179271421.a, A057427, A057427.P17645173493419391152.a] {features := ["choose"]}
 
 end A112849
 

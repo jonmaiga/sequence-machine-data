@@ -368,21 +368,6 @@ end
 
 end A028902.P16893879363632747223
 
-/-! ## A028902.P1545063741772416541
-
-`A056143(A051022(n))%89`
--/
-
-namespace A028902.P1545063741772416541
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056143 (A051022 n).toNat) 89
-
-end
-
-end A028902.P1545063741772416541
-
 /-! ## A028902.P12204255828922042365
 
 `lcm(A081598(n), A123271(n+2))`
@@ -2517,36 +2502,6 @@ theorem P2223053653563841276.correct : P2223053653563841276.Spec := by
 
 end A028919
 
-/-! ## A028919.P3185818616127584952
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=6, a(2)=4, a(3)=2, a(4)=2`
--/
-
-namespace A028919.P3185818616127584952
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 6, 4, 2, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028919.P3185818616127584952
-
-namespace A028919
-
-/-- `∑[a(n-4)]` -/
-def P3185818616127584952.Spec : Prop :=
-  ∀ n, (P3185818616127584952.a n : ℤ) = A028919 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P3185818616127584952.correct : P3185818616127584952.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A028919] [A028919.P3185818616127584952.f1, A028919.P3185818616127584952.a, A028919.P7383873374006362500.a] [A047328, A047328.P9193013736749707495.a]
-
-end A028919
-
 /-! ## A028919.P17440253337020792881
 
 `∑[lcm(2, (n+1)%4+1)]-2`
@@ -3900,21 +3855,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028933.P9638212753994802650
-
-/-! ## A028933.P17457103160294939687
-
-`A243348(A137097(n+1))%4`
--/
-
-namespace A028933.P17457103160294939687
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243348 (A137097 (n + 1)).toNat) 4
-
-end
-
-end A028933.P17457103160294939687
 
 /-! ## A028933.P11327850132973655909
 

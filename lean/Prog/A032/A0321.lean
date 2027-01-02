@@ -9853,35 +9853,6 @@ The programs for A032198, the canonical program `A032198.P9785697460154991402` i
 The definition of A032198 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 244 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A032198.P16586334777638319772
-
-`∑[Δ[A005594(n)]]`
--/
-
-namespace A032198.P16586334777638319772
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005594 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A032198.P16586334777638319772
-
-namespace A032198
-
-/-- `∑[Δ[A005594(n)]]` -/
-def P16586334777638319772.Spec : Prop :=
-  ∀ n, P16586334777638319772.a n = A032198 (n + 1)
-
-end A032198
-
 /-! ## A032198.P12849822599141138181
 
 `A005594(1+n)-1`

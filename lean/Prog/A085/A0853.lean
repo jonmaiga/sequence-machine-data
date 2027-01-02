@@ -29,7 +29,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -11898,7 +11897,7 @@ def P8964828129887748589.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8964828129887748589.correct : P8964828129887748589.Spec := by
-  sequence_tactic Tactics.unfold_references [A085374] [A085374.P8964828129887748589.a, A085374.P1484823377386656750.a] [A000292, A000292.P18322089543142633594.a, A001700, A001700.P11212155124506223364.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A085374] [A085374.P8964828129887748589.a, A085374.P1484823377386656750.a] [A000292, A000292.P18322089543142633594.a, A001700, A001700.P13563887325105027121.a] {features := ["choose"]}
 
 end A085374
 
@@ -12449,7 +12448,7 @@ def P13020169681820388943.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P13020169681820388943.correct : P13020169681820388943.Spec := by
-  sequence_tactic Tactics.unfold_references [A085375] [A085375.P13020169681820388943.a, A085375.P5764846782788209036.a] [A001700, A001700.P11212155124506223364.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A085375] [A085375.P13020169681820388943.a, A085375.P5764846782788209036.a] [A001700, A001700.P13563887325105027121.a] {features := ["choose"]}
 
 end A085375
 

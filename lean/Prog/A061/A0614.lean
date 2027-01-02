@@ -75,7 +75,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -104,7 +103,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.unfold_references
 
@@ -8359,10 +8357,6 @@ namespace A061466
 /-- `A031336(n+1)*A031369(n+1)*A031377(n+1)` -/
 def P6591558170122978266.Spec : Prop :=
   ∀ n, P6591558170122978266.a n = A061466 n
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P6591558170122978266.correct : P6591558170122978266.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A061466] [A061466.P6591558170122978266.a, A061466.P12537291545299959681.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031336, A031336.P4665773882426171462.a, A031369, A031369.P7838803522888195590.a, A031377, A031377.P14585949674201147163.a]
 
 end A061466
 

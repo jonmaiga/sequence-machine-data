@@ -21,6 +21,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -48,14 +49,13 @@ import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C010
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -6500,21 +6500,6 @@ end A236471
 The programs for A236472, there is no canonical definition to state claims against.
 -/
 
-/-! ## A236472.P6787072223744333860
-
-`xor(A094379(n), A152644(n+1))%3`
--/
-
-namespace A236472.P6787072223744333860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.xor (A094379 n) (A152644 (n + 1))) 3
-
-end
-
-end A236472.P6787072223744333860
-
 /-! ## A236472.P15960382317907892433
 
 `A284258(A001065(n+2)*A178659(2*(n+1)))`
@@ -6559,21 +6544,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A236472.P5393426988329343284
-
-/-! ## A236472.P15471974594677028965
-
-`A278029(A128209(n))%3`
--/
-
-namespace A236472.P15471974594677028965
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A278029 (A128209 n).toNat) 3
-
-end
-
-end A236472.P15471974594677028965
 
 /-!
 # A236474: Numbers whose sum of unitary divisors (A034448) is equal to the sum of exponential divisors (A051377).

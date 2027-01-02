@@ -53,7 +53,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -3400,21 +3399,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308558.P18006314992508813801
-
-/-! ## A308558.P18368651190357095866
-
-`A000005(A100886(A084534(n)))%7`
--/
-
-namespace A308558.P18368651190357095866
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000005 (A100886 (A084534 n).toNat).toNat) 7
-
-end
-
-end A308558.P18368651190357095866
 
 /-!
 # A308560: Numbers divisible by the LCM of all sums of any two digits (at distinct positions).

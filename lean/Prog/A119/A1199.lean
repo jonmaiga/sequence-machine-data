@@ -24,7 +24,6 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
@@ -4823,46 +4822,27 @@ end A119949.P317141650858740523
 /-!
 # A119951: Numerators of partial sums of a convergent series with value 4, involving scaled Catalan numbers A000108.
 
-The programs for A119951, the canonical program `A119951.P9297565080086274750` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119951 has offset 1).
+The programs for A119951, the canonical program `A119951.P13973358943330072792` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A119951 has offset 1).
 
-The definition of A119951 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A119951 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A119951.P9297565080086274750
-
-`(2^(n+1)-(2*(n+1)+2)!/(2^(n+2)*(n+2)!²))*gcd((n+2)!, 2^(n+1))`
-
-The canonical program, it is in `Seq.B000.C021`.
--/
-
-namespace A119951
-
-/-- `(2^(n+1)-(2*(n+1)+2)!/(2^(n+2)*(n+2)!²))*gcd((n+2)!, 2^(n+1))` -/
-def P9297565080086274750.Spec : Prop :=
-  ∀ n, P9297565080086274750.a n = (A119951 (n + 1) : ℚ)
-
-end A119951
 
 /-! ## A119951.P13973358943330072792
 
 `A120777(n+1)-A001790(n+2)`
+
+The canonical program, it is in `Seq.B003.C002`.
 -/
-
-namespace A119951.P13973358943330072792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120777 (n + 1) - A001790 (n + 2)
-
-end
-
-end A119951.P13973358943330072792
 
 namespace A119951
 
 /-- `A120777(n+1)-A001790(n+2)` -/
 def P13973358943330072792.Spec : Prop :=
   ∀ n, P13973358943330072792.a n = A119951 (n + 1)
+
+theorem P13973358943330072792.correct : P13973358943330072792.Spec := by
+  intro n
+  simp only [A119951, Nat.add_sub_cancel]
 
 end A119951
 
@@ -7314,32 +7294,6 @@ namespace A119972
 /-- `(n+1)/(or(n, n+1)-n)*Δ[xor(n, floor(n/2))]` -/
 def P18081186545084557265.Spec : Prop :=
   ∀ n, P18081186545084557265.a n = (A119972 (n + 1) : ℚ)
-
-end A119972
-
-/-! ## A119972.P13724092437934216389
-
-`Δ[xor(n, floor(n/2))]/((n+1)/2^val(n+1, 2))^(1-2)`
--/
-
-namespace A119972.P13724092437934216389
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (n : ℤ) ⌊(n : ℚ) / 2⌋
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (f1 (n + 1) - f1 n : ℚ) / ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ)) ^ ((1 : ℤ) - 2 : ℤ)
-
-end
-
-end A119972.P13724092437934216389
-
-namespace A119972
-
-/-- `Δ[xor(n, floor(n/2))]/((n+1)/2^val(n+1, 2))^(1-2)` -/
-def P13724092437934216389.Spec : Prop :=
-  ∀ n, P13724092437934216389.a n = (A119972 (n + 1) : ℚ)
 
 end A119972
 

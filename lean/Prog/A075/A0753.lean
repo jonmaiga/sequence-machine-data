@@ -620,7 +620,7 @@ end A075300
 /-!
 # A075301: Inverse permutation to A075300.
 
-The programs for A075301, the canonical program `A075301.P8797905166001653221` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075301 has offset 0).
+The programs for A075301, the canonical program `A075301.P8797905166001653221` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075301 has offset 0).
 
 The definition of A075301 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -629,7 +629,7 @@ The definition of A075301 is `conjectured`: the Lean definition is a formula tha
 
 `A209268(1+n)-1`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A075301
@@ -1400,7 +1400,7 @@ end A075302
 /-!
 # A075303: Inverse permutation to A075302.
 
-The programs for A075303, the canonical program `A075303.P1829279882497470500` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075303 has offset 0).
+The programs for A075303, the canonical program `A075303.P1829279882497470500` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075303 has offset 0).
 
 The definition of A075303 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1409,7 +1409,7 @@ The definition of A075303 is `conjectured`: the Lean definition is a formula tha
 
 `A249725(1+n)-1`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A075303
@@ -8977,29 +8977,10 @@ end A075348.P7655153343907347373
 /-!
 # A075349: a(1) = 1; first differences follow the pattern 1,2,2,3,3,3,4,4,4,4,5,5,5,5,5,..., i.e., the next n differences are n.
 
-The programs for A075349, the canonical program `A075349.P13532689279492605963` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075349 has offset 1).
+The programs for A075349, the canonical program `A075349.P1849138333422038831` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075349 has offset 1).
 
 The definition of A075349 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A075349.P13532689279492605963
-
-`∑[∑[T(n-1,k)]]` with `a(0)=1, a(1)=0, a(2)=1`
-
-The canonical program, it is in `Seq.B000.C014`.
--/
-
-namespace A075349
-
-/-- `∑[∑[T(n-1,k)]]` -/
-def P13532689279492605963.Spec : Prop :=
-  ∀ n, (P13532689279492605963.a n : ℤ) = A075349 (n + 1)
-
-theorem P13532689279492605963.correct : P13532689279492605963.Spec := by
-  intro n
-  simp only [A075349, Nat.add_sub_cancel]
-
-end A075349
 
 /-! ## A075349.P8167850121352506785
 
@@ -9099,26 +9080,19 @@ end A075349
 /-! ## A075349.P1849138333422038831
 
 `∑[1+row(row(C(n, 2)))]`
+
+The canonical program, it is in `Seq.B000.C014`.
 -/
-
-namespace A075349.P1849138333422038831
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + SequenceMachineLib.triRow (SequenceMachineLib.triRow (Nat.choose n 2))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A075349.P1849138333422038831
 
 namespace A075349
 
 /-- `∑[1+row(row(C(n, 2)))]` -/
 def P1849138333422038831.Spec : Prop :=
   ∀ n, (P1849138333422038831.a n : ℤ) = A075349 (n + 1)
+
+theorem P1849138333422038831.correct : P1849138333422038831.Spec := by
+  intro n
+  simp only [A075349, Nat.add_sub_cancel]
 
 end A075349
 

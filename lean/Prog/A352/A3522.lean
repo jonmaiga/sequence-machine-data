@@ -73,6 +73,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -363,7 +364,7 @@ end A352201.P7972652999329740178
 /-!
 # A352202: a(n) = binary weight of A115510(n).
 
-The programs for A352202, the canonical program `A352202.P16382500020271687373` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352202 has offset 1).
+The programs for A352202, the canonical program `A352202.P16382500020271687373` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352202 has offset 1).
 
 The definition of A352202 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 116 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -441,7 +442,7 @@ end A352202
 
 `A111113(n+1)+A000120(n+1)`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352202
@@ -1859,35 +1860,6 @@ The programs for A352228, the canonical program `A352228.P3369549821197344394` i
 The definition of A352228 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A352228.P10448297800152038011
-
-`∑[a(∑[n%2])]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
--/
-
-namespace A352228.P10448297800152038011
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n % 2
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 0] fun n f1 =>
-  f1 (∑ j ∈ Finset.range (n + 1), f2 j)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A352228.P10448297800152038011
-
-namespace A352228
-
-/-- `∑[a(∑[n%2])]` -/
-def P10448297800152038011.Spec : Prop :=
-  ∀ n, (P10448297800152038011.a n : ℤ) = A352228 (n + 1)
-
-end A352228
-
 /-! ## A352228.P3369549821197344394
 
 `∑[a(ceil(n/2))²]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0`
@@ -3182,21 +3154,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352245.P8694249500057367137
-
-/-! ## A352245.P17163771222012610916
-
-`A026794(A259377(n+1)+n+1)%3`
--/
-
-namespace A352245.P17163771222012610916
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026794 (A259377 (n + 1) + (n : ℤ) + 1).toNat) 3
-
-end
-
-end A352245.P17163771222012610916
 
 /-! ## A352245.P18441481824315054417
 
@@ -6167,21 +6124,6 @@ end A352287.P10587231656849084937
 The programs for A352288, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352288.P13484602679729833458
-
-`A389191(A007732(n+1))%4`
--/
-
-namespace A352288.P13484602679729833458
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A389191 (A007732 (n + 1)).toNat) 4
-
-end
-
-end A352288.P13484602679729833458
-
 /-! ## A352288.P520830661819375203
 
 `A122180(A005384(n+1)*A007732(n+1))`
@@ -6374,7 +6316,7 @@ end A352290.P4069189506449474900
 /-!
 # A352291: Odd numbers k such that hammingweight(k^2) < hammingweight(k).
 
-The programs for A352291, the canonical program `A352291.P14610308504021664996` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352291 has offset 1).
+The programs for A352291, the canonical program `A352291.P14610308504021664996` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352291 has offset 1).
 
 The definition of A352291 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4178 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6383,7 +6325,7 @@ The definition of A352291 is `conjectured`: the Lean definition is a formula tha
 
 `A094694(eq[1, A094694(n+1)%2]+1)`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352291

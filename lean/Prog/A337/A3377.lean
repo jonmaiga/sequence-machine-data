@@ -3628,28 +3628,6 @@ end
 
 end A337760.P18196664810903233758
 
-/-! ## A337760.P16667517690938098811
-
-`(A066075(A145515(3*n+4))-comp[∑[n]])%3+1`
--/
-
-namespace A337760.P16667517690938098811
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A066075 (A145515 (3 * n + 4)).toNat - (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ)) 3 + 1
-
-end
-
-end A337760.P16667517690938098811
-
 /-! ## A337760.P1663013484553699902
 
 `A163532(A000447(n)*A006047(n))`

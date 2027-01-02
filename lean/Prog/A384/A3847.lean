@@ -4058,38 +4058,6 @@ def P1199570309900873441.Spec : Prop :=
 
 end A384763
 
-/-! ## A384763.P17036023947131292851
-
-`((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])^A053644(∏{p}[n+1, 2]-1)`
--/
-
-namespace A384763.P17036023947131292851
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ)) ^ (A053644 (∏ p ∈ Nat.primeFactors (f3 n), 2 - 1) : ℤ)
-
-end
-
-end A384763.P17036023947131292851
-
-namespace A384763
-
-/-- `((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])^A053644(∏{p}[n+1, 2]-1)` -/
-def P17036023947131292851.Spec : Prop :=
-  ∀ n, P17036023947131292851.a n = (A384763 (n + 1) : ℚ)
-
-end A384763
-
 /-! ## A384763.P3654117191341598531
 
 `A000010(n+1)^A007875(n+1)`

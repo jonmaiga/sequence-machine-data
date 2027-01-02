@@ -7414,27 +7414,6 @@ end
 
 end A277160.P3119293971945475136
 
-/-! ## A277160.P3372035306144056298
-
-`A324326(∑[∑{p}[n+1, gcd(n, #)]]+1)%2`
--/
-
-namespace A277160.P3372035306144056298
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), Nat.gcd n p
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A324326 (∑ j ∈ Finset.range (n + 1), f1 j + 1)) 2
-
-end
-
-end A277160.P3372035306144056298
-
 /-! ## A277160.P17986705666331515020
 
 `and(A175400(n), A226044(A082186(n+1)))`

@@ -42,6 +42,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C006
@@ -2498,29 +2499,10 @@ end A223448.P15753259841375784629
 /-!
 # A223451: Number of idempotent 2X2 -n..n matrices of rank 1.
 
-The programs for A223451, the canonical program `A223451.P5230391111335702441` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223451 has offset 1).
+The programs for A223451, the canonical program `A223451.P783417929018508129` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223451 has offset 1).
 
 The definition of A223451 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 210 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A223451.P5230391111335702441
-
-`8*∑[∏{p}[n+1, 2]]+2`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A223451
-
-/-- `8*∑[∏{p}[n+1, 2]]+2` -/
-def P5230391111335702441.Spec : Prop :=
-  ∀ n, (P5230391111335702441.a n : ℤ) = A223451 (n + 1)
-
-theorem P5230391111335702441.correct : P5230391111335702441.Spec := by
-  intro n
-  simp only [A223451, Nat.add_sub_cancel]
-
-end A223451
 
 /-! ## A223451.P2604144931128975479
 
@@ -2571,26 +2553,19 @@ end A223451
 /-! ## A223451.P783417929018508129
 
 `∑[8*A034444(n+1)]+2`
+
+The canonical program, it is in `Seq.B002.C005`.
 -/
-
-namespace A223451.P783417929018508129
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  8 * A034444 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 2
-
-end
-
-end A223451.P783417929018508129
 
 namespace A223451
 
 /-- `∑[8*A034444(n+1)]+2` -/
 def P783417929018508129.Spec : Prop :=
   ∀ n, P783417929018508129.a n = A223451 (n + 1)
+
+theorem P783417929018508129.correct : P783417929018508129.Spec := by
+  intro n
+  simp only [A223451, Nat.add_sub_cancel]
 
 end A223451
 

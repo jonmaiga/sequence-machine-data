@@ -2699,52 +2699,50 @@ end A071412
 /-!
 # A071413: a(n) = if n=0 then 0 else a(floor(n/2))+n*(-1)^(n mod 2).
 
-The programs for A071413, the canonical program `A071413.P1237449826947109582` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071413 has offset 0).
+The programs for A071413, the canonical program `A071413.P10034267739890651817` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071413 has offset 0).
 
-The definition of A071413 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(floor(n/2))+n*(-1)^n` (program `A071413.P1237449826947109582`, by `A071413.P1237449826947109582.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A071413 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(floor(n/2))+n*(-1)^(n%2)` (program `A071413.P10034267739890651817`, by `A071413.P10034267739890651817.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A071413.P1237449826947109582
+/-! ## A071413.P10034267739890651817
 
-`a(floor(n/2))+n*(-1)^n` with `a(0)=0`
+`a(floor(n/2))+n*(-1)^(n%2)` with `a(0)=0`
 
 The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A071413
 
-/-- `a(floor(n/2))+n*(-1)^n` -/
-def P1237449826947109582.Spec : Prop :=
-  ∀ n, P1237449826947109582.a n = A071413 n
+/-- `a(floor(n/2))+n*(-1)^(n%2)` -/
+def P10034267739890651817.Spec : Prop :=
+  ∀ n, P10034267739890651817.a n = A071413 n
 
-theorem P1237449826947109582.correct : P1237449826947109582.Spec := by
+theorem P10034267739890651817.correct : P10034267739890651817.Spec := by
   intro n
   simp only [A071413]
 
 end A071413
 
-/-! ## A071413.P10034267739890651817
+/-! ## A071413.P1237449826947109582
 
-`a(floor(n/2))+n*(-1)^(n%2)` with `a(0)=0`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+`a(floor(n/2))+n*(-1)^n` with `a(0)=0`
 -/
 
-namespace A071413.P10034267739890651817
+namespace A071413.P1237449826947109582
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ) * (-1) ^ (n % 2)
+  a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ) * (-1) ^ n
 
 end
 
-end A071413.P10034267739890651817
+end A071413.P1237449826947109582
 
 namespace A071413
 
-/-- `a(floor(n/2))+n*(-1)^(n%2)` -/
-def P10034267739890651817.Spec : Prop :=
-  ∀ n, P10034267739890651817.a n = A071413 n
+/-- `a(floor(n/2))+n*(-1)^n` -/
+def P1237449826947109582.Spec : Prop :=
+  ∀ n, P1237449826947109582.a n = A071413 n
 
 end A071413
 

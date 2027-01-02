@@ -1989,7 +1989,7 @@ end A064016
 /-!
 # A064017: Number of ternary trees (A001764) with n nodes and maximal diameter.
 
-The programs for A064017, the canonical program `A064017.P1457114385268100959` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064017 has offset 1).
+The programs for A064017, the canonical program `A064017.P1457114385268100959` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064017 has offset 1).
 
 The definition of A064017 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2048,7 +2048,7 @@ end A064017
 
 `A025192(n)+A027471(n+1)`
 
-The canonical program, it is in `Seq.B001.C003`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A064017
@@ -3996,26 +3996,26 @@ def P1100207114403325424.Spec : Prop :=
 
 end A064038
 
-/-! ## A064038.P618632020790401097
+/-! ## A064038.P14252653398262980163
 
-`A061041(8*n+4)`
+`A061041(8*(n+1)-4)`
 -/
 
-namespace A064038.P618632020790401097
+namespace A064038.P14252653398262980163
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061041 (8 * n + 4)
+  A061041 (8 * (n + 1) - 4)
 
 end
 
-end A064038.P618632020790401097
+end A064038.P14252653398262980163
 
 namespace A064038
 
-/-- `A061041(8*n+4)` -/
-def P618632020790401097.Spec : Prop :=
-  ∀ n, P618632020790401097.a n = A064038 (n + 1)
+/-- `A061041(8*(n+1)-4)` -/
+def P14252653398262980163.Spec : Prop :=
+  ∀ n, P14252653398262980163.a n = A064038 (n + 1)
 
 end A064038
 
@@ -9416,35 +9416,6 @@ def P11183464827459837901.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P11183464827459837901.correct : P11183464827459837901.Spec := by
   sequence_tactic Tactics.unfold_references [A064061] [A064061.P11183464827459837901.a, A064061.P10053624928706473267.a] [] {features := ["choose"]}
-
-end A064061
-
-/-! ## A064061.P3611795065679417836
-
-`∑[Δ[A115132(n)]]`
--/
-
-namespace A064061.P3611795065679417836
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115132 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A064061.P3611795065679417836
-
-namespace A064061
-
-/-- `∑[Δ[A115132(n)]]` -/
-def P3611795065679417836.Spec : Prop :=
-  ∀ n, P3611795065679417836.a n = A064061 n
 
 end A064061
 

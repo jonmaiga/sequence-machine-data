@@ -60,7 +60,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -3456,30 +3455,30 @@ theorem P16464963827805204860.correct : P16464963827805204860.Spec := by
 
 end A201157
 
-/-! ## A201157.P8434604765127486668
+/-! ## A201157.P8573051962531906103
 
-`5*A000045(2*n)`
+`5*A000045(2*(n+1)-2)`
 -/
 
-namespace A201157.P8434604765127486668
+namespace A201157.P8573051962531906103
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 * A000045 (2 * n)
+  5 * A000045 (2 * (n + 1) - 2)
 
 end
 
-end A201157.P8434604765127486668
+end A201157.P8573051962531906103
 
 namespace A201157
 
-/-- `5*A000045(2*n)` -/
-def P8434604765127486668.Spec : Prop :=
-  ∀ n, P8434604765127486668.a n = A201157 (n + 1)
+/-- `5*A000045(2*(n+1)-2)` -/
+def P8573051962531906103.Spec : Prop :=
+  ∀ n, P8573051962531906103.a n = A201157 (n + 1)
 
 /-- Found by the tactic `keepers_merged_references`. -/
-theorem P8434604765127486668.correct : P8434604765127486668.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A201157] [A201157.P8434604765127486668.a, A201157.P16464963827805204860.a] [A000045, A000045.P1633355882836688186.a]
+theorem P8573051962531906103.correct : P8573051962531906103.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201157] [A201157.P8573051962531906103.a, A201157.P16464963827805204860.a] [A000045, A000045.P1633355882836688186.a]
 
 end A201157
 

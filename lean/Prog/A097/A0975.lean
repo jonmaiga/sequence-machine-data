@@ -72,7 +72,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -7319,21 +7318,6 @@ end A097590.P15385307044453774843
 
 The programs for A097591, there is no canonical definition to state claims against.
 -/
-
-/-! ## A097591.P5568525554195880597
-
-`A241322(A282252(n))%26`
--/
-
-namespace A097591.P5568525554195880597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A241322 (A282252 n).toNat) 26
-
-end
-
-end A097591.P5568525554195880597
 
 /-! ## A097591.P14632984514440063633
 

@@ -2207,32 +2207,6 @@ def P15468050259855605140.Spec : Prop :=
 
 end A141418
 
-/-! ## A141418.P681608553132597361
-
-`T(n-1,k-1)+∑[T(n-1,k)]` with `a(0)=0, a(1)=1`
--/
-
-namespace A141418.P681608553132597361
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
-  SequenceMachineLib.triUpLeft a n + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A141418.P681608553132597361
-
-namespace A141418
-
-/-- `T(n-1,k-1)+∑[T(n-1,k)]` -/
-def P681608553132597361.Spec : Prop :=
-  ∀ n, (P681608553132597361.a n : ℤ) = A141418 (n + 1)
-
-end A141418
-
 /-! ## A141418.P13151257730815094215
 
 `∑{#}[col(n), row(n)-#]`
@@ -2582,32 +2556,6 @@ theorem P17579868509754619633.correct : P17579868509754619633.Spec := by
 
 end A141419
 
-/-! ## A141419.P17121536121089758440
-
-`T(n-1,k-1)+∑[T(n-1,k)]` with `a(0)=1`
--/
-
-namespace A141419.P17121536121089758440
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  SequenceMachineLib.triUpLeft a n + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A141419.P17121536121089758440
-
-namespace A141419
-
-/-- `T(n-1,k-1)+∑[T(n-1,k)]` -/
-def P17121536121089758440.Spec : Prop :=
-  ∀ n, (P17121536121089758440.a n : ℤ) = A141419 (n + 1)
-
-end A141419
-
 /-! ## A141419.P10409507505468670820
 
 `∑[char[∑[n]]]+T(n-1,k-1)` with `a(0)=1`
@@ -2904,6 +2852,29 @@ namespace A141419
 /-- `n+1-A161680(C(comp[∑[n]]-n, 2)-(n+1))` -/
 def P308505515633222907.Spec : Prop :=
   ∀ n, P308505515633222907.a n = A141419 (n + 1)
+
+end A141419
+
+/-! ## A141419.P14511176066348429872
+
+`A000217(col(n)+1)+(col(n)+1)*(row(n)-col(n))`
+-/
+
+namespace A141419.P14511176066348429872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000217 (SequenceMachineLib.triCol n + 1) + (SequenceMachineLib.triCol n + 1 : ℤ) * ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ))
+
+end
+
+end A141419.P14511176066348429872
+
+namespace A141419
+
+/-- `A000217(col(n)+1)+(col(n)+1)*(row(n)-col(n))` -/
+def P14511176066348429872.Spec : Prop :=
+  ∀ n, P14511176066348429872.a n = A141419 (n + 1)
 
 end A141419
 
@@ -8387,24 +8358,6 @@ end A141463.P9498874636467035757
 
 The programs for A141465, there is no canonical definition to state claims against.
 -/
-
-/-! ## A141465.P14832755251050391780
-
-`p?[A000040(n)-a(3)]` with `a(0)=0, a(1)=2, a(2)=3, a(3)=2, a(4)=5, a(5)=3`
--/
-
-namespace A141465.P14832755251050391780
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 2, 3, 2, 5, 3] fun n f1 =>
-  A000040 n - f1 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A141465.P14832755251050391780
 
 /-! ## A141465.P5533743636155120182
 

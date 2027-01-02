@@ -128,7 +128,6 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
-import Tactics.Generated.unfold
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -12594,83 +12593,27 @@ end A082568.P7234126733375862049
 /-!
 # A082569: a(1)=2; a(n)=ceiling(n*(a(n-1)-1/a(n-1))).
 
-The programs for A082569, the canonical program `A082569.P7665349069469247786` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082569 has offset 1).
+The programs for A082569, the canonical program `A082569.P14314370659226005463` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082569 has offset 1).
 
-The definition of A082569 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)*a(n-1)` (program `A082569.P7665349069469247786`, by `A082569.P7665349069469247786.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A082569 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ceil((n+1)*(a(n-1)-1/a(n-1)))` (program `A082569.P14314370659226005463`, by `A082569.P14314370659226005463.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A082569.P7665349069469247786
+/-! ## A082569.P14314370659226005463
 
-`(n+1)*a(n-1)` with `a(0)=2, a(1)=3, a(2)=8`
+`ceil((n+1)*(a(n-1)-1/a(n-1)))` with `a(0)=2`
 
 The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A082569
 
-/-- `(n+1)*a(n-1)` -/
-def P7665349069469247786.Spec : Prop :=
-  ∀ n, (P7665349069469247786.a n : ℤ) = A082569 (n + 1)
-
-theorem P7665349069469247786.correct : P7665349069469247786.Spec := by
-  intro n
-  simp only [A082569, Nat.add_sub_cancel]
-
-end A082569
-
-/-! ## A082569.P7922290241630185321
-
-`ceil((n+1)*a(n-1))` with `a(0)=2, a(1)=3, a(2)=8`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
-
-`ceil` is left out, it is the identity on integers.
--/
-
-namespace A082569.P7922290241630185321
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [2, 3, 8] fun n a =>
-  (n + 1) * a (n - 1)
-
-end
-
-end A082569.P7922290241630185321
-
-namespace A082569
-
-/-- `ceil((n+1)*a(n-1))` -/
-def P7922290241630185321.Spec : Prop :=
-  ∀ n, (P7922290241630185321.a n : ℤ) = A082569 (n + 1)
-
-/-- Found by the tactic `unfold`. -/
-theorem P7922290241630185321.correct : P7922290241630185321.Spec := by
-  sequence_tactic Tactics.unfold [A082569] [A082569.P7922290241630185321.a, A082569.P7665349069469247786.a] []
-
-end A082569
-
-/-! ## A082569.P14314370659226005463
-
-`ceil((n+1)*(a(n-1)-1/a(n-1)))` with `a(0)=2`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A082569.P14314370659226005463
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  ⌈(n + 1 : ℚ) * ((a (n - 1) : ℚ) - 1 / (a (n - 1) : ℚ))⌉
-
-end
-
-end A082569.P14314370659226005463
-
-namespace A082569
-
 /-- `ceil((n+1)*(a(n-1)-1/a(n-1)))` -/
 def P14314370659226005463.Spec : Prop :=
   ∀ n, P14314370659226005463.a n = A082569 (n + 1)
+
+theorem P14314370659226005463.correct : P14314370659226005463.Spec := by
+  intro n
+  simp only [A082569, Nat.add_sub_cancel]
 
 end A082569
 
@@ -12694,6 +12637,29 @@ namespace A082569
 /-- `ceil(4/3*(n+1)!)` -/
 def P15747837858002333872.Spec : Prop :=
   ∀ n, P15747837858002333872.a n = A082569 (n + 1)
+
+end A082569
+
+/-! ## A082569.P7665349069469247786
+
+`(n+1)*a(n-1)` with `a(0)=2, a(1)=3, a(2)=8`
+-/
+
+namespace A082569.P7665349069469247786
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [2, 3, 8] fun n a =>
+  (n + 1) * a (n - 1)
+
+end
+
+end A082569.P7665349069469247786
+
+namespace A082569
+
+/-- `(n+1)*a(n-1)` -/
+def P7665349069469247786.Spec : Prop :=
+  ∀ n, (P7665349069469247786.a n : ℤ) = A082569 (n + 1)
 
 end A082569
 

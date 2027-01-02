@@ -1447,7 +1447,7 @@ end A284905
 /-!
 # A284906: Positions of 0 in A284905; complement of A284907.
 
-The programs for A284906, the canonical program `A284906.P282559204050392370` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284906 has offset 1).
+The programs for A284906, the canonical program `A284906.P282559204050392370` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284906 has offset 1).
 
 The definition of A284906 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1483,7 +1483,7 @@ end A284906
 
 `A189668(1+n)+Δ[n²]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284906
@@ -3087,7 +3087,7 @@ end A284912
 /-!
 # A284913: Positions of 0 in A284912; complement of A284914.
 
-The programs for A284913, the canonical program `A284913.P15008075159223114751` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284913 has offset 1).
+The programs for A284913, the canonical program `A284913.P15008075159223114751` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284913 has offset 1).
 
 The definition of A284913 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3096,7 +3096,7 @@ The definition of A284913 is `conjectured`: the Lean definition is a formula tha
 
 `A189727(n+1)+Δ[n²]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284913

@@ -3071,7 +3071,7 @@ end A224147
 /-!
 # A224148: Number of 4 X n 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
 
-The programs for A224148, the canonical program `A224148.P16128453217858180140` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224148 has offset 1).
+The programs for A224148, the canonical program `A224148.P16128453217858180140` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A224148 has offset 1).
 
 The definition of A224148 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3080,7 +3080,7 @@ The definition of A224148 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((5-20x+47x^2-76x^3+85x^4-62x^5+29x^6-8x^7+x^8)/(1-9x+36x^2-84x^3+126x^4-126x^5+84x^6-36x^7+9x^8-x^9))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A224148

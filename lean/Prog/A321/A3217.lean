@@ -6789,21 +6789,6 @@ end A321785.P15761832588962373569
 The programs for A321787, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321787.P11148481170120883319
-
-`A016484(A016114(n+1))%3`
--/
-
-namespace A321787.P11148481170120883319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016484 (A016114 (n + 1)).toNat) 3
-
-end
-
-end A321787.P11148481170120883319
-
 /-! ## A321787.P12930287952768740258
 
 `A076451(A313694(2*round(8*n/7)-n)²)`

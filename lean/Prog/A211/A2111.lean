@@ -4939,29 +4939,8 @@ end A211170
 /-!
 # A211171: Exponent of general linear group GL(n,2).
 
-The programs for A211171, the canonical program `A211171.P11473024902200988714` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A211171 has offset 1).
-
-The definition of A211171 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The programs for A211171, there is no canonical definition to state claims against.
 -/
-
-/-! ## A211171.P11473024902200988714
-
-`A034268(n+1)*A062383(n)`
-
-The canonical program, it is in `Seq.B001.C009`.
--/
-
-namespace A211171
-
-/-- `A034268(n+1)*A062383(n)` -/
-def P11473024902200988714.Spec : Prop :=
-  ∀ n, P11473024902200988714.a n = A211171 (n + 1)
-
-theorem P11473024902200988714.correct : P11473024902200988714.Spec := by
-  intro n
-  simp only [A211171, Nat.add_sub_cancel]
-
-end A211171
 
 /-! ## A211171.P14338835064730281501
 
@@ -4981,13 +4960,20 @@ end
 
 end A211171.P14338835064730281501
 
-namespace A211171
+/-! ## A211171.P11473024902200988714
 
-/-- `lcm(lcm(2*n, ∑[2*a(n-1)]), a(n-1))` -/
-def P14338835064730281501.Spec : Prop :=
-  ∀ n, (P14338835064730281501.a n : ℤ) = A211171 (n + 1)
+`A034268(n+1)*A062383(n)`
+-/
 
-end A211171
+namespace A211171.P11473024902200988714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034268 (n + 1) * A062383 n
+
+end
+
+end A211171.P11473024902200988714
 
 /-! ## A211171.P9819131188233185041
 
@@ -5007,14 +4993,6 @@ end
 
 end A211171.P9819131188233185041
 
-namespace A211171
-
-/-- `∏[A019320(n+1)]*A062383(n)` -/
-def P9819131188233185041.Spec : Prop :=
-  ∀ n, P9819131188233185041.a n = A211171 (n + 1)
-
-end A211171
-
 /-! ## A211171.P7893985656598931680
 
 `2^ceil(log2(n+1))*A069934(2^n)`
@@ -5029,14 +5007,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A211171.P7893985656598931680
-
-namespace A211171
-
-/-- `2^ceil(log2(n+1))*A069934(2^n)` -/
-def P7893985656598931680.Spec : Prop :=
-  ∀ n, P7893985656598931680.a n = (A211171 (n + 1) : ℚ)
-
-end A211171
 
 /-!
 # A211173: a(n) = (2n)!^n (modulo 2n+1).

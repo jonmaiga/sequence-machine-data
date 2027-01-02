@@ -5725,7 +5725,7 @@ end A075752.P3511179234302173755
 /-!
 # A075753: Smallest prime factor of n-th odd triangular number; a(1) = 1.
 
-The programs for A075753, the canonical program `A075753.P2935621994989898222` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075753 has offset 1).
+The programs for A075753, the canonical program `A075753.P2935621994989898222` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075753 has offset 1).
 
 The definition of A075753 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5734,7 +5734,7 @@ The definition of A075753 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A069901(A042963(n+1))`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A075753
@@ -6375,7 +6375,7 @@ end A075761.P11189529963011117186
 /-!
 # A075762: A001003(p-1)/p where p runs through the odd primes.
 
-The programs for A075762, the canonical program `A075762.P17672210202542594789` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075762 has offset 1).
+The programs for A075762, the canonical program `A075762.P17672210202542594789` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075762 has offset 1).
 
 The definition of A075762 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6384,7 +6384,7 @@ The definition of A075762 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001003(A000040(n+2)-1)/A000040(n+2)`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A075762
@@ -8407,24 +8407,6 @@ end A075787.P3976605828950990280
 
 The programs for A075789, there is no canonical definition to state claims against.
 -/
-
-/-! ## A075789.P4777005922400062582
-
-`A007978(∑[A147366(n+1)])%4`
--/
-
-namespace A075789.P4777005922400062582
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147366 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007978 (∑ j ∈ Finset.range (n + 1), f1 j).toNat) 4
-
-end
-
-end A075789.P4777005922400062582
 
 /-! ## A075789.P11378056597955550111
 

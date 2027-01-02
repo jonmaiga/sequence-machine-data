@@ -1379,31 +1379,27 @@ end A379420.P8887102066624697921
 /-!
 # A379421: a(n) = n + floor(n*r/s) + floor(n*t/s), where r = 5^(1/4), s = 5^(1/2), t = 5^(3/4).
 
-The programs for A379421, the canonical program `A379421.P17566647080812889774` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379421 has offset 1).
+The programs for A379421, the canonical program `A379421.P14745724815705350845` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379421 has offset 1).
 
-The definition of A379421 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A379421 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 104 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A379421.P14745724815705350845
 
 `A133872(A007947(n*(n-6)+13))+A063247(n+1)`
+
+The canonical program, it is in `Seq.B001.C014`.
 -/
-
-namespace A379421.P14745724815705350845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A133872 (A007947 ((n : ℤ) * ((n : ℤ) - 6) + 13).toNat).toNat + A063247 (n + 1)
-
-end
-
-end A379421.P14745724815705350845
 
 namespace A379421
 
 /-- `A133872(A007947(n*(n-6)+13))+A063247(n+1)` -/
 def P14745724815705350845.Spec : Prop :=
   ∀ n, P14745724815705350845.a n = A379421 (n + 1)
+
+theorem P14745724815705350845.correct : P14745724815705350845.Spec := by
+  intro n
+  simp only [A379421, Nat.add_sub_cancel]
 
 end A379421
 
@@ -1453,25 +1449,6 @@ namespace A379421
 /-- `A063247(1+n)+A059841(n²)` -/
 def P8622169011937232616.Spec : Prop :=
   ∀ n, P8622169011937232616.a n = A379421 (n + 1)
-
-end A379421
-
-/-! ## A379421.P17566647080812889774
-
-`A133872(A005563(n))+A063247(n+1)`
-
-The canonical program, it is in `Seq.B001.C014`.
--/
-
-namespace A379421
-
-/-- `A133872(A005563(n))+A063247(n+1)` -/
-def P17566647080812889774.Spec : Prop :=
-  ∀ n, P17566647080812889774.a n = A379421 (n + 1)
-
-theorem P17566647080812889774.correct : P17566647080812889774.Spec := by
-  intro n
-  simp only [A379421, Nat.add_sub_cancel]
 
 end A379421
 

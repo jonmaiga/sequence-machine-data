@@ -4620,46 +4620,17 @@ end A319068.P11515341479439287730
 /-!
 # A319069: a(1) = a(2) = 1; a(n) = a(n-A000005(n-1)) + a(n-A000005(n-2)) for n > 2.
 
-The programs for A319069, the canonical program `A319069.P492491038514716107` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319069 has offset 1).
+The programs for A319069, the canonical program `A319069.P18129333977997995935` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319069 has offset 1).
 
-The definition of A319069 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-A000005(n-1))+a(n-A000005(n))` (program `A319069.P492491038514716107`, by `A319069.P492491038514716107.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A319069 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-A000005(n))+a(n-A000005(n-1))` (program `A319069.P18129333977997995935`, by `A319069.P18129333977997995935.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A319069.P492491038514716107
-
-`a(n-A000005(n-1))+a(n-A000005(n))` with `a(0)=1, a(1)=1`
-
-The canonical program, it is in `Seq.B004.C003`.
--/
-
-namespace A319069
-
-/-- `a(n-A000005(n-1))+a(n-A000005(n))` -/
-def P492491038514716107.Spec : Prop :=
-  ∀ n, (P492491038514716107.a n : ℤ) = A319069 (n + 1)
-
-theorem P492491038514716107.correct : P492491038514716107.Spec := by
-  intro n
-  simp only [A319069, Nat.add_sub_cancel]
-
-end A319069
 
 /-! ## A319069.P18129333977997995935
 
 `a(n-A000005(n))+a(n-A000005(n-1))` with `a(0)=1, a(1)=1`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B004.C003`.
 -/
-
-namespace A319069.P18129333977997995935
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n a =>
-  a ((n : ℤ) - A000005 n).toNat + a ((n : ℤ) - A000005 (n - 1)).toNat
-
-end
-
-end A319069.P18129333977997995935
 
 namespace A319069
 
@@ -4667,9 +4638,9 @@ namespace A319069
 def P18129333977997995935.Spec : Prop :=
   ∀ n, (P18129333977997995935.a n : ℤ) = A319069 (n + 1)
 
-/-- Found by the tactic `unfold_grind_references`. -/
 theorem P18129333977997995935.correct : P18129333977997995935.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A319069] [A319069.P18129333977997995935.a, A319069.P492491038514716107.a] [A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+  intro n
+  simp only [A319069, Nat.add_sub_cancel]
 
 end A319069
 
@@ -5382,7 +5353,7 @@ end A319073
 /-!
 # A319074: a(n) is the sum of the first n nonnegative powers of the n-th prime.
 
-The programs for A319074, the canonical program `A319074.P15745886558715622834` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319074 has offset 1).
+The programs for A319074, the canonical program `A319074.P15745886558715622834` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319074 has offset 1).
 
 The definition of A319074 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5391,7 +5362,7 @@ The definition of A319074 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, A000040(n+1)^#]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319074
@@ -5508,7 +5479,7 @@ end A319074
 /-!
 # A319075: Square array T(n,k) read by antidiagonal upwards in which row n lists the n-th powers of primes, hence column k lists the powers of the k-th prime, n >= 0, k >= 1.
 
-The programs for A319075, the canonical program `A319075.P10176358216146671656` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319075 has offset 0).
+The programs for A319075, the canonical program `A319075.P10176358216146671656` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319075 has offset 0).
 
 The definition of A319075 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5517,7 +5488,7 @@ The definition of A319075 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000040(col(n)+1)^(row(n)-col(n))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319075

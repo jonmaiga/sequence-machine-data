@@ -112,7 +112,6 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -6832,46 +6831,17 @@ end A257983.P15419822219226353713
 /-!
 # A257984: Nonhomogeneous Beatty sequence: ceiling((n - 1/2)*Pi).
 
-The programs for A257984, the canonical program `A257984.P11345395512467925832` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257984 has offset 1).
+The programs for A257984, the canonical program `A257984.P302422403587753729` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257984 has offset 1).
 
 The definition of A257984 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ceil((n+1-1/2)*π)` (program `A257984.P302422403587753729`, by `A257984.P302422403587753729.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A257984.P11345395512467925832
-
-`ceil((n+1/2)*π)`
-
-The canonical program, it is in `Seq.B000.C040`.
--/
-
-namespace A257984
-
-/-- `ceil((n+1/2)*π)` -/
-def P11345395512467925832.Spec : Prop :=
-  ∀ n, P11345395512467925832.a n = A257984 (n + 1)
-
-theorem P11345395512467925832.correct : P11345395512467925832.Spec := by
-  intro n
-  simp only [A257984, Nat.add_sub_cancel]
-
-end A257984
 
 /-! ## A257984.P302422403587753729
 
 `ceil((n+1-1/2)*π)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C040`.
 -/
-
-namespace A257984.P302422403587753729
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((n + 1 : ℚ) - (1 : ℚ) / 2 : ℝ) * Real.pi⌉
-
-end
-
-end A257984.P302422403587753729
 
 namespace A257984
 
@@ -6879,9 +6849,9 @@ namespace A257984
 def P302422403587753729.Spec : Prop :=
   ∀ n, P302422403587753729.a n = A257984 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
 theorem P302422403587753729.correct : P302422403587753729.Spec := by
-  sequence_tactic Tactics.unfold_ring [A257984] [A257984.P302422403587753729.a, A257984.P11345395512467925832.a] []
+  intro n
+  simp only [A257984, Nat.add_sub_cancel]
 
 end A257984
 
@@ -7148,7 +7118,7 @@ def P4548330253320891376.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4548330253320891376.correct : P4548330253320891376.Spec := by
-  sequence_tactic Tactics.unfold_references [A257984] [A257984.P4548330253320891376.a, A257984.P11345395512467925832.a] [A246388, A246388.P8549268326510551473.f1, A246388.P8549268326510551473.a, A327139, A327139.P10035799158716083822.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A257984] [A257984.P4548330253320891376.a, A257984.P302422403587753729.a] [A246388, A246388.P8549268326510551473.f1, A246388.P8549268326510551473.a, A327139, A327139.P10035799158716083822.a] {features := []}
 
 end A257984
 

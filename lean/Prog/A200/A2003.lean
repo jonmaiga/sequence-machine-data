@@ -159,35 +159,6 @@ theorem P6631044154597172478.correct : P6631044154597172478.Spec := by
 
 end A200310
 
-/-! ## A200310.P2456742993667098800
-
-`∑[Δ[A003143(n)]]`
--/
-
-namespace A200310.P2456742993667098800
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003143 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A200310.P2456742993667098800
-
-namespace A200310
-
-/-- `∑[Δ[A003143(n)]]` -/
-def P2456742993667098800.Spec : Prop :=
-  ∀ n, P2456742993667098800.a n = A200310 (n + 1)
-
-end A200310
-
 /-! ## A200310.P12460402494264790543
 
 `record[Δ[A003143(A049084(n+1))]]`

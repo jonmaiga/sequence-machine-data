@@ -50,6 +50,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -268,7 +269,7 @@ end A353406.P8538972408433289444
 /-!
 # A353410: a(n) = (tan(1*Pi/9))^(2*n) + (tan(2*Pi/9))^(2*n) + (tan(3*Pi/9))^(2*n) + (tan(4*Pi/9))^(2*n).
 
-The programs for A353410, the canonical program `A353410.P6902981710907965442` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353410 has offset 0).
+The programs for A353410, the canonical program `A353410.P6902981710907965442` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353410 has offset 0).
 
 The definition of A353410 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -304,7 +305,7 @@ end A353410
 
 `A215948(n)+3^n`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353410
@@ -656,26 +657,26 @@ theorem P518075003581076360.correct : P518075003581076360.Spec := by
 
 end A353413
 
-/-! ## A353413.P7089262982822650624
+/-! ## A353413.P13925986393106886669
 
-`A353412(2*n+1)`
+`A353412(2*(n+1)-1)`
 -/
 
-namespace A353413.P7089262982822650624
+namespace A353413.P13925986393106886669
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A353412 (2 * n + 1)
+  A353412 (2 * (n + 1) - 1)
 
 end
 
-end A353413.P7089262982822650624
+end A353413.P13925986393106886669
 
 namespace A353413
 
-/-- `A353412(2*n+1)` -/
-def P7089262982822650624.Spec : Prop :=
-  ∀ n, P7089262982822650624.a n = A353413 (n + 1)
+/-- `A353412(2*(n+1)-1)` -/
+def P13925986393106886669.Spec : Prop :=
+  ∀ n, P13925986393106886669.a n = A353413 (n + 1)
 
 end A353413
 
@@ -700,9 +701,9 @@ namespace A353413
 def P3222756890759032273.Spec : Prop :=
   ∀ n, P3222756890759032273.a n = A353413 (n + 1)
 
-/-- Found by the tactic `unfold_grind_references`. -/
+/-- Found by the tactic `unfold_references`. -/
 theorem P3222756890759032273.correct : P3222756890759032273.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A353413] [A353413.P3222756890759032273.a, A353413.P518075003581076360.a] [A000265, A000265.P16482698636471710744.a, A064216, A064216.P5935432423843156478.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
+  sequence_tactic Tactics.unfold_references [A353413] [A353413.P3222756890759032273.a, A353413.P518075003581076360.a] [A000265, A000265.P16482698636471710744.a, A064216, A064216.P12583737132839996128.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a] {features := ["choose"]}
 
 end A353413
 
@@ -1887,7 +1888,7 @@ end A353419.P11445634818310512324
 
 The programs for A353420, the canonical program `A353420.P10121282640979448406` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353420 has offset 1).
 
-The definition of A353420 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, A249746, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A353420 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A249746, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A353420.P10121282640979448406
@@ -4325,7 +4326,7 @@ end A353462.P7509044621880871395
 /-!
 # A353463: Characteristic function of lesser twin primes: a(n) = 1 if both n and n+2 are primes, otherwise 0.
 
-The programs for A353463, the canonical program `A353463.P14904150347216604516` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353463 has offset 1).
+The programs for A353463, the canonical program `A353463.P14904150347216604516` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353463 has offset 1).
 
 The definition of A353463 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4357,7 +4358,7 @@ end A353463
 
 `A010051(n+1)*A010051(n+3)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353463
@@ -16081,7 +16082,7 @@ end A353496
 /-!
 # A353497: The smallest prime factor of n, reduced modulo 4, with a(1) = 1.
 
-The programs for A353497, the canonical program `A353497.P14884198898739531300` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353497 has offset 1).
+The programs for A353497, the canonical program `A353497.P14884198898739531300` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353497 has offset 1).
 
 The definition of A353497 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16090,7 +16091,7 @@ The definition of A353497 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A020639(n+1)%4`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353497

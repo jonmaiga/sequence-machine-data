@@ -6211,21 +6211,6 @@ end A372287.P49510981199395235
 The programs for A372288, there is no canonical definition to state claims against.
 -/
 
-/-! ## A372288.P6647948205863716594
-
-`A023152(A340811(n))%4`
--/
-
-namespace A372288.P6647948205863716594
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023152 (A340811 n).toNat) 4
-
-end
-
-end A372288.P6647948205863716594
-
 /-! ## A372288.P3836841604347942672
 
 `gcd(A176588(n+1), A233543(n))`

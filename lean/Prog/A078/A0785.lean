@@ -65,7 +65,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -100,7 +99,6 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -10763,9 +10761,9 @@ namespace A078584
 def P7530804761030112779.Spec : Prop :=
   ∀ n, P7530804761030112779.a n = A078584 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `offset_window_closers`. -/
 theorem P7530804761030112779.correct : P7530804761030112779.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A078584] [A078584.P7530804761030112779.a, A078584.P9091488304949966444.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031215, A031215.P2952175553723239727.a, A031368, A031368.P13740709942306963407.a]
+  sequence_tactic Tactics.offset_window_closers [A078584] [A078584.P7530804761030112779.a, A078584.P9091488304949966444.a] []
 
 end A078584
 
@@ -10792,7 +10790,7 @@ def P2383194618576056144.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P2383194618576056144.correct : P2383194618576056144.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A078584] [A078584.P2383194618576056144.a, A078584.P9091488304949966444.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A088680, A088680.P2200563258996376312.a, A155067, A155067.P7765073929489632747.a, A031131, A031131.P2453725465626413076.a]
+  sequence_tactic Tactics.keepers_merged_references [A078584] [A078584.P2383194618576056144.a, A078584.P9091488304949966444.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A088680, A088680.P2200563258996376312.a, A155067, A155067.P7667970174479900096.a, A001223, A001223.P5034056745985311719.a]
 
 end A078584
 
@@ -11806,75 +11804,17 @@ end A078588
 /-!
 # A078589: a(1)=0, a(2)=1, a(n) = abs(abs(a(n-1)) - a(n-2) - n + 1).
 
-The programs for A078589, the canonical program `A078589.P8228596327923209022` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078589 has offset 1).
+The programs for A078589, the canonical program `A078589.P10607048922423825714` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078589 has offset 1).
 
-The definition of A078589 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(abs(a(n-1))-a(n-2)-n)` (program `A078589.P8228596327923209022`, by `A078589.P8228596327923209022.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A078589 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `abs(abs(a(n-1))-a(n-2)-(n+1)+1)` (program `A078589.P10607048922423825714`, by `A078589.P10607048922423825714.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A078589.P8228596327923209022
-
-`abs(abs(a(n-1))-a(n-2)-n)` with `a(0)=0, a(1)=1`
-
-The canonical program, it is in `Seq.B000.C015`.
--/
-
-namespace A078589
-
-/-- `abs(abs(a(n-1))-a(n-2)-n)` -/
-def P8228596327923209022.Spec : Prop :=
-  ∀ n, P8228596327923209022.a n = A078589 (n + 1)
-
-theorem P8228596327923209022.correct : P8228596327923209022.Spec := by
-  intro n
-  simp only [A078589, Nat.add_sub_cancel]
-
-end A078589
-
-/-! ## A078589.P14358001684254719470
-
-`abs(1+abs(a(n-1))-a(n-2)-(n+1))` with `a(0)=0, a(1)=1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A078589.P14358001684254719470
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  |(1 + (|a (n - 1)| - a (n - 2) - (n + 1 : ℤ)))|
-
-end
-
-end A078589.P14358001684254719470
-
-namespace A078589
-
-/-- `abs(1+abs(a(n-1))-a(n-2)-(n+1))` -/
-def P14358001684254719470.Spec : Prop :=
-  ∀ n, P14358001684254719470.a n = A078589 (n + 1)
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P14358001684254719470.correct : P14358001684254719470.Spec := by
-  sequence_tactic Tactics.unfold_ring [A078589] [A078589.P14358001684254719470.a, A078589.P8228596327923209022.a] []
-
-end A078589
 
 /-! ## A078589.P10607048922423825714
 
 `abs(abs(a(n-1))-a(n-2)-(n+1)+1)` with `a(0)=0, a(1)=1`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A078589.P10607048922423825714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  |(|a (n - 1)| - a (n - 2) - (n + 1 : ℤ) + 1)|
-
-end
-
-end A078589.P10607048922423825714
 
 namespace A078589
 
@@ -11882,9 +11822,9 @@ namespace A078589
 def P10607048922423825714.Spec : Prop :=
   ∀ n, P10607048922423825714.a n = A078589 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
 theorem P10607048922423825714.correct : P10607048922423825714.Spec := by
-  sequence_tactic Tactics.unfold_ring [A078589] [A078589.P10607048922423825714.a, A078589.P8228596327923209022.a] []
+  intro n
+  simp only [A078589, Nat.add_sub_cancel]
 
 end A078589
 

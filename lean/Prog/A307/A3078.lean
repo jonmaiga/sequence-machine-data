@@ -4886,21 +4886,6 @@ end
 
 end A307884.P3626954890799959477
 
-/-! ## A307884.P5198988598600971741
-
-`or(1-A001221(A266213(n)!), A336179(n))%4`
--/
-
-namespace A307884.P5198988598600971741
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.lor (1 - A001221 (Nat.factorial (A266213 n).toNat)) (A336179 n)) 4
-
-end
-
-end A307884.P5198988598600971741
-
 /-!
 # A307885: Coefficient of x^n in (1 - (n-1)*x - n*x^2)^n.
 

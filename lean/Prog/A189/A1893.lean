@@ -8566,32 +8566,6 @@ theorem P7874013622437474448.correct : P7874013622437474448.Spec := by
 
 end A189376
 
-/-! ## A189376.P13636133752006314375
-
-`∑[A144678(n)]`
--/
-
-namespace A189376.P13636133752006314375
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144678 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A189376.P13636133752006314375
-
-namespace A189376
-
-/-- `∑[A144678(n)]` -/
-def P13636133752006314375.Spec : Prop :=
-  ∀ n, P13636133752006314375.a n = A189376 n
-
-end A189376
-
 /-! ## A189376.P13645005595238580089
 
 `∑[∑[C(2+floor(n/4), 2)]]`
@@ -8618,6 +8592,32 @@ namespace A189376
 /-- `∑[∑[C(2+floor(n/4), 2)]]` -/
 def P13645005595238580089.Spec : Prop :=
   ∀ n, (P13645005595238580089.a n : ℤ) = A189376 n
+
+end A189376
+
+/-! ## A189376.P13636133752006314375
+
+`∑[A144678(n)]`
+-/
+
+namespace A189376.P13636133752006314375
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144678 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A189376.P13636133752006314375
+
+namespace A189376
+
+/-- `∑[A144678(n)]` -/
+def P13636133752006314375.Spec : Prop :=
+  ∀ n, P13636133752006314375.a n = A189376 n
 
 end A189376
 

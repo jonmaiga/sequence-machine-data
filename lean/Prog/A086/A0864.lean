@@ -5249,21 +5249,6 @@ end A086436
 The programs for A086437, there is no canonical definition to state claims against.
 -/
 
-/-! ## A086437.P9451569012401010045
-
-`A027907(A246337(n+1))%8`
--/
-
-namespace A086437.P9451569012401010045
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A027907 (A246337 (n + 1)).toNat) 8
-
-end
-
-end A086437.P9451569012401010045
-
 /-! ## A086437.P7145283166382135152
 
 `A027907(n+1)-A319572(A205295(n))`

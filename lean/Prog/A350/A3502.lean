@@ -41,6 +41,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -92,7 +93,6 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -1661,21 +1661,6 @@ end A350238.P5564370872093527382
 
 The programs for A350239, there is no canonical definition to state claims against.
 -/
-
-/-! ## A350239.P4736500337679192333
-
-`A099375(A261727(n+1))%3`
--/
-
-namespace A350239.P4736500337679192333
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A099375 (A261727 (n + 1)).toNat) 3
-
-end
-
-end A350239.P4736500337679192333
 
 /-! ## A350239.P4871078012572192591
 
@@ -4277,21 +4262,6 @@ end A350271.P10841733380806529561
 The programs for A350272, there is no canonical definition to state claims against.
 -/
 
-/-! ## A350272.P9330379080700368269
-
-`A067644(A065896(n+1))%6`
--/
-
-namespace A350272.P9330379080700368269
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A067644 (A065896 (n + 1)).toNat) 6
-
-end
-
-end A350272.P9330379080700368269
-
 /-! ## A350272.P11214809725844669194
 
 `and(A000005(A089844(n)), A130542(n+1))`
@@ -5828,36 +5798,6 @@ def P2643765296414287942.Spec : Prop :=
 theorem P2643765296414287942.correct : P2643765296414287942.Spec := by
   intro n
   simp only [A350295, Nat.add_sub_cancel]
-
-end A350295
-
-/-! ## A350295.P9936677846928361699
-
-`∑[a(2)+n]` with `a(0)=6, a(1)=2, a(2)=2`
--/
-
-namespace A350295.P9936677846928361699
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [6, 2, 2] fun n f1 =>
-  f1 2 + n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A350295.P9936677846928361699
-
-namespace A350295
-
-/-- `∑[a(2)+n]` -/
-def P9936677846928361699.Spec : Prop :=
-  ∀ n, (P9936677846928361699.a n : ℤ) = A350295 (n + 3)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P9936677846928361699.correct : P9936677846928361699.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A350295] [A350295.P9936677846928361699.f1, A350295.P9936677846928361699.a, A350295.P2643765296414287942.a] []
 
 end A350295
 

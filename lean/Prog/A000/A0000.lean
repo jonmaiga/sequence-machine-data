@@ -1097,29 +1097,6 @@ theorem P13852071436564898427.correct : P13852071436564898427.Spec := by
 
 end A000005
 
-/-! ## A000005.P1344830994512303433
-
-`A034296(n+1)-A237665(n+1)`
--/
-
-namespace A000005.P1344830994512303433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034296 (n + 1) - A237665 (n + 1)
-
-end
-
-end A000005.P1344830994512303433
-
-namespace A000005
-
-/-- `A034296(n+1)-A237665(n+1)` -/
-def P1344830994512303433.Spec : Prop :=
-  ∀ n, P1344830994512303433.a n = A000005 (n + 1)
-
-end A000005
-
 /-! ## A000005.P9433419977810655875
 
 `A091220(A091202(n+1))`
@@ -1270,6 +1247,32 @@ namespace A000005
 /-- `∑{d}[n+1, C(#, #)]` -/
 def P17412713317627210678.Spec : Prop :=
   ∀ n, (P17412713317627210678.a n : ℤ) = A000005 (n + 1)
+
+end A000005
+
+/-! ## A000005.P9008298320828427650
+
+`∑{d}[n+1, #+1-(n+1)/#]`
+-/
+
+namespace A000005.P9008298320828427650
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), ((d + 1 : ℚ) - (n + 1 : ℚ) / (d : ℚ))
+
+end
+
+end A000005.P9008298320828427650
+
+namespace A000005
+
+/-- `∑{d}[n+1, #+1-(n+1)/#]` -/
+def P9008298320828427650.Spec : Prop :=
+  ∀ n, P9008298320828427650.a n = (A000005 (n + 1) : ℚ)
 
 end A000005
 
@@ -3888,30 +3891,26 @@ The programs for A000015, the canonical program `A000015.P2530082583010810879` i
 The definition of A000015 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A000015.P93866527466681780
+/-! ## A000015.P17026609222852616917
 
-`A188666(2*n+1)`
+`A188666(2*(n+1)-1)`
 -/
 
-namespace A000015.P93866527466681780
+namespace A000015.P17026609222852616917
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A188666 (2 * n + 1)
+  A188666 (2 * (n + 1) - 1)
 
 end
 
-end A000015.P93866527466681780
+end A000015.P17026609222852616917
 
 namespace A000015
 
-/-- `A188666(2*n+1)` -/
-def P93866527466681780.Spec : Prop :=
-  ∀ n, P93866527466681780.a n = A000015 (n + 1)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P93866527466681780.correct : P93866527466681780.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A000015] [A000015.P93866527466681780.a, A000015.P2530082583010810879.a] [A031218, A031218.P11079871404618641815.a, A097106, A097106.P14132093488680178125.a, A188666, A188666.P7671169508487719153.a, A000961, A000961.P15008477845107890738.f1, A000961.P15008477845107890738.f2, A000961.P15008477845107890738.a, A010055, A010055.P13257247064813316035.f1, A010055.P13257247064813316035.a, A025528, A025528.P16801658268274976616.f1, A025528.P16801658268274976616.a, A057820, A057820.P915405789854175386.a, A065515, A065515.P15129427044826637405.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A002321, A002321.P7959854109443984184.f2, A002321.P7959854109443984184.f1, A002321.P7959854109443984184.a, A061345, A061345.P12671314331313567408.f1, A061345.P12671314331313567408.a, A081061, A081061.P11142281922485975947.f1, A081061.P11142281922485975947.a, A374134, A374134.P15663071369572716484.f1, A374134.P15663071369572716484.a]
+/-- `A188666(2*(n+1)-1)` -/
+def P17026609222852616917.Spec : Prop :=
+  ∀ n, P17026609222852616917.a n = A000015 (n + 1)
 
 end A000015
 

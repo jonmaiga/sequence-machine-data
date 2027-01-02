@@ -3813,7 +3813,7 @@ def P1241560992015568408.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1241560992015568408.correct : P1241560992015568408.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A169721] [A169721.P1241560992015568408.a, A169721.P244076272587699702.a] [A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.keepers_merged_references [A169721] [A169721.P1241560992015568408.a, A169721.P244076272587699702.a] [A027383, A027383.P15123048933633255872.a]
 
 end A169721
 
@@ -6752,21 +6752,6 @@ end A169738.P15460170770303480034
 The programs for A169739, there is no canonical definition to state claims against.
 -/
 
-/-! ## A169739.P133961086874426300
-
-`A030067(4*n+1)`
--/
-
-namespace A169739.P133961086874426300
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030067 (4 * n + 1)
-
-end
-
-end A169739.P133961086874426300
-
 /-! ## A169739.P607705081538446785
 
 `∑[A030068(1+n)]`
@@ -6874,6 +6859,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A169739.P12537703534236815077
+
+/-! ## A169739.P133961086874426300
+
+`A030067(4*n+1)`
+-/
+
+namespace A169739.P133961086874426300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030067 (4 * n + 1)
+
+end
+
+end A169739.P133961086874426300
 
 /-! ## A169739.P10580445151975721443
 

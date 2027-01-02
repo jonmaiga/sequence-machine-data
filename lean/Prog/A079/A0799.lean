@@ -604,6 +604,29 @@ def P8096973443889298122.Spec : Prop :=
 
 end A079901
 
+/-! ## A079901.P17610129237764757886
+
+`A003992(C(col(n)+row(n)+1, 2)+col(n))`
+-/
+
+namespace A079901.P17610129237764757886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003992 (Nat.choose (SequenceMachineLib.triCol n + SequenceMachineLib.triRow n + 1) 2 + SequenceMachineLib.triCol n)
+
+end
+
+end A079901.P17610129237764757886
+
+namespace A079901
+
+/-- `A003992(C(col(n)+row(n)+1, 2)+col(n))` -/
+def P17610129237764757886.Spec : Prop :=
+  ∀ n, P17610129237764757886.a n = A079901 n
+
+end A079901
+
 /-!
 # A079903: a(n) = (9n^4 - 18n^3 + 18n^2 - 9n + 2)/2.
 
@@ -4712,35 +4735,6 @@ The programs for A079945, the canonical program `A079945.P8739937021354229717` i
 
 The definition of A079945 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A079945.P14395167487438891752
-
-`∑[a(∑[n-1]%n)]` with `a(0)=1, a(1)=2`
--/
-
-namespace A079945.P14395167487438891752
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n f1 =>
-  f1 (Int.tmod (∑ j ∈ Finset.range (n + 1), f2 j) (n : ℤ)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A079945.P14395167487438891752
-
-namespace A079945
-
-/-- `∑[a(∑[n-1]%n)]` -/
-def P14395167487438891752.Spec : Prop :=
-  ∀ n, (P14395167487438891752.a n : ℤ) = A079945 n
-
-end A079945
 
 /-! ## A079945.P8739937021354229717
 

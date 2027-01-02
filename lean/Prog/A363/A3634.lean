@@ -864,25 +864,25 @@ end A363406
 /-!
 # A363407: Sum of divisors of 4*n-3 of form 4*k+3.
 
-The programs for A363407, the canonical program `A363407.P16355104600949627013` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363407 has offset 1).
+The programs for A363407, the canonical program `A363407.P5829799532049027012` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363407 has offset 1).
 
 The definition of A363407 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A050452, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363407.P16355104600949627013
+/-! ## A363407.P5829799532049027012
 
-`A050452(4*n+1)`
+`A050452(4*(n+1)-3)`
 
 The canonical program, it is in `Seq.B004.C004`.
 -/
 
 namespace A363407
 
-/-- `A050452(4*n+1)` -/
-def P16355104600949627013.Spec : Prop :=
-  ∀ n, P16355104600949627013.a n = A363407 (n + 1)
+/-- `A050452(4*(n+1)-3)` -/
+def P5829799532049027012.Spec : Prop :=
+  ∀ n, P5829799532049027012.a n = A363407 (n + 1)
 
-theorem P16355104600949627013.correct : P16355104600949627013.Spec := by
+theorem P5829799532049027012.correct : P5829799532049027012.Spec := by
   intro n
   simp only [A363407, Nat.add_sub_cancel]
 
@@ -983,7 +983,7 @@ def P5424904964141900816.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P5424904964141900816.correct : P5424904964141900816.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A363407] [A363407.P5424904964141900816.a, A363407.P16355104600949627013.a] [A016813, A016813.P15626904835145642280.a, A050452, A050452.P8848155708238405563.a, A326052, A326052.P4438226606935639787.a, A000593, A000593.P10331878810394225172.f1, A000593.P10331878810394225172.a, A050449, A050449.P3812122387069373176.f1, A050449.P3812122387069373176.a, A082052, A082052.P17956952017327585217.f1, A082052.P17956952017327585217.a, A166486, A166486.P13501783531280266850.a]
+  sequence_tactic Tactics.unfold_grind_references [A363407] [A363407.P5424904964141900816.a, A363407.P5829799532049027012.a] [A016813, A016813.P15626904835145642280.a, A050452, A050452.P8848155708238405563.a, A326052, A326052.P4438226606935639787.a, A000593, A000593.P10331878810394225172.f1, A000593.P10331878810394225172.a, A050449, A050449.P3812122387069373176.f1, A050449.P3812122387069373176.a, A082052, A082052.P17956952017327585217.f1, A082052.P17956952017327585217.a, A166486, A166486.P13501783531280266850.a]
 
 end A363407
 

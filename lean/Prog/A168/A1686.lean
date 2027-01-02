@@ -6663,21 +6663,6 @@ end A168642
 The programs for A168643, there is no canonical definition to state claims against.
 -/
 
-/-! ## A168643.P14535829572670850962
-
-`A165418(A155491(n))%14`
--/
-
-namespace A168643.P14535829572670850962
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A165418 (A155491 n).toNat) 14
-
-end
-
-end A168643.P14535829572670850962
-
 /-! ## A168643.P9141332991479636257
 
 `∑{digits}[A341993(A008459(n)), #]`
@@ -8240,50 +8225,27 @@ end A168650
 /-!
 # A168651: Integers that can be generated with a C/C++ expression that is two or more characters shorter than their decimal representation.
 
-The programs for A168651, the canonical program `A168651.P2743235406750358372` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168651 has offset 1).
+The programs for A168651, the canonical program `A168651.P5005169626886935955` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A168651 has offset 1).
 
 The definition of A168651 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A168651.P2743235406750358372
-
-`10*10*(10*10*(n+1)+1-or(1, val(∏{p}[n^3, #], 11)))`
-
-The canonical program, it is in `Seq.B000.C029`.
--/
-
-namespace A168651
-
-/-- `10*10*(10*10*(n+1)+1-or(1, val(∏{p}[n^3, #], 11)))` -/
-def P2743235406750358372.Spec : Prop :=
-  ∀ n, P2743235406750358372.a n = A168651 (n + 1)
-
-theorem P2743235406750358372.correct : P2743235406750358372.Spec := by
-  intro n
-  simp only [A168651, Nat.add_sub_cancel]
-
-end A168651
-
 /-! ## A168651.P5005169626886935955
 
 `10*A027662((n+1)²)`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
-
-namespace A168651.P5005169626886935955
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  10 * A027662 ((n + 1) ^ 2)
-
-end
-
-end A168651.P5005169626886935955
 
 namespace A168651
 
 /-- `10*A027662((n+1)²)` -/
 def P5005169626886935955.Spec : Prop :=
   ∀ n, P5005169626886935955.a n = A168651 (n + 1)
+
+theorem P5005169626886935955.correct : P5005169626886935955.Spec := by
+  intro n
+  simp only [A168651, Nat.add_sub_cancel]
 
 end A168651
 
@@ -14380,33 +14342,6 @@ def P2125176722725491202.Spec : Prop :=
 /-- Found by the tactic `bitwise_constants_window_references`. -/
 theorem P2125176722725491202.correct : P2125176722725491202.Spec := by
   sequence_tactic Tactics.bitwise_constants_window_references [A168674] [A168674.P2125176722725491202.a, A168674.P4972307837167662134.a] [A001610, A001610.P768124038299274592.a]
-
-end A168674
-
-/-! ## A168674.P8498889609682125697
-
-`3-(1-a(n-1)-a(n-2))` with `a(0)=0, a(1)=4`
--/
-
-namespace A168674.P8498889609682125697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4] fun n a =>
-  3 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A168674.P8498889609682125697
-
-namespace A168674
-
-/-- `3-(1-a(n-1)-a(n-2))` -/
-def P8498889609682125697.Spec : Prop :=
-  ∀ n, P8498889609682125697.a n = A168674 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P8498889609682125697.correct : P8498889609682125697.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A168674] [A168674.P8498889609682125697.a, A168674.P4972307837167662134.a] [A001610, A001610.P768124038299274592.a]
 
 end A168674
 

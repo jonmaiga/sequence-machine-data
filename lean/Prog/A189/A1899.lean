@@ -10626,36 +10626,6 @@ def P12211340136864586804.Spec : Prop :=
 
 end A189986
 
-/-! ## A189986.P12273932384426531912
-
-`∩[1+n*a(2), A007422(n+1)]` with `a(0)=-5, a(1)=0, a(2)=4`
--/
-
-namespace A189986.P12273932384426531912
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [-5, 0, 4] fun n f1 =>
-  1 + (n : ℤ) * f1 2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007422 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A189986.P12273932384426531912
-
-namespace A189986
-
-/-- `∩[1+n*a(2), A007422(n+1)]` -/
-def P12273932384426531912.Spec : Prop :=
-  ∀ n, (P12273932384426531912.a n : ℤ) = A189986 (n + 1)
-
-end A189986
-
 /-! ## A189986.P15731462580972382719
 
 `filter[A007422(n+2), A373978(#)]`

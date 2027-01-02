@@ -5,7 +5,6 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -77,64 +76,6 @@ import SequenceMachineLib.Triangle
 
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
-
-/-! ## A340083.P188478940144942709
-
-`n/A340081(n+1)`
--/
-
-namespace A340083.P188478940144942709
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n : ℚ) / (A340081 (n + 1) : ℚ)
-
-end
-
-end A340083.P188478940144942709
-
-noncomputable section
-
-/-- A340083: a(n) = (n-1) / gcd(n-1, A003958(n)).
-
-Offset 1, canonical program `A340083.P188478940144942709`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A340081, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A340083 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A340083.P188478940144942709.a (n - 1))
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A340081, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A340083.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A340084.P17512865495283900918
-
-`gcd(n, A336466(n+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A340084.P17512865495283900918
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (n : ℤ) (A336466 (n + 1))
-
-end
-
-end A340084.P17512865495283900918
-
-noncomputable section
-
-/-- A340084: a(n) = gcd(n-1, A336466(n)); Odd part of A340081(n).
-
-Offset 1, canonical program `A340084.P17512865495283900918`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336466, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A340084 (n : ℕ) : ℤ :=
-  (A340084.P17512865495283900918.a (n - 1) : ℤ)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336466, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A340084.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A340143.P8205766012284906924
 
@@ -2139,34 +2080,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A346097.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A346633.P1782636682428832130
-
-`A029837(n+1)-A209281(n+1)`
--/
-
-namespace A346633.P1782636682428832130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A029837 (n + 1) - A209281 (n + 1)
-
-end
-
-end A346633.P1782636682428832130
-
-noncomputable section
-
-/-- A346633: Sum of even-indexed parts (even bisection) of the n-th composition in standard order.
-
-Offset 0, canonical program `A346633.P1782636682428832130`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A346633 (n : ℕ) : ℤ :=
-  A346633.P1782636682428832130.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A346633.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A347093.P13905324333595350754
 
 `A322577(n+1)+A347092(n+1)`
@@ -2443,130 +2356,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A347880.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A347954.P10515140487385531382
-
-`∑{d}[n+1, A003602(#)*A342001((n+1)/#)]`
--/
-
-namespace A347954.P10515140487385531382
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 d * A342001 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A347954.P10515140487385531382
-
-noncomputable section
-
-/-- A347954: Dirichlet convolution of A003602 with A342001.
-
-Offset 1, canonical program `A347954.P10515140487385531382`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347954 (n : ℕ) : ℤ :=
-  A347954.P10515140487385531382.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347954.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A347955.P1517535332026612869
-
-`∑{d}[n+1, A003415((n+1)/#)*A003602(#)]`
--/
-
-namespace A347955.P1517535332026612869
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003415 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A003602 d
-
-end
-
-end A347955.P1517535332026612869
-
-noncomputable section
-
-/-- A347955: Dirichlet convolution of A003415 (arithmetic derivative) with A003602 (a Kimberling paraphrase).
-
-Offset 1, canonical program `A347955.P1517535332026612869`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347955 (n : ℕ) : ℤ :=
-  A347955.P1517535332026612869.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347955.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A347956.P10805470840089187957
-
-`∑{d}[n+1, A003602(#)*A069359((n+1)/#)]`
--/
-
-namespace A347956.P10805470840089187957
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 d * A069359 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A347956.P10805470840089187957
-
-noncomputable section
-
-/-- A347956: Dirichlet convolution of A003602 with A069359.
-
-Offset 1, canonical program `A347956.P10805470840089187957`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347956 (n : ℕ) : ℤ :=
-  A347956.P10805470840089187957.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347956.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A347957.P14578081410733980616
-
-`∑{d}[n+1, A001221((n+1)/#)*A003602(#)]`
--/
-
-namespace A347957.P14578081410733980616
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A001221 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A003602 d
-
-end
-
-end A347957.P14578081410733980616
-
-noncomputable section
-
-/-- A347957: Dirichlet convolution of A001221 (omega) with A003602 (a Kimberling paraphrase).
-
-Offset 1, canonical program `A347957.P14578081410733980616`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347957 (n : ℕ) : ℤ :=
-  A347957.P14578081410733980616.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A347957.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A347962.P15837986242953072970
 
@@ -3297,66 +3086,36 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A349124.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A349136.P665510647861232205
+/-! ## A349138.P8801393356759692262
 
-`∑{d}[n+1, A008683(#)*A003602((n+1)/#)]`
+`∑{d}[n+1, A349137(#)]`
 -/
 
-namespace A349136.P665510647861232205
+namespace A349138.P8801393356759692262
 noncomputable section
 
 def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
   n + 1
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A008683 d * A003602 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
+  ∑ d ∈ Nat.divisors (f1 n), A349137 d
 
 end
 
-end A349136.P665510647861232205
+end A349138.P8801393356759692262
 
 noncomputable section
 
-/-- A349136: Möbius transform of Kimberling's paraphrase, A003602.
+/-- A349138: Inverse Möbius transform of A349137, where A349137(n) = phi(A003602(n)).
 
-Offset 1, canonical program `A349136.P665510647861232205`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349136 (n : ℕ) : ℤ :=
-  A349136.P665510647861232205.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349136.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A349137.P16019714478779195286
-
-`A000010(A003602(n+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A349137.P16019714478779195286
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (A003602 (n + 1)).toNat
+Offset 1, canonical program `A349138.P8801393356759692262`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A349138 (n : ℕ) : ℤ :=
+  A349138.P8801393356759692262.a (n - 1)
 
 end
 
-end A349137.P16019714478779195286
-
-noncomputable section
-
-/-- A349137: a(n) = phi(A003602(n)), where A003602 is Kimberling's paraphrase of the binary number system, and phi is Euler totient function.
-
-Offset 1, canonical program `A349137.P16019714478779195286`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349137 (n : ℕ) : ℤ :=
-  A349137.P16019714478779195286.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349137.provenance : SequenceMachineLib.Provenance := .conditional
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A349138.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A349191.P3807840381629456878
 
@@ -3500,161 +3259,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A349360.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A349370.P3715128073866339006
-
-`∑{d}[n+1, A003602((n+1)/#)*A003602(#)]`
--/
-
-namespace A349370.P3715128073866339006
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A003602 d
-
-end
-
-end A349370.P3715128073866339006
-
-noncomputable section
-
-/-- A349370: Dirichlet convolution of Kimberling's paraphrase, A003602, with itself.
-
-Offset 1, canonical program `A349370.P3715128073866339006`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349370 (n : ℕ) : ℤ :=
-  A349370.P3715128073866339006.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349370.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A349372.P14848062689867288165
-
-`∑{d}[n+1, A003602((n+1)/#)*A000005(#)]`
--/
-
-namespace A349372.P14848062689867288165
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A000005 d
-
-end
-
-end A349372.P14848062689867288165
-
-noncomputable section
-
-/-- A349372: Dirichlet convolution of Kimberling's paraphrase, A003602, with tau (number of divisors, A000005).
-
-Offset 1, canonical program `A349372.P14848062689867288165`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349372 (n : ℕ) : ℤ :=
-  A349372.P14848062689867288165.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349372.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A349373.P3033255077173848072
-
-`∑{d}[n+1, A003602((n+1)/#)*A023900(#)]`
--/
-
-namespace A349373.P3033255077173848072
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A023900 d
-
-end
-
-end A349373.P3033255077173848072
-
-noncomputable section
-
-/-- A349373: Dirichlet convolution of Kimberling's paraphrase, A003602, with Dirichlet inverse of Euler phi (A023900).
-
-Offset 1, canonical program `A349373.P3033255077173848072`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349373 (n : ℕ) : ℤ :=
-  A349373.P3033255077173848072.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349373.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A349374.P17318568420837249468
-
-`∑{d}[n+1, A003602((n+1)/#)*A007913(#)]`
--/
-
-namespace A349374.P17318568420837249468
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A007913 d
-
-end
-
-end A349374.P17318568420837249468
-
-noncomputable section
-
-/-- A349374: Dirichlet convolution of Kimberling's paraphrase, A003602, with squarefree part of n (A007913).
-
-Offset 1, canonical program `A349374.P17318568420837249468`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349374 (n : ℕ) : ℤ :=
-  A349374.P17318568420837249468.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349374.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A349375.P16530140978248740836
-
-`∑{d}[n+1, A003602((n+1)/#)*A008836(#)]`
--/
-
-namespace A349375.P16530140978248740836
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A008836 d
-
-end
-
-end A349375.P16530140978248740836
-
-noncomputable section
-
-/-- A349375: Dirichlet convolution of Kimberling's paraphrase, A003602, with Liouville's lambda.
-
-Offset 1, canonical program `A349375.P16530140978248740836`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349375 (n : ℕ) : ℤ :=
-  A349375.P16530140978248740836.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349375.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A349383.P13419108071231034251
 
 `A349381(n+1)+A349382(n+1)`
@@ -3684,37 +3288,6 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A349383.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A349447.P7418192524961600307
-
-`∑{d}[n+1, A003602(#)*A326937((n+1)/#)]`
--/
-
-namespace A349447.P7418192524961600307
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A003602 d * A326937 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A349447.P7418192524961600307
-
-noncomputable section
-
-/-- A349447: Dirichlet convolution of A003602 (a Kimberling paraphrase) with A326937 (Dirichlet inverse of A000265).
-
-Offset 1, canonical program `A349447.P7418192524961600307`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349447 (n : ℕ) : ℤ :=
-  A349447.P7418192524961600307.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349447.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A349751.P14928922776064820810
 
@@ -4087,34 +3660,6 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A350388, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A350389.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A350616.P3227799255639392104
-
-`1+A350833(n)+a(n-1)` with `a(0)=1`
--/
-
-namespace A350616.P3227799255639392104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  1 + A350833 n + a (n - 1)
-
-end
-
-end A350616.P3227799255639392104
-
-noncomputable section
-
-/-- A350616: Indices of odd terms in A350877.
-
-Offset 1, canonical program `A350616.P3227799255639392104`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A350616 (n : ℕ) : ℤ :=
-  A350616.P3227799255639392104.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A350616.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A350782.P17469437455933357608
 
 `A002375((n+3)!)`
@@ -4446,34 +3991,6 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A339905, A351456, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A351457.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A351460.P8243129244187876021
-
-`A003602(n+1)+A001065(A008578(3*n+1))`
--/
-
-namespace A351460.P8243129244187876021
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003602 (n + 1) + A001065 (A008578 (3 * n + 1)).toNat
-
-end
-
-end A351460.P8243129244187876021
-
-noncomputable section
-
-/-- A351460: Lexicographically earliest infinite sequence such that a(i) = a(j) => A006530(i) = A006530(j), A206787(i) = A206787(j) and A336651(i) = A336651(j) for all i, j >= 1.
-
-Offset 1, canonical program `A351460.P8243129244187876021`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 410 terms. -/
-def A351460 (n : ℕ) : ℤ :=
-  A351460.P8243129244187876021.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 410 terms. -/
-def A351460.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A351544.P15377189541473253501
 
 `gcd(A045967(n+1)²², A000203(n+1))`
@@ -4501,36 +4018,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A351544.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A351565.P4204189420348850380
-
-`A000265(A003602(n+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A351565.P4204189420348850380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000265 (A003602 (n + 1)).toNat
-
-end
-
-end A351565.P4204189420348850380
-
-noncomputable section
-
-/-- A351565: Odd part of Kimberling's paraphrase of the binary number system: a(n) = A000265(A003602(n)).
-
-Offset 1, canonical program `A351565.P4204189420348850380`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A351565 (n : ℕ) : ℤ :=
-  A351565.P4204189420348850380.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A351565.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A351568.P13453391376652961444
 
@@ -4826,6 +4313,62 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A351979.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A352033.P10755563011180066533
+
+`A051002(n+1)-(n+1)^5*A000035(n+1)`
+-/
+
+namespace A352033.P10755563011180066533
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051002 (n + 1) - ((n + 1) ^ 5 : ℤ) * A000035 (n + 1)
+
+end
+
+end A352033.P10755563011180066533
+
+noncomputable section
+
+/-- A352033: Sum of the 5th powers of the odd proper divisors of n.
+
+Offset 1, canonical program `A352033.P10755563011180066533`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051002, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A352033 (n : ℕ) : ℤ :=
+  A352033.P10755563011180066533.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051002, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A352033.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A352051.P15218436939402893896
+
+`A051002(n+1)*A006519(n+1)^5-A000035(n+1)`
+-/
+
+namespace A352051.P15218436939402893896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051002 (n + 1) * A006519 (n + 1) ^ 5 - A000035 (n + 1)
+
+end
+
+end A352051.P15218436939402893896
+
+noncomputable section
+
+/-- A352051: Sum of the 5th powers of the divisor complements of the odd proper divisors of n.
+
+Offset 1, canonical program `A352051.P15218436939402893896`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051002, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A352051 (n : ℕ) : ℤ :=
+  A352051.P15218436939402893896.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051002, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A352051.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A352142.P472713201119233147
 
@@ -7144,40 +6687,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 173 terms. -/
 def A358586.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A358654.P4638968349516908894
-
-`A003602(eq[A001511(n+1), A023416(n)]+1)-1`
--/
-
-namespace A358654.P4638968349516908894
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001511 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023416 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003602 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1) - 1
-
-end
-
-end A358654.P4638968349516908894
-
-noncomputable section
-
-/-- A358654: a(n) = A025480(A353654(n+1) - 1).
-
-Offset 0, canonical program `A358654.P4638968349516908894`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 403 terms. -/
-def A358654 (n : ℕ) : ℤ :=
-  A358654.P4638968349516908894.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 403 terms. -/
-def A358654.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A358683.P7275486205791898650
 
 `∑{#}[A182986(n+2)-(1+A182986(n+1)), A000203(#+1+A182986(n+1))]`
@@ -7438,6 +6947,34 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A359152.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A359164.P14566603840914614086
+
+`A003602(n+1)-A349136(n+1)`
+-/
+
+namespace A359164.P14566603840914614086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003602 (n + 1) - A349136 (n + 1)
+
+end
+
+end A359164.P14566603840914614086
+
+noncomputable section
+
+/-- A359164: Difference between Kimberling's paraphrase, A003602, and its Möbius transform.
+
+Offset 1, canonical program `A359164.P14566603840914614086`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A359164 (n : ℕ) : ℤ :=
+  A359164.P14566603840914614086.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A359164.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A359358.P11562917461163199392
 
@@ -15209,34 +14746,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. -/
 def A381852.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A382129.P11262417196826873827
-
-`A000040(A003602(n+1))`
--/
-
-namespace A382129.P11262417196826873827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (A003602 (n + 1)).toNat
-
-end
-
-end A382129.P11262417196826873827
-
-noncomputable section
-
-/-- A382129: Fractalization of the prime numbers.
-
-Offset 1, canonical program `A382129.P11262417196826873827`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A382129 (n : ℕ) : ℤ :=
-  A382129.P11262417196826873827.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A382129.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A382290.P2377806297881400849
 
 `A064547(n+1)-A001221(n+1)`
@@ -16388,6 +15897,34 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8872 terms. -/
 def A387097.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A387325.P12366465277394037670
+
+`A117303(n+1)-1`
+-/
+
+namespace A387325.P12366465277394037670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117303 (n + 1) - 1
+
+end
+
+end A387325.P12366465277394037670
+
+noncomputable section
+
+/-- A387325: Self-inverse permutation of the nonnegative integers, by swapping and converting the head and tail parts of n in binary and using the rightmost 0-bit as their separator.
+
+Offset 0, canonical program `A387325.P12366465277394037670`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 666 terms. -/
+def A387325 (n : ℕ) : ℤ :=
+  A387325.P12366465277394037670.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 666 terms. -/
+def A387325.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A387351.P5126227165797472721
 
@@ -17649,6 +17186,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4930 terms. -/
 def A392115.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A392218.P16910627991504591076
+
+`∏{d}[A349137(2*n+1), #]`
+-/
+
+namespace A392218.P16910627991504591076
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349137 (2 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ d ∈ Nat.divisors (f1 n).natAbs, d
+
+end
+
+end A392218.P16910627991504591076
+
+noncomputable section
+
+/-- A392218: Product of the divisors of phi(n).
+
+Offset 1, canonical program `A392218.P16910627991504591076`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5182 terms. -/
+def A392218 (n : ℕ) : ℤ :=
+  (A392218.P16910627991504591076.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5182 terms. -/
+def A392218.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A392262.P15746952953362006359
 
 `filter[A367586(n+3), A353627(#)]`
@@ -18488,34 +18056,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4255 terms. -/
 def A397458.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A397518.P10071459291646654644
-
-`2*A133827(n)`
--/
-
-namespace A397518.P10071459291646654644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A133827 n
-
-end
-
-end A397518.P10071459291646654644
-
-noncomputable section
-
-/-- A397518: a(n) is the number of integer solutions of x^2 + 7*y^2 = 2*n + 1.
-
-Offset 0, canonical program `A397518.P10071459291646654644`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A397518 (n : ℕ) : ℤ :=
-  A397518.P10071459291646654644.a n
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A397518.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A397643.P3349127362596892915
 

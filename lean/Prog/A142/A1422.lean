@@ -18606,7 +18606,7 @@ end A142294
 /-!
 # A142295: Primes congruent to 7 mod 44.
 
-The programs for A142295, the canonical program `A142295.P4010947513429565633` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142295 has offset 1).
+The programs for A142295, the canonical program `A142295.P4010947513429565633` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142295 has offset 1).
 
 The definition of A142295 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4989 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -18615,7 +18615,7 @@ The definition of A142295 is `conjectured`: the Lean definition is a formula tha
 
 `A141854(eq[2, and(2, A141854(n+1))]+1)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142295

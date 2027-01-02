@@ -1089,7 +1089,7 @@ end A134811.P13645812530684214408
 /-!
 # A134812: a(n) = 2a(n-2) + 4a(n-3), n >= 3.
 
-The programs for A134812, the canonical program `A134812.P5884276747294007681` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134812 has offset 0).
+The programs for A134812, the canonical program `A134812.P5884276747294007681` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134812 has offset 0).
 
 The definition of A134812 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-2)+4*a(n-3)` (program `A134812.P5884276747294007681`, by `A134812.P5884276747294007681.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1125,7 +1125,7 @@ end A134812
 
 `2*a(n-2)+4*a(n-3)` with `a(0)=0, a(1)=1, a(2)=-1, a(3)=1`
 
-The canonical program, it is in `Seq.B000.C023`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A134812
@@ -1297,7 +1297,7 @@ end A134812
 /-!
 # A134813: a(n) = b(n+1)-2b(n) where b() is A134812.
 
-The programs for A134813, the canonical program `A134813.P5657008444429093263` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134813 has offset 0).
+The programs for A134813, the canonical program `A134813.P5657008444429093263` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134813 has offset 0).
 
 The definition of A134813 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 658 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1333,7 +1333,7 @@ end A134813
 
 `2*a(n-3)-a(n-1)` with `a(0)=1, a(1)=-3, a(2)=3, a(3)=0`
 
-The canonical program, it is in `Seq.B000.C023`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A134813

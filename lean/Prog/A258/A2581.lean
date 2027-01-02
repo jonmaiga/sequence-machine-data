@@ -3005,21 +3005,6 @@ end
 
 end A258127.P8381538516438708586
 
-/-! ## A258127.P13883649678880132266
-
-`A006519(A129983(n))%8`
--/
-
-namespace A258127.P13883649678880132266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006519 (A129983 n).toNat) 8
-
-end
-
-end A258127.P13883649678880132266
-
 /-!
 # A258133: Expansion of tri-digit zeros interlaced with an arithmetic progression of positive and negative numbers.
 

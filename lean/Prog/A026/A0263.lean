@@ -69,6 +69,7 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -17784,26 +17785,26 @@ The programs for A026378, the canonical program `A026378.P30458128280281958` is 
 The definition of A026378 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A026378.P4669314372667905399
+/-! ## A026378.P5213863544326091288
 
-`A026380(2*n)`
+`A026380(2*(n+1)-2)`
 -/
 
-namespace A026378.P4669314372667905399
+namespace A026378.P5213863544326091288
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026380 (2 * n)
+  A026380 (2 * (n + 1) - 2)
 
 end
 
-end A026378.P4669314372667905399
+end A026378.P5213863544326091288
 
 namespace A026378
 
-/-- `A026380(2*n)` -/
-def P4669314372667905399.Spec : Prop :=
-  ∀ n, P4669314372667905399.a n = A026378 (n + 1)
+/-- `A026380(2*(n+1)-2)` -/
+def P5213863544326091288.Spec : Prop :=
+  ∀ n, P5213863544326091288.a n = A026378 (n + 1)
 
 end A026378
 

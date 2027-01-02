@@ -10028,29 +10028,23 @@ end A112484
 /-!
 # A112485: Fifth diagonal of second-order Eulerian triangle A008517. Fifth column (m=4) of triangle A112007.
 
-The programs for A112485, the canonical program `A112485.P3061397793116521121` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A112485 has offset 0).
-
-The definition of A112485 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The programs for A112485, there is no canonical definition to state claims against.
 -/
 
 /-! ## A112485.P3061397793116521121
 
 `(n+9)*a(n-1)+(n+1)*A112008(n)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B003.C002`.
 -/
 
-namespace A112485
+namespace A112485.P3061397793116521121
+noncomputable section
 
-/-- `(n+9)*a(n-1)+(n+1)*A112008(n)` -/
-def P3061397793116521121.Spec : Prop :=
-  ∀ n, P3061397793116521121.a n = A112485 n
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  (n + 9 : ℤ) * a (n - 1) + (n + 1 : ℤ) * A112008 n
 
-theorem P3061397793116521121.correct : P3061397793116521121.Spec := by
-  intro n
-  simp only [A112485]
+end
 
-end A112485
+end A112485.P3061397793116521121
 
 /-! ## A112485.P9719491295988357521
 
@@ -10073,14 +10067,6 @@ end
 
 end A112485.P9719491295988357521
 
-namespace A112485
-
-/-- `A163936(eq[5, col(n)])` -/
-def P9719491295988357521.Spec : Prop :=
-  ∀ n, P9719491295988357521.a n = A112485 n
-
-end A112485
-
 /-! ## A112485.P3733252752034472615
 
 `A008517(Δ[A264443(n)])`
@@ -10099,14 +10085,6 @@ end
 
 end A112485.P3733252752034472615
 
-namespace A112485
-
-/-- `A008517(Δ[A264443(n)])` -/
-def P3733252752034472615.Spec : Prop :=
-  ∀ n, P3733252752034472615.a n = A112485 n
-
-end A112485
-
 /-! ## A112485.P10257791413013368396
 
 `A340556(A052905(n+3))`
@@ -10121,14 +10099,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A112485.P10257791413013368396
-
-namespace A112485
-
-/-- `A340556(A052905(n+3))` -/
-def P10257791413013368396.Spec : Prop :=
-  ∀ n, P10257791413013368396.a n = A112485 n
-
-end A112485
 
 /-!
 # A112486: Coefficient triangle for polynomials used for e.g.f.s for unsigned Stirling1 diagonals.

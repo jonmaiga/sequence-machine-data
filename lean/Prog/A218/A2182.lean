@@ -3358,21 +3358,6 @@ end A218252.P12933406903898083849
 The programs for A218253, there is no canonical definition to state claims against.
 -/
 
-/-! ## A218253.P12180010151068018582
-
-`A329456(A062735(n+1))%4`
--/
-
-namespace A218253.P12180010151068018582
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329456 (A062735 (n + 1)).toNat) 4
-
-end
-
-end A218253.P12180010151068018582
-
 /-! ## A218253.P1994008689925186332
 
 `val(A163502(A163511(n+3)), 3)`

@@ -3419,6 +3419,29 @@ def P1620255954772419989.Spec : Prop :=
 
 end A003231
 
+/-! ## A003231.P9544259862465152630
+
+`n+1+A001950(n+1)`
+-/
+
+namespace A003231.P9544259862465152630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) + A001950 (n + 1)
+
+end
+
+end A003231.P9544259862465152630
+
+namespace A003231
+
+/-- `n+1+A001950(n+1)` -/
+def P9544259862465152630.Spec : Prop :=
+  ∀ n, P9544259862465152630.a n = A003231 (n + 1)
+
+end A003231
+
 /-!
 # A003232: Expansion of (x-1)*(x^2-4*x-1)/(1-2*x)^2.
 
@@ -7227,7 +7250,7 @@ end A003251
 /-!
 # A003252: The number m such that A003251(m) = A003231(n).
 
-The programs for A003252, the canonical program `A003252.P10872519119112551421` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003252 has offset 1).
+The programs for A003252, the canonical program `A003252.P10872519119112551421` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003252 has offset 1).
 
 The definition of A003252 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4197 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7236,7 +7259,7 @@ The definition of A003252 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A001468(A026272(n+1)+n)+1]`
 
-The canonical program, it is in `Seq.B005.C000`.
+The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A003252

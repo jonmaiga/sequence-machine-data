@@ -8643,48 +8643,17 @@ end A329683
 /-!
 # A329684: Number of excursions of length n with Motzkin-steps forbidding all consecutive steps of length 2 except UD and HH.
 
-The programs for A329684, the canonical program `A329684.P15468170805653820426` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A329684 has offset 0).
+The programs for A329684, the canonical program `A329684.P3930370660964505865` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A329684 has offset 0).
 
-The definition of A329684 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A185012, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A329684 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A329684.P15468170805653820426
-
-`1+A185012(n)`
-
-The canonical program, it is in `Seq.B001.C013`.
--/
-
-namespace A329684
-
-/-- `1+A185012(n)` -/
-def P15468170805653820426.Spec : Prop :=
-  ∀ n, P15468170805653820426.a n = A329684 n
-
-theorem P15468170805653820426.correct : P15468170805653820426.Spec := by
-  intro n
-  simp only [A329684]
-
-end A329684
 
 /-! ## A329684.P3930370660964505865
 
 `char[2]+1`
+
+The canonical program, it is in `Seq.B000.C047`.
 -/
-
-namespace A329684.P3930370660964505865
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (if ∃ j, f1 j = n then 1 else 0) + 1
-
-end
-
-end A329684.P3930370660964505865
 
 namespace A329684
 
@@ -8692,9 +8661,9 @@ namespace A329684
 def P3930370660964505865.Spec : Prop :=
   ∀ n, (P3930370660964505865.a n : ℤ) = A329684 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
 theorem P3930370660964505865.correct : P3930370660964505865.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A329684] [A329684.P3930370660964505865.f1, A329684.P3930370660964505865.a, A329684.P15468170805653820426.a] [A185012, A185012.P4776339623456628527.f1, A185012.P4776339623456628527.a]
+  intro n
+  simp only [A329684]
 
 end A329684
 

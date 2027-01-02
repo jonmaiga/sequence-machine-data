@@ -4898,36 +4898,6 @@ end
 
 end A327455.P18398308210935765488
 
-/-! ## A327455.P14583972920125610206
-
-`A124107(n+1)%62`
--/
-
-namespace A327455.P14583972920125610206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A124107 (n + 1)) 62
-
-end
-
-end A327455.P14583972920125610206
-
-/-! ## A327455.P8479447518184118783
-
-`A282782(n+2)%64`
--/
-
-namespace A327455.P8479447518184118783
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282782 (n + 2)) 64
-
-end
-
-end A327455.P8479447518184118783
-
 /-! ## A327455.P17726836156793788777
 
 `A327735(1+a(n-1))` with `a(0)=1`

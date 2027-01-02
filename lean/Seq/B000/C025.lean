@@ -7,6 +7,66 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A141352.P5536946298510214450
+
+`ogf((1-2x-5x^2-7x^3+x^6)/(1-x-2x^3+2x^4+x^6-x^7))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A141352.P5536946298510214450
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -2, -5, -7, 0, 0, 1] [1, -1, 0, -2, 2, 0, 1, -1] n
+
+end
+
+end A141352.P5536946298510214450
+
+noncomputable section
+
+/-- A141352: Expansion of (1-2x-5x^2-7x^3+x^6)/((1-x)(1-x^3)^2).
+
+Offset 0, canonical program `A141352.P5536946298510214450`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-2x-5x^2-7x^3+x^6)/(1-x-2x^3+2x^4+x^6-x^7))` (program `A141352.P5536946298510214450`, by `A141352.P5536946298510214450.correct`). Lean does not check the parsing of the name. -/
+def A141352 (n : ℕ) : ℤ :=
+  A141352.P5536946298510214450.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-2x-5x^2-7x^3+x^6)/(1-x-2x^3+2x^4+x^6-x^7))` (program `A141352.P5536946298510214450`, by `A141352.P5536946298510214450.correct`). Lean does not check the parsing of the name. -/
+def A141352.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A141354.P5817696684207853048
+
+`ogf((1-5x-x^2+x^3)/(1-2x+2x^3-x^4))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A141354.P5817696684207853048
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -5, -1, 1] [1, -2, 0, 2, -1] n
+
+end
+
+end A141354.P5817696684207853048
+
+noncomputable section
+
+/-- A141354: Expansion of (1-5*x-x^2+x^3)/((1+x)*(1-x)^3).
+
+Offset 0, canonical program `A141354.P5817696684207853048`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-5x-x^2+x^3)/(1-2x+2x^3-x^4))` (program `A141354.P5817696684207853048`, by `A141354.P5817696684207853048.correct`). Lean does not check the parsing of the name. -/
+def A141354 (n : ℕ) : ℤ :=
+  A141354.P5817696684207853048.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-5x-x^2+x^3)/(1-2x+2x^3-x^4))` (program `A141354.P5817696684207853048`, by `A141354.P5817696684207853048.correct`). Lean does not check the parsing of the name. -/
+def A141354.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A141355.P6880466689288274485
 
 `7*a(n-2)+8*a(n-4)` with `a(0)=1, a(1)=1, a(2)=5, a(3)=11`
@@ -30644,62 +30704,4 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A143198.anchor (n : ℕ) : (A143198 n : ℚ) = (SequenceMachineLib.triRow n : ℚ) + ((SequenceMachineLib.triRow n + 1 : ℤ) * ((SequenceMachineLib.triCol n : ℤ) - 1) * (SequenceMachineLib.triCol n + 2 : ℤ) : ℚ) / 2` in `Proof.A143.A143198`. -/
 def A143198.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A143208.P8023691845898272452
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=2, a(1)=-1, a(2)=2, a(3)=8`
--/
-
-namespace A143208.P8023691845898272452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, -1, 2, 8] fun n a =>
-  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
-
-end
-
-end A143208.P8023691845898272452
-
-noncomputable section
-
-/-- A143208: a(1)=2; for n>1, a(n) = (4-9*n+3*n^2)/2.
-
-Offset 1, canonical program `A143208.P8023691845898272452`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A143208 (n : ℕ) : ℤ :=
-  A143208.P8023691845898272452.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A143208.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A143216.P11406491212322552230
-
-`row(n)!*col(n)!`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A143216.P11406491212322552230
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (SequenceMachineLib.triRow n) * Nat.factorial (SequenceMachineLib.triCol n)
-
-end
-
-end A143216.P11406491212322552230
-
-noncomputable section
-
-/-- A143216: Triangle read by rows: T(n,k) = n!*k!, 0 <= k <= n.
-
-Offset 0, canonical program `A143216.P11406491212322552230`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `row(n)!*col(n)!` (program `A143216.P11406491212322552230`, by `A143216.P11406491212322552230.correct`). Lean does not check the parsing of the name. -/
-def A143216 (n : ℕ) : ℤ :=
-  (A143216.P11406491212322552230.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `row(n)!*col(n)!` (program `A143216.P11406491212322552230`, by `A143216.P11406491212322552230.correct`). Lean does not check the parsing of the name. -/
-def A143216.provenance : SequenceMachineLib.Provenance := .verified
 

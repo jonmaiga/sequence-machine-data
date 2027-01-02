@@ -22,6 +22,7 @@ import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
@@ -1350,6 +1351,10 @@ namespace A195818
 /-- `A193868(n+1)-(∑[n]+2)` -/
 def P7334050924148974262.Spec : Prop :=
   ∀ n, P7334050924148974262.a n = A195818 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7334050924148974262.correct : P7334050924148974262.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195818] [A195818.P7334050924148974262.f1, A195818.P7334050924148974262.a, A195818.P14363076419104856052.a] [A193868, A193868.P8369499930880152726.a]
 
 end A195818
 

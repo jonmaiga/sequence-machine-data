@@ -7168,27 +7168,6 @@ end
 
 end A062543.P3389670412358806145
 
-/-! ## A062543.P8211893323323164201
-
-`Δ[∑[A086820(n)]]`
--/
-
-namespace A062543.P8211893323323164201
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A086820 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A062543.P8211893323323164201
-
 /-!
 # A062544: a(n) = n plus sum of previous three terms.
 

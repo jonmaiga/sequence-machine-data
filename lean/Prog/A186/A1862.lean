@@ -906,25 +906,25 @@ end A186218.P4070560625007234583
 /-!
 # A186219: Adjusted joint rank sequence of (f(i)) and (g(j)) with f(i) before g(j) when f(i)=g(j), where f and g are the triangular numbers and squares. Complement of A186220.
 
-The programs for A186219, the canonical program `A186219.P12860771310950804366` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186219 has offset 1).
+The programs for A186219, the canonical program `A186219.P2017423894626157492` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186219 has offset 1).
 
 The definition of A186219 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A186219.P12860771310950804366
+/-! ## A186219.P2017423894626157492
 
-`n+1+floor(sqrt(((n+1)²+n+1)/2-1))`
+`n+1+floor(sqrt(((n+1)²+n+1)/2-1/4))`
 
 The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A186219
 
-/-- `n+1+floor(sqrt(((n+1)²+n+1)/2-1))` -/
-def P12860771310950804366.Spec : Prop :=
-  ∀ n, P12860771310950804366.a n = A186219 (n + 1)
+/-- `n+1+floor(sqrt(((n+1)²+n+1)/2-1/4))` -/
+def P2017423894626157492.Spec : Prop :=
+  ∀ n, P2017423894626157492.a n = A186219 (n + 1)
 
-theorem P12860771310950804366.correct : P12860771310950804366.Spec := by
+theorem P2017423894626157492.correct : P2017423894626157492.Spec := by
   intro n
   simp only [A186219, Nat.add_sub_cancel]
 

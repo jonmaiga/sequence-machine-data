@@ -80,6 +80,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -7010,7 +7011,7 @@ end A253969
 /-!
 # A253970: Primes p such that p + nextprime(p) is divisible by 5.
 
-The programs for A253970, the canonical program `A253970.P4778057742214832608` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253970 has offset 1).
+The programs for A253970, the canonical program `A253970.P4778057742214832608` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253970 has offset 1).
 
 The definition of A253970 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7019,7 +7020,7 @@ The definition of A253970 is `conjectured`: the Lean definition is a formula tha
 
 `A000040(eq[5, gcd(5, A001043(n+1))]+1)`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A253970

@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A384980.P3824832553157891283
+
+`2-2^(n+2)+3^n+4^n`
+-/
+
+namespace A384980.P3824832553157891283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 - (2 ^ (n + 2) : ℤ) + (3 ^ n : ℤ) + (4 ^ n : ℤ)
+
+end
+
+end A384980.P3824832553157891283
+
+noncomputable section
+
+/-- A384980: Number of proper vertex colorings of the n-complete bipartite graph using exactly 4 interchangeable colors.
+
+Offset 1, canonical program `A384980.P3824832553157891283`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A384980 (n : ℕ) : ℤ :=
+  A384980.P3824832553157891283.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A384980.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A384981.P15578506572978851538
 
 `ogf((6x^2-10x^3-36x^4)/(1-16x+95x^2-260x^3+324x^4-144x^5))`
@@ -30970,34 +30998,4 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A392324.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A392331.P6151116667762879899
-
-`3^n*(4*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A392331.P6151116667762879899
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n * (4 * n + 1)
-
-end
-
-end A392331.P6151116667762879899
-
-noncomputable section
-
-/-- A392331: a(n) = 3^n*(4*n+1).
-
-Offset 0, canonical program `A392331.P6151116667762879899`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3^n*(4*n+1)` (program `A392331.P6151116667762879899`, by `A392331.P6151116667762879899.correct`). Lean does not check the parsing of the name. -/
-def A392331 (n : ℕ) : ℤ :=
-  (A392331.P6151116667762879899.a n : ℤ)
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3^n*(4*n+1)` (program `A392331.P6151116667762879899`, by `A392331.P6151116667762879899.correct`). Lean does not check the parsing of the name. -/
-def A392331.provenance : SequenceMachineLib.Provenance := .verified
 

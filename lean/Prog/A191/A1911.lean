@@ -67,7 +67,6 @@ import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
-import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
@@ -1476,26 +1475,26 @@ def P6251322268231878401.Spec : Prop :=
 
 end A191107
 
-/-! ## A191107.P16535522512847722557
+/-! ## A191107.P1545854072281774337
 
-`A003278(2*n+1)`
+`A003278(2*(n+1)-1)`
 -/
 
-namespace A191107.P16535522512847722557
+namespace A191107.P1545854072281774337
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003278 (2 * n + 1)
+  A003278 (2 * (n + 1) - 1)
 
 end
 
-end A191107.P16535522512847722557
+end A191107.P1545854072281774337
 
 namespace A191107
 
-/-- `A003278(2*n+1)` -/
-def P16535522512847722557.Spec : Prop :=
-  ∀ n, P16535522512847722557.a n = A191107 (n + 1)
+/-- `A003278(2*(n+1)-1)` -/
+def P1545854072281774337.Spec : Prop :=
+  ∀ n, P1545854072281774337.a n = A191107 (n + 1)
 
 end A191107
 
@@ -17768,27 +17767,6 @@ end
 
 end A191183.P816670117212877729
 
-/-! ## A191183.P4832880895911773873
-
-`∑[Δ[A191149(n+1)]]`
--/
-
-namespace A191183.P4832880895911773873
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191149 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191183.P4832880895911773873
-
 /-! ## A191183.P3950099431850609814
 
 `floor(A191154(2+n)/3)`
@@ -19586,27 +19564,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191197.P13820978903154511137
-
-/-! ## A191197.P11338870558736942150
-
-`∑[Δ[A191165(n+1)]]`
--/
-
-namespace A191197.P11338870558736942150
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191165 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191197.P11338870558736942150
 
 /-! ## A191197.P12088655186949169683
 

@@ -48,7 +48,6 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
@@ -10041,25 +10040,25 @@ end A186345
 /-!
 # A186346: Adjusted joint rank sequence of (f(i)) and (g(j)) with f(i) before g(j) when f(i)=g(j), where f(i)=8i and g(j)=j^2. Complement of A186347.
 
-The programs for A186346, the canonical program `A186346.P12310219235987614920` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186346 has offset 1).
+The programs for A186346, the canonical program `A186346.P1660136876484884814` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186346 has offset 1).
 
 The definition of A186346 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A186346.P12310219235987614920
+/-! ## A186346.P1660136876484884814
 
-`n+1+floor(sqrt(8*(n+1)-1))`
+`n+1+floor(sqrt(8*(n+1)-1/2))`
 
 The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A186346
 
-/-- `n+1+floor(sqrt(8*(n+1)-1))` -/
-def P12310219235987614920.Spec : Prop :=
-  ∀ n, P12310219235987614920.a n = A186346 (n + 1)
+/-- `n+1+floor(sqrt(8*(n+1)-1/2))` -/
+def P1660136876484884814.Spec : Prop :=
+  ∀ n, P1660136876484884814.a n = A186346 (n + 1)
 
-theorem P12310219235987614920.correct : P12310219235987614920.Spec := by
+theorem P1660136876484884814.correct : P1660136876484884814.Spec := by
   intro n
   simp only [A186346, Nat.add_sub_cancel]
 
@@ -16715,21 +16714,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A186363.P4578104419615441622
-
-/-! ## A186363.P8456970428174766754
-
-`A010785(A349454(n))%7`
--/
-
-namespace A186363.P8456970428174766754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A010785 (A349454 n).toNat) 7
-
-end
-
-end A186363.P8456970428174766754
 
 /-!
 # A186364: Number of cycle-up-down permutations of {1,2,...,n} having no fixed points. A permutation is said to be cycle-up-down if it is a product of up-down cycles. A cycle (b(1), b(2), ...) is said to be up-down if, when written with its smallest element in the first position, it satisfies b(1)<b(2)>b(3)<... .

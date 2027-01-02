@@ -2774,21 +2774,6 @@ end A111527
 The programs for A111528, there is no canonical definition to state claims against.
 -/
 
-/-! ## A111528.P5008215712950930360
-
-`A349864(A156582(n))%25`
--/
-
-namespace A111528.P5008215712950930360
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349864 (A156582 n).toNat) 25
-
-end
-
-end A111528.P5008215712950930360
-
 /-! ## A111528.P11021427086852647951
 
 `A128325(n)+A004216(A156953(n))`

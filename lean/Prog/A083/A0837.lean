@@ -1659,32 +1659,6 @@ The programs for A083709, the canonical program `A083709.P18036757815071533500` 
 The definition of A083709 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A083709.P8145407081756039169
-
-`∑[(n-A028242(n)-n)²]-ceil(n/3)`
--/
-
-namespace A083709.P8145407081756039169
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((n : ℤ) - A028242 n - (n : ℤ)) ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - ⌈(n : ℚ) / 3⌉
-
-end
-
-end A083709.P8145407081756039169
-
-namespace A083709
-
-/-- `∑[(n-A028242(n)-n)²]-ceil(n/3)` -/
-def P8145407081756039169.Spec : Prop :=
-  ∀ n, P8145407081756039169.a n = A083709 n
-
-end A083709
-
 /-! ## A083709.P18036757815071533500
 
 `∑[Δ[A004396(n)]-A317300(n)]`
@@ -6901,7 +6875,7 @@ end A083726
 /-!
 # A083727: a(n) = n * (2^n - 8).
 
-The programs for A083727, the canonical program `A083727.P16048560748501867300` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083727 has offset 0).
+The programs for A083727, the canonical program `A083727.P16048560748501867300` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083727 has offset 0).
 
 The definition of A083727 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(2^n-8)` (program `A083727.P16048560748501867300`, by `A083727.P16048560748501867300.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6910,7 +6884,7 @@ The definition of A083727 is `verified`: the Lean definition is proven equivalen
 
 `n*(2^n-8)`
 
-The canonical program, it is in `Seq.B000.C015`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A083727
@@ -11930,7 +11904,7 @@ end A083743.P2960935223027108505
 
 The programs for A083744, the canonical program `A083744.P1358276560594896718` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A083744 has offset 1).
 
-The definition of A083744 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A083744 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A083744.P1358276560594896718
@@ -13592,21 +13566,6 @@ end A083772.P4389705733003170612
 
 The programs for A083773, there is no canonical definition to state claims against.
 -/
-
-/-! ## A083773.P13903337984919299550
-
-`A018506(A141539(n))%12`
--/
-
-namespace A083773.P13903337984919299550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018506 (A141539 n).toNat) 12
-
-end
-
-end A083773.P13903337984919299550
 
 /-! ## A083773.P11440048607756587960
 

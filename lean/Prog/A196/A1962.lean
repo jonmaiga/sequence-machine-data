@@ -3242,21 +3242,6 @@ end A196250.P3573129906092176372
 The programs for A196251, there is no canonical definition to state claims against.
 -/
 
-/-! ## A196251.P6077792645117179184
-
-`(A281425(n)+A116165(n))%2`
--/
-
-namespace A196251.P6077792645117179184
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A281425 n + A116165 n) 2
-
-end
-
-end A196251.P6077792645117179184
-
 /-! ## A196251.P7222202540729201626
 
 `and(1, A281425(n)+A116166(n))`

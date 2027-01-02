@@ -8133,52 +8133,6 @@ def P1953041140654466656.Spec : Prop :=
 
 end A372584
 
-/-! ## A372584.P3590351136695773775
-
-`A118759(n)%2`
--/
-
-namespace A372584.P3590351136695773775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118759 n) 2
-
-end
-
-end A372584.P3590351136695773775
-
-namespace A372584
-
-/-- `A118759(n)%2` -/
-def P3590351136695773775.Spec : Prop :=
-  ∀ n, P3590351136695773775.a n = A372584 n
-
-end A372584
-
-/-! ## A372584.P9094577453742286540
-
-`A244158(n)%2`
--/
-
-namespace A372584.P9094577453742286540
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A244158 n) 2
-
-end
-
-end A372584.P9094577453742286540
-
-namespace A372584
-
-/-- `A244158(n)%2` -/
-def P9094577453742286540.Spec : Prop :=
-  ∀ n, P9094577453742286540.a n = A372584 n
-
-end A372584
-
 /-! ## A372584.P5302707139367328777
 
 `A000035(A118759(n))`

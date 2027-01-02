@@ -2475,21 +2475,6 @@ end A331246.P7713321437347728024
 The programs for A331248, there is no canonical definition to state claims against.
 -/
 
-/-! ## A331248.P10065836838386264752
-
-`A066436(A005195(n))%5`
--/
-
-namespace A331248.P10065836838386264752
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A066436 (A005195 n).toNat) 5
-
-end
-
-end A331248.P10065836838386264752
-
 /-! ## A331248.P213868879625301701
 
 `A008873(10*A078440(n+1))`

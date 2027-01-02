@@ -30,7 +30,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -7268,21 +7267,6 @@ end
 
 end A097951.P6816335110002006766
 
-/-! ## A097951.P13623953300639937948
-
-`A326764(A219531(n))%3`
--/
-
-namespace A097951.P13623953300639937948
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A326764 (A219531 n).toNat) 3
-
-end
-
-end A097951.P13623953300639937948
-
 /-! ## A097951.P11891603741138664347
 
 `A271224(∑[∑[A077168(n)]])`
@@ -7318,21 +7302,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097951.P5629781102160817472
-
-/-! ## A097951.P2131405781595885233
-
-`A044617(A285261(n+1))%3`
--/
-
-namespace A097951.P2131405781595885233
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044617 (A285261 (n + 1)).toNat) 3
-
-end
-
-end A097951.P2131405781595885233
 
 /-!
 # A097952: Sum of the number of digits in the prime numbers less than 10^n.

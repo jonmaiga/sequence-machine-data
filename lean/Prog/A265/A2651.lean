@@ -109,7 +109,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
-import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.common_recurrence
@@ -9963,36 +9962,6 @@ namespace A265188
 /-- `3*round(2*n/5)+n` -/
 def P12444334432147456612.Spec : Prop :=
   ∀ n, P12444334432147456612.a n = A265188 (n + 1)
-
-end A265188
-
-/-! ## A265188.P8865884510938266860
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=1, a(4)=4, a(5)=1`
--/
-
-namespace A265188.P8865884510938266860
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4, 1, 4, 1] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265188.P8865884510938266860
-
-namespace A265188
-
-/-- `∑[a(n-5)]` -/
-def P8865884510938266860.Spec : Prop :=
-  ∀ n, (P8865884510938266860.a n : ℤ) = A265188 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8865884510938266860.correct : P8865884510938266860.Spec := by
-  sequence_tactic Tactics.keepers_merged [A265188] [A265188.P8865884510938266860.f1, A265188.P8865884510938266860.a, A265188.P10025752816625158049.a] []
 
 end A265188
 

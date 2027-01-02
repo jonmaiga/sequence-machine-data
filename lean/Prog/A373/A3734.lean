@@ -1,4 +1,4 @@
-import SequenceMachineLib
+import SequenceMachineLib.Basic
 import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
@@ -2414,21 +2414,6 @@ end A373422.P7249990395021810462
 
 The programs for A373423, there is no canonical definition to state claims against.
 -/
-
-/-! ## A373423.P16036527964927958298
-
-`A322832(A025581(n)^round(ϕ*a(n-1)))%6` with `a(0)=1`
--/
-
-namespace A373423.P16036527964927958298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.tmod (A322832 (SequenceMachineLib.roundAway ((A025581 n : ℚ) ^ (SequenceMachineLib.roundAway (Real.goldenRatio * (a (n - 1) : ℝ)) : ℤ))).toNat) 6
-
-end
-
-end A373423.P16036527964927958298
 
 /-! ## A373423.P950524617695369579
 

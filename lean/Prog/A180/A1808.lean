@@ -47,7 +47,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -841,21 +841,6 @@ end A180822.P16069276457572648472
 
 The programs for A180823, there is no canonical definition to state claims against.
 -/
-
-/-! ## A180823.P1676453672107253838
-
-`A267333(A274859(n))%3`
--/
-
-namespace A180823.P1676453672107253838
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A267333 (A274859 n).toNat) 3
-
-end
-
-end A180823.P1676453672107253838
 
 /-! ## A180823.P11599777721785179088
 

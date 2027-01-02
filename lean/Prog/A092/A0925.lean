@@ -4521,25 +4521,25 @@ end A092521
 /-!
 # A092523: Number of distinct prime factors of n-th odd number.
 
-The programs for A092523, the canonical program `A092523.P10829292723473762999` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A092523 has offset 1).
+The programs for A092523, the canonical program `A092523.P16052222962330636699` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A092523 has offset 1).
 
 The definition of A092523 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A092523.P10829292723473762999
+/-! ## A092523.P16052222962330636699
 
-`A001221(2*n+1)`
+`A001221(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A092523
 
-/-- `A001221(2*n+1)` -/
-def P10829292723473762999.Spec : Prop :=
-  ∀ n, P10829292723473762999.a n = A092523 (n + 1)
+/-- `A001221(2*(n+1)-1)` -/
+def P16052222962330636699.Spec : Prop :=
+  ∀ n, P16052222962330636699.a n = A092523 (n + 1)
 
-theorem P10829292723473762999.correct : P10829292723473762999.Spec := by
+theorem P16052222962330636699.correct : P16052222962330636699.Spec := by
   intro n
   simp only [A092523, Nat.add_sub_cancel]
 
@@ -4664,32 +4664,6 @@ def P13705516341296503548.Spec : Prop :=
 
 end A092523
 
-/-! ## A092523.P7425551649527043095
-
-`log2(∏{p}[2*n+1, 2])`
--/
-
-namespace A092523.P7425551649527043095
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℝ)
-
-end
-
-end A092523.P7425551649527043095
-
-namespace A092523
-
-/-- `log2(∏{p}[2*n+1, 2])` -/
-def P7425551649527043095.Spec : Prop :=
-  ∀ n, P7425551649527043095.a n = (A092523 (n + 1) : ℝ)
-
-end A092523
-
 /-! ## A092523.P12832335605557898552
 
 `∑{p}[Δ[n²], ceil(1/#)]`
@@ -4719,7 +4693,7 @@ def P12832335605557898552.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P12832335605557898552.correct : P12832335605557898552.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A092523] [A092523.P12832335605557898552.f2, A092523.P12832335605557898552.f1, A092523.P12832335605557898552.a, A092523.P10829292723473762999.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a]
+  sequence_tactic Tactics.unfold_grind_references [A092523] [A092523.P12832335605557898552.f2, A092523.P12832335605557898552.f1, A092523.P12832335605557898552.a, A092523.P16052222962330636699.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a]
 
 end A092523
 
@@ -5046,7 +5020,7 @@ def P3085209762786600440.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P3085209762786600440.correct : P3085209762786600440.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A092523] [A092523.P3085209762786600440.f1, A092523.P3085209762786600440.a, A092523.P10829292723473762999.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A005087, A005087.P10391577523985143555.a]
+  sequence_tactic Tactics.unfold_grind_references [A092523] [A092523.P3085209762786600440.f1, A092523.P3085209762786600440.a, A092523.P16052222962330636699.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A005087, A005087.P10391577523985143555.a]
 
 end A092523
 

@@ -1605,25 +1605,25 @@ end A181811
 /-!
 # A181812: Range of values of A181811, in order of first appearance: a(n) = A181811(2n-1).
 
-The programs for A181812, the canonical program `A181812.P3788929717059658667` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181812 has offset 1).
+The programs for A181812, the canonical program `A181812.P14228285588489251795` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181812 has offset 1).
 
 The definition of A181812 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A181812.P3788929717059658667
+/-! ## A181812.P14228285588489251795
 
-`A181811(2*n+1)`
+`A181811(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A181812
 
-/-- `A181811(2*n+1)` -/
-def P3788929717059658667.Spec : Prop :=
-  ∀ n, P3788929717059658667.a n = A181812 (n + 1)
+/-- `A181811(2*(n+1)-1)` -/
+def P14228285588489251795.Spec : Prop :=
+  ∀ n, P14228285588489251795.a n = A181812 (n + 1)
 
-theorem P3788929717059658667.correct : P3788929717059658667.Spec := by
+theorem P14228285588489251795.correct : P14228285588489251795.Spec := by
   intro n
   simp only [A181812, Nat.add_sub_cancel]
 
@@ -1652,7 +1652,7 @@ def P2365522056206169349.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P2365522056206169349.correct : P2365522056206169349.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A181812] [A181812.P2365522056206169349.a, A181812.P3788929717059658667.a] [A064216, A064216.P5935432423843156478.a, A108951, A108951.P1294613322156543690.a, A181811, A181811.P13864543433421679087.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a]
+  sequence_tactic Tactics.keepers_merged_references [A181812] [A181812.P2365522056206169349.a, A181812.P14228285588489251795.a] [A064216, A064216.P12583737132839996128.a, A108951, A108951.P1294613322156543690.a, A181811, A181811.P13864543433421679087.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a]
 
 end A181812
 
@@ -4844,21 +4844,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A181836.P13366814137235733438
-
-/-! ## A181836.P324401508668939964
-
-`A000265(A181832(n))%42`
--/
-
-namespace A181836.P324401508668939964
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000265 (A181832 n).toNat) 42
-
-end
-
-end A181836.P324401508668939964
 
 /-! ## A181836.P8299505049564641974
 

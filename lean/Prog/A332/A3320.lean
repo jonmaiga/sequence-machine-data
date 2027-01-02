@@ -1974,32 +1974,6 @@ theorem P7235378850286809144.correct : P7235378850286809144.Spec := by
 
 end A332026
 
-/-! ## A332026.P9977346434739255406
-
-`∑[T(n-1,k)]` with `a(0)=3, a(1)=1, a(2)=-1, a(3)=2`
--/
-
-namespace A332026.P9977346434739255406
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [3, 1, -1, 2] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A332026.P9977346434739255406
-
-namespace A332026
-
-/-- `∑[T(n-1,k)]` -/
-def P9977346434739255406.Spec : Prop :=
-  ∀ n, P9977346434739255406.a n = A332026 (n + 1)
-
-end A332026
-
 /-! ## A332026.P7203645935971261787
 
 `2+char[∑[n]]+row(n)`

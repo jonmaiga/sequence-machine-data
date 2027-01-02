@@ -41,6 +41,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C051
@@ -3154,29 +3155,10 @@ end A064719
 /-!
 # A064720: A Beatty sequence for 3^i + 3^-i + 1.
 
-The programs for A064720, the canonical program `A064720.P14462698037988331331` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064720 has offset 1).
+The programs for A064720, the canonical program `A064720.P1908184584132340729` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064720 has offset 1).
 
 The definition of A064720 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 150 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A064720.P14462698037988331331
-
-`A160542(n+1)+A002260(∑[n+1])`
-
-The canonical program, it is in `Seq.B001.C003`.
--/
-
-namespace A064720
-
-/-- `A160542(n+1)+A002260(∑[n+1])` -/
-def P14462698037988331331.Spec : Prop :=
-  ∀ n, P14462698037988331331.a n = A064720 (n + 1)
-
-theorem P14462698037988331331.correct : P14462698037988331331.Spec := by
-  intro n
-  simp only [A064720, Nat.add_sub_cancel]
-
-end A064720
 
 /-! ## A064720.P17136304730557527245
 
@@ -3211,26 +3193,19 @@ end A064720
 /-! ## A064720.P1908184584132340729
 
 `n+1+A151890(∑[n+1])+A059995(n)`
+
+The canonical program, it is in `Seq.B001.C003`.
 -/
-
-namespace A064720.P1908184584132340729
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) + (A151890 (∑ j ∈ Finset.range (n + 1), f1 j) + A059995 n)
-
-end
-
-end A064720.P1908184584132340729
 
 namespace A064720
 
 /-- `n+1+A151890(∑[n+1])+A059995(n)` -/
 def P1908184584132340729.Spec : Prop :=
   ∀ n, P1908184584132340729.a n = A064720 (n + 1)
+
+theorem P1908184584132340729.correct : P1908184584132340729.Spec := by
+  intro n
+  simp only [A064720, Nat.add_sub_cancel]
 
 end A064720
 
@@ -13214,7 +13189,7 @@ end A064785.P7846361788825163668
 /-!
 # A064786: Inverse permutation to A054084.
 
-The programs for A064786, the canonical program `A064786.P10676103472922795577` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064786 has offset 1).
+The programs for A064786, the canonical program `A064786.P10676103472922795577` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064786 has offset 1).
 
 The definition of A064786 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13269,7 +13244,7 @@ end A064786
 
 `2*A026242(n+1)-A003849(n)`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A064786

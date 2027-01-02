@@ -8991,6 +8991,32 @@ def P6376210638680578136.Spec : Prop :=
 
 end A075561
 
+/-! ## A075561.P16635579065651818352
+
+`∑{#}[floor(n/3), 2*#+1]`
+-/
+
+namespace A075561.P16635579065651818352
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℚ) / 3⌋
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, (2 * k + 1)
+
+end
+
+end A075561.P16635579065651818352
+
+namespace A075561
+
+/-- `∑{#}[floor(n/3), 2*#+1]` -/
+def P16635579065651818352.Spec : Prop :=
+  ∀ n, (P16635579065651818352.a n : ℤ) = A075561 (n + 1)
+
+end A075561
+
 /-!
 # A075565: Numbers n such that sopf(n) = sopf(n-1) + sopf(n-2), where sopf(x) = sum of the distinct prime factors of x.
 

@@ -94,7 +94,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -1061,39 +1060,6 @@ namespace A386709
 /-- `A005686(3+n)-1` -/
 def P6053238512521339516.Spec : Prop :=
   ∀ n, P6053238512521339516.a n = A386709 (n + 1)
-
-end A386709
-
-/-! ## A386709.P9630317565888342808
-
-`∑[Δ[A005686(n+2)]]`
--/
-
-namespace A386709.P9630317565888342808
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005686 (n + 2)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A386709.P9630317565888342808
-
-namespace A386709
-
-/-- `∑[Δ[A005686(n+2)]]` -/
-def P9630317565888342808.Spec : Prop :=
-  ∀ n, P9630317565888342808.a n = A386709 (n + 1)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P9630317565888342808.correct : P9630317565888342808.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A386709] [A386709.P9630317565888342808.f2, A386709.P9630317565888342808.f1, A386709.P9630317565888342808.a, A386709.P1298591843888637398.a] [A005686, A005686.P9914686524352431087.a]
 
 end A386709
 

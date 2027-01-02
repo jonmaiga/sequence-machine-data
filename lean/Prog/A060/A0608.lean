@@ -107,7 +107,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -5941,27 +5940,52 @@ end A060827
 /-!
 # A060828: Size of the Sylow 3-subgroup of the symmetric group S_n.
 
-The programs for A060828, the canonical program `A060828.P1035162782423646240` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060828 has offset 0).
+The programs for A060828, the canonical program `A060828.P13406298124435065257` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060828 has offset 0).
 
-The definition of A060828 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 426 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A060828 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
+
+/-! ## A060828.P13406298124435065257
+
+`3^A054861(n)`
+
+The canonical program, it is in `Seq.B001.C002`.
+-/
+
+namespace A060828
+
+/-- `3^A054861(n)` -/
+def P13406298124435065257.Spec : Prop :=
+  ∀ n, P13406298124435065257.a n = (A060828 n : ℚ)
+
+end A060828
 
 /-! ## A060828.P1035162782423646240
 
 `∏[gcd(n, ∏[gcd(3, n+1)])]`
-
-The canonical program, it is in `Seq.B000.C012`.
 -/
+
+namespace A060828.P1035162782423646240
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.gcd 3 (n + 1)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.gcd n (∏ j ∈ Finset.range (n + 1), f2 j)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A060828.P1035162782423646240
 
 namespace A060828
 
 /-- `∏[gcd(n, ∏[gcd(3, n+1)])]` -/
 def P1035162782423646240.Spec : Prop :=
   ∀ n, (P1035162782423646240.a n : ℤ) = A060828 n
-
-theorem P1035162782423646240.correct : P1035162782423646240.Spec := by
-  intro n
-  simp only [A060828]
 
 end A060828
 
@@ -6037,29 +6061,6 @@ namespace A060828
 /-- `∏[3^val(abs(1-n)+1, 3)]` -/
 def P16016286199658182325.Spec : Prop :=
   ∀ n, (P16016286199658182325.a n : ℤ) = A060828 n
-
-end A060828
-
-/-! ## A060828.P13406298124435065257
-
-`3^A054861(n)`
--/
-
-namespace A060828.P13406298124435065257
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ (A054861 n : ℤ)
-
-end
-
-end A060828.P13406298124435065257
-
-namespace A060828
-
-/-- `3^A054861(n)` -/
-def P13406298124435065257.Spec : Prop :=
-  ∀ n, P13406298124435065257.a n = (A060828 n : ℚ)
 
 end A060828
 
@@ -14002,6 +14003,32 @@ namespace A060867
 /-- `∑[2^n]^ceil(atan(n+1))` -/
 def P13343164469843767200.Spec : Prop :=
   ∀ n, P13343164469843767200.a n = (A060867 (n + 1) : ℚ)
+
+end A060867
+
+/-! ## A060867.P256144124962779527
+
+`∑{#}[n, 2^#*(2^(n+1)-1)]`
+-/
+
+namespace A060867.P256144124962779527
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (2 ^ k : ℤ) * ((2 ^ (n + 1) : ℤ) - 1)
+
+end
+
+end A060867.P256144124962779527
+
+namespace A060867
+
+/-- `∑{#}[n, 2^#*(2^(n+1)-1)]` -/
+def P256144124962779527.Spec : Prop :=
+  ∀ n, P256144124962779527.a n = A060867 (n + 1)
 
 end A060867
 

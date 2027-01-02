@@ -590,9 +590,9 @@ end A219602.P2952946184795016905
 /-!
 # A219603: a(n) = prime(n) * prime(2*n-1).
 
-The programs for A219603, the canonical program `A219603.P9927665276144650148` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A219603 has offset 1).
+The programs for A219603, the canonical program `A219603.P4540576999663670824` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A219603 has offset 1).
 
-The definition of A219603 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(n+1)*A000040(2*n+1)` (program `A219603.P9927665276144650148`, by `A219603.P9927665276144650148.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A219603 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(n+1)*A000040(2*(n+1)-1)` (program `A219603.P4540576999663670824`, by `A219603.P4540576999663670824.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A219603.P15991745566308022439
@@ -618,26 +618,7 @@ def P15991745566308022439.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15991745566308022439.correct : P15991745566308022439.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A219603] [A219603.P15991745566308022439.a, A219603.P9927665276144650148.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031368, A031368.P13740709942306963407.a]
-
-end A219603
-
-/-! ## A219603.P9927665276144650148
-
-`A000040(n+1)*A000040(2*n+1)`
-
-The canonical program, it is in `Seq.B001.C010`.
--/
-
-namespace A219603
-
-/-- `A000040(n+1)*A000040(2*n+1)` -/
-def P9927665276144650148.Spec : Prop :=
-  ∀ n, P9927665276144650148.a n = A219603 (n + 1)
-
-theorem P9927665276144650148.correct : P9927665276144650148.Spec := by
-  intro n
-  simp only [A219603, Nat.add_sub_cancel]
+  sequence_tactic Tactics.keepers_merged_references [A219603] [A219603.P15991745566308022439.a, A219603.P4540576999663670824.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031368, A031368.P14889722970412698262.a]
 
 end A219603
 
@@ -645,18 +626,8 @@ end A219603
 
 `A000040(n+1)*A000040(2*(n+1)-1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B001.C010`.
 -/
-
-namespace A219603.P4540576999663670824
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (n + 1) * A000040 (2 * (n + 1) - 1)
-
-end
-
-end A219603.P4540576999663670824
 
 namespace A219603
 
@@ -664,9 +635,9 @@ namespace A219603
 def P4540576999663670824.Spec : Prop :=
   ∀ n, P4540576999663670824.a n = A219603 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
 theorem P4540576999663670824.correct : P4540576999663670824.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A219603] [A219603.P4540576999663670824.a, A219603.P9927665276144650148.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
+  intro n
+  simp only [A219603, Nat.add_sub_cancel]
 
 end A219603
 
@@ -719,7 +690,7 @@ def P6878251509549279736.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6878251509549279736.correct : P6878251509549279736.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A219603] [A219603.P6878251509549279736.a, A219603.P9927665276144650148.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001248, A001248.P16278241061688229202.a, A031368, A031368.P13740709942306963407.a]
+  sequence_tactic Tactics.keepers_merged_references [A219603] [A219603.P6878251509549279736.a, A219603.P4540576999663670824.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001248, A001248.P16278241061688229202.a, A031368, A031368.P14889722970412698262.a]
 
 end A219603
 
@@ -746,7 +717,7 @@ def P4345124200975265649.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4345124200975265649.correct : P4345124200975265649.Spec := by
-  sequence_tactic Tactics.unfold_references [A219603] [A219603.P4345124200975265649.a, A219603.P9927665276144650148.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006093, A006093.P2906174024863549003.a, A031368, A031368.P13740709942306963407.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A219603] [A219603.P4345124200975265649.a, A219603.P4540576999663670824.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006093, A006093.P2906174024863549003.a, A031368, A031368.P14889722970412698262.a] {features := []}
 
 end A219603
 
@@ -796,7 +767,7 @@ def P18048349845525781059.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P18048349845525781059.correct : P18048349845525781059.Spec := by
-  sequence_tactic Tactics.unfold_references [A219603] [A219603.P18048349845525781059.a, A219603.P9927665276144650148.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031215, A031215.P2952175553723239727.a, A031368, A031368.P13740709942306963407.a, A072473, A072473.P11303799734713741739.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A219603] [A219603.P18048349845525781059.a, A219603.P4540576999663670824.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031215, A031215.P2952175553723239727.a, A031368, A031368.P14889722970412698262.a, A072473, A072473.P11303799734713741739.a] {features := []}
 
 end A219603
 

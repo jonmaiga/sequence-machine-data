@@ -964,6 +964,21 @@ end
 
 end A111706.P18414483514728371614
 
+/-! ## A111706.P14770089049801094137
+
+`10*a(floor((n+1)/10)-1)+n+1` with `a(0)=1, a(1)=2, a(2)=3, a(3)=4, a(4)=5, a(5)=6, a(6)=7, a(7)=8, a(8)=9`
+-/
+
+namespace A111706.P14770089049801094137
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 3, 4, 5, 6, 7, 8, 9] fun n a =>
+  10 * a (⌊(n + 1 : ℚ) / 10⌋ - 1).toNat + (n + 1)
+
+end
+
+end A111706.P14770089049801094137
+
 /-! ## A111706.P388599857283198262
 
 `A102491(n+2)`
@@ -1008,21 +1023,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A111706.P9629935360540590471
-
-/-! ## A111706.P8501008532822235904
-
-`2*(n+1)-A010879(n+1)`
--/
-
-namespace A111706.P8501008532822235904
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 * (n + 1) : ℤ) - A010879 (n + 1)
-
-end
-
-end A111706.P8501008532822235904
 
 /-!
 # A111707: a(n) = Sum_{k = 1..ceiling(w/2)} d(k) * d(w+1-k), where (d(1), ..., d(w)) is the decimal expansion of n.

@@ -5133,32 +5133,6 @@ theorem P5266784357355686807.correct : P5266784357355686807.Spec := by
 
 end A083223
 
-/-! ## A083223.P11701246691623226865
-
-`∏[a(n-2)]` with `a(0)=1, a(1)=4, a(2)=9`
--/
-
-namespace A083223.P11701246691623226865
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 9] fun n f1 =>
-  f1 (n - 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A083223.P11701246691623226865
-
-namespace A083223
-
-/-- `∏[a(n-2)]` -/
-def P11701246691623226865.Spec : Prop :=
-  ∀ n, (P11701246691623226865.a n : ℤ) = A083223 n
-
-end A083223
-
 /-! ## A083223.P1073468602816015503
 
 `record[18*2*T(n-1,k-1)]` with `a(0)=1, a(1)=4`
@@ -7031,21 +7005,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A083230.P5030482236662741682
-
-/-! ## A083230.P13984994977395569633
-
-`A038901(A213217(n+1)+1)%3`
--/
-
-namespace A083230.P13984994977395569633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A038901 (A213217 (n + 1) + 1).toNat) 3
-
-end
-
-end A083230.P13984994977395569633
 
 /-! ## A083230.P9303375412304093386
 

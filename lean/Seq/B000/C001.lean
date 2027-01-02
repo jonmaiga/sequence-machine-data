@@ -7,36 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A004248.P16023718882041671071
-
-`col(n)^(row(n)-col(n))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A004248.P16023718882041671071
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.triCol n : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)
-
-end
-
-end A004248.P16023718882041671071
-
-noncomputable section
-
-/-- A004248: Array read by ascending antidiagonals: A(n, k) = k^n.
-
-Offset 0, canonical program `A004248.P16023718882041671071`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004248.anchor (n : ℕ) : (A004248 n : ℚ) = (SequenceMachineLib.triCol n : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)` in `Proof.A004.A004248`. -/
-def A004248 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A004248.P16023718882041671071.a n)
-
-end
-
-/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004248.anchor (n : ℕ) : (A004248 n : ℚ) = (SequenceMachineLib.triCol n : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)` in `Proof.A004.A004248`. -/
-def A004248.provenance : SequenceMachineLib.Provenance := .verified
-
 /-! ## A004253.P4041301978586479119
 
 `5*a(n-1)-a(n-2)` with `a(0)=1, a(1)=4`
@@ -29130,4 +29100,32 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A008515.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A008516.P6330670612051404828
+
+`(n+1)^6+n^6`
+-/
+
+namespace A008516.P6330670612051404828
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) ^ 6 + n ^ 6
+
+end
+
+end A008516.P6330670612051404828
+
+noncomputable section
+
+/-- A008516: 6-dimensional centered cube numbers.
+
+Offset 0, canonical program `A008516.P6330670612051404828`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A008516 (n : ℕ) : ℤ :=
+  (A008516.P6330670612051404828.a n : ℤ)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A008516.provenance : SequenceMachineLib.Provenance := .assumedProven
 

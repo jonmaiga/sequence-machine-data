@@ -948,24 +948,6 @@ end
 
 end A226912.P17709540573038710799
 
-/-! ## A226912.P16259406462547294372
-
-`(∑[A131809(A001399(n))^A055017(n)+2]%7)%2`
--/
-
-namespace A226912.P16259406462547294372
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A131809 (A001399 n).toNat : ℚ) ^ (A055017 n : ℤ) + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)) 7) 2
-
-end
-
-end A226912.P16259406462547294372
-
 /-! ## A226912.P231880563567940821
 
 `A229541(A051700(A187027(n+1)))*A229541(n+1)`

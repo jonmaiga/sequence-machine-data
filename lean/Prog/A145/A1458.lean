@@ -4547,46 +4547,17 @@ end A145848.P10902066898582514793
 /-!
 # A145849: a(n) = A145812(2n-1).
 
-The programs for A145849, the canonical program `A145849.P5569228759063161543` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145849 has offset 1).
+The programs for A145849, the canonical program `A145849.P7344579952778906555` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145849 has offset 1).
 
 The definition of A145849 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A145812, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
-
-/-! ## A145849.P5569228759063161543
-
-`A145812(2*n+1)`
-
-The canonical program, it is in `Seq.B001.C007`.
--/
-
-namespace A145849
-
-/-- `A145812(2*n+1)` -/
-def P5569228759063161543.Spec : Prop :=
-  ∀ n, P5569228759063161543.a n = A145849 (n + 1)
-
-theorem P5569228759063161543.correct : P5569228759063161543.Spec := by
-  intro n
-  simp only [A145849, Nat.add_sub_cancel]
-
-end A145849
 
 /-! ## A145849.P7344579952778906555
 
 `A145812(2*(n+1)-1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B001.C007`.
 -/
-
-namespace A145849.P7344579952778906555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145812 (2 * (n + 1) - 1)
-
-end
-
-end A145849.P7344579952778906555
 
 namespace A145849
 
@@ -4594,9 +4565,9 @@ namespace A145849
 def P7344579952778906555.Spec : Prop :=
   ∀ n, P7344579952778906555.a n = A145849 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
 theorem P7344579952778906555.correct : P7344579952778906555.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A145849] [A145849.P7344579952778906555.a, A145849.P5569228759063161543.a] [A145812, A145812.P4139239826099623968.f1, A145812.P4139239826099623968.a]
+  intro n
+  simp only [A145849, Nat.add_sub_cancel]
 
 end A145849
 
@@ -5029,46 +5000,17 @@ end A145849
 /-!
 # A145850: a(n) = A145818(2n-1).
 
-The programs for A145850, the canonical program `A145850.P7429573771298434160` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145850 has offset 1).
+The programs for A145850, the canonical program `A145850.P9953034597802076146` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145850 has offset 1).
 
 The definition of A145850 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A145818, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
-
-/-! ## A145850.P7429573771298434160
-
-`A145818(2*n+1)`
-
-The canonical program, it is in `Seq.B001.C007`.
--/
-
-namespace A145850
-
-/-- `A145818(2*n+1)` -/
-def P7429573771298434160.Spec : Prop :=
-  ∀ n, P7429573771298434160.a n = A145850 (n + 1)
-
-theorem P7429573771298434160.correct : P7429573771298434160.Spec := by
-  intro n
-  simp only [A145850, Nat.add_sub_cancel]
-
-end A145850
 
 /-! ## A145850.P9953034597802076146
 
 `A145818(2*(n+1)-1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B001.C007`.
 -/
-
-namespace A145850.P9953034597802076146
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145818 (2 * (n + 1) - 1)
-
-end
-
-end A145850.P9953034597802076146
 
 namespace A145850
 
@@ -5076,9 +5018,9 @@ namespace A145850
 def P9953034597802076146.Spec : Prop :=
   ∀ n, P9953034597802076146.a n = A145850 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
 theorem P9953034597802076146.correct : P9953034597802076146.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A145850] [A145850.P9953034597802076146.a, A145850.P7429573771298434160.a] [A145818, A145818.P3179306849580850996.a]
+  intro n
+  simp only [A145850, Nat.add_sub_cancel]
 
 end A145850
 

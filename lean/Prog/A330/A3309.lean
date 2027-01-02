@@ -5923,21 +5923,6 @@ end
 
 end A330964.P12470012682197917054
 
-/-! ## A330964.P16893521329604713784
-
-`A268709(A293808(n))%17`
--/
-
-namespace A330964.P16893521329604713784
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A268709 (A293808 n).toNat) 17
-
-end
-
-end A330964.P16893521329604713784
-
 /-!
 # A330965: Array read by descending antidiagonals: A(n,k) = (1 + k*n)*C(n) where C(n) = Catalan numbers (A000108).
 
@@ -8131,21 +8116,6 @@ end A330983
 
 The programs for A330986, there is no canonical definition to state claims against.
 -/
-
-/-! ## A330986.P12531062285827338412
-
-`(A297338(2*n+3)+A226634(A018783(2*n+3)))%2`
--/
-
-namespace A330986.P12531062285827338412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A297338 (2 * n + 3) + A226634 (A018783 (2 * n + 3)).toNat) 2
-
-end
-
-end A330986.P12531062285827338412
 
 /-! ## A330986.P10891491069221767748
 

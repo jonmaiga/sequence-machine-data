@@ -63,6 +63,7 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
+import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
@@ -2373,6 +2374,29 @@ namespace A275437
 /-- `ceil(fp[n²]²/(n+1))` -/
 def P5184186634232445989.Spec : Prop :=
   ∀ n, P5184186634232445989.a n = A275437 n
+
+end A275437
+
+/-! ## A275437.P283190847005886278
+
+`A169695(n+1)`
+-/
+
+namespace A275437.P283190847005886278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A169695 (n + 1)
+
+end
+
+end A275437.P283190847005886278
+
+namespace A275437
+
+/-- `A169695(n+1)` -/
+def P283190847005886278.Spec : Prop :=
+  ∀ n, P283190847005886278.a n = A275437 n
 
 end A275437
 

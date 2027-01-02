@@ -5332,27 +5332,6 @@ end
 end A158266.P15073058595870858052
 
 /-!
-# A158267: Inverse Euler transform of A156305.
-
-The programs for A158267, there is no canonical definition to state claims against.
--/
-
-/-! ## A158267.P1600501587629737876
-
-`A102981(2^n)%216`
--/
-
-namespace A158267.P1600501587629737876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A102981 (2 ^ n)) 216
-
-end
-
-end A158267.P1600501587629737876
-
-/-!
 # A158271: a(n) = 324n^2 + 2n.
 
 The programs for A158271, the canonical program `A158271.P12179135139869131557` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A158271 has offset 1).
@@ -6873,20 +6852,20 @@ end A158277
 The programs for A158278, there is no canonical definition to state claims against.
 -/
 
-/-! ## A158278.P16138838468897238187
+/-! ## A158278.P15624458923507767007
 
-`A158206(2*n+1)`
+`A158206(2*(n+1)-1)`
 -/
 
-namespace A158278.P16138838468897238187
+namespace A158278.P15624458923507767007
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A158206 (2 * n + 1)
+  A158206 (2 * (n + 1) - 1)
 
 end
 
-end A158278.P16138838468897238187
+end A158278.P15624458923507767007
 
 /-!
 # A158279: Number of pseudo-symmetric numerical semigroups with Frobenius number 2*n; that is, pseudo-symmetric numerical semigroups for which the largest integer not belonging to them is 2*n.

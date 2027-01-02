@@ -11551,29 +11551,6 @@ theorem P13903668739528480523.correct : P13903668739528480523.Spec := by
 
 end A096062
 
-/-! ## A096062.P4979501048991270079
-
-`A053166(A042069(n))%10`
--/
-
-namespace A096062.P4979501048991270079
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A053166 (A042069 n).toNat) 10
-
-end
-
-end A096062.P4979501048991270079
-
-namespace A096062
-
-/-- `A053166(A042069(n))%10` -/
-def P4979501048991270079.Spec : Prop :=
-  ∀ n, P4979501048991270079.a n = A096062 (n + 1)
-
-end A096062
-
 /-!
 # A096064: Let p(k) = k-th prime; sequence gives primes q of the form q = k*p(k) + 1 for some k.
 

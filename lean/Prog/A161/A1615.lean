@@ -7032,21 +7032,6 @@ end
 
 end A161553.P15997633015776044950
 
-/-! ## A161553.P9877089898090526610
-
-`A315327(A182522(n))%3`
--/
-
-namespace A161553.P9877089898090526610
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A315327 (A182522 n).toNat) 3
-
-end
-
-end A161553.P9877089898090526610
-
 /-!
 # A161555: Numerators of sequence of fractions of primes that minimize absolute value of difference between the fractions and 1/4.
 

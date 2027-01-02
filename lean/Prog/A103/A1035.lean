@@ -2517,36 +2517,6 @@ end A103521.P1759636349580414594
 The programs for A103522, there is no canonical definition to state claims against.
 -/
 
-/-! ## A103522.P7912099014174401066
-
-`A153006(A144885(n+1))%3`
--/
-
-namespace A103522.P7912099014174401066
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153006 (A144885 (n + 1)).toNat) 3
-
-end
-
-end A103522.P7912099014174401066
-
-/-! ## A103522.P13177239070284590829
-
-`A228722(A144880(n+1))%3`
--/
-
-namespace A103522.P13177239070284590829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A228722 (A144880 (n + 1)).toNat) 3
-
-end
-
-end A103522.P13177239070284590829
-
 /-! ## A103522.P11430059464139613722
 
 `abs(A002321(A336643(A134150(n+1))))`
@@ -8547,27 +8517,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A103580.P16997407206747251196
-
-/-! ## A103580.P6387020540219877386
-
-`∑[Δ[A326083(n)]]`
--/
-
-namespace A103580.P6387020540219877386
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326083 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A103580.P6387020540219877386
 
 /-! ## A103580.P15442455087445448465
 

@@ -7837,6 +7837,33 @@ end
 end A065549.P9560608050582563956
 
 /-!
+# A065550: a(n) = floor(sqrt(phi(w)*sigma(w)+w^2)), where w=10^n.
+
+The programs for A065550, the canonical program `A065550.P7960071398894053449` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065550 has offset 1).
+
+The definition of A065550 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+-/
+
+/-! ## A065550.P7960071398894053449
+
+`floor(sqrt(2*100^(n+1)-20^(n+1)/5-50^(n+1)/2+10^(n+1)/10))`
+
+The canonical program, it is in `Seq.B000.C013`.
+-/
+
+namespace A065550
+
+/-- `floor(sqrt(2*100^(n+1)-20^(n+1)/5-50^(n+1)/2+10^(n+1)/10))` -/
+def P7960071398894053449.Spec : Prop :=
+  ∀ n, P7960071398894053449.a n = A065550 (n + 1)
+
+theorem P7960071398894053449.correct : P7960071398894053449.Spec := by
+  intro n
+  simp only [A065550, Nat.add_sub_cancel]
+
+end A065550
+
+/-!
 # A065551: Triangle of Faulhaber numbers (numerators) read by rows.
 
 The programs for A065551, there is no canonical definition to state claims against.

@@ -103,7 +103,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -9919,21 +9918,6 @@ end A309595.P11668307520898848786
 
 The programs for A309596, there is no canonical definition to state claims against.
 -/
-
-/-! ## A309596.P7411865318286488194
-
-`A344234(A296915(n+1))%6`
--/
-
-namespace A309596.P7411865318286488194
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A344234 (A296915 (n + 1)).toNat) 6
-
-end
-
-end A309596.P7411865318286488194
 
 /-! ## A309596.P14428709235484861696
 

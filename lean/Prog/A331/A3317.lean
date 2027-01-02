@@ -3721,21 +3721,6 @@ end A331741.P13987598523989372424
 The programs for A331742, there is no canonical definition to state claims against.
 -/
 
-/-! ## A331742.P8411024171134665054
-
-`A304124(A323901(n))%7`
--/
-
-namespace A331742.P8411024171134665054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304124 (A323901 n).toNat) 7
-
-end
-
-end A331742.P8411024171134665054
-
 /-! ## A331742.P14978712061707057670
 
 `A065033(and(A106609(n), A235533(n+1)))`

@@ -3047,25 +3047,25 @@ end A359226.P13107569367041418878
 /-!
 # A359227: Number of divisors of 4*n-3 of form 4*k+1.
 
-The programs for A359227, the canonical program `A359227.P14181940212976785679` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359227 has offset 1).
+The programs for A359227, the canonical program `A359227.P4396411610503482034` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359227 has offset 1).
 
 The definition of A359227 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A359227.P14181940212976785679
+/-! ## A359227.P4396411610503482034
 
-`A001826(4*n+1)`
+`A001826(4*(n+1)-3)`
 
 The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A359227
 
-/-- `A001826(4*n+1)` -/
-def P14181940212976785679.Spec : Prop :=
-  ∀ n, P14181940212976785679.a n = A359227 (n + 1)
+/-- `A001826(4*(n+1)-3)` -/
+def P4396411610503482034.Spec : Prop :=
+  ∀ n, P4396411610503482034.a n = A359227 (n + 1)
 
-theorem P14181940212976785679.correct : P14181940212976785679.Spec := by
+theorem P4396411610503482034.correct : P4396411610503482034.Spec := by
   intro n
   simp only [A359227, Nat.add_sub_cancel]
 
@@ -3094,7 +3094,7 @@ def P1183167972724481934.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P1183167972724481934.correct : P1183167972724481934.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A359227] [A359227.P1183167972724481934.a, A359227.P14181940212976785679.a] [A001826, A001826.P1518250824516108745.a, A008441, A008441.P257068461411472066.a, A359240, A359240.P7476184715951580823.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a, A001842, A001842.P7159875081872045936.f1, A001842.P7159875081872045936.a, A002654, A002654.P11574922253888480122.a, A121262, A121262.P5808261376347758400.a]
+  sequence_tactic Tactics.unfold_grind_references [A359227] [A359227.P1183167972724481934.a, A359227.P4396411610503482034.a] [A001826, A001826.P1518250824516108745.a, A008441, A008441.P257068461411472066.a, A359240, A359240.P7476184715951580823.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a, A001842, A001842.P7159875081872045936.f1, A001842.P7159875081872045936.a, A002654, A002654.P11574922253888480122.a, A121262, A121262.P5808261376347758400.a]
 
 end A359227
 
@@ -4120,25 +4120,25 @@ end A359238
 /-!
 # A359239: Number of divisors of 3*n-2 of form 3*k+2.
 
-The programs for A359239, the canonical program `A359239.P16669171904061520890` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359239 has offset 1).
+The programs for A359239, the canonical program `A359239.P284355351389486850` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359239 has offset 1).
 
 The definition of A359239 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A001822, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A359239.P16669171904061520890
+/-! ## A359239.P284355351389486850
 
-`A001822(3*n+1)`
+`A001822(3*(n+1)-2)`
 
 The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359239
 
-/-- `A001822(3*n+1)` -/
-def P16669171904061520890.Spec : Prop :=
-  ∀ n, P16669171904061520890.a n = A359239 (n + 1)
+/-- `A001822(3*(n+1)-2)` -/
+def P284355351389486850.Spec : Prop :=
+  ∀ n, P284355351389486850.a n = A359239 (n + 1)
 
-theorem P16669171904061520890.correct : P16669171904061520890.Spec := by
+theorem P284355351389486850.correct : P284355351389486850.Spec := by
   intro n
   simp only [A359239, Nat.add_sub_cancel]
 
@@ -4194,9 +4194,9 @@ namespace A359239
 def P12236551566886995938.Spec : Prop :=
   ∀ n, (P12236551566886995938.a n : ℤ) = A359239 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P12236551566886995938.correct : P12236551566886995938.Spec := by
-  sequence_tactic Tactics.unfold_references [A359239] [A359239.P12236551566886995938.f1, A359239.P12236551566886995938.a, A359239.P16669171904061520890.a] [A001822, A001822.P12628064604584355435.f1, A001822.P12628064604584355435.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_grind_references [A359239] [A359239.P12236551566886995938.f1, A359239.P12236551566886995938.a, A359239.P284355351389486850.a] [A001822, A001822.P12628064604584355435.f1, A001822.P12628064604584355435.a]
 
 end A359239
 
@@ -4382,9 +4382,9 @@ namespace A359239
 def P15174044665864868240.Spec : Prop :=
   ∀ n, P15174044665864868240.a n = A359239 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P15174044665864868240.correct : P15174044665864868240.Spec := by
-  sequence_tactic Tactics.unfold_references [A359239] [A359239.P15174044665864868240.a, A359239.P16669171904061520890.a] [A001817, A001817.P17940584816690005999.f1, A001817.P17940584816690005999.a, A001822, A001822.P12628064604584355435.f1, A001822.P12628064604584355435.a, A033687, A033687.P2538927358754509175.a, A002324, A002324.P17421748272452344756.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_grind_references [A359239] [A359239.P15174044665864868240.a, A359239.P284355351389486850.a] [A001817, A001817.P17940584816690005999.f1, A001817.P17940584816690005999.a, A001822, A001822.P12628064604584355435.f1, A001822.P12628064604584355435.a, A033687, A033687.P2538927358754509175.a, A002324, A002324.P17421748272452344756.a]
 
 end A359239
 
@@ -4516,7 +4516,7 @@ def P2642300034305361616.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P2642300034305361616.correct : P2642300034305361616.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A359240] [A359240.P2642300034305361616.a, A359240.P7476184715951580823.a] [A001842, A001842.P7159875081872045936.f1, A001842.P7159875081872045936.a, A008441, A008441.P257068461411472066.a, A359227, A359227.P14181940212976785679.a, A001826, A001826.P1518250824516108745.a, A002654, A002654.P11574922253888480122.a, A121262, A121262.P5808261376347758400.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a]
+  sequence_tactic Tactics.unfold_grind_references [A359240] [A359240.P2642300034305361616.a, A359240.P7476184715951580823.a] [A001842, A001842.P7159875081872045936.f1, A001842.P7159875081872045936.a, A008441, A008441.P257068461411472066.a, A359227, A359227.P4396411610503482034.a, A001826, A001826.P1518250824516108745.a, A002654, A002654.P11574922253888480122.a, A121262, A121262.P5808261376347758400.a, A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a]
 
 end A359240
 
@@ -11095,26 +11095,26 @@ theorem P11868090832663894312.correct : P11868090832663894312.Spec := by
 
 end A359293
 
-/-! ## A359293.P10615505741265311667
+/-! ## A359293.P2344982528054440779
 
-`A007917(C(2*(n+2), n+2))`
+`A007917(C(2*(n+2), n+2)-1)`
 -/
 
-namespace A359293.P10615505741265311667
+namespace A359293.P2344982528054440779
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007917 (Nat.choose (2 * (n + 2)) (n + 2))
+  A007917 (Nat.choose (2 * (n + 2)) (n + 2) - 1)
 
 end
 
-end A359293.P10615505741265311667
+end A359293.P2344982528054440779
 
 namespace A359293
 
-/-- `A007917(C(2*(n+2), n+2))` -/
-def P10615505741265311667.Spec : Prop :=
-  ∀ n, P10615505741265311667.a n = A359293 (n + 2)
+/-- `A007917(C(2*(n+2), n+2)-1)` -/
+def P2344982528054440779.Spec : Prop :=
+  ∀ n, P2344982528054440779.a n = A359293 (n + 2)
 
 end A359293
 

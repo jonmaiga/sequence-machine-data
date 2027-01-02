@@ -72,7 +72,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1117,29 +1116,6 @@ namespace A002107
 /-- `A056594(2*n)*A208845(n)` -/
 def P345822367301471023.Spec : Prop :=
   ∀ n, P345822367301471023.a n = A002107 n
-
-end A002107
-
-/-! ## A002107.P11744182354468066406
-
-`A122163(n)%8`
--/
-
-namespace A002107.P11744182354468066406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A122163 n) 8
-
-end
-
-end A002107.P11744182354468066406
-
-namespace A002107
-
-/-- `A122163(n)%8` -/
-def P11744182354468066406.Spec : Prop :=
-  ∀ n, P11744182354468066406.a n = A002107 n
 
 end A002107
 

@@ -15545,35 +15545,6 @@ theorem P15954538800310928766.correct : P15954538800310928766.Spec := by
 
 end A135399
 
-/-! ## A135399.P4737197063725551649
-
-`(-1)^n+(-2)^n+3^n*--1`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A135399.P4737197063725551649
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ n + (-2) ^ n + (3 ^ n : ℤ) * 1
-
-end
-
-end A135399.P4737197063725551649
-
-namespace A135399
-
-/-- `(-1)^n+(-2)^n+3^n*--1` -/
-def P4737197063725551649.Spec : Prop :=
-  ∀ n, P4737197063725551649.a n = A135399 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P4737197063725551649.correct : P4737197063725551649.Spec := by
-  sequence_tactic Tactics.unfold_ring [A135399] [A135399.P4737197063725551649.a, A135399.P6204431308783691333.a] []
-
-end A135399
-
 /-! ## A135399.P17840660276352239225
 
 `Δ[A344747(n+1)+and(1, n)]`

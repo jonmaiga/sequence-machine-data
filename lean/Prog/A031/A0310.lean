@@ -3849,27 +3849,6 @@ end
 
 end A031035.P12774515457517263593
 
-/-! ## A031035.P4108260268559963096
-
-`∑[Δ[A054634(n)]]`
--/
-
-namespace A031035.P4108260268559963096
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054634 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A031035.P4108260268559963096
-
 /-! ## A031035.P3505016949784804945
 
 `A055149(n+1)%8`
@@ -6650,27 +6629,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031055.P18441844011826109431
-
-/-! ## A031055.P8576918092340212884
-
-`7-∑[Δ[A054634(n)]]`
--/
-
-namespace A031055.P8576918092340212884
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054634 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  7 - ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A031055.P8576918092340212884
 
 /-! ## A031055.P15286756180239358370
 

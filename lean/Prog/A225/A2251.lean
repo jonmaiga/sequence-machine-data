@@ -5455,24 +5455,6 @@ end
 
 end A225192.P2462571564238159222
 
-/-! ## A225192.P17334202487849630207
-
-`∑[A005917(A329676(n)+1)]%3`
--/
-
-namespace A225192.P17334202487849630207
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005917 (A329676 n + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 3
-
-end
-
-end A225192.P17334202487849630207
-
 /-! ## A225192.P2686229258159290481
 
 `A287397(xor(A064216(n+1), A066321(3*n)))`

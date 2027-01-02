@@ -392,35 +392,6 @@ def P16945103753862578971.Spec : Prop :=
 
 end A348203
 
-/-! ## A348203.P15158889845714153587
-
-`(∑{p}[n+1, 1/#]+1)*(n+1)-log2(∏{p}[n+1, 2])`
--/
-
-namespace A348203.P15158889845714153587
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (((∑ p ∈ Nat.primeFactors (f1 n), 1 / (p : ℚ) + 1) * (n + 1 : ℚ) : ℚ) : ℝ) - Real.logb 2 ((∏ p ∈ Nat.primeFactors (f2 n), 2 : ℕ) : ℝ)
-
-end
-
-end A348203.P15158889845714153587
-
-namespace A348203
-
-/-- `(∑{p}[n+1, 1/#]+1)*(n+1)-log2(∏{p}[n+1, 2])` -/
-def P15158889845714153587.Spec : Prop :=
-  ∀ n, P15158889845714153587.a n = (A348203 (n + 1) : ℝ)
-
-end A348203
-
 /-! ## A348203.P4639587128364367560
 
 `∑{p}[n+1, ceil(n/#)]+1+n-∑{p}[n+1, gcd(n, #)]`
@@ -8215,21 +8186,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348285.P1836536540985342521
-
-/-! ## A348285.P10552754005002242986
-
-`A329042(A003473(n+2))%7`
--/
-
-namespace A348285.P10552754005002242986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A329042 (A003473 (n + 2)).toNat) 7
-
-end
-
-end A348285.P10552754005002242986
 
 /-! ## A348285.P17562035558726678870
 

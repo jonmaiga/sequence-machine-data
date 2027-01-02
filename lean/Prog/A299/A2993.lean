@@ -3368,21 +3368,6 @@ end
 
 end A299351.P18103519583643458029
 
-/-! ## A299351.P8818912836153419913
-
-`A106282(A106284(2*n+1))%5`
--/
-
-namespace A299351.P8818912836153419913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A106282 (A106284 (2 * n + 1)).toNat) 5
-
-end
-
-end A299351.P8818912836153419913
-
 /-!
 # A299353: Number of labeled connected uniform hypergraphs spanning n vertices.
 

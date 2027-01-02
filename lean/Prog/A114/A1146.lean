@@ -935,21 +935,6 @@ end A114609.P4509590523743486824
 The programs for A114611, there is no canonical definition to state claims against.
 -/
 
-/-! ## A114611.P2248722269042997654
-
-`A093353(A172504(n+1))%10`
--/
-
-namespace A114611.P2248722269042997654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A093353 (A172504 (n + 1)).toNat) 10
-
-end
-
-end A114611.P2248722269042997654
-
 /-! ## A114611.P17897782362258516417
 
 `A163118(7^val(n+1, 3))`
@@ -2259,30 +2244,30 @@ theorem P13997147457107866865.correct : P13997147457107866865.Spec := by
 
 end A114620
 
-/-! ## A114620.P16996200703078201801
+/-! ## A114620.P11258053059548684899
 
-`A002965(2*(n+1))*A002965(2*n)`
+`A002965(2*(n+1))*(A002965(2*(n+1)+1)-A002965(2*(n+1)))`
 -/
 
-namespace A114620.P16996200703078201801
+namespace A114620.P11258053059548684899
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002965 (2 * (n + 1)) * A002965 (2 * n)
+  A002965 (2 * (n + 1)) * (A002965 (2 * (n + 1) + 1) - A002965 (2 * (n + 1)))
 
 end
 
-end A114620.P16996200703078201801
+end A114620.P11258053059548684899
 
 namespace A114620
 
-/-- `A002965(2*(n+1))*A002965(2*n)` -/
-def P16996200703078201801.Spec : Prop :=
-  ∀ n, P16996200703078201801.a n = A114620 n
+/-- `A002965(2*(n+1))*(A002965(2*(n+1)+1)-A002965(2*(n+1)))` -/
+def P11258053059548684899.Spec : Prop :=
+  ∀ n, P11258053059548684899.a n = A114620 n
 
 /-- Found by the tactic `keepers_merged_references`. -/
-theorem P16996200703078201801.correct : P16996200703078201801.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A114620] [A114620.P16996200703078201801.a, A114620.P13997147457107866865.a] [A000129, A000129.P3563729298025900801.a, A002965, A002965.P15097078351005189053.a]
+theorem P11258053059548684899.correct : P11258053059548684899.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A114620] [A114620.P11258053059548684899.a, A114620.P13997147457107866865.a] [A000129, A000129.P3563729298025900801.a, A002965, A002965.P15097078351005189053.a]
 
 end A114620
 

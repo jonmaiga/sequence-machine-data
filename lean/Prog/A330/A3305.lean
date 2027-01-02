@@ -8456,24 +8456,6 @@ end A330573.P4532457204131966574
 The programs for A330574, there is no canonical definition to state claims against.
 -/
 
-/-! ## A330574.P9678117772821418344
-
-`∑{d}[n+1, A004018(n)²]`
--/
-
-namespace A330574.P9678117772821418344
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A004018 n ^ 2
-
-end
-
-end A330574.P9678117772821418344
-
 /-! ## A330574.P17282741803937996071
 
 `A004018(n)²*Δ[A054519(n)]`

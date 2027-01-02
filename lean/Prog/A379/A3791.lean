@@ -24,6 +24,7 @@ import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B001.C000
@@ -2643,20 +2644,20 @@ end A379126.P14990482611868205584
 The programs for A379127, there is no canonical definition to state claims against.
 -/
 
-/-! ## A379127.P7106729998051316266
+/-! ## A379127.P5797171596685798465
 
-`A325567(2*n+1)`
+`A325567(2*(n+1)-1)`
 -/
 
-namespace A379127.P7106729998051316266
+namespace A379127.P5797171596685798465
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325567 (2 * n + 1)
+  A325567 (2 * (n + 1) - 1)
 
 end
 
-end A379127.P7106729998051316266
+end A379127.P5797171596685798465
 
 /-! ## A379127.P3163289610414717951
 
@@ -2751,20 +2752,20 @@ end A379127.P3971719282829800777
 The programs for A379128, there is no canonical definition to state claims against.
 -/
 
-/-! ## A379128.P17669138898855068630
+/-! ## A379128.P15464958821677068489
 
-`A379126(2*n+1)`
+`A379126(2*(n+1)-1)`
 -/
 
-namespace A379128.P17669138898855068630
+namespace A379128.P15464958821677068489
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A379126 (2 * n + 1)
+  A379126 (2 * (n + 1) - 1)
 
 end
 
-end A379128.P17669138898855068630
+end A379128.P15464958821677068489
 
 /-! ## A379128.P8324601030214711083
 

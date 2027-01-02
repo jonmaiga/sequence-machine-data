@@ -16711,24 +16711,6 @@ end
 
 end A133696.P3178868543066756353
 
-/-! ## A133696.P16602363149044418275
-
-`∑[A051748(2*(n+1))]%3`
--/
-
-namespace A133696.P16602363149044418275
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A051748 (2 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 3
-
-end
-
-end A133696.P16602363149044418275
-
 /-! ## A133696.P7785625157070505194
 
 `A204423(A182751(n+1)+char[∑[n-1]])`

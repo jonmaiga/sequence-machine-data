@@ -4702,50 +4702,27 @@ end A073834.P9025024745385375763
 /-!
 # A073835: Replace 10^k with (-10)^k in decimal expansion of n.
 
-The programs for A073835, the canonical program `A073835.P16184434745595063534` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A073835 has offset 0).
+The programs for A073835, the canonical program `A073835.P1647399344053450790` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A073835 has offset 0).
 
 The definition of A073835 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A073835.P16184434745595063534
+/-! ## A073835.P1647399344053450790
 
-`A010879(n)-A059995(A051022(n))`
+`A010879(A051022(n))-A169932(n)`
 
 The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A073835
 
-/-- `A010879(n)-A059995(A051022(n))` -/
-def P16184434745595063534.Spec : Prop :=
-  ∀ n, P16184434745595063534.a n = A073835 n
-
-theorem P16184434745595063534.correct : P16184434745595063534.Spec := by
-  intro n
-  simp only [A073835]
-
-end A073835
-
-/-! ## A073835.P1647399344053450790
-
-`A010879(A051022(n))-A169932(n)`
--/
-
-namespace A073835.P1647399344053450790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010879 (A051022 n).toNat - A169932 n
-
-end
-
-end A073835.P1647399344053450790
-
-namespace A073835
-
 /-- `A010879(A051022(n))-A169932(n)` -/
 def P1647399344053450790.Spec : Prop :=
   ∀ n, P1647399344053450790.a n = A073835 n
+
+theorem P1647399344053450790.correct : P1647399344053450790.Spec := by
+  intro n
+  simp only [A073835]
 
 end A073835
 

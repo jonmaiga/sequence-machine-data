@@ -22,7 +22,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
@@ -69,9 +68,9 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -113,7 +112,7 @@ set_option linter.unreachableTactic false
 /-!
 # A352601: a(n) = RisingFactorial(2*n, n) = A124320(2*n, n).
 
-The programs for A352601, the canonical program `A352601.P1362138026747844660` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352601 has offset 0).
+The programs for A352601, the canonical program `A352601.P1362138026747844660` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352601 has offset 0).
 
 The definition of A352601 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A124320, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -122,7 +121,7 @@ The definition of A352601 is `conditional`: the Lean definition is an OEIS formu
 
 `A124320(C(2*n+1, 2)+n)`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352601
@@ -1195,21 +1194,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352613.P12477498160840570499
-
-/-! ## A352613.P7893805193485268514
-
-`A343754(A239849(3*(n+1)))%4`
--/
-
-namespace A352613.P7893805193485268514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343754 (A239849 (3 * (n + 1))).toNat) 4
-
-end
-
-end A352613.P7893805193485268514
 
 /-!
 # A352616: Numbers k such that A155085(k) is in A037074.

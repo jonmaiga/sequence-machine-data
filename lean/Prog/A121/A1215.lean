@@ -4212,57 +4212,6 @@ end
 
 end A121535.P14821590754189955283
 
-/-! ## A121535.P12377820942816188040
-
-`A124107(n+1)%97`
--/
-
-namespace A121535.P12377820942816188040
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A124107 (n + 1)) 97
-
-end
-
-end A121535.P12377820942816188040
-
-/-! ## A121535.P14124981940533256968
-
-`record[A115026(n+1)]%79`
--/
-
-namespace A121535.P14124981940533256968
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115026 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) 79
-
-end
-
-end A121535.P14124981940533256968
-
-/-! ## A121535.P5317048614820862357
-
-`record[A287877(n+1)]%94`
--/
-
-namespace A121535.P5317048614820862357
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A287877 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) 94
-
-end
-
-end A121535.P5317048614820862357
-
 /-! ## A121535.P4352803343519732835
 
 `A028901(A061805(n+1))`

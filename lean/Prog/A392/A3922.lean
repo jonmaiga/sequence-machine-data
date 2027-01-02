@@ -748,7 +748,7 @@ end A392217.P11372601228069008743
 /-!
 # A392218: Product of the divisors of phi(n).
 
-The programs for A392218, the canonical program `A392218.P16910627991504591076` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392218 has offset 1).
+The programs for A392218, the canonical program `A392218.P16910627991504591076` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392218 has offset 1).
 
 The definition of A392218 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5182 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -954,7 +954,7 @@ end A392218
 
 `∏{d}[A349137(2*n+1), #]`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A392218

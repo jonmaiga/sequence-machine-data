@@ -5349,20 +5349,20 @@ end A081234.P8025307848110560778
 The programs for A081235, there is no canonical definition to state claims against.
 -/
 
-/-! ## A081235.P3460513800338154735
+/-! ## A081235.P13740519780110785215
 
-`A175309(2*n+1)`
+`A175309(2*(n+1)-1)`
 -/
 
-namespace A081235.P3460513800338154735
+namespace A081235.P13740519780110785215
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A175309 (2 * n + 1)
+  A175309 (2 * (n + 1) - 1)
 
 end
 
-end A081235.P3460513800338154735
+end A081235.P13740519780110785215
 
 /-! ## A081235.P8941511080000538184
 
@@ -16576,21 +16576,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A081285.P17403075307035842300
-
-/-! ## A081285.P13501432145854095129
-
-`A065192(A156308(n+1))%3`
--/
-
-namespace A081285.P13501432145854095129
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065192 (A156308 (n + 1)).toNat) 3
-
-end
-
-end A081285.P13501432145854095129
 
 /-! ## A081285.P13286404360836053093
 

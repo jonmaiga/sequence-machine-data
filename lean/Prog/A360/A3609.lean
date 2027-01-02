@@ -6809,35 +6809,6 @@ def P15178884417591741171.Spec : Prop :=
 
 end A360996
 
-/-! ## A360996.P2117902482783740540
-
-`A000005((n+1)/∏{p}[n+1, #])*∏{p}[n+1, 5]`
--/
-
-namespace A360996.P2117902482783740540
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ))).toNat * ((∏ p ∈ Nat.primeFactors (f2 n), 5 : ℕ) : ℤ)
-
-end
-
-end A360996.P2117902482783740540
-
-namespace A360996
-
-/-- `A000005((n+1)/∏{p}[n+1, #])*∏{p}[n+1, 5]` -/
-def P2117902482783740540.Spec : Prop :=
-  ∀ n, P2117902482783740540.a n = A360996 (n + 1)
-
-end A360996
-
 /-! ## A360996.P14321596810802482424
 
 `A247517(n+1)/A389698(n+1)`

@@ -6049,32 +6049,6 @@ theorem P817103610530576889.correct : P817103610530576889.Spec := by
 
 end A095834
 
-/-! ## A095834.P6446241214261497276
-
-`∑[T(n-1,k)]*(row(n)-col(n))` with `a(0)=1`
--/
-
-namespace A095834.P6446241214261497276
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ))
-
-end
-
-end A095834.P6446241214261497276
-
-namespace A095834
-
-/-- `∑[T(n-1,k)]*(row(n)-col(n))` -/
-def P6446241214261497276.Spec : Prop :=
-  ∀ n, P6446241214261497276.a n = A095834 (n + 1)
-
-end A095834
-
 /-! ## A095834.P13353936813874578483
 
 `(1+row(n))*(row(n)-col(n))`
@@ -11283,32 +11257,6 @@ def P18256345389734582290.Spec : Prop :=
 theorem P18256345389734582290.correct : P18256345389734582290.Spec := by
   intro n
   simp only [A095861, Nat.add_sub_cancel]
-
-end A095861
-
-/-! ## A095861.P10388569544985455609
-
-`∑[T(n-2,k-1)]-1` with `a(0)=1`
--/
-
-namespace A095861.P10388569544985455609
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 1
-
-end
-
-end A095861.P10388569544985455609
-
-namespace A095861
-
-/-- `∑[T(n-2,k-1)]-1` -/
-def P10388569544985455609.Spec : Prop :=
-  ∀ n, P10388569544985455609.a n = A095861 (n + 1)
 
 end A095861
 

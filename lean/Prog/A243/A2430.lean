@@ -8014,32 +8014,6 @@ def P7055469890414999252.Spec : Prop :=
 
 end A243074
 
-/-! ## A243074.P7391790329155604469
-
-`A014963(A346088(∏{p}[n+1, #]-1+1))*A051119(n+1)`
--/
-
-namespace A243074.P7391790329155604469
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014963 (A346088 (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℤ) - 1 + 1).toNat).toNat * A051119 (n + 1)
-
-end
-
-end A243074.P7391790329155604469
-
-namespace A243074
-
-/-- `A014963(A346088(∏{p}[n+1, #]-1+1))*A051119(n+1)` -/
-def P7391790329155604469.Spec : Prop :=
-  ∀ n, P7391790329155604469.a n = A243074 (n + 1)
-
-end A243074
-
 /-! ## A243074.P10663031717175345709
 
 `(n+1)*(A318884(n+1)-A318886(n+1))/A053585(n+1)`

@@ -8295,24 +8295,6 @@ end A348794.P5622016986916592294
 The programs for A348799, there is no canonical definition to state claims against.
 -/
 
-/-! ## A348799.P15159010774724760797
-
-`record[A115026(n+1)]%97`
--/
-
-namespace A348799.P15159010774724760797
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115026 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) 97
-
-end
-
-end A348799.P15159010774724760797
-
 /-! ## A348799.P7591341082295425477
 
 `record[A262522(a(floor(n/10)))]` with `a(0)=1, a(1)=0, a(2)=1, a(3)=2, a(4)=3, a(5)=4, a(6)=5, a(7)=6, a(8)=7, a(9)=8, a(10)=9`

@@ -61,6 +61,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -4220,21 +4221,6 @@ end A352555.P16137248653852879211
 
 The programs for A352556, there is no canonical definition to state claims against.
 -/
-
-/-! ## A352556.P13774285740723619692
-
-`A145100(A193918(n))%5`
--/
-
-namespace A352556.P13774285740723619692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A145100 (A193918 n).toNat) 5
-
-end
-
-end A352556.P13774285740723619692
 
 /-! ## A352556.P11257932152117465337
 

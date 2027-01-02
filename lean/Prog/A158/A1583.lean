@@ -37,6 +37,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -2713,6 +2714,29 @@ namespace A158315
 /-- `A238952(2*n+1)+A000005(2*n+1)` -/
 def P387501170234328848.Spec : Prop :=
   ∀ n, P387501170234328848.a n = A158315 n
+
+end A158315
+
+/-! ## A158315.P2733413322186042888
+
+`A007425(2*n+1)`
+-/
+
+namespace A158315.P2733413322186042888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007425 (2 * n + 1)
+
+end
+
+end A158315.P2733413322186042888
+
+namespace A158315
+
+/-- `A007425(2*n+1)` -/
+def P2733413322186042888.Spec : Prop :=
+  ∀ n, P2733413322186042888.a n = A158315 n
 
 end A158315
 

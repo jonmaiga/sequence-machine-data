@@ -15129,36 +15129,6 @@ theorem P129535219285969797.correct : P129535219285969797.Spec := by
 
 end A168484
 
-/-! ## A168484.P14772845692496553164
-
-`∑[a(n-4)]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=6`
--/
-
-namespace A168484.P14772845692496553164
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 6] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A168484.P14772845692496553164
-
-namespace A168484
-
-/-- `∑[a(n-4)]` -/
-def P14772845692496553164.Spec : Prop :=
-  ∀ n, (P14772845692496553164.a n : ℤ) = A168484 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P14772845692496553164.correct : P14772845692496553164.Spec := by
-  sequence_tactic Tactics.keepers_merged [A168484] [A168484.P14772845692496553164.f1, A168484.P14772845692496553164.a, A168484.P13956028548312359268.a] []
-
-end A168484
-
 /-! ## A168484.P13090450052842555770
 
 `A260181(n+1)+floor(n/4)`

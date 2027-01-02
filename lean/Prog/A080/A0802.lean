@@ -35,7 +35,6 @@ import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -5841,21 +5840,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A080237.P2340127213428086612
-
-/-! ## A080237.P17150061316870399688
-
-`A071159(n+1)%10`
--/
-
-namespace A080237.P17150061316870399688
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A071159 (n + 1)) 10
-
-end
-
-end A080237.P17150061316870399688
 
 /-! ## A080237.P14941362120615305349
 

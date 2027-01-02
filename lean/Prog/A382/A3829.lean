@@ -3258,24 +3258,6 @@ end
 
 end A382955.P16282130717058046846
 
-/-! ## A382955.P17311065661975751162
-
-`(A316615(∑[n+5]+16)*A316733(2*(n+2)))%3`
--/
-
-namespace A382955.P17311065661975751162
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 5
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316615 (∑ j ∈ Finset.range (n + 1), f1 j + 16) * A316733 (2 * (n + 2))) 3
-
-end
-
-end A382955.P17311065661975751162
-
 /-! ## A382955.P3272344638044712264
 
 `and(A034380(n+1), A072233(A000045(n)))`

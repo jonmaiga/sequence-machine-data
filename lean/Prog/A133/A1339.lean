@@ -85,7 +85,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -404,36 +403,6 @@ end A133901.P13073511346997442976
 
 The programs for A133906, there is no canonical definition to state claims against.
 -/
-
-/-! ## A133906.P15526823783350494784
-
-`A153687(A133907(n+1))%47`
--/
-
-namespace A133906.P15526823783350494784
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153687 (A133907 (n + 1)).toNat) 47
-
-end
-
-end A133906.P15526823783350494784
-
-/-! ## A133906.P17729698990599948420
-
-`A153687(A317358(n+1))%47`
--/
-
-namespace A133906.P17729698990599948420
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153687 (A317358 (n + 1)).toNat) 47
-
-end
-
-end A133906.P17729698990599948420
 
 /-! ## A133906.P7343179148743854807
 
@@ -6956,16 +6925,16 @@ end A133987
 /-!
 # A133988: Expansion of phi(x) / chi(x^3) in powers of x where phi(), chi() are Ramanujan theta functions.
 
-The programs for A133988, the canonical program `A133988.P925296802653209893` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133988 has offset 0).
+The programs for A133988, the canonical program `A133988.P925296802653209893` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133988 has offset 0).
 
-The definition of A133988 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A133988 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A089812, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A133988.P925296802653209893
 
 `(-1)^n*A089812(n)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A133988
@@ -7218,7 +7187,7 @@ def P3752695136958313863.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P3752695136958313863.correct : P3752695136958313863.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A133988] [A133988.P3752695136958313863.a, A133988.P925296802653209893.a] [A033999, A033999.P17703899380244199787.a, A089812, A089812.P18210242556349192129.a, A010052, A010052.P917763524850441347.f1, A010052.P917763524850441347.a]
+  sequence_tactic Tactics.keepers_merged_references [A133988] [A133988.P3752695136958313863.a, A133988.P925296802653209893.a] [A033999, A033999.P17703899380244199787.a, A089812, A089812.P3621604105419910929.a]
 
 end A133988
 

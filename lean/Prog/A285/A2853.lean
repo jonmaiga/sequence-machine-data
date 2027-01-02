@@ -33,6 +33,7 @@ import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -44,7 +45,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -3664,21 +3664,6 @@ end A285312.P1680382133229664863
 
 The programs for A285313, there is no canonical definition to state claims against.
 -/
-
-/-! ## A285313.P444772569039404058
-
-`A349295(A016007(1+n))%3`
--/
-
-namespace A285313.P444772569039404058
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A349295 (A016007 (1 + n)).toNat) 3
-
-end
-
-end A285313.P444772569039404058
 
 /-! ## A285313.P2501708487465899965
 

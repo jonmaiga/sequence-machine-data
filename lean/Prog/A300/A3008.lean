@@ -509,36 +509,6 @@ end
 
 end A300817.P12076558364527142064
 
-/-! ## A300817.P17161101096523190294
-
-`A233583(A257088(n)²)%6`
--/
-
-namespace A300817.P17161101096523190294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A233583 (A257088 n ^ 2).toNat) 6
-
-end
-
-end A300817.P17161101096523190294
-
-/-! ## A300817.P328101211359565685
-
-`A233583(A280166(n)²)%6`
--/
-
-namespace A300817.P328101211359565685
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A233583 (A280166 n ^ 2).toNat) 6
-
-end
-
-end A300817.P328101211359565685
-
 /-! ## A300817.P12358189748778025645
 
 `A010875(A233583(A257088(n)²))`

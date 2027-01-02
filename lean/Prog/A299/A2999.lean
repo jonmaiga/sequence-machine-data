@@ -4325,29 +4325,6 @@ theorem P1683008766062250459.correct : P1683008766062250459.Spec := by
 
 end A299960
 
-/-! ## A299960.P9543680227227489690
-
-`A007910(4*n)`
--/
-
-namespace A299960.P9543680227227489690
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007910 (4 * n)
-
-end
-
-end A299960.P9543680227227489690
-
-namespace A299960
-
-/-- `A007910(4*n)` -/
-def P9543680227227489690.Spec : Prop :=
-  ∀ n, P9543680227227489690.a n = A299960 n
-
-end A299960
-
 /-! ## A299960.P5858293825131980483
 
 `A014985(2*n+1)`
@@ -4533,6 +4510,29 @@ def P4012296292983532295.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P4012296292983532295.correct : P4012296292983532295.Spec := by
   sequence_tactic Tactics.keepers_merged [A299960] [A299960.P4012296292983532295.a, A299960.P1683008766062250459.a] []
+
+end A299960
+
+/-! ## A299960.P9543680227227489690
+
+`A007910(4*n)`
+-/
+
+namespace A299960.P9543680227227489690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007910 (4 * n)
+
+end
+
+end A299960.P9543680227227489690
+
+namespace A299960
+
+/-- `A007910(4*n)` -/
+def P9543680227227489690.Spec : Prop :=
+  ∀ n, P9543680227227489690.a n = A299960 n
 
 end A299960
 

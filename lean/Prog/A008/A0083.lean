@@ -298,27 +298,6 @@ end
 
 end A008302.P12187339780937697450
 
-/-! ## A008302.P12322699153513932737
-
-`Δ[∑[A274887(n)]]`
--/
-
-namespace A008302.P12322699153513932737
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274887 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A008302.P12322699153513932737
-
 /-!
 # A008303: Triangle read by rows: T(n,k) (n >= 1, 0 <= k <= ceiling(n/2)-1) = number of permutations of [n] with k peaks.
 
@@ -5044,30 +5023,30 @@ theorem P5442699997753752084.correct : P5442699997753752084.Spec := by
 
 end A008333
 
-/-! ## A008333.P14845003139006428342
+/-! ## A008333.P11069265108298998778
 
-`A000203(1+A000040(n+1))`
+`A000203(A000040(n+1)+1)`
 -/
 
-namespace A008333.P14845003139006428342
+namespace A008333.P11069265108298998778
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (1 + A000040 (n + 1)).toNat
+  A000203 (A000040 (n + 1) + 1).toNat
 
 end
 
-end A008333.P14845003139006428342
+end A008333.P11069265108298998778
 
 namespace A008333
 
-/-- `A000203(1+A000040(n+1))` -/
-def P14845003139006428342.Spec : Prop :=
-  ∀ n, P14845003139006428342.a n = A008333 (n + 1)
+/-- `A000203(A000040(n+1)+1)` -/
+def P11069265108298998778.Spec : Prop :=
+  ∀ n, P11069265108298998778.a n = A008333 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P14845003139006428342.correct : P14845003139006428342.Spec := by
-  sequence_tactic Tactics.unfold_references [A008333] [A008333.P14845003139006428342.a, A008333.P5442699997753752084.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008864, A008864.P9177617808325052279.a] {features := []}
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11069265108298998778.correct : P11069265108298998778.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A008333] [A008333.P11069265108298998778.a, A008333.P5442699997753752084.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008864, A008864.P9177617808325052279.a]
 
 end A008333
 

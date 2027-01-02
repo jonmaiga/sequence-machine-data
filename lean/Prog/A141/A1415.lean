@@ -2996,33 +2996,6 @@ theorem P5882367540749261839.correct : P5882367540749261839.Spec := by
 
 end A141531
 
-/-! ## A141531.P3155359601085730053
-
-`2-(a(n-1)+a(n-1)+2)` with `a(0)=1, a(1)=1, a(2)=1`
--/
-
-namespace A141531.P3155359601085730053
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
-  2 - (a (n - 1) + (a (n - 1) + 2))
-
-end
-
-end A141531.P3155359601085730053
-
-namespace A141531
-
-/-- `2-(a(n-1)+a(n-1)+2)` -/
-def P3155359601085730053.Spec : Prop :=
-  ∀ n, P3155359601085730053.a n = A141531 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P3155359601085730053.correct : P3155359601085730053.Spec := by
-  sequence_tactic Tactics.generating_function [A141531] [A141531.P3155359601085730053.a, A141531.P15635345895872817755.a] [] {numerator := [1, 3, 3], denominator := [1, 2], expansion := "canonical", seeds := 3, shifts := [1], features := []}
-
-end A141531
-
 /-! ## A141531.P17058493106046274133
 
 `round((C(n+3, 2*n+1)-2)^(n-2))`

@@ -36,7 +36,6 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C045
-import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
@@ -55,13 +54,10 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
-import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
@@ -1523,7 +1519,7 @@ end A014523
 /-!
 # A014524: Number of Hamiltonian paths from NW to SW corners in a grid with 2n rows and 4 columns.
 
-The programs for A014524, the canonical program `A014524.P3685930230095476994` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014524 has offset 0).
+The programs for A014524, the canonical program `A014524.P3685930230095476994` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014524 has offset 0).
 
 The definition of A014524 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1559,7 +1555,7 @@ end A014524
 
 `7*a(n-1)-9*a(n-2)+7*a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=8, a(3)=47`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A014524
@@ -7841,21 +7837,6 @@ end A014585.P17491699277242344126
 The programs for A014586, there is no canonical definition to state claims against.
 -/
 
-/-! ## A014586.P3542375265373966719
-
-`A005206(16*2*26*n)%3`
--/
-
-namespace A014586.P3542375265373966719
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005206 (16 * (2 * (26 * n)))) 3
-
-end
-
-end A014586.P3542375265373966719
-
 /-! ## A014586.P16473108615941837327
 
 `A053796((n+1)*∑[n]+∑[6*n]-n)`
@@ -7928,21 +7909,6 @@ end A014586.P11386857980716728327
 The programs for A014587, there is no canonical definition to state claims against.
 -/
 
-/-! ## A014587.P17587149435124493086
-
-`A205842(A000217(3*n+1))%4`
--/
-
-namespace A014587.P17587149435124493086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A205842 (A000217 (3 * n + 1)).toNat) 4
-
-end
-
-end A014587.P17587149435124493086
-
 /-! ## A014587.P17053844239150549593
 
 `and(comp[A000040(3*n+2)], A120275(3*n+2))`
@@ -7983,27 +7949,6 @@ end
 
 end A014587.P1858649254541586993
 
-/-! ## A014587.P9528654334712462158
-
-`lt[A214375(n+3), A214605(n+2)]%4`
--/
-
-namespace A014587.P9528654334712462158
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214375 (n + 3)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A214605 (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n % 4
-
-end
-
-end A014587.P9528654334712462158
-
 /-!
 # A014588: Nim function for Take-a-Fibonacci-Game (a subtraction game).
 
@@ -8024,48 +7969,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014588.P16186884691788707487
-
-/-! ## A014588.P4234775234475563215
-
-`eq[1, A254046(A110004(n+1))]%6`
--/
-
-namespace A014588.P4234775234475563215
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A254046 (A110004 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n % 6
-
-end
-
-end A014588.P4234775234475563215
-
-/-! ## A014588.P14497257155388580510
-
-`eq[A066339(n+1)%6, A340763(n+1)]%6`
--/
-
-namespace A014588.P14497257155388580510
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A066339 (n + 1)) 6
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A340763 (n + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n % 6
-
-end
-
-end A014588.P14497257155388580510
 
 /-! ## A014588.P2136372540411748762
 

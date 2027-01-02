@@ -7261,9 +7261,9 @@ end A000345.P10895012465390146179
 /-!
 # A000346: a(n) = 2^(2*n+1) - binomial(2*n+1, n+1).
 
-The programs for A000346, the canonical program `A000346.P4731855781935229292` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A000346 has offset 0).
+The programs for A000346, the canonical program `A000346.P17608668686047465864` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A000346 has offset 0).
 
-The definition of A000346 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^(2*n+1)-C(2*n+1, n)` (program `A000346.P4731855781935229292`, by `A000346.P4731855781935229292.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A000346 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^(2*n+1)-C(2*n+1, n+1)` (program `A000346.P17608668686047465864`, by `A000346.P17608668686047465864.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A000346.P13453431485271774812
@@ -7286,10 +7286,6 @@ namespace A000346
 /-- `A045621(2*n+1)` -/
 def P13453431485271774812.Spec : Prop :=
   ∀ n, P13453431485271774812.a n = A000346 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13453431485271774812.correct : P13453431485271774812.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A000346] [A000346.P13453431485271774812.a, A000346.P4731855781935229292.a] [A045621, A045621.P8822809560474784251.a]
 
 end A000346
 
@@ -7391,41 +7387,12 @@ def P3046925445182014160.Spec : Prop :=
 
 end A000346
 
-/-! ## A000346.P4731855781935229292
-
-`2^(2*n+1)-C(2*n+1, n)`
-
-The canonical program, it is in `Seq.B000.C000`.
--/
-
-namespace A000346
-
-/-- `2^(2*n+1)-C(2*n+1, n)` -/
-def P4731855781935229292.Spec : Prop :=
-  ∀ n, P4731855781935229292.a n = A000346 n
-
-theorem P4731855781935229292.correct : P4731855781935229292.Spec := by
-  intro n
-  simp only [A000346]
-
-end A000346
-
 /-! ## A000346.P17608668686047465864
 
 `2^(2*n+1)-C(2*n+1, n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A000346.P17608668686047465864
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ (2 * n + 1) : ℤ) - (Nat.choose (2 * n + 1) (n + 1) : ℤ)
-
-end
-
-end A000346.P17608668686047465864
 
 namespace A000346
 
@@ -7433,9 +7400,9 @@ namespace A000346
 def P17608668686047465864.Spec : Prop :=
   ∀ n, P17608668686047465864.a n = A000346 n
 
-/-- Found by the tactic `unfold_references`. -/
 theorem P17608668686047465864.correct : P17608668686047465864.Spec := by
-  sequence_tactic Tactics.unfold_references [A000346] [A000346.P17608668686047465864.a, A000346.P4731855781935229292.a] [] {features := ["zpow", "choose"]}
+  intro n
+  simp only [A000346]
 
 end A000346
 

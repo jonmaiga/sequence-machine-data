@@ -2458,35 +2458,6 @@ def P7547569026935955081.Spec : Prop :=
 
 end A197879
 
-/-! ## A197879.P13438387329567416554
-
-`(∑[Δ[floor(n*sqrt(8))]]%2)²`
--/
-
-namespace A197879.P13438387329567416554
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) * Real.sqrt (8 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 2 ^ 2
-
-end
-
-end A197879.P13438387329567416554
-
-namespace A197879
-
-/-- `(∑[Δ[floor(n*sqrt(8))]]%2)²` -/
-def P13438387329567416554.Spec : Prop :=
-  ∀ n, P13438387329567416554.a n = A197879 (n + 1)
-
-end A197879
-
 /-! ## A197879.P5057948219329141533
 
 `log2(gcd(2, floor((sqrt(8)+2)*(n+1))-1))`

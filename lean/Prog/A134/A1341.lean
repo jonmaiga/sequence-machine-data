@@ -8421,7 +8421,7 @@ end A134170.P2395695057666160390
 
 The programs for A134171, the canonical program `A134171.P14887031206563154770` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134171 has offset 1).
 
-The definition of A134171 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `9/2*(n-1)*(n-2)*n` (program `A134171.P7035303149224901665`, by `A134171.P7035303149224901665.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A134171 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `9/2*n*(n-1)*(n-2)` (program `A134171.P17275283169654968343`, by `A134171.P17275283169654968343.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A134171.P2656319003114067994
@@ -8475,35 +8475,6 @@ def P9395297260872731099.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P9395297260872731099.correct : P9395297260872731099.Spec := by
   sequence_tactic Tactics.generating_function [A134171] [A134171.P9395297260872731099.a, A134171.P14887031206563154770.a] [] {numerator := [0, 0, 0, 27], denominator := [1, -4, 6, -4, 1], expansion := "program", seeds := 4, shifts := [1, 2, 3, 4], features := []}
-
-end A134171
-
-/-! ## A134171.P7035303149224901665
-
-`9/2*(n-1)*(n-2)*n`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A134171.P7035303149224901665
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (9 : ℚ) / 2 * ((n : ℤ) - 1 : ℚ) * ((n : ℤ) - 2 : ℚ) * (n : ℚ)
-
-end
-
-end A134171.P7035303149224901665
-
-namespace A134171
-
-/-- `9/2*(n-1)*(n-2)*n` -/
-def P7035303149224901665.Spec : Prop :=
-  ∀ n, P7035303149224901665.a n = (A134171 (n + 1) : ℚ)
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P7035303149224901665.correct : P7035303149224901665.Spec := by
-  sequence_tactic Tactics.recursion_induction [A134171] [A134171.P7035303149224901665.a, A134171.P14887031206563154770.a] [] {seeds := 4, shifts := [1, 2, 3, 4], recursive := "canonical"}
 
 end A134171
 
@@ -9442,25 +9413,17 @@ end A134174
 /-!
 # A134175: a(n) = (32/2)*(n-1)*(n-2)*(n-3)*(n-4).
 
-The programs for A134175, the canonical program `A134175.P6211711537471988831` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134175 has offset 1).
+The programs for A134175, the canonical program `A134175.P12602891025654694779` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A134175 has offset 1).
 
-The definition of A134175 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `32/2*(n-1)*(n-2)*(n-3)*n` (program `A134175.P17782007919835477415`, by `A134175.P17782007919835477415.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A134175 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `32/2*n*(n-1)*(n-2)*(n-3)` (program `A134175.P9540368911513719243`, by `A134175.P9540368911513719243.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A134175.P12602891025654694779
 
 `ogf(384x^4/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C023`.
 -/
-
-namespace A134175.P12602891025654694779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 0, 384] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A134175.P12602891025654694779
 
 namespace A134175
 
@@ -9468,57 +9431,36 @@ namespace A134175
 def P12602891025654694779.Spec : Prop :=
   ∀ n, P12602891025654694779.a n = A134175 (n + 1)
 
-/-- Found by the tactic `generating_function`. -/
 theorem P12602891025654694779.correct : P12602891025654694779.Spec := by
-  sequence_tactic Tactics.generating_function [A134175] [A134175.P12602891025654694779.a, A134175.P6211711537471988831.a] [] {numerator := [0, 0, 0, 0, 384], denominator := [1, -5, 10, -10, 5, -1], expansion := "program", features := []}
-
-end A134175
-
-/-! ## A134175.P6211711537471988831
-
-`16*(n-1)*(n-2)*(n-3)*n`
-
-The canonical program, it is in `Seq.B000.C023`.
--/
-
-namespace A134175
-
-/-- `16*(n-1)*(n-2)*(n-3)*n` -/
-def P6211711537471988831.Spec : Prop :=
-  ∀ n, P6211711537471988831.a n = A134175 (n + 1)
-
-theorem P6211711537471988831.correct : P6211711537471988831.Spec := by
   intro n
   simp only [A134175, Nat.add_sub_cancel]
 
 end A134175
 
-/-! ## A134175.P17782007919835477415
+/-! ## A134175.P4827511112202321241
 
-`32/2*(n-1)*(n-2)*(n-3)*n`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+`16*n*(n-1)*(n-2)*(n-3)`
 -/
 
-namespace A134175.P17782007919835477415
+namespace A134175.P4827511112202321241
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (32 : ℚ) / 2 * ((n : ℤ) - 1 : ℚ) * ((n : ℤ) - 2 : ℚ) * ((n : ℤ) - 3 : ℚ) * (n : ℚ)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (16 * n : ℤ) * ((n : ℤ) - 1) * ((n : ℤ) - 2) * ((n : ℤ) - 3)
 
 end
 
-end A134175.P17782007919835477415
+end A134175.P4827511112202321241
 
 namespace A134175
 
-/-- `32/2*(n-1)*(n-2)*(n-3)*n` -/
-def P17782007919835477415.Spec : Prop :=
-  ∀ n, P17782007919835477415.a n = (A134175 (n + 1) : ℚ)
+/-- `16*n*(n-1)*(n-2)*(n-3)` -/
+def P4827511112202321241.Spec : Prop :=
+  ∀ n, P4827511112202321241.a n = A134175 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
-theorem P17782007919835477415.correct : P17782007919835477415.Spec := by
-  sequence_tactic Tactics.unfold_ring [A134175] [A134175.P17782007919835477415.a, A134175.P6211711537471988831.a] []
+/-- Found by the tactic `generating_function`. -/
+theorem P4827511112202321241.correct : P4827511112202321241.Spec := by
+  sequence_tactic Tactics.generating_function [A134175] [A134175.P4827511112202321241.a, A134175.P12602891025654694779.a] [] {numerator := [0, 0, 0, 0, 384], denominator := [1, -5, 10, -10, 5, -1], expansion := "canonical", features := []}
 
 end A134175
 
@@ -9545,9 +9487,9 @@ namespace A134175
 def P9540368911513719243.Spec : Prop :=
   ∀ n, P9540368911513719243.a n = (A134175 (n + 1) : ℚ)
 
-/-- Found by the tactic `unfold_ring`. -/
+/-- Found by the tactic `generating_function`. -/
 theorem P9540368911513719243.correct : P9540368911513719243.Spec := by
-  sequence_tactic Tactics.unfold_ring [A134175] [A134175.P9540368911513719243.a, A134175.P6211711537471988831.a] []
+  sequence_tactic Tactics.generating_function [A134175] [A134175.P9540368911513719243.a, A134175.P12602891025654694779.a] [] {numerator := [0, 0, 0, 0, 384], denominator := [1, -5, 10, -10, 5, -1], expansion := "canonical", features := []}
 
 end A134175
 
@@ -9572,9 +9514,9 @@ namespace A134175
 def P9482504922646159436.Spec : Prop :=
   ∀ n, (P9482504922646159436.a n : ℤ) = A134175 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `keepers_merged`. -/
 theorem P9482504922646159436.correct : P9482504922646159436.Spec := by
-  sequence_tactic Tactics.unfold_references [A134175] [A134175.P9482504922646159436.a, A134175.P6211711537471988831.a] [] {features := ["choose"]}
+  sequence_tactic Tactics.keepers_merged [A134175] [A134175.P9482504922646159436.a, A134175.P12602891025654694779.a] []
 
 end A134175
 
@@ -9599,9 +9541,9 @@ namespace A134175
 def P14094616584741906714.Spec : Prop :=
   ∀ n, P14094616584741906714.a n = (A134175 (n + 1) : ℚ)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P14094616584741906714.correct : P14094616584741906714.Spec := by
-  sequence_tactic Tactics.unfold_references [A134175] [A134175.P14094616584741906714.a, A134175.P6211711537471988831.a] [A052762, A052762.P17182617027547716710.a] {features := []}
+  sequence_tactic Tactics.common_recurrence [A134175] [A134175.P14094616584741906714.a, A134175.P12602891025654694779.a] [A052762, A052762.P17182617027547716710.a] {expansion := "canonical", numerator := [0, 0, 0, 0, 384], denominator := [1, -5, 10, -10, 5, -1], common := [1, -5, 10, -10, 5, -1], part := [1, -5, 10, -10, 5, -1], cofactor := [1], base := 5, partial_sum := 0, terms := []}
 
 end A134175
 
@@ -9626,9 +9568,9 @@ namespace A134175
 def P14629641722015957469.Spec : Prop :=
   ∀ n, P14629641722015957469.a n = A134175 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P14629641722015957469.correct : P14629641722015957469.Spec := by
-  sequence_tactic Tactics.unfold_references [A134175] [A134175.P14629641722015957469.a, A134175.P6211711537471988831.a] [A052762, A052762.P17182617027547716710.a] {features := []}
+  sequence_tactic Tactics.common_recurrence [A134175] [A134175.P14629641722015957469.a, A134175.P12602891025654694779.a] [A052762, A052762.P17182617027547716710.a] {expansion := "canonical", numerator := [0, 0, 0, 0, 384], denominator := [1, -5, 10, -10, 5, -1], common := [1, -5, 10, -10, 5, -1], part := [1, -5, 10, -10, 5, -1], cofactor := [1], base := 5, partial_sum := 0, terms := []}
 
 end A134175
 
@@ -9652,10 +9594,6 @@ namespace A134175
 /-- `2*8*A052787(n+1)/(n+1)` -/
 def P2914211996437157326.Spec : Prop :=
   ∀ n, P2914211996437157326.a n = (A134175 (n + 1) : ℚ)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2914211996437157326.correct : P2914211996437157326.Spec := by
-  sequence_tactic Tactics.unfold_references [A134175] [A134175.P2914211996437157326.a, A134175.P6211711537471988831.a] [A052787, A052787.P3134947303530466889.a] {features := ["choose"]}
 
 end A134175
 

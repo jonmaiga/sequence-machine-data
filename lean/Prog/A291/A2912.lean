@@ -9032,21 +9032,6 @@ end A291292
 The programs for A291293, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291293.P5386787541993676173
-
-`(A075974(n)%A194426(2*n+3))%4`
--/
-
-namespace A291293.P5386787541993676173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A075974 n) (A194426 (2 * n + 3))) 4
-
-end
-
-end A291293.P5386787541993676173
-
 /-! ## A291293.P17510953927641493222
 
 `A010873(A251550(n+1)+A055819(n))`

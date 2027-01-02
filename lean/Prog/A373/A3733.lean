@@ -8891,29 +8891,6 @@ theorem P10527804260792404236.correct : P10527804260792404236.Spec := by
 
 end A373378
 
-/-! ## A373378.P5952080996609516966
-
-`(A373145(n+1)^A213276(3*n+1))%6`
--/
-
-namespace A373378.P5952080996609516966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A373145 (n + 1) : ℚ) ^ (A213276 (3 * n + 1) : ℤ))) 6
-
-end
-
-end A373378.P5952080996609516966
-
-namespace A373378
-
-/-- `(A373145(n+1)^A213276(3*n+1))%6` -/
-def P5952080996609516966.Spec : Prop :=
-  ∀ n, P5952080996609516966.a n = A373378 (n + 1)
-
-end A373378
-
 /-! ## A373378.P15476017163685523221
 
 `A326622(n+1)^A160467(A013616(n))`

@@ -4927,21 +4927,6 @@ end
 
 end A242259.P4136025234863680406
 
-/-! ## A242259.P6253634168304964200
-
-`A023109(A240831(2*(n+1))²)%4`
--/
-
-namespace A242259.P6253634168304964200
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A023109 (A240831 (2 * (n + 1)) ^ 2).toNat) 4
-
-end
-
-end A242259.P6253634168304964200
-
 /-!
 # A242260: Primes p such that p^2-2 is semiprime.
 

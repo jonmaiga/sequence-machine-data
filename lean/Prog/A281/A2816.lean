@@ -27,7 +27,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -3490,26 +3490,26 @@ def P17756803612477201990.Spec : Prop :=
 
 end A281661
 
-/-! ## A281661.P12593485664930195379
+/-! ## A281661.P9259701239594335589
 
-`(1+n²)*(1+n^3)/gcd(1+n², 1+n)`
+`(1+n²)*(1+n^3)/gcd(1+n², 1+n^3)`
 -/
 
-namespace A281661.P12593485664930195379
+namespace A281661.P9259701239594335589
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((1 + n ^ 2) * (1 + n ^ 3) : ℚ) / (Nat.gcd (1 + n ^ 2) (1 + n) : ℚ)
+  ((1 + n ^ 2) * (1 + n ^ 3) : ℚ) / (Nat.gcd (1 + n ^ 2) (1 + n ^ 3) : ℚ)
 
 end
 
-end A281661.P12593485664930195379
+end A281661.P9259701239594335589
 
 namespace A281661
 
-/-- `(1+n²)*(1+n^3)/gcd(1+n², 1+n)` -/
-def P12593485664930195379.Spec : Prop :=
-  ∀ n, P12593485664930195379.a n = (A281661 n : ℚ)
+/-- `(1+n²)*(1+n^3)/gcd(1+n², 1+n^3)` -/
+def P9259701239594335589.Spec : Prop :=
+  ∀ n, P9259701239594335589.a n = (A281661 n : ℚ)
 
 end A281661
 

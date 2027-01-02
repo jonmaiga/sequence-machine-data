@@ -2792,35 +2792,6 @@ theorem P1406995678368216070.correct : P1406995678368216070.Spec := by
 
 end A108120
 
-/-! ## A108120.P17688407470343367239
-
-`∑[Δ[floor(n/sin(1))]]`
--/
-
-namespace A108120.P17688407470343367239
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n : ℝ) / Real.sin (1 : ℝ)⌋
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A108120.P17688407470343367239
-
-namespace A108120
-
-/-- `∑[Δ[floor(n/sin(1))]]` -/
-def P17688407470343367239.Spec : Prop :=
-  ∀ n, P17688407470343367239.a n = A108120 (n + 1)
-
-end A108120
-
 /-! ## A108120.P13871373929592825935
 
 `fp[floor((n+1)*sin(1))]`

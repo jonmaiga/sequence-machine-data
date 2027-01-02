@@ -77,10 +77,10 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B010.C000
@@ -1293,29 +1293,6 @@ theorem P5515129768780928026.correct : P5515129768780928026.Spec := by
 
 end A037205
 
-/-! ## A037205.P11765285400633410988
-
-`A060072(n+1)*n`
--/
-
-namespace A037205.P11765285400633410988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060072 (n + 1) * (n : ℤ)
-
-end
-
-end A037205.P11765285400633410988
-
-namespace A037205
-
-/-- `A060072(n+1)*n` -/
-def P11765285400633410988.Spec : Prop :=
-  ∀ n, P11765285400633410988.a n = A037205 n
-
-end A037205
-
 /-! ## A037205.P12807156313049113885
 
 `xor(-(1+n)^n, -1)`
@@ -1438,6 +1415,29 @@ namespace A037205
 /-- `∑{#}[n-1, C(n, #)*n^(n-#)]` -/
 def P16381014462749048610.Spec : Prop :=
   ∀ n, P16381014462749048610.a n = (A037205 n : ℚ)
+
+end A037205
+
+/-! ## A037205.P11765285400633410988
+
+`A060072(n+1)*n`
+-/
+
+namespace A037205.P11765285400633410988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060072 (n + 1) * (n : ℤ)
+
+end
+
+end A037205.P11765285400633410988
+
+namespace A037205
+
+/-- `A060072(n+1)*n` -/
+def P11765285400633410988.Spec : Prop :=
+  ∀ n, P11765285400633410988.a n = A037205 n
 
 end A037205
 

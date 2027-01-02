@@ -87,7 +87,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -4509,21 +4508,6 @@ end A393988.P12606428001387782222
 The programs for A393989, there is no canonical definition to state claims against.
 -/
 
-/-! ## A393989.P15539987615592345835
-
-`A387379(A090348(2*(n+2)))%2`
--/
-
-namespace A393989.P15539987615592345835
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A387379 (A090348 (2 * (n + 2))).toNat) 2
-
-end
-
-end A393989.P15539987615592345835
-
 /-! ## A393989.P6511206566968643716
 
 `A167614(A376665(n+1)+2)%A370820(3*(n+1))`
@@ -4538,21 +4522,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A393989.P6511206566968643716
-
-/-! ## A393989.P6859310408188588648
-
-`A026409(A048375(3*n+4))%2`
--/
-
-namespace A393989.P6859310408188588648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A026409 (A048375 (3 * n + 4)).toNat) 2
-
-end
-
-end A393989.P6859310408188588648
 
 /-! ## A393989.P4549074971287093576
 

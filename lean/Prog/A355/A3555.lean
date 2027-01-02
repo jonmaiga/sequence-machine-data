@@ -3019,29 +3019,10 @@ end A355536.P12202930426102082828
 /-!
 # A355537: Number of ways to choose a sequence of prime factors, one of each integer from 2 to n.
 
-The programs for A355537, the canonical program `A355537.P15971072654427974535` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355537 has offset 1).
+The programs for A355537, the canonical program `A355537.P12014616821453127812` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355537 has offset 1).
 
 The definition of A355537 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 377 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A355537.P15971072654427974535
-
-`∏[∏{e}[∏{p}[n+1, 3], #]]`
-
-The canonical program, it is in `Seq.B000.C048`.
--/
-
-namespace A355537
-
-/-- `∏[∏{e}[∏{p}[n+1, 3], #]]` -/
-def P15971072654427974535.Spec : Prop :=
-  ∀ n, (P15971072654427974535.a n : ℤ) = A355537 (n + 1)
-
-theorem P15971072654427974535.correct : P15971072654427974535.Spec := by
-  intro n
-  simp only [A355537, Nat.add_sub_cancel]
-
-end A355537
 
 /-! ## A355537.P16909175927188983633
 
@@ -3075,26 +3056,19 @@ end A355537
 /-! ## A355537.P12014616821453127812
 
 `∏[A087802(n+1)]`
+
+The canonical program, it is in `Seq.B001.C014`.
 -/
-
-namespace A355537.P12014616821453127812
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087802 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A355537.P12014616821453127812
 
 namespace A355537
 
 /-- `∏[A087802(n+1)]` -/
 def P12014616821453127812.Spec : Prop :=
   ∀ n, P12014616821453127812.a n = A355537 (n + 1)
+
+theorem P12014616821453127812.correct : P12014616821453127812.Spec := by
+  intro n
+  simp only [A355537, Nat.add_sub_cancel]
 
 end A355537
 
@@ -5643,21 +5617,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355576.P3911250024922396679
-
-/-! ## A355576.P17060170137735162710
-
-`A347589(A347618(n))%31`
--/
-
-namespace A355576.P17060170137735162710
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347589 (A347618 n).toNat) 31
-
-end
-
-end A355576.P17060170137735162710
 
 /-!
 # A355578: Numbers whose sum of 3-smooth divisors sets a new record.

@@ -9177,38 +9177,6 @@ def P6126305090442890874.Spec : Prop :=
 
 end A165836
 
-/-! ## A165836.P14052101114937439610
-
-`15^∑[Δ[∑{e}[n, #]]]`
--/
-
-namespace A165836.P14052101114937439610
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f3 n), Nat.factorization (f3 n) p
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (15 : ℚ) ^ (∑ j ∈ Finset.range (n + 1), f1 j : ℤ)
-
-end
-
-end A165836.P14052101114937439610
-
-namespace A165836
-
-/-- `15^∑[Δ[∑{e}[n, #]]]` -/
-def P14052101114937439610.Spec : Prop :=
-  ∀ n, P14052101114937439610.a n = (A165836 (n + 1) : ℚ)
-
-end A165836
-
 /-! ## A165836.P17336567713651288239
 
 `15^∑{p}[n+1, val(n+1, #)]`

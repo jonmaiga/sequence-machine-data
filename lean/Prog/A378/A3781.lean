@@ -70,7 +70,6 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -1799,35 +1798,6 @@ namespace A378123
 /-- `∑{e}[A071148(n+1), A330461(#)]` -/
 def P8893116237219432931.Spec : Prop :=
   ∀ n, P8893116237219432931.a n = A378123 (n + 1)
-
-end A378123
-
-/-! ## A378123.P10487547659340059039
-
-`A056239(∏{p}[∑[A008578(n+3)], 2])`
--/
-
-namespace A378123.P10487547659340059039
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008578 (n + 3)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A056239 (∏ p ∈ Nat.primeFactors (f1 n).natAbs, 2)
-
-end
-
-end A378123.P10487547659340059039
-
-namespace A378123
-
-/-- `A056239(∏{p}[∑[A008578(n+3)], 2])` -/
-def P10487547659340059039.Spec : Prop :=
-  ∀ n, P10487547659340059039.a n = A378123 (n + 1)
 
 end A378123
 

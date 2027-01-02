@@ -77,6 +77,7 @@ import Seq.B004.C004
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
+import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -13626,32 +13627,6 @@ namespace A130497
 /-- `2+a(n-5)` -/
 def P6450500692463236568.Spec : Prop :=
   ∀ n, (P6450500692463236568.a n : ℤ) = A130497 n
-
-end A130497
-
-/-! ## A130497.P15273948908097613249
-
-`∑[a(n-5)]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0, a(4)=0, a(5)=2`
--/
-
-namespace A130497.P15273948908097613249
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 0, 0, 2] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A130497.P15273948908097613249
-
-namespace A130497
-
-/-- `∑[a(n-5)]` -/
-def P15273948908097613249.Spec : Prop :=
-  ∀ n, (P15273948908097613249.a n : ℤ) = A130497 n
 
 end A130497
 

@@ -10157,25 +10157,17 @@ end A157970
 /-!
 # A157971: Odious twin locations: first members of pairs of consecutive odious numbers.
 
-The programs for A157971, the canonical program `A157971.P3473186245332457378` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A157971 has offset 1).
+The programs for A157971, the canonical program `A157971.P12147094294193459901` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A157971 has offset 1).
 
-The definition of A157971 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A157971 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A248057, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A157971.P12147094294193459901
 
 `A248057(n+1)-1`
+
+The canonical program, it is in `Seq.B004.C002`.
 -/
-
-namespace A157971.P12147094294193459901
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248057 (n + 1) - 1
-
-end
-
-end A157971.P12147094294193459901
 
 namespace A157971
 
@@ -10183,9 +10175,9 @@ namespace A157971
 def P12147094294193459901.Spec : Prop :=
   ∀ n, P12147094294193459901.a n = A157971 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
 theorem P12147094294193459901.correct : P12147094294193459901.Spec := by
-  sequence_tactic Tactics.unfold_references [A157971] [A157971.P12147094294193459901.a, A157971.P3473186245332457378.a] [A091855, A091855.P1047884060551790839.a, A248057, A248057.P14508397276911672393.a, A003159, A003159.P11089210282787626786.f1, A003159.P11089210282787626786.f2, A003159.P11089210282787626786.a] {features := []}
+  intro n
+  simp only [A157971, Nat.add_sub_cancel]
 
 end A157971
 
@@ -10246,9 +10238,17 @@ end A157971
 /-! ## A157971.P3473186245332457378
 
 `2*A091855(n+1)-1`
-
-The canonical program, it is in `Seq.B002.C004`.
 -/
+
+namespace A157971.P3473186245332457378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A091855 (n + 1) - 1
+
+end
+
+end A157971.P3473186245332457378
 
 namespace A157971
 
@@ -10256,9 +10256,9 @@ namespace A157971
 def P3473186245332457378.Spec : Prop :=
   ∀ n, P3473186245332457378.a n = A157971 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P3473186245332457378.correct : P3473186245332457378.Spec := by
-  intro n
-  simp only [A157971, Nat.add_sub_cancel]
+  sequence_tactic Tactics.keepers_merged_references [A157971] [A157971.P3473186245332457378.a, A157971.P12147094294193459901.a] [A091855, A091855.P5608761426499694844.a, A248057, A248057.P554440371414157447.a, A036554, A036554.P8175060370953883075.a, A072939, A072939.P3298129372781019083.f1, A072939.P3298129372781019083.f2, A072939.P3298129372781019083.a]
 
 end A157971
 

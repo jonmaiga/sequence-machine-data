@@ -6361,21 +6361,6 @@ end A063739.P18028042192506772423
 The programs for A063740, there is no canonical definition to state claims against.
 -/
 
-/-! ## A063740.P15371778046357415254
-
-`A234026(A279875(n))%4`
--/
-
-namespace A063740.P15371778046357415254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A234026 (A279875 n).toNat) 4
-
-end
-
-end A063740.P15371778046357415254
-
 /-! ## A063740.P17236669508296883689
 
 `A196564(A271307(n)+A035084(n))`

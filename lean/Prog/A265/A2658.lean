@@ -88,7 +88,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.Generated.floor_residues
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -4322,29 +4321,10 @@ end A265886.P6656555863438969565
 /-!
 # A265888: a(n) = n + floor(n/4)*(-1)^(n mod 4).
 
-The programs for A265888, the canonical program `A265888.P1530133813374726272` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265888 has offset 0).
+The programs for A265888, the canonical program `A265888.P18129122553988014258` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265888 has offset 0).
 
-The definition of A265888 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n+floor(n/4)*(-1)^n` (program `A265888.P1530133813374726272`, by `A265888.P1530133813374726272.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A265888 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
-
-/-! ## A265888.P1530133813374726272
-
-`n+floor(n/4)*(-1)^n`
-
-The canonical program, it is in `Seq.B000.C041`.
--/
-
-namespace A265888
-
-/-- `n+floor(n/4)*(-1)^n` -/
-def P1530133813374726272.Spec : Prop :=
-  ∀ n, P1530133813374726272.a n = A265888 n
-
-theorem P1530133813374726272.correct : P1530133813374726272.Spec := by
-  intro n
-  simp only [A265888]
-
-end A265888
 
 /-! ## A265888.P16158082142773627232
 
@@ -4369,32 +4349,24 @@ namespace A265888
 def P16158082142773627232.Spec : Prop :=
   ∀ n, P16158082142773627232.a n = A265888 n
 
-/-- Found by the tactic `floor_residues`. -/
-theorem P16158082142773627232.correct : P16158082142773627232.Spec := by
-  sequence_tactic Tactics.floor_residues [A265888] [A265888.P16158082142773627232.a, A265888.P1530133813374726272.a] []
-
 end A265888
 
 /-! ## A265888.P18129122553988014258
 
 `ogf((x+2x^2+2x^3+3x^4)/(1-x^2-x^4+x^6))`
+
+The canonical program, it is in `Seq.B000.C041`.
 -/
-
-namespace A265888.P18129122553988014258
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 2, 2, 3] [1, 0, -1, 0, -1, 0, 1] n
-
-end
-
-end A265888.P18129122553988014258
 
 namespace A265888
 
 /-- `ogf((x+2x^2+2x^3+3x^4)/(1-x^2-x^4+x^6))` -/
 def P18129122553988014258.Spec : Prop :=
   ∀ n, P18129122553988014258.a n = A265888 n
+
+theorem P18129122553988014258.correct : P18129122553988014258.Spec := by
+  intro n
+  simp only [A265888]
 
 end A265888
 
@@ -4418,6 +4390,33 @@ namespace A265888
 /-- `a(n-2)+a(n-4)-a(n-6)` -/
 def P6345370184870105223.Spec : Prop :=
   ∀ n, P6345370184870105223.a n = A265888 n
+
+/-- Found by the tactic `generating_function`. -/
+theorem P6345370184870105223.correct : P6345370184870105223.Spec := by
+  sequence_tactic Tactics.generating_function [A265888] [A265888.P6345370184870105223.a, A265888.P18129122553988014258.a] [] {numerator := [0, 1, 2, 2, 3], denominator := [1, 0, -1, 0, -1, 0, 1], expansion := "canonical", seeds := 6, shifts := [2, 4, 6], features := []}
+
+end A265888
+
+/-! ## A265888.P1530133813374726272
+
+`n+floor(n/4)*(-1)^n`
+-/
+
+namespace A265888.P1530133813374726272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) + ⌊(n : ℚ) / 4⌋ * (-1) ^ n
+
+end
+
+end A265888.P1530133813374726272
+
+namespace A265888
+
+/-- `n+floor(n/4)*(-1)^n` -/
+def P1530133813374726272.Spec : Prop :=
+  ∀ n, P1530133813374726272.a n = A265888 n
 
 end A265888
 

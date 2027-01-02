@@ -7230,6 +7230,12 @@ opaque A127564 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A127564.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A127565: Floor (sum_{k=1..n} log(log(prime(k)))). -/
+opaque A127565 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A127565.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A127566: Primes p such that at least one of k-1, k+1 is prime, where k = absolute value of q^2 - p*r and p, q, r are consecutive primes. -/
 opaque A127566 : ℕ → ℤ
 
@@ -21689,12 +21695,6 @@ opaque A132166 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A132166.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A132167: Row sums of triangle A132166 (s1(7)). -/
-opaque A132167 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A132167.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A132168: Alternating row sums of triangle A132166 (s1(7)). -/
 opaque A132168 : ℕ → ℤ
@@ -40343,12 +40343,6 @@ opaque A137997 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A137997.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A137998: Least k such that floor(16^n / 10^k) = 1, 2, 4 or 8 (mod 10), or zero if no such k exists. -/
-opaque A137998 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A137998.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A137999: Primes p such that (p^p-p!)/p is prime. -/
 opaque A137999 : ℕ → ℤ
@@ -60005,4 +59999,10 @@ opaque A145155 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A145155.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A145157: Number of Greek-key tours on an n X n board; i.e., self-avoiding walks on n X n grid starting in top left corner. -/
+opaque A145157 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A145157.provenance : SequenceMachineLib.Provenance := .undefined
 

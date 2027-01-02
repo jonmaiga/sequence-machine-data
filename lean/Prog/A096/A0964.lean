@@ -101,6 +101,7 @@ import Tactics.Generated.bitwise_constants_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -8738,25 +8739,25 @@ end A096483
 /-!
 # A096484: Integer part of the square root of (2n-1)-th decimal repunit.
 
-The programs for A096484, the canonical program `A096484.P13122390860223814343` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A096484 has offset 1).
+The programs for A096484, the canonical program `A096484.P7766132198002608542` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A096484 has offset 1).
 
 The definition of A096484 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A096484.P13122390860223814343
+/-! ## A096484.P7766132198002608542
 
-`A096483(2*n+1)`
+`A096483(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A096484
 
-/-- `A096483(2*n+1)` -/
-def P13122390860223814343.Spec : Prop :=
-  ∀ n, P13122390860223814343.a n = A096484 (n + 1)
+/-- `A096483(2*(n+1)-1)` -/
+def P7766132198002608542.Spec : Prop :=
+  ∀ n, P7766132198002608542.a n = A096484 (n + 1)
 
-theorem P13122390860223814343.correct : P13122390860223814343.Spec := by
+theorem P7766132198002608542.correct : P7766132198002608542.Spec := by
   intro n
   simp only [A096484, Nat.add_sub_cancel]
 
@@ -8806,9 +8807,9 @@ namespace A096484
 def P16453462867177274620.Spec : Prop :=
   ∀ n, P16453462867177274620.a n = (A096484 (n + 1) : ℚ)
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P16453462867177274620.correct : P16453462867177274620.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A096484] [A096484.P16453462867177274620.a, A096484.P13122390860223814343.a] [A096483, A096483.P9177523960017203264.a, A096487, A096487.P15740216586139559020.a]
+  sequence_tactic Tactics.unfold_grind_references [A096484] [A096484.P16453462867177274620.a, A096484.P7766132198002608542.a] [A096483, A096483.P9177523960017203264.a, A096487, A096487.P15740216586139559020.a]
 
 end A096484
 

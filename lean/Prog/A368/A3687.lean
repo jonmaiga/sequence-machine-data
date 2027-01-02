@@ -80,6 +80,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -3271,21 +3272,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A368734.P6088679147012031725
-
-/-! ## A368734.P13249743145349601595
-
-`A010061(A326005(n))%3`
--/
-
-namespace A368734.P13249743145349601595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A010061 (A326005 n).toNat) 3
-
-end
-
-end A368734.P13249743145349601595
 
 /-!
 # A368736: a(n) = Sum_{k = 1..n} gcd(2*k+1, n).
@@ -9968,25 +9954,25 @@ end A368783.P18406530740178375897
 /-!
 # A368784: a(0) = 1. For n > 0, a(n) is the smallest integer k > n such that (Sum_{i = 1..n} i)/(Sum_{i = n + 1..k} i) < 1/n.
 
-The programs for A368784, the canonical program `A368784.P13440686127812524868` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A368784 has offset 0).
+The programs for A368784, the canonical program `A368784.P1981950686499339335` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A368784 has offset 0).
 
 The definition of A368784 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A368784.P13440686127812524868
+/-! ## A368784.P1981950686499339335
 
-`round(sqrt(n*(n+1)²+1))`
+`round(sqrt(n*(n+1)²+1/4))`
 
 The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A368784
 
-/-- `round(sqrt(n*(n+1)²+1))` -/
-def P13440686127812524868.Spec : Prop :=
-  ∀ n, P13440686127812524868.a n = A368784 n
+/-- `round(sqrt(n*(n+1)²+1/4))` -/
+def P1981950686499339335.Spec : Prop :=
+  ∀ n, P1981950686499339335.a n = A368784 n
 
-theorem P13440686127812524868.correct : P13440686127812524868.Spec := by
+theorem P1981950686499339335.correct : P1981950686499339335.Spec := by
   intro n
   simp only [A368784]
 

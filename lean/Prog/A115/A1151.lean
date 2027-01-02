@@ -5522,38 +5522,6 @@ theorem P10984329347776227416.correct : P10984329347776227416.Spec := by
 
 end A115133
 
-/-! ## A115133.P5013525160709865174
-
-`∑[∑[Δ[A115132(n)]]]`
--/
-
-namespace A115133.P5013525160709865174
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A115132 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f3 (n + 1) - f3 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A115133.P5013525160709865174
-
-namespace A115133
-
-/-- `∑[∑[Δ[A115132(n)]]]` -/
-def P5013525160709865174.Spec : Prop :=
-  ∀ n, P5013525160709865174.a n = A115133 n
-
-end A115133
-
 /-! ## A115133.P12003934222568948156
 
 `∑[∑[A064059(1+n)]]`

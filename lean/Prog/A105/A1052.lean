@@ -286,7 +286,7 @@ end A105201.P12787275709378876887
 /-!
 # A105202: Irregular triangle read by rows: row n gives the word f(f(f(...(1)))) [with n applications of f], where f is the morphism 1->{1,2,1}, 2->{2,3,2}, 3->{3,1,3}.
 
-The programs for A105202, the canonical program `A105202.P3976810252050300753` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105202 has offset 0).
+The programs for A105202, the canonical program `A105202.P3976810252050300753` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105202 has offset 0).
 
 The definition of A105202 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -295,7 +295,7 @@ The definition of A105202 is `conjectured`: the Lean definition is a formula tha
 
 `A134023(1+n)%3+1`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C000`.
 -/
 
 namespace A105202
@@ -3087,25 +3087,25 @@ end A105222.P13210717190965603621
 /-!
 # A105223: Number of squares between prime(n) and 2*prime(n) inclusive.
 
-The programs for A105223, the canonical program `A105223.P5720347594525965950` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105223 has offset 1).
+The programs for A105223, the canonical program `A105223.P15570417089057139612` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105223 has offset 1).
 
 The definition of A105223 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A105223.P5720347594525965950
+/-! ## A105223.P15570417089057139612
 
-`A000196(2*A000040(n+1))-A000196(A000040(n+1))`
+`A000196(2*A000040(n+1))-A000196(A000040(n+1)-1)`
 
 The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A105223
 
-/-- `A000196(2*A000040(n+1))-A000196(A000040(n+1))` -/
-def P5720347594525965950.Spec : Prop :=
-  ∀ n, P5720347594525965950.a n = A105223 (n + 1)
+/-- `A000196(2*A000040(n+1))-A000196(A000040(n+1)-1)` -/
+def P15570417089057139612.Spec : Prop :=
+  ∀ n, P15570417089057139612.a n = A105223 (n + 1)
 
-theorem P5720347594525965950.correct : P5720347594525965950.Spec := by
+theorem P15570417089057139612.correct : P15570417089057139612.Spec := by
   intro n
   simp only [A105223, Nat.add_sub_cancel]
 
@@ -3203,6 +3203,29 @@ namespace A105223
 /-- `A339184(A072055(n+1))` -/
 def P14785208525428124909.Spec : Prop :=
   ∀ n, P14785208525428124909.a n = A105223 (n + 1)
+
+end A105223
+
+/-! ## A105223.P5720347594525965950
+
+`A000196(2*A000040(n+1))-A000196(A000040(n+1))`
+-/
+
+namespace A105223.P5720347594525965950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (2 * A000040 (n + 1)).toNat - A000196 (A000040 (n + 1)).toNat
+
+end
+
+end A105223.P5720347594525965950
+
+namespace A105223
+
+/-- `A000196(2*A000040(n+1))-A000196(A000040(n+1))` -/
+def P5720347594525965950.Spec : Prop :=
+  ∀ n, P5720347594525965950.a n = A105223 (n + 1)
 
 end A105223
 

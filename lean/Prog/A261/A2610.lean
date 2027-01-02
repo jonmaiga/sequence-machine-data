@@ -4099,20 +4099,20 @@ end A261056
 The programs for A261057, there is no canonical definition to state claims against.
 -/
 
-/-! ## A261057.P8539306910983042172
+/-! ## A261057.P13145159064180566881
 
-`A113041(n+1)-A022896(2*n+1)`
+`A113041(n+1)-A022896(2*(n+1)-1)`
 -/
 
-namespace A261057.P8539306910983042172
+namespace A261057.P13145159064180566881
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A113041 (n + 1) - A022896 (2 * n + 1)
+  A113041 (n + 1) - A022896 (2 * (n + 1) - 1)
 
 end
 
-end A261057.P8539306910983042172
+end A261057.P13145159064180566881
 
 /-! ## A261057.P18331067178958899426
 

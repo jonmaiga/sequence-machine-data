@@ -3445,33 +3445,6 @@ theorem P17395465519781258710.correct : P17395465519781258710.Spec := by
 
 end A171516
 
-/-! ## A171516.P3362379451086876336
-
-`4-(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=2`
--/
-
-namespace A171516.P3362379451086876336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  4 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A171516.P3362379451086876336
-
-namespace A171516
-
-/-- `4-(1-a(n-1)-a(n-2))` -/
-def P3362379451086876336.Spec : Prop :=
-  ∀ n, P3362379451086876336.a n = A171516 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P3362379451086876336.correct : P3362379451086876336.Spec := by
-  sequence_tactic Tactics.keepers_merged [A171516] [A171516.P3362379451086876336.a, A171516.P3433251004724366765.a] []
-
-end A171516
-
 /-! ## A171516.P10654262878371054075
 
 `A030119(n)+n`
@@ -12138,27 +12111,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171570.P2534149370178762404
-
-/-! ## A171570.P3815888648733378232
-
-`∑[Δ[A055472(1+n)]]`
--/
-
-namespace A171570.P3815888648733378232
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055472 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A171570.P3815888648733378232
 
 /-! ## A171570.P8252601911674479077
 

@@ -1752,36 +1752,6 @@ end
 
 end A403085.P14810861680691428507
 
-/-! ## A403085.P8084904386469198395
-
-`A327899(n+3)%2`
--/
-
-namespace A403085.P8084904386469198395
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327899 (n + 3)) 2
-
-end
-
-end A403085.P8084904386469198395
-
-/-! ## A403085.P14506883986544175803
-
-`A359343(n+3)%2`
--/
-
-namespace A403085.P14506883986544175803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A359343 (n + 3 + 10)) 2
-
-end
-
-end A403085.P14506883986544175803
-
 /-! ## A403085.P12644504022423112721
 
 `A005171(A294420(n))`

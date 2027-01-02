@@ -10396,7 +10396,7 @@ end A159695
 /-!
 # A159696: a(0)=8, a(n) = 2*a(n-1) + 2^(n-1) for n > 0.
 
-The programs for A159696, the canonical program `A159696.P5868012659454096791` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159696 has offset 0).
+The programs for A159696, the canonical program `A159696.P5868012659454096791` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159696 has offset 0).
 
 The definition of A159696 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)+2^(n-1)` (program `A159696.P4942676170014587737`, by `A159696.P4942676170014587737.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10405,7 +10405,7 @@ The definition of A159696 is `verified`: the Lean definition is proven equivalen
 
 `ogf((8-15x)/(1-4x+4x^2))`
 
-The canonical program, it is in `Seq.B000.C027`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A159696
@@ -10913,7 +10913,7 @@ end A159696
 /-!
 # A159697: a(0) = 9, a(n) = 2*a(n-1) + 2^(n-1) for n > 0.
 
-The programs for A159697, the canonical program `A159697.P14266705930450479715` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159697 has offset 0).
+The programs for A159697, the canonical program `A159697.P14266705930450479715` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159697 has offset 0).
 
 The definition of A159697 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)+2^(n-1)` (program `A159697.P14136187288223976151`, by `A159697.P14136187288223976151.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10922,7 +10922,7 @@ The definition of A159697 is `verified`: the Lean definition is proven equivalen
 
 `ogf((9-17x)/(1-4x+4x^2))`
 
-The canonical program, it is in `Seq.B000.C027`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A159697

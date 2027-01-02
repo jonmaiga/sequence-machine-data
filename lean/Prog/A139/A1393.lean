@@ -68,7 +68,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -9762,7 +9761,7 @@ end A139390
 /-!
 # A139391: Next odd term in Collatz trajectory with starting value n.
 
-The programs for A139391, the canonical program `A139391.P6009705185577113877` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139391 has offset 1).
+The programs for A139391, the canonical program `A139391.P6009705185577113877` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139391 has offset 1).
 
 The definition of A139391 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9771,7 +9770,7 @@ The definition of A139391 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000265(A014682(n+1))`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139391

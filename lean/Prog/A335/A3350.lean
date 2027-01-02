@@ -3338,20 +3338,20 @@ end
 
 end A335036.P2086188750561416278
 
-/-! ## A335036.P17504699779910744996
+/-! ## A335036.P5002239532596265726
 
-`A335034(3*n+1)`
+`A335034(3*(n+1)-2)`
 -/
 
-namespace A335036.P17504699779910744996
+namespace A335036.P5002239532596265726
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A335034 (3 * n + 1)
+  A335034 (3 * (n + 1) - 2)
 
 end
 
-end A335036.P17504699779910744996
+end A335036.P5002239532596265726
 
 /-! ## A335036.P13508325204044421507
 
@@ -8071,21 +8071,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A335095.P15545983544048354469
-
-/-! ## A335095.P11976749618876402310
-
-`(col(n)^A141459(n))%36`
--/
-
-namespace A335095.P11976749618876402310
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((SequenceMachineLib.triCol n : ℚ) ^ (A141459 n : ℤ))) 36
-
-end
-
-end A335095.P11976749618876402310
 
 /-! ## A335095.P9811536385107968920
 

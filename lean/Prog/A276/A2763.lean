@@ -37,7 +37,6 @@ import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -2633,21 +2632,6 @@ end A276326.P13814614428135383890
 
 The programs for A276327, there is no canonical definition to state claims against.
 -/
-
-/-! ## A276327.P3239319450852917608
-
-`A342410(A030439(n))%7`
--/
-
-namespace A276327.P3239319450852917608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A342410 (A030439 n).toNat) 7
-
-end
-
-end A276327.P3239319450852917608
 
 /-! ## A276327.P2902180120086106897
 

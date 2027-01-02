@@ -7314,25 +7314,25 @@ end A364094
 /-!
 # A364095: Sum of divisors of 5*n-4 of form 5*k+1.
 
-The programs for A364095, the canonical program `A364095.P7707059766730752190` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A364095 has offset 1).
+The programs for A364095, the canonical program `A364095.P5966617771823261490` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A364095 has offset 1).
 
 The definition of A364095 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284097, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A364095.P7707059766730752190
+/-! ## A364095.P5966617771823261490
 
-`A284097(5*n+1)`
+`A284097(5*(n+1)-4)`
 
 The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A364095
 
-/-- `A284097(5*n+1)` -/
-def P7707059766730752190.Spec : Prop :=
-  ∀ n, P7707059766730752190.a n = A364095 (n + 1)
+/-- `A284097(5*(n+1)-4)` -/
+def P5966617771823261490.Spec : Prop :=
+  ∀ n, P5966617771823261490.a n = A364095 (n + 1)
 
-theorem P7707059766730752190.correct : P7707059766730752190.Spec := by
+theorem P5966617771823261490.correct : P5966617771823261490.Spec := by
   intro n
   simp only [A364095, Nat.add_sub_cancel]
 

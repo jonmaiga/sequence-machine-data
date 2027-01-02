@@ -75,6 +75,7 @@ import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
@@ -5661,7 +5662,7 @@ end A349443.P13498223051853988892
 
 The programs for A349444, the canonical program `A349444.P15246271094230541002` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349444 has offset 1).
 
-The definition of A349444 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, A092673, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A349444 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A092673, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A349444.P15246271094230541002
@@ -6328,16 +6329,16 @@ end A349446.P15076419393929596867
 /-!
 # A349447: Dirichlet convolution of A003602 (a Kimberling paraphrase) with A326937 (Dirichlet inverse of A000265).
 
-The programs for A349447, the canonical program `A349447.P7418192524961600307` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349447 has offset 1).
+The programs for A349447, the canonical program `A349447.P7418192524961600307` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349447 has offset 1).
 
-The definition of A349447 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A349447 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A349447.P7418192524961600307
 
 `∑{d}[n+1, A003602(#)*A326937((n+1)/#)]`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A349447
@@ -8880,21 +8881,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349474.P6399910866325975084
-
-/-! ## A349474.P8875337506465011452
-
-`A202085(A302081(n+1))%5`
--/
-
-namespace A349474.P8875337506465011452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202085 (A302081 (n + 1)).toNat) 5
-
-end
-
-end A349474.P8875337506465011452
 
 /-!
 # A349476: Numbers k such that the continued fraction of the harmonic mean of the divisors of k contains a single distinct element.

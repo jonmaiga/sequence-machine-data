@@ -5728,21 +5728,6 @@ end
 
 end A035652.P16872207676836139218
 
-/-! ## A035652.P9498597174078182231
-
-`A001222(A194511(n+2)!!)%4`
--/
-
-namespace A035652.P9498597174078182231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001222 (Nat.factorial (Nat.factorial (A194511 (n + 2)).toNat))) 4
-
-end
-
-end A035652.P9498597174078182231
-
 /-! ## A035652.P12415459282857938697
 
 `A001222(ceil(sqrt(A194511(n+2)!!)))`

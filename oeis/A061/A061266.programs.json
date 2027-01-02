@@ -25,10 +25,7 @@
         "floor",
         "sub"
       ],
-      "s": "oeis",
-      "tags": [
-        "proven"
-      ]
+      "s": "oeis"
     },
     {
       "d": "2026-10-30",

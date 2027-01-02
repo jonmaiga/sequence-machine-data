@@ -34,7 +34,6 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -3709,21 +3708,6 @@ end
 
 end A261126.P12195897052580136178
 
-/-! ## A261126.P13722190226597090566
-
-`A044696(A292344(n+1))%4`
--/
-
-namespace A261126.P13722190226597090566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A044696 (A292344 (n + 1)).toNat) 4
-
-end
-
-end A261126.P13722190226597090566
-
 /-!
 # A261127: Triangular numbers t such that (sum of digits of t) + (product of digits of t) is a triangular number.
 
@@ -4745,21 +4729,6 @@ end A261136.P7113776363102115111
 
 The programs for A261137, there is no canonical definition to state claims against.
 -/
-
-/-! ## A261137.P6650048356928863775
-
-`A000045(A261139(n)*A266493(n+1))%6`
--/
-
-namespace A261137.P6650048356928863775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000045 (A261139 n * A266493 (n + 1)).toNat) 6
-
-end
-
-end A261137.P6650048356928863775
 
 /-! ## A261137.P3593254667950437378
 

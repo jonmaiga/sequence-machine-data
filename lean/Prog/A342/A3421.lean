@@ -42,6 +42,7 @@ import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -6370,27 +6371,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A342163.P17175509778626064231
-
-/-! ## A342163.P15664505964278436876
-
-`∑[Δ[A184677(n)]]`
--/
-
-namespace A342163.P15664505964278436876
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184677 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A342163.P15664505964278436876
 
 /-!
 # A342165: A fractal-like sequence: erase the terms that have a prime index, the non-erased terms rebuild the original sequence.

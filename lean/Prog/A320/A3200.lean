@@ -54,7 +54,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -2937,20 +2937,20 @@ end A320033
 The programs for A320035, there is no canonical definition to state claims against.
 -/
 
-/-! ## A320035.P5977562639249206505
+/-! ## A320035.P574067210825043662
 
-`A320272(2*n+1)`
+`A320272(2*(n+1)-1)`
 -/
 
-namespace A320035.P5977562639249206505
+namespace A320035.P574067210825043662
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A320272 (2 * n + 1)
+  A320272 (2 * (n + 1) - 1)
 
 end
 
-end A320035.P5977562639249206505
+end A320035.P574067210825043662
 
 /-! ## A320035.P7941630500751373407
 

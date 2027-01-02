@@ -66,8 +66,8 @@ import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -2944,38 +2944,6 @@ def P11927618512995110622.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P11927618512995110622.correct : P11927618512995110622.Spec := by
   sequence_tactic Tactics.unfold_references [A261224] [A261224.P11927618512995110622.f1, A261224.P11927618512995110622.a, A261224.P15160622251756027720.a] [A261222, A261222.P15725104647455969771.a, A261223, A261223.P5010070462006806392.a, A261221, A261221.P14470506617406898648.a, A260740, A260740.P5951838733400520379.a, A053186, A053186.P11336721340617541042.a] {features := []}
-
-end A261224
-
-/-! ## A261224.P7042373394456181471
-
-`Δ[abs(∑[Δ[A261222(n)]])]`
--/
-
-namespace A261224.P7042373394456181471
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A261222 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f3 (n + 1) - f3 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f2 j|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A261224.P7042373394456181471
-
-namespace A261224
-
-/-- `Δ[abs(∑[Δ[A261222(n)]])]` -/
-def P7042373394456181471.Spec : Prop :=
-  ∀ n, P7042373394456181471.a n = A261224 (n + 1)
 
 end A261224
 

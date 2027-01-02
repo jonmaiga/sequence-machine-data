@@ -4714,7 +4714,7 @@ end A231479
 /-!
 # A231480: Primes whose base-8 representation is also the base-9 representation of a prime.
 
-The programs for A231480, the canonical program `A231480.P6782408155422875025` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A231480 has offset 1).
+The programs for A231480, the canonical program `A231480.P6782408155422875025` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A231480 has offset 1).
 
 The definition of A231480 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 149 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4723,7 +4723,7 @@ The definition of A231480 is `conjectured`: the Lean definition is a formula tha
 
 `eq[A038548(n+1), A347954(A037477(n)+1)]+1`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A231480

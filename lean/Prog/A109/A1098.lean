@@ -1292,35 +1292,6 @@ def P6873019796923666729.Spec : Prop :=
 
 end A109810
 
-/-! ## A109810.P10919698266294253876
-
-`∏{e}[n+1, #+1]!%A220863(∏{p}[n+1, 3])`
--/
-
-namespace A109810.P10919698266294253876
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Nat.factorial (∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1)) : ℤ) (A220863 (∏ p ∈ Nat.primeFactors (f2 n), 3))
-
-end
-
-end A109810.P10919698266294253876
-
-namespace A109810
-
-/-- `∏{e}[n+1, #+1]!%A220863(∏{p}[n+1, 3])` -/
-def P10919698266294253876.Spec : Prop :=
-  ∀ n, P10919698266294253876.a n = A109810 (n + 1)
-
-end A109810
-
 /-! ## A109810.P14706466254729442925
 
 `abs(A306653(A329600(n+1)))`
@@ -3405,27 +3376,6 @@ end
 
 end A109826.P10513314501279732340
 
-/-! ## A109826.P17300651058846202154
-
-`∑[Δ[A109825(n+1)]]`
--/
-
-namespace A109826.P17300651058846202154
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A109825 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109826.P17300651058846202154
-
 /-! ## A109826.P15274409800467138708
 
 `A109411(n+1)+a(n-1)` with `a(0)=3`
@@ -3733,27 +3683,6 @@ end
 
 end A109831.P13712042585216743472
 
-/-! ## A109831.P869345864720368999
-
-`∑[Δ[A373888(2*n-(n-1))]]`
--/
-
-namespace A109831.P869345864720368999
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373888 ((2 * n : ℤ) - ((n : ℤ) - 1)).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109831.P869345864720368999
-
 /-! ## A109831.P7660052932104178794
 
 `A376109(A065091(1+n))-1`
@@ -3895,38 +3824,6 @@ def P772163061415961645.Spec : Prop :=
 theorem P772163061415961645.correct : P772163061415961645.Spec := by
   intro n
   simp only [A109834, Nat.add_sub_cancel]
-
-end A109834
-
-/-! ## A109834.P13995805287794739794
-
-`∏[∑[Δ[A000030(n)]]]`
--/
-
-namespace A109834.P13995805287794739794
-noncomputable section
-
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000030 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f3 (n + 1) - f3 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109834.P13995805287794739794
-
-namespace A109834
-
-/-- `∏[∑[Δ[A000030(n)]]]` -/
-def P13995805287794739794.Spec : Prop :=
-  ∀ n, P13995805287794739794.a n = A109834 (n + 1)
 
 end A109834
 

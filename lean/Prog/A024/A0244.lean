@@ -11260,26 +11260,26 @@ def P15437468095711942104.Spec : Prop :=
 
 end A024483
 
-/-! ## A024483.P16464684996688419494
+/-! ## A024483.P18091791353139980756
 
-`2*C(2*(n+2)-3, n+2)`
+`n/(n+2)*C(2*(n+2)-2, n+1)`
 -/
 
-namespace A024483.P16464684996688419494
+namespace A024483.P18091791353139980756
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * Nat.choose ((2 * (n + 2) : ℤ) - 3).toNat (n + 2)
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n : ℚ) / (n + 2 : ℚ) * (Nat.choose ((2 * (n + 2) : ℤ) - 2).toNat (n + 1) : ℚ)
 
 end
 
-end A024483.P16464684996688419494
+end A024483.P18091791353139980756
 
 namespace A024483
 
-/-- `2*C(2*(n+2)-3, n+2)` -/
-def P16464684996688419494.Spec : Prop :=
-  ∀ n, (P16464684996688419494.a n : ℤ) = A024483 (n + 2)
+/-- `n/(n+2)*C(2*(n+2)-2, n+1)` -/
+def P18091791353139980756.Spec : Prop :=
+  ∀ n, P18091791353139980756.a n = (A024483 (n + 2) : ℚ)
 
 end A024483
 

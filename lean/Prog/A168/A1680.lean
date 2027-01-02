@@ -8130,6 +8130,29 @@ def P3970457802612105103.Spec : Prop :=
 
 end A168038
 
+/-! ## A168038.P6397377968689526667
+
+`A053187(2*n)`
+-/
+
+namespace A168038.P6397377968689526667
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053187 (2 * n)
+
+end
+
+end A168038.P6397377968689526667
+
+namespace A168038
+
+/-- `A053187(2*n)` -/
+def P6397377968689526667.Spec : Prop :=
+  ∀ n, P6397377968689526667.a n = A168038 n
+
+end A168038
+
 /-!
 # A168039: Squares closest to 3*n.
 
@@ -14969,36 +14992,6 @@ def P9391755688268791271.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P9391755688268791271.correct : P9391755688268791271.Spec := by
   sequence_tactic Tactics.generating_function [A168056] [A168056.P9391755688268791271.a, A168056.P14054458995204772042.a] [] {numerator := [1, 0, 2, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 3, shifts := [3], features := []}
-
-end A168056
-
-/-! ## A168056.P2791400381749544504
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=0, a(2)=2, a(3)=2`
--/
-
-namespace A168056.P2791400381749544504
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 2, 2] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A168056.P2791400381749544504
-
-namespace A168056
-
-/-- `∑[a(n-3)]` -/
-def P2791400381749544504.Spec : Prop :=
-  ∀ n, (P2791400381749544504.a n : ℤ) = A168056 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P2791400381749544504.correct : P2791400381749544504.Spec := by
-  sequence_tactic Tactics.keepers_merged [A168056] [A168056.P2791400381749544504.f1, A168056.P2791400381749544504.a, A168056.P14054458995204772042.a] []
 
 end A168056
 

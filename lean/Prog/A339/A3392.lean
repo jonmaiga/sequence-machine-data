@@ -457,21 +457,6 @@ end
 
 end A339208.P11565574908334878519
 
-/-! ## A339208.P3135207358419337221
-
-`A339207(A001222(2^n))%7`
--/
-
-namespace A339208.P3135207358419337221
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A339207 (A001222 (2 ^ n)).toNat) 7
-
-end
-
-end A339208.P3135207358419337221
-
 /-!
 # A339209: Triangle read by rows : inverse of triangle A339207.
 

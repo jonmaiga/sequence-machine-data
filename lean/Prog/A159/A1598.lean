@@ -5264,21 +5264,6 @@ end
 
 end A159880.P15779779583847150169
 
-/-! ## A159880.P1573598141080166112
-
-`A056847(A008527(n+12))%4`
--/
-
-namespace A159880.P1573598141080166112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056847 (A008527 (n + 12)).toNat) 4
-
-end
-
-end A159880.P1573598141080166112
-
 /-!
 # A159885: For n >= 1, let f(2n+1) = (3n+2)/A006519(3n+2) and let f^k be the k-th iteration of f. Then a(n) is the least k such that A000120(f^k(2n+1)) <= A000120(n).
 

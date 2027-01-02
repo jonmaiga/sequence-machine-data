@@ -7981,36 +7981,6 @@ theorem P11225398715979966645.correct : P11225398715979966645.Spec := by
 
 end A168224
 
-/-! ## A168224.P14426667839326422420
-
-`∑[a(n-3)]` with `a(0)=0, a(1)=5, a(2)=2, a(3)=4, a(4)=6`
--/
-
-namespace A168224.P14426667839326422420
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 5, 2, 4, 6] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A168224.P14426667839326422420
-
-namespace A168224
-
-/-- `∑[a(n-3)]` -/
-def P14426667839326422420.Spec : Prop :=
-  ∀ n, (P14426667839326422420.a n : ℤ) = A168224 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P14426667839326422420.correct : P14426667839326422420.Spec := by
-  sequence_tactic Tactics.keepers_merged [A168224] [A168224.P14426667839326422420.f1, A168224.P14426667839326422420.a, A168224.P11225398715979966645.a] []
-
-end A168224
-
 /-! ## A168224.P5858093447521774947
 
 `C(2, dr(∑[n]))+4*n-1`

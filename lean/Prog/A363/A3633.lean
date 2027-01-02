@@ -992,25 +992,25 @@ end A363316
 /-!
 # A363317: Sum of divisors of 4*n-3 of form 4*k+1.
 
-The programs for A363317, the canonical program `A363317.P7308368219269641597` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363317 has offset 1).
+The programs for A363317, the canonical program `A363317.P13569337952865029080` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363317 has offset 1).
 
 The definition of A363317 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A050449, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363317.P7308368219269641597
+/-! ## A363317.P13569337952865029080
 
-`A050449(4*n+1)`
+`A050449(4*(n+1)-3)`
 
 The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A363317
 
-/-- `A050449(4*n+1)` -/
-def P7308368219269641597.Spec : Prop :=
-  ∀ n, P7308368219269641597.a n = A363317 (n + 1)
+/-- `A050449(4*(n+1)-3)` -/
+def P13569337952865029080.Spec : Prop :=
+  ∀ n, P13569337952865029080.a n = A363317 (n + 1)
 
-theorem P7308368219269641597.correct : P7308368219269641597.Spec := by
+theorem P13569337952865029080.correct : P13569337952865029080.Spec := by
   intro n
   simp only [A363317, Nat.add_sub_cancel]
 

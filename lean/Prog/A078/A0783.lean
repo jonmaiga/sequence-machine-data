@@ -77,7 +77,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1261,7 +1260,7 @@ end A078308
 /-!
 # A078309: Numbers that are congruent to {1, 4, 7} mod 10.
 
-The programs for A078309, the canonical program `A078309.P6453942409018077993` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078309 has offset 1).
+The programs for A078309, the canonical program `A078309.P6453942409018077993` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078309 has offset 1).
 
 The definition of A078309 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A078309.anchor (n : ℕ) (hn : 1 ≤ n) : A078309 n = (Nat.nth (fun k => k % 10 ∈ ({1, 4, 7} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A078.A078309`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1270,7 +1269,7 @@ The definition of A078309 is `verified`: an anchor theorem with a hand-written p
 
 `a(n-3)+10` with `a(0)=1, a(1)=4, a(2)=7`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A078309
@@ -1467,36 +1466,6 @@ namespace A078309
 /-- `comp[or(3, n)]+Δ[n²]` -/
 def P17812148382962840289.Spec : Prop :=
   ∀ n, P17812148382962840289.a n = A078309 (n + 1)
-
-end A078309
-
-/-! ## A078309.P15783977352626630170
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=3, a(2)=3, a(3)=4`
--/
-
-namespace A078309.P15783977352626630170
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 3, 4] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A078309.P15783977352626630170
-
-namespace A078309
-
-/-- `∑[a(n-3)]` -/
-def P15783977352626630170.Spec : Prop :=
-  ∀ n, (P15783977352626630170.a n : ℤ) = A078309 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P15783977352626630170.correct : P15783977352626630170.Spec := by
-  sequence_tactic Tactics.keepers_merged [A078309] [A078309.P15783977352626630170.f1, A078309.P15783977352626630170.a, A078309.P6453942409018077993.a] []
 
 end A078309
 
@@ -2408,7 +2377,7 @@ end A078312
 /-!
 # A078313: Number of distinct prime factors of n*rad(n)+1, where rad=A007947 (squarefree kernel).
 
-The programs for A078313, the canonical program `A078313.P10644425319254952965` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078313 has offset 1).
+The programs for A078313, the canonical program `A078313.P10644425319254952965` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078313 has offset 1).
 
 The definition of A078313 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2417,7 +2386,7 @@ The definition of A078313 is `conjectured`: the Lean definition is a formula tha
 
 `∑{e}[∏{p}[(1+n)*∏{p}[1+n, #]+1, #], #]`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A078313

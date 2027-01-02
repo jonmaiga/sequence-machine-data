@@ -65,7 +65,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B009.C000
@@ -8689,30 +8688,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075460.P12666277410351870796
-
-/-!
-# A075461: List of solutions to the Znám problem sorted first by length, then lexicographically.
-
-The programs for A075461, there is no canonical definition to state claims against.
--/
-
-/-! ## A075461.P7966719841561609049
-
-`p?[A005248(n)]%604`
--/
-
-namespace A075461.P7966719841561609049
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005248 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) 604
-
-end
-
-end A075461.P7966719841561609049
 
 /-!
 # A075462: a(n) is the number of solutions to the all-ones lights out problem on an n X n square.

@@ -5914,27 +5914,6 @@ end
 
 end A104464.P15666586165975137227
 
-/-! ## A104464.P155869822840634595
-
-`∑[Δ[A072758(n)]]`
--/
-
-namespace A104464.P155869822840634595
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072758 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A104464.P155869822840634595
-
 /-! ## A104464.P11174449677155886472
 
 `fo[A072759(n)-1]`
@@ -7079,33 +7058,6 @@ theorem P3930718552399831056.correct : P3930718552399831056.Spec := by
 
 end A104475
 
-/-! ## A104475.P16730994054173301246
-
-`70*A000581(n+8)`
--/
-
-namespace A104475.P16730994054173301246
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  70 * A000581 (n + 8)
-
-end
-
-end A104475.P16730994054173301246
-
-namespace A104475
-
-/-- `70*A000581(n+8)` -/
-def P16730994054173301246.Spec : Prop :=
-  ∀ n, P16730994054173301246.a n = A104475 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P16730994054173301246.correct : P16730994054173301246.Spec := by
-  sequence_tactic Tactics.unfold_references [A104475] [A104475.P16730994054173301246.a, A104475.P16613940170614013258.a] [A000581, A000581.P12083568850536544774.a] {features := ["choose"]}
-
-end A104475
-
 /-! ## A104475.P11371789521097603542
 
 `70*C(n+8, 8)`
@@ -7153,6 +7105,33 @@ namespace A104475
 /-- `(8/n+1)*a(n-1)` -/
 def P17608020622502225470.Spec : Prop :=
   ∀ n, P17608020622502225470.a n = (A104475 n : ℚ)
+
+end A104475
+
+/-! ## A104475.P16730994054173301246
+
+`70*A000581(n+8)`
+-/
+
+namespace A104475.P16730994054173301246
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  70 * A000581 (n + 8)
+
+end
+
+end A104475.P16730994054173301246
+
+namespace A104475
+
+/-- `70*A000581(n+8)` -/
+def P16730994054173301246.Spec : Prop :=
+  ∀ n, P16730994054173301246.a n = A104475 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P16730994054173301246.correct : P16730994054173301246.Spec := by
+  sequence_tactic Tactics.unfold_references [A104475] [A104475.P16730994054173301246.a, A104475.P16613940170614013258.a] [A000581, A000581.P12083568850536544774.a] {features := ["choose"]}
 
 end A104475
 

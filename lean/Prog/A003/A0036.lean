@@ -1223,9 +1223,9 @@ end A003601
 /-!
 # A003602: Kimberling's paraphrase of the binary number system: if n = (2k-1)*2^m then a(n) = k.
 
-The programs for A003602, the canonical program `A003602.P7612175048291952394` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003602 has offset 1).
+The programs for A003602, the canonical program `A003602.P14361908234991488244` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003602 has offset 1).
 
-The definition of A003602 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A110963, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A003602 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A003602.P1701830788088914631
@@ -1254,17 +1254,9 @@ end A003602
 /-! ## A003602.P14361908234991488244
 
 `A025480(n)+1`
+
+The canonical program, it is in `Seq.B004.C000`.
 -/
-
-namespace A003602.P14361908234991488244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025480 n + 1
-
-end
-
-end A003602.P14361908234991488244
 
 namespace A003602
 
@@ -1272,22 +1264,7 @@ namespace A003602
 def P14361908234991488244.Spec : Prop :=
   ∀ n, P14361908234991488244.a n = A003602 (n + 1)
 
-end A003602
-
-/-! ## A003602.P7612175048291952394
-
-`A110963(2*n+1)`
-
-The canonical program, it is in `Seq.B005.C000`.
--/
-
-namespace A003602
-
-/-- `A110963(2*n+1)` -/
-def P7612175048291952394.Spec : Prop :=
-  ∀ n, P7612175048291952394.a n = A003602 (n + 1)
-
-theorem P7612175048291952394.correct : P7612175048291952394.Spec := by
+theorem P14361908234991488244.correct : P14361908234991488244.Spec := by
   intro n
   simp only [A003602, Nat.add_sub_cancel]
 
@@ -1313,6 +1290,29 @@ namespace A003602
 /-- `(A000265(n+1)+1)/2` -/
 def P7124283385895870500.Spec : Prop :=
   ∀ n, P7124283385895870500.a n = (A003602 (n + 1) : ℚ)
+
+end A003602
+
+/-! ## A003602.P14967152155707175158
+
+`A110963(2*(n+1)-1)`
+-/
+
+namespace A003602.P14967152155707175158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110963 (2 * (n + 1) - 1)
+
+end
+
+end A003602.P14967152155707175158
+
+namespace A003602
+
+/-- `A110963(2*(n+1)-1)` -/
+def P14967152155707175158.Spec : Prop :=
+  ∀ n, P14967152155707175158.a n = A003602 (n + 1)
 
 end A003602
 
@@ -1589,10 +1589,6 @@ namespace A003602
 /-- `A110962(2*n)+1` -/
 def P18303894857975824374.Spec : Prop :=
   ∀ n, P18303894857975824374.a n = A003602 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P18303894857975824374.correct : P18303894857975824374.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A003602] [A003602.P18303894857975824374.a, A003602.P7612175048291952394.a] [A110962, A110962.P12597645411815953892.a, A110963, A110963.P3344771894533151408.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A003602
 
@@ -3976,25 +3972,25 @@ end A003618
 /-!
 # A003619: Not of form [ e^m ], m >= 1.
 
-The programs for A003619, the canonical program `A003619.P7398027424474486091` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003619 has offset 1).
+The programs for A003619, the canonical program `A003619.P3773026872422272774` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A003619 has offset 1).
 
 The definition of A003619 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A003619.P7398027424474486091
+/-! ## A003619.P3773026872422272774
 
-`n+1+floor(log(n+2+floor(log(n+1))))`
+`n+1+floor(log(n+2+floor(log(n+2))))`
 
 The canonical program, it is in `Seq.B000.C000`.
 -/
 
 namespace A003619
 
-/-- `n+1+floor(log(n+2+floor(log(n+1))))` -/
-def P7398027424474486091.Spec : Prop :=
-  ∀ n, P7398027424474486091.a n = A003619 (n + 1)
+/-- `n+1+floor(log(n+2+floor(log(n+2))))` -/
+def P3773026872422272774.Spec : Prop :=
+  ∀ n, P3773026872422272774.a n = A003619 (n + 1)
 
-theorem P7398027424474486091.correct : P7398027424474486091.Spec := by
+theorem P3773026872422272774.correct : P3773026872422272774.Spec := by
   intro n
   simp only [A003619, Nat.add_sub_cancel]
 

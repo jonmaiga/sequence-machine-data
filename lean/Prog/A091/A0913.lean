@@ -889,46 +889,17 @@ end A091303.P2223994658174995836
 /-!
 # A091304: a(n) = Omega(2n-1) (number of prime factors of the n-th odd number, counted with multiplicity).
 
-The programs for A091304, the canonical program `A091304.P2772183700605411101` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091304 has offset 1).
+The programs for A091304, the canonical program `A091304.P4008332963977275323` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091304 has offset 1).
 
-The definition of A091304 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A001222(2*n+1)` (program `A091304.P2772183700605411101`, by `A091304.P2772183700605411101.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A091304 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A001222(2*(n+1)-1)` (program `A091304.P4008332963977275323`, by `A091304.P4008332963977275323.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A091304.P2772183700605411101
-
-`A001222(2*n+1)`
-
-The canonical program, it is in `Seq.B001.C004`.
--/
-
-namespace A091304
-
-/-- `A001222(2*n+1)` -/
-def P2772183700605411101.Spec : Prop :=
-  ∀ n, P2772183700605411101.a n = A091304 (n + 1)
-
-theorem P2772183700605411101.correct : P2772183700605411101.Spec := by
-  intro n
-  simp only [A091304, Nat.add_sub_cancel]
-
-end A091304
 
 /-! ## A091304.P4008332963977275323
 
 `A001222(2*(n+1)-1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B001.C004`.
 -/
-
-namespace A091304.P4008332963977275323
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001222 (2 * (n + 1) - 1)
-
-end
-
-end A091304.P4008332963977275323
 
 namespace A091304
 
@@ -936,9 +907,9 @@ namespace A091304
 def P4008332963977275323.Spec : Prop :=
   ∀ n, P4008332963977275323.a n = A091304 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
 theorem P4008332963977275323.correct : P4008332963977275323.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A091304] [A091304.P4008332963977275323.a, A091304.P2772183700605411101.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
+  intro n
+  simp only [A091304, Nat.add_sub_cancel]
 
 end A091304
 
@@ -994,7 +965,7 @@ def P16798689435427905211.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P16798689435427905211.correct : P16798689435427905211.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A091304] [A091304.P16798689435427905211.f2, A091304.P16798689435427905211.f1, A091304.P16798689435427905211.a, A091304.P2772183700605411101.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
+  sequence_tactic Tactics.unfold_grind_references [A091304] [A091304.P16798689435427905211.f2, A091304.P16798689435427905211.f1, A091304.P16798689435427905211.a, A091304.P4008332963977275323.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A091304
 
@@ -12711,29 +12682,6 @@ theorem P16381459764746264708.correct : P16381459764746264708.Spec := by
 
 end A091393
 
-/-! ## A091393.P11611392243247397010
-
-`A351266(n+1)%9`
--/
-
-namespace A091393.P11611392243247397010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351266 (n + 1)) 9
-
-end
-
-end A091393.P11611392243247397010
-
-namespace A091393
-
-/-- `A351266(n+1)%9` -/
-def P11611392243247397010.Spec : Prop :=
-  ∀ n, P11611392243247397010.a n = A091393 (n + 1)
-
-end A091393
-
 /-! ## A091393.P16607585762881302329
 
 `∑{d}[1+n, A319448(#)]`
@@ -13168,7 +13116,7 @@ end A091394
 /-!
 # A091395: a(n) = Product_{ p | n } (1 + Legendre(-7,p) ).
 
-The programs for A091395, the canonical program `A091395.P4279214809057582604` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091395 has offset 1).
+The programs for A091395, the canonical program `A091395.P4279214809057582604` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091395 has offset 1).
 
 The definition of A091395 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13177,7 +13125,7 @@ The definition of A091395 is `conjectured`: the Lean definition is a formula tha
 
 `A035182(∏{p}[1+n, #])`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B002.C002`.
 -/
 
 namespace A091395

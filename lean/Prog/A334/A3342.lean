@@ -8154,21 +8154,6 @@ end
 
 end A334291.P1418298686184360242
 
-/-! ## A334291.P16699218260111446556
-
-`A004826(A337408(n+1))%5`
--/
-
-namespace A334291.P16699218260111446556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004826 (A337408 (n + 1)).toNat) 5
-
-end
-
-end A334291.P16699218260111446556
-
 /-!
 # A334292: Number of sets of primes less than the n-th prime whose sum is the n-th prime.
 

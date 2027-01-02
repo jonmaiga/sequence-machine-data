@@ -70,7 +70,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -4018,21 +4017,6 @@ end A200191.P10102797995888181003
 
 The programs for A200192, there is no canonical definition to state claims against.
 -/
-
-/-! ## A200192.P6344303329984122104
-
-`A295390(A318390(n+1))%10`
--/
-
-namespace A200192.P6344303329984122104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A295390 (A318390 (n + 1)).toNat) 10
-
-end
-
-end A200192.P6344303329984122104
 
 /-! ## A200192.P15407836602498754236
 

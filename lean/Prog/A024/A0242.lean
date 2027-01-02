@@ -20,7 +20,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -972,26 +971,26 @@ theorem P13826433172157804129.correct : P13826433172157804129.Spec := by
 
 end A024206
 
-/-! ## A024206.P17827600346741932781
+/-! ## A024206.P4722707097935139075
 
-`a(n-1)+ceil(sqrt(a(n-1)))` with `a(0)=0, a(1)=1, a(2)=3`
+`a(n-1)+ceil(sqrt(a(n-1)+1))` with `a(0)=0`
 -/
 
-namespace A024206.P17827600346741932781
+namespace A024206.P4722707097935139075
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3] fun n a =>
-  a (n - 1) + ⌈Real.sqrt (a (n - 1) : ℝ)⌉
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  a (n - 1) + ⌈Real.sqrt (a (n - 1) + 1 : ℝ)⌉
 
 end
 
-end A024206.P17827600346741932781
+end A024206.P4722707097935139075
 
 namespace A024206
 
-/-- `a(n-1)+ceil(sqrt(a(n-1)))` -/
-def P17827600346741932781.Spec : Prop :=
-  ∀ n, P17827600346741932781.a n = A024206 (n + 1)
+/-- `a(n-1)+ceil(sqrt(a(n-1)+1))` -/
+def P4722707097935139075.Spec : Prop :=
+  ∀ n, P4722707097935139075.a n = A024206 (n + 1)
 
 end A024206
 

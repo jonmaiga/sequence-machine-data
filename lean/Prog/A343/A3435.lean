@@ -7590,32 +7590,6 @@ def P1783949158837083171.Spec : Prop :=
 
 end A343569
 
-/-! ## A343569.P10936383943399462692
-
-`∏{p}[n+1, 2]*A034448(n+1)`
--/
-
-namespace A343569.P10936383943399462692
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) * A034448 (n + 1)
-
-end
-
-end A343569.P10936383943399462692
-
-namespace A343569
-
-/-- `∏{p}[n+1, 2]*A034448(n+1)` -/
-def P10936383943399462692.Spec : Prop :=
-  ∀ n, P10936383943399462692.a n = A343569 (n + 1)
-
-end A343569
-
 /-! ## A343569.P2408259414966571387
 
 `2^∑{p}[n+1, gcd(n, #)]*∑{d}[n+1, A254503(#)]`

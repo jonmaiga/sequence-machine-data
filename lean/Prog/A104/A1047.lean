@@ -7436,21 +7436,6 @@ end A104758.P3050772343860571609
 The programs for A104759, there is no canonical definition to state claims against.
 -/
 
-/-! ## A104759.P14012307655666550143
-
-`A138793(n+1)%(10^(n+1))`
--/
-
-namespace A104759.P14012307655666550143
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A138793 (n + 1)) (10 ^ (n + 1) : ℤ)
-
-end
-
-end A104759.P14012307655666550143
-
 /-! ## A104759.P4187272052171124607
 
 `∑[10^n*A033307(n)]`
@@ -7561,6 +7546,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104759.P11089221702631838998
+
+/-! ## A104759.P14012307655666550143
+
+`A138793(n+1)%(10^(n+1))`
+-/
+
+namespace A104759.P14012307655666550143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A138793 (n + 1)) (10 ^ (n + 1) : ℤ)
+
+end
+
+end A104759.P14012307655666550143
 
 /-!
 # A104760: Smallest semiprime containing exactly n 7's.

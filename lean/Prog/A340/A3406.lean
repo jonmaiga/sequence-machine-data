@@ -35,6 +35,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -5610,21 +5611,6 @@ end A340654.P6769036797359088085
 The programs for A340655, there is no canonical definition to state claims against.
 -/
 
-/-! ## A340655.P12130767201563742475
-
-`A261781(A337525(1+n))%4`
--/
-
-namespace A340655.P12130767201563742475
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A261781 (A337525 (1 + n)).toNat) 4
-
-end
-
-end A340655.P12130767201563742475
-
 /-! ## A340655.P12032274704800861295
 
 `and(A317176(n+1)²*A317176(n+1), A340653(n+1))`
@@ -9662,31 +9648,6 @@ def P1232196713619969114.Spec : Prop :=
 theorem P1232196713619969114.correct : P1232196713619969114.Spec := by
   intro n
   simp only [A340683, Nat.add_sub_cancel]
-
-end A340683
-
-/-! ## A340683.P14656814602252282591
-
-`A007949(A003961(A003961(n+1))+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A340683.P14656814602252282591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007949 (A003961 (A003961 (n + 1)).toNat + 1).toNat
-
-end
-
-end A340683.P14656814602252282591
-
-namespace A340683
-
-/-- `A007949(A003961(A003961(n+1))+1)` -/
-def P14656814602252282591.Spec : Prop :=
-  ∀ n, P14656814602252282591.a n = A340683 (n + 1)
 
 end A340683
 

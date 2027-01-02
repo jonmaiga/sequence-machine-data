@@ -52,6 +52,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
@@ -1366,16 +1367,16 @@ end A139704.P357936058455903772
 /-!
 # A139706: Take n in binary. Rotate the binary digits to the right until a 1 once again appears as the leftmost digit. Convert back into decimal for a(n).
 
-The programs for A139706, the canonical program `A139706.P7146315137343878535` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139706 has offset 1).
+The programs for A139706, the canonical program `A139706.P7146315137343878535` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139706 has offset 1).
 
-The definition of A139706 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A139706 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A139706.P7146315137343878535
 
 `A003602(n+1)+A092323(n+1)`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A139706
@@ -1810,7 +1811,7 @@ end A139706
 /-!
 # A139707: Take n in binary. Rotate the binary digits to the right until a 1 once again appears as the leftmost digit. a(n) is result written in binary.
 
-The programs for A139707, the canonical program `A139707.P14971633611704651704` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139707 has offset 1).
+The programs for A139707, the canonical program `A139707.P14971633611704651704` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139707 has offset 1).
 
 The definition of A139707 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1819,7 +1820,7 @@ The definition of A139707 is `conjectured`: the Lean definition is a formula tha
 
 `A007088(A139706(1+n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A139707
@@ -1857,7 +1858,7 @@ def P15513611732258729473.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P15513611732258729473.correct : P15513611732258729473.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A139707] [A139707.P15513611732258729473.a, A139707.P14971633611704651704.a] [A007088, A007088.P12432121332583687413.a, A139706, A139706.P7146315137343878535.a, A169965, A169965.P4332122273764269296.a, A003602, A003602.P7612175048291952394.a, A092323, A092323.P17946410828982596858.a, A097256, A097256.P15554420871632320681.a, A110963, A110963.P3344771894533151408.a, A025480, A025480.P15873863116418380882.a]
+  sequence_tactic Tactics.unfold_grind_references [A139707] [A139707.P15513611732258729473.a, A139707.P14971633611704651704.a] [A007088, A007088.P12432121332583687413.a, A139706, A139706.P7146315137343878535.a, A169965, A169965.P4332122273764269296.a, A003602, A003602.P14361908234991488244.a, A092323, A092323.P17946410828982596858.a, A097256, A097256.P15554420871632320681.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a]
 
 end A139707
 

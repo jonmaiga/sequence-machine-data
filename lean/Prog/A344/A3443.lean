@@ -4313,58 +4313,6 @@ def P11702145351649909355.Spec : Prop :=
 
 end A344337
 
-/-! ## A344337.P9368272591119583459
-
-`∏{p}[n+1, 9]`
--/
-
-namespace A344337.P9368272591119583459
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), 9
-
-end
-
-end A344337.P9368272591119583459
-
-namespace A344337
-
-/-- `∏{p}[n+1, 9]` -/
-def P9368272591119583459.Spec : Prop :=
-  ∀ n, (P9368272591119583459.a n : ℤ) = A344337 (n + 1)
-
-end A344337
-
-/-! ## A344337.P1958256462444259216
-
-`3^∑{p}[n+1, 2]`
--/
-
-namespace A344337.P1958256462444259216
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ (∑ p ∈ Nat.primeFactors (f1 n), 2)
-
-end
-
-end A344337.P1958256462444259216
-
-namespace A344337
-
-/-- `3^∑{p}[n+1, 2]` -/
-def P1958256462444259216.Spec : Prop :=
-  ∀ n, (P1958256462444259216.a n : ℤ) = A344337 (n + 1)
-
-end A344337
-
 /-! ## A344337.P12939966375425568586
 
 `∏{e}[n+1, dr(9*#)]`

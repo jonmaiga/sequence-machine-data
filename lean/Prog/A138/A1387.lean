@@ -337,21 +337,6 @@ end A138702.P4771842089442717167
 The programs for A138703, there is no canonical definition to state claims against.
 -/
 
-/-! ## A138703.P11897428972302016257
-
-`A118759(A106458(n))%48`
--/
-
-namespace A138703.P11897428972302016257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A118759 (A106458 n).toNat) 48
-
-end
-
-end A138703.P11897428972302016257
-
 /-! ## A138703.P7654351087691864040
 
 `A106458(n)%A103517(A010927(n))`

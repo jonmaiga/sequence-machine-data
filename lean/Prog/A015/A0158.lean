@@ -100,9 +100,7 @@ import SequenceMachineLib.Triangle
 /-!
 # A015802: Inverse of 1793rd cyclotomic polynomial.
 
-The programs for A015802, the canonical program `A015802.P15667589497494168715` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015802 has offset 0).
-
-The definition of A015802 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 163 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The programs for A015802, there is no canonical definition to state claims against.
 -/
 
 /-! ## A015802.P8547356108414405350
@@ -119,33 +117,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P8547356108414405350
-
-namespace A015802
-
-/-- `C(log2(gcd(2, n)), A326594(n))` -/
-def P8547356108414405350.Spec : Prop :=
-  ∀ n, (P8547356108414405350.a n : ℤ) = A015802 n
-
-end A015802
-
-/-! ## A015802.P15667589497494168715
-
-`A000007(C(floor((n+1)/4), 3))`
-
-The canonical program, it is in `Seq.B001.C000`.
--/
-
-namespace A015802
-
-/-- `A000007(C(floor((n+1)/4), 3))` -/
-def P15667589497494168715.Spec : Prop :=
-  ∀ n, P15667589497494168715.a n = A015802 n
-
-theorem P15667589497494168715.correct : P15667589497494168715.Spec := by
-  intro n
-  simp only [A015802]
-
-end A015802
 
 /-! ## A015802.P10968231204469914327
 
@@ -166,14 +137,6 @@ end
 
 end A015802.P10968231204469914327
 
-namespace A015802
-
-/-- `C(n+1, comp[A290001(n+1)-1]+1)` -/
-def P10968231204469914327.Spec : Prop :=
-  ∀ n, (P10968231204469914327.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P3877821824867938137
 
 `A353499(2*A210964(n))`
@@ -188,14 +151,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P3877821824867938137
-
-namespace A015802
-
-/-- `A353499(2*A210964(n))` -/
-def P3877821824867938137.Spec : Prop :=
-  ∀ n, P3877821824867938137.a n = A015802 n
-
-end A015802
 
 /-! ## A015802.P12459139798769613212
 
@@ -212,14 +167,6 @@ end
 
 end A015802.P12459139798769613212
 
-namespace A015802
-
-/-- `C(A016143(n)², A326594(n))` -/
-def P12459139798769613212.Spec : Prop :=
-  ∀ n, (P12459139798769613212.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P10842450983645299144
 
 `C(A016148(n)², A326594(n))`
@@ -234,14 +181,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P10842450983645299144
-
-namespace A015802
-
-/-- `C(A016148(n)², A326594(n))` -/
-def P10842450983645299144.Spec : Prop :=
-  ∀ n, (P10842450983645299144.a n : ℤ) = A015802 n
-
-end A015802
 
 /-! ## A015802.P11043544599492481646
 
@@ -261,14 +200,6 @@ end
 
 end A015802.P11043544599492481646
 
-namespace A015802
-
-/-- `C(∑[A065359(n)], A326594(n))` -/
-def P11043544599492481646.Spec : Prop :=
-  ∀ n, (P11043544599492481646.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P16946375952345633755
 
 `C(A081753(n), ∑[A326594(n)])`
@@ -286,14 +217,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P16946375952345633755
-
-namespace A015802
-
-/-- `C(A081753(n), ∑[A326594(n)])` -/
-def P16946375952345633755.Spec : Prop :=
-  ∀ n, (P16946375952345633755.a n : ℤ) = A015802 n
-
-end A015802
 
 /-! ## A015802.P5187435900603065111
 
@@ -313,14 +236,6 @@ end
 
 end A015802.P5187435900603065111
 
-namespace A015802
-
-/-- `C(∑[A134667(n)], A326594(n))` -/
-def P5187435900603065111.Spec : Prop :=
-  ∀ n, (P5187435900603065111.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P13293660273129542222
 
 `C(A138471(n), ∑[A326594(n)])`
@@ -339,14 +254,6 @@ end
 
 end A015802.P13293660273129542222
 
-namespace A015802
-
-/-- `C(A138471(n), ∑[A326594(n)])` -/
-def P13293660273129542222.Spec : Prop :=
-  ∀ n, (P13293660273129542222.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P17009334541405215046
 
 `C(A122855(n+2), A326594(n))`
@@ -362,14 +269,6 @@ end
 
 end A015802.P17009334541405215046
 
-namespace A015802
-
-/-- `C(A122855(n+2), A326594(n))` -/
-def P17009334541405215046.Spec : Prop :=
-  ∀ n, (P17009334541405215046.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P11037132584519945420
 
 `C(A214960(2*n), A326594(n))`
@@ -384,14 +283,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P11037132584519945420
-
-namespace A015802
-
-/-- `C(A214960(2*n), A326594(n))` -/
-def P11037132584519945420.Spec : Prop :=
-  ∀ n, (P11037132584519945420.a n : ℤ) = A015802 n
-
-end A015802
 
 /-! ## A015802.P8793319067613337251
 
@@ -414,14 +305,6 @@ end
 
 end A015802.P8793319067613337251
 
-namespace A015802
-
-/-- `A302052(∑[∑[A001617(n+1)]])` -/
-def P8793319067613337251.Spec : Prop :=
-  ∀ n, P8793319067613337251.a n = A015802 n
-
-end A015802
-
 /-! ## A015802.P9845297060150566300
 
 `C(abs(A333248(3*(n+1))), A326594(n))`
@@ -436,14 +319,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P9845297060150566300
-
-namespace A015802
-
-/-- `C(abs(A333248(3*(n+1))), A326594(n))` -/
-def P9845297060150566300.Spec : Prop :=
-  ∀ n, (P9845297060150566300.a n : ℤ) = A015802 n
-
-end A015802
 
 /-! ## A015802.P15168021506025935905
 
@@ -463,14 +338,6 @@ end
 
 end A015802.P15168021506025935905
 
-namespace A015802
-
-/-- `C(A329656(3*(n+1)), Δ[A326473(n)])` -/
-def P15168021506025935905.Spec : Prop :=
-  ∀ n, (P15168021506025935905.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P1344180033154646424
 
 `C(A077172(n+5), record[A077172(n+5)])`
@@ -489,14 +356,6 @@ end
 
 end A015802.P1344180033154646424
 
-namespace A015802
-
-/-- `C(A077172(n+5), record[A077172(n+5)])` -/
-def P1344180033154646424.Spec : Prop :=
-  ∀ n, (P1344180033154646424.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P7792978563750397819
 
 `C(A288108(A066657(n)), A326594(n))`
@@ -511,14 +370,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P7792978563750397819
-
-namespace A015802
-
-/-- `C(A288108(A066657(n)), A326594(n))` -/
-def P7792978563750397819.Spec : Prop :=
-  ∀ n, (P7792978563750397819.a n : ℤ) = A015802 n
-
-end A015802
 
 /-! ## A015802.P4589412100544440944
 
@@ -535,14 +386,6 @@ end
 
 end A015802.P4589412100544440944
 
-namespace A015802
-
-/-- `C(A000022(A000003(n+1)), A326594(n))` -/
-def P4589412100544440944.Spec : Prop :=
-  ∀ n, (P4589412100544440944.a n : ℤ) = A015802 n
-
-end A015802
-
 /-! ## A015802.P1490771213137882509
 
 `C(A288108(A000005(n+1)), A326594(n))`
@@ -557,14 +400,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A015802.P1490771213137882509
-
-namespace A015802
-
-/-- `C(A288108(A000005(n+1)), A326594(n))` -/
-def P1490771213137882509.Spec : Prop :=
-  ∀ n, (P1490771213137882509.a n : ℤ) = A015802 n
-
-end A015802
 
 /-!
 # A015803: Inverse of 1794th cyclotomic polynomial.

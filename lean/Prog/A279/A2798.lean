@@ -6401,32 +6401,6 @@ def P15168887197681408912.Spec : Prop :=
 
 end A279891
 
-/-! ## A279891.P874503148662613893
-
-`∑[T(n-1,k)]` with `a(0)=0, a(1)=2`
--/
-
-namespace A279891.P874503148662613893
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n f1 =>
-  SequenceMachineLib.triUp f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A279891.P874503148662613893
-
-namespace A279891
-
-/-- `∑[T(n-1,k)]` -/
-def P874503148662613893.Spec : Prop :=
-  ∀ n, (P874503148662613893.a n : ℤ) = A279891 n
-
-end A279891
-
 /-! ## A279891.P9981405799574169008
 
 `row(n)+row(n)`
@@ -6783,6 +6757,29 @@ namespace A279891
 /-- `2*fp[C(n+1, 2)]-2` -/
 def P14597530096859310178.Spec : Prop :=
   ∀ n, P14597530096859310178.a n = A279891 n
+
+end A279891
+
+/-! ## A279891.P12218575760828255503
+
+`2*A003057(n+2)-4`
+-/
+
+namespace A279891.P12218575760828255503
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A003057 (n + 2) - 4
+
+end
+
+end A279891.P12218575760828255503
+
+namespace A279891
+
+/-- `2*A003057(n+2)-4` -/
+def P12218575760828255503.Spec : Prop :=
+  ∀ n, P12218575760828255503.a n = A279891 n
 
 end A279891
 
