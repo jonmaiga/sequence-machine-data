@@ -191,14 +191,56 @@ name. Do not change the tactics that are there: the proofs that they found depen
 `lean/Tactics/Generated/<name>.lean` from your file, do not add it. The `.lean` tactics in `lean/Tactics/` are the
 project's own, written as Lean functions: read them for ideas.
 
-Try it on sequences that it is made for, after building their `Prog` modules:
+### Lemma files
+
+Lemmas that a script needs go in a file of their own, `lean/Tactics/Lib/<Name>.lean`, its name in letters and digits,
+starting with a capital. A script that proves its lemmas itself proves them again for every claim, in a lemma file Lean
+checks them once. The tactic imports the file between its description and the script:
+
+```
+-- Closes claims between linear recurrences by their first terms.
+import Tactics.Lib.LinearSpan
+intro n
+simp only [{sequence}, {definitions}, SequenceMachineLib.memo_apply]
+exact Tactics.Lib.LinearSpan.eq_of_first_terms (by decide) n
+```
+
+```lean
+import Mathlib.Tactic
+import SequenceMachineLib
+
+namespace Tactics.Lib.LinearSpan
+
+def Span (D : ℕ) (f : ℕ → ℚ) : Prop := ...
+
+theorem eq_of_first_terms ... := by
+  ...
+
+end Tactics.Lib.LinearSpan
+```
+
+The rules are those of a [proof file](#allowed-commands), with these differences. Every module with a proof by the tactic
+imports the file, next to the proofs of other tactics, so it must not change those:
+
+- It imports only `Mathlib.Tactic`, `SequenceMachineLib` and other lemma files.
+- A `def` or `abbrev` may be public, and everything public is in the namespace of the file, `Tactics.Lib.<Name>`.
+- It is added together with a tactic that imports it, and it is never changed or deleted once it is merged, as the script
+  of a tactic. To change one, add a new file, which may import the old one.
+
+In the script, write the names of the lemmas in full: after `open Tactics.Lib.<Name> in` a short name such as `sq` or `id`
+can also mean the one of Mathlib.
+
+### Try it
+
+Try the tactic on sequences that it is made for, after building their `Prog` modules:
 
 ```sh
 lake build Prog.A017.A0170
 python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --sequences A017013,A017047
 ```
 
-It runs the tactic on their open claims as the release does, and says how many it proves.
+It builds the lemma files of the tactic, runs the tactic on the open claims of the sequences as the release does, and says
+how many it proves.
 
 ## How to refute a program
 

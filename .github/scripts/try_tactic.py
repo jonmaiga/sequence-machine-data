@@ -8,7 +8,8 @@ usage: try_tactic.py TACTIC [--claims N] [--seed S] [--sequences A000045,A000071
 It runs the script for each claim as the release does: a theorem `<program>.try` with `set_option maxHeartbeats
 50000` whose proof is a call of the script function of the tactic, `sequence_tactic ... [sequence] [definitions]
 [references]`, which fills in the slots (Tactics/Run.lean). The release writes that function to
-Tactics/Generated/<name>.lean, here each Lean file defines it. A claim counts as proven when the theorem builds and uses
+Tactics/Generated/<name>.lean, here each Lean file defines it. The lemma files that the tactic imports
+(Tactics/Lib/) are built first, after every change. A claim counts as proven when the theorem builds and uses
 no axioms beyond propext, Classical.choice and Quot.sound. The release tries a tactic on all open claims; the trial run
 of a pull request with the release's export is what counts, this is a quick check. Claims of sequences whose
 canonical program is not integral are tried here, the release tries those another way, through witnesses.
@@ -167,9 +168,14 @@ def main():
         sys.exit(1)
     if not report.tactics:
         sys.exit(f'{args.tactic} is not a tactic, it is lean/Tactics/<name>.tactic.')
-    script = report.tactics[0][2]
+    path, _, script = report.tactics[0]
+    lemmas, script = check_proofs.split_lemmas(script)
     uses_references = '{references}' in script
-    function, function_lines = script_function(check_proofs.TACTIC_PATH.search(report.tactics[0][0]).group(1), script)
+    function, function_lines = script_function(check_proofs.TACTIC_PATH.search(path).group(1), script)
+    lake = os.environ.get('LAKE', 'lake')
+    # Lean takes a compiled file as it is, also when its source is newer: lake looks.
+    if lemmas and subprocess.run([lake, 'build', *lemmas], cwd=lean_dir).returncode != 0:
+        sys.exit('The lemma files of the tactic do not build.')
 
     start = time.time()
     canonical, claims = read_project(repo, lean_dir, set(args.sequences.split(',')) if args.sequences else None)
@@ -191,7 +197,7 @@ def main():
     for i in range(0, len(attempts), CLAIMS_PER_FILE):
         batch = attempts[i:i + CLAIMS_PER_FILE]
         lines = ['import SequenceMachineLib.Basic', 'import Mathlib.Tactic', 'import Tactics.Run']
-        lines += [f'import {module}' for module in sorted({a[4] for a in batch})] + [''] + function_lines
+        lines += [f'import {module}' for module in lemmas + sorted({a[4] for a in batch})] + [''] + function_lines
         theorems = []
         for sequence, hash_, definitions, ref_names, _ in batch:
             name = f'{sequence}.P{hash_}'
@@ -204,7 +210,6 @@ def main():
             f.write('\n'.join(lines))
         batches.append((path, theorems))
 
-    lake = os.environ.get('LAKE', 'lake')
     proved, failed, timeouts = [], [], 0
     start = time.time()
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
