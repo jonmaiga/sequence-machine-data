@@ -23,6 +23,12 @@ script of a tactic is never changed: it is part of the keys of the proofs that t
 without such a file is a function of Lean, lean/Tactics/<name>.lean, that writes the script for a claim, with what
 these functions share in lean/Tactics/Shared/: the project's own, a pull request adds or changes none.
 
+A lemma file is lean/Tactics/Lib/<Name>.lean, definitions and theorems for the scripts of tactics, which name it in
+lines `import Tactics.Lib.<Name>` between their description and the script. It is added with its tactic and, as the
+script, never changed: it is part of the same keys. Every module with a proof by the tactic imports it, next to the
+proofs of other tactics, so it must not change what these see: it brings no module of Mathlib that they do not have,
+no attributes, instances or notation, and its names are in the namespace Tactics.Lib.<Name>.
+
 It looks up programs and sequences in lean/Prog and lean/Seq of --repo (default: the repository of the working
 directory), from the working tree or, when a file is not checked out, from --head.
 
@@ -161,7 +167,8 @@ COMMAND = re.compile(rf'''
     (?P<head> import (?= [ ]+ (?P<module>\S+) \s* $ )
             | namespace (?= [ ]+ (?P<namespace>{NAME}) \s* $ )
             | end (?= (?: [ ]+ (?P<end>{NAME}) )? \s* $ )
-            | (?: (?:private[ ]+)? (?:theorem|lemma) | private[ ]+ (?:noncomputable[ ]+)? (?:def|abbrev) )
+            | (?: (?:private[ ]+)? (?:theorem|lemma)
+                | (?:private[ ]+|(?P<public>)) (?:noncomputable[ ]+)? (?:def|abbrev) )  # public: in lemma files only
               (?= [ ]+ (?: (?P<declared>{NAME}) | \S ) )
             | local[ ]+notation
             | open
@@ -175,6 +182,8 @@ HEADER_WORD = re.compile(rf'\s*(module|prelude)(?![{REST}.])')
 ALLOWED_IMPORT = re.compile(
     r'(?:Mathlib(?:\.[\w.]+)?|Batteries(?:\.[\w.]+)?|SequenceMachineLib(?:\.[\w.]+)?|Seq\.[\w.]+'
     r'|Prog\.A[0-9]{3}\.A[0-9]{4}|Proof\.Lib(?:\.[\w.]+)?)', re.A)
+# Of a lemma file: what the modules with the proofs of tactics have anyway.
+LEMMA_IMPORT = re.compile(r'Mathlib\.Tactic|SequenceMachineLib(?:\.\w+)?|Tactics\.Lib\.\w+', re.A)
 SET_OPTION = re.compile(rf'set_option\s+maxHeartbeats\s+[1-9][0-9]*\s+in(?![{REST}.])')
 # A string may only be the symbol of a `local notation`: a name, symbols, or a name and then symbols. A symbol with
 # letters after other characters, a quote or the start or end of a comment would change how Lean reads the text after
@@ -196,6 +205,9 @@ INVISIBLE = re.compile('[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\xa0\xad\u061c\u1680
 PROOF_PATH = re.compile(r'lean/Proof/(A[0-9]{3})/(\1[0-9]{3})(?:/(?:P([0-9]+)|(Facts)))?\.lean$')
 # A refutation: the proof that a program (group 3, the hash) is wrong for its sequence. No file imports one.
 REFUTED_PATH = re.compile(r'lean/Refuted/(A[0-9]{3})/(\1[0-9]{3})/P([0-9]+)\.lean$')
+# A lemma file of tactics, and the lines that import it, in a tactic and in another lemma file.
+LEMMA_PATH = re.compile(r'lean/Tactics/Lib/([A-Z][A-Za-z0-9]{0,39})\.lean$')
+LEMMA_LINE = re.compile(r'^import (Tactics\.Lib\.\w+)\r?$', re.M | re.A)
 PROOF_PATHS = ('`lean/Proof/Axxx/Axxxxxx.lean` (the anchor of a sequence), `lean/Proof/Axxx/Axxxxxx/P<hash>.lean` '
                '(the proof of a program), `lean/Proof/Axxx/Axxxxxx/Facts.lean` (facts about a sequence) and '
                '`lean/Refuted/Axxx/Axxxxxx/P<hash>.lean` (the proof that a program is wrong)')
@@ -437,7 +449,7 @@ class Report:
     theorems: list = field(default_factory=list)
     outdated: set = field(default_factory=set)  # the files of proofs whose claim is not open, without their theorems
     facts: list = field(default_factory=list)  # (path, line, name)
-    tactics: list = field(default_factory=list)  # (path, description, script) of the tactics that were checked
+    tactics: list = field(default_factory=list)  # (path, description, script, lemma files) of the checked tactics
     new_tactics: list = field(default_factory=list)  # the names of the tactics that the files add
 
     def add(self, level, path, line, rule, detail=''):
@@ -459,6 +471,8 @@ class Source:
         elif m := REFUTED_PATH.search(path):
             self.sequence, self.kind = m.group(2), 'refuted'
             self.theorem = refuted_theorem(self.sequence, m.group(3))
+        elif LEMMA_PATH.search(path):
+            self.kind = 'lemmas'
         # Whether a `correct` or `anchor` theorem that goes in another file was reported.
         self.misplaced = False
         # Of a facts file: its facts (position, name, statement), and the names of its private definitions.
@@ -684,7 +698,8 @@ def read_code(src):
 
 
 def check_file(repo, path, text, report):
-    """All checks of a proof file, the findings and its `correct` and `anchor` theorems go into the report."""
+    """All checks of a proof file or a lemma file, the findings and the `correct` and `anchor` theorems go into the
+    report."""
     src = Source(path, text, report)
     code, kept, strings = read_code(src)
     for pos, content in strings:
@@ -712,7 +727,7 @@ def check_file(repo, path, text, report):
             src.error(found.start(), 'The release would take this for a `correct`, `incorrect` or `anchor` theorem, '
                                      'write it at the start of a line', tick(src.rest_of_line(found.start())))
 
-    if path in report.outdated:
+    if path in report.outdated or src.kind == 'lemmas':
         return
     if src.kind == 'refuted':
         if not REFUTED_INDEX.search(text):
@@ -754,7 +769,7 @@ def check_commands(repo, src, code, kept):
     seen_command = False
     for line in re.finditer(r'^\S.*', code, re.M):
         pos, m = line.start(), COMMAND.match(line.group())
-        if not m:
+        if not m or (m.group('public') is not None and src.kind != 'lemmas'):
             # A continuation, or a command that the checks below report.
             if not CONTINUATION.match(line.group()):
                 margin.append(pos)
@@ -768,10 +783,12 @@ def check_commands(repo, src, code, kept):
             file = 'lean/' + module.replace('.', '/') + '.lean'
             # A proof file by its path, the path of the module unless that is written with a `/`.
             proof = None if '/' in module else PROOF_PATH.fullmatch(file)
-            if proof and kind_of(proof) not in IMPORTABLE:
+            if src.kind == 'lemmas' and not LEMMA_IMPORT.fullmatch(module):
+                src.error(pos, 'A lemma file imports only Mathlib.Tactic, SequenceMachineLib and other lemma files', what)
+            elif proof and kind_of(proof) not in IMPORTABLE:
                 src.error(pos, 'Do not import the proof of a program, of lean/Proof only anchors, facts and `Proof.Lib`',
                           what)
-            elif not proof and not ALLOWED_IMPORT.fullmatch(module):
+            elif src.kind != 'lemmas' and not proof and not ALLOWED_IMPORT.fullmatch(module):
                 src.error(pos, 'Import only Mathlib, Batteries and the modules of this repository', what)
             elif not module.startswith(('Mathlib', 'Batteries')) and not repo.exists(file):
                 src.error(pos, 'The imported module does not exist', what)
@@ -785,6 +802,12 @@ def check_commands(repo, src, code, kept):
             closed, opened = m.group('end'), namespaces.pop()[0]
             if closed and closed != opened:
                 src.error(pos, '`end` closes another namespace', f'`end {closed}` closes `namespace {opened}`')
+        elif src.kind == 'lemmas' and m.group('declared'):
+            full = '.'.join([name for name, _ in namespaces] + [m.group('declared')])
+            own = 'Tactics.Lib.' + LEMMA_PATH.search(src.path).group(1)
+            if not m.group('head').startswith('private') and not full.startswith(own + '.'):
+                src.error(pos, 'A public definition or theorem of a lemma file is in the namespace of the file',
+                          f'`{full}` is not in `namespace {own}`')
         elif keyword in ('theorem', 'lemma') and m.group('declared'):
             declared.add(pos + m.end('head') - len(keyword))
             check_theorem(repo, src, kept, pos, m, [name for name, _ in namespaces])
@@ -1012,34 +1035,37 @@ def check_duplicates(repo, report, checked):
 TACTIC_PATH = re.compile(r'lean/Tactics/([a-z][a-z0-9_]{0,39})\.tactic$')
 TACTIC_LIST = 'lean/Tactics/tactics.tsv'
 TACTIC_ROW = re.compile(r'([0-9]+)\t([a-z][a-z0-9_]{0,39})')
-TACTIC_PATHS = '`lean/Tactics/<name>.tactic` and `lean/Tactics/tactics.tsv`'
+TACTIC_PATHS = '`lean/Tactics/<name>.tactic`, `lean/Tactics/Lib/<Name>.lean` and `lean/Tactics/tactics.tsv`'
+# The start of a tactic file: its description, comment lines, and the lines that import its lemma files.
+TACTIC_START = re.compile(r'((?:--[^\n]*(?:\n|\Z))*)((?:import Tactics\.Lib\.[A-Z][A-Za-z0-9]*\r?(?:\n|\Z))*)')
 # The slots of a script.
 TACTIC_SLOTS = ('{sequence}', '{definitions}', '{references}')
 SLOT = re.compile(r'\{[a-z_]+\}')
 
 
 def tactic_parts(text):
-    """(description, script) of a tactic file: the comment lines it starts with, then the lines of the script, with
-    the blank lines at its end left out."""
-    lines = text.split('\n')
-    i = 0
-    while i < len(lines) and lines[i].startswith('--'):
-        i += 1
-    return '\n'.join(lines[:i]), '\n'.join(lines[i:]).rstrip()
+    """(description, lemma files, script) of a tactic file: the comment lines it starts with, the modules that it
+    imports after them, then the lines of the script, with the blank lines at its end left out."""
+    m = TACTIC_START.match(text)
+    return m.group(1).rstrip('\n'), m.group(2).split()[1::2], text[m.end():].rstrip()
 
 
-def check_tactic(path, text, report):
-    """A tactic file: a description, then a script with known slots that is only tactics. The release runs the
-    script in the proof of a claim, in its theorem, where only tactics have a place."""
+def check_tactic(repo, path, text, report):
+    """A tactic file: a description, then the imports of its lemma files and a script with known slots that is only
+    tactics. The release runs the script in the proof of a claim, in its theorem, where only tactics have a place."""
     # Each slot as a name of its length, so that positions stay.
     src = Source(path, SLOT.sub(lambda m: '_' + m.group()[1:-1] + '_', text), report)
-    description, script = tactic_parts(text)
-    start = len(description) + 1 if description else 0
+    description, lemmas, script = tactic_parts(text)
+    start = TACTIC_START.match(text).end()
     if not description:
         src.error(0, 'A tactic file starts with comment lines (`-- `) that say what the tactic does')
     if script and script[0].isspace():
         src.error(start, 'The script starts at the start of its line, the release indents it',
                   tick(src.rest_of_line(start)))
+    imports = [line.start() for line in re.finditer('^import', text[:start], re.M)]
+    for pos, module in zip(imports, lemmas):
+        if not repo.exists('lean/' + module.replace('.', '/') + '.lean'):
+            src.error(pos, 'The imported module does not exist', tick('import ' + module))
     for hit in SLOT.finditer(text):
         if hit.group() not in TACTIC_SLOTS:
             src.error(hit.start(), 'Unknown slot', f'{tick(hit.group())}, the slots are ' +
@@ -1048,16 +1074,16 @@ def check_tactic(path, text, report):
     for pos, _ in strings:
         src.error(pos, 'No strings in a tactic', tick(src.rest_of_line(pos)))
     # No command is in its place in a script, and it runs with the heartbeats of the release.
-    check_words(src, code, set(), options=False)
-    report.tactics.append((path, ' '.join(line[2:].strip() for line in description.split('\n')), script))
+    check_words(src, code, set(imports), options=False)
+    report.tactics.append((path, ' '.join(line[2:].strip() for line in description.split('\n')), script, lemmas))
 
 
 def new_tactic(path, text, report):
     """Notes a tactic that the files add. It has a script."""
     report.new_tactics.append(TACTIC_PATH.fullmatch(path).group(1))
-    description, script = tactic_parts(text)
+    _, _, script = tactic_parts(text)
     if not script:
-        report.add('error', path, description.count('\n') + 2,
+        report.add('error', path, TACTIC_START.match(text).group().count('\n') + 1,
                    'A tactic has a script after its description')
 
 
@@ -1146,7 +1172,8 @@ def changed_files(repo, base, head, report, author=None):
             removed[fields[2]] = int(fields[1])
     files = []
     fields = r.stdout.decode('utf-8', 'replace').split('\0')
-    tactic_paths = [path for path in fields[1::2] if TACTIC_PATH.fullmatch(path) or path == TACTIC_LIST]
+    tactic_paths = [path for path in fields[1::2] if TACTIC_PATH.fullmatch(path) or LEMMA_PATH.fullmatch(path)
+                    or path == TACTIC_LIST]
     blobs = repo.blobs(head, [path for path in fields[1::2] if is_proof(path)] + tactic_paths)
     base_blobs = repo.blobs(base, tactic_paths)
     tactic_list = None
@@ -1159,6 +1186,8 @@ def changed_files(repo, base, head, report, author=None):
                        'they are ' + PROOF_PATHS + ', and ' + TACTIC_PATHS)
         elif status == 'D':
             report.add('error', path, 1, 'Do not delete proof files' if kind == 'proof' else
+                       'Do not delete a lemma file: it is part of the keys of the proofs that its tactics found'
+                       if LEMMA_PATH.fullmatch(path) else
                        'Do not delete a tactic or the list of them: the number of a tactic is part of the keys of the '
                        'proofs that it found')
         elif mode != '100644':
@@ -1176,9 +1205,13 @@ def changed_files(repo, base, head, report, author=None):
                     report.add('warning', path, 1, 'Changes a proof file that is not one of the author of the pull '
                                                    'request in lean/contributors.tsv',
                                plural(removed[path], 'line') + ' changed or removed')
+            elif LEMMA_PATH.fullmatch(path):
+                if old is not None:
+                    report.add('error', path, 1, 'Do not change a lemma file, add a new one: it is part of the keys of the '
+                                                 'proofs that its tactics found')
             elif old is None:
                 new_tactic(path, text, report)
-            elif tactic_parts(old)[1] != tactic_parts(text)[1]:
+            elif tactic_parts(old)[1:] != tactic_parts(text)[1:]:
                 report.add('error', path, 1, 'Do not change the script of a tactic, add a new one: the script is part '
                                              'of the keys of the proofs that it found')
             elif path not in own_files(repo, base, author):
@@ -1187,6 +1220,11 @@ def changed_files(repo, base, head, report, author=None):
     # Without a changed list nothing is appended: each new tactic is reported.
     text, old = tactic_list or ('', '')
     check_tactic_list(text, TACTIC_LIST, report, old)
+    # The trial of a new tactic compiles its lemma files, nothing else does before a release.
+    imported = {module for _, text in files for module in LEMMA_LINE.findall(text)}
+    for path, _ in files:
+        if (m := LEMMA_PATH.fullmatch(path)) and f'Tactics.Lib.{m.group(1)}' not in imported and base_blobs[path] is None:
+            report.add('error', path, 1, 'Add a lemma file with the tactic that imports it')
     return files
 
 
@@ -1197,7 +1235,7 @@ def named_files(repo, names, report):
     for name in names:
         # From any directory: lean/ is where one works with lake.
         full = os.path.abspath(name).replace(os.sep, '/')
-        m = (PROOF_PATH.search(full) or REFUTED_PATH.search(full) or TACTIC_PATH.search(full)
+        m = (PROOF_PATH.search(full) or REFUTED_PATH.search(full) or TACTIC_PATH.search(full) or LEMMA_PATH.search(full)
              or re.search(re.escape(TACTIC_LIST) + '$', full))
         if not m:
             # Only this, as on a pull request: the checks of a kind would follow from a path the file does not have.
@@ -1230,7 +1268,7 @@ def check_files(repo, files, report):
                for seq, _ in RELEASE_PROGRAM.findall(text)})
     for path, text in files:
         if TACTIC_PATH.fullmatch(path):
-            check_tactic(path, text, report)
+            check_tactic(repo, path, text, report)
         elif path != TACTIC_LIST:
             check_file(repo, path, text, report)
     check_duplicates(repo, report, {path for path, _ in files})
@@ -1287,8 +1325,9 @@ def summarize(counts, findings, theorems, tactics=()):
                            for t in anchors], 100)
     if tactics:
         summary += ['### Tactics, to try on a sample of the claims', '']
-        summary += capped(['{1}: {2}\n\n{0}lean\n{3}\n{0}\n'.format(fence(script, 3), shown(path), description, script)
-                           for path, description, script in tactics], 20)
+        summary += capped(['{1}: {2}\n\n{0}lean\n{3}\n{0}\n'.format(
+            fence(script, 3), shown(path), description, '\n'.join([f'import {module}' for module in lemmas] + [script]))
+            for path, description, script, lemmas in tactics], 20)
     return '\n'.join(summary) + '\n'
 
 
