@@ -3183,20 +3183,20 @@ end A086918.P13839624152290011554
 The programs for A086921, there is no canonical definition to state claims against.
 -/
 
-/-! ## A086921.P8487394102648816834
+/-! ## A086921.P7706226911206906852
 
-`A061799(2*n+1)`
+`A061799(2*(n+1)-1)`
 -/
 
-namespace A086921.P8487394102648816834
+namespace A086921.P7706226911206906852
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061799 (2 * n + 1)
+  A061799 (2 * (n + 1) - 1)
 
 end
 
-end A086921.P8487394102648816834
+end A086921.P7706226911206906852
 
 /-! ## A086921.P7044738794717794935
 

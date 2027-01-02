@@ -33,7 +33,6 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C041
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -266,21 +265,6 @@ end
 
 end A160322.P17866127481786678463
 
-/-! ## A160322.P3579121456983368857
-
-`gcd(n, A104601(n+1)+1)%3`
--/
-
-namespace A160322.P3579121456983368857
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (n : ℤ) (A104601 (n + 1) + 1) % 3
-
-end
-
-end A160322.P3579121456983368857
-
 /-! ## A160322.P12530995168650518758
 
 `A010872(gcd(n, A104601(n+1)+1))`
@@ -310,21 +294,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160322.P4943068420262506730
-
-/-! ## A160322.P6602713584639597274
-
-`(A104601(n+1)*A247808(3*n+2))%2+1`
--/
-
-namespace A160322.P6602713584639597274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A104601 (n + 1) * A247808 (3 * n + 2)) 2 + 1
-
-end
-
-end A160322.P6602713584639597274
 
 /-! ## A160322.P8001310866038302816
 
@@ -376,21 +345,6 @@ end A160322.P4015984919587776080
 
 The programs for A160324, there is no canonical definition to state claims against.
 -/
-
-/-! ## A160324.P4754572176414548045
-
-`A061258(A280173(n))%5`
--/
-
-namespace A160324.P4754572176414548045
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A061258 (A280173 n).toNat) 5
-
-end
-
-end A160324.P4754572176414548045
 
 /-! ## A160324.P8571829989135043481
 

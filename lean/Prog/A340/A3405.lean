@@ -7592,21 +7592,6 @@ end
 
 end A340561.P6049101923966034589
 
-/-! ## A340561.P6921970857761806119
-
-`A032559(A308292(n))%17`
--/
-
-namespace A340561.P6921970857761806119
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032559 (A308292 n).toNat) 17
-
-end
-
-end A340561.P6921970857761806119
-
 /-!
 # A340562: a(n) = Product_{1<=j,k<=n-1} (4*sin(j*Pi/n)^2 + 4*sin(k*Pi/n)^2).
 

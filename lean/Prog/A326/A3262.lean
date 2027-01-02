@@ -5800,27 +5800,6 @@ end A326290
 The programs for A326291, there is no canonical definition to state claims against.
 -/
 
-/-! ## A326291.P14550604195975652379
-
-`floor(sinh(∑{e}[n+1, #]!/∏{e}[n+1, #!]/6))`
--/
-
-namespace A326291.P14550604195975652379
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.sinh ((Nat.factorial (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p) : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), Nat.factorial (Nat.factorization (f2 n) p) : ℕ) : ℚ) / 6 : ℝ)⌋
-
-end
-
-end A326291.P14550604195975652379
-
 /-! ## A326291.P1579361160349561190
 
 `row(A349797(n+1))`

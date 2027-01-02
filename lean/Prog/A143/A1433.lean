@@ -3738,25 +3738,25 @@ end A143330.P147805409236883223
 /-!
 # A143331: Lengths of successive runs of 0's in the Thue-Morse sequence A010060.
 
-The programs for A143331, the canonical program `A143331.P16828638926480326570` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143331 has offset 1).
+The programs for A143331, the canonical program `A143331.P3400315852248217146` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143331 has offset 1).
 
 The definition of A143331 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A026465, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A143331.P16828638926480326570
+/-! ## A143331.P3400315852248217146
 
-`A026465(2*n+1)`
+`A026465(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A143331
 
-/-- `A026465(2*n+1)` -/
-def P16828638926480326570.Spec : Prop :=
-  ∀ n, P16828638926480326570.a n = A143331 (n + 1)
+/-- `A026465(2*(n+1)-1)` -/
+def P3400315852248217146.Spec : Prop :=
+  ∀ n, P3400315852248217146.a n = A143331 (n + 1)
 
-theorem P16828638926480326570.correct : P16828638926480326570.Spec := by
+theorem P3400315852248217146.correct : P3400315852248217146.Spec := by
   intro n
   simp only [A143331, Nat.add_sub_cancel]
 
@@ -3997,7 +3997,7 @@ def P841940902087607188.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P841940902087607188.correct : P841940902087607188.Spec := by
-  sequence_tactic Tactics.unfold_references [A143331] [A143331.P841940902087607188.a, A143331.P16828638926480326570.a] [A026465, A026465.P4870457713372314206.a, A285959, A285959.P12122029514880620375.a, A285973, A285973.P13794099816013091422.a, A104248, A104248.P3887207961911586058.a, A171947, A171947.P16384979975700383487.f1, A171947.P16384979975700383487.f2, A171947.P16384979975700383487.a, A191254, A191254.P8427297763095647277.a, A285961, A285961.P10297182854172635136.a, A091785, A091785.P17722584434212151531.a, A036554, A036554.P8175060370953883075.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A143331] [A143331.P841940902087607188.a, A143331.P3400315852248217146.a] [A026465, A026465.P4870457713372314206.a, A285959, A285959.P12122029514880620375.a, A285973, A285973.P13794099816013091422.a, A104248, A104248.P3887207961911586058.a, A171947, A171947.P16384979975700383487.f1, A171947.P16384979975700383487.f2, A171947.P16384979975700383487.a, A191254, A191254.P8427297763095647277.a, A285961, A285961.P10297182854172635136.a, A091785, A091785.P17722584434212151531.a, A036554, A036554.P8175060370953883075.a] {features := []}
 
 end A143331
 

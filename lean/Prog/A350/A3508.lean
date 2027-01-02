@@ -57,13 +57,13 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1445,9 +1445,9 @@ end A350827.P8782568810394400418
 /-!
 # A350833: Run lengths of even terms in A350877 (half if even, add next prime if odd).
 
-The programs for A350833, the canonical program `A350833.P15049473008228286715` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A350833 has offset 1).
+The programs for A350833, the canonical program `A350833.P4110708238490918980` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A350833 has offset 1).
 
-The definition of A350833 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A350618, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A350833 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A350833.P12779990703201106650
@@ -1473,45 +1473,22 @@ def P12779990703201106650.Spec : Prop :=
 
 end A350833
 
-/-! ## A350833.P15049473008228286715
-
-`A007814(A350618(n+1))`
-
-The canonical program, it is in `Seq.B005.C002`.
--/
-
-namespace A350833
-
-/-- `A007814(A350618(n+1))` -/
-def P15049473008228286715.Spec : Prop :=
-  ∀ n, P15049473008228286715.a n = A350833 (n + 1)
-
-theorem P15049473008228286715.correct : P15049473008228286715.Spec := by
-  intro n
-  simp only [A350833, Nat.add_sub_cancel]
-
-end A350833
-
 /-! ## A350833.P4110708238490918980
 
 `val(A350618(1+n), 2)`
+
+The canonical program, it is in `Seq.B004.C004`.
 -/
-
-namespace A350833.P4110708238490918980
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A350618 (1 + n)).toNat 2
-
-end
-
-end A350833.P4110708238490918980
 
 namespace A350833
 
 /-- `val(A350618(1+n), 2)` -/
 def P4110708238490918980.Spec : Prop :=
   ∀ n, (P4110708238490918980.a n : ℤ) = A350833 (n + 1)
+
+theorem P4110708238490918980.correct : P4110708238490918980.Spec := by
+  intro n
+  simp only [A350833, Nat.add_sub_cancel]
 
 end A350833
 
@@ -1633,6 +1610,29 @@ namespace A350833
 /-- `val(A350877(A350616(n+1)+1), 2)` -/
 def P13673777938456516927.Spec : Prop :=
   ∀ n, (P13673777938456516927.a n : ℤ) = A350833 (n + 1)
+
+end A350833
+
+/-! ## A350833.P15049473008228286715
+
+`A007814(A350618(n+1))`
+-/
+
+namespace A350833.P15049473008228286715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007814 (A350618 (n + 1)).toNat
+
+end
+
+end A350833.P15049473008228286715
+
+namespace A350833
+
+/-- `A007814(A350618(n+1))` -/
+def P15049473008228286715.Spec : Prop :=
+  ∀ n, P15049473008228286715.a n = A350833 (n + 1)
 
 end A350833
 

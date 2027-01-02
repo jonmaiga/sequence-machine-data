@@ -3250,52 +3250,27 @@ end A126563.P10107109281292565777
 /-!
 # A126564: a(n) = floor( sin(n)*cos(n) ).
 
-The programs for A126564, the canonical program `A126564.P576208583452320244` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A126564 has offset 0).
+The programs for A126564, the canonical program `A126564.P1871547954524101513` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A126564 has offset 0).
 
-The definition of A126564 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A126564 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(sin(n)*cos(n))` (program `A126564.P1871547954524101513`, by `A126564.P1871547954524101513.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A126564.P576208583452320244
+/-! ## A126564.P1871547954524101513
 
-`floor(sin(2*n))`
+`floor(sin(n)*cos(n))`
 
 The canonical program, it is in `Seq.B000.C022`.
 -/
 
 namespace A126564
 
-/-- `floor(sin(2*n))` -/
-def P576208583452320244.Spec : Prop :=
-  ∀ n, P576208583452320244.a n = A126564 n
-
-theorem P576208583452320244.correct : P576208583452320244.Spec := by
-  intro n
-  simp only [A126564]
-
-end A126564
-
-/-! ## A126564.P1871547954524101513
-
-`floor(sin(n)*cos(n))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A126564.P1871547954524101513
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊Real.sin (n : ℝ) * Real.cos (n : ℝ)⌋
-
-end
-
-end A126564.P1871547954524101513
-
-namespace A126564
-
 /-- `floor(sin(n)*cos(n))` -/
 def P1871547954524101513.Spec : Prop :=
   ∀ n, P1871547954524101513.a n = A126564 n
+
+theorem P1871547954524101513.correct : P1871547954524101513.Spec := by
+  intro n
+  simp only [A126564]
 
 end A126564
 
@@ -6258,29 +6233,6 @@ The programs for A126596, the canonical program `A126596.P10511034239323337704` 
 The definition of A126596 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A126596.P16278768688821347433
-
-`A208983(2*n)`
--/
-
-namespace A126596.P16278768688821347433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208983 (2 * n)
-
-end
-
-end A126596.P16278768688821347433
-
-namespace A126596
-
-/-- `A208983(2*n)` -/
-def P16278768688821347433.Spec : Prop :=
-  ∀ n, P16278768688821347433.a n = A126596 n
-
-end A126596
-
 /-! ## A126596.P7241324059820466375
 
 `(2*n+1)*A002293(n)`
@@ -6387,6 +6339,29 @@ namespace A126596
 /-- `A039599(C(2*n+1, 2)+n)` -/
 def P8684941755446149452.Spec : Prop :=
   ∀ n, P8684941755446149452.a n = A126596 n
+
+end A126596
+
+/-! ## A126596.P16278768688821347433
+
+`A208983(2*n)`
+-/
+
+namespace A126596.P16278768688821347433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208983 (2 * n)
+
+end
+
+end A126596.P16278768688821347433
+
+namespace A126596
+
+/-- `A208983(2*n)` -/
+def P16278768688821347433.Spec : Prop :=
+  ∀ n, P16278768688821347433.a n = A126596 n
 
 end A126596
 

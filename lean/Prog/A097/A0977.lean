@@ -5840,7 +5840,7 @@ end A097733
 /-!
 # A097734: Chebyshev U(n,x) polynomial evaluated at x=129 = 3*43.
 
-The programs for A097734, the canonical program `A097734.P16360343560500516691` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097734 has offset 0).
+The programs for A097734, the canonical program `A097734.P16360343560500516691` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097734 has offset 0).
 
 The definition of A097734 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5903,7 +5903,7 @@ end A097734
 
 `2*129*a(n-1)-a(n-2)` with `a(0)=1, a(1)=258`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A097734
@@ -5981,7 +5981,7 @@ end A097734
 /-!
 # A097735: Pell equation solutions (8*a(n))^2 - 65*b(n)^2 = -1 with b(n):=A097736(n), n >= 0.
 
-The programs for A097735, the canonical program `A097735.P9663649999008401181` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097735 has offset 0).
+The programs for A097735, the canonical program `A097735.P9663649999008401181` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097735 has offset 0).
 
 The definition of A097735 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6017,7 +6017,7 @@ end A097735
 
 `258*a(n-1)-a(n-2)` with `a(0)=1, a(1)=259`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A097735
@@ -10412,21 +10412,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097777.P17518489476051123084
-
-/-! ## A097777.P16099783878868941449
-
-`A300653(A066062(n))%53`
--/
-
-namespace A097777.P16099783878868941449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300653 (A066062 n).toNat) 53
-
-end
-
-end A097777.P16099783878868941449
 
 /-!
 # A097778: Chebyshev polynomials S(n,23) with Diophantine property.

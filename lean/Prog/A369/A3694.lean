@@ -5864,20 +5864,20 @@ end A369459.P8702623616430342655
 The programs for A369460, there is no canonical definition to state claims against.
 -/
 
-/-! ## A369460.P1298312356796656834
+/-! ## A369460.P18103330211929191763
 
-`A369055(3*n+1)`
+`A369055(3*(n+1)-2)`
 -/
 
-namespace A369460.P1298312356796656834
+namespace A369460.P18103330211929191763
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A369055 (3 * n + 1)
+  A369055 (3 * (n + 1) - 2)
 
 end
 
-end A369460.P1298312356796656834
+end A369460.P18103330211929191763
 
 /-! ## A369460.P15246879436458410719
 

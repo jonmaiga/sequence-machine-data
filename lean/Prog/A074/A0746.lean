@@ -12161,56 +12161,6 @@ end A074633.P2497615484738187384
 The programs for A074634, there is no canonical definition to state claims against.
 -/
 
-/-! ## A074634.P5486515976691331979
-
-`A018412(2^(n-C(∑[char[∑[n]]], 2)))%10`
--/
-
-namespace A074634.P5486515976691331979
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018412 (SequenceMachineLib.roundAway ((2 : ℚ) ^ ((n : ℤ) - (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j) 2 : ℤ) : ℤ))).toNat) 10
-
-end
-
-end A074634.P5486515976691331979
-
-/-! ## A074634.P13852709265021388176
-
-`A018609(2^(n-C(∑[char[∑[n]]], 2)))%12`
--/
-
-namespace A074634.P13852709265021388176
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018609 (SequenceMachineLib.roundAway ((2 : ℚ) ^ ((n : ℤ) - (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j) 2 : ℤ) : ℤ))).toNat) 12
-
-end
-
-end A074634.P13852709265021388176
-
 /-! ## A074634.P11718972620955559030
 
 `A200370((n+1-C(∑[char[∑[n]]], 2))!)+n-C(∑[char[∑[n]]], 2)`

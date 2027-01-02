@@ -573,7 +573,7 @@ end A163704
 /-!
 # A163705: Number of n X 3 binary arrays with all 1s connected, a path of 1s from left column to lower right corner, and no 1 having more than two 1s adjacent.
 
-The programs for A163705, the canonical program `A163705.P13410987839192767827` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163705 has offset 1).
+The programs for A163705, the canonical program `A163705.P13410987839192767827` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163705 has offset 1).
 
 The definition of A163705 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 306 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -605,7 +605,7 @@ end A163705
 
 `∑[A163696(n+1)-A163695(n+1)]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163705
@@ -649,7 +649,7 @@ end A163705
 /-!
 # A163706: Number of n X 4 binary arrays with all 1s connected, a path of 1s from left column to lower right corner, and no 1 having more than two 1s adjacent.
 
-The programs for A163706, the canonical program `A163706.P6709842270810048113` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163706 has offset 1).
+The programs for A163706, the canonical program `A163706.P6709842270810048113` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163706 has offset 1).
 
 The definition of A163706 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 243 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -658,7 +658,7 @@ The definition of A163706 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A163697(n+1)-A163696(n+1)]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A163706

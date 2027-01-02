@@ -4803,51 +4803,6 @@ end
 
 end A044941.P16477678007881869021
 
-/-! ## A044941.P11512227938915978359
-
-`(A142456(A246674(n))+A043284(n+1))%2`
--/
-
-namespace A044941.P11512227938915978359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A142456 (A246674 n).toNat + A043284 (n + 1)) 2
-
-end
-
-end A044941.P11512227938915978359
-
-/-! ## A044941.P2757572489449799607
-
-`(A142456(A008475(or(3, n)))+A043284(n+1))%2`
--/
-
-namespace A044941.P2757572489449799607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A142456 (A008475 (Nat.lor 3 n)).toNat + A043284 (n + 1)) 2
-
-end
-
-end A044941.P2757572489449799607
-
-/-! ## A044941.P17349039501851288350
-
-`(A142456(n+1)+A043284(n+1))%2`
--/
-
-namespace A044941.P17349039501851288350
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A142456 (n + 1) + A043284 (n + 1)) 2
-
-end
-
-end A044941.P17349039501851288350
-
 /-! ## A044941.P17999283126253832289
 
 `A179805(A017281(n))%A043284(n+1)`
@@ -4862,21 +4817,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044941.P17999283126253832289
-
-/-! ## A044941.P655354036451224488
-
-`(A094743(n+2)+A043284(n+1))%2`
--/
-
-namespace A044941.P655354036451224488
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A094743 (n + 2) + A043284 (n + 1)) 2
-
-end
-
-end A044941.P655354036451224488
 
 /-! ## A044941.P1128653332036119505
 
@@ -6132,21 +6072,6 @@ end
 
 end A044950.P13615275189144997056
 
-/-! ## A044950.P16627583126071523193
-
-`A043284(A087019(n+1))%3`
--/
-
-namespace A044950.P16627583126071523193
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A043284 (A087019 (n + 1)).toNat) 3
-
-end
-
-end A044950.P16627583126071523193
-
 /-! ## A044950.P8089389382954916818
 
 `A350530(xor(3, A139337(n+1)))`
@@ -6161,21 +6086,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044950.P8089389382954916818
-
-/-! ## A044950.P16436995850822341949
-
-`A331307(A139337(n+1)²)%4`
--/
-
-namespace A044950.P16436995850822341949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A331307 (A139337 (n + 1) ^ 2).toNat) 4
-
-end
-
-end A044950.P16436995850822341949
 
 /-! ## A044950.P15567636317748782869
 
@@ -6221,21 +6131,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044950.P11991675391945750601
-
-/-! ## A044950.P8226111086586859225
-
-`A107846(A020338(n+1))%3`
--/
-
-namespace A044950.P8226111086586859225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A107846 (A020338 (n + 1)).toNat) 3
-
-end
-
-end A044950.P8226111086586859225
 
 /-!
 # A044951: Numbers having a different number of ones and zeros in base 2.

@@ -2946,33 +2946,6 @@ theorem P3635774606628641323.correct : P3635774606628641323.Spec := by
 
 end A195615
 
-/-! ## A195615.P7592993155874647882
-
-`1/5*(4*A049629(n+1)+(-1)^(n+1))`
--/
-
-namespace A195615.P7592993155874647882
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (1 : ℚ) / 5 * (4 * A049629 (n + 1) + (-1) ^ (n + 1) : ℚ)
-
-end
-
-end A195615.P7592993155874647882
-
-namespace A195615
-
-/-- `1/5*(4*A049629(n+1)+(-1)^(n+1))` -/
-def P7592993155874647882.Spec : Prop :=
-  ∀ n, P7592993155874647882.a n = (A195615 (n + 1) : ℚ)
-
-/-- Found by the tactic `common_recurrence`. -/
-theorem P7592993155874647882.correct : P7592993155874647882.Spec := by
-  sequence_tactic Tactics.common_recurrence [A195615] [A195615.P7592993155874647882.a, A195615.P3635774606628641323.a] [A049629, A049629.P17428339842843370455.a] {expansion := "canonical", numerator := [15, 18, -1], denominator := [1, -17, -17, 1], common := [1, -17, -17, 1], part := [1, -17, -17, 1], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -18, 1], [1, 1], 1, 0, [2, 1, 2]]]}
-
-end A195615
-
 /-! ## A195615.P16258954433169507947
 
 `A000045(3*(n+1)+1)*A000045(3*(n+1)+2)`
@@ -3203,6 +3176,33 @@ def P16766091594730034183.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16766091594730034183.correct : P16766091594730034183.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A195615] [A195615.P16766091594730034183.a, A195615.P3635774606628641323.a] [A114703, A114703.P11863737533598222550.a]
+
+end A195615
+
+/-! ## A195615.P7592993155874647882
+
+`1/5*(4*A049629(n+1)+(-1)^(n+1))`
+-/
+
+namespace A195615.P7592993155874647882
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 5 * (4 * A049629 (n + 1) + (-1) ^ (n + 1) : ℚ)
+
+end
+
+end A195615.P7592993155874647882
+
+namespace A195615
+
+/-- `1/5*(4*A049629(n+1)+(-1)^(n+1))` -/
+def P7592993155874647882.Spec : Prop :=
+  ∀ n, P7592993155874647882.a n = (A195615 (n + 1) : ℚ)
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P7592993155874647882.correct : P7592993155874647882.Spec := by
+  sequence_tactic Tactics.common_recurrence [A195615] [A195615.P7592993155874647882.a, A195615.P3635774606628641323.a] [A049629, A049629.P17428339842843370455.a] {expansion := "canonical", numerator := [15, 18, -1], denominator := [1, -17, -17, 1], common := [1, -17, -17, 1], part := [1, -17, -17, 1], cofactor := [1], base := 3, partial_sum := 0, terms := [[[0, 0], [1, -18, 1], [1, 1], 1, 0, [2, 1, 2]]]}
 
 end A195615
 

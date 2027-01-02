@@ -117,7 +117,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants_window
-import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -13767,7 +13766,7 @@ end A087278
 /-!
 # A087279: Nonnegative numbers whose distance to the nearest positive square equals exactly 1.
 
-The programs for A087279, the canonical program `A087279.P3709852768944629291` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A087279 has offset 1).
+The programs for A087279, the canonical program `A087279.P15983131588910529678` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A087279 has offset 1).
 
 The definition of A087279 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -13775,17 +13774,9 @@ The definition of A087279 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A087279.P15983131588910529678
 
 `ogf((2x+x^2-2x^3+x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C016`.
 -/
-
-namespace A087279.P15983131588910529678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 2, 1, -2, 1] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A087279.P15983131588910529678
 
 namespace A087279
 
@@ -13793,24 +13784,59 @@ namespace A087279
 def P15983131588910529678.Spec : Prop :=
   ∀ n, P15983131588910529678.a n = A087279 (n + 1)
 
+theorem P15983131588910529678.correct : P15983131588910529678.Spec := by
+  intro n
+  simp only [A087279, Nat.add_sub_cancel]
+
 end A087279
 
-/-! ## A087279.P3709852768944629291
+/-! ## A087279.P18397267929871845294
 
-`floor((n+2)/2)²+(-1)^(n+1)`
-
-The canonical program, it is in `Seq.B000.C016`.
+`floor((n+2)/2)²+(-1)^((n+1)%2)`
 -/
+
+namespace A087279.P18397267929871845294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n + 2 : ℚ) / 2⌋ ^ 2 + (-1) ^ ((n + 1) % 2)
+
+end
+
+end A087279.P18397267929871845294
 
 namespace A087279
 
-/-- `floor((n+2)/2)²+(-1)^(n+1)` -/
-def P3709852768944629291.Spec : Prop :=
-  ∀ n, P3709852768944629291.a n = A087279 (n + 1)
+/-- `floor((n+2)/2)²+(-1)^((n+1)%2)` -/
+def P18397267929871845294.Spec : Prop :=
+  ∀ n, P18397267929871845294.a n = A087279 (n + 1)
 
-theorem P3709852768944629291.correct : P3709852768944629291.Spec := by
-  intro n
-  simp only [A087279, Nat.add_sub_cancel]
+end A087279
+
+/-! ## A087279.P17920836160741538034
+
+`(2*(n+1)*(n+2)-(2*(n+1)-7)*(-1)^(n+1)+1)/8`
+-/
+
+namespace A087279.P17920836160741538034
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((2 * (n + 1) * (n + 2) : ℤ) - ((2 * (n + 1) : ℤ) - 7) * (-1) ^ (n + 1) + 1 : ℚ) / 8
+
+end
+
+end A087279.P17920836160741538034
+
+namespace A087279
+
+/-- `(2*(n+1)*(n+2)-(2*(n+1)-7)*(-1)^(n+1)+1)/8` -/
+def P17920836160741538034.Spec : Prop :=
+  ∀ n, P17920836160741538034.a n = (A087279 (n + 1) : ℚ)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P17920836160741538034.correct : P17920836160741538034.Spec := by
+  sequence_tactic Tactics.generating_function [A087279] [A087279.P17920836160741538034.a, A087279.P15983131588910529678.a] [] {numerator := [0, 2, 1, -2, 1], denominator := [1, -1, -2, 2, 1, -1], expansion := "canonical", features := []}
 
 end A087279
 
@@ -13909,10 +13935,6 @@ namespace A087279
 /-- `and(1, n)+floor(n/2)²+n` -/
 def P17142830055882081172.Spec : Prop :=
   ∀ n, P17142830055882081172.a n = A087279 (n + 1)
-
-/-- Found by the tactic `floor_residues`. -/
-theorem P17142830055882081172.correct : P17142830055882081172.Spec := by
-  sequence_tactic Tactics.floor_residues [A087279] [A087279.P17142830055882081172.a, A087279.P3709852768944629291.a] []
 
 end A087279
 
@@ -14064,6 +14086,10 @@ namespace A087279
 /-- `a(n-2)+(n+1)%2+n` -/
 def P13120399753250405299.Spec : Prop :=
   ∀ n, (P13120399753250405299.a n : ℤ) = A087279 (n + 1)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P13120399753250405299.correct : P13120399753250405299.Spec := by
+  sequence_tactic Tactics.generating_function [A087279] [A087279.P13120399753250405299.a, A087279.P15983131588910529678.a] [] {numerator := [0, 2, 1, -2, 1], denominator := [1, -1, -2, 2, 1, -1], expansion := "canonical", seeds := 2, shifts := [2], features := []}
 
 end A087279
 
@@ -14240,35 +14266,6 @@ namespace A087279
 /-- `∑[n-1-and(a(n-1)-n, n-3)]` -/
 def P4471937285231188533.Spec : Prop :=
   ∀ n, P4471937285231188533.a n = A087279 (n + 1)
-
-end A087279
-
-/-! ## A087279.P7205096267754315125
-
-`∑[n+1]-(∑[1-a(n-1)]+a(n-1))` with `a(0)=0`
--/
-
-namespace A087279.P7205096267754315125
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [0] fun n f2 =>
-  1 - f2 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (∑ j ∈ Finset.range (n + 1), f2 j + a (n - 1))
-
-end
-
-end A087279.P7205096267754315125
-
-namespace A087279
-
-/-- `∑[n+1]-(∑[1-a(n-1)]+a(n-1))` -/
-def P7205096267754315125.Spec : Prop :=
-  ∀ n, P7205096267754315125.a n = A087279 (n + 1)
 
 end A087279
 
@@ -17147,7 +17144,7 @@ def P10872822642568664641.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P10872822642568664641.correct : P10872822642568664641.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A087291] [A087291.P10872822642568664641.f1, A087291.P10872822642568664641.a, A087291.P16425741456542604130.a] [A027556, A027556.P13941062591336109548.a, A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.keepers_merged_references [A087291] [A087291.P10872822642568664641.f1, A087291.P10872822642568664641.a, A087291.P16425741456542604130.a] [A027556, A027556.P13941062591336109548.a, A027383, A027383.P15123048933633255872.a]
 
 end A087291
 

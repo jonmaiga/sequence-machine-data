@@ -29,7 +29,6 @@ import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C037
-import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B001.C000
@@ -6052,9 +6051,9 @@ end A287090.P10434552704937756410
 /-!
 # A287091: Expansion of Product_{k>=1} 1/(1 - x^((2*k-1)^3)).
 
-The programs for A287091, the canonical program `A287091.P14879557112610420772` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287091 has offset 0).
+The programs for A287091, the canonical program `A287091.P7301705044189603141` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287091 has offset 0).
 
-The definition of A287091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 123 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A287091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 124 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A287091.P2158411126043192874
@@ -6136,17 +6135,9 @@ end A287091
 /-! ## A287091.P7301705044189603141
 
 `ceil(A265056(n)/A315365(A315365(3*n)))`
+
+The canonical program, it is in `Seq.B003.C004`.
 -/
-
-namespace A287091.P7301705044189603141
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A265056 n : ℚ) / (A315365 (A315365 (3 * n)).toNat : ℚ)⌉
-
-end
-
-end A287091.P7301705044189603141
 
 namespace A287091
 
@@ -6154,22 +6145,7 @@ namespace A287091
 def P7301705044189603141.Spec : Prop :=
   ∀ n, P7301705044189603141.a n = A287091 n
 
-end A287091
-
-/-! ## A287091.P14879557112610420772
-
-`ceil(A008620(A053799(n))/A008458(n))`
-
-The canonical program, it is in `Seq.B002.C006`.
--/
-
-namespace A287091
-
-/-- `ceil(A008620(A053799(n))/A008458(n))` -/
-def P14879557112610420772.Spec : Prop :=
-  ∀ n, P14879557112610420772.a n = A287091 n
-
-theorem P14879557112610420772.correct : P14879557112610420772.Spec := by
+theorem P7301705044189603141.correct : P7301705044189603141.Spec := by
   intro n
   simp only [A287091]
 

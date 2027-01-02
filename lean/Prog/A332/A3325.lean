@@ -2356,30 +2356,30 @@ theorem P11582782828465987151.correct : P11582782828465987151.Spec := by
 
 end A332519
 
-/-! ## A332519.P8555657327082022351
+/-! ## A332519.P3527370470518457303
 
-`A028560(2*n)`
+`A028560(2*(n+1)-2)`
 -/
 
-namespace A332519.P8555657327082022351
+namespace A332519.P3527370470518457303
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A028560 (2 * n)
+  A028560 (2 * (n + 1) - 2)
 
 end
 
-end A332519.P8555657327082022351
+end A332519.P3527370470518457303
 
 namespace A332519
 
-/-- `A028560(2*n)` -/
-def P8555657327082022351.Spec : Prop :=
-  ∀ n, P8555657327082022351.a n = A332519 (n + 1)
+/-- `A028560(2*(n+1)-2)` -/
+def P3527370470518457303.Spec : Prop :=
+  ∀ n, P3527370470518457303.a n = A332519 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P8555657327082022351.correct : P8555657327082022351.Spec := by
-  sequence_tactic Tactics.unfold_references [A332519] [A332519.P8555657327082022351.a, A332519.P9314449579044910661.a] [A028560, A028560.P2309686278855513759.a] {features := []}
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3527370470518457303.correct : P3527370470518457303.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A332519] [A332519.P3527370470518457303.a, A332519.P9314449579044910661.a] [A028560, A028560.P2309686278855513759.a]
 
 end A332519
 
@@ -5064,27 +5064,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A332558.P3672408295406172681
-
-/-! ## A332558.P11676820133596154007
-
-`∑[Δ[A061836(n)]]`
--/
-
-namespace A332558.P11676820133596154007
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061836 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A332558.P11676820133596154007
 
 /-! ## A332558.P7326869256613393988
 

@@ -5257,36 +5257,6 @@ def P7253087579023948851.Spec : Prop :=
 
 end A024352
 
-/-! ## A024352.P13816355350479986370
-
-`∑[a(n-3)]` with `a(0)=3, a(1)=2, a(2)=2, a(3)=1, a(4)=1`
--/
-
-namespace A024352.P13816355350479986370
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [3, 2, 2, 1, 1] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A024352.P13816355350479986370
-
-namespace A024352
-
-/-- `∑[a(n-3)]` -/
-def P13816355350479986370.Spec : Prop :=
-  ∀ n, (P13816355350479986370.a n : ℤ) = A024352 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P13816355350479986370.correct : P13816355350479986370.Spec := by
-  sequence_tactic Tactics.keepers_merged [A024352] [A024352.P13816355350479986370.f1, A024352.P13816355350479986370.a, A024352.P11056505033976629028.a] []
-
-end A024352
-
 /-! ## A024352.P4866481357126275118
 
 `comp[xor(2, -a(n-1))]` with `a(0)=1, a(1)=4`
@@ -8621,29 +8591,6 @@ def P8968274172437245695.Spec : Prop :=
 theorem P8968274172437245695.correct : P8968274172437245695.Spec := by
   intro n
   simp only [A024375, Nat.add_sub_cancel]
-
-end A024375
-
-/-! ## A024375.P5272505137078266157
-
-`A095205(A024595(n+1))%2`
--/
-
-namespace A024375.P5272505137078266157
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095205 (A024595 (n + 1)).toNat) 2
-
-end
-
-end A024375.P5272505137078266157
-
-namespace A024375
-
-/-- `A095205(A024595(n+1))%2` -/
-def P5272505137078266157.Spec : Prop :=
-  ∀ n, P5272505137078266157.a n = A024375 (n + 1)
 
 end A024375
 

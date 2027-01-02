@@ -4654,21 +4654,6 @@ end A336938.P11758029898361734951
 The programs for A336939, there is no canonical definition to state claims against.
 -/
 
-/-! ## A336939.P6348983723558341683
-
-`A058398(A095688(n+1))%3`
--/
-
-namespace A336939.P6348983723558341683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A058398 (A095688 (n + 1)).toNat) 3
-
-end
-
-end A336939.P6348983723558341683
-
 /-! ## A336939.P12970721717205653175
 
 `A125079(A341388(n+8)%A157134(n+2))`

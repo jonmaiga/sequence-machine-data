@@ -5365,36 +5365,6 @@ theorem P16849842754357006810.correct : P16849842754357006810.Spec := by
 
 end A180964
 
-/-! ## A180964.P11730755244208056626
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=3, a(2)=0, a(3)=6`
--/
-
-namespace A180964.P11730755244208056626
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 0, 6] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A180964.P11730755244208056626
-
-namespace A180964
-
-/-- `∑[a(n-3)]` -/
-def P11730755244208056626.Spec : Prop :=
-  ∀ n, (P11730755244208056626.a n : ℤ) = A180964 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P11730755244208056626.correct : P11730755244208056626.Spec := by
-  sequence_tactic Tactics.keepers_merged [A180964] [A180964.P11730755244208056626.f1, A180964.P11730755244208056626.a, A180964.P17580972691152517115.a] []
-
-end A180964
-
 /-! ## A180964.P607426767605241596
 
 `∑[∑[ogf((1+3x+5x^3)/(1+x+x^2))]]`

@@ -3346,29 +3346,6 @@ end
 
 end A358350.P14861814109736697735
 
-/-! ## A358350.P13607891589678388288
-
-`comp[comp[A161351(n+1)]]`
--/
-
-namespace A358350.P13607891589678388288
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A161351 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A358350.P13607891589678388288
-
 /-! ## A358350.P16309860881280225592
 
 `lt[0, char[A061762(n+1)+1+n]]`
@@ -3710,27 +3687,6 @@ end A358353.P15997375710968169542
 
 The programs for A358359, there is no canonical definition to state claims against.
 -/
-
-/-! ## A358359.P7141418611881796216
-
-`∑[Δ[A252229(n)]]`
--/
-
-namespace A358359.P7141418611881796216
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252229 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A358359.P7141418611881796216
 
 /-! ## A358359.P5406403709487321282
 

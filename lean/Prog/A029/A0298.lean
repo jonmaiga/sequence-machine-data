@@ -8466,7 +8466,7 @@ end A029882
 /-!
 # A029883: First differences of Thue-Morse sequence A001285.
 
-The programs for A029883, the canonical program `A029883.P16402799982168113119` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029883 has offset 1).
+The programs for A029883, the canonical program `A029883.P16402799982168113119` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029883 has offset 1).
 
 The definition of A029883 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8475,7 +8475,7 @@ The definition of A029883 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2-A007413(n+1)`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B002.C000`.
 -/
 
 namespace A029883
@@ -8765,10 +8765,6 @@ namespace A029883
 def P6404127273622976369.Spec : Prop :=
   ∀ n, P6404127273622976369.a n = A029883 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P6404127273622976369.correct : P6404127273622976369.Spec := by
-  sequence_tactic Tactics.unfold_references [A029883] [A029883.P6404127273622976369.f1, A029883.P6404127273622976369.a, A029883.P16402799982168113119.a] [A001285, A001285.P11616636227895161122.a, A007413, A007413.P5220170299432131247.a, A010060, A010060.P3080921269106500717.a, A036585, A036585.P17220132576541787484.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A001969, A001969.P9139304774861292784.a, A005187, A005187.P3874015513960485494.a] {features := []}
-
 end A029883
 
 /-! ## A029883.P2595791797858495186
@@ -8794,10 +8790,6 @@ namespace A029883
 /-- `Δ[A010060(n)]` -/
 def P2595791797858495186.Spec : Prop :=
   ∀ n, P2595791797858495186.a n = A029883 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2595791797858495186.correct : P2595791797858495186.Spec := by
-  sequence_tactic Tactics.unfold_references [A029883] [A029883.P2595791797858495186.f1, A029883.P2595791797858495186.a, A029883.P16402799982168113119.a] [A007413, A007413.P5220170299432131247.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A036585, A036585.P17220132576541787484.a, A001969, A001969.P9139304774861292784.a, A005187, A005187.P3874015513960485494.a] {features := []}
 
 end A029883
 
@@ -8847,10 +8839,6 @@ namespace A029883
 /-- `Δ[-A010059(n)]` -/
 def P3110423921013350253.Spec : Prop :=
   ∀ n, P3110423921013350253.a n = A029883 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P3110423921013350253.correct : P3110423921013350253.Spec := by
-  sequence_tactic Tactics.unfold_references [A029883] [A029883.P3110423921013350253.f1, A029883.P3110423921013350253.a, A029883.P16402799982168113119.a] [A007413, A007413.P5220170299432131247.a, A010059, A010059.P6338678923093357896.a, A010060, A010060.P3080921269106500717.a, A036585, A036585.P17220132576541787484.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A001969, A001969.P9139304774861292784.a, A005187, A005187.P3874015513960485494.a] {features := []}
 
 end A029883
 

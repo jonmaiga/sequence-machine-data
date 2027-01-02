@@ -33,7 +33,6 @@ import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B001.C008
@@ -3247,27 +3246,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A383158.P9327132377368516759
-
-/-! ## A383158.P17713127471034738498
-
-`gcd(∏{e}[n+1, #+1], A338005(∏{p}[n+1, 2]-1))`
--/
-
-namespace A383158.P17713127471034738498
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℤ) (A338005 (∏ p ∈ Nat.primeFactors (f2 n), 2 - 1))
-
-end
-
-end A383158.P17713127471034738498
 
 /-! ## A383158.P10622551475062220261
 

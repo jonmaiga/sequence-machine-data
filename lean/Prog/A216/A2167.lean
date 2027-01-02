@@ -4972,25 +4972,25 @@ end A216755
 /-!
 # A216756: a(n) = floor(e^e^(n/e^gamma)).
 
-The programs for A216756, the canonical program `A216756.P5329085788967408740` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216756 has offset 0).
+The programs for A216756, the canonical program `A216756.P8286778889959782418` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216756 has offset 0).
 
 The definition of A216756 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A216756.P5329085788967408740
+/-! ## A216756.P8286778889959782418
 
-`floor(exp(exp(n/exp(γ))))`
+`floor(e^e^(n/e^γ))`
 
 The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A216756
 
-/-- `floor(exp(exp(n/exp(γ))))` -/
-def P5329085788967408740.Spec : Prop :=
-  ∀ n, P5329085788967408740.a n = A216756 n
+/-- `floor(e^e^(n/e^γ))` -/
+def P8286778889959782418.Spec : Prop :=
+  ∀ n, P8286778889959782418.a n = A216756 n
 
-theorem P5329085788967408740.correct : P5329085788967408740.Spec := by
+theorem P8286778889959782418.correct : P8286778889959782418.Spec := by
   intro n
   simp only [A216756]
 

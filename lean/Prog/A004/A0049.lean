@@ -7515,6 +7515,29 @@ def P4527556884661968974.Spec : Prop :=
 
 end A004937
 
+/-! ## A004937.P2039364397716287809
+
+`A007067(A007067(n))`
+-/
+
+namespace A004937.P2039364397716287809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007067 (A007067 n).toNat
+
+end
+
+end A004937.P2039364397716287809
+
+namespace A004937
+
+/-- `A007067(A007067(n))` -/
+def P2039364397716287809.Spec : Prop :=
+  ∀ n, P2039364397716287809.a n = A004937 n
+
+end A004937
+
 /-!
 # A004938: a(n) = round(n*phi^3), where phi is the golden ratio, A001622.
 
@@ -11133,6 +11156,29 @@ namespace A004956
 /-- `A004957(n)-n` -/
 def P2977512140002332031.Spec : Prop :=
   ∀ n, P2977512140002332031.a n = A004956 n
+
+end A004956
+
+/-! ## A004956.P17566294683440180020
+
+`a(n-1)+A001468(n-1)` with `a(0)=0, a(1)=2`
+-/
+
+namespace A004956.P17566294683440180020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
+  a (n - 1) + A001468 (n - 1)
+
+end
+
+end A004956.P17566294683440180020
+
+namespace A004956
+
+/-- `a(n-1)+A001468(n-1)` -/
+def P17566294683440180020.Spec : Prop :=
+  ∀ n, P17566294683440180020.a n = A004956 n
 
 end A004956
 

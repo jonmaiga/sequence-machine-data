@@ -826,32 +826,6 @@ def P13864046447909717517.Spec : Prop :=
 
 end A309307
 
-/-! ## A309307.P2182067901702819292
-
-`∏{p}[n+1, 2]-1`
--/
-
-namespace A309307.P2182067901702819292
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - 1
-
-end
-
-end A309307.P2182067901702819292
-
-namespace A309307
-
-/-- `∏{p}[n+1, 2]-1` -/
-def P2182067901702819292.Spec : Prop :=
-  ∀ n, P2182067901702819292.a n = A309307 (n + 1)
-
-end A309307
-
 /-! ## A309307.P5927326366350587521
 
 `∏{e}[n+1, ceil(root(2, #))]-1`

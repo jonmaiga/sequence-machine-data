@@ -3164,31 +3164,6 @@ end
 
 end A263337.P4293193132507400540
 
-/-! ## A263337.P15227987515992216931
-
-`A286348(2^∑[char[∑[n]]])%88`
--/
-
-namespace A263337.P15227987515992216931
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f3 j
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A286348 (2 ^ (∑ j ∈ Finset.range (n + 1), f1 j))) 88
-
-end
-
-end A263337.P15227987515992216931
-
 /-! ## A263337.P16652426424192902206
 
 `A358997(A255622(n+1))`
@@ -5948,21 +5923,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263396.P10113907272017557673
-
-/-! ## A263396.P7589509206543249382
-
-`A202749(2*n)%5`
--/
-
-namespace A263396.P7589509206543249382
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A202749 (2 * n)) 5
-
-end
-
-end A263396.P7589509206543249382
 
 /-!
 # A263397: Expansion of Product_{k>=1} 1/(1 - x^(2*k+9))^k.

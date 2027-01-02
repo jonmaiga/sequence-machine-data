@@ -11483,21 +11483,6 @@ end A060573.P15137881487444817574
 The programs for A060574, there is no canonical definition to state claims against.
 -/
 
-/-! ## A060574.P351654853423108760
-
-`A141387(A005449(5*(n+1)))%4`
--/
-
-namespace A060574.P351654853423108760
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A141387 (A005449 (5 * (n + 1))).toNat) 4
-
-end
-
-end A060574.P351654853423108760
-
 /-! ## A060574.P2783901210022217417
 
 `A272356(A022345(n)-A151567(n))`

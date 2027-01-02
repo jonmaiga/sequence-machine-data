@@ -126,27 +126,8 @@ set_option linter.unreachableTactic false
 
 The programs for A326300, the canonical program `A326300.P5632815680627957516` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A326300 has offset 1).
 
-The definition of A326300 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A326300 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A326300.P5632815680627957516
-
-`2*A006520(n+1)`
-
-The canonical program, it is in `Seq.B002.C007`.
--/
-
-namespace A326300
-
-/-- `2*A006520(n+1)` -/
-def P5632815680627957516.Spec : Prop :=
-  ∀ n, P5632815680627957516.a n = A326300 (n + 1)
-
-theorem P5632815680627957516.correct : P5632815680627957516.Spec := by
-  intro n
-  simp only [A326300, Nat.add_sub_cancel]
-
-end A326300
 
 /-! ## A326300.P15757120941438726480
 
@@ -515,6 +496,25 @@ namespace A326300
 /-- `∑[A171977(n+1)]` -/
 def P4517789049549153200.Spec : Prop :=
   ∀ n, P4517789049549153200.a n = A326300 (n + 1)
+
+end A326300
+
+/-! ## A326300.P5632815680627957516
+
+`2*A006520(n+1)`
+
+The canonical program, it is in `Seq.B002.C007`.
+-/
+
+namespace A326300
+
+/-- `2*A006520(n+1)` -/
+def P5632815680627957516.Spec : Prop :=
+  ∀ n, P5632815680627957516.a n = A326300 (n + 1)
+
+theorem P5632815680627957516.correct : P5632815680627957516.Spec := by
+  intro n
+  simp only [A326300, Nat.add_sub_cancel]
 
 end A326300
 

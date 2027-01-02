@@ -39,7 +39,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -4823,21 +4822,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A232195.P9724794629824626845
-
-/-! ## A232195.P1878572341159501125
-
-`A057771(n)²%6`
--/
-
-namespace A232195.P1878572341159501125
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A057771 n ^ 2) 6
-
-end
-
-end A232195.P1878572341159501125
 
 /-!
 # A232196: Number of (n+1)X(n+1) 0..2 arrays with every element both >= and <= some horizontal, vertical or antidiagonal neighbor.

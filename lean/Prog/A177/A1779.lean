@@ -8831,21 +8831,6 @@ end
 
 end A177992.P6553980283723439637
 
-/-! ## A177992.P2645829709290444368
-
-`A000265(A075503(n+1))%19`
--/
-
-namespace A177992.P2645829709290444368
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000265 (A075503 (n + 1)).toNat) 19
-
-end
-
-end A177992.P2645829709290444368
-
 /-! ## A177992.P569336912108263073
 
 `or(A000005(A111820(n)), A055807(n))`
@@ -9245,27 +9230,6 @@ def P13669007978739358264.Spec : Prop :=
   ∀ n, P13669007978739358264.a n = A177994 n
 
 end A177994
-
-/-!
-# A177995: Triangle, row sums = odd Fibonacci numbers, A014437.
-
-The programs for A177995, there is no canonical definition to state claims against.
--/
-
-/-! ## A177995.P17465886024829707040
-
-`A238432(A117505(n))%7`
--/
-
-namespace A177995.P17465886024829707040
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A238432 (A117505 n).toNat) 7
-
-end
-
-end A177995.P17465886024829707040
 
 /-!
 # A177997: p and A002808(p)/2 are both prime.

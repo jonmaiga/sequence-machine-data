@@ -758,21 +758,6 @@ end
 
 end A398644.P18330689467501827466
 
-/-! ## A398644.P10463199815529623527
-
-`A134342((n+1)/2^val(n+1, 2))%2`
--/
-
-namespace A398644.P10463199815529623527
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A134342 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (2 ^ SequenceMachineLib.valuation (n + 1) 2 : ℚ))).toNat) 2
-
-end
-
-end A398644.P10463199815529623527
-
 /-! ## A398644.P12608348815916739098
 
 `A126565(A361264(n+2))`

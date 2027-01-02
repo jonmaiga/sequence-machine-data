@@ -146,27 +146,6 @@ end
 
 end A191200.P15316655235577972184
 
-/-! ## A191200.P6472834828907814556
-
-`∑[Δ[A191121(n+1)]]`
--/
-
-namespace A191200.P6472834828907814556
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191121 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191200.P6472834828907814556
-
 /-! ## A191200.P13205891167273428930
 
 `floor(A191129(2+n)/2)`

@@ -125,6 +125,7 @@ import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -138,30 +139,30 @@ The programs for A100500, the canonical program `A100500.P12854404022468074461` 
 The definition of A100500 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(3*(n+1)-2)+A000040(3*(n+1)-1)+A000040(3*(n+1))` (program `A100500.P12854404022468074461`, by `A100500.P12854404022468074461.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A100500.P15370153323306391176
+/-! ## A100500.P8573733891898090653
 
-`A034961(3*n+1)`
+`A034961(3*(n+1)-2)`
 -/
 
-namespace A100500.P15370153323306391176
+namespace A100500.P8573733891898090653
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034961 (3 * n + 1)
+  A034961 (3 * (n + 1) - 2)
 
 end
 
-end A100500.P15370153323306391176
+end A100500.P8573733891898090653
 
 namespace A100500
 
-/-- `A034961(3*n+1)` -/
-def P15370153323306391176.Spec : Prop :=
-  ∀ n, P15370153323306391176.a n = A100500 (n + 1)
+/-- `A034961(3*(n+1)-2)` -/
+def P8573733891898090653.Spec : Prop :=
+  ∀ n, P8573733891898090653.a n = A100500 (n + 1)
 
 /-- Found by the tactic `keepers_merged_references`. -/
-theorem P15370153323306391176.correct : P15370153323306391176.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A100500] [A100500.P15370153323306391176.a, A100500.P12854404022468074461.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A034961, A034961.P9480249767911558173.a, A001043, A001043.P18269783162673735460.a]
+theorem P8573733891898090653.correct : P8573733891898090653.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A100500] [A100500.P8573733891898090653.a, A100500.P12854404022468074461.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A034961, A034961.P9480249767911558173.a, A001043, A001043.P18269783162673735460.a]
 
 end A100500
 
@@ -253,6 +254,10 @@ namespace A100500
 /-- `A031336(n+1)+A031377(n+1)+A031369(n+1)` -/
 def P14621354280266314327.Spec : Prop :=
   ∀ n, P14621354280266314327.a n = A100500 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P14621354280266314327.correct : P14621354280266314327.Spec := by
+  sequence_tactic Tactics.unfold_references [A100500] [A100500.P14621354280266314327.a, A100500.P12854404022468074461.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031336, A031336.P4665773882426171462.a, A031369, A031369.P7838803522888195590.a, A031377, A031377.P2980469161821621959.a] {features := []}
 
 end A100500
 

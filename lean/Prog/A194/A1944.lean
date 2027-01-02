@@ -7441,26 +7441,26 @@ def P4271012940172268231.Spec : Prop :=
 
 end A194460
 
-/-! ## A194460.P1025958000782742619
+/-! ## A194460.P3526956770799428153
 
-`4*a(n-1)+2*C(2*(n+1)-3, n+1)` with `a(0)=1`
+`4*a(n-1)+2*C(2*(n+1)-3, n-2)` with `a(0)=1, a(1)=4`
 -/
 
-namespace A194460.P1025958000782742619
+namespace A194460.P3526956770799428153
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  4 * a (n - 1) + 2 * Nat.choose ((2 * (n + 1) : ℤ) - 3).toNat (n + 1)
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 4] fun n a =>
+  4 * a (n - 1) + 2 * Nat.choose ((2 * (n + 1) : ℤ) - 3).toNat ((n : ℤ) - 2).toNat
 
 end
 
-end A194460.P1025958000782742619
+end A194460.P3526956770799428153
 
 namespace A194460
 
-/-- `4*a(n-1)+2*C(2*(n+1)-3, n+1)` -/
-def P1025958000782742619.Spec : Prop :=
-  ∀ n, (P1025958000782742619.a n : ℤ) = A194460 (n + 1)
+/-- `4*a(n-1)+2*C(2*(n+1)-3, n-2)` -/
+def P3526956770799428153.Spec : Prop :=
+  ∀ n, (P3526956770799428153.a n : ℤ) = A194460 (n + 1)
 
 end A194460
 

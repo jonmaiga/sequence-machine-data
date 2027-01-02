@@ -2506,27 +2506,6 @@ end
 
 end A064409.P977957196781216717
 
-/-! ## A064409.P3408708643071003028
-
-`∑[Δ[A064408(n+1)]]`
--/
-
-namespace A064409.P3408708643071003028
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A064408 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A064409.P3408708643071003028
-
 /-! ## A064409.P8024675460821389762
 
 `A023444(A064408(n+2))`
@@ -8325,7 +8304,7 @@ end A064452.P1694471627110980182
 /-!
 # A064455: a(2n) = 3n, a(2n-1) = n.
 
-The programs for A064455, the canonical program `A064455.P14169338673774470311` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064455 has offset 1).
+The programs for A064455, the canonical program `A064455.P3714870622696839645` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064455 has offset 1).
 
 The definition of A064455 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8333,17 +8312,9 @@ The definition of A064455 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A064455.P3714870622696839645
 
 `ogf((1+3x)/(1-2x^2+x^4))`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A064455.P3714870622696839645
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3] [1, 0, -2, 0, 1] n
-
-end
-
-end A064455.P3714870622696839645
 
 namespace A064455
 
@@ -8351,24 +8322,59 @@ namespace A064455
 def P3714870622696839645.Spec : Prop :=
   ∀ n, P3714870622696839645.a n = A064455 (n + 1)
 
+theorem P3714870622696839645.correct : P3714870622696839645.Spec := by
+  intro n
+  simp only [A064455, Nat.add_sub_cancel]
+
 end A064455
 
-/-! ## A064455.P14169338673774470311
+/-! ## A064455.P251002110047717861
 
-`n+1+floor((n+1)/2)*(-1)^(n+1)`
-
-The canonical program, it is in `Seq.B000.C012`.
+`n+1+floor((n+1)/2)*(-1)^((n+1)%2)`
 -/
+
+namespace A064455.P251002110047717861
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) + ⌊(n + 1 : ℚ) / 2⌋ * (-1) ^ ((n + 1) % 2)
+
+end
+
+end A064455.P251002110047717861
 
 namespace A064455
 
-/-- `n+1+floor((n+1)/2)*(-1)^(n+1)` -/
-def P14169338673774470311.Spec : Prop :=
-  ∀ n, P14169338673774470311.a n = A064455 (n + 1)
+/-- `n+1+floor((n+1)/2)*(-1)^((n+1)%2)` -/
+def P251002110047717861.Spec : Prop :=
+  ∀ n, P251002110047717861.a n = A064455 (n + 1)
 
-theorem P14169338673774470311.correct : P14169338673774470311.Spec := by
-  intro n
-  simp only [A064455, Nat.add_sub_cancel]
+end A064455
+
+/-! ## A064455.P16675031572440956385
+
+`1/2*(n+1)*(-1)^(n+1)+n+1+1/4*(1-(-1)^(n+1))`
+-/
+
+namespace A064455.P16675031572440956385
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 2 * (n + 1 : ℚ) * ((-1) ^ (n + 1) : ℚ) + (n + 1 : ℚ) + (1 : ℚ) / 4 * (1 - (-1) ^ (n + 1) : ℚ)
+
+end
+
+end A064455.P16675031572440956385
+
+namespace A064455
+
+/-- `1/2*(n+1)*(-1)^(n+1)+n+1+1/4*(1-(-1)^(n+1))` -/
+def P16675031572440956385.Spec : Prop :=
+  ∀ n, P16675031572440956385.a n = (A064455 (n + 1) : ℚ)
+
+/-- Found by the tactic `generating_function`. -/
+theorem P16675031572440956385.correct : P16675031572440956385.Spec := by
+  sequence_tactic Tactics.generating_function [A064455] [A064455.P16675031572440956385.a, A064455.P3714870622696839645.a] [] {numerator := [1, 3], denominator := [1, 0, -2, 0, 1], expansion := "canonical", features := []}
 
 end A064455
 
@@ -8549,6 +8555,10 @@ namespace A064455
 def P13921044967933369193.Spec : Prop :=
   ∀ n, P13921044967933369193.a n = A064455 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13921044967933369193.correct : P13921044967933369193.Spec := by
+  sequence_tactic Tactics.keepers_merged [A064455] [A064455.P13921044967933369193.f2, A064455.P13921044967933369193.f1, A064455.P13921044967933369193.a, A064455.P3714870622696839645.a] []
+
 end A064455
 
 /-! ## A064455.P18407171366168305788
@@ -8629,6 +8639,10 @@ namespace A064455
 /-- `∑[∑[ogf((1+3x)/(1+2x+x^2))]]` -/
 def P15754597953791846655.Spec : Prop :=
   ∀ n, P15754597953791846655.a n = A064455 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15754597953791846655.correct : P15754597953791846655.Spec := by
+  sequence_tactic Tactics.keepers_merged [A064455] [A064455.P15754597953791846655.f2, A064455.P15754597953791846655.f1, A064455.P15754597953791846655.a, A064455.P3714870622696839645.a] []
 
 end A064455
 
@@ -8734,6 +8748,10 @@ namespace A064455
 def P7440501987336729207.Spec : Prop :=
   ∀ n, P7440501987336729207.a n = A064455 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P7440501987336729207.correct : P7440501987336729207.Spec := by
+  sequence_tactic Tactics.keepers_merged [A064455] [A064455.P7440501987336729207.f2, A064455.P7440501987336729207.f1, A064455.P7440501987336729207.a, A064455.P3714870622696839645.a] []
+
 end A064455
 
 /-! ## A064455.P2711535258762256343
@@ -8838,28 +8856,9 @@ namespace A064455
 def P11355774210635069184.Spec : Prop :=
   ∀ n, P11355774210635069184.a n = A064455 (n + 1)
 
-end A064455
-
-/-! ## A064455.P5341376744665630664
-
-`floor(2^(3/n)*a(n-2))` with `a(0)=1, a(1)=3`
--/
-
-namespace A064455.P5341376744665630664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
-  ⌊(2 : ℝ) ^ (3 / (n : ℚ) : ℝ) * (a (n - 2) : ℝ)⌋
-
-end
-
-end A064455.P5341376744665630664
-
-namespace A064455
-
-/-- `floor(2^(3/n)*a(n-2))` -/
-def P5341376744665630664.Spec : Prop :=
-  ∀ n, P5341376744665630664.a n = A064455 (n + 1)
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11355774210635069184.correct : P11355774210635069184.Spec := by
+  sequence_tactic Tactics.keepers_merged [A064455] [A064455.P11355774210635069184.f2, A064455.P11355774210635069184.f1, A064455.P11355774210635069184.a, A064455.P3714870622696839645.a] []
 
 end A064455
 

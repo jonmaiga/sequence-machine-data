@@ -11763,7 +11763,7 @@ end A190558
 /-!
 # A190559: Positions of 3 in A190555.
 
-The programs for A190559, the canonical program `A190559.P12959556065745848026` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190559 has offset 1).
+The programs for A190559, the canonical program `A190559.P12959556065745848026` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190559 has offset 1).
 
 The definition of A190559 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2497 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11772,7 +11772,7 @@ The definition of A190559 is `conjectured`: the Lean definition is a formula tha
 
 `eq[3, A190555(1+n)]+1`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A190559
@@ -12182,7 +12182,7 @@ end A190560
 /-!
 # A190561: a(n) = [(bn+c)r]-b[nr]-[cr], where (r,b,c)=(sqrt(2),4,3) and []=floor.
 
-The programs for A190561, the canonical program `A190561.P4029972441182331676` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190561 has offset 1).
+The programs for A190561, the canonical program `A190561.P4029972441182331676` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190561 has offset 1).
 
 The definition of A190561 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2499 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12191,7 +12191,7 @@ The definition of A190561 is `conjectured`: the Lean definition is a formula tha
 
 `A080754(4*n+7)%A285075(n+2)`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A190561
@@ -17886,7 +17886,7 @@ end A190597
 /-!
 # A190598: Maximum digit in the base-9 expansion of n.
 
-The programs for A190598, the canonical program `A190598.P8948535593127818796` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190598 has offset 0).
+The programs for A190598, the canonical program `A190598.P8948535593127818796` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190598 has offset 0).
 
 The definition of A190598 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6562 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -17987,7 +17987,7 @@ end A190598
 
 `A054055(A007095(n))`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A190598

@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -2005,21 +2006,6 @@ end A243924.P8987976703665633968
 
 The programs for A243925, there is no canonical definition to state claims against.
 -/
-
-/-! ## A243925.P9761097245088322697
-
-`A014419(A156576(n))%7`
--/
-
-namespace A243925.P9761097245088322697
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014419 (A156576 n).toNat) 7
-
-end
-
-end A243925.P9761097245088322697
 
 /-! ## A243925.P17280771107525897613
 

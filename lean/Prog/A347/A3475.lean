@@ -3146,32 +3146,6 @@ theorem P11889930076650989657.correct : P11889930076650989657.Spec := by
 
 end A347535
 
-/-! ## A347535.P13090690206892458355
-
-`record[n^a(2)]` with `a(0)=2, a(1)=6, a(2)=2`
--/
-
-namespace A347535.P13090690206892458355
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 6, 2] fun n f1 =>
-  n ^ f1 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A347535.P13090690206892458355
-
-namespace A347535
-
-/-- `record[n^a(2)]` -/
-def P13090690206892458355.Spec : Prop :=
-  ∀ n, (P13090690206892458355.a n : ℤ) = A347535 (n + 1)
-
-end A347535
-
 /-! ## A347535.P18394600877428245191
 
 `C(2, n²)+(n+1)²`

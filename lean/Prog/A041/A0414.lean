@@ -2634,7 +2634,7 @@ end A041424
 /-!
 # A041425: Denominators of continued fraction convergents to sqrt(228).
 
-The programs for A041425, the canonical program `A041425.P13591571119236176478` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041425 has offset 0).
+The programs for A041425, the canonical program `A041425.P13591571119236176478` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041425 has offset 0).
 
 The definition of A041425 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041425.anchor (n : ℕ) : (A041425 n : ℝ) = (GenContFract.of (√228 : ℝ)).dens n` in `Proof.A041.A041425`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2643,7 +2643,7 @@ The definition of A041425 is `verified`: an anchor theorem with a hand-written p
 
 `ogf((1+10x-x^2)/(1-302x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041425

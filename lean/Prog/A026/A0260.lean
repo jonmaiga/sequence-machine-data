@@ -77,7 +77,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -13137,30 +13137,30 @@ theorem P1357680410636513954.correct : P1357680410636513954.Spec := by
 
 end A026043
 
-/-! ## A026043.P17365841926618645845
+/-! ## A026043.P10478641371064473645
 
-`(2*(n+5)²-9*(n+5)+49)/6*(n+5)`
+`(n+5)*(2*(n+5)²-9*(n+5)+49)/6`
 -/
 
-namespace A026043.P17365841926618645845
+namespace A026043.P10478641371064473645
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((2 * (n + 5) ^ 2 : ℤ) - (9 * (n + 5) : ℤ) + 49 : ℚ) / 6 * (n + 5 : ℚ)
+  ((n + 5 : ℤ) * ((2 * (n + 5) ^ 2 : ℤ) - (9 * (n + 5) : ℤ) + 49) : ℚ) / 6
 
 end
 
-end A026043.P17365841926618645845
+end A026043.P10478641371064473645
 
 namespace A026043
 
-/-- `(2*(n+5)²-9*(n+5)+49)/6*(n+5)` -/
-def P17365841926618645845.Spec : Prop :=
-  ∀ n, P17365841926618645845.a n = (A026043 (n + 5) : ℚ)
+/-- `(n+5)*(2*(n+5)²-9*(n+5)+49)/6` -/
+def P10478641371064473645.Spec : Prop :=
+  ∀ n, P10478641371064473645.a n = (A026043 (n + 5) : ℚ)
 
 /-- Found by the tactic `generating_function`. -/
-theorem P17365841926618645845.correct : P17365841926618645845.Spec := by
-  sequence_tactic Tactics.generating_function [A026043] [A026043.P17365841926618645845.a, A026043.P1357680410636513954.a] [] {numerator := [45, -113, 100, -30], denominator := [1, -4, 6, -4, 1], expansion := "canonical", features := []}
+theorem P10478641371064473645.correct : P10478641371064473645.Spec := by
+  sequence_tactic Tactics.generating_function [A026043] [A026043.P10478641371064473645.a, A026043.P1357680410636513954.a] [] {numerator := [45, -113, 100, -30], denominator := [1, -4, 6, -4, 1], expansion := "canonical", features := []}
 
 end A026043
 

@@ -6368,6 +6368,33 @@ def P14292214000360684311.Spec : Prop :=
 
 end A003059
 
+/-! ## A003059.P13211248791112552241
+
+`A135034(n+1)`
+-/
+
+namespace A003059.P13211248791112552241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135034 (n + 1)
+
+end
+
+end A003059.P13211248791112552241
+
+namespace A003059
+
+/-- `A135034(n+1)` -/
+def P13211248791112552241.Spec : Prop :=
+  ∀ n, P13211248791112552241.a n = A003059 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P13211248791112552241.correct : P13211248791112552241.Spec := by
+  sequence_tactic Tactics.unfold_references [A003059] [A003059.P13211248791112552241.a, A003059.P1258737259570017328.a] [A135034, A135034.P11734383480113232451.a] {features := ["sqrt"]}
+
+end A003059
+
 /-!
 # A003060: Smallest number with reciprocal of period length n in decimal (base 10).
 

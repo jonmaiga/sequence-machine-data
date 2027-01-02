@@ -2397,32 +2397,6 @@ def P12150383783762691041.Spec : Prop :=
 
 end A343824
 
-/-! ## A343824.P11835410363444358438
-
-`∑{d}[n+1, A000203(n+1)-(n+1)]`
--/
-
-namespace A343824.P11835410363444358438
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), (A000203 (n + 1) - (n + 1 : ℤ))
-
-end
-
-end A343824.P11835410363444358438
-
-namespace A343824
-
-/-- `∑{d}[n+1, A000203(n+1)-(n+1)]` -/
-def P11835410363444358438.Spec : Prop :=
-  ∀ n, P11835410363444358438.a n = A343824 (n + 1)
-
-end A343824
-
 /-! ## A343824.P14472000598176048869
 
 `∏{e}[n+1, #+1]*A001065(n+1)`

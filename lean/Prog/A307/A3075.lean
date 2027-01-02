@@ -9354,18 +9354,3 @@ end
 
 end A307598.P16108728026249324135
 
-/-! ## A307598.P15337884389942454349
-
-`A008615(A339442(n))%10`
--/
-
-namespace A307598.P15337884389942454349
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A008615 (A339442 n).toNat) 10
-
-end
-
-end A307598.P15337884389942454349
-

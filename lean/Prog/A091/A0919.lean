@@ -678,29 +678,6 @@ theorem P2293839561425048230.correct : P2293839561425048230.Spec := by
 
 end A091904
 
-/-! ## A091904.P4551429134803034786
-
-`4^(n-1)*A001045(n)`
--/
-
-namespace A091904.P4551429134803034786
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (4 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (A001045 n : ℚ)
-
-end
-
-end A091904.P4551429134803034786
-
-namespace A091904
-
-/-- `4^(n-1)*A001045(n)` -/
-def P4551429134803034786.Spec : Prop :=
-  ∀ n, P4551429134803034786.a n = (A091904 n : ℚ)
-
-end A091904
-
 /-! ## A091904.P15558874771272420907
 
 `8^n/12-(-4)^n/12`
@@ -802,6 +779,29 @@ def P3518080658964639309.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P3518080658964639309.correct : P3518080658964639309.Spec := by
   sequence_tactic Tactics.generating_function [A091904] [A091904.P3518080658964639309.a, A091904.P755681524714239175.a] [] {numerator := [0, 1], denominator := [1, -4, -32], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
+
+end A091904
+
+/-! ## A091904.P4551429134803034786
+
+`4^(n-1)*A001045(n)`
+-/
+
+namespace A091904.P4551429134803034786
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (A001045 n : ℚ)
+
+end
+
+end A091904.P4551429134803034786
+
+namespace A091904
+
+/-- `4^(n-1)*A001045(n)` -/
+def P4551429134803034786.Spec : Prop :=
+  ∀ n, P4551429134803034786.a n = (A091904 n : ℚ)
 
 end A091904
 

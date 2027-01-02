@@ -13201,32 +13201,6 @@ theorem P8560705146464363547.correct : P8560705146464363547.Spec := by
 
 end A060798
 
-/-! ## A060798.P17293358570960734587
-
-`∑[n*a(2)]` with `a(0)=2, a(1)=2, a(2)=2`
--/
-
-namespace A060798.P17293358570960734587
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 2, 2] fun n f1 =>
-  n * f1 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A060798.P17293358570960734587
-
-namespace A060798
-
-/-- `∑[n*a(2)]` -/
-def P17293358570960734587.Spec : Prop :=
-  ∀ n, (P17293358570960734587.a n : ℤ) = A060798 (n + 1)
-
-end A060798
-
 /-! ## A060798.P4025201958049395746
 
 `∑[2*gcd(C(2, n), n)]`

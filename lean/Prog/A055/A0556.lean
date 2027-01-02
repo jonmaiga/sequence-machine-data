@@ -6354,32 +6354,6 @@ def P10283062924623101316.Spec : Prop :=
 
 end A055641
 
-/-! ## A055641.P17892567296001753674
-
-`∑{digits}[n, 4^#]%4`
--/
-
-namespace A055641.P17892567296001753674
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => 4 ^ x).sum % 4
-
-end
-
-end A055641.P17892567296001753674
-
-namespace A055641
-
-/-- `∑{digits}[n, 4^#]%4` -/
-def P17892567296001753674.Spec : Prop :=
-  ∀ n, (P17892567296001753674.a n : ℤ) = A055641 n
-
-end A055641
-
 /-! ## A055641.P8222265870949264194
 
 `val(∏{digits}[n, #+65], 13)`
@@ -6797,32 +6771,6 @@ def P11178352682417812945.Spec : Prop :=
 
 end A055642
 
-/-! ## A055642.P870755842402749994
-
-`∑{digits}[n, 6^#]%5`
--/
-
-namespace A055642.P870755842402749994
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => 6 ^ x).sum % 5
-
-end
-
-end A055642.P870755842402749994
-
-namespace A055642
-
-/-- `∑{digits}[n, 6^#]%5` -/
-def P870755842402749994.Spec : Prop :=
-  ∀ n, (P870755842402749994.a n : ℤ) = A055642 n
-
-end A055642
-
 /-! ## A055642.P4939080207558566749
 
 `dr(A348783(n))`
@@ -6843,29 +6791,6 @@ namespace A055642
 /-- `dr(A348783(n))` -/
 def P4939080207558566749.Spec : Prop :=
   ∀ n, (P4939080207558566749.a n : ℤ) = A055642 n
-
-end A055642
-
-/-! ## A055642.P4855027776372673737
-
-`A073053(n)%5`
--/
-
-namespace A055642.P4855027776372673737
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A073053 n) 5
-
-end
-
-end A055642.P4855027776372673737
-
-namespace A055642
-
-/-- `A073053(n)%5` -/
-def P4855027776372673737.Spec : Prop :=
-  ∀ n, P4855027776372673737.a n = A055642 n
 
 end A055642
 

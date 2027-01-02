@@ -77,8 +77,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -610,21 +608,6 @@ end A109707.P11172321826461630533
 
 The programs for A109708, there is no canonical definition to state claims against.
 -/
-
-/-! ## A109708.P3203246128392445726
-
-`(A243741(n+6)^A293901(n+1))%7`
--/
-
-namespace A109708.P3203246128392445726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((A243741 (n + 6) : ℚ) ^ (A293901 (n + 1) : ℤ))) 7
-
-end
-
-end A109708.P3203246128392445726
 
 /-! ## A109708.P12974489649798077048
 
@@ -3944,27 +3927,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A109746.P6981840465015004281
-
-/-! ## A109746.P1281960902425158809
-
-`∑[Δ[A134198(n+1)]]`
--/
-
-namespace A109746.P1281960902425158809
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134198 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A109746.P1281960902425158809
 
 /-! ## A109746.P7421294168977582078
 

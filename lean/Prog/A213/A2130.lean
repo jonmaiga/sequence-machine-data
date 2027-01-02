@@ -475,7 +475,7 @@ end A213010.P8823877262556251855
 /-!
 # A213011: Union of positive squares and sums of first k primes.
 
-The programs for A213011, the canonical program `A213011.P2797359215973107043` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213011 has offset 1).
+The programs for A213011, the canonical program `A213011.P2797359215973107043` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213011 has offset 1).
 
 The definition of A213011 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -514,7 +514,7 @@ end A213011
 
 `∪[(n+1)², ∑[A000040(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213011
@@ -4597,7 +4597,7 @@ end A213039
 /-!
 # A213040: Partial sums of A004738, leftmost column of the sequence of triangles defined in A206492.
 
-The programs for A213040, the canonical program `A213040.P7645324919443058098` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213040 has offset 0).
+The programs for A213040, the canonical program `A213040.P7645324919443058098` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213040 has offset 0).
 
 The definition of A213040 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4635,7 +4635,7 @@ end A213040
 
 `1+∑[A053615(n)]+n`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213040
@@ -8683,7 +8683,7 @@ end A213058.P6448529650624901392
 /-!
 # A213060: Lucas(n) mod n, where Lucas = A000032.
 
-The programs for A213060, the canonical program `A213060.P10072281524735210940` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213060 has offset 1).
+The programs for A213060, the canonical program `A213060.P10072281524735210940` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213060 has offset 1).
 
 The definition of A213060 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000032(n+1)%(n+1)` (program `A213060.P10072281524735210940`, by `A213060.P10072281524735210940.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8692,7 +8692,7 @@ The definition of A213060 is `verified`: the Lean definition is proven equivalen
 
 `A000032(n+1)%(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A213060
@@ -11888,26 +11888,26 @@ theorem P18382071125931641229.correct : P18382071125931641229.Spec := by
 
 end A213088
 
-/-! ## A213088.P2528681866958118837
+/-! ## A213088.P4518022410075340429
 
-`n-2*A080344(n)`
+`n+1-2*A080344(n)-1`
 -/
 
-namespace A213088.P2528681866958118837
+namespace A213088.P4518022410075340429
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 2 * A080344 n
+  (n + 1 : ℤ) - 2 * A080344 n - 1
 
 end
 
-end A213088.P2528681866958118837
+end A213088.P4518022410075340429
 
 namespace A213088
 
-/-- `n-2*A080344(n)` -/
-def P2528681866958118837.Spec : Prop :=
-  ∀ n, P2528681866958118837.a n = A213088 (n + 1)
+/-- `n+1-2*A080344(n)-1` -/
+def P4518022410075340429.Spec : Prop :=
+  ∀ n, P4518022410075340429.a n = A213088 (n + 1)
 
 end A213088
 

@@ -6,7 +6,6 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
-import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
@@ -6106,24 +6105,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375391.P16794108327693966088
-
-/-! ## A375391.P7149174613735287579
-
-`A007428(∑[10*(n+1+A028310(n))])%2`
--/
-
-namespace A375391.P7149174613735287579
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  10 * ((n + 1 : ℤ) + A028310 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007428 (∑ j ∈ Finset.range (n + 1), f1 j).toNat) 2
-
-end
-
-end A375391.P7149174613735287579
 
 /-! ## A375391.P8583213568548049825
 

@@ -2,29 +2,6 @@
   "oi": 164514,
   "ps": [
     {
-      "a": "Jaroslav Krizek",
-      "d": "2026-10-19",
-      "ix": "n+floor(sqrt(n+floor(sqrt(n+1))))",
-      "mt": 10000,
-      "px": [
-        "n",
-        "n",
-        "n",
-        "1",
-        "+",
-        "sqrt",
-        "floor",
-        "+",
-        "sqrt",
-        "floor",
-        "+"
-      ],
-      "s": "oeis",
-      "tags": [
-        "proven"
-      ]
-    },
-    {
       "d": "2026-10-30",
       "ix": "comp[xor(n, char[1])²]",
       "mt": 10000,
@@ -159,6 +136,26 @@
         "1",
         "+"
       ]
+    },
+    {
+      "a": "Jaroslav Krizek",
+      "d": "2026-10-19",
+      "ix": "n+floor(sqrt(n+floor(sqrt(n+1))))",
+      "mt": 10000,
+      "px": [
+        "n",
+        "n",
+        "n",
+        "1",
+        "+",
+        "sqrt",
+        "floor",
+        "+",
+        "sqrt",
+        "floor",
+        "+"
+      ],
+      "s": "oeis"
     },
     {
       "d": "2026-10-20",

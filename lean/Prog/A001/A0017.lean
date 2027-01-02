@@ -129,9 +129,9 @@ set_option linter.unreachableTactic false
 /-!
 # A001700: a(n) = binomial(2*n+1, n+1): number of ways to put n+1 indistinguishable balls into n+1 distinguishable boxes = number of (n+1)-st degree monomials in n+1 variables = number of monotone maps from 1..n+1 to 1..n+1.
 
-The programs for A001700, the canonical program `A001700.P11212155124506223364` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001700 has offset 0).
+The programs for A001700, the canonical program `A001700.P13563887325105027121` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A001700 has offset 0).
 
-The definition of A001700 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*n+1, n)` (program `A001700.P11212155124506223364`, by `A001700.P11212155124506223364.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A001700 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*n+1, n+1)` (program `A001700.P13563887325105027121`, by `A001700.P13563887325105027121.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A001700.P8957531149935556077
@@ -275,25 +275,6 @@ def P7739203603682079332.Spec : Prop :=
 
 end A001700
 
-/-! ## A001700.P11212155124506223364
-
-`C(2*n+1, n)`
-
-The canonical program, it is in `Seq.B000.C000`.
--/
-
-namespace A001700
-
-/-- `C(2*n+1, n)` -/
-def P11212155124506223364.Spec : Prop :=
-  ∀ n, (P11212155124506223364.a n : ℤ) = A001700 n
-
-theorem P11212155124506223364.correct : P11212155124506223364.Spec := by
-  intro n
-  simp only [A001700]
-
-end A001700
-
 /-! ## A001700.P4798037159358399066
 
 `∑{#}[n, C(n+#, #)]`
@@ -324,18 +305,8 @@ end A001700
 
 `C(2*n+1, n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A001700.P13563887325105027121
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (2 * n + 1) (n + 1)
-
-end
-
-end A001700.P13563887325105027121
 
 namespace A001700
 
@@ -343,9 +314,9 @@ namespace A001700
 def P13563887325105027121.Spec : Prop :=
   ∀ n, (P13563887325105027121.a n : ℤ) = A001700 n
 
-/-- Found by the tactic `unfold_references`. -/
 theorem P13563887325105027121.correct : P13563887325105027121.Spec := by
-  sequence_tactic Tactics.unfold_references [A001700] [A001700.P13563887325105027121.a, A001700.P11212155124506223364.a] [] {features := ["choose"]}
+  intro n
+  simp only [A001700]
 
 end A001700
 
@@ -574,7 +545,7 @@ def P10875775494724967758.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10875775494724967758.correct : P10875775494724967758.Spec := by
-  sequence_tactic Tactics.unfold_references [A001700] [A001700.P10875775494724967758.a, A001700.P11212155124506223364.a] [A010763, A010763.P16190016592179271421.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A001700] [A001700.P10875775494724967758.a, A001700.P13563887325105027121.a] [A010763, A010763.P16190016592179271421.a] {features := ["choose"]}
 
 end A001700
 
@@ -598,6 +569,29 @@ namespace A001700
 /-- `A088218(n+1)` -/
 def P9615058654281857858.Spec : Prop :=
   ∀ n, P9615058654281857858.a n = A001700 n
+
+end A001700
+
+/-! ## A001700.P784385806209229624
+
+`A001405(2*n+1)`
+-/
+
+namespace A001700.P784385806209229624
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001405 (2 * n + 1)
+
+end
+
+end A001700.P784385806209229624
+
+namespace A001700
+
+/-- `A001405(2*n+1)` -/
+def P784385806209229624.Spec : Prop :=
+  ∀ n, P784385806209229624.a n = A001700 n
 
 end A001700
 
@@ -21514,9 +21508,9 @@ namespace A001793
 def P8694862317527121584.Spec : Prop :=
   ∀ n, P8694862317527121584.a n = A001793 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P8694862317527121584.correct : P8694862317527121584.Spec := by
-  sequence_tactic Tactics.unfold_references [A001793] [A001793.P8694862317527121584.a, A001793.P3369788768665076817.a] [A176027, A176027.P5107042245820206540.a] {features := []}
+  sequence_tactic Tactics.keepers_merged_references [A001793] [A001793.P8694862317527121584.a, A001793.P3369788768665076817.a] [A176027, A176027.P4612106982334563612.a, A001792, A001792.P8277491211121309808.a]
 
 end A001793
 

@@ -7319,38 +7319,6 @@ def P15541426400022115275.Spec : Prop :=
 
 end A048865
 
-/-! ## A048865.P16405856828879396940
-
-`∑[∑{p}[n+1, floor(#/(n+1))]]-∑{p}[n+1, 2]/2`
--/
-
-namespace A048865.P16405856828879396940
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n), ⌊(p : ℚ) / (n + 1 : ℚ)⌋
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℤ) : ℚ) - ((∑ p ∈ Nat.primeFactors (f3 n), 2 : ℕ) : ℚ) / 2
-
-end
-
-end A048865.P16405856828879396940
-
-namespace A048865
-
-/-- `∑[∑{p}[n+1, floor(#/(n+1))]]-∑{p}[n+1, 2]/2` -/
-def P16405856828879396940.Spec : Prop :=
-  ∀ n, P16405856828879396940.a n = (A048865 (n + 1) : ℚ)
-
-end A048865
-
 /-! ## A048865.P16527659980235951166
 
 `∑[∑{e}[1+n, #]!%2]-(∑{p}[n+1, gcd(n, #)]+1)`
@@ -7761,6 +7729,32 @@ def P17864658573793537400.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P17864658573793537400.correct : P17864658573793537400.Spec := by
   sequence_tactic Tactics.unfold_references [A048865] [A048865.P17864658573793537400.a, A048865.P11145010694177444749.a] [A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A036997, A036997.P9898190539809888575.a, A109606, A109606.P2415810041766612210.a, A000010, A000010.P4673923239450215316.a, A037228, A037228.P4220557198165153324.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a] {features := ["choose"]}
+
+end A048865
+
+/-! ## A048865.P13367183211969488771
+
+`∑{#}[n-1, (1-floor((n+1)/(#+2))+floor(n/(#+2)))*A010051(#+2)]`
+-/
+
+namespace A048865.P13367183211969488771
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, (1 - ⌊(n + 1 : ℚ) / (k + 2 : ℚ)⌋ + ⌊(n : ℚ) / (k + 2 : ℚ)⌋) * A010051 (k + 2)
+
+end
+
+end A048865.P13367183211969488771
+
+namespace A048865
+
+/-- `∑{#}[n-1, (1-floor((n+1)/(#+2))+floor(n/(#+2)))*A010051(#+2)]` -/
+def P13367183211969488771.Spec : Prop :=
+  ∀ n, P13367183211969488771.a n = A048865 (n + 1)
 
 end A048865
 

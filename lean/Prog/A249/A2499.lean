@@ -7127,27 +7127,6 @@ end
 
 end A249990.P12624662858413822739
 
-/-! ## A249990.P3767072017633011175
-
-`∑[Δ[A277679(1+n)]]`
--/
-
-namespace A249990.P3767072017633011175
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A277679 (1 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A249990.P3767072017633011175
-
 /-! ## A249990.P4295915504071804931
 
 `xor(-1, -A277679(n+2))`
@@ -7282,27 +7261,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249991.P12851183822403054223
-
-/-! ## A249991.P9883170035528637108
-
-`∑[Δ[A007062(n+2)]]`
--/
-
-namespace A249991.P9883170035528637108
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007062 (n + 2)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A249991.P9883170035528637108
 
 /-! ## A249991.P566508712116214013
 

@@ -3431,27 +3431,6 @@ end
 
 end A006765.P2570503451126849320
 
-/-! ## A006765.P13152885056568113412
-
-`∑[Δ[A000105(n)]]`
--/
-
-namespace A006765.P13152885056568113412
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000105 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A006765.P13152885056568113412
-
 /-! ## A006765.P6747671225978763436
 
 `Δ[A173271(n)]-1`

@@ -195,36 +195,6 @@ def P14263041227636861382.Spec : Prop :=
 
 end A171900
 
-/-! ## A171900.P5837844168491539924
-
-`Δ[A026491(comp[1+n+n+2]-n+1)]`
--/
-
-namespace A171900.P5837844168491539924
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + n + (n + 2)
-
-open Classical in
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026491 ((SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ x) n : ℤ) - (n : ℤ) + 1).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A171900.P5837844168491539924
-
-namespace A171900
-
-/-- `Δ[A026491(comp[1+n+n+2]-n+1)]` -/
-def P5837844168491539924.Spec : Prop :=
-  ∀ n, P5837844168491539924.a n = A171900 (n + 1)
-
-end A171900
-
 /-! ## A171900.P1379679226734479410
 
 `A026491(n)%A026491((n-1)%(n+1))`
@@ -1079,24 +1049,6 @@ end A171905
 
 The programs for A171911, there is no canonical definition to state claims against.
 -/
-
-/-! ## A171911.P15705440608477944541
-
-`A121654((n+1)*gcd(2, ∏{p}[n, #]))%4`
--/
-
-namespace A171911.P15705440608477944541
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A121654 ((n + 1) * Nat.gcd 2 (∏ p ∈ Nat.primeFactors (f1 n), p))) 4
-
-end
-
-end A171911.P15705440608477944541
 
 /-! ## A171911.P10354002703179062938
 
@@ -5193,33 +5145,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A171949.P5772051987399850810
-
-/-!
-# A171950: a(1)=1. a(n) = the absolute difference between (the sum of previous terms) and A000217(n-2), n>1.
-
-The programs for A171950, the canonical program `A171950.P6461324748073569858` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171950 has offset 1).
-
-The definition of A171950 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
--/
-
-/-! ## A171950.P6461324748073569858
-
-`n-a(2)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=0`
-
-The canonical program, it is in `Seq.B000.C029`.
--/
-
-namespace A171950
-
-/-- `n-a(2)` -/
-def P6461324748073569858.Spec : Prop :=
-  ∀ n, P6461324748073569858.a n = A171950 (n + 1)
-
-theorem P6461324748073569858.correct : P6461324748073569858.Spec := by
-  intro n
-  simp only [A171950, Nat.add_sub_cancel]
-
-end A171950
 
 /-!
 # A171951: Positions of 1's in A181391.

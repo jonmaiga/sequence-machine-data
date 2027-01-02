@@ -54,6 +54,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
@@ -4165,21 +4166,6 @@ end A260354.P3153777019465060568
 
 The programs for A260355, there is no canonical definition to state claims against.
 -/
-
-/-! ## A260355.P5283719408871728654
-
-`A117707(A062190(n))%11`
--/
-
-namespace A260355.P5283719408871728654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117707 (A062190 n).toNat) 11
-
-end
-
-end A260355.P5283719408871728654
 
 /-! ## A260355.P522092898363445909
 

@@ -6,6 +6,18 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
+/-- A071303: 1/2 times the number of n X n 0..3 matrices M with MM' mod 4 = I, where M' is the transpose of M and I is the n X n identity matrix. -/
+opaque A071303 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A071303.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A071304: a(n) = (1/2) * (number of n X n 0..4 matrices M with MM' mod 5 = I, where M' is the transpose of M and I is the n X n identity matrix). -/
+opaque A071304 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A071304.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A071305: a(n) = (1/2) * (number of n X n 0..5 matrices M with MM' mod 6 = I, where M' is the transpose of M and I is the n X n identity matrix). -/
 opaque A071305 : ℕ → ℤ
 
@@ -13794,12 +13806,6 @@ opaque A075460 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A075460.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A075461: List of solutions to the Znám problem sorted first by length, then lexicographically. -/
-opaque A075461 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A075461.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A075462: a(n) is the number of solutions to the all-ones lights out problem on an n X n square. -/
 opaque A075462 : ℕ → ℤ
 
@@ -26292,12 +26298,6 @@ opaque A079322 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A079322.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A079323: First number in a sequence of 4 consecutive economical numbers. -/
-opaque A079323 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A079323.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A079324: k such that 2kp+1 is the first factor of a nonprime Mersenne number M(p) = 2^p - 1. -/
 opaque A079324 : ℕ → ℤ
 
@@ -28493,12 +28493,6 @@ opaque A080051 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A080051.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A080052: Value of n such that for any value of n, Pi^n is closer to its nearest integer than any value of Pi^k for 1 <= k < n. -/
-opaque A080052 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A080052.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A080053: Exp(n) is further from an integer than any previous exp(k) for 1 <= k < n. -/
 opaque A080053 : ℕ → ℤ
@@ -38532,6 +38526,12 @@ opaque A083454 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A083454.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A083457: Smallest nontrivial k such that k^n - 1 is a palindrome (k >1 for n>1). -/
+opaque A083457 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A083457.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A083458: Numbers n such that n^5 + 1 is a palindrome. -/
 opaque A083458 : ℕ → ℤ
 
@@ -38543,6 +38543,12 @@ opaque A083459 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A083459.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A083461: Palindromes arising in A083457. -/
+opaque A083461 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A083461.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A083463: a(n) = smallest number k such that 2^n + k is a palindrome. -/
 opaque A083463 : ℕ → ℤ
@@ -54683,12 +54689,6 @@ opaque A088358 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A088358.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A088362: Numbers k such that k^4096 + 1 is prime (a generalized Fermat prime). -/
-opaque A088362 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A088362.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A088363: Local minima of A053707 (first differences of A025475, powers of a prime but not prime). -/
 opaque A088363 : ℕ → ℤ

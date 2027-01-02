@@ -75,7 +75,6 @@ import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B007.C000
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -769,21 +768,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238304.P6983270991477463558
-
-/-! ## A238304.P13360562535669980502
-
-`A327297(A074288(n+1))%4`
--/
-
-namespace A238304.P13360562535669980502
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A327297 (A074288 (n + 1)).toNat) 4
-
-end
-
-end A238304.P13360562535669980502
 
 /-! ## A238304.P6898609327567488799
 
@@ -3858,21 +3842,6 @@ end A238340
 
 The programs for A238341, there is no canonical definition to state claims against.
 -/
-
-/-! ## A238341.P12309730809851512324
-
-`A296186(A244530(n+1))%20`
--/
-
-namespace A238341.P12309730809851512324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A296186 (A244530 (n + 1)).toNat) 20
-
-end
-
-end A238341.P12309730809851512324
 
 /-! ## A238341.P13552085561297824060
 

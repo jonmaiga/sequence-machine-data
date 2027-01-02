@@ -42,7 +42,9 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -51,7 +53,6 @@ import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
@@ -459,7 +460,7 @@ end A187606.P14365795766267901734
 /-!
 # A187607: Number of 3-step one space for components leftwards or up, two space for components rightwards or down asymmetric quasi-bishop's tours (antidiagonal moves become knight moves) on an n X n board summed over all starting positions.
 
-The programs for A187607, the canonical program `A187607.P7809169353720146712` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187607 has offset 1).
+The programs for A187607, the canonical program `A187607.P7809169353720146712` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187607 has offset 1).
 
 The definition of A187607 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -514,7 +515,7 @@ end A187607
 
 `(C(2, n)-A139544(n+1))²`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187607
@@ -2782,7 +2783,7 @@ end A187644.P7073719455331216744
 /-!
 # A187646: (Signless) Central Stirling numbers of the first kind s(2n,n).
 
-The programs for A187646, the canonical program `A187646.P7424978621160234457` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187646 has offset 0).
+The programs for A187646, the canonical program `A187646.P7424978621160234457` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187646 has offset 0).
 
 The definition of A187646 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2791,7 +2792,7 @@ The definition of A187646 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A132393(C(2*n+1, 2)+n)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187646
@@ -3772,7 +3773,7 @@ end A187672.P13498940974674941464
 /-!
 # A187673: Partial sums of the tricapped prism numbers A005920.
 
-The programs for A187673, the canonical program `A187673.P15122020256320025968` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187673 has offset 0).
+The programs for A187673, the canonical program `A187673.P15122020256320025968` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187673 has offset 0).
 
 The definition of A187673 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3831,7 +3832,7 @@ end A187673
 
 `A002419(n+1)+A050534(n+1)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187673
@@ -5835,7 +5836,7 @@ end A187688.P17540436111687481271
 /-!
 # A187689: Rank transform of the sequence round(3n/4); complement of A187690.
 
-The programs for A187689, the canonical program `A187689.P16838789493905865231` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187689 has offset 1).
+The programs for A187689, the canonical program `A187689.P16838789493905865231` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187689 has offset 1).
 
 The definition of A187689 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5897,7 +5898,7 @@ end A187689
 
 `∑[gcd(2, ∑[n])]-A106665(n)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187689
@@ -6134,7 +6135,7 @@ end A187689
 /-!
 # A187690: Complement of A187689.
 
-The programs for A187690, the canonical program `A187690.P2685033779515068387` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187690 has offset 1).
+The programs for A187690, the canonical program `A187690.P2685033779515068387` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187690 has offset 1).
 
 The definition of A187690 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6143,7 +6144,7 @@ The definition of A187690 is `conjectured`: the Lean definition is a formula tha
 
 `3*(1+n)-A106665(n)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187690

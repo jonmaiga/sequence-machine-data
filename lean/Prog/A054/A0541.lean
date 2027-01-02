@@ -7172,33 +7172,6 @@ theorem P8844416200878931271.correct : P8844416200878931271.Spec := by
 
 end A054135
 
-/-! ## A054135.P17461259583402851948
-
-`2-(1-a(n-1)-a(n-1))` with `a(0)=2, a(1)=4`
--/
-
-namespace A054135.P17461259583402851948
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4] fun n a =>
-  2 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A054135.P17461259583402851948
-
-namespace A054135
-
-/-- `2-(1-a(n-1)-a(n-1))` -/
-def P17461259583402851948.Spec : Prop :=
-  ∀ n, P17461259583402851948.a n = A054135 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17461259583402851948.correct : P17461259583402851948.Spec := by
-  sequence_tactic Tactics.keepers_merged [A054135] [A054135.P17461259583402851948.a, A054135.P16289248508672803890.a] []
-
-end A054135
-
 /-! ## A054135.P851221758070402969
 
 `∑[A084215(n)]+1`

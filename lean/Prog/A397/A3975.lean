@@ -43,6 +43,7 @@ import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -54,7 +55,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -83,10 +83,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
-import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -734,7 +732,7 @@ end A397516.P3535555754131224030
 /-!
 # A397518: a(n) is the number of integer solutions of x^2 + 7*y^2 = 2*n + 1.
 
-The programs for A397518, the canonical program `A397518.P10071459291646654644` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397518 has offset 0).
+The programs for A397518, the canonical program `A397518.P10071459291646654644` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397518 has offset 0).
 
 The definition of A397518 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -743,7 +741,7 @@ The definition of A397518 is `conjectured`: the Lean definition is a formula tha
 
 `2*A133827(n)`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A397518
@@ -833,10 +831,6 @@ namespace A397518
 /-- `2*A035162(Δ[n²])` -/
 def P15234768203835813658.Spec : Prop :=
   ∀ n, P15234768203835813658.a n = A397518 n
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P15234768203835813658.correct : P15234768203835813658.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A397518] [A397518.P15234768203835813658.f1, A397518.P15234768203835813658.a, A397518.P10071459291646654644.a] [A035162, A035162.P985168465731373250.a, A133827, A133827.P13919680985496141564.a, A051000, A051000.P10741678327637826520.f1, A051000.P10741678327637826520.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A397518
 
@@ -935,10 +929,6 @@ namespace A397518
 /-- `A035162(2*n+1)+A035162(2*n+1)` -/
 def P1610878408715360954.Spec : Prop :=
   ∀ n, P1610878408715360954.a n = A397518 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P1610878408715360954.correct : P1610878408715360954.Spec := by
-  sequence_tactic Tactics.unfold_references [A397518] [A397518.P1610878408715360954.a, A397518.P10071459291646654644.a] [A035162, A035162.P985168465731373250.a, A133827, A133827.P13919680985496141564.a, A051000, A051000.P10741678327637826520.f1, A051000.P10741678327637826520.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a] {features := []}
 
 end A397518
 

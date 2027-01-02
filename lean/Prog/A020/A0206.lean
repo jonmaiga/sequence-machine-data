@@ -54,6 +54,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
@@ -14184,6 +14185,33 @@ namespace A020695
 /-- `record[A120249(n+2)]` -/
 def P13324204016615799716.Spec : Prop :=
   ∀ n, P13324204016615799716.a n = A020695 n
+
+end A020695
+
+/-! ## A020695.P3742834803643810526
+
+`A000071(n+3)+1`
+-/
+
+namespace A020695.P3742834803643810526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000071 (n + 3) + 1
+
+end
+
+end A020695.P3742834803643810526
+
+namespace A020695
+
+/-- `A000071(n+3)+1` -/
+def P3742834803643810526.Spec : Prop :=
+  ∀ n, P3742834803643810526.a n = A020695 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3742834803643810526.correct : P3742834803643810526.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A020695] [A020695.P3742834803643810526.a, A020695.P5292720263086745780.a] [A000071, A000071.P17543778731970887199.a, A000045, A000045.P1633355882836688186.a]
 
 end A020695
 

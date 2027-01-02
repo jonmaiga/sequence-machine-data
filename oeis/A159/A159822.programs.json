@@ -2,16 +2,17 @@
   "oi": 159822,
   "ps": [
     {
-      "a": "Harry J. Smith",
-      "d": "2021-11-01",
-      "ix": "contfrac[π*e]",
+      "a": "Vladimir Joseph Stephan Orlovsky",
+      "d": "2027-01-01",
+      "ix": "contfrac[e*π]",
       "mt": 85,
       "px": [
-        "π",
         "e",
+        "π",
         "*",
         "contfrac"
       ],
+      "s": "oeis",
       "tags": [
         "proven"
       ]

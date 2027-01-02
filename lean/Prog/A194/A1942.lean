@@ -14021,35 +14021,6 @@ def P11189044156603681192.Spec : Prop :=
 
 end A194275
 
-/-! ## A194275.P9071547785192339859
-
-`∑[∑[a(n-3)]]` with `a(0)=0, a(1)=1, a(2)=3, a(3)=1`
--/
-
-namespace A194275.P9071547785192339859
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 3, 1] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A194275.P9071547785192339859
-
-namespace A194275
-
-/-- `∑[∑[a(n-3)]]` -/
-def P9071547785192339859.Spec : Prop :=
-  ∀ n, (P9071547785192339859.a n : ℤ) = A194275 n
-
-end A194275
-
 /-! ## A194275.P11627400108783927375
 
 `floor(5*C(1+n, 2)/3)`

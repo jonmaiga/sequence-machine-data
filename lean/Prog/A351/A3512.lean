@@ -10004,21 +10004,6 @@ end A351288.P15938838672857137462
 The programs for A351289, there is no canonical definition to state claims against.
 -/
 
-/-! ## A351289.P12395514187263149927
-
-`A090552(A048494(n))%9`
--/
-
-namespace A351289.P12395514187263149927
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A090552 (A048494 n).toNat) 9
-
-end
-
-end A351289.P12395514187263149927
-
 /-! ## A351289.P11078476143721098553
 
 `A341049(or(A341059(n+1), A341096(n)))`

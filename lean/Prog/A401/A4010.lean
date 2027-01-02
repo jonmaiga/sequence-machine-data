@@ -31,6 +31,7 @@ import Seq.B000.C042
 import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -5396,6 +5397,48 @@ The programs for A401078, the canonical program `A401078.P8694535385630549604` i
 The definition of A401078 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
+/-! ## A401078.P1642227717071450101
+
+`A151799(a(n-1))+A151799(A151799(a(n-1))-1)` with `a(0)=2, a(1)=3, a(2)=5, a(3)=8`
+-/
+
+namespace A401078.P1642227717071450101
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 3, 5, 8] fun n a =>
+  A151799 (a (n - 1)).toNat + A151799 (A151799 (a (n - 1)).toNat - 1).toNat
+
+end
+
+end A401078.P1642227717071450101
+
+namespace A401078
+
+/-- `A151799(a(n-1))+A151799(A151799(a(n-1))-1)` -/
+def P1642227717071450101.Spec : Prop :=
+  ∀ n, P1642227717071450101.a n = A401078 (n + 1)
+
+end A401078
+
+/-! ## A401078.P8694535385630549604
+
+`A000040(A000720(a(n-1)))+A000040(A000720(a(n-1))-1)` with `a(0)=2, a(1)=3`
+
+The canonical program, it is in `Seq.B001.C015`.
+-/
+
+namespace A401078
+
+/-- `A000040(A000720(a(n-1)))+A000040(A000720(a(n-1))-1)` -/
+def P8694535385630549604.Spec : Prop :=
+  ∀ n, P8694535385630549604.a n = A401078 (n + 1)
+
+theorem P8694535385630549604.correct : P8694535385630549604.Spec := by
+  intro n
+  simp only [A401078, Nat.add_sub_cancel]
+
+end A401078
+
 /-! ## A401078.P5343637310916523107
 
 `A151799(a(n-1))+A151799(A151799(a(n-1)))` with `a(0)=2, a(1)=3, a(2)=5, a(3)=8`
@@ -5416,25 +5459,6 @@ namespace A401078
 /-- `A151799(a(n-1))+A151799(A151799(a(n-1)))` -/
 def P5343637310916523107.Spec : Prop :=
   ∀ n, P5343637310916523107.a n = A401078 (n + 1)
-
-end A401078
-
-/-! ## A401078.P8694535385630549604
-
-`A000040(A000720(a(n-1)))+A000040(A000720(a(n-1))-1)` with `a(0)=2, a(1)=3`
-
-The canonical program, it is in `Seq.B001.C015`.
--/
-
-namespace A401078
-
-/-- `A000040(A000720(a(n-1)))+A000040(A000720(a(n-1))-1)` -/
-def P8694535385630549604.Spec : Prop :=
-  ∀ n, P8694535385630549604.a n = A401078 (n + 1)
-
-theorem P8694535385630549604.correct : P8694535385630549604.Spec := by
-  intro n
-  simp only [A401078, Nat.add_sub_cancel]
 
 end A401078
 

@@ -7273,21 +7273,6 @@ end A258783.P4778963241961446996
 The programs for A258785, there is no canonical definition to state claims against.
 -/
 
-/-! ## A258785.P724053198913564792
-
-`(A282782(n+1)+1)%87`
--/
-
-namespace A258785.P724053198913564792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282782 (n + 1) + 1) 87
-
-end
-
-end A258785.P724053198913564792
-
 /-! ## A258785.P6178607363121538139
 
 `A005496(A358021(n))`

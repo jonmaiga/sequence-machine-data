@@ -9708,27 +9708,6 @@ end
 
 end A073764.P6876642229923911901
 
-/-! ## A073764.P8505612019625421638
-
-`Δ[∑[A070297(n)]]`
--/
-
-namespace A073764.P8505612019625421638
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A070297 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A073764.P8505612019625421638
-
 /-! ## A073764.P14305161862710939656
 
 `filter[A070297(n), A185116(#)]`

@@ -4880,27 +4880,6 @@ end
 
 end A052423.P2052698896830371230
 
-/-! ## A052423.P9608074999282370909
-
-`∑[Δ[A289508(A113581(n))]]`
--/
-
-namespace A052423.P9608074999282370909
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289508 (A113581 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A052423.P9608074999282370909
-
 /-! ## A052423.P2346940560974786531
 
 `A328167(A359802(n+1))`
@@ -11943,7 +11922,7 @@ def P5618036047805889539.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P5618036047805889539.correct : P5618036047805889539.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A052482] [A052482.P5618036047805889539.a, A052482.P18303138726562643083.a] [A072863, A072863.P10357116766084414492.a, A176027, A176027.P5107042245820206540.a, A001793, A001793.P3369788768665076817.a]
+  sequence_tactic Tactics.keepers_merged_references [A052482] [A052482.P5618036047805889539.a, A052482.P18303138726562643083.a] [A072863, A072863.P10357116766084414492.a, A176027, A176027.P4612106982334563612.a, A001792, A001792.P8277491211121309808.a]
 
 end A052482
 

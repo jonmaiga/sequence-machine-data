@@ -7428,35 +7428,6 @@ theorem P9613495167303290584.correct : P9613495167303290584.Spec := by
 
 end A105561
 
-/-! ## A105561.P1887666351040220889
-
-`A000837(∑{p}[n+1, 2]/2)+∑{p}[n+1, 2]/2`
--/
-
-namespace A105561.P1887666351040220889
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000837 (SequenceMachineLib.roundAway (((∑ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2)).toNat : ℚ) + ((∑ p ∈ Nat.primeFactors (f2 n), 2 : ℕ) : ℚ) / 2
-
-end
-
-end A105561.P1887666351040220889
-
-namespace A105561
-
-/-- `A000837(∑{p}[n+1, 2]/2)+∑{p}[n+1, 2]/2` -/
-def P1887666351040220889.Spec : Prop :=
-  ∀ n, P1887666351040220889.a n = (A105561 (n + 1) : ℚ)
-
-end A105561
-
 /-! ## A105561.P17279251659047214888
 
 `A002034(A292586(n+1))`
@@ -13209,21 +13180,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105592.P11759188800381172826
-
-/-! ## A105592.P7844015052320509426
-
-`A000262(A000142(A054896(n)))%7`
--/
-
-namespace A105592.P7844015052320509426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000262 (A000142 (A054896 n).toNat).toNat) 7
-
-end
-
-end A105592.P7844015052320509426
 
 /-!
 # A105594: Triangle read by rows: abs(A103447)*A047999 mod 2.

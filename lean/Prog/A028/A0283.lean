@@ -75,8 +75,7 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
-import Seq.B005.C001
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -12249,32 +12248,6 @@ def P9869625992985054143.Spec : Prop :=
 
 end A028375
 
-/-! ## A028375.P3591036720825760941
-
-`∑[a(n-4)]²` with `a(0)=1, a(1)=2, a(2)=4, a(3)=2, a(4)=2`
--/
-
-namespace A028375.P3591036720825760941
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4, 2, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A028375.P3591036720825760941
-
-namespace A028375
-
-/-- `∑[a(n-4)]²` -/
-def P3591036720825760941.Spec : Prop :=
-  ∀ n, (P3591036720825760941.a n : ℤ) = A028375 (n + 1)
-
-end A028375
-
 /-! ## A028375.P15972611779919753438
 
 `record[(2*n-gcd(5, n+2))²]`
@@ -14685,6 +14658,29 @@ namespace A028391
 /-- `∑[char[fp[n-char[n²]]]]` -/
 def P15687077738407732750.Spec : Prop :=
   ∀ n, (P15687077738407732750.a n : ℤ) = A028391 n
+
+end A028391
+
+/-! ## A028391.P17217454383921438690
+
+`n-1-a(a(n-1))+a(a(a(n-1)))` with `a(0)=0`
+-/
+
+namespace A028391.P17217454383921438690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  (n : ℤ) - 1 - a (a (n - 1)).toNat + a (a (a (n - 1)).toNat).toNat
+
+end
+
+end A028391.P17217454383921438690
+
+namespace A028391
+
+/-- `n-1-a(a(n-1))+a(a(a(n-1)))` -/
+def P17217454383921438690.Spec : Prop :=
+  ∀ n, P17217454383921438690.a n = A028391 n
 
 end A028391
 

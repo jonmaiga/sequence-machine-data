@@ -1933,42 +1933,6 @@ end
 
 end A102818.P18182684558069375583
 
-/-! ## A102818.P6062989508223051930
-
-`A000225(∑[A023929(n)]-A000035(n))%4`
--/
-
-namespace A102818.P6062989508223051930
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023929 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000225 (∑ j ∈ Finset.range (n + 1), f1 j - A000035 n).toNat) 4
-
-end
-
-end A102818.P6062989508223051930
-
-/-! ## A102818.P4411724808083253098
-
-`A117707(∑[A023929(n)]-A000035(n))%5`
--/
-
-namespace A102818.P4411724808083253098
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023929 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117707 (∑ j ∈ Finset.range (n + 1), f1 j - A000035 n).toNat) 5
-
-end
-
-end A102818.P4411724808083253098
-
 /-! ## A102818.P3397754272922861064
 
 `A162351(∑[A023929(n)]-A000035(n))%9`

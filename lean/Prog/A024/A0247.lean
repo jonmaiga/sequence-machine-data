@@ -5944,26 +5944,26 @@ def P9617034669250128048.Spec : Prop :=
 
 end A024718
 
-/-! ## A024718.P2489673410452886276
+/-! ## A024718.P13418807068382594621
 
-`a(n-1)+C(2*n-1, n)` with `a(0)=1`
+`a(n-1)+C(2*n-1, n-1)` with `a(0)=1`
 -/
 
-namespace A024718.P2489673410452886276
+namespace A024718.P13418807068382594621
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + Nat.choose ((2 * n : ℤ) - 1).toNat n
+  a (n - 1) + Nat.choose ((2 * n : ℤ) - 1).toNat ((n : ℤ) - 1).toNat
 
 end
 
-end A024718.P2489673410452886276
+end A024718.P13418807068382594621
 
 namespace A024718
 
-/-- `a(n-1)+C(2*n-1, n)` -/
-def P2489673410452886276.Spec : Prop :=
-  ∀ n, (P2489673410452886276.a n : ℤ) = A024718 n
+/-- `a(n-1)+C(2*n-1, n-1)` -/
+def P13418807068382594621.Spec : Prop :=
+  ∀ n, (P13418807068382594621.a n : ℤ) = A024718 n
 
 end A024718
 

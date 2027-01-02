@@ -3865,21 +3865,6 @@ end
 
 end A153843.P3568384617190512150
 
-/-! ## A153843.P4374019867245341485
-
-`(A073304(n)+1+1)%7+1`
--/
-
-namespace A153843.P4374019867245341485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A073304 n + 1 + 1) 7 + 1
-
-end
-
-end A153843.P4374019867245341485
-
 /-! ## A153843.P1328998257140080151
 
 `(A153845(n+1)+1)%7+1`
@@ -3894,36 +3879,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153843.P1328998257140080151
-
-/-! ## A153843.P11410686260339498324
-
-`(A153839(n+1)+1+1)%7+1`
--/
-
-namespace A153843.P11410686260339498324
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153839 (n + 1) + 1 + 1) 7 + 1
-
-end
-
-end A153843.P11410686260339498324
-
-/-! ## A153843.P15731445478688581801
-
-`(A153840(n+1)+1+1+1)%7+1`
--/
-
-namespace A153843.P15731445478688581801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153840 (n + 1) + 1 + 1 + 1) 7 + 1
-
-end
-
-end A153843.P15731445478688581801
 
 /-!
 # A153844: First Sunday in n-th month of 365-day year starting on Friday.
@@ -3976,36 +3931,6 @@ end
 
 end A153844.P17860270738509838635
 
-/-! ## A153844.P3377969806921718305
-
-`(A153840(n+1)+1+1)%7+1`
--/
-
-namespace A153844.P3377969806921718305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153840 (n + 1) + 1 + 1) 7 + 1
-
-end
-
-end A153844.P3377969806921718305
-
-/-! ## A153844.P3538544697730973357
-
-`(7-A189915(n+1)+1+1)%7+1`
--/
-
-namespace A153844.P3538544697730973357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (7 - A189915 (n + 1) + 1 + 1) 7 + 1
-
-end
-
-end A153844.P3538544697730973357
-
 /-!
 # A153845: First Sunday in n-th month of 365-day year starting on Saturday.
 
@@ -4056,36 +3981,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153845.P9827805545414125298
-
-/-! ## A153845.P14465320390819085632
-
-`(7-A189915(n+1)+1)%7+1`
--/
-
-namespace A153845.P14465320390819085632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (7 - A189915 (n + 1) + 1) 7 + 1
-
-end
-
-end A153845.P14465320390819085632
-
-/-! ## A153845.P6447734342522782288
-
-`(7-(A130447(n+1)-1)%7+1)%7+1`
--/
-
-namespace A153845.P6447734342522782288
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (7 - Int.tmod (A130447 (n + 1) - 1) 7 + 1) 7 + 1
-
-end
-
-end A153845.P6447734342522782288
 
 /-!
 # A153847: Number of non-isomorphic connected I-graphs I(n,j,k) on 2n vertices (1<=j,k<=Floor[(n-1)/2]).
@@ -7731,7 +7626,7 @@ def P9659679132918517349.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P9659679132918517349.correct : P9659679132918517349.Spec := by
-  sequence_tactic Tactics.unfold_references [A153877] [A153877.P9659679132918517349.a, A153877.P13800240932847783330.a] [A124518, A124518.P2555978045003690730.a, A131356, A131356.P7041910220000006517.a, A060229, A060229.P2803371139708944737.f1, A060229.P2803371139708944737.f2, A060229.P2803371139708944737.a, A001359, A001359.P8865495035699438537.a, A030433, A030433.P5160408850318071491.a, A077800, A077800.P16009445446139691322.a, A102700, A102700.P373409811137575195.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A153877] [A153877.P9659679132918517349.a, A153877.P13800240932847783330.a] [A124518, A124518.P2555978045003690730.a, A131356, A131356.P7041910220000006517.a, A060229, A060229.P2803371139708944737.f1, A060229.P2803371139708944737.f2, A060229.P2803371139708944737.a, A001359, A001359.P6694703919863420206.a, A030433, A030433.P5160408850318071491.a, A077800, A077800.P16009445446139691322.a, A102700, A102700.P373409811137575195.a] {features := []}
 
 end A153877
 
@@ -10629,33 +10524,6 @@ theorem P7574223097185808105.correct : P7574223097185808105.Spec := by
 
 end A153893
 
-/-! ## A153893.P8505397444972998768
-
-`2-(1-a(n-1)-a(n-1))` with `a(0)=2`
--/
-
-namespace A153893.P8505397444972998768
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
-  2 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A153893.P8505397444972998768
-
-namespace A153893
-
-/-- `2-(1-a(n-1)-a(n-1))` -/
-def P8505397444972998768.Spec : Prop :=
-  ∀ n, P8505397444972998768.a n = A153893 n
-
-/-- Found by the tactic `recursion_induction`. -/
-theorem P8505397444972998768.correct : P8505397444972998768.Spec := by
-  sequence_tactic Tactics.recursion_induction [A153893] [A153893.P8505397444972998768.a, A153893.P14487975062432883580.a] [] {seeds := 1, shifts := [1], recursive := "program"}
-
-end A153893
-
 /-! ## A153893.P2179311505425379477
 
 `∑[A042950(n)]`
@@ -10766,6 +10634,33 @@ namespace A153893
 /-- `A097581(Δ[n²])` -/
 def P11775121739678314289.Spec : Prop :=
   ∀ n, P11775121739678314289.a n = A153893 n
+
+end A153893
+
+/-! ## A153893.P9637492048591320524
+
+`(A000225(n+1)+A000225(n+2))/2`
+-/
+
+namespace A153893.P9637492048591320524
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000225 (n + 1) + A000225 (n + 2) : ℚ) / 2
+
+end
+
+end A153893.P9637492048591320524
+
+namespace A153893
+
+/-- `(A000225(n+1)+A000225(n+2))/2` -/
+def P9637492048591320524.Spec : Prop :=
+  ∀ n, P9637492048591320524.a n = (A153893 n : ℚ)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P9637492048591320524.correct : P9637492048591320524.Spec := by
+  sequence_tactic Tactics.unfold_references [A153893] [A153893.P9637492048591320524.a, A153893.P14487975062432883580.a] [A000225, A000225.P6535533121115206393.a] {features := []}
 
 end A153893
 

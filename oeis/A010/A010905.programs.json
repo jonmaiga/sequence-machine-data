@@ -27,32 +27,6 @@
     },
     {
       "a": "Simon Plouffe",
-      "d": "2025-04-13",
-      "ix": "floor(a(n-1)²/a(n-2))",
-      "mt": 88,
-      "px": [
-        "4",
-        "15",
-        "n",
-        "1",
-        "sub",
-        "a",
-        "²",
-        "n",
-        "2",
-        "sub",
-        "a",
-        "/",
-        "floor"
-      ],
-      "s": "oeis",
-      "tags": [
-        "proven",
-        "definition"
-      ]
-    },
-    {
-      "a": "Simon Plouffe",
       "d": "2026-10-18",
       "ix": "floor(a(n-1)²/a(n-2)+1/2)",
       "mt": 88,

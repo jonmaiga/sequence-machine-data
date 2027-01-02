@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -75,6 +76,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A382501: Lexicographically earliest infinite sequence of positive integers such that, for any given k, every subsequence {a(j), a(j+k), a(j+2k)} (j, k >= 1) is unique.
@@ -237,6 +243,10 @@ namespace A382503
 /-- `∑{d}[n+1, A001700(#-1)]` -/
 def P8114432561908871925.Spec : Prop :=
   ∀ n, P8114432561908871925.a n = A382503 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8114432561908871925.correct : P8114432561908871925.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A382503] [A382503.P8114432561908871925.f1, A382503.P8114432561908871925.a, A382503.P2029795237762869156.f1, A382503.P2029795237762869156.a] [A001700, A001700.P13563887325105027121.a]
 
 end A382503
 

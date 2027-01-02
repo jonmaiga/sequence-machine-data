@@ -11683,35 +11683,6 @@ def P274512626877620238.Spec : Prop :=
 
 end A173562
 
-/-! ## A173562.P9707606386755396904
-
-`∑[∑[a(n-4)]]` with `a(0)=0, a(1)=1, a(2)=2, a(3)=2, a(4)=3`
--/
-
-namespace A173562.P9707606386755396904
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 2, 3] fun n f2 =>
-  f2 (n - 4)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173562.P9707606386755396904
-
-namespace A173562
-
-/-- `∑[∑[a(n-4)]]` -/
-def P9707606386755396904.Spec : Prop :=
-  ∀ n, (P9707606386755396904.a n : ℤ) = A173562 n
-
-end A173562
-
 /-! ## A173562.P6469948233840604071
 
 `record[round((1-n)²+(n-3)/4)]`

@@ -4,29 +4,6 @@
     {
       "a": "Clark Kimberling",
       "d": "2026-10-20",
-      "ix": "floor((-1+sqrt(6))*(n+1))",
-      "mt": 10000,
-      "px": [
-        "1",
-        "neg",
-        "6",
-        "sqrt",
-        "+",
-        "n",
-        "1",
-        "+",
-        "*",
-        "floor"
-      ],
-      "s": "oeis",
-      "tags": [
-        "proven",
-        "definition"
-      ]
-    },
-    {
-      "a": "Clark Kimberling",
-      "d": "2026-10-20",
       "ix": "floor((n+1)*(-1+sqrt(6)))",
       "mt": 10000,
       "px": [

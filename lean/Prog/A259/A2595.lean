@@ -76,9 +76,9 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -6970,25 +6970,25 @@ end A259565.P12195492134294140502
 /-!
 # A259566: Numbers following gaps in the sequence of base-3 numbers that don't contain 0.
 
-The programs for A259566, the canonical program `A259566.P1447897168910659284` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A259566 has offset 1).
+The programs for A259566, the canonical program `A259566.P7071129550902281933` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A259566 has offset 1).
 
 The definition of A259566 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A259566.P1447897168910659284
+/-! ## A259566.P7071129550902281933
 
-`A032924(2*n+1)`
+`A032924(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A259566
 
-/-- `A032924(2*n+1)` -/
-def P1447897168910659284.Spec : Prop :=
-  ∀ n, P1447897168910659284.a n = A259566 (n + 1)
+/-- `A032924(2*(n+1)-1)` -/
+def P7071129550902281933.Spec : Prop :=
+  ∀ n, P7071129550902281933.a n = A259566 (n + 1)
 
-theorem P1447897168910659284.correct : P1447897168910659284.Spec := by
+theorem P7071129550902281933.correct : P7071129550902281933.Spec := by
   intro n
   simp only [A259566, Nat.add_sub_cancel]
 
@@ -7246,9 +7246,9 @@ namespace A259566
 def P3988197869948523727.Spec : Prop :=
   ∀ n, P3988197869948523727.a n = A259566 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P3988197869948523727.correct : P3988197869948523727.Spec := by
-  sequence_tactic Tactics.unfold_references [A259566] [A259566.P3988197869948523727.a, A259566.P1447897168910659284.a] [A032924, A032924.P18310276245285467851.a, A107680, A107680.P2091678372907018845.a, A107681, A107681.P6693878412057773898.a, A000523, A000523.P3314682526375882520.a, A003462, A003462.P13985754852886705544.a, A005836, A005836.P12367569128854000442.a, A062050, A062050.P17235940281182373868.a, A006257, A006257.P11499791249913637549.a] {features := []}
+  sequence_tactic Tactics.unfold_grind_references [A259566] [A259566.P3988197869948523727.a, A259566.P7071129550902281933.a] [A032924, A032924.P18310276245285467851.a, A107680, A107680.P2091678372907018845.a, A107681, A107681.P6693878412057773898.a, A000523, A000523.P3314682526375882520.a, A003462, A003462.P13985754852886705544.a, A005836, A005836.P12367569128854000442.a, A062050, A062050.P17235940281182373868.a, A006257, A006257.P11499791249913637549.a]
 
 end A259566
 

@@ -73,6 +73,7 @@ import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -6170,20 +6171,20 @@ end A112556
 The programs for A112557, there is no canonical definition to state claims against.
 -/
 
-/-! ## A112557.P7858879613634447143
+/-! ## A112557.P11949736176710389129
 
-`A002491(2*n+1)`
+`A002491(2*(n+1)-1)`
 -/
 
-namespace A112557.P7858879613634447143
+namespace A112557.P11949736176710389129
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002491 (2 * n + 1)
+  A002491 (2 * (n + 1) - 1)
 
 end
 
-end A112557.P7858879613634447143
+end A112557.P11949736176710389129
 
 /-! ## A112557.P10455373693669836068
 

@@ -8867,32 +8867,6 @@ theorem P17107468277189144993.correct : P17107468277189144993.Spec := by
 
 end A007875
 
-/-! ## A007875.P10525769471571331379
-
-`ceil(∏{p}[n+1, 2]/2)`
--/
-
-namespace A007875.P10525769471571331379
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2⌉
-
-end
-
-end A007875.P10525769471571331379
-
-namespace A007875
-
-/-- `ceil(∏{p}[n+1, 2]/2)` -/
-def P10525769471571331379.Spec : Prop :=
-  ∀ n, P10525769471571331379.a n = A007875 (n + 1)
-
-end A007875
-
 /-! ## A007875.P4915032372055744702
 
 `2^floor(∑{p}[1+n, root(γ, #)])`

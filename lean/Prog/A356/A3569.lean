@@ -2875,27 +2875,6 @@ end A356958.P15426520557492604475
 The programs for A356959, there is no canonical definition to state claims against.
 -/
 
-/-! ## A356959.P14167148719116395886
-
-`∑[∑{p}[A128066(n+1)+A006666(n+4), 2]]`
--/
-
-namespace A356959.P14167148719116395886
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128066 (n + 1) + A006666 (n + 4)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f2 n).natAbs, 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A356959.P14167148719116395886
-
 /-! ## A356959.P8150157492211161870
 
 `∑[A000120(A063438(n+5)*A238874(2*(n+1)))]`

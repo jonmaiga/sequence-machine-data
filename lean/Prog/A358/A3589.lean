@@ -2358,29 +2358,6 @@ end
 
 end A358973.P5678680069476741930
 
-/-! ## A358973.P1050118146001304668
-
-`comp[comp[A229109(n+1)]]`
--/
-
-namespace A358973.P1050118146001304668
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229109 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A358973.P1050118146001304668
-
 /-! ## A358973.P8554196747294975947
 
 `eq[1, char[A083399(n+1)+n]]`

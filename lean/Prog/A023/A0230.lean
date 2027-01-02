@@ -88,7 +88,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.offset_window_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -2476,29 +2475,6 @@ def P1398771566615799062.Spec : Prop :=
 
 end A023022
 
-/-! ## A023022.P8433259714919931846
-
-`floor(2*(A000010(n+1+1)+1)/4)`
--/
-
-namespace A023022.P8433259714919931846
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(2 * (A000010 (n + 1 + 1) + 1) : ℚ) / 4⌋
-
-end
-
-end A023022.P8433259714919931846
-
-namespace A023022
-
-/-- `floor(2*(A000010(n+1+1)+1)/4)` -/
-def P8433259714919931846.Spec : Prop :=
-  ∀ n, P8433259714919931846.a n = A023022 (n + 2)
-
-end A023022
-
 /-! ## A023022.P8530318410830503689
 
 `floor((A000010(C(n+2, n+1))+1)/2)`
@@ -4701,30 +4677,26 @@ theorem P2024305109934024373.correct : P2024305109934024373.Spec := by
 
 end A023039
 
-/-! ## A023039.P118512503637412757
+/-! ## A023039.P16402906971785068330
 
-`A167808(6*n+1)-A167808(6*n)`
+`2*A167808(6*n+1)-A167808(6*n+3)`
 -/
 
-namespace A023039.P118512503637412757
+namespace A023039.P16402906971785068330
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167808 (6 * n + 1) - A167808 (6 * n)
+  2 * A167808 (6 * n + 1) - A167808 (6 * n + 3)
 
 end
 
-end A023039.P118512503637412757
+end A023039.P16402906971785068330
 
 namespace A023039
 
-/-- `A167808(6*n+1)-A167808(6*n)` -/
-def P118512503637412757.Spec : Prop :=
-  ∀ n, P118512503637412757.a n = A023039 n
-
-/-- Found by the tactic `offset_window_closers_references`. -/
-theorem P118512503637412757.correct : P118512503637412757.Spec := by
-  sequence_tactic Tactics.offset_window_closers_references [A023039] [A023039.P118512503637412757.a, A023039.P14731286994540858419.a] [A167808, A167808.P16028297521266122094.a]
+/-- `2*A167808(6*n+1)-A167808(6*n+3)` -/
+def P16402906971785068330.Spec : Prop :=
+  ∀ n, P16402906971785068330.a n = A023039 n
 
 end A023039
 

@@ -44,6 +44,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -5390,16 +5391,16 @@ end A349135.P13445885259968972604
 /-!
 # A349136: Möbius transform of Kimberling's paraphrase, A003602.
 
-The programs for A349136, the canonical program `A349136.P665510647861232205` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349136 has offset 1).
+The programs for A349136, the canonical program `A349136.P665510647861232205` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349136 has offset 1).
 
-The definition of A349136 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A349136 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A349136.P665510647861232205
 
 `∑{d}[n+1, A008683(#)*A003602((n+1)/#)]`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A349136
@@ -5720,7 +5721,7 @@ def P2654361035652288939.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2654361035652288939.correct : P2654361035652288939.Spec := by
-  sequence_tactic Tactics.unfold_references [A349136] [A349136.P2654361035652288939.a, A349136.P665510647861232205.f1, A349136.P665510647861232205.a] [A003602, A003602.P7612175048291952394.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A359164, A359164.P14566603840914614086.a, A110963, A110963.P3344771894533151408.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A349136] [A349136.P2654361035652288939.a, A349136.P665510647861232205.f1, A349136.P665510647861232205.a] [A003602, A003602.P14361908234991488244.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A359164, A359164.P14566603840914614086.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a] {features := []}
 
 end A349136
 
@@ -5891,16 +5892,16 @@ end A349136
 /-!
 # A349137: a(n) = phi(A003602(n)), where A003602 is Kimberling's paraphrase of the binary number system, and phi is Euler totient function.
 
-The programs for A349137, the canonical program `A349137.P16019714478779195286` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349137 has offset 1).
+The programs for A349137, the canonical program `A349137.P16019714478779195286` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349137 has offset 1).
 
-The definition of A349137 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A349137 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A349137.P16019714478779195286
 
 `A000010(A003602(n+1))`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A349137
@@ -6082,16 +6083,16 @@ end A349137
 /-!
 # A349138: Inverse Möbius transform of A349137, where A349137(n) = phi(A003602(n)).
 
-The programs for A349138, the canonical program `A349138.P8801393356759692262` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349138 has offset 1).
+The programs for A349138, the canonical program `A349138.P8801393356759692262` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349138 has offset 1).
 
-The definition of A349138 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A349137, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A349138 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A349138.P8801393356759692262
 
 `∑{d}[n+1, A349137(#)]`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A349138
@@ -6132,7 +6133,7 @@ def P12165860753501048728.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12165860753501048728.correct : P12165860753501048728.Spec := by
-  sequence_tactic Tactics.unfold_references [A349138] [A349138.P12165860753501048728.f1, A349138.P12165860753501048728.a, A349138.P8801393356759692262.f1, A349138.P8801393356759692262.a] [A000010, A000010.P4673923239450215316.a, A003602, A003602.P7612175048291952394.a, A349137, A349137.P16019714478779195286.a, A003557, A003557.P6364735403900941810.a, A110963, A110963.P3344771894533151408.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A349138] [A349138.P12165860753501048728.f1, A349138.P12165860753501048728.a, A349138.P8801393356759692262.f1, A349138.P8801393356759692262.a] [A000010, A000010.P4673923239450215316.a, A003602, A003602.P14361908234991488244.a, A349137, A349137.P16019714478779195286.a, A003557, A003557.P6364735403900941810.a, A025480, A025480.P15873863116418380882.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A006519, A006519.P10435570611646570274.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A171977, A171977.P14092944863121073856.a] {features := []}
 
 end A349138
 

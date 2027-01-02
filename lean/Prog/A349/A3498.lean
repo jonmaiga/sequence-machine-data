@@ -5384,30 +5384,6 @@ end
 
 end A349864.P1607535513032811525
 
-/-! ## A349864.P10626906099276121396
-
-`A322260(lt[0, ∏{digits}[n, #]])%78`
--/
-
-namespace A349864.P10626906099276121396
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((SequenceMachineLib.digits10 (f3 n)).map fun (x : ℕ) => x).prod
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322260 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)) 78
-
-end
-
-end A349864.P10626906099276121396
-
 /-! ## A349864.P4305447014982285751
 
 `fo[A349278(n+1)-1]+1`

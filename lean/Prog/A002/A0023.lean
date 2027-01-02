@@ -115,7 +115,6 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
-import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
@@ -2960,33 +2959,6 @@ theorem P9680243731451500262.correct : P9680243731451500262.Spec := by
 
 end A002315
 
-/-! ## A002315.P9390850363343287883
-
-`a(n-1)+A003499(n)` with `a(0)=1`
--/
-
-namespace A002315.P9390850363343287883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + A003499 n
-
-end
-
-end A002315.P9390850363343287883
-
-namespace A002315
-
-/-- `a(n-1)+A003499(n)` -/
-def P9390850363343287883.Spec : Prop :=
-  ∀ n, P9390850363343287883.a n = A002315 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P9390850363343287883.correct : P9390850363343287883.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A002315] [A002315.P9390850363343287883.a, A002315.P5084403563182278193.a] [A003499, A003499.P14975825228902094244.a]
-
-end A002315
-
 /-! ## A002315.P8048843455911417276
 
 `2*A046729(n)+(-1)^n`
@@ -3011,6 +2983,33 @@ def P8048843455911417276.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8048843455911417276.correct : P8048843455911417276.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A002315] [A002315.P8048843455911417276.a, A002315.P5084403563182278193.a] [A046729, A046729.P14746519959816745462.a]
+
+end A002315
+
+/-! ## A002315.P5519244651683224630
+
+`5*a(n-1)+A003499(n-1)` with `a(0)=1`
+-/
+
+namespace A002315.P5519244651683224630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  5 * a (n - 1) + A003499 (n - 1)
+
+end
+
+end A002315.P5519244651683224630
+
+namespace A002315
+
+/-- `5*a(n-1)+A003499(n-1)` -/
+def P5519244651683224630.Spec : Prop :=
+  ∀ n, P5519244651683224630.a n = A002315 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5519244651683224630.correct : P5519244651683224630.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A002315] [A002315.P5519244651683224630.a, A002315.P5084403563182278193.a] [A003499, A003499.P14975825228902094244.a]
 
 end A002315
 
@@ -11102,33 +11101,6 @@ The programs for A002378, the canonical program `A002378.P6342434596694243671` i
 
 The definition of A002378 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n+1)` (program `A002378.P6342434596694243671`, by `A002378.P6342434596694243671.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A002378.P13541573934119374444
-
-`(n+1)*n`
--/
-
-namespace A002378.P13541573934119374444
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) * n
-
-end
-
-end A002378.P13541573934119374444
-
-namespace A002378
-
-/-- `(n+1)*n` -/
-def P13541573934119374444.Spec : Prop :=
-  ∀ n, (P13541573934119374444.a n : ℤ) = A002378 n
-
-/-- Found by the tactic `unfold_ring`. -/
-theorem P13541573934119374444.correct : P13541573934119374444.Spec := by
-  sequence_tactic Tactics.unfold_ring [A002378] [A002378.P13541573934119374444.a, A002378.P6342434596694243671.a] []
-
-end A002378
 
 /-! ## A002378.P6342434596694243671
 

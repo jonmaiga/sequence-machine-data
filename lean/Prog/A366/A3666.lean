@@ -1568,21 +1568,6 @@ end A366613
 The programs for A366614, there is no canonical definition to state claims against.
 -/
 
-/-! ## A366614.P10453751271708992019
-
-`A000389(A131689(2*n+3))%5`
--/
-
-namespace A366614.P10453751271708992019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000389 (A131689 (2 * n + 3)).toNat) 5
-
-end
-
-end A366614.P10453751271708992019
-
 /-! ## A366614.P5101922315279347524
 
 `A031346(A031346(3*n+2)*A226513(2*n+3))`

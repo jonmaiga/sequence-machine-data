@@ -82,6 +82,7 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
@@ -3999,7 +4000,7 @@ end A228326.P14466584155103479413
 /-!
 # A228329: a(n) = Sum_{k=0..n} (k+1)^2*T(n,k)^2 where T(n,k) is the Catalan triangle A039598.
 
-The programs for A228329, the canonical program `A228329.P18294392692715026064` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228329 has offset 0).
+The programs for A228329, the canonical program `A228329.P2498032027723471646` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228329 has offset 0).
 
 The definition of A228329 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4007,15 +4008,27 @@ The definition of A228329 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A228329.P18294392692715026064
 
 `A051960(2*n)/2`
-
-The canonical program, it is in `Seq.B002.C005`.
 -/
+
+namespace A228329.P18294392692715026064
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A051960 (2 * n) : ℚ) / 2
+
+end
+
+end A228329.P18294392692715026064
 
 namespace A228329
 
 /-- `A051960(2*n)/2` -/
 def P18294392692715026064.Spec : Prop :=
   ∀ n, P18294392692715026064.a n = (A228329 n : ℚ)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P18294392692715026064.correct : P18294392692715026064.Spec := by
+  sequence_tactic Tactics.unfold_references [A228329] [A228329.P18294392692715026064.a, A228329.P2498032027723471646.a] [A000108, A000108.P17551949696095299361.a, A051960, A051960.P10716721964516503449.a] {features := []}
 
 end A228329
 
@@ -4117,23 +4130,19 @@ end A228329
 /-! ## A228329.P2498032027723471646
 
 `A000108(2*n)*(3*n+1)`
+
+The canonical program, it is in `Seq.B001.C010`.
 -/
-
-namespace A228329.P2498032027723471646
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000108 (2 * n) * (3 * n + 1 : ℤ)
-
-end
-
-end A228329.P2498032027723471646
 
 namespace A228329
 
 /-- `A000108(2*n)*(3*n+1)` -/
 def P2498032027723471646.Spec : Prop :=
   ∀ n, P2498032027723471646.a n = A228329 n
+
+theorem P2498032027723471646.correct : P2498032027723471646.Spec := by
+  intro n
+  simp only [A228329]
 
 end A228329
 

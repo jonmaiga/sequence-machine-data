@@ -4246,52 +4246,27 @@ end A290058.P9850207720004849035
 /-!
 # A290059: a(n) = binomial(2*prime(n)-1, prime(n)-1) where prime(n) is the n-th prime.
 
-The programs for A290059, the canonical program `A290059.P1064016935964577377` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A290059 has offset 1).
+The programs for A290059, the canonical program `A290059.P732817892091556479` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A290059 has offset 1).
 
-The definition of A290059 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*A000040(n+1)-1, A000040(n+1))` (program `A290059.P1064016935964577377`, by `A290059.P1064016935964577377.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A290059 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*A000040(n+1)-1, A000040(n+1)-1)` (program `A290059.P732817892091556479`, by `A290059.P732817892091556479.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A290059.P1064016935964577377
+/-! ## A290059.P732817892091556479
 
-`C(2*A000040(n+1)-1, A000040(n+1))`
+`C(2*A000040(n+1)-1, A000040(n+1)-1)`
 
 The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A290059
 
-/-- `C(2*A000040(n+1)-1, A000040(n+1))` -/
-def P1064016935964577377.Spec : Prop :=
-  ∀ n, (P1064016935964577377.a n : ℤ) = A290059 (n + 1)
-
-theorem P1064016935964577377.correct : P1064016935964577377.Spec := by
-  intro n
-  simp only [A290059, Nat.add_sub_cancel]
-
-end A290059
-
-/-! ## A290059.P732817892091556479
-
-`C(2*A000040(n+1)-1, A000040(n+1)-1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A290059.P732817892091556479
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (2 * A000040 (n + 1) - 1).toNat (A000040 (n + 1) - 1).toNat
-
-end
-
-end A290059.P732817892091556479
-
-namespace A290059
-
 /-- `C(2*A000040(n+1)-1, A000040(n+1)-1)` -/
 def P732817892091556479.Spec : Prop :=
   ∀ n, (P732817892091556479.a n : ℤ) = A290059 (n + 1)
+
+theorem P732817892091556479.correct : P732817892091556479.Spec := by
+  intro n
+  simp only [A290059, Nat.add_sub_cancel]
 
 end A290059
 
@@ -4376,6 +4351,29 @@ namespace A290059
 /-- `A001700(A006093(n+1))` -/
 def P6775165276478917365.Spec : Prop :=
   ∀ n, P6775165276478917365.a n = A290059 (n + 1)
+
+end A290059
+
+/-! ## A290059.P1064016935964577377
+
+`C(2*A000040(n+1)-1, A000040(n+1))`
+-/
+
+namespace A290059.P1064016935964577377
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (2 * A000040 (n + 1) - 1).toNat (A000040 (n + 1)).toNat
+
+end
+
+end A290059.P1064016935964577377
+
+namespace A290059
+
+/-- `C(2*A000040(n+1)-1, A000040(n+1))` -/
+def P1064016935964577377.Spec : Prop :=
+  ∀ n, (P1064016935964577377.a n : ℤ) = A290059 (n + 1)
 
 end A290059
 
@@ -7163,7 +7161,7 @@ end A290074
 /-!
 # A290075: Number of monomials in c(n) where c(1) = x, c(2) = y, c(n+2) = c(n+1) + c(n)^2.
 
-The programs for A290075, the canonical program `A290075.P3657318124371409779` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A290075 has offset 1).
+The programs for A290075, the canonical program `A290075.P3657318124371409779` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A290075 has offset 1).
 
 The definition of A290075 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7172,7 +7170,7 @@ The definition of A290075 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x-2x^2+x^3-x^4)/(1-2x-2x^2+4x^3))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A290075
@@ -9011,20 +9009,20 @@ end A290081
 The programs for A290083, there is no canonical definition to state claims against.
 -/
 
-/-! ## A290083.P11376836927101800920
+/-! ## A290083.P2503114379946845125
 
-`A289626(2*n+1)`
+`A289626(2*(n+1)-1)`
 -/
 
-namespace A290083.P11376836927101800920
+namespace A290083.P2503114379946845125
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A289626 (2 * n + 1)
+  A289626 (2 * (n + 1) - 1)
 
 end
 
-end A290083.P11376836927101800920
+end A290083.P2503114379946845125
 
 /-! ## A290083.P2866105835243348964
 

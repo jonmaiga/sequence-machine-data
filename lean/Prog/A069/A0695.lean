@@ -3965,35 +3965,6 @@ def P7215122299139599652.Spec : Prop :=
 
 end A069532
 
-/-! ## A069532.P17348988136838578157
-
-`∑[Δ[A205960(n+1)]]`
--/
-
-namespace A069532.P17348988136838578157
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A205960 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A069532.P17348988136838578157
-
-namespace A069532
-
-/-- `∑[Δ[A205960(n+1)]]` -/
-def P17348988136838578157.Spec : Prop :=
-  ∀ n, P17348988136838578157.a n = A069532 (n + 1)
-
-end A069532
-
 /-! ## A069532.P4509119666141412193
 
 `xor(1, A205960(A020725(n+1)))`
@@ -9729,21 +9700,6 @@ end A069580
 
 The programs for A069581, there is no canonical definition to state claims against.
 -/
-
-/-! ## A069581.P12191603280974646545
-
-`A045315(A290064(n))%5`
--/
-
-namespace A069581.P12191603280974646545
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A045315 (A290064 n).toNat) 5
-
-end
-
-end A069581.P12191603280974646545
 
 /-! ## A069581.P1419891565668097044
 

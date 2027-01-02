@@ -39,7 +39,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -1176,7 +1175,7 @@ end A250619.P5119442436733335601
 /-!
 # A250621: a(n) = floor(n*log(prime(n))).
 
-The programs for A250621, the canonical program `A250621.P17073922274883011414` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250621 has offset 1).
+The programs for A250621, the canonical program `A250621.P17073922274883011414` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250621 has offset 1).
 
 The definition of A250621 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)*log(A000040(n+1)))` (program `A250621.P17073922274883011414`, by `A250621.P17073922274883011414.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1185,7 +1184,7 @@ The definition of A250621 is `verified`: the Lean definition is proven equivalen
 
 `floor((n+1)*log(A000040(n+1)))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250621
@@ -3249,7 +3248,7 @@ end A250651.P14436990235196666388
 /-!
 # A250652: Number of (n+1)X(n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250652, the canonical program `A250652.P6248837234100144830` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250652 has offset 1).
+The programs for A250652, the canonical program `A250652.P6248837234100144830` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250652 has offset 1).
 
 The definition of A250652 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 316 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3258,7 +3257,7 @@ The definition of A250652 is `conjectured`: the Lean definition is a formula tha
 
 `(n+2)*A047859(n+1)+1`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A250652

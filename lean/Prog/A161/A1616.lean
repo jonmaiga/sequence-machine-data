@@ -100,6 +100,7 @@ import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
+import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction_references
 import Tactics.unfold_references
@@ -4527,25 +4528,25 @@ end A161625
 /-!
 # A161626: Sum of all numbers from 2*n-1 up to prime(n).
 
-The programs for A161626, the canonical program `A161626.P12773892105089373629` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161626 has offset 1).
+The programs for A161626, the canonical program `A161626.P2343580928814324200` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161626 has offset 1).
 
 The definition of A161626 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A161626.P12773892105089373629
+/-! ## A161626.P2343580928814324200
 
-`A000217(A000040(n+1))-A000217(2*n)`
+`A000217(A000040(n+1))-A000217(2*(n+1)-2)`
 
 The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A161626
 
-/-- `A000217(A000040(n+1))-A000217(2*n)` -/
-def P12773892105089373629.Spec : Prop :=
-  ∀ n, P12773892105089373629.a n = A161626 (n + 1)
+/-- `A000217(A000040(n+1))-A000217(2*(n+1)-2)` -/
+def P2343580928814324200.Spec : Prop :=
+  ∀ n, P2343580928814324200.a n = A161626 (n + 1)
 
-theorem P12773892105089373629.correct : P12773892105089373629.Spec := by
+theorem P2343580928814324200.correct : P2343580928814324200.Spec := by
   intro n
   simp only [A161626, Nat.add_sub_cancel]
 
@@ -4577,7 +4578,7 @@ def P15788441630240903688.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P15788441630240903688.correct : P15788441630240903688.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A161626] [A161626.P15788441630240903688.f1, A161626.P15788441630240903688.a, A161626.P12773892105089373629.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A034953, A034953.P12568728140146877898.a]
+  sequence_tactic Tactics.keepers_merged_references [A161626] [A161626.P15788441630240903688.f1, A161626.P15788441630240903688.a, A161626.P2343580928814324200.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A034953, A034953.P12568728140146877898.a]
 
 end A161626
 
@@ -4628,9 +4629,9 @@ namespace A161626
 def P15605438004157898714.Spec : Prop :=
   ∀ n, P15605438004157898714.a n = A161626 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P15605438004157898714.correct : P15605438004157898714.Spec := by
-  sequence_tactic Tactics.unfold_references [A161626] [A161626.P15605438004157898714.a, A161626.P12773892105089373629.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A014105, A014105.P182524374866796289.a, A034953, A034953.P12568728140146877898.a] {features := ["choose"]}
+  sequence_tactic Tactics.keepers_merged_references [A161626] [A161626.P15605438004157898714.a, A161626.P2343580928814324200.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A014105, A014105.P182524374866796289.a, A034953, A034953.P12568728140146877898.a]
 
 end A161626
 
@@ -4680,7 +4681,7 @@ def P6308955645929525952.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6308955645929525952.correct : P6308955645929525952.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A161626] [A161626.P6308955645929525952.a, A161626.P12773892105089373629.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A034953, A034953.P12568728140146877898.a]
+  sequence_tactic Tactics.keepers_merged_references [A161626] [A161626.P6308955645929525952.a, A161626.P2343580928814324200.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A034953, A034953.P12568728140146877898.a]
 
 end A161626
 
@@ -4705,9 +4706,9 @@ namespace A161626
 def P15193044848612723789.Spec : Prop :=
   ∀ n, P15193044848612723789.a n = A161626 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `keepers_merged_references`. -/
 theorem P15193044848612723789.correct : P15193044848612723789.Spec := by
-  sequence_tactic Tactics.unfold_references [A161626] [A161626.P15193044848612723789.a, A161626.P12773892105089373629.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A014105, A014105.P182524374866796289.a] {features := ["choose"]}
+  sequence_tactic Tactics.keepers_merged_references [A161626] [A161626.P15193044848612723789.a, A161626.P2343580928814324200.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A014105, A014105.P182524374866796289.a]
 
 end A161626
 
@@ -4777,6 +4778,10 @@ namespace A161626
 /-- `A000217(A073846(2*(n+1)))-A000217(2*n)` -/
 def P9248178602374685815.Spec : Prop :=
   ∀ n, P9248178602374685815.a n = A161626 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9248178602374685815.correct : P9248178602374685815.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A161626] [A161626.P9248178602374685815.a, A161626.P2343580928814324200.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000217, A000217.P10269402890581615239.a, A073846, A073846.P6597412170005078554.a, A000035, A000035.P2023072528413494694.a, A018252, A018252.P12209368398324920531.a, A059841, A059841.P7264174615531153985.a, A141468, A141468.P3389662916050695948.f1, A141468.P3389662916050695948.a]
 
 end A161626
 

@@ -13776,27 +13776,6 @@ end
 
 end A132177.P12228601477281733842
 
-/-! ## A132177.P10105778117149575290
-
-`∑[Δ[A132176(n+1)]]`
--/
-
-namespace A132177.P10105778117149575290
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132176 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A132177.P10105778117149575290
-
 /-!
 # A132178: Triangle read by rows: T(n,m) is the number of cyclic permutations of [n] in which m of successive numbers add to a prime. 0<=m<=n, read by rows n>=0.
 

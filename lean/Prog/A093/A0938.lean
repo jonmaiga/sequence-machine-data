@@ -375,7 +375,7 @@ def P13984402431684901156.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13984402431684901156.correct : P13984402431684901156.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A093801] [A093801.P13984402431684901156.a, A093801.P12294987091916954248.a] [A000244, A000244.P17162167222172810417.a, A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.keepers_merged_references [A093801] [A093801.P13984402431684901156.a, A093801.P12294987091916954248.a] [A000244, A000244.P17162167222172810417.a, A027383, A027383.P15123048933633255872.a]
 
 end A093801
 
@@ -399,10 +399,6 @@ namespace A093801
 /-- `A027383(2*n)*A038754(2*n)` -/
 def P9995450534606286572.Spec : Prop :=
   ∀ n, P9995450534606286572.a n = A093801 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P9995450534606286572.correct : P9995450534606286572.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A093801] [A093801.P9995450534606286572.a, A093801.P12294987091916954248.a] [A027383, A027383.P10469167402787846246.a, A038754, A038754.P7116722868587840909.a]
 
 end A093801
 
@@ -9011,9 +9007,7 @@ end A093881.P9838905626767056928
 /-!
 # A093882: Sum of all the numbers formed by deleting one digit from n.
 
-The programs for A093882, the canonical program `A093882.P1171904797105100978` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093882 has offset 0).
-
-The definition of A093882 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The programs for A093882, there is no canonical definition to state claims against.
 -/
 
 /-! ## A093882.P11617338443969819076
@@ -9031,14 +9025,6 @@ end
 
 end A093882.P11617338443969819076
 
-namespace A093882
-
-/-- `A053392(n)*A063050(A059995(n)²)` -/
-def P11617338443969819076.Spec : Prop :=
-  ∀ n, P11617338443969819076.a n = A093882 n
-
-end A093882
-
 /-! ## A093882.P13135939823166362584
 
 `A043562(A196222(n))*A053392(n)`
@@ -9054,33 +9040,6 @@ end
 
 end A093882.P13135939823166362584
 
-namespace A093882
-
-/-- `A043562(A196222(n))*A053392(n)` -/
-def P13135939823166362584.Spec : Prop :=
-  ∀ n, P13135939823166362584.a n = A093882 n
-
-end A093882
-
-/-! ## A093882.P1171904797105100978
-
-`A053392(A118759(n))%23`
-
-The canonical program, it is in `Seq.B004.C001`.
--/
-
-namespace A093882
-
-/-- `A053392(A118759(n))%23` -/
-def P1171904797105100978.Spec : Prop :=
-  ∀ n, P1171904797105100978.a n = A093882 n
-
-theorem P1171904797105100978.correct : P1171904797105100978.Spec := by
-  intro n
-  simp only [A093882]
-
-end A093882
-
 /-! ## A093882.P5101725166050590321
 
 `A138953(A118759(n))%A348553(n)`
@@ -9095,14 +9054,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093882.P5101725166050590321
-
-namespace A093882
-
-/-- `A138953(A118759(n))%A348553(n)` -/
-def P5101725166050590321.Spec : Prop :=
-  ∀ n, P5101725166050590321.a n = A093882 n
-
-end A093882
 
 /-!
 # A093883: Product of all possible sums of two distinct numbers taken from among first n natural numbers.

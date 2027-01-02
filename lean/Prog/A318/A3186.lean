@@ -103,7 +103,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers_references
@@ -8676,29 +8675,6 @@ def P129709043098510020.Spec : Prop :=
 
 end A318671
 
-/-! ## A318671.P1209387604052485845
-
-`A399450(2^val(n+1, 2))%16`
--/
-
-namespace A318671.P1209387604052485845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A399450 (2 ^ SequenceMachineLib.valuation (n + 1) 2)) 16
-
-end
-
-end A318671.P1209387604052485845
-
-namespace A318671
-
-/-- `A399450(2^val(n+1, 2))%16` -/
-def P1209387604052485845.Spec : Prop :=
-  ∀ n, P1209387604052485845.a n = A318671 (n + 1)
-
-end A318671
-
 /-! ## A318671.P7701538843083426273
 
 `C(11, A028240((n+1)/∏{p}[n+1, #]))`
@@ -8771,29 +8747,6 @@ namespace A318671
 /-- `xor(1, A321936(A006519(n+1)))` -/
 def P14125471566173144959.Spec : Prop :=
   ∀ n, P14125471566173144959.a n = A318671 (n + 1)
-
-end A318671
-
-/-! ## A318671.P2070433548160809626
-
-`A227345(A318472(n+1))%31`
--/
-
-namespace A318671.P2070433548160809626
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A227345 (A318472 (n + 1)).toNat) 31
-
-end
-
-end A318671.P2070433548160809626
-
-namespace A318671
-
-/-- `A227345(A318472(n+1))%31` -/
-def P2070433548160809626.Spec : Prop :=
-  ∀ n, P2070433548160809626.a n = A318671 (n + 1)
 
 end A318671
 

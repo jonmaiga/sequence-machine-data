@@ -3666,9 +3666,9 @@ end A287955.P12160000865875682884
 /-!
 # A287957: Table read by antidiagonals: T(n, k) = greatest common recursive divisor of n and k; n > 0 and k > 0.
 
-The programs for A287957, the canonical program `A287957.P9450790223427472973` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287957 has offset 1).
+The programs for A287957, the canonical program `A287957.P12765917293060448460` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287957 has offset 1).
 
-The definition of A287957 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 174 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A287957 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 141 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A287957.P12184979664141949590
@@ -3694,45 +3694,22 @@ def P12184979664141949590.Spec : Prop :=
 
 end A287957
 
-/-! ## A287957.P9450790223427472973
+/-! ## A287957.P12765917293060448460
 
-`gcd(A000217(A132411(n)), A003989(n+1))`
+`gcd(A003989(n+1), A005843(C(n+1, 2)))`
 
 The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287957
 
-/-- `gcd(A000217(A132411(n)), A003989(n+1))` -/
-def P9450790223427472973.Spec : Prop :=
-  ∀ n, (P9450790223427472973.a n : ℤ) = A287957 (n + 1)
-
-theorem P9450790223427472973.correct : P9450790223427472973.Spec := by
-  intro n
-  simp only [A287957, Nat.add_sub_cancel]
-
-end A287957
-
-/-! ## A287957.P12765917293060448460
-
-`gcd(A003989(n+1), A005843(C(n+1, 2)))`
--/
-
-namespace A287957.P12765917293060448460
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A003989 (n + 1)) (A005843 (Nat.choose (n + 1) 2))
-
-end
-
-end A287957.P12765917293060448460
-
-namespace A287957
-
 /-- `gcd(A003989(n+1), A005843(C(n+1, 2)))` -/
 def P12765917293060448460.Spec : Prop :=
   ∀ n, (P12765917293060448460.a n : ℤ) = A287957 (n + 1)
+
+theorem P12765917293060448460.correct : P12765917293060448460.Spec := by
+  intro n
+  simp only [A287957, Nat.add_sub_cancel]
 
 end A287957
 

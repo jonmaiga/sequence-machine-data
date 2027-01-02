@@ -5506,50 +5506,53 @@ end A353549.P8149623661658482773
 /-!
 # A353551: a(n) = Sum_{k=1..n} tau(k^3), where tau is the number of divisors function A000005.
 
-The programs for A353551, the canonical program `A353551.P17926714260761727250` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353551 has offset 0).
+The programs for A353551, the canonical program `A353551.P16227471318475087841` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353551 has offset 0).
 
 The definition of A353551 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A353551.P17926714260761727250
+/-! ## A353551.P16227471318475087841
 
-`∑[A048785(n)]`
+`a(n-1)+A048785(n)` with `a(0)=0`
 
 The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A353551
 
-/-- `∑[A048785(n)]` -/
-def P17926714260761727250.Spec : Prop :=
-  ∀ n, P17926714260761727250.a n = A353551 n
+/-- `a(n-1)+A048785(n)` -/
+def P16227471318475087841.Spec : Prop :=
+  ∀ n, P16227471318475087841.a n = A353551 n
 
-theorem P17926714260761727250.correct : P17926714260761727250.Spec := by
+theorem P16227471318475087841.correct : P16227471318475087841.Spec := by
   intro n
   simp only [A353551]
 
 end A353551
 
-/-! ## A353551.P16227471318475087841
+/-! ## A353551.P17926714260761727250
 
-`a(n-1)+A048785(n)` with `a(0)=0`
+`∑[A048785(n)]`
 -/
 
-namespace A353551.P16227471318475087841
+namespace A353551.P17926714260761727250
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  a (n - 1) + A048785 n
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048785 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A353551.P16227471318475087841
+end A353551.P17926714260761727250
 
 namespace A353551
 
-/-- `a(n-1)+A048785(n)` -/
-def P16227471318475087841.Spec : Prop :=
-  ∀ n, P16227471318475087841.a n = A353551 n
+/-- `∑[A048785(n)]` -/
+def P17926714260761727250.Spec : Prop :=
+  ∀ n, P17926714260761727250.a n = A353551 n
 
 end A353551
 

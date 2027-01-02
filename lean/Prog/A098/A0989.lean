@@ -80,7 +80,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1590,7 +1589,7 @@ end A098904
 /-!
 # A098905: Odd numbers whose number of distinct prime factors is positive and even.
 
-The programs for A098905, the canonical program `A098905.P4396143342972297058` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098905 has offset 1).
+The programs for A098905, the canonical program `A098905.P4396143342972297058` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098905 has offset 1).
 
 The definition of A098905 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5123 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1710,7 +1709,7 @@ end A098905
 
 `lt[1, A349447(n+1)]+1`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A098905

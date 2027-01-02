@@ -22,7 +22,7 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C011
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -2627,7 +2627,7 @@ end A389079
 /-!
 # A389080: a(n) = gcd(sigma(n), A048250(n)), where sigma is the sum of divisors and A048250 is the sum of squarefree divisors.
 
-The programs for A389080, the canonical program `A389080.P12360607333665655040` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389080 has offset 1).
+The programs for A389080, the canonical program `A389080.P12360607333665655040` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389080 has offset 1).
 
 The definition of A389080 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(A000203(n+1), A048250(n+1))` (program `A389080.P12360607333665655040`, by `A389080.P12360607333665655040.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2682,7 +2682,7 @@ end A389080
 
 `gcd(A000203(n+1), A048250(n+1))`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A389080
@@ -3385,7 +3385,7 @@ end A389090
 /-!
 # A389091: Sum over i of the i-th digit of n raised to the i-th power.
 
-The programs for A389091, the canonical program `A389091.P14868467851524757618` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389091 has offset 0).
+The programs for A389091, the canonical program `A389091.P14868467851524757618` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A389091 has offset 0).
 
 The definition of A389091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3417,7 +3417,7 @@ end A389091
 
 `A000030(n)+A217657(A051022(n))²`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A389091

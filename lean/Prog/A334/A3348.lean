@@ -47,6 +47,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -6445,39 +6446,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334889.P259008077260977780
-
-/-! ## A334889.P12986952031305602884
-
-`∑[A258665(n+1)]%4`
--/
-
-namespace A334889.P12986952031305602884
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A258665 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 4
-
-end
-
-end A334889.P12986952031305602884
-
-/-! ## A334889.P12642598277723124452
-
-`(A022163(n+1)-(n+1))%4`
--/
-
-namespace A334889.P12642598277723124452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A022163 (n + 1) - (n + 1 : ℤ)) 4
-
-end
-
-end A334889.P12642598277723124452
 
 /-! ## A334889.P2424005291838750344
 

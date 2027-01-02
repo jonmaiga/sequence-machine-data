@@ -9658,50 +9658,27 @@ end A123065.P14947516105662661607
 /-!
 # A123066: (Number of numbers <= n with an odd number of distinct prime factors) - (number of numbers <= n with an even number of distinct prime factors).
 
-The programs for A123066, the canonical program `A123066.P14180337922816220731` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123066 has offset 1).
+The programs for A123066, the canonical program `A123066.P9457681016505827767` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123066 has offset 1).
 
 The definition of A123066 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A123066.P14180337922816220731
-
-`1-∑[∏{p}[n+1, -1]]`
-
-The canonical program, it is in `Seq.B000.C021`.
--/
-
-namespace A123066
-
-/-- `1-∑[∏{p}[n+1, -1]]` -/
-def P14180337922816220731.Spec : Prop :=
-  ∀ n, P14180337922816220731.a n = A123066 (n + 1)
-
-theorem P14180337922816220731.correct : P14180337922816220731.Spec := by
-  intro n
-  simp only [A123066, Nat.add_sub_cancel]
-
-end A123066
-
 /-! ## A123066.P9457681016505827767
 
 `1-A174863(1+n)`
+
+The canonical program, it is in `Seq.B002.C003`.
 -/
-
-namespace A123066.P9457681016505827767
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 - A174863 (1 + n)
-
-end
-
-end A123066.P9457681016505827767
 
 namespace A123066
 
 /-- `1-A174863(1+n)` -/
 def P9457681016505827767.Spec : Prop :=
   ∀ n, P9457681016505827767.a n = A123066 (n + 1)
+
+theorem P9457681016505827767.correct : P9457681016505827767.Spec := by
+  intro n
+  simp only [A123066, Nat.add_sub_cancel]
 
 end A123066
 

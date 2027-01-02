@@ -9425,24 +9425,6 @@ end
 
 end A344982.P3761215004958297741
 
-/-! ## A344982.P18392441222566995777
-
-`A002064(∑{e}[A000032(n+5), #])%3`
--/
-
-namespace A344982.P18392441222566995777
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000032 (n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002064 (∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p)) 3
-
-end
-
-end A344982.P18392441222566995777
-
 /-! ## A344982.P15826278060272030665
 
 `A267860(A001891(n))`

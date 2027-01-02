@@ -9877,7 +9877,7 @@ end A355990
 /-!
 # A355991: a(n) = n! * Sum_{k=1..n} 1/(k! * floor(n/k)!).
 
-The programs for A355991, the canonical program `A355991.P1554817518867202707` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355991 has offset 1).
+The programs for A355991, the canonical program `A355991.P1554817518867202707` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355991 has offset 1).
 
 The definition of A355991 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9886,7 +9886,7 @@ The definition of A355991 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)!*∑{#}[n, 1/((#+1)!*floor((n+1)/(#+1))!)]`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A355991

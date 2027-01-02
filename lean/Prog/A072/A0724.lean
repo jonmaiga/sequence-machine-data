@@ -5406,25 +5406,25 @@ end A072450.P16759123485562779317
 /-!
 # A072451: Number of odd terms in the reduced residue system of 2*n-1.
 
-The programs for A072451, the canonical program `A072451.P2994685750961621523` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072451 has offset 1).
+The programs for A072451, the canonical program `A072451.P8600651709535311212` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072451 has offset 1).
 
 The definition of A072451 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A072451.P2994685750961621523
+/-! ## A072451.P8600651709535311212
 
-`A055034(2*n+1)`
+`A055034(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B004.C001`.
 -/
 
 namespace A072451
 
-/-- `A055034(2*n+1)` -/
-def P2994685750961621523.Spec : Prop :=
-  ∀ n, P2994685750961621523.a n = A072451 (n + 1)
+/-- `A055034(2*(n+1)-1)` -/
+def P8600651709535311212.Spec : Prop :=
+  ∀ n, P8600651709535311212.a n = A072451 (n + 1)
 
-theorem P2994685750961621523.correct : P2994685750961621523.Spec := by
+theorem P8600651709535311212.correct : P8600651709535311212.Spec := by
   intro n
   simp only [A072451, Nat.add_sub_cancel]
 
@@ -5554,7 +5554,7 @@ def P14630116509350270354.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P14630116509350270354.correct : P14630116509350270354.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A072451] [A072451.P14630116509350270354.a, A072451.P2994685750961621523.a] [A055034, A055034.P3174201009977773822.a, A062570, A062570.P5428503589991079502.a, A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+  sequence_tactic Tactics.keepers_merged_references [A072451] [A072451.P14630116509350270354.a, A072451.P8600651709535311212.a] [A055034, A055034.P3174201009977773822.a, A062570, A062570.P5428503589991079502.a, A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A072451
 
@@ -6077,20 +6077,20 @@ end A072453.P4716907168609242415
 The programs for A072454, there is no canonical definition to state claims against.
 -/
 
-/-! ## A072454.P13259601913445327766
+/-! ## A072454.P11109619687375534592
 
-`A072106(2*n+1)`
+`A072106(2*(n+1)-1)`
 -/
 
-namespace A072454.P13259601913445327766
+namespace A072454.P11109619687375534592
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072106 (2 * n + 1)
+  A072106 (2 * (n + 1) - 1)
 
 end
 
-end A072454.P13259601913445327766
+end A072454.P11109619687375534592
 
 /-! ## A072454.P13965707449989179702
 

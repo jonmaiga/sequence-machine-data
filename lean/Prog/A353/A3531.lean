@@ -47,7 +47,9 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -55,7 +57,6 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -699,7 +700,7 @@ end A353108.P921211781966770051
 /-!
 # A353109: Array read by antidiagonals: A(n, k) is the digital root of n*k with n >= 0 and k >= 0.
 
-The programs for A353109, the canonical program `A353109.P16770643257705871787` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353109 has offset 0).
+The programs for A353109, the canonical program `A353109.P16770643257705871787` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353109 has offset 0).
 
 The definition of A353109 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -708,7 +709,7 @@ The definition of A353109 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A010888(A004247(n))`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353109
@@ -2878,7 +2879,7 @@ end A353154.P13182811816427971682
 /-!
 # A353157: a(n) is the distance from n to the nearest integer whose binary expansion has no common 1-bits with that of n.
 
-The programs for A353157, the canonical program `A353157.P919380027221779385` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353157 has offset 0).
+The programs for A353157, the canonical program `A353157.P919380027221779385` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353157 has offset 0).
 
 The definition of A353157 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6667 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2887,7 +2888,7 @@ The definition of A353157 is `conjectured`: the Lean definition is a formula tha
 
 `A166079(3*n+2)-(1+n)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353157
@@ -4877,7 +4878,7 @@ end A353182
 /-!
 # A353183: Number of numbers < 10^n in which more than half of the digits are the same.
 
-The programs for A353183, the canonical program `A353183.P432673591326554260` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353183 has offset 1).
+The programs for A353183, the canonical program `A353183.P432673591326554260` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353183 has offset 1).
 
 The definition of A353183 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 129 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4886,7 +4887,7 @@ The definition of A353183 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A353182(1+n)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353183

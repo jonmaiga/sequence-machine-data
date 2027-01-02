@@ -7861,31 +7861,27 @@ end A236191
 /-!
 # A236192: a(n) = |{0 < k < n: p = phi(k) + phi(n-k)/4 + 1, prime(p)^2 + (2*p)^2 and p^2 + (2*prime(p))^2 are all prime}|, where phi(.) is Euler's totient function.
 
-The programs for A236192, the canonical program `A236192.P3828994098142585195` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A236192 has offset 1).
+The programs for A236192, the canonical program `A236192.P12379580505184080103` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A236192 has offset 1).
 
-The definition of A236192 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 121 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A236192 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 146 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A236192.P12379580505184080103
 
 `A025435(lcm(A081290(n), A094918(n+1)))`
+
+The canonical program, it is in `Seq.B006.C001`.
 -/
-
-namespace A236192.P12379580505184080103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A025435 (Int.lcm (A081290 n) (A094918 (n + 1)))
-
-end
-
-end A236192.P12379580505184080103
 
 namespace A236192
 
 /-- `A025435(lcm(A081290(n), A094918(n+1)))` -/
 def P12379580505184080103.Spec : Prop :=
   ∀ n, P12379580505184080103.a n = A236192 (n + 1)
+
+theorem P12379580505184080103.correct : P12379580505184080103.Spec := by
+  intro n
+  simp only [A236192, Nat.add_sub_cancel]
 
 end A236192
 
@@ -8093,25 +8089,6 @@ namespace A236192
 /-- `round(A345798(n+1)/A345778(2*n+1))` -/
 def P17000264388539805029.Spec : Prop :=
   ∀ n, P17000264388539805029.a n = A236192 (n + 1)
-
-end A236192
-
-/-! ## A236192.P3828994098142585195
-
-`A163000(∑[A284938(2*n+5)])%2`
-
-The canonical program, it is in `Seq.B006.C001`.
--/
-
-namespace A236192
-
-/-- `A163000(∑[A284938(2*n+5)])%2` -/
-def P3828994098142585195.Spec : Prop :=
-  ∀ n, P3828994098142585195.a n = A236192 (n + 1)
-
-theorem P3828994098142585195.correct : P3828994098142585195.Spec := by
-  intro n
-  simp only [A236192, Nat.add_sub_cancel]
 
 end A236192
 

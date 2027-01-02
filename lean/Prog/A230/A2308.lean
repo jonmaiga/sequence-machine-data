@@ -7282,52 +7282,6 @@ end
 
 end A230872.P12331276169604405242
 
-/-! ## A230872.P1045363484084624857
-
-`comp[comp[A231330(n)]]`
--/
-
-namespace A230872.P1045363484084624857
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A231330 n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A230872.P1045363484084624857
-
-/-! ## A230872.P5176215217049362948
-
-`comp[comp[A230871(n)]]`
--/
-
-namespace A230872.P5176215217049362948
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A230871 n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A230872.P5176215217049362948
-
 /-!
 # A230873: Numbers that do not appear in A230871.
 

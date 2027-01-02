@@ -1824,27 +1824,8 @@ end A164513
 
 The programs for A164514, the canonical program `A164514.P17971794028303969051` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164514 has offset 1).
 
-The definition of A164514 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A164514 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A164514.P17971794028303969051
-
-`n+floor(sqrt(n+floor(sqrt(n+1))))`
-
-The canonical program, it is in `Seq.B000.C028`.
--/
-
-namespace A164514
-
-/-- `n+floor(sqrt(n+floor(sqrt(n+1))))` -/
-def P17971794028303969051.Spec : Prop :=
-  ∀ n, (P17971794028303969051.a n : ℤ) = A164514 (n + 1)
-
-theorem P17971794028303969051.correct : P17971794028303969051.Spec := by
-  intro n
-  simp only [A164514, Nat.add_sub_cancel]
-
-end A164514
 
 /-! ## A164514.P5243411830619327098
 
@@ -2083,6 +2064,25 @@ namespace A164514
 /-- `fp[n+2-sqrt(n+1)]+1` -/
 def P9275115105551953719.Spec : Prop :=
   ∀ n, (P9275115105551953719.a n : ℤ) = A164514 (n + 1)
+
+end A164514
+
+/-! ## A164514.P17971794028303969051
+
+`n+floor(sqrt(n+floor(sqrt(n+1))))`
+
+The canonical program, it is in `Seq.B000.C028`.
+-/
+
+namespace A164514
+
+/-- `n+floor(sqrt(n+floor(sqrt(n+1))))` -/
+def P17971794028303969051.Spec : Prop :=
+  ∀ n, (P17971794028303969051.a n : ℤ) = A164514 (n + 1)
+
+theorem P17971794028303969051.correct : P17971794028303969051.Spec := by
+  intro n
+  simp only [A164514, Nat.add_sub_cancel]
 
 end A164514
 

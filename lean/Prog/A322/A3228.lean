@@ -59,7 +59,6 @@ import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -731,35 +730,6 @@ namespace A322809
 /-- `A323161(n+2)-1` -/
 def P8650155374521960209.Spec : Prop :=
   ∀ n, P8650155374521960209.a n = A322809 (n + 1)
-
-end A322809
-
-/-! ## A322809.P5985032143351437091
-
-`∑[Δ[A323161(n+1)]]`
--/
-
-namespace A322809.P5985032143351437091
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A323161 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A322809.P5985032143351437091
-
-namespace A322809
-
-/-- `∑[Δ[A323161(n+1)]]` -/
-def P5985032143351437091.Spec : Prop :=
-  ∀ n, P5985032143351437091.a n = A322809 (n + 1)
 
 end A322809
 

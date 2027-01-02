@@ -80,6 +80,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -114,6 +115,7 @@ import Tactics.Generated.unfold_ring
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -276,6 +278,10 @@ namespace A114201
 /-- `A001700(n)*A002696(n+3)` -/
 def P6044973678926584340.Spec : Prop :=
   ∀ n, P6044973678926584340.a n = A114201 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P6044973678926584340.correct : P6044973678926584340.Spec := by
+  sequence_tactic Tactics.unfold_references [A114201] [A114201.P6044973678926584340.a, A114201.P13583936649879565724.a] [A001700, A001700.P13563887325105027121.a, A002696, A002696.P13626081867527226002.a] {features := ["choose"]}
 
 end A114201
 

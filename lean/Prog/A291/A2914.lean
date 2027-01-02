@@ -24,7 +24,6 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C050
@@ -2002,21 +2001,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291438.P3617620937598787681
-
-/-! ## A291438.P1064998100809897895
-
-`A288212(A071274(n+1))%78`
--/
-
-namespace A291438.P1064998100809897895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A288212 (A071274 (n + 1)).toNat) 78
-
-end
-
-end A291438.P1064998100809897895
 
 /-!
 # A291440: a(n) = pi(n^2) - pi(n)^2, where pi(n) = A000720(n).

@@ -6,6 +6,12 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
+/-- A018507: Divisors of 536. -/
+opaque A018507 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A018507.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A018508: Divisors of 539. -/
 opaque A018508 : ℕ → ℤ
 
@@ -24557,6 +24563,12 @@ opaque A025483 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A025483.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A025484: a(0) = 0; a(n) = a(n/5)/5 if n = a(n/5) = 0 (mod 5); a(n) = a(n-1)+1 otherwise. -/
+opaque A025484 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A025484.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A025487: Least integer of each prime signature A124832; also products of primorial numbers A002110. -/
 opaque A025487 : ℕ → ℤ
@@ -59993,16 +60005,4 @@ opaque A036173 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A036173.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A036174: Log base 2 (n) mod 67. -/
-opaque A036174 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A036174.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A036175: Log base 7 (n) mod 71. -/
-opaque A036175 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A036175.provenance : SequenceMachineLib.Provenance := .undefined
 

@@ -3577,7 +3577,7 @@ end A238833
 /-!
 # A238837: Numerators in the enumeration of the rationals by Czyz and Self.
 
-The programs for A238837, the canonical program `A238837.P2652607451931087932` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A238837 has offset 1).
+The programs for A238837, the canonical program `A238837.P2652607451931087932` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A238837 has offset 1).
 
 The definition of A238837 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3724,7 +3724,7 @@ end A238837
 
 `A071766(A063946(n)+1)%(n+1)`
 
-The canonical program, it is in `Seq.B009.C000`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A238837

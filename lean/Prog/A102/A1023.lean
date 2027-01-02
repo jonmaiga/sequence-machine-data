@@ -80,7 +80,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -847,36 +846,6 @@ namespace A102302
 /-- `∑[char[and(n, -3)]]+gcd(2, n)` -/
 def P13878852648828484160.Spec : Prop :=
   ∀ n, (P13878852648828484160.a n : ℤ) = A102302 (n + 7)
-
-end A102302
-
-/-! ## A102302.P7805729056570701308
-
-`∑[a(n-4)]-n` with `a(0)=3, a(1)=1, a(2)=2, a(3)=0`
--/
-
-namespace A102302.P7805729056570701308
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [3, 1, 2, 0] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (n : ℤ)
-
-end
-
-end A102302.P7805729056570701308
-
-namespace A102302
-
-/-- `∑[a(n-4)]-n` -/
-def P7805729056570701308.Spec : Prop :=
-  ∀ n, P7805729056570701308.a n = A102302 (n + 7)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P7805729056570701308.correct : P7805729056570701308.Spec := by
-  sequence_tactic Tactics.keepers_merged [A102302] [A102302.P7805729056570701308.f1, A102302.P7805729056570701308.a, A102302.P8735497514283435530.a] []
 
 end A102302
 
@@ -8109,21 +8078,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102354.P3724868959048002084
-
-/-! ## A102354.P15289744000745043403
-
-`A243287(ceil(A181118(2*n+1)/7)+n)%2`
--/
-
-namespace A102354.P15289744000745043403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A243287 (⌈(A181118 (2 * n + 1) : ℚ) / 7⌉ + (n : ℤ)).toNat) 2
-
-end
-
-end A102354.P15289744000745043403
 
 /-!
 # A102355: Any digit "d" (except the first two) is the absolute difference between x and y -> x=sum of the 2 digits standing immediately to the left of "d", y=sum of the 2 digits standing immediately to the right of "d".

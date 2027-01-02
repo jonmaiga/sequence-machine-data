@@ -902,25 +902,25 @@ end A033503.P13549695939448459553
 /-!
 # A033504: a(n)/4^n is the expected number of tosses of a coin required to obtain n+1 heads or n+1 tails.
 
-The programs for A033504, the canonical program `A033504.P15997400698306141555` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A033504 has offset 0).
+The programs for A033504, the canonical program `A033504.P5347877346274383002` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A033504 has offset 0).
 
 The definition of A033504 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A033504.P15997400698306141555
+/-! ## A033504.P5347877346274383002
 
-`(n+1)*(2^(2*n+1)-C(2*n+1, n))`
+`(n+1)*(2^(2*n+1)-C(2*n+1, n+1))`
 
 The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A033504
 
-/-- `(n+1)*(2^(2*n+1)-C(2*n+1, n))` -/
-def P15997400698306141555.Spec : Prop :=
-  ∀ n, P15997400698306141555.a n = A033504 n
+/-- `(n+1)*(2^(2*n+1)-C(2*n+1, n+1))` -/
+def P5347877346274383002.Spec : Prop :=
+  ∀ n, P5347877346274383002.a n = A033504 n
 
-theorem P15997400698306141555.correct : P15997400698306141555.Spec := by
+theorem P5347877346274383002.correct : P5347877346274383002.Spec := by
   intro n
   simp only [A033504]
 
@@ -975,7 +975,7 @@ def P14502436880253029622.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P14502436880253029622.correct : P14502436880253029622.Spec := by
-  sequence_tactic Tactics.unfold_references [A033504] [A033504.P14502436880253029622.a, A033504.P15997400698306141555.a] [A000346, A000346.P4731855781935229292.a] {features := ["zpow", "choose"]}
+  sequence_tactic Tactics.unfold_references [A033504] [A033504.P14502436880253029622.a, A033504.P5347877346274383002.a] [A000346, A000346.P17608668686047465864.a] {features := ["zpow", "choose"]}
 
 end A033504
 

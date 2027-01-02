@@ -70,7 +70,6 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -3235,27 +3234,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A348873.P278042026372321918
-
-/-!
-# A348874: Decimal expansion of Sum_{k>=0} (-1)^k / (k!)^3.
-
-The programs for A348874, there is no canonical definition to state claims against.
--/
-
-/-! ## A348874.P16350542468019952725
-
-`A239849(A119480(n+5))%5`
--/
-
-namespace A348874.P16350542468019952725
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A239849 (A119480 (n + 5)).toNat) 5
-
-end
-
-end A348874.P16350542468019952725
 
 /-!
 # A348875: G.f. A(x) satisfies: A(x) = 1 / (1 - x - x * A(2*x)).

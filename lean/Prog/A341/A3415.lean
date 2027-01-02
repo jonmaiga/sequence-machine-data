@@ -11190,24 +11190,6 @@ end A341595.P11800347835395825315
 The programs for A341596, there is no canonical definition to state claims against.
 -/
 
-/-! ## A341596.P12388872458866084639
-
-`∏{p}[n+1, 2]-A341592(n+1)`
--/
-
-namespace A341596.P12388872458866084639
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - A341592 (n + 1)
-
-end
-
-end A341596.P12388872458866084639
-
 /-! ## A341596.P12430029852016361572
 
 `A333749(n+1)-char[∏{p}[n, #²]-1]`

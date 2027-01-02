@@ -9468,27 +9468,6 @@ end A111684.P5442463802119051499
 The programs for A111685, there is no canonical definition to state claims against.
 -/
 
-/-! ## A111685.P2273999732804769875
-
-`∑[Δ[A123680(n)]]`
--/
-
-namespace A111685.P2273999732804769875
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123680 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A111685.P2273999732804769875
-
 /-! ## A111685.P13168055897088433441
 
 `A123680(1+n)-1`

@@ -10053,7 +10053,7 @@ end A090770.P18077699139743245546
 /-!
 # A090771: Numbers that are congruent to {1, 9} mod 10.
 
-The programs for A090771, the canonical program `A090771.P16871393916389809469` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090771 has offset 1).
+The programs for A090771, the canonical program `A090771.P16871393916389809469` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090771 has offset 1).
 
 The definition of A090771 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090771.anchor (n : ℕ) (hn : 1 ≤ n) : A090771 n = (Nat.nth (fun k => k % 10 ∈ ({1, 9} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A090.A090771`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10062,7 +10062,7 @@ The definition of A090771 is `verified`: an anchor theorem with a hand-written p
 
 `a(n-2)+10` with `a(0)=1, a(1)=9`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A090771
@@ -10596,7 +10596,7 @@ end A090771
 /-!
 # A090772: Numbers that are congruent to {2, 8} mod 10.
 
-The programs for A090772, the canonical program `A090772.P10942626292826432355` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090772 has offset 1).
+The programs for A090772, the canonical program `A090772.P10942626292826432355` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090772 has offset 1).
 
 The definition of A090772 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090772.anchor (n : ℕ) (hn : 1 ≤ n) : A090772 n = (Nat.nth (fun k => k % 10 ∈ ({2, 8} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A090.A090772`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10605,7 +10605,7 @@ The definition of A090772 is `verified`: an anchor theorem with a hand-written p
 
 `10*n-a(n-1)` with `a(0)=2`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A090772

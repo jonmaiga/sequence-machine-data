@@ -8249,23 +8249,6 @@ end A030067.P16582198741672763568
 The programs for A030068, there is no canonical definition to state claims against.
 -/
 
-/-! ## A030068.P11913513851130766941
-
-`A030067(2*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A030068.P11913513851130766941
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A030067 (2 * n + 1)
-
-end
-
-end A030068.P11913513851130766941
-
 /-! ## A030068.P15607341147481023459
 
 `A030067(2*(n+1)-1)`

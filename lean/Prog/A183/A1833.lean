@@ -57,6 +57,7 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
+import Seq.B003.C002
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C001
@@ -591,6 +592,29 @@ namespace A183300
 /-- `fp[(n+1)*(2*n+1)]+n+1` -/
 def P2158193236334086667.Spec : Prop :=
   ∀ n, (P2158193236334086667.a n : ℤ) = A183300 (n + 1)
+
+end A183300
+
+/-! ## A183300.P11126114595859312738
+
+`A157502(n+1)/2`
+-/
+
+namespace A183300.P11126114595859312738
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A157502 (n + 1) : ℚ) / 2
+
+end
+
+end A183300.P11126114595859312738
+
+namespace A183300
+
+/-- `A157502(n+1)/2` -/
+def P11126114595859312738.Spec : Prop :=
+  ∀ n, P11126114595859312738.a n = (A183300 (n + 1) : ℚ)
 
 end A183300
 
@@ -1214,32 +1238,6 @@ namespace A183302
 /-- `lt[-T(n-1,k-1), 1]` -/
 def P3638842651292107952.Spec : Prop :=
   ∀ n, (P3638842651292107952.a n : ℤ) = A183302 (n + 1)
-
-end A183302
-
-/-! ## A183302.P6439042164337529638
-
-`∑[T(n-2,k-1)]+n` with `a(0)=1`
--/
-
-namespace A183302.P6439042164337529638
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1] fun n f1 =>
-  SequenceMachineLib.triUp2Left f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + n
-
-end
-
-end A183302.P6439042164337529638
-
-namespace A183302
-
-/-- `∑[T(n-2,k-1)]+n` -/
-def P6439042164337529638.Spec : Prop :=
-  ∀ n, (P6439042164337529638.a n : ℤ) = A183302 (n + 1)
 
 end A183302
 

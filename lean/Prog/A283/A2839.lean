@@ -103,7 +103,6 @@ import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
-import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -6374,7 +6373,7 @@ end A283972
 /-!
 # A283973: Numbers n such that A007306(n) = A283986(n); positions of zeros in A283988.
 
-The programs for A283973, the canonical program `A283973.P12202427252811082316` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283973 has offset 1).
+The programs for A283973, the canonical program `A283973.P12202427252811082316` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283973 has offset 1).
 
 The definition of A283973 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1609 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6383,7 +6382,7 @@ The definition of A283973 is `conjectured`: the Lean definition is a formula tha
 
 `lt[A283988(n+1), 1]+1`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A283973
@@ -6618,7 +6617,7 @@ end A283973
 /-!
 # A283974: Numbers n for which A002487(n-1) AND A002487(n) > 0 where AND is bitwise-and (A004198).
 
-The programs for A283974, the canonical program `A283974.P15613839879856830369` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283974 has offset 1).
+The programs for A283974, the canonical program `A283974.P15613839879856830369` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283974 has offset 1).
 
 The definition of A283974 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6627,7 +6626,7 @@ The definition of A283974 is `conjectured`: the Lean definition is a formula tha
 
 `lt[0, A283988(n+1)]+1`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A283974
@@ -6757,10 +6756,6 @@ namespace A283974
 /-- `lt[A283987(n+1), A283986(n+1)]+1` -/
 def P7509536947943099672.Spec : Prop :=
   ∀ n, (P7509536947943099672.a n : ℤ) = A283974 (n + 1)
-
-/-- Found by the tactic `window7_closers_references`. -/
-theorem P7509536947943099672.correct : P7509536947943099672.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A283974] [A283974.P7509536947943099672.f1, A283974.P7509536947943099672.f2, A283974.P7509536947943099672.a, A283974.P15613839879856830369.f1, A283974.P15613839879856830369.f2, A283974.P15613839879856830369.a] [A283986, A283986.P7450117296325847881.a, A283987, A283987.P9700574852503741046.a, A283988, A283988.P2763794539889423270.a, A283976, A283976.P17238727065902708821.a, A283977, A283977.P3008186910418949964.a, A283978, A283978.P12954739794367481226.a, A002487, A002487.P14011177000981426228.a, A295515, A295515.P11785583445350184235.a]
 
 end A283974
 
@@ -9853,10 +9848,6 @@ namespace A283986
 def P1814604173183203931.Spec : Prop :=
   ∀ n, P1814604173183203931.a n = A283986 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P1814604173183203931.correct : P1814604173183203931.Spec := by
-  sequence_tactic Tactics.unfold_references [A283986] [A283986.P1814604173183203931.a, A283986.P7450117296325847881.a] [A283976, A283976.P17238727065902708821.a, A283987, A283987.P9700574852503741046.a, A283988, A283988.P2763794539889423270.a, A283977, A283977.P3008186910418949964.a, A283978, A283978.P12954739794367481226.a, A295515, A295515.P11785583445350184235.a, A002487, A002487.P14011177000981426228.a] {features := []}
-
 end A283986
 
 /-! ## A283986.P1555520351515274188
@@ -9879,6 +9870,10 @@ namespace A283986
 /-- `A007306(n+1)-A283988(n+1)` -/
 def P1555520351515274188.Spec : Prop :=
   ∀ n, P1555520351515274188.a n = A283986 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P1555520351515274188.correct : P1555520351515274188.Spec := by
+  sequence_tactic Tactics.unfold_references [A283986] [A283986.P1555520351515274188.a, A283986.P7450117296325847881.a] [A007306, A007306.P17183682227013142410.a, A283976, A283976.P17238727065902708821.a, A283988, A283988.P11904851650604275439.a, A003602, A003602.P14361908234991488244.a, A295515, A295515.P11785583445350184235.a, A002487, A002487.P14011177000981426228.a, A025480, A025480.P15873863116418380882.a, A006519, A006519.P10435570611646570274.a] {features := []}
 
 end A283986
 
@@ -10068,10 +10063,6 @@ namespace A283986
 def P14546365020746863144.Spec : Prop :=
   ∀ n, P14546365020746863144.a n = A283986 (n + 1)
 
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P14546365020746863144.correct : P14546365020746863144.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A283986] [A283986.P14546365020746863144.a, A283986.P7450117296325847881.a] [A283976, A283976.P17238727065902708821.a, A283977, A283977.P3008186910418949964.a, A283988, A283988.P2763794539889423270.a, A283978, A283978.P12954739794367481226.a, A295515, A295515.P11785583445350184235.a, A002487, A002487.P14011177000981426228.a]
-
 end A283986
 
 /-! ## A283986.P12530896418243590097
@@ -10094,10 +10085,6 @@ namespace A283986
 /-- `A002487(2*n+1)-A283988(n+1)` -/
 def P12530896418243590097.Spec : Prop :=
   ∀ n, P12530896418243590097.a n = A283986 (n + 1)
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P12530896418243590097.correct : P12530896418243590097.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A283986] [A283986.P12530896418243590097.a, A283986.P7450117296325847881.a] [A002487, A002487.P14011177000981426228.a, A283976, A283976.P17238727065902708821.a, A283988, A283988.P2763794539889423270.a, A283978, A283978.P12954739794367481226.a, A295515, A295515.P11785583445350184235.a]
 
 end A283986
 
@@ -10206,10 +10193,6 @@ namespace A283987
 /-- `A283986(n+1)-A283988(n+1)` -/
 def P13113484843698514393.Spec : Prop :=
   ∀ n, P13113484843698514393.a n = A283987 (n + 1)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P13113484843698514393.correct : P13113484843698514393.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A283987] [A283987.P13113484843698514393.a, A283987.P9700574852503741046.a] []
 
 end A283987
 
@@ -10344,10 +10327,6 @@ namespace A283987
 /-- `A283976(2*n+1)-A283988(n+1)` -/
 def P17342578889698498483.Spec : Prop :=
   ∀ n, P17342578889698498483.a n = A283987 (n + 1)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P17342578889698498483.correct : P17342578889698498483.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A283987] [A283987.P17342578889698498483.a, A283987.P9700574852503741046.a] []
 
 end A283987
 
@@ -10646,31 +10625,27 @@ end A283987
 /-!
 # A283988: a(n) = A002487(n-1) AND A002487(n), where AND is bitwise-and (A004198).
 
-The programs for A283988, the canonical program `A283988.P2763794539889423270` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283988 has offset 1).
+The programs for A283988, the canonical program `A283988.P11904851650604275439` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283988 has offset 1).
 
-The definition of A283988 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A283978, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A283988 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A283986, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A283988.P11904851650604275439
 
 `A007306(n+1)-A283986(n+1)`
+
+The canonical program, it is in `Seq.B006.C001`.
 -/
-
-namespace A283988.P11904851650604275439
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007306 (n + 1) - A283986 (n + 1)
-
-end
-
-end A283988.P11904851650604275439
 
 namespace A283988
 
 /-- `A007306(n+1)-A283986(n+1)` -/
 def P11904851650604275439.Spec : Prop :=
   ∀ n, P11904851650604275439.a n = A283988 (n + 1)
+
+theorem P11904851650604275439.correct : P11904851650604275439.Spec := by
+  intro n
+  simp only [A283988, Nat.add_sub_cancel]
 
 end A283988
 
@@ -10694,10 +10669,6 @@ namespace A283988
 /-- `A283986(n+1)-A283987(n+1)` -/
 def P2207824751527369544.Spec : Prop :=
   ∀ n, P2207824751527369544.a n = A283988 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2207824751527369544.correct : P2207824751527369544.Spec := by
-  sequence_tactic Tactics.unfold_references [A283988] [A283988.P2207824751527369544.a, A283988.P2763794539889423270.a] [A283978, A283978.P12954739794367481226.a, A283986, A283986.P7450117296325847881.a, A283987, A283987.P9700574852503741046.a, A002487, A002487.P14011177000981426228.a, A283976, A283976.P17238727065902708821.a, A283977, A283977.P3008186910418949964.a, A295515, A295515.P11785583445350184235.a] {features := []}
 
 end A283988
 
@@ -10727,19 +10698,23 @@ end A283988
 /-! ## A283988.P2763794539889423270
 
 `A283978(2*(n+1)-1)`
-
-The canonical program, it is in `Seq.B004.C003`.
 -/
+
+namespace A283988.P2763794539889423270
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283978 (2 * (n + 1) - 1)
+
+end
+
+end A283988.P2763794539889423270
 
 namespace A283988
 
 /-- `A283978(2*(n+1)-1)` -/
 def P2763794539889423270.Spec : Prop :=
   ∀ n, P2763794539889423270.a n = A283988 (n + 1)
-
-theorem P2763794539889423270.correct : P2763794539889423270.Spec := by
-  intro n
-  simp only [A283988, Nat.add_sub_cancel]
 
 end A283988
 
@@ -10879,10 +10854,6 @@ namespace A283988
 def P9708534165921617902.Spec : Prop :=
   ∀ n, P9708534165921617902.a n = A283988 (n + 1)
 
-/-- Found by the tactic `bitwise_constants`. -/
-theorem P9708534165921617902.correct : P9708534165921617902.Spec := by
-  sequence_tactic Tactics.bitwise_constants [A283988] [A283988.P9708534165921617902.a, A283988.P2763794539889423270.a] []
-
 end A283988
 
 /-! ## A283988.P11790081102243034265
@@ -10905,10 +10876,6 @@ namespace A283988
 /-- `A002487(2*n+1)-A283986(n+1)` -/
 def P11790081102243034265.Spec : Prop :=
   ∀ n, P11790081102243034265.a n = A283988 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11790081102243034265.correct : P11790081102243034265.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A283988] [A283988.P11790081102243034265.a, A283988.P2763794539889423270.a] [A002487, A002487.P14011177000981426228.a, A283978, A283978.P12954739794367481226.a, A283986, A283986.P7450117296325847881.a, A283976, A283976.P17238727065902708821.a, A295515, A295515.P11785583445350184235.a]
 
 end A283988
 
@@ -10933,6 +10900,10 @@ namespace A283988
 def P9970302951977555669.Spec : Prop :=
   ∀ n, P9970302951977555669.a n = A283988 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9970302951977555669.correct : P9970302951977555669.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A283988] [A283988.P9970302951977555669.a, A283988.P11904851650604275439.a] []
+
 end A283988
 
 /-! ## A283988.P18041198505259262286
@@ -10955,10 +10926,6 @@ namespace A283988
 /-- `A283976(2*n+1)-A283987(n+1)` -/
 def P18041198505259262286.Spec : Prop :=
   ∀ n, P18041198505259262286.a n = A283988 (n + 1)
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P18041198505259262286.correct : P18041198505259262286.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A283988] [A283988.P18041198505259262286.a, A283988.P2763794539889423270.a] [A283976, A283976.P17238727065902708821.a, A283978, A283978.P12954739794367481226.a, A283987, A283987.P9700574852503741046.a, A002487, A002487.P14011177000981426228.a, A283977, A283977.P3008186910418949964.a, A295515, A295515.P11785583445350184235.a]
 
 end A283988
 
@@ -10983,10 +10950,6 @@ namespace A283988
 def P12963270586713906980.Spec : Prop :=
   ∀ n, P12963270586713906980.a n = A283988 (n + 1)
 
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P12963270586713906980.correct : P12963270586713906980.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A283988] [A283988.P12963270586713906980.a, A283988.P2763794539889423270.a] [A283977, A283977.P3008186910418949964.a, A283978, A283978.P12954739794367481226.a, A283986, A283986.P7450117296325847881.a, A002487, A002487.P14011177000981426228.a, A283976, A283976.P17238727065902708821.a, A295515, A295515.P11785583445350184235.a]
-
 end A283988
 
 /-! ## A283988.P618782534988396912
@@ -11010,10 +10973,6 @@ namespace A283988
 def P618782534988396912.Spec : Prop :=
   ∀ n, P618782534988396912.a n = A283988 (n + 1)
 
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P618782534988396912.correct : P618782534988396912.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A283988] [A283988.P618782534988396912.a, A283988.P2763794539889423270.a] []
-
 end A283988
 
 /-! ## A283988.P3800521557364098841
@@ -11036,10 +10995,6 @@ namespace A283988
 /-- `A283976(2*n+1)-A283977(2*n+1)` -/
 def P3800521557364098841.Spec : Prop :=
   ∀ n, P3800521557364098841.a n = A283988 (n + 1)
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P3800521557364098841.correct : P3800521557364098841.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A283988] [A283988.P3800521557364098841.a, A283988.P2763794539889423270.a] [A283976, A283976.P17238727065902708821.a, A283977, A283977.P3008186910418949964.a, A283978, A283978.P12954739794367481226.a, A002487, A002487.P14011177000981426228.a, A295515, A295515.P11785583445350184235.a]
 
 end A283988
 

@@ -79,6 +79,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -652,27 +653,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026407.P15400524149793229144
-
-/-! ## A026407.P801415313766672234
-
-`∑[Δ[A026410(n+1)]]`
--/
-
-namespace A026407.P801415313766672234
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A026410 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A026407.P801415313766672234
 
 /-! ## A026407.P15605471115814158331
 
@@ -7371,24 +7351,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026458.P3624314638003313436
-
-/-! ## A026458.P7912232249530039500
-
-`record[A026454(A080513(n-a(2)))]` with `a(0)=3, a(1)=-1, a(2)=0`
--/
-
-namespace A026458.P7912232249530039500
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [3, -1, 0] fun n f1 =>
-  A026454 (A080513 ((n : ℤ) - f1 2).toNat).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A026458.P7912232249530039500
 
 /-! ## A026458.P1524478369408249637
 

@@ -946,9 +946,9 @@ namespace A208902
 def P2035802010848449629.Spec : Prop :=
   ∀ n, P2035802010848449629.a n = A208902 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P2035802010848449629.correct : P2035802010848449629.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A208902] [A208902.P2035802010848449629.a, A208902.P12281074385460721458.a] [A027383, A027383.P10469167402787846246.a]
+  sequence_tactic Tactics.common_recurrence [A208902] [A208902.P2035802010848449629.a, A208902.P12281074385460721458.a] [A027383, A027383.P15123048933633255872.a] {expansion := "canonical", numerator := [2, -4, -4, 12, -4], denominator := [1, -5, 6, 6, -16, 8], common := [1, -5, 6, 6, -16, 8], part := [1, -5, 6, 6, -16, 8], cofactor := [1], base := 5, partial_sum := 0, terms := [[[1, 1], [1, -1, -2, 2], [1, -4, 4], 1, 0, []]]}
 
 end A208902
 
@@ -1002,7 +1002,7 @@ def P1627467594729880660.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1627467594729880660.correct : P1627467594729880660.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A208902] [A208902.P1627467594729880660.a, A208902.P12281074385460721458.a] [A036289, A036289.P13525419631139213940.a, A347789, A347789.P16837584105902591356.a]
+  sequence_tactic Tactics.keepers_merged_references [A208902] [A208902.P1627467594729880660.a, A208902.P12281074385460721458.a] [A036289, A036289.P13525419631139213940.a, A347789, A347789.P15734752240979385133.a]
 
 end A208902
 
@@ -3230,21 +3230,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A208915.P7774633416529454798
-
-/-! ## A208915.P12583511163295566103
-
-`A354220(A098473(n))%27`
--/
-
-namespace A208915.P12583511163295566103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A354220 (A098473 n).toNat) 27
-
-end
-
-end A208915.P12583511163295566103
 
 /-! ## A208915.P15932326507722137630
 

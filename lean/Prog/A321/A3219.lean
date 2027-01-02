@@ -1798,21 +1798,6 @@ end A321925.P553271019553984696
 The programs for A321926, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321926.P17229064913698233659
-
-`A156133(A227873(2*(n+2)))%3`
--/
-
-namespace A321926.P17229064913698233659
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A156133 (A227873 (2 * (n + 2))).toNat) 3
-
-end
-
-end A321926.P17229064913698233659
-
 /-! ## A321926.P14042256041748417184
 
 `A093829(gcd(A127384(n), A127407(n+2)))`
@@ -1944,21 +1929,6 @@ end A321929.P2978648327965335671
 
 The programs for A321930, there is no canonical definition to state claims against.
 -/
-
-/-! ## A321930.P13922947954808906636
-
-`A293019(A337883(n+2))%11`
--/
-
-namespace A321930.P13922947954808906636
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A293019 (A337883 (n + 2)).toNat) 11
-
-end
-
-end A321930.P13922947954808906636
 
 /-! ## A321930.P12067272171138716210
 

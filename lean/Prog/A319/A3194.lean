@@ -116,7 +116,6 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
-import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
@@ -3419,7 +3418,7 @@ end A319430
 /-!
 # A319431: The first differences (A319430) of the tribonacci representation numbers (A003726 or A278038) consists of runs of 1's separated by the terms of the present sequence.
 
-The programs for A319431, the canonical program `A319431.P10212227212782014410` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319431 has offset 1).
+The programs for A319431, the canonical program `A319431.P10212227212782014410` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319431 has offset 1).
 
 The definition of A319431 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8035 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3428,7 +3427,7 @@ The definition of A319431 is `conjectured`: the Lean definition is a formula tha
 
 `A319430(lt[1, A319430(n)])`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A319431
@@ -8523,32 +8522,6 @@ def P15940051223457507952.Spec : Prop :=
 
 end A319451
 
-/-! ## A319451.P17260747808601455674
-
-`∑[a(n-3)]` with `a(0)=0, a(1)=3, a(2)=3, a(3)=6`
--/
-
-namespace A319451.P17260747808601455674
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 3, 3, 6] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A319451.P17260747808601455674
-
-namespace A319451
-
-/-- `∑[a(n-3)]` -/
-def P17260747808601455674.Spec : Prop :=
-  ∀ n, (P17260747808601455674.a n : ℤ) = A319451 n
-
-end A319451
-
 /-! ## A319451.P17731901018466477329
 
 `record[3*(n-val(n+1, 4))]`
@@ -8796,6 +8769,33 @@ theorem P1055727483284078966.correct : P1055727483284078966.Spec := by
 
 end A319451
 
+/-! ## A319451.P18365285566771071078
+
+`4*n-A010872(n)`
+-/
+
+namespace A319451.P18365285566771071078
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (4 * n : ℤ) - A010872 n
+
+end
+
+end A319451.P18365285566771071078
+
+namespace A319451
+
+/-- `4*n-A010872(n)` -/
+def P18365285566771071078.Spec : Prop :=
+  ∀ n, P18365285566771071078.a n = A319451 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P18365285566771071078.correct : P18365285566771071078.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A319451] [A319451.P18365285566771071078.a, A319451.P9408328462750984537.a] [A010872, A010872.P9752549328412734763.a]
+
+end A319451
+
 /-!
 # A319452: Numbers that are congruent to {0, 3, 6, 10} mod 12.
 
@@ -8950,36 +8950,6 @@ namespace A319452
 /-- `Δ[floor(n/4)]+3*n` -/
 def P5666184457227434122.Spec : Prop :=
   ∀ n, P5666184457227434122.a n = A319452 (n + 1)
-
-end A319452
-
-/-! ## A319452.P11825208905096738950
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=3, a(2)=3, a(3)=4, a(4)=2`
--/
-
-namespace A319452.P11825208905096738950
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 3, 3, 4, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A319452.P11825208905096738950
-
-namespace A319452
-
-/-- `∑[a(n-4)]` -/
-def P11825208905096738950.Spec : Prop :=
-  ∀ n, (P11825208905096738950.a n : ℤ) = A319452 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P11825208905096738950.correct : P11825208905096738950.Spec := by
-  sequence_tactic Tactics.keepers_merged [A319452] [A319452.P11825208905096738950.f1, A319452.P11825208905096738950.a, A319452.P8370900397958976137.a] []
 
 end A319452
 

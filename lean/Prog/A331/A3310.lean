@@ -2411,27 +2411,6 @@ end
 
 end A331071.P4759996760015649496
 
-/-! ## A331071.P17592485506388349585
-
-`∑[∑{d}[n+1, A004018(n)²]]`
--/
-
-namespace A331071.P17592485506388349585
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f2 n), A004018 n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A331071.P17592485506388349585
-
 /-! ## A331071.P726331121976315073
 
 `∑[A004018(n)²*Δ[A054519(n)]]`

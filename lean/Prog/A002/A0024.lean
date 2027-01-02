@@ -8552,35 +8552,6 @@ theorem P13967546927220093230.correct : P13967546927220093230.Spec := by
 
 end A002440
 
-/-! ## A002440.P7281997232686548423
-
-`∑[Δ[A007093(n²)]]`
--/
-
-namespace A002440.P7281997232686548423
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007093 (n ^ 2)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A002440.P7281997232686548423
-
-namespace A002440
-
-/-- `∑[Δ[A007093(n²)]]` -/
-def P7281997232686548423.Spec : Prop :=
-  ∀ n, P7281997232686548423.a n = A002440 (n + 1)
-
-end A002440
-
 /-! ## A002440.P13800447900584630890
 
 `record[A007093((1-n)²)]`
@@ -13254,10 +13225,6 @@ namespace A002458
 /-- `A001700(2*n)` -/
 def P10412614072790413872.Spec : Prop :=
   ∀ n, P10412614072790413872.a n = A002458 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P10412614072790413872.correct : P10412614072790413872.Spec := by
-  sequence_tactic Tactics.unfold_references [A002458] [A002458.P10412614072790413872.a, A002458.P4749957331109458579.a] [A001700, A001700.P11212155124506223364.a] {features := ["choose"]}
 
 end A002458
 

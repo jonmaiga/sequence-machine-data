@@ -2205,6 +2205,25 @@ The programs for A038112, the canonical program `A038112.P7295814205829475064` i
 The definition of A038112 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
+/-! ## A038112.P7295814205829475064
+
+`∑{#}[n, C(n+#, #)*C(#, n-#)]`
+
+The canonical program, it is in `Seq.B000.C008`.
+-/
+
+namespace A038112
+
+/-- `∑{#}[n, C(n+#, #)*C(#, n-#)]` -/
+def P7295814205829475064.Spec : Prop :=
+  ∀ n, (P7295814205829475064.a n : ℤ) = A038112 n
+
+theorem P7295814205829475064.correct : P7295814205829475064.Spec := by
+  intro n
+  simp only [A038112]
+
+end A038112
+
 /-! ## A038112.P10499008080187229724
 
 `(n+1)*A001002(n)`
@@ -2225,25 +2244,6 @@ namespace A038112
 /-- `(n+1)*A001002(n)` -/
 def P10499008080187229724.Spec : Prop :=
   ∀ n, P10499008080187229724.a n = A038112 n
-
-end A038112
-
-/-! ## A038112.P7295814205829475064
-
-`∑{#}[n, C(n+#, #)*C(#, n-#)]`
-
-The canonical program, it is in `Seq.B000.C008`.
--/
-
-namespace A038112
-
-/-- `∑{#}[n, C(n+#, #)*C(#, n-#)]` -/
-def P7295814205829475064.Spec : Prop :=
-  ∀ n, (P7295814205829475064.a n : ℤ) = A038112 n
-
-theorem P7295814205829475064.correct : P7295814205829475064.Spec := by
-  intro n
-  simp only [A038112]
 
 end A038112
 
@@ -6945,7 +6945,7 @@ end A038152
 
 The programs for A038153, the canonical program `A038153.P12096564173668940376` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A038153 has offset 1).
 
-The definition of A038153 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A038153 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A038153.P12096564173668940376

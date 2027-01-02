@@ -119,6 +119,7 @@ import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
 import Tactics.Generated.unfold_ring
 import Tactics.Generated.unfold_simp
@@ -6659,50 +6660,50 @@ end A067744
 /-!
 # A067745: Numerator of ((3*n - 2)/(n^(2*n - 1)*(2*n - 1)*4^(n - 1))).
 
-The programs for A067745, the canonical program `A067745.P11467522278281817014` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A067745 has offset 1).
+The programs for A067745, the canonical program `A067745.P1833863516658084481` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A067745 has offset 1).
 
 The definition of A067745 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A067745.P11467522278281817014
+/-! ## A067745.P1833863516658084481
 
-`A000265(3*n+1)`
+`A000265(3*(n+1)-2)`
 
 The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A067745
 
-/-- `A000265(3*n+1)` -/
-def P11467522278281817014.Spec : Prop :=
-  ∀ n, P11467522278281817014.a n = A067745 (n + 1)
+/-- `A000265(3*(n+1)-2)` -/
+def P1833863516658084481.Spec : Prop :=
+  ∀ n, P1833863516658084481.a n = A067745 (n + 1)
 
-theorem P11467522278281817014.correct : P11467522278281817014.Spec := by
+theorem P1833863516658084481.correct : P1833863516658084481.Spec := by
   intro n
   simp only [A067745, Nat.add_sub_cancel]
 
 end A067745
 
-/-! ## A067745.P16288951172069493431
+/-! ## A067745.P252624105293234386
 
-`A075677(2*n+1)`
+`A075677(2*(n+1)-1)`
 -/
 
-namespace A067745.P16288951172069493431
+namespace A067745.P252624105293234386
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075677 (2 * n + 1)
+  A075677 (2 * (n + 1) - 1)
 
 end
 
-end A067745.P16288951172069493431
+end A067745.P252624105293234386
 
 namespace A067745
 
-/-- `A075677(2*n+1)` -/
-def P16288951172069493431.Spec : Prop :=
-  ∀ n, P16288951172069493431.a n = A067745 (n + 1)
+/-- `A075677(2*(n+1)-1)` -/
+def P252624105293234386.Spec : Prop :=
+  ∀ n, P252624105293234386.a n = A067745 (n + 1)
 
 end A067745
 
@@ -7006,9 +7007,9 @@ namespace A067745
 def P3995733684979066192.Spec : Prop :=
   ∀ n, P3995733684979066192.a n = A067745 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P3995733684979066192.correct : P3995733684979066192.Spec := by
-  sequence_tactic Tactics.unfold_references [A067745] [A067745.P3995733684979066192.a, A067745.P11467522278281817014.a] [A000265, A000265.P16482698636471710744.a, A153733, A153733.P10755713114946739736.a, A331739, A331739.P457850794578440847.a] {features := []}
+  sequence_tactic Tactics.unfold_grind_references [A067745] [A067745.P3995733684979066192.a, A067745.P1833863516658084481.a] [A000265, A000265.P16482698636471710744.a, A153733, A153733.P10755713114946739736.a, A331739, A331739.P457850794578440847.a]
 
 end A067745
 

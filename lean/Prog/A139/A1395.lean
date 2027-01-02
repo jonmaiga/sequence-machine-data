@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -4646,7 +4647,7 @@ end A139525.P2167568999164156529
 /-!
 # A139526: Triangle A061356 read right to left.
 
-The programs for A139526, the canonical program `A139526.P8121772475475467117` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139526 has offset 2).
+The programs for A139526, the canonical program `A139526.P8121772475475467117` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139526 has offset 2).
 
 The definition of A139526 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1708 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4780,7 +4781,7 @@ end A139526
 
 `A007318(n)*A076112(n+1)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139526
@@ -4907,7 +4908,7 @@ end A139526
 /-!
 # A139527: Numbers n such that numbers 24n+5 are primes.
 
-The programs for A139527, the canonical program `A139527.P14852359620311471567` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139527 has offset 1).
+The programs for A139527, the canonical program `A139527.P14852359620311471567` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139527 has offset 1).
 
 The definition of A139527 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4916,7 +4917,7 @@ The definition of A139527 is `conjectured`: the Lean definition is a formula tha
 
 `floor(A107003(1+n)/24)`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139527
@@ -6057,7 +6058,7 @@ end A139528
 /-!
 # A139529: Numbers k such that 24*k + 13 is prime.
 
-The programs for A139529, the canonical program `A139529.P12100689754848944619` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139529 has offset 1).
+The programs for A139529, the canonical program `A139529.P12100689754848944619` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139529 has offset 1).
 
 The definition of A139529 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A139529.anchor (n : ℕ) (hn : 1 ≤ n) : A139529 n = (Nat.nth (fun k => (24 * k + 13).Prime) (n - 1) : ℤ)` in `Proof.A139.A139529`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6066,7 +6067,7 @@ The definition of A139529 is `verified`: an anchor theorem with a hand-written p
 
 `(A139530(n+1)-13)/24`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A139529

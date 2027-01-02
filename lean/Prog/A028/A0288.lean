@@ -5562,36 +5562,6 @@ theorem P6058284817915427004.correct : P6058284817915427004.Spec := by
 
 end A028835
 
-/-! ## A028835.P507982586597271655
-
-`∑[a(n-4)]` with `a(0)=2, a(1)=1, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A028835.P507982586597271655
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 1, 2, 2, 4] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028835.P507982586597271655
-
-namespace A028835
-
-/-- `∑[a(n-4)]` -/
-def P507982586597271655.Spec : Prop :=
-  ∀ n, (P507982586597271655.a n : ℤ) = A028835 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P507982586597271655.correct : P507982586597271655.Spec := by
-  sequence_tactic Tactics.keepers_merged [A028835] [A028835.P507982586597271655.f1, A028835.P507982586597271655.a, A028835.P9533556231270966135.a] []
-
-end A028835
-
 /-! ## A028835.P12586590867843776698
 
 `record[10%dr(n+1)+n+2]`
@@ -8289,36 +8259,6 @@ def P12162786389410997314.Spec : Prop :=
 theorem P12162786389410997314.correct : P12162786389410997314.Spec := by
   intro n
   simp only [A028841, Nat.add_sub_cancel]
-
-end A028841
-
-/-! ## A028841.P15759685932833251060
-
-`∑[a(n-5)]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2, a(4)=3, a(5)=2`
--/
-
-namespace A028841.P15759685932833251060
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 1, 2, 3, 2] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A028841.P15759685932833251060
-
-namespace A028841
-
-/-- `∑[a(n-5)]` -/
-def P15759685932833251060.Spec : Prop :=
-  ∀ n, (P15759685932833251060.a n : ℤ) = A028841 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P15759685932833251060.correct : P15759685932833251060.Spec := by
-  sequence_tactic Tactics.keepers_merged [A028841] [A028841.P15759685932833251060.f1, A028841.P15759685932833251060.a, A028841.P12162786389410997314.a] []
 
 end A028841
 
@@ -19420,29 +19360,6 @@ def P7904796263948260869.Spec : Prop :=
 theorem P7904796263948260869.correct : P7904796263948260869.Spec := by
   intro n
   simp only [A028897]
-
-end A028897
-
-/-! ## A028897.P12288055906248152063
-
-`A055644(A102491(1+n))%98`
--/
-
-namespace A028897.P12288055906248152063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A055644 (A102491 (1 + n)).toNat) 98
-
-end
-
-end A028897.P12288055906248152063
-
-namespace A028897
-
-/-- `A055644(A102491(1+n))%98` -/
-def P12288055906248152063.Spec : Prop :=
-  ∀ n, P12288055906248152063.a n = A028897 n
 
 end A028897
 

@@ -2851,21 +2851,6 @@ end A144527.P13466653321755771550
 The programs for A144528, there is no canonical definition to state claims against.
 -/
 
-/-! ## A144528.P13708050212499881747
-
-`A000081(A000045(A330140(n)))%5`
--/
-
-namespace A144528.P13708050212499881747
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000081 (A000045 (A330140 n).toNat).toNat) 5
-
-end
-
-end A144528.P13708050212499881747
-
 /-! ## A144528.P17935225783921962404
 
 `A055640(A056885(n)^A003056(n))`

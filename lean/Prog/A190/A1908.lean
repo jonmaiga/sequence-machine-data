@@ -8811,27 +8811,6 @@ end
 
 end A190859.P837262808260861832
 
-/-! ## A190859.P8371425949674675321
-
-`∑[Δ[A190850(n+1)]]`
--/
-
-namespace A190859.P8371425949674675321
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A190850 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A190859.P8371425949674675321
-
 /-! ## A190859.P10350580135260953608
 
 `floor(A190857(2+n)/2)`
@@ -13512,29 +13491,6 @@ end A190898.P3419679044029753154
 
 The programs for A190899, there is no canonical definition to state claims against.
 -/
-
-/-! ## A190899.P14282055573493483491
-
-`comp[comp[A322457(n+1)]]`
--/
-
-namespace A190899.P14282055573493483491
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A322457 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A190899.P14282055573493483491
 
 /-! ## A190899.P15559947983808641946
 

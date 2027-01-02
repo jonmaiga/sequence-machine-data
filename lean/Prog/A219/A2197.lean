@@ -234,21 +234,6 @@ end A219703.P5235714644069821309
 The programs for A219704, there is no canonical definition to state claims against.
 -/
 
-/-! ## A219704.P3234134879744840158
-
-`A270393(A219502(n+1))%19`
--/
-
-namespace A219704.P3234134879744840158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A270393 (A219502 (n + 1)).toNat) 19
-
-end
-
-end A219704.P3234134879744840158
-
 /-! ## A219704.P16029028941987176907
 
 `A117707(A219816(n+1)+A028930(n))`
@@ -838,36 +823,6 @@ def P12756955811640166151.Spec : Prop :=
 theorem P12756955811640166151.correct : P12756955811640166151.Spec := by
   intro n
   simp only [A219721]
-
-end A219721
-
-/-! ## A219721.P10908886462468170689
-
-`∑[a(n-4)]` with `a(0)=1, a(1)=7, a(2)=5, a(3)=7, a(4)=2`
--/
-
-namespace A219721.P10908886462468170689
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 7, 5, 7, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A219721.P10908886462468170689
-
-namespace A219721
-
-/-- `∑[a(n-4)]` -/
-def P10908886462468170689.Spec : Prop :=
-  ∀ n, (P10908886462468170689.a n : ℤ) = A219721 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P10908886462468170689.correct : P10908886462468170689.Spec := by
-  sequence_tactic Tactics.keepers_merged [A219721] [A219721.P10908886462468170689.f1, A219721.P10908886462468170689.a, A219721.P12756955811640166151.a] []
 
 end A219721
 

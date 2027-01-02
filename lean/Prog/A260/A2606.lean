@@ -56,13 +56,13 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
@@ -102,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -3348,24 +3349,6 @@ end
 
 end A260648.P1127588249453851902
 
-/-! ## A260648.P9258592427144300307
-
-`∑[A101504(A285115(n))]%3`
--/
-
-namespace A260648.P9258592427144300307
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101504 (A285115 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 3
-
-end
-
-end A260648.P9258592427144300307
-
 /-! ## A260648.P7041102586412644409
 
 `A030386((2-char[xor(n, 2*n)])^A000010(n+1))`
@@ -4570,6 +4553,10 @@ namespace A260658
 /-- `(-1)^n*A075677(3*n+2)` -/
 def P4937252573855639093.Spec : Prop :=
   ∀ n, P4937252573855639093.a n = A260658 n
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P4937252573855639093.correct : P4937252573855639093.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A260658] [A260658.P4937252573855639093.a, A260658.P2171500633036475055.a] [A000265, A000265.P16482698636471710744.a, A075677, A075677.P7733009828808150212.a]
 
 end A260658
 

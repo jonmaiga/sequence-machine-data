@@ -2987,25 +2987,25 @@ end A328826
 /-!
 # A328827: a(n) is the largest prime factor of n + n*(n+1)/2 = n*(n+3)/2.
 
-The programs for A328827, the canonical program `A328827.P8229375499967702781` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328827 has offset 1).
+The programs for A328827, the canonical program `A328827.P4233879641034810207` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328827 has offset 1).
 
 The definition of A328827 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A328827.P8229375499967702781
+/-! ## A328827.P4233879641034810207
 
-`A006530((n+1)*(n+4))`
+`A006530((n+1)*(n+4)/2)`
 
 The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A328827
 
-/-- `A006530((n+1)*(n+4))` -/
-def P8229375499967702781.Spec : Prop :=
-  ∀ n, P8229375499967702781.a n = A328827 (n + 1)
+/-- `A006530((n+1)*(n+4)/2)` -/
+def P4233879641034810207.Spec : Prop :=
+  ∀ n, P4233879641034810207.a n = A328827 (n + 1)
 
-theorem P8229375499967702781.correct : P8229375499967702781.Spec := by
+theorem P4233879641034810207.correct : P4233879641034810207.Spec := by
   intro n
   simp only [A328827, Nat.add_sub_cancel]
 
@@ -8381,32 +8381,6 @@ def P10535140792569173429.Spec : Prop :=
 
 end A328865
 
-/-! ## A328865.P2207273548083139016
-
-`A051885(∑[A087028(n+1)])%10`
--/
-
-namespace A328865.P2207273548083139016
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087028 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A051885 (∑ j ∈ Finset.range (n + 1), f1 j).toNat) 10
-
-end
-
-end A328865.P2207273548083139016
-
-namespace A328865
-
-/-- `A051885(∑[A087028(n+1)])%10` -/
-def P2207273548083139016.Spec : Prop :=
-  ∀ n, P2207273548083139016.a n = A328865 (n + 1)
-
-end A328865
-
 /-! ## A328865.P13695865386970389983
 
 `floor(∑[A002473(n+1)/A059405(n+1)])`
@@ -8430,32 +8404,6 @@ namespace A328865
 /-- `floor(∑[A002473(n+1)/A059405(n+1)])` -/
 def P13695865386970389983.Spec : Prop :=
   ∀ n, P13695865386970389983.a n = A328865 (n + 1)
-
-end A328865
-
-/-! ## A328865.P12840196881054373236
-
-`∑[A248776(n+1)]%16`
--/
-
-namespace A328865.P12840196881054373236
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248776 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 16
-
-end
-
-end A328865.P12840196881054373236
-
-namespace A328865
-
-/-- `∑[A248776(n+1)]%16` -/
-def P12840196881054373236.Spec : Prop :=
-  ∀ n, P12840196881054373236.a n = A328865 (n + 1)
 
 end A328865
 

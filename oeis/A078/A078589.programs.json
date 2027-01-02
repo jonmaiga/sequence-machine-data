@@ -3,66 +3,6 @@
   "ps": [
     {
       "a": "Benoit Cloitre",
-      "d": "2025-04-13",
-      "ix": "abs(abs(a(n-1))-a(n-2)-n)",
-      "mt": 10000,
-      "px": [
-        "0",
-        "1",
-        "n",
-        "1",
-        "sub",
-        "a",
-        "abs",
-        "n",
-        "2",
-        "sub",
-        "a",
-        "sub",
-        "n",
-        "sub",
-        "abs"
-      ],
-      "s": "oeis",
-      "tags": [
-        "proven",
-        "definition"
-      ]
-    },
-    {
-      "a": "Benoit Cloitre",
-      "d": "2026-10-19",
-      "ix": "abs(1+abs(a(n-1))-a(n-2)-(n+1))",
-      "mt": 10000,
-      "px": [
-        "0",
-        "1",
-        "1",
-        "n",
-        "1",
-        "sub",
-        "a",
-        "abs",
-        "n",
-        "2",
-        "sub",
-        "a",
-        "sub",
-        "n",
-        "1",
-        "+",
-        "sub",
-        "+",
-        "abs"
-      ],
-      "s": "oeis",
-      "tags": [
-        "proven",
-        "definition"
-      ]
-    },
-    {
-      "a": "Benoit Cloitre",
       "d": "2026-10-19",
       "ix": "abs(abs(a(n-1))-a(n-2)-(n+1)+1)",
       "mt": 10000,

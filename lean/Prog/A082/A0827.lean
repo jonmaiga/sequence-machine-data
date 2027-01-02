@@ -1939,29 +1939,6 @@ def P2586254452485110752.Spec : Prop :=
 
 end A082727
 
-/-! ## A082727.P2936746944138907285
-
-`gcd(a(n-1)-(n-a(n-1)), 2%2)` with `a(0)=1`
--/
-
-namespace A082727.P2936746944138907285
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  Int.gcd ((a (n - 1) : ℤ) - ((n : ℤ) - (a (n - 1) : ℤ))) ((2 % 2 : ℕ) : ℤ)
-
-end
-
-end A082727.P2936746944138907285
-
-namespace A082727
-
-/-- `gcd(a(n-1)-(n-a(n-1)), 2%2)` -/
-def P2936746944138907285.Spec : Prop :=
-  ∀ n, (P2936746944138907285.a n : ℤ) = A082727 n
-
-end A082727
-
 /-! ## A082727.P16293457498920938359
 
 `gcd(n-a(n-1)-a(n-1), floor(a(n-1)/n))` with `a(0)=1`

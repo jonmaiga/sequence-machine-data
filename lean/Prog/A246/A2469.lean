@@ -1343,7 +1343,7 @@ end A246919
 /-!
 # A246920: The number of distinct lengths of nontrivial integral cevians of an equilateral triangle of side n that divide an edge into two integral parts.
 
-The programs for A246920, the canonical program `A246920.P9162283999492987608` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A246920 has offset 1).
+The programs for A246920, the canonical program `A246920.P9162283999492987608` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A246920 has offset 1).
 
 The definition of A246920 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1379,7 +1379,7 @@ end A246920
 
 `A115878(A038502(n+1))+A115878(n+1)`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A246920

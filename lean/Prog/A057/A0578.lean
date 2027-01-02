@@ -46,7 +46,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -9322,20 +9321,20 @@ end A057865.P16904377804474344359
 The programs for A057866, there is no canonical definition to state claims against.
 -/
 
-/-! ## A057866.P14041821663091837385
+/-! ## A057866.P8633953570906111875
 
-`A394976(2*n+1)`
+`A394976(2*(n+1)-1)`
 -/
 
-namespace A057866.P14041821663091837385
+namespace A057866.P8633953570906111875
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A394976 (2 * n + 1)
+  A394976 (2 * (n + 1) - 1)
 
 end
 
-end A057866.P14041821663091837385
+end A057866.P8633953570906111875
 
 /-! ## A057866.P13578354469923966897
 

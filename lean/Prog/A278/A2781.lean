@@ -462,21 +462,6 @@ end
 
 end A278102.P4439474853331903299
 
-/-! ## A278102.P361951449796033311
-
-`dr(A106801(A037461(n+1)))%5`
--/
-
-namespace A278102.P361951449796033311
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.digitalRoot (A106801 (A037461 (n + 1)).toNat) % 5
-
-end
-
-end A278102.P361951449796033311
-
 /-! ## A278102.P15686852481810728087
 
 `A107260(p?[A228730(A211969(n+2))])`

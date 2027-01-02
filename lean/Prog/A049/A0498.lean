@@ -1953,35 +1953,6 @@ theorem P15772779216377533066.correct : P15772779216377533066.Spec := by
 
 end A049816
 
-/-! ## A049816.P10992202980223882078
-
-`∑[Δ[A107435(A028310(n))]]`
--/
-
-namespace A049816.P10992202980223882078
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107435 (A028310 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A049816.P10992202980223882078
-
-namespace A049816
-
-/-- `∑[Δ[A107435(A028310(n))]]` -/
-def P10992202980223882078.Spec : Prop :=
-  ∀ n, P10992202980223882078.a n = A049816 (n + 1)
-
-end A049816
-
 /-! ## A049816.P10512995837393056706
 
 `A127229(n+5)%A107435(n+1)`

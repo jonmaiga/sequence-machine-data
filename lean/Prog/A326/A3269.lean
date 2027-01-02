@@ -7494,27 +7494,6 @@ def P8478596301764638511.Spec : Prop :=
 end A326988
 
 /-!
-# A326989: Triangle read by rows in which row n lists the nonpowers of 2 dividing n, or 0 if n is a power of 2.
-
-The programs for A326989, there is no canonical definition to state claims against.
--/
-
-/-! ## A326989.P9982973233921756871
-
-`A002262(A208028(3*n+4))%11`
--/
-
-namespace A326989.P9982973233921756871
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002262 (A208028 (3 * n + 4)).toNat) 11
-
-end
-
-end A326989.P9982973233921756871
-
-/-!
 # A326990: Sum of odd divisors of n that are greater than 1.
 
 The programs for A326990, the canonical program `A326990.P6670757131686068120` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A326990 has offset 1).

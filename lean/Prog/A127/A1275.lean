@@ -5002,10 +5002,6 @@ namespace A127531
 def P6930511106301463541.Spec : Prop :=
   ∀ n, P6930511106301463541.a n = A127531 (n + 1)
 
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P6930511106301463541.correct : P6930511106301463541.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A127531] [A127531.P6930511106301463541.a, A127531.P14165418015592472488.f1, A127531.P14165418015592472488.a] [A000108, A000108.P17551949696095299361.a, A000778, A000778.P18203779062026400197.a, A000984, A000984.P7946844122574426130.a, A051960, A051960.P3694803677626322338.a, A051924, A051924.P18005250198217998116.a]
-
 end A127531
 
 /-! ## A127531.P14202737702989962349
@@ -9000,29 +8996,26 @@ end A127564.P5704875781653961750
 /-!
 # A127565: Floor (sum_{k=1..n} log(log(prime(k)))).
 
-The programs for A127565, the canonical program `A127565.P3882218105622547786` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127565 has offset 1).
-
-The definition of A127565 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The programs for A127565, there is no canonical definition to state claims against.
 -/
 
 /-! ## A127565.P3882218105622547786
 
 `floor(∑[log(log(A000040(n+1)))])`
-
-The canonical program, it is in `Seq.B001.C006`.
 -/
 
-namespace A127565
+namespace A127565.P3882218105622547786
+noncomputable section
 
-/-- `floor(∑[log(log(A000040(n+1)))])` -/
-def P3882218105622547786.Spec : Prop :=
-  ∀ n, P3882218105622547786.a n = A127565 (n + 1)
+def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.log (Real.log (A000040 (n + 1) : ℝ))
 
-theorem P3882218105622547786.correct : P3882218105622547786.Spec := by
-  intro n
-  simp only [A127565, Nat.add_sub_cancel]
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊∑ j ∈ Finset.range (n + 1), f1 j⌋
 
-end A127565
+end
+
+end A127565.P3882218105622547786
 
 /-! ## A127565.P4233679799240010879
 
@@ -9039,14 +9032,6 @@ end
 
 end A127565.P4233679799240010879
 
-namespace A127565
-
-/-- `A005408(n+1)-A000196(A322409(2*n+1))` -/
-def P4233679799240010879.Spec : Prop :=
-  ∀ n, P4233679799240010879.a n = A127565 (n + 1)
-
-end A127565
-
 /-! ## A127565.P17226909161185413955
 
 `floor(log(A000014(2*(n+1))+A156079(3*n+1)))-1`
@@ -9062,14 +9047,6 @@ end
 
 end A127565.P17226909161185413955
 
-namespace A127565
-
-/-- `floor(log(A000014(2*(n+1))+A156079(3*n+1)))-1` -/
-def P17226909161185413955.Spec : Prop :=
-  ∀ n, P17226909161185413955.a n = A127565 (n + 1)
-
-end A127565
-
 /-! ## A127565.P4539611181628356609
 
 `2*n-A072649(A301854(n+1))`
@@ -9084,14 +9061,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127565.P4539611181628356609
-
-namespace A127565
-
-/-- `2*n-A072649(A301854(n+1))` -/
-def P4539611181628356609.Spec : Prop :=
-  ∀ n, P4539611181628356609.a n = A127565 (n + 1)
-
-end A127565
 
 /-! ## A127565.P16846283195183653328
 
@@ -9110,14 +9079,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127565.P16846283195183653328
-
-namespace A127565
-
-/-- `Δ[n²]-A127321(A033429(2*n+1))` -/
-def P16846283195183653328.Spec : Prop :=
-  ∀ n, P16846283195183653328.a n = A127565 (n + 1)
-
-end A127565
 
 /-!
 # A127566: Primes p such that at least one of k-1, k+1 is prime, where k = absolute value of q^2 - p*r and p, q, r are consecutive primes.

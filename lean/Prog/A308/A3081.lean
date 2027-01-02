@@ -5288,21 +5288,6 @@ end A308150
 The programs for A308151, there is no canonical definition to state claims against.
 -/
 
-/-! ## A308151.P1233176879723321941
-
-`A001840(A307432(n)^A050315(n+5))%4`
--/
-
-namespace A308151.P1233176879723321941
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001840 (SequenceMachineLib.roundAway ((A307432 n : ℚ) ^ (A050315 (n + 5) : ℤ))).toNat) 4
-
-end
-
-end A308151.P1233176879723321941
-
 /-! ## A308151.P1708373747920724703
 
 `A060500(A307432(n)^A097724(n))`

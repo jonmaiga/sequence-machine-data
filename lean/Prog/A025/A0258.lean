@@ -77,6 +77,48 @@ The programs for A025800, the canonical program `A025800.P5717015798714292719` i
 The definition of A025800 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3+x^5-x^11+x^13+x^14-x^16))` (program `A025800.P5717015798714292719`, by `A025800.P5717015798714292719.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
+/-! ## A025800.P5717015798714292719
+
+`ogf(1/(1-x^2-x^3+x^5-x^11+x^13+x^14-x^16))`
+
+The canonical program, it is in `Seq.B000.C006`.
+-/
+
+namespace A025800
+
+/-- `ogf(1/(1-x^2-x^3+x^5-x^11+x^13+x^14-x^16))` -/
+def P5717015798714292719.Spec : Prop :=
+  ∀ n, P5717015798714292719.a n = A025800 n
+
+theorem P5717015798714292719.correct : P5717015798714292719.Spec := by
+  intro n
+  simp only [A025800]
+
+end A025800
+
+/-! ## A025800.P18411573468644070039
+
+`floor((n²+16*(n+(-1)^n)+116)/132-n%3*(2-n%3)/3)`
+-/
+
+namespace A025800.P18411573468644070039
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊((n ^ 2 : ℤ) + 16 * ((n : ℤ) + (-1) ^ n) + 116 : ℚ) / 132 - (((n % 3 : ℕ) : ℤ) * (2 - ((n % 3 : ℕ) : ℤ)) : ℚ) / 3⌋
+
+end
+
+end A025800.P18411573468644070039
+
+namespace A025800
+
+/-- `floor((n²+16*(n+(-1)^n)+116)/132-n%3*(2-n%3)/3)` -/
+def P18411573468644070039.Spec : Prop :=
+  ∀ n, P18411573468644070039.a n = A025800 n
+
+end A025800
+
 /-! ## A025800.P13860087201691606977
 
 `floor((n²+16*(n+(-1)^n)+116)/132)`
@@ -97,25 +139,6 @@ namespace A025800
 /-- `floor((n²+16*(n+(-1)^n)+116)/132)` -/
 def P13860087201691606977.Spec : Prop :=
   ∀ n, P13860087201691606977.a n = A025800 n
-
-end A025800
-
-/-! ## A025800.P5717015798714292719
-
-`ogf(1/(1-x^2-x^3+x^5-x^11+x^13+x^14-x^16))`
-
-The canonical program, it is in `Seq.B000.C006`.
--/
-
-namespace A025800
-
-/-- `ogf(1/(1-x^2-x^3+x^5-x^11+x^13+x^14-x^16))` -/
-def P5717015798714292719.Spec : Prop :=
-  ∀ n, P5717015798714292719.a n = A025800 n
-
-theorem P5717015798714292719.correct : P5717015798714292719.Spec := by
-  intro n
-  simp only [A025800]
 
 end A025800
 

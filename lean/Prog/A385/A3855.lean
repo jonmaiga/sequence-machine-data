@@ -61,7 +61,6 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
-import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B005.C000
@@ -407,7 +406,7 @@ end A385504.P10110939196187007268
 /-!
 # A385507: a(n) = v(1 + F(2*n - 1)), where F(x) = (3*x + 1)/2^v(3*x + 1), x is any odd natural number, and v(y) is the 2-adic valuation of y.
 
-The programs for A385507, the canonical program `A385507.P16899514206149430634` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385507 has offset 1).
+The programs for A385507, the canonical program `A385507.P16899514206149430634` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385507 has offset 1).
 
 The definition of A385507 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -416,7 +415,7 @@ The definition of A385507 is `conjectured`: the Lean definition is a formula tha
 
 `val(1+A075677(1+n), 2)`
 
-The canonical program, it is in `Seq.B003.C006`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A385507
@@ -474,6 +473,10 @@ namespace A385507
 /-- `val(A000265(3*n+2)+1, 2)` -/
 def P11466633470969006281.Spec : Prop :=
   ∀ n, (P11466633470969006281.a n : ℤ) = A385507 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11466633470969006281.correct : P11466633470969006281.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A385507] [A385507.P11466633470969006281.a, A385507.P16899514206149430634.a] [A000265, A000265.P16482698636471710744.a, A075677, A075677.P7733009828808150212.a]
 
 end A385507
 

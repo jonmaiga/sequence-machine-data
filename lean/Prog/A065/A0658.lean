@@ -656,32 +656,6 @@ def P1807907231864375900.Spec : Prop :=
 
 end A065803
 
-/-! ## A065803.P6185413802577179530
-
-`∏{e}[(n+1)*(A267451(n)+1)², #+1]%2`
--/
-
-namespace A065803.P6185413802577179530
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * (A267451 n + 1) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n).natAbs, (Nat.factorization (f1 n).natAbs p + 1)) % 2
-
-end
-
-end A065803.P6185413802577179530
-
-namespace A065803
-
-/-- `∏{e}[(n+1)*(A267451(n)+1)², #+1]%2` -/
-def P6185413802577179530.Spec : Prop :=
-  ∀ n, (P6185413802577179530.a n : ℤ) = A065803 (n + 1)
-
-end A065803
-
 /-! ## A065803.P5332674044983378401
 
 `A260492(n+1)*A260492(n)`

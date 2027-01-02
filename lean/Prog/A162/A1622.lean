@@ -58,7 +58,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -4634,33 +4633,6 @@ def P5258947822198821434.Spec : Prop :=
 /-- Found by the tactic `unfold_ring`. -/
 theorem P5258947822198821434.correct : P5258947822198821434.Spec := by
   sequence_tactic Tactics.unfold_ring [A162255] [A162255.P5258947822198821434.a, A162255.P10664033946323154235.a] []
-
-end A162255
-
-/-! ## A162255.P4980681006131719052
-
-`1-(1-a(n-2)-a(n-2))` with `a(0)=3, a(1)=2`
--/
-
-namespace A162255.P4980681006131719052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 2] fun n a =>
-  1 - (1 - a (n - 2) - a (n - 2))
-
-end
-
-end A162255.P4980681006131719052
-
-namespace A162255
-
-/-- `1-(1-a(n-2)-a(n-2))` -/
-def P4980681006131719052.Spec : Prop :=
-  ∀ n, P4980681006131719052.a n = A162255 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P4980681006131719052.correct : P4980681006131719052.Spec := by
-  sequence_tactic Tactics.keepers_merged [A162255] [A162255.P4980681006131719052.a, A162255.P10664033946323154235.a] []
 
 end A162255
 

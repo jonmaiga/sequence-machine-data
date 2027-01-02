@@ -121,6 +121,7 @@ import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_norm_num
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction
@@ -19241,36 +19242,6 @@ theorem P17205765831610914116.correct : P17205765831610914116.Spec := by
 
 end A061891
 
-/-! ## A061891.P8270035609974200218
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=0, a(2)=3, a(3)=3`
--/
-
-namespace A061891.P8270035609974200218
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 3, 3] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A061891.P8270035609974200218
-
-namespace A061891
-
-/-- `∑[a(n-3)]` -/
-def P8270035609974200218.Spec : Prop :=
-  ∀ n, (P8270035609974200218.a n : ℤ) = A061891 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P8270035609974200218.correct : P8270035609974200218.Spec := by
-  sequence_tactic Tactics.keepers_merged [A061891] [A061891.P8270035609974200218.f1, A061891.P8270035609974200218.a, A061891.P10292484509371449653.a] []
-
-end A061891
-
 /-! ## A061891.P2513532930840376529
 
 `∑[C(gcd(3, ∑[n]), 2)]-2`
@@ -19402,6 +19373,33 @@ def P14739008295961805127.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P14739008295961805127.correct : P14739008295961805127.Spec := by
   sequence_tactic Tactics.keepers_merged [A061891] [A061891.P14739008295961805127.f2, A061891.P14739008295961805127.f1, A061891.P14739008295961805127.a, A061891.P10292484509371449653.a] []
+
+end A061891
+
+/-! ## A061891.P11782589436361631150
+
+`A168075(n)/(-3)^n`
+-/
+
+namespace A061891.P11782589436361631150
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A168075 n : ℚ) / ((-3) ^ n : ℚ)
+
+end
+
+end A061891.P11782589436361631150
+
+namespace A061891
+
+/-- `A168075(n)/(-3)^n` -/
+def P11782589436361631150.Spec : Prop :=
+  ∀ n, P11782589436361631150.a n = (A061891 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11782589436361631150.correct : P11782589436361631150.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A061891] [A061891.P11782589436361631150.a, A061891.P10292484509371449653.a] [A168075, A168075.P14559982728873758524.a]
 
 end A061891
 

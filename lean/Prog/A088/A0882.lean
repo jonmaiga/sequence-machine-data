@@ -4047,36 +4047,6 @@ theorem P7496825536438917863.correct : P7496825536438917863.Spec := by
 
 end A088225
 
-/-! ## A088225.P17971569757505005719
-
-`∑[a(n-4)]` with `a(0)=2, a(1)=4, a(2)=1, a(3)=1, a(4)=5`
--/
-
-namespace A088225.P17971569757505005719
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 4, 1, 1, 5] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A088225.P17971569757505005719
-
-namespace A088225
-
-/-- `∑[a(n-4)]` -/
-def P17971569757505005719.Spec : Prop :=
-  ∀ n, (P17971569757505005719.a n : ℤ) = A088225 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17971569757505005719.correct : P17971569757505005719.Spec := by
-  sequence_tactic Tactics.keepers_merged [A088225] [A088225.P17971569757505005719.f1, A088225.P17971569757505005719.a, A088225.P12705326429268541217.a] []
-
-end A088225
-
 /-! ## A088225.P5301828232398153913
 
 `A127932(n)+A047338(n+1)`
@@ -4733,36 +4703,6 @@ def P3905573301797751354.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P3905573301797751354.correct : P3905573301797751354.Spec := by
   sequence_tactic Tactics.generating_function [A088227] [A088227.P3905573301797751354.a, A088227.P2803951231169548107.a] [] {numerator := [2, 4, 1, 4, 2], denominator := [1, -1, 0, 0, -1, 1], expansion := "canonical", seeds := 4, shifts := [4], features := []}
-
-end A088227
-
-/-! ## A088227.P9799850829141070217
-
-`∑[a(n-4)]` with `a(0)=2, a(1)=4, a(2)=1, a(3)=4, a(4)=4`
--/
-
-namespace A088227.P9799850829141070217
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 4, 1, 4, 4] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A088227.P9799850829141070217
-
-namespace A088227
-
-/-- `∑[a(n-4)]` -/
-def P9799850829141070217.Spec : Prop :=
-  ∀ n, (P9799850829141070217.a n : ℤ) = A088227 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P9799850829141070217.correct : P9799850829141070217.Spec := by
-  sequence_tactic Tactics.keepers_merged [A088227] [A088227.P9799850829141070217.f1, A088227.P9799850829141070217.a, A088227.P2803951231169548107.a] []
 
 end A088227
 

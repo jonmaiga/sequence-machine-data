@@ -1527,20 +1527,20 @@ end A260407.P15290556440561207742
 The programs for A260408, there is no canonical definition to state claims against.
 -/
 
-/-! ## A260408.P188657655794091727
+/-! ## A260408.P8936536324662542701
 
-`A260310(2*n+1)`
+`A260310(2*(n+1)-1)`
 -/
 
-namespace A260408.P188657655794091727
+namespace A260408.P8936536324662542701
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A260310 (2 * n + 1)
+  A260310 (2 * (n + 1) - 1)
 
 end
 
-end A260408.P188657655794091727
+end A260408.P8936536324662542701
 
 /-!
 # A260409: Bisection of A260310.

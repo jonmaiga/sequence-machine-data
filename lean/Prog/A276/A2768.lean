@@ -6177,6 +6177,33 @@ def P877182864917983670.Spec : Prop :=
 
 end A276854
 
+/-! ## A276854.P13760300148621692112
+
+`A066096(2*n)`
+-/
+
+namespace A276854.P13760300148621692112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066096 (2 * n)
+
+end
+
+end A276854.P13760300148621692112
+
+namespace A276854
+
+/-- `A066096(2*n)` -/
+def P13760300148621692112.Spec : Prop :=
+  ∀ n, P13760300148621692112.a n = A276854 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P13760300148621692112.correct : P13760300148621692112.Spec := by
+  sequence_tactic Tactics.unfold_references [A276854] [A276854.P13760300148621692112.a, A276854.P5259982047319367675.a] [A066096, A066096.P2651506377198414293.a, A026351, A026351.P16838321733923579855.a] {features := ["sqrt"]}
+
+end A276854
+
 /-!
 # A276855: Beatty sequence for (3 + golden ratio).
 

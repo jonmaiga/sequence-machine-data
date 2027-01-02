@@ -1426,7 +1426,7 @@ def P12260068849651173804.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12260068849651173804.correct : P12260068849651173804.Spec := by
-  sequence_tactic Tactics.unfold_references [A136612] [A136612.P12260068849651173804.a, A136612.P12132055378552461140.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A147965, A147965.P3324423489024112170.a, A147966, A147966.P17845740115898667296.a, A001223, A001223.P5034056745985311719.a, A046933, A046933.P9479947770746769512.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A136612] [A136612.P12260068849651173804.a, A136612.P12132055378552461140.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A147965, A147965.P3324423489024112170.a, A147966, A147966.P15433375851330606306.a, A001223, A001223.P5034056745985311719.a, A046933, A046933.P9479947770746769512.a] {features := []}
 
 end A136612
 
@@ -7359,9 +7359,9 @@ end A136689
 /-!
 # A136690: Final nonzero digit of n! in base 3.
 
-The programs for A136690, the canonical program `A136690.P4761767597379846931` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A136690 has offset 0).
+The programs for A136690, the canonical program `A136690.P4761767597379846931` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A136690 has offset 0).
 
-The definition of A136690 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A060828, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A136690 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A136690.P11802082200264769786
@@ -7387,7 +7387,7 @@ def P11802082200264769786.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11802082200264769786.correct : P11802082200264769786.Spec := by
-  sequence_tactic Tactics.unfold_references [A136690] [A136690.P11802082200264769786.a, A136690.P4761767597379846931.a] [A060828, A060828.P1035162782423646240.f2, A060828.P1035162782423646240.f1, A060828.P1035162782423646240.a, A212307, A212307.P15860954367604951489.a, A000142, A000142.P3272619076580183195.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A136690] [A136690.P11802082200264769786.a, A136690.P4761767597379846931.a] [A060828, A060828.P13406298124435065257.a, A212307, A212307.P15860954367604951489.a, A000142, A000142.P3272619076580183195.a, A054861, A054861.P6137810495506521191.a] {features := ["zpow"]}
 
 end A136690
 
@@ -7395,7 +7395,7 @@ end A136690
 
 `(n!/A060828(n))%3`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A136690

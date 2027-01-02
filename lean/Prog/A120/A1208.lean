@@ -62,7 +62,6 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
-import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
@@ -9285,32 +9284,6 @@ The programs for A120891, the canonical program `A120891.P14989150919995251867` 
 
 The definition of A120891 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A120891.P571798139257932624
-
-`floor(∏{p}[2*n+1, 2]/2)`
--/
-
-namespace A120891.P571798139257932624
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ) / 2⌋
-
-end
-
-end A120891.P571798139257932624
-
-namespace A120891
-
-/-- `floor(∏{p}[2*n+1, 2]/2)` -/
-def P571798139257932624.Spec : Prop :=
-  ∀ n, P571798139257932624.a n = A120891 (n + 1)
-
-end A120891
 
 /-! ## A120891.P14989150919995251867
 

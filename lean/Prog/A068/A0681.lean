@@ -3744,26 +3744,30 @@ theorem P1770333181684600762.correct : P1770333181684600762.Spec := by
 
 end A068156
 
-/-! ## A068156.P7654359276649663773
+/-! ## A068156.P12723693923147462945
 
-`A060482(1+2*n)`
+`A060482(2*n+1)`
 -/
 
-namespace A068156.P7654359276649663773
+namespace A068156.P12723693923147462945
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060482 (1 + 2 * n)
+  A060482 (2 * n + 1)
 
 end
 
-end A068156.P7654359276649663773
+end A068156.P12723693923147462945
 
 namespace A068156
 
-/-- `A060482(1+2*n)` -/
-def P7654359276649663773.Spec : Prop :=
-  ∀ n, P7654359276649663773.a n = A068156 n
+/-- `A060482(2*n+1)` -/
+def P12723693923147462945.Spec : Prop :=
+  ∀ n, P12723693923147462945.a n = A068156 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12723693923147462945.correct : P12723693923147462945.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A068156] [A068156.P12723693923147462945.a, A068156.P1770333181684600762.a] [A060482, A060482.P16684208834301054037.a]
 
 end A068156
 
@@ -5125,29 +5129,8 @@ end A068180
 /-!
 # A068181: a(n)=-1/b(2n) where 1/(e^y-e^(y/3))= sum(i=-1,inf,b(i)*y^i).
 
-The programs for A068181, the canonical program `A068181.P6110322210593194977` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068181 has offset 0).
-
-The definition of A068181 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The programs for A068181, there is no canonical definition to state claims against.
 -/
-
-/-! ## A068181.P6110322210593194977
-
-`A007661(6*n)`
-
-The canonical program, it is in `Seq.B001.C003`.
--/
-
-namespace A068181
-
-/-- `A007661(6*n)` -/
-def P6110322210593194977.Spec : Prop :=
-  ∀ n, P6110322210593194977.a n = A068181 n
-
-theorem P6110322210593194977.correct : P6110322210593194977.Spec := by
-  intro n
-  simp only [A068181]
-
-end A068181
 
 /-! ## A068181.P2137397921634484165
 
@@ -5163,14 +5146,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A068181.P2137397921634484165
-
-namespace A068181
-
-/-- `(2*n)!*9^n` -/
-def P2137397921634484165.Spec : Prop :=
-  ∀ n, (P2137397921634484165.a n : ℤ) = A068181 n
-
-end A068181
 
 /-! ## A068181.P11871858365324656296
 
@@ -5189,14 +5164,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A068181.P11871858365324656296
-
-namespace A068181
-
-/-- `record[-(n*a(n-3))]` -/
-def P11871858365324656296.Spec : Prop :=
-  ∀ n, P11871858365324656296.a n = A068181 n
-
-end A068181
 
 /-! ## A068181.P345683699068711599
 
@@ -5219,14 +5186,6 @@ end
 
 end A068181.P345683699068711599
 
-namespace A068181
-
-/-- `record[3^n*∏[floor(acot(n)-n)]]` -/
-def P345683699068711599.Spec : Prop :=
-  ∀ n, P345683699068711599.a n = A068181 n
-
-end A068181
-
 /-! ## A068181.P3838663397055281921
 
 `record[(n-4*n)*a(n-1)]` with `a(0)=1`
@@ -5245,13 +5204,20 @@ end
 
 end A068181.P3838663397055281921
 
-namespace A068181
+/-! ## A068181.P6110322210593194977
 
-/-- `record[(n-4*n)*a(n-1)]` -/
-def P3838663397055281921.Spec : Prop :=
-  ∀ n, P3838663397055281921.a n = A068181 n
+`A007661(6*n)`
+-/
 
-end A068181
+namespace A068181.P6110322210593194977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007661 (6 * n)
+
+end
+
+end A068181.P6110322210593194977
 
 /-!
 # A068183: Largest number without decimal digits equal to 1 whose product of digits gives n!.

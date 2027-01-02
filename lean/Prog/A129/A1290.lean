@@ -1260,7 +1260,7 @@ def P8559694038610640896.Spec : Prop :=
 
 /-- Found by the tactic `window7_closers_references`. -/
 theorem P8559694038610640896.correct : P8559694038610640896.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A129004] [A129004.P8559694038610640896.a, A129004.P16620639643151888085.a] [A176027, A176027.P5107042245820206540.a, A178987, A178987.P12516379404190588547.a, A001793, A001793.P3369788768665076817.a]
+  sequence_tactic Tactics.window7_closers_references [A129004] [A129004.P8559694038610640896.a, A129004.P16620639643151888085.a] [A176027, A176027.P4612106982334563612.a, A178987, A178987.P12516379404190588547.a, A001792, A001792.P8277491211121309808.a]
 
 end A129004
 
@@ -9839,23 +9839,6 @@ end A129095.P729543906738625131
 
 The programs for A129096, there is no canonical definition to state claims against.
 -/
-
-/-! ## A129096.P17448952310369771463
-
-`A129095(2*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A129096.P17448952310369771463
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129095 (2 * n + 1)
-
-end
-
-end A129096.P17448952310369771463
 
 /-! ## A129096.P5591593393006991963
 

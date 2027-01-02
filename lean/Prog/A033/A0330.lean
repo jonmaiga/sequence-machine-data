@@ -841,7 +841,7 @@ end A033007.P9239557045915464560
 /-!
 # A033008: Every run of digits of n in base 10 has length 2.
 
-The programs for A033008, the canonical program `A033008.P115213478187213864` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A033008 has offset 1).
+The programs for A033008, the canonical program `A033008.P7962131865677140295` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A033008 has offset 1).
 
 The definition of A033008 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7380 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -872,9 +872,17 @@ end A033008
 /-! ## A033008.P115213478187213864
 
 `A321536(A043096(n+2))`
-
-The canonical program, it is in `Seq.B009.C000`.
 -/
+
+namespace A033008.P115213478187213864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321536 (A043096 (n + 2)).toNat
+
+end
+
+end A033008.P115213478187213864
 
 namespace A033008
 
@@ -882,35 +890,24 @@ namespace A033008
 def P115213478187213864.Spec : Prop :=
   ∀ n, P115213478187213864.a n = A033008 (n + 1)
 
-theorem P115213478187213864.correct : P115213478187213864.Spec := by
-  intro n
-  simp only [A033008, Nat.add_sub_cancel]
-
 end A033008
 
 /-! ## A033008.P7962131865677140295
 
 `A338754(A043096(n+1)+Δ[A043096(n+1)])`
+
+The canonical program, it is in `Seq.B009.C000`.
 -/
-
-namespace A033008.P7962131865677140295
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A043096 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A338754 (A043096 (n + 1) + (f1 (n + 1) - f1 n)).toNat
-
-end
-
-end A033008.P7962131865677140295
 
 namespace A033008
 
 /-- `A338754(A043096(n+1)+Δ[A043096(n+1)])` -/
 def P7962131865677140295.Spec : Prop :=
   ∀ n, P7962131865677140295.a n = A033008 (n + 1)
+
+theorem P7962131865677140295.correct : P7962131865677140295.Spec := by
+  intro n
+  simp only [A033008, Nat.add_sub_cancel]
 
 end A033008
 

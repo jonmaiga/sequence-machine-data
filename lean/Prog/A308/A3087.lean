@@ -101,6 +101,7 @@ import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.window7_closers_references
+import Tactics.common_recurrence
 import Tactics.generating_function
 import Tactics.recursion_induction_closers
 import Tactics.unfold_references
@@ -112,7 +113,7 @@ set_option linter.unreachableTactic false
 /-!
 # A308700: a(n) = n * 2^(n - 2) * (2^(n - 1) - 1).
 
-The programs for A308700, the canonical program `A308700.P1777296624039622923` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A308700 has offset 0).
+The programs for A308700, the canonical program `A308700.P1777296624039622923` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A308700 has offset 0).
 
 The definition of A308700 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*2^(n-2)*(2^(n-1)-1)` (program `A308700.P8308037970344828203`, by `A308700.P8308037970344828203.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -150,7 +151,7 @@ end A308700
 
 `12*a(n-1)-52*a(n-2)+96*a(n-3)-64*a(n-4)` with `a(0)=0, a(1)=0, a(2)=2, a(3)=18`
 
-The canonical program, it is in `Seq.B000.C045`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A308700
@@ -1708,9 +1709,9 @@ namespace A308709
 def P14612582001829304064.Spec : Prop :=
   ∀ n, P14612582001829304064.a n = A308709 (n + 1)
 
-/-- Found by the tactic `window7_closers_references`. -/
+/-- Found by the tactic `common_recurrence`. -/
 theorem P14612582001829304064.correct : P14612582001829304064.Spec := by
-  sequence_tactic Tactics.window7_closers_references [A308709] [A308709.P14612582001829304064.a, A308709.P10694226840695074578.a] [A117575, A117575.P11814477519358667599.a, A347789, A347789.P16837584105902591356.a]
+  sequence_tactic Tactics.common_recurrence [A308709] [A308709.P14612582001829304064.a, A308709.P10694226840695074578.a] [A117575, A117575.P11814477519358667599.a, A347789, A347789.P15734752240979385133.a] {expansion := "canonical", numerator := [3, 1, 2, 6], denominator := [1, 0, 0, 0, -4], common := [1, -1, 2, -2, -4, 4, -8, 8], part := [1, -1, 2, -2, -4, 4, -8, 8], cofactor := [1, -1, 2, -2], base := 7, partial_sum := 0, terms := [[[1, 0, 0, -1], [1, -1, 2, -2], [1, 0, 0, 0, -4], 1, 0, []], [[0, 2, 2], [1, -1, -2, 2], [1, 0, 4, 0, 4], 1, 1, []], [[0, 2, 2], [1, -1, -2, 2], [1, 0, 4, 0, 4], 2, 1, []]]}
 
 end A308709
 

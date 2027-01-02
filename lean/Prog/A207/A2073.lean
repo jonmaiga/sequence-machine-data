@@ -74,6 +74,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -1409,21 +1410,6 @@ end A207323
 The programs for A207324, there is no canonical definition to state claims against.
 -/
 
-/-! ## A207324.P6236921578423988495
-
-`A289498(A003188(n)^A010873(n))%4`
--/
-
-namespace A207324.P6236921578423988495
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A289498 (SequenceMachineLib.roundAway ((A003188 n : ℚ) ^ (A010873 n : ℤ))).toNat) 4
-
-end
-
-end A207324.P6236921578423988495
-
 /-! ## A207324.P10578856930078084537
 
 `A010873(A289498(A003188(n)^A010873(n)))`
@@ -1876,29 +1862,6 @@ def P3093309852256331666.Spec : Prop :=
 
 end A207328
 
-/-! ## A207328.P6417598605629680328
-
-`A095401(A001316(n))%5`
--/
-
-namespace A207328.P6417598605629680328
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A095401 (A001316 n).toNat) 5
-
-end
-
-end A207328.P6417598605629680328
-
-namespace A207328
-
-/-- `A095401(A001316(n))%5` -/
-def P6417598605629680328.Spec : Prop :=
-  ∀ n, P6417598605629680328.a n = A207328 n
-
-end A207328
-
 /-! ## A207328.P12925231879284254712
 
 `val(A222226(A102376(n)), 4)`
@@ -1919,29 +1882,6 @@ namespace A207328
 /-- `val(A222226(A102376(n)), 4)` -/
 def P12925231879284254712.Spec : Prop :=
   ∀ n, (P12925231879284254712.a n : ℤ) = A207328 n
-
-end A207328
-
-/-! ## A207328.P3289759192136346824
-
-`A086096(A001316(n)²)%5`
--/
-
-namespace A207328.P3289759192136346824
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A086096 (A001316 n ^ 2).toNat) 5
-
-end
-
-end A207328.P3289759192136346824
-
-namespace A207328
-
-/-- `A086096(A001316(n)²)%5` -/
-def P3289759192136346824.Spec : Prop :=
-  ∀ n, P3289759192136346824.a n = A207328 n
 
 end A207328
 

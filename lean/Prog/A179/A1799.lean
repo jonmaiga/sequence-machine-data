@@ -80,7 +80,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1134,7 +1133,7 @@ end A179903
 /-!
 # A179904: a(n) = A056520(n)+1 for n>0, a(0)=1.
 
-The programs for A179904, the canonical program `A179904.P18305226411246662652` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179904 has offset 0).
+The programs for A179904, the canonical program `A179904.P18305226411246662652` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179904 has offset 0).
 
 The definition of A179904 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1143,7 +1142,7 @@ The definition of A179904 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x+x^2+2x^3-x^4)/(1-4x+6x^2-4x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C030`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A179904
@@ -1668,7 +1667,7 @@ end A179904
 /-!
 # A179905: (1, 4, 7, 10, 13, ...) convolved with (1, 0, 4, 7, 10, 13, ...); given A016777 = (1, 4, 7, 10, 13, ...).
 
-The programs for A179905, the canonical program `A179905.P8821917805112800408` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179905 has offset 0).
+The programs for A179905, the canonical program `A179905.P8821917805112800408` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179905 has offset 0).
 
 The definition of A179905 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1677,7 +1676,7 @@ The definition of A179905 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=4, a(2)=11, a(3)=33, a(4)=79`
 
-The canonical program, it is in `Seq.B000.C030`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A179905
@@ -9664,6 +9663,33 @@ def P8842767390286725385.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P8842767390286725385.correct : P8842767390286725385.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A179986] [A179986.P8842767390286725385.a, A179986.P16110847338785890238.a] [A001106, A001106.P14394773760670510598.a]
+
+end A179986
+
+/-! ## A179986.P15629367467375554718
+
+`7*A000217(n)-n`
+-/
+
+namespace A179986.P15629367467375554718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  7 * A000217 n - (n : ℤ)
+
+end
+
+end A179986.P15629367467375554718
+
+namespace A179986
+
+/-- `7*A000217(n)-n` -/
+def P15629367467375554718.Spec : Prop :=
+  ∀ n, P15629367467375554718.a n = A179986 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15629367467375554718.correct : P15629367467375554718.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A179986] [A179986.P15629367467375554718.a, A179986.P16110847338785890238.a] [A000217, A000217.P10269402890581615239.a]
 
 end A179986
 

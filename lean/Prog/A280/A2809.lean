@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -60,6 +59,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -733,36 +733,6 @@ end
 
 end A280912.P8929186406433553980
 
-/-! ## A280912.P1968942436030006575
-
-`A003056(A280285(n)^A318423(n+1))%4`
--/
-
-namespace A280912.P1968942436030006575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003056 (SequenceMachineLib.roundAway ((A280285 n : ℚ) ^ (A318423 (n + 1) : ℤ))).toNat) 4
-
-end
-
-end A280912.P1968942436030006575
-
-/-! ## A280912.P14167323088169412319
-
-`A255072(A280285(n)^A318423(n+1))%4`
--/
-
-namespace A280912.P14167323088169412319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A255072 (SequenceMachineLib.roundAway ((A280285 n : ℚ) ^ (A318423 (n + 1) : ℤ))).toNat) 4
-
-end
-
-end A280912.P14167323088169412319
-
 /-! ## A280912.P17774874850834708698
 
 `A011582(A060921(n)*A280285(n))`
@@ -903,29 +873,6 @@ namespace A280913
 /-- `∑{e}[A054842(n), A280916(A280916(#))]` -/
 def P4566787067013696942.Spec : Prop :=
   ∀ n, P4566787067013696942.a n = A280913 n
-
-end A280913
-
-/-! ## A280913.P14691778886544671459
-
-`A016897(A321332(n))%11`
--/
-
-namespace A280913.P14691778886544671459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A016897 (A321332 n).toNat) 11
-
-end
-
-end A280913.P14691778886544671459
-
-namespace A280913
-
-/-- `A016897(A321332(n))%11` -/
-def P14691778886544671459.Spec : Prop :=
-  ∀ n, P14691778886544671459.a n = A280913 n
 
 end A280913
 

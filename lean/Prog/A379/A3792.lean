@@ -2049,50 +2049,50 @@ end A379221.P13702814671701851370
 /-!
 # A379222: Number of trailing 1-bits in the binary representation of the sum of the divisors of the n-th odd square: a(n) = sigma((2*n-1)^2).
 
-The programs for A379222, the canonical program `A379222.P16799102987765888211` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379222 has offset 1).
+The programs for A379222, the canonical program `A379222.P5093791838372168029` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379222 has offset 1).
 
 The definition of A379222 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A379222.P16799102987765888211
+/-! ## A379222.P6227524665062476938
 
-`A378999(2*n+1)`
-
-The canonical program, it is in `Seq.B007.C001`.
+`A378999(2*(n+1)-1)`
 -/
+
+namespace A379222.P6227524665062476938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378999 (2 * (n + 1) - 1)
+
+end
+
+end A379222.P6227524665062476938
 
 namespace A379222
 
-/-- `A378999(2*n+1)` -/
-def P16799102987765888211.Spec : Prop :=
-  ∀ n, P16799102987765888211.a n = A379222 (n + 1)
-
-theorem P16799102987765888211.correct : P16799102987765888211.Spec := by
-  intro n
-  simp only [A379222, Nat.add_sub_cancel]
+/-- `A378999(2*(n+1)-1)` -/
+def P6227524665062476938.Spec : Prop :=
+  ∀ n, P6227524665062476938.a n = A379222 (n + 1)
 
 end A379222
 
 /-! ## A379222.P5093791838372168029
 
 `val(1+A000203((2*(n+1)-1)²), 2)`
+
+The canonical program, it is in `Seq.B001.C014`.
 -/
-
-namespace A379222.P5093791838372168029
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (1 + A000203 (((2 * (n + 1) : ℤ) - 1) ^ 2).toNat).toNat 2
-
-end
-
-end A379222.P5093791838372168029
 
 namespace A379222
 
 /-- `val(1+A000203((2*(n+1)-1)²), 2)` -/
 def P5093791838372168029.Spec : Prop :=
   ∀ n, (P5093791838372168029.a n : ℤ) = A379222 (n + 1)
+
+theorem P5093791838372168029.correct : P5093791838372168029.Spec := by
+  intro n
+  simp only [A379222, Nat.add_sub_cancel]
 
 end A379222
 
@@ -2117,10 +2117,6 @@ namespace A379222
 def P4286594554584013262.Spec : Prop :=
   ∀ n, P4286594554584013262.a n = A379222 (n + 1)
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P4286594554584013262.correct : P4286594554584013262.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A379222] [A379222.P4286594554584013262.a, A379222.P16799102987765888211.a] [A016754, A016754.P2987865549988322084.a, A378998, A378998.P7086565219959481475.a, A378999, A378999.P10244368131065604543.a, A000290, A000290.P12206242496348924484.a, A007814, A007814.P13537437864234730737.a, A088580, A088580.P3089093194242277422.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A001511, A001511.P17146462531039486101.a, A006519, A006519.P10435570611646570274.a]
-
 end A379222
 
 /-! ## A379222.P13747247872133729586
@@ -2143,10 +2139,6 @@ namespace A379222
 /-- `A007814(1+A000203(A016754(n)))` -/
 def P13747247872133729586.Spec : Prop :=
   ∀ n, P13747247872133729586.a n = A379222 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P13747247872133729586.correct : P13747247872133729586.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A379222] [A379222.P13747247872133729586.a, A379222.P16799102987765888211.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007814, A007814.P13537437864234730737.a, A016754, A016754.P2987865549988322084.a, A378999, A378999.P10244368131065604543.a, A000290, A000290.P12206242496348924484.a, A001511, A001511.P17146462531039486101.a, A378998, A378998.P7086565219959481475.a, A006519, A006519.P10435570611646570274.a, A088580, A088580.P3089093194242277422.a, A171977, A171977.P14092944863121073856.a]
 
 end A379222
 
@@ -2196,6 +2188,10 @@ namespace A379222
 /-- `val(A065764(Δ[n²])+1, 2)` -/
 def P12101973558550782752.Spec : Prop :=
   ∀ n, (P12101973558550782752.a n : ℤ) = A379222 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P12101973558550782752.correct : P12101973558550782752.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A379222] [A379222.P12101973558550782752.f1, A379222.P12101973558550782752.a, A379222.P5093791838372168029.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A065764, A065764.P16236740945723656355.a]
 
 end A379222
 
@@ -2274,10 +2270,6 @@ namespace A379222
 /-- `A378998(Δ[n²]²)` -/
 def P16800363645064932237.Spec : Prop :=
   ∀ n, P16800363645064932237.a n = A379222 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P16800363645064932237.correct : P16800363645064932237.Spec := by
-  sequence_tactic Tactics.unfold_references [A379222] [A379222.P16800363645064932237.f1, A379222.P16800363645064932237.a, A379222.P16799102987765888211.a] [A378998, A378998.P7086565219959481475.a, A378999, A378999.P10244368131065604543.a, A000290, A000290.P12206242496348924484.a, A007814, A007814.P13537437864234730737.a, A088580, A088580.P3089093194242277422.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A001511, A001511.P17146462531039486101.a, A006519, A006519.P10435570611646570274.a] {features := []}
 
 end A379222
 

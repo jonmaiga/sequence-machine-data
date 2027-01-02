@@ -3010,7 +3010,7 @@ end A105633
 /-!
 # A105634: Expansion of Sum_{k>0} Kronecker(k,7)*x^k*(1 + x^k)/(1 - x^k)^3.
 
-The programs for A105634, the canonical program `A105634.P14447733541575245411` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105634 has offset 1).
+The programs for A105634, the canonical program `A105634.P14447733541575245411` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105634 has offset 1).
 
 The definition of A105634 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3019,7 +3019,7 @@ The definition of A105634 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n+1, A007434(#)*A035182((n+1)/#)]`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B004.C001`.
 -/
 
 namespace A105634
@@ -7035,29 +7035,6 @@ namespace A105662
 /-- `abs(ceil(n*sin(-n)))` -/
 def P15785661798282225228.Spec : Prop :=
   ∀ n, P15785661798282225228.a n = A105662 n
-
-end A105662
-
-/-! ## A105662.P8685133276178889141
-
-`sqrt(floor(n*sin(n))²)`
--/
-
-namespace A105662.P8685133276178889141
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (⌊(n : ℝ) * Real.sin (n : ℝ)⌋ ^ 2 : ℝ)
-
-end
-
-end A105662.P8685133276178889141
-
-namespace A105662
-
-/-- `sqrt(floor(n*sin(n))²)` -/
-def P8685133276178889141.Spec : Prop :=
-  ∀ n, P8685133276178889141.a n = (A105662 n : ℝ)
 
 end A105662
 

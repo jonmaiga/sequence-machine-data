@@ -1387,33 +1387,6 @@ theorem P1930620968996134005.correct : P1930620968996134005.Spec := by
 
 end A055010
 
-/-! ## A055010.P454116563596947011
-
-`2-(1-a(n-1)-a(n-1))` with `a(0)=0, a(1)=2`
--/
-
-namespace A055010.P454116563596947011
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
-  2 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A055010.P454116563596947011
-
-namespace A055010
-
-/-- `2-(1-a(n-1)-a(n-1))` -/
-def P454116563596947011.Spec : Prop :=
-  ∀ n, P454116563596947011.a n = A055010 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P454116563596947011.correct : P454116563596947011.Spec := by
-  sequence_tactic Tactics.keepers_merged [A055010] [A055010.P454116563596947011.a, A055010.P5809687151668349460.a] []
-
-end A055010
-
 /-! ## A055010.P838611268287682046
 
 `A003945(n)-1`
@@ -19504,21 +19477,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A055098.P3349252207731175253
-
-/-! ## A055098.P10185835820709671179
-
-`A123895(A123895(n+1)²)%3`
--/
-
-namespace A055098.P10185835820709671179
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A123895 (A123895 (n + 1) ^ 2).toNat) 3
-
-end
-
-end A055098.P10185835820709671179
 
 /-! ## A055098.P12606727834925604329
 

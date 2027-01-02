@@ -6056,32 +6056,6 @@ def P1025041289777492816.Spec : Prop :=
 
 end A105062
 
-/-! ## A105062.P2743033549117588070
-
-`A085787(5^(n-∑[val(n+1, 2)]))%(-8)`
--/
-
-namespace A105062.P2743033549117588070
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (n + 1) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A085787 (SequenceMachineLib.roundAway ((5 : ℚ) ^ ((n : ℤ) - ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) : ℤ))).toNat) (-8)
-
-end
-
-end A105062.P2743033549117588070
-
-namespace A105062
-
-/-- `A085787(5^(n-∑[val(n+1, 2)]))%(-8)` -/
-def P2743033549117588070.Spec : Prop :=
-  ∀ n, P2743033549117588070.a n = A105062 (n + 1)
-
-end A105062
-
 /-! ## A105062.P17688872558160408811
 
 `A035179(A151780(n+1))`
@@ -6458,7 +6432,7 @@ def P13063474323089436066.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13063474323089436066.correct : P13063474323089436066.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A105066] [A105066.P13063474323089436066.f1, A105066.P13063474323089436066.f2, A105066.P13063474323089436066.a, A105066.P14854898115589847885.f1, A105066.P14854898115589847885.f2, A105066.P14854898115589847885.a] [A193929, A193929.P1130408973914528788.a, A194003, A194003.P749613088496176937.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a]
+  sequence_tactic Tactics.keepers_merged_references [A105066] [A105066.P13063474323089436066.f1, A105066.P13063474323089436066.f2, A105066.P13063474323089436066.a, A105066.P14854898115589847885.f1, A105066.P14854898115589847885.f2, A105066.P14854898115589847885.a] [A193929, A193929.P3146889812751375872.a, A194003, A194003.P749613088496176937.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A105066
 
@@ -9397,7 +9371,7 @@ end A105082
 /-!
 # A105083: Trajectory of 1 under the morphism 1 -> 12, 2 -> 3, 3 -> 1.
 
-The programs for A105083, the canonical program `A105083.P6544863876120215470` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105083 has offset 0).
+The programs for A105083, the canonical program `A105083.P6544863876120215470` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105083 has offset 0).
 
 The definition of A105083 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A202340, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -9406,7 +9380,7 @@ The definition of A105083 is `conditional`: the Lean definition is an OEIS formu
 
 `A005374(n+1)-A005374(n)-2*(A202340(n+1)-2)`
 
-The canonical program, it is in `Seq.B003.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A105083

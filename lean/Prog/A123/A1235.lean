@@ -9762,6 +9762,29 @@ def P1178736353698652372.Spec : Prop :=
 
 end A123578
 
+/-! ## A123578.P11814634752206592241
+
+`A003056(n)+1-A010054(n)`
+-/
+
+namespace A123578.P11814634752206592241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 n + (1 - A010054 n)
+
+end
+
+end A123578.P11814634752206592241
+
+namespace A123578
+
+/-- `A003056(n)+1-A010054(n)` -/
+def P11814634752206592241.Spec : Prop :=
+  ∀ n, P11814634752206592241.a n = A123578 n
+
+end A123578
+
 /-!
 # A123579: The Kruskal-Macaulay function M_3(n).
 

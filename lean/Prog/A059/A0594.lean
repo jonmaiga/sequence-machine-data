@@ -4532,6 +4532,29 @@ def P7511993105412948592.Spec : Prop :=
 
 end A059426
 
+/-! ## A059426.P13392952636168106366
+
+`A000201(n+3)-A000201(n+2)`
+-/
+
+namespace A059426.P13392952636168106366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000201 (n + 3) - A000201 (n + 2)
+
+end
+
+end A059426.P13392952636168106366
+
+namespace A059426
+
+/-- `A000201(n+3)-A000201(n+2)` -/
+def P13392952636168106366.Spec : Prop :=
+  ∀ n, P13392952636168106366.a n = A059426 n
+
+end A059426
+
 /-!
 # A059427: Triangle read by rows: T(n,k) is the number of permutations of [n] with k alternating runs (n>=2, k>=1).
 

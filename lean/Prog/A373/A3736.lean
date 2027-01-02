@@ -8492,24 +8492,6 @@ end
 
 end A373695.P7977037660665920150
 
-/-! ## A373695.P11963757504091368516
-
-`A263341(2*n+5)%A002995(∏{p}[n+1, 2]-1)`
--/
-
-namespace A373695.P11963757504091368516
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A263341 (2 * n + 5)) (A002995 (∏ p ∈ Nat.primeFactors (f1 n), 2 - 1))
-
-end
-
-end A373695.P11963757504091368516
-
 /-! ## A373695.P17370576317038672802
 
 `A085858(A027926(n)^A239657(n+1))`

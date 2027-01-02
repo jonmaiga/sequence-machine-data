@@ -1973,6 +1973,29 @@ def P9150482360038129056.Spec : Prop :=
 
 end A335324
 
+/-! ## A335324.P3874159456965985004
+
+`sqrt(A366244((n+1)²))`
+-/
+
+namespace A335324.P3874159456965985004
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A366244 ((n + 1) ^ 2) : ℝ)
+
+end
+
+end A335324.P3874159456965985004
+
+namespace A335324
+
+/-- `sqrt(A366244((n+1)²))` -/
+def P3874159456965985004.Spec : Prop :=
+  ∀ n, P3874159456965985004.a n = (A335324 (n + 1) : ℝ)
+
+end A335324
+
 /-!
 # A335325: Primes p such that d(p^2-1) sets a record, where d(n) is the number of divisors of n.
 

@@ -7144,36 +7144,6 @@ end
 
 end A351094.P6455916145931011461
 
-/-! ## A351094.P15686796649021410790
-
-`A007318(2^A351092(n+1))%6`
--/
-
-namespace A351094.P15686796649021410790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007318 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A351092 (n + 1) : ℤ))).toNat) 6
-
-end
-
-end A351094.P15686796649021410790
-
-/-! ## A351094.P8403921070260067842
-
-`A168542(2^A351092(n+1))%7`
--/
-
-namespace A351094.P8403921070260067842
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A168542 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A351092 (n + 1) : ℤ))).toNat) 7
-
-end
-
-end A351094.P8403921070260067842
-
 /-! ## A351094.P10075970812362582238
 
 `A116479(A363969(n+1))`

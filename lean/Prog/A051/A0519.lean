@@ -1292,21 +1292,6 @@ end
 
 end A051907.P12293206482486927770
 
-/-! ## A051907.P16092520931366139544
-
-`A007623(A339629(n+1))%9`
--/
-
-namespace A051907.P16092520931366139544
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007623 (A339629 (n + 1)).toNat) 9
-
-end
-
-end A051907.P16092520931366139544
-
 /-! ## A051907.P1328446086331647680
 
 `∑{d}[A275729(A339629(n+1)), A184344(#)]`
@@ -1361,21 +1346,6 @@ end A051907.P17112690871167853300
 The programs for A051908, there is no canonical definition to state claims against.
 -/
 
-/-! ## A051908.P3652177887380591365
-
-`floor(sqrt(A089873(n)+xor(n, n+1)+1))%2`
--/
-
-namespace A051908.P3652177887380591365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.sqrt (A089873 n + (Nat.xor n (n + 1) + 1 : ℤ))) 2
-
-end
-
-end A051908.P3652177887380591365
-
 /-! ## A051908.P12587726724754088890
 
 `A121967(A256473(n+1))`
@@ -1390,36 +1360,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A051908.P12587726724754088890
-
-/-! ## A051908.P6140840257622171378
-
-`A032895(A081438(n))%2`
--/
-
-namespace A051908.P6140840257622171378
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032895 (A081438 n).toNat) 2
-
-end
-
-end A051908.P6140840257622171378
-
-/-! ## A051908.P16169351773771041556
-
-`A101273(A063757(n))%2`
--/
-
-namespace A051908.P16169351773771041556
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A101273 (A063757 n).toNat) 2
-
-end
-
-end A051908.P16169351773771041556
 
 /-!
 # A051909: Subset of strict Egyptian numbers - there is a unique representation of 1 as the sum of distinct unit fractions with the sum of denominators being these numbers.
@@ -3459,29 +3399,6 @@ The programs for A051924, the canonical program `A051924.P18005250198217998116` 
 The definition of A051924 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*(n+1), n+1)-C(2*(n+1)-2, n)` (program `A051924.P18005250198217998116`, by `A051924.P18005250198217998116.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A051924.P8102808700337142797
-
-`A001700(n)+A001791(n)`
--/
-
-namespace A051924.P8102808700337142797
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001700 n + A001791 n
-
-end
-
-end A051924.P8102808700337142797
-
-namespace A051924
-
-/-- `A001700(n)+A001791(n)` -/
-def P8102808700337142797.Spec : Prop :=
-  ∀ n, P8102808700337142797.a n = A051924 (n + 1)
-
-end A051924
-
 /-! ## A051924.P16957792809227723861
 
 `2*(3*(n+1)-2)*(2*(n+1)-3)*a(n-1)/((n+1)*(3*(n+1)-5))` with `a(0)=1`
@@ -3952,6 +3869,29 @@ namespace A051924
 /-- `Δ[A323230(n+1)]` -/
 def P658396542645509811.Spec : Prop :=
   ∀ n, P658396542645509811.a n = A051924 (n + 1)
+
+end A051924
+
+/-! ## A051924.P1637265864671719325
+
+`(3*n+1)*A000108(n)`
+-/
+
+namespace A051924.P1637265864671719325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (3 * n + 1 : ℤ) * A000108 n
+
+end
+
+end A051924.P1637265864671719325
+
+namespace A051924
+
+/-- `(3*n+1)*A000108(n)` -/
+def P1637265864671719325.Spec : Prop :=
+  ∀ n, P1637265864671719325.a n = A051924 (n + 1)
 
 end A051924
 
@@ -15783,7 +15723,7 @@ end A051959
 /-!
 # A051960: a(n) = C(n)*(3n+2) where C(n) = Catalan numbers = A000108.
 
-The programs for A051960, the canonical program `A051960.P3694803677626322338` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A051960 has offset 0).
+The programs for A051960, the canonical program `A051960.P10716721964516503449` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A051960 has offset 0).
 
 The definition of A051960 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15791,17 +15731,9 @@ The definition of A051960 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A051960.P10716721964516503449
 
 `A000108(n)*(3*n+2)`
+
+The canonical program, it is in `Seq.B001.C002`.
 -/
-
-namespace A051960.P10716721964516503449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000108 n * (3 * n + 2 : ℤ)
-
-end
-
-end A051960.P10716721964516503449
 
 namespace A051960
 
@@ -15809,22 +15741,7 @@ namespace A051960
 def P10716721964516503449.Spec : Prop :=
   ∀ n, P10716721964516503449.a n = A051960 n
 
-end A051960
-
-/-! ## A051960.P3694803677626322338
-
-`A051924(n+1)+A000108(n)`
-
-The canonical program, it is in `Seq.B001.C002`.
--/
-
-namespace A051960
-
-/-- `A051924(n+1)+A000108(n)` -/
-def P3694803677626322338.Spec : Prop :=
-  ∀ n, P3694803677626322338.a n = A051960 n
-
-theorem P3694803677626322338.correct : P3694803677626322338.Spec := by
+theorem P10716721964516503449.correct : P10716721964516503449.Spec := by
   intro n
   simp only [A051960]
 
@@ -15853,26 +15770,49 @@ def P13252259137363980727.Spec : Prop :=
 
 end A051960
 
-/-! ## A051960.P6423895841505964782
+/-! ## A051960.P6403106834620346116
 
-`C(2*n, n)+C(2*n+1, n)`
+`(3*n+2)*C(2*n, n)/(n+1)`
 -/
 
-namespace A051960.P6423895841505964782
+namespace A051960.P6403106834620346116
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (2 * n) n + Nat.choose (2 * n + 1) n
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((3 * n + 2) * Nat.choose (2 * n) n : ℚ) / (n + 1 : ℚ)
 
 end
 
-end A051960.P6423895841505964782
+end A051960.P6403106834620346116
 
 namespace A051960
 
-/-- `C(2*n, n)+C(2*n+1, n)` -/
-def P6423895841505964782.Spec : Prop :=
-  ∀ n, (P6423895841505964782.a n : ℤ) = A051960 n
+/-- `(3*n+2)*C(2*n, n)/(n+1)` -/
+def P6403106834620346116.Spec : Prop :=
+  ∀ n, P6403106834620346116.a n = (A051960 n : ℚ)
+
+end A051960
+
+/-! ## A051960.P10776747135501593502
+
+`C(2*n, n)+C(2*n+1, n+1)`
+-/
+
+namespace A051960.P10776747135501593502
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (2 * n) n + Nat.choose (2 * n + 1) (n + 1)
+
+end
+
+end A051960.P10776747135501593502
+
+namespace A051960
+
+/-- `C(2*n, n)+C(2*n+1, n+1)` -/
+def P10776747135501593502.Spec : Prop :=
+  ∀ n, (P10776747135501593502.a n : ℤ) = A051960 n
 
 end A051960
 

@@ -5751,36 +5751,6 @@ end A266182.P14582206501245069082
 The programs for A266183, there is no canonical definition to state claims against.
 -/
 
-/-! ## A266183.P11299377394048285408
-
-`A182406(n+1)!%46`
--/
-
-namespace A266183.P11299377394048285408
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.factorial (A182406 (n + 1)).toNat % 46
-
-end
-
-end A266183.P11299377394048285408
-
-/-! ## A266183.P7698513587375522289
-
-`A088257(A245049(n))%31`
--/
-
-namespace A266183.P7698513587375522289
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A088257 (A245049 n).toNat) 31
-
-end
-
-end A266183.P7698513587375522289
-
 /-! ## A266183.P17539889090028869470
 
 `A065158(n+1)!%A322831(n+3)`

@@ -7270,35 +7270,6 @@ def P16602002339579722751.Spec : Prop :=
 
 end A043727
 
-/-! ## A043727.P17817384228419874766
-
-`eq[3, A246960(n*a(2))]` with `a(0)=0, a(1)=1, a(2)=1, a(3)=2`
--/
-
-namespace A043727.P17817384228419874766
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3
-
-def f2 : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 1, 2] fun n f2 =>
-  A246960 ((n : ℤ) * f2 2).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n
-
-end
-
-end A043727.P17817384228419874766
-
-namespace A043727
-
-/-- `eq[3, A246960(n*a(2))]` -/
-def P17817384228419874766.Spec : Prop :=
-  ∀ n, (P17817384228419874766.a n : ℤ) = A043727 (n + 1)
-
-end A043727
-
 /-! ## A043727.P4473343369018306447
 
 `eq[1, A010883(A088748(n))]`

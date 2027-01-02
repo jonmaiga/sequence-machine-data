@@ -126,24 +126,6 @@ set_option linter.unreachableTactic false
 The programs for A365800, there is no canonical definition to state claims against.
 -/
 
-/-! ## A365800.P17280359576687351484
-
-`(∑[A107102(3*(n+1))]-1)%2`
--/
-
-namespace A365800.P17280359576687351484
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107102 (3 * (n + 1))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j - 1) 2
-
-end
-
-end A365800.P17280359576687351484
-
 /-! ## A365800.P5450927472419245292
 
 `(-A308264(n+1))^A303814(n)`
@@ -4500,7 +4482,7 @@ end A365843
 /-!
 # A365844: Expansion of (1/x) * Series_Reversion( x*(1-x)^4/(1+x)^3 ).
 
-The programs for A365844, the canonical program `A365844.P6519378983412697443` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365844 has offset 0).
+The programs for A365844, the canonical program `A365844.P6519378983412697443` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365844 has offset 0).
 
 The definition of A365844 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4509,7 +4491,7 @@ The definition of A365844 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/(n+1)*∑{#}[n, C(4*n+#+3, #)*C(3*(n+1), n-#)]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A365844

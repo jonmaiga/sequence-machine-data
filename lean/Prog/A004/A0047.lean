@@ -16517,35 +16517,6 @@ The programs for A004763, the canonical program `A004763.P9187450148109065970` i
 The definition of A004763 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A004763.P18231535166650198339
-
-`lt[a(floor(n/2)), 1]` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=0, a(5)=1`
--/
-
-namespace A004763.P18231535166650198339
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 0, 0, 0, 1] fun n f1 =>
-  f1 ⌊(n : ℚ) / 2⌋.toNat
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A004763.P18231535166650198339
-
-namespace A004763
-
-/-- `lt[a(floor(n/2)), 1]` -/
-def P18231535166650198339.Spec : Prop :=
-  ∀ n, (P18231535166650198339.a n : ℤ) = A004763 (n + 1)
-
-end A004763
-
 /-! ## A004763.P17722364530361352030
 
 `eq[1, a(floor(n/2))²]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=1, a(5)=0`

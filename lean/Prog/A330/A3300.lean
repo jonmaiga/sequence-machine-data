@@ -1011,21 +1011,6 @@ end
 
 end A330005.P10563926263589121232
 
-/-! ## A330005.P9236389752154961903
-
-`A007949(A120686(3*n))%3`
--/
-
-namespace A330005.P9236389752154961903
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007949 (A120686 (3 * n)).toNat) 3
-
-end
-
-end A330005.P9236389752154961903
-
 /-!
 # A330006: Numbers m such that psi(m) > psi(k) for all k < m, where psi is the Dedekind psi function (A001615).
 

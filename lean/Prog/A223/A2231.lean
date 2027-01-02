@@ -34,10 +34,9 @@ import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B003.C000
+import Seq.B004.C000
 import Seq.B004.C002
-import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -1133,32 +1132,6 @@ def P1179702594897451371.Spec : Prop :=
 theorem P1179702594897451371.correct : P1179702594897451371.Spec := by
   intro n
   simp only [A223133]
-
-end A223133
-
-/-! ## A223133.P7772631422859751117
-
-`∑[a(a(n-1))]` with `a(0)=1, a(1)=3, a(2)=1, a(3)=1, a(4)=2, a(5)=2`
--/
-
-namespace A223133.P7772631422859751117
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 1, 1, 2, 2] fun n f1 =>
-  f1 (f1 (n - 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A223133.P7772631422859751117
-
-namespace A223133
-
-/-- `∑[a(a(n-1))]` -/
-def P7772631422859751117.Spec : Prop :=
-  ∀ n, (P7772631422859751117.a n : ℤ) = A223133 n
 
 end A223133
 

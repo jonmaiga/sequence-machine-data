@@ -573,29 +573,6 @@ The programs for A001803, the canonical program `A001803.P12627378217154944539` 
 The definition of A001803 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A001803.P13716835157666507721
-
-`A056040(2*n+1)/A060632(2*n)`
--/
-
-namespace A001803.P13716835157666507721
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A056040 (2 * n + 1) : ℚ) / (A060632 (2 * n) : ℚ)
-
-end
-
-end A001803.P13716835157666507721
-
-namespace A001803
-
-/-- `A056040(2*n+1)/A060632(2*n)` -/
-def P13716835157666507721.Spec : Prop :=
-  ∀ n, P13716835157666507721.a n = (A001803 n : ℚ)
-
-end A001803
-
 /-! ## A001803.P6160337827904933428
 
 `(n+1)*C(2*n+2, n+1)/2^(A000120(n)+1)`
@@ -1043,6 +1020,32 @@ namespace A001803
 /-- `A001790(n)*A247328(n+1)` -/
 def P14165018820104435094.Spec : Prop :=
   ∀ n, P14165018820104435094.a n = A001803 n
+
+end A001803
+
+/-! ## A001803.P4083419876409617224
+
+`∑{#}[n, A001790(#)*2^(A005187(n)-A005187(#))]`
+-/
+
+namespace A001803.P4083419876409617224
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (A001790 k : ℚ) * (2 : ℚ) ^ (A005187 n - A005187 k : ℤ)
+
+end
+
+end A001803.P4083419876409617224
+
+namespace A001803
+
+/-- `∑{#}[n, A001790(#)*2^(A005187(n)-A005187(#))]` -/
+def P4083419876409617224.Spec : Prop :=
+  ∀ n, P4083419876409617224.a n = (A001803 n : ℚ)
 
 end A001803
 

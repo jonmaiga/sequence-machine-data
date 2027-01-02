@@ -1030,27 +1030,6 @@ end A256935.P6010663378777538322
 The programs for A256938, there is no canonical definition to state claims against.
 -/
 
-/-! ## A256938.P10025143018071452950
-
-`∑[Δ[A176962(n)]]`
--/
-
-namespace A256938.P10025143018071452950
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A176962 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A256938.P10025143018071452950
-
 /-! ## A256938.P12385543736285468725
 
 `A176962(1+n)-1`
@@ -4755,21 +4734,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A256974.P4216271797128693563
-
-/-! ## A256974.P13168631038255034861
-
-`A185037(A109395(n+1))%20`
--/
-
-namespace A256974.P13168631038255034861
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A185037 (A109395 (n + 1)).toNat) 20
-
-end
-
-end A256974.P13168631038255034861
 
 /-!
 # A256975: G.f.: (1 + x^4 + x^5 + x^6 + x^10 + x^11 + x^12 + x^16)/Product_{i=1..8} (1 - x^i).

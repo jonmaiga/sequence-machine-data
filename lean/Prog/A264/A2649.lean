@@ -149,27 +149,6 @@ end A264900.P7425434635897857748
 The programs for A264901, there is no canonical definition to state claims against.
 -/
 
-/-! ## A264901.P3983830923162900790
-
-`8*∏{p}[Δ[n*(n+1)!], 2]`
--/
-
-namespace A264901.P3983830923162900790
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * Nat.factorial (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8 * (∏ p ∈ Nat.primeFactors (f1 n).natAbs, 2)
-
-end
-
-end A264901.P3983830923162900790
-
 /-! ## A264901.P14356607063431243290
 
 `A164632(∑[n+10]²)`
@@ -1649,35 +1628,6 @@ def P14283724044059924742.Spec : Prop :=
 
 end A264938
 
-/-! ## A264938.P4887936436835358145
-
-`∑[∑[a(n-3)]]` with `a(0)=0, a(1)=1, a(2)=4, a(3)=5, a(4)=3`
--/
-
-namespace A264938.P4887936436835358145
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4, 5, 3] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A264938.P4887936436835358145
-
-namespace A264938
-
-/-- `∑[∑[a(n-3)]]` -/
-def P4887936436835358145.Spec : Prop :=
-  ∀ n, (P4887936436835358145.a n : ℤ) = A264938 n
-
-end A264938
-
 /-! ## A264938.P13228249713009949239
 
 `round(C(2*n, 2)+(n-1)/3)`
@@ -2036,21 +1986,6 @@ end A264944.P17312784488845851714
 
 The programs for A264945, there is no canonical definition to state claims against.
 -/
-
-/-! ## A264945.P8529987145006540604
-
-`A230889(A256130(n))%10`
--/
-
-namespace A264945.P8529987145006540604
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A230889 (A256130 n).toNat) 10
-
-end
-
-end A264945.P8529987145006540604
 
 /-! ## A264945.P3797272175929313661
 

@@ -29882,29 +29882,6 @@ def P10057381491078431412.Spec : Prop :=
 
 end A138483
 
-/-! ## A138483.P4291897320765004030
-
-`sqrt(A110712(n+1)²)`
--/
-
-namespace A138483.P4291897320765004030
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A110712 (n + 1) ^ 2 : ℝ)
-
-end
-
-end A138483.P4291897320765004030
-
-namespace A138483
-
-/-- `sqrt(A110712(n+1)²)` -/
-def P4291897320765004030.Spec : Prop :=
-  ∀ n, P4291897320765004030.a n = (A138483 (n + 1) : ℝ)
-
-end A138483
-
 /-! ## A138483.P4399350352461924202
 
 `gcd(A000038(n), A110712(n+1))`

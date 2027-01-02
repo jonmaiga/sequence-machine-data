@@ -53988,6 +53988,12 @@ opaque A015801 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A015801.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A015802: Inverse of 1793rd cyclotomic polynomial. -/
+opaque A015802 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A015802.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A015803: Inverse of 1794th cyclotomic polynomial. -/
 opaque A015803 : ℕ → ℤ
 
@@ -59999,10 +60005,4 @@ opaque A018506 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A018506.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A018507: Divisors of 536. -/
-opaque A018507 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A018507.provenance : SequenceMachineLib.Provenance := .undefined
 

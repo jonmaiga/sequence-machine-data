@@ -5470,26 +5470,26 @@ The programs for A110257, the canonical program `A110257.P16520114715403784889` 
 The definition of A110257 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A110257.P8951749140555236967
+/-! ## A110257.P17203901844069735143
 
-`A110255(2*n+1)`
+`A110255(2*(n+1)-1)`
 -/
 
-namespace A110257.P8951749140555236967
+namespace A110257.P17203901844069735143
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A110255 (2 * n + 1)
+  A110255 (2 * (n + 1) - 1)
 
 end
 
-end A110257.P8951749140555236967
+end A110257.P17203901844069735143
 
 namespace A110257
 
-/-- `A110255(2*n+1)` -/
-def P8951749140555236967.Spec : Prop :=
-  ∀ n, P8951749140555236967.a n = A110257 (n + 1)
+/-- `A110255(2*(n+1)-1)` -/
+def P17203901844069735143.Spec : Prop :=
+  ∀ n, P17203901844069735143.a n = A110257 (n + 1)
 
 end A110257
 

@@ -58,7 +58,6 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -5276,6 +5275,10 @@ namespace A359435
 def P3568517190241772411.Spec : Prop :=
   ∀ n, P3568517190241772411.a n = A359435 (n + 3)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P3568517190241772411.correct : P3568517190241772411.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A359435] [A359435.P3568517190241772411.a, A359435.P12367973474869994760.a] [A001700, A001700.P13563887325105027121.a, A002522, A002522.P3778392011853271743.a]
+
 end A359435
 
 /-! ## A359435.P11466840887900153494
@@ -5298,6 +5301,10 @@ namespace A359435
 /-- `A001700(n+2)-A067998(n+4)-2` -/
 def P11466840887900153494.Spec : Prop :=
   ∀ n, P11466840887900153494.a n = A359435 (n + 3)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P11466840887900153494.correct : P11466840887900153494.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A359435] [A359435.P11466840887900153494.a, A359435.P12367973474869994760.a] [A001700, A001700.P13563887325105027121.a, A067998, A067998.P12062298001294777272.a]
 
 end A359435
 

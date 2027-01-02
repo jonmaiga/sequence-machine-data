@@ -106,6 +106,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_grind_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
@@ -4173,7 +4174,7 @@ def P13215560682834830793.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P13215560682834830793.correct : P13215560682834830793.Spec := by
-  sequence_tactic Tactics.unfold_references [A363853] [A363853.P13215560682834830793.a, A363853.P8524164086728163721.a] [A279061, A279061.P5329778650763394169.f1, A279061.P5329778650763394169.a, A363858, A363858.P18348092328397908733.a, A374900, A374900.P15230006939950330574.a, A082784, A082784.P13357688651719004354.a, A363808, A363808.P3028635677623268450.f1, A363808.P3028635677623268450.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A363853] [A363853.P13215560682834830793.a, A363853.P8524164086728163721.a] [A279061, A279061.P5329778650763394169.f1, A279061.P5329778650763394169.a, A363858, A363858.P14480359092295925012.a, A374900, A374900.P15230006939950330574.a, A082784, A082784.P13357688651719004354.a, A363808, A363808.P3028635677623268450.f1, A363808.P3028635677623268450.a] {features := ["choose"]}
 
 end A363853
 
@@ -4702,25 +4703,25 @@ end A363857
 /-!
 # A363858: Number of divisors of 7*n-6 of form 7*k+6.
 
-The programs for A363858, the canonical program `A363858.P18348092328397908733` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363858 has offset 1).
+The programs for A363858, the canonical program `A363858.P14480359092295925012` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363858 has offset 1).
 
 The definition of A363858 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A363808, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363858.P18348092328397908733
+/-! ## A363858.P14480359092295925012
 
-`A363808(7*n+1)`
+`A363808(7*(n+1)-6)`
 
 The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A363858
 
-/-- `A363808(7*n+1)` -/
-def P18348092328397908733.Spec : Prop :=
-  ∀ n, P18348092328397908733.a n = A363858 (n + 1)
+/-- `A363808(7*(n+1)-6)` -/
+def P14480359092295925012.Spec : Prop :=
+  ∀ n, P14480359092295925012.a n = A363858 (n + 1)
 
-theorem P18348092328397908733.correct : P18348092328397908733.Spec := by
+theorem P14480359092295925012.correct : P14480359092295925012.Spec := by
   intro n
   simp only [A363858, Nat.add_sub_cancel]
 
@@ -4749,7 +4750,7 @@ def P15044138229221572226.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P15044138229221572226.correct : P15044138229221572226.Spec := by
-  sequence_tactic Tactics.unfold_references [A363858] [A363858.P15044138229221572226.a, A363858.P18348092328397908733.a] [A363808, A363808.P3028635677623268450.f1, A363808.P3028635677623268450.a, A363853, A363853.P8524164086728163721.a, A374900, A374900.P15230006939950330574.a, A279061, A279061.P5329778650763394169.f1, A279061.P5329778650763394169.a, A082784, A082784.P13357688651719004354.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A363858] [A363858.P15044138229221572226.a, A363858.P14480359092295925012.a] [A363808, A363808.P3028635677623268450.f1, A363808.P3028635677623268450.a, A363853, A363853.P8524164086728163721.a, A374900, A374900.P15230006939950330574.a, A279061, A279061.P5329778650763394169.f1, A279061.P5329778650763394169.a, A082784, A082784.P13357688651719004354.a] {features := ["choose"]}
 
 end A363858
 
@@ -6558,50 +6559,50 @@ end A363878
 /-!
 # A363879: Number of divisors of 7*n-6 of form 7*k+2.
 
-The programs for A363879, the canonical program `A363879.P16011273899818667065` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363879 has offset 1).
+The programs for A363879, the canonical program `A363879.P11364565919730879700` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363879 has offset 1).
 
-The definition of A363879 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A363795, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A363879 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A363806, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363879.P16011273899818667065
+/-! ## A363879.P6188588689211868601
 
-`A363795(7*n+1)`
-
-The canonical program, it is in `Seq.B004.C004`.
+`A363795(7*(n+1)-6)`
 -/
 
-namespace A363879
-
-/-- `A363795(7*n+1)` -/
-def P16011273899818667065.Spec : Prop :=
-  ∀ n, P16011273899818667065.a n = A363879 (n + 1)
-
-theorem P16011273899818667065.correct : P16011273899818667065.Spec := by
-  intro n
-  simp only [A363879, Nat.add_sub_cancel]
-
-end A363879
-
-/-! ## A363879.P17442358116878583984
-
-`A363806(7*n+1)`
--/
-
-namespace A363879.P17442358116878583984
+namespace A363879.P6188588689211868601
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363806 (7 * n + 1)
+  A363795 (7 * (n + 1) - 6)
 
 end
 
-end A363879.P17442358116878583984
+end A363879.P6188588689211868601
 
 namespace A363879
 
-/-- `A363806(7*n+1)` -/
-def P17442358116878583984.Spec : Prop :=
-  ∀ n, P17442358116878583984.a n = A363879 (n + 1)
+/-- `A363795(7*(n+1)-6)` -/
+def P6188588689211868601.Spec : Prop :=
+  ∀ n, P6188588689211868601.a n = A363879 (n + 1)
+
+end A363879
+
+/-! ## A363879.P11364565919730879700
+
+`A363806(7*(n+1)-6)`
+
+The canonical program, it is in `Seq.B003.C005`.
+-/
+
+namespace A363879
+
+/-- `A363806(7*(n+1)-6)` -/
+def P11364565919730879700.Spec : Prop :=
+  ∀ n, P11364565919730879700.a n = A363879 (n + 1)
+
+theorem P11364565919730879700.correct : P11364565919730879700.Spec := by
+  intro n
+  simp only [A363879, Nat.add_sub_cancel]
 
 end A363879
 
@@ -6677,50 +6678,50 @@ end A363879
 /-!
 # A363880: Number of divisors of 7*n-6 of form 7*k+3.
 
-The programs for A363880, the canonical program `A363880.P7390810091035147557` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363880 has offset 1).
+The programs for A363880, the canonical program `A363880.P9104252535541363137` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363880 has offset 1).
 
 The definition of A363880 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A363805, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363880.P7390810091035147557
+/-! ## A363880.P9104252535541363137
 
-`A363805(7*n+1)`
+`A363805(7*(n+1)-6)`
 
 The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363880
 
-/-- `A363805(7*n+1)` -/
-def P7390810091035147557.Spec : Prop :=
-  ∀ n, P7390810091035147557.a n = A363880 (n + 1)
+/-- `A363805(7*(n+1)-6)` -/
+def P9104252535541363137.Spec : Prop :=
+  ∀ n, P9104252535541363137.a n = A363880 (n + 1)
 
-theorem P7390810091035147557.correct : P7390810091035147557.Spec := by
+theorem P9104252535541363137.correct : P9104252535541363137.Spec := by
   intro n
   simp only [A363880, Nat.add_sub_cancel]
 
 end A363880
 
-/-! ## A363880.P6618798681088221548
+/-! ## A363880.P9024057810691701855
 
-`A363807(7*n+1)`
+`A363807(7*(n+1)-6)`
 -/
 
-namespace A363880.P6618798681088221548
+namespace A363880.P9024057810691701855
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A363807 (7 * n + 1)
+  A363807 (7 * (n + 1) - 6)
 
 end
 
-end A363880.P6618798681088221548
+end A363880.P9024057810691701855
 
 namespace A363880
 
-/-- `A363807(7*n+1)` -/
-def P6618798681088221548.Spec : Prop :=
-  ∀ n, P6618798681088221548.a n = A363880 (n + 1)
+/-- `A363807(7*(n+1)-6)` -/
+def P9024057810691701855.Spec : Prop :=
+  ∀ n, P9024057810691701855.a n = A363880 (n + 1)
 
 end A363880
 
@@ -6748,9 +6749,9 @@ namespace A363880
 def P2545807950646960918.Spec : Prop :=
   ∀ n, P2545807950646960918.a n = A363880 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P2545807950646960918.correct : P2545807950646960918.Spec := by
-  sequence_tactic Tactics.unfold_references [A363880] [A363880.P2545807950646960918.f1, A363880.P2545807950646960918.a, A363880.P7390810091035147557.a] [A082784, A082784.P13357688651719004354.a, A363805, A363805.P1591649303551179484.f1, A363805.P1591649303551179484.a] {features := []}
+  sequence_tactic Tactics.unfold_grind_references [A363880] [A363880.P2545807950646960918.f1, A363880.P2545807950646960918.a, A363880.P9104252535541363137.a] [A082784, A082784.P13357688651719004354.a, A363805, A363805.P1591649303551179484.f1, A363805.P1591649303551179484.a]
 
 end A363880
 
@@ -7409,25 +7410,25 @@ end A363888
 /-!
 # A363889: Sum of divisors of 3*n-2 of form 3*k+1.
 
-The programs for A363889, the canonical program `A363889.P3675962826148467053` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363889 has offset 1).
+The programs for A363889, the canonical program `A363889.P14258762866385308456` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363889 has offset 1).
 
 The definition of A363889 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A078181, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363889.P3675962826148467053
+/-! ## A363889.P14258762866385308456
 
-`A078181(3*n+1)`
+`A078181(3*(n+1)-2)`
 
 The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363889
 
-/-- `A078181(3*n+1)` -/
-def P3675962826148467053.Spec : Prop :=
-  ∀ n, P3675962826148467053.a n = A363889 (n + 1)
+/-- `A078181(3*(n+1)-2)` -/
+def P14258762866385308456.Spec : Prop :=
+  ∀ n, P14258762866385308456.a n = A363889 (n + 1)
 
-theorem P3675962826148467053.correct : P3675962826148467053.Spec := by
+theorem P14258762866385308456.correct : P14258762866385308456.Spec := by
   intro n
   simp only [A363889, Nat.add_sub_cancel]
 
@@ -7670,25 +7671,25 @@ end A363890
 /-!
 # A363891: Sum of divisors of 3*n-2 of form 3*k+2.
 
-The programs for A363891, the canonical program `A363891.P3580145014683779225` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363891 has offset 1).
+The programs for A363891, the canonical program `A363891.P11710798186796006102` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363891 has offset 1).
 
 The definition of A363891 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A078182, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363891.P3580145014683779225
+/-! ## A363891.P11710798186796006102
 
-`A078182(3*n+1)`
+`A078182(3*(n+1)-2)`
 
 The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A363891
 
-/-- `A078182(3*n+1)` -/
-def P3580145014683779225.Spec : Prop :=
-  ∀ n, P3580145014683779225.a n = A363891 (n + 1)
+/-- `A078182(3*(n+1)-2)` -/
+def P11710798186796006102.Spec : Prop :=
+  ∀ n, P11710798186796006102.a n = A363891 (n + 1)
 
-theorem P3580145014683779225.correct : P3580145014683779225.Spec := by
+theorem P11710798186796006102.correct : P11710798186796006102.Spec := by
   intro n
   simp only [A363891, Nat.add_sub_cancel]
 

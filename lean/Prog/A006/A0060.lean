@@ -14972,26 +14972,26 @@ def P5664187480318803408.Spec : Prop :=
 
 end A006068
 
-/-! ## A006068.P4520259612400204250
+/-! ## A006068.P2607848250839461417
 
-`(n+a(floor(n/2)))%2+2*a(floor(n/2))` with `a(0)=0`
+`2*a(floor(n/2))+(n+a(floor(n/2)))%2` with `a(0)=0`
 -/
 
-namespace A006068.P4520259612400204250
+namespace A006068.P2607848250839461417
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
-  (n + a ⌊(n : ℚ) / 2⌋.toNat) % 2 + 2 * a ⌊(n : ℚ) / 2⌋.toNat
+  2 * a ⌊(n : ℚ) / 2⌋.toNat + (n + a ⌊(n : ℚ) / 2⌋.toNat) % 2
 
 end
 
-end A006068.P4520259612400204250
+end A006068.P2607848250839461417
 
 namespace A006068
 
-/-- `(n+a(floor(n/2)))%2+2*a(floor(n/2))` -/
-def P4520259612400204250.Spec : Prop :=
-  ∀ n, (P4520259612400204250.a n : ℤ) = A006068 n
+/-- `2*a(floor(n/2))+(n+a(floor(n/2)))%2` -/
+def P2607848250839461417.Spec : Prop :=
+  ∀ n, (P2607848250839461417.a n : ℤ) = A006068 n
 
 end A006068
 

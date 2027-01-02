@@ -73,7 +73,6 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
-import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B009.C000
@@ -5631,21 +5630,6 @@ end A270753.P10028605419685705072
 
 The programs for A270755, there is no canonical definition to state claims against.
 -/
-
-/-! ## A270755.P14194816983723644661
-
-`A113743(A101281(3*n))%7`
--/
-
-namespace A270755.P14194816983723644661
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A113743 (A101281 (3 * n)).toNat) 7
-
-end
-
-end A270755.P14194816983723644661
 
 /-! ## A270755.P9842180983135844451
 

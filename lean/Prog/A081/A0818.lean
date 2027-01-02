@@ -74,8 +74,7 @@ import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B005.C003
-import Seq.B006.C000
-import Seq.B007.C001
+import Seq.B006.C002
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -3118,7 +3117,7 @@ end A081840
 /-!
 # A081841: a(1)=0, a(n)=a(n-1)+3 if n is already in the sequence, a(n)=a(n-1)+2 otherwise.
 
-The programs for A081841, the canonical program `A081841.P2164666565118837986` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081841 has offset 1).
+The programs for A081841, the canonical program `A081841.P2164666565118837986` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081841 has offset 1).
 
 The definition of A081841 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3127,7 +3126,7 @@ The definition of A081841 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A001954(n)+2]+n`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081841
@@ -7051,7 +7050,7 @@ end A081867
 /-!
 # A081868: Numbers k such that Sum_{j=1..k} (binomial(2*j,j) mod 3) is even.
 
-The programs for A081868, the canonical program `A081868.P17513291804743263769` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081868 has offset 1).
+The programs for A081868, the canonical program `A081868.P17513291804743263769` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081868 has offset 1).
 
 The definition of A081868 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 383 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7089,7 +7088,7 @@ end A081868
 
 `eq[A000035(A088564(n)), A054977(n)]`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A081868

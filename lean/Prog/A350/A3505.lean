@@ -4531,42 +4531,6 @@ end A350559.P5369925668028051204
 The programs for A350560, there is no canonical definition to state claims against.
 -/
 
-/-! ## A350560.P17507449489267609363
-
-`A006530(∏{d}[A350228(n+1), #²])%4`
--/
-
-namespace A350560.P17507449489267609363
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350228 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A006530 (∏ d ∈ Nat.divisors (f1 n).natAbs, d ^ 2)) 4
-
-end
-
-end A350560.P17507449489267609363
-
-/-! ## A350560.P10063697933996790921
-
-`A000203(∏{d}[A350228(n+1), #²])%5`
--/
-
-namespace A350560.P10063697933996790921
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A350228 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000203 (∏ d ∈ Nat.divisors (f1 n).natAbs, d ^ 2)) 5
-
-end
-
-end A350560.P10063697933996790921
-
 /-! ## A350560.P11976147407800337876
 
 `A014963(A350228(n+1)^A350559(n+1))`

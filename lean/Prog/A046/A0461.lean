@@ -9169,33 +9169,6 @@ theorem P862032000347106236.correct : P862032000347106236.Spec := by
 
 end A046142
 
-/-! ## A046142.P11933719197996727258
-
-`A016755(n)+6*A000447(n)`
--/
-
-namespace A046142.P11933719197996727258
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A016755 n + 6 * A000447 n
-
-end
-
-end A046142.P11933719197996727258
-
-namespace A046142
-
-/-- `A016755(n)+6*A000447(n)` -/
-def P11933719197996727258.Spec : Prop :=
-  ∀ n, P11933719197996727258.a n = A046142 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P11933719197996727258.correct : P11933719197996727258.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A046142] [A046142.P11933719197996727258.a, A046142.P862032000347106236.a] [A000447, A000447.P17250821094733215500.a, A016755, A016755.P5941101717872313811.a]
-
-end A046142
-
 /-! ## A046142.P2755494194668623933
 
 `A001845(2*(n+1)-2)+8*A002412(n)`
@@ -9610,6 +9583,33 @@ def P16791776386695398675.Spec : Prop :=
 /-- Found by the tactic `recursion_induction_references`. -/
 theorem P16791776386695398675.correct : P16791776386695398675.Spec := by
   sequence_tactic Tactics.recursion_induction_references [A046142] [A046142.P16791776386695398675.a, A046142.P862032000347106236.a] [A005917, A005917.P593194106963301078.a, A190705, A190705.P1709839651688892883.a] {seeds := 4, shifts := [1, 2, 3, 4], recursive := "canonical", features := []}
+
+end A046142
+
+/-! ## A046142.P11933719197996727258
+
+`A016755(n)+6*A000447(n)`
+-/
+
+namespace A046142.P11933719197996727258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016755 n + 6 * A000447 n
+
+end
+
+end A046142.P11933719197996727258
+
+namespace A046142
+
+/-- `A016755(n)+6*A000447(n)` -/
+def P11933719197996727258.Spec : Prop :=
+  ∀ n, P11933719197996727258.a n = A046142 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11933719197996727258.correct : P11933719197996727258.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A046142] [A046142.P11933719197996727258.a, A046142.P862032000347106236.a] [A000447, A000447.P17250821094733215500.a, A016755, A016755.P5941101717872313811.a]
 
 end A046142
 
@@ -17254,33 +17254,6 @@ theorem P5867501593009160593.correct : P5867501593009160593.Spec := by
 
 end A046184
 
-/-! ## A046184.P2592525329953749968
-
-`A006253(2*n)`
--/
-
-namespace A046184.P2592525329953749968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006253 (2 * n)
-
-end
-
-end A046184.P2592525329953749968
-
-namespace A046184
-
-/-- `A006253(2*n)` -/
-def P2592525329953749968.Spec : Prop :=
-  ∀ n, P2592525329953749968.a n = A046184 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P2592525329953749968.correct : P2592525329953749968.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A046184] [A046184.P2592525329953749968.a, A046184.P5867501593009160593.a] [A006253, A006253.P17136310962896981150.a]
-
-end A046184
-
 /-! ## A046184.P1948519884046484772
 
 `A001835(n+1)²`
@@ -17305,6 +17278,33 @@ def P1948519884046484772.Spec : Prop :=
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1948519884046484772.correct : P1948519884046484772.Spec := by
   sequence_tactic Tactics.keepers_merged_references [A046184] [A046184.P1948519884046484772.a, A046184.P5867501593009160593.a] [A001835, A001835.P17952656133348368422.a]
+
+end A046184
+
+/-! ## A046184.P1218374971130122033
+
+`A006253(2*(n+1)-2)`
+-/
+
+namespace A046184.P1218374971130122033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006253 (2 * (n + 1) - 2)
+
+end
+
+end A046184.P1218374971130122033
+
+namespace A046184
+
+/-- `A006253(2*(n+1)-2)` -/
+def P1218374971130122033.Spec : Prop :=
+  ∀ n, P1218374971130122033.a n = A046184 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1218374971130122033.correct : P1218374971130122033.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A046184] [A046184.P1218374971130122033.a, A046184.P5867501593009160593.a] [A006253, A006253.P17136310962896981150.a]
 
 end A046184
 

@@ -66,7 +66,6 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
-import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -1726,7 +1725,7 @@ end A102420.P16862078998636203800
 /-!
 # A102421: To get a(n), start with 2n+1, multiply by 3 and add 1 and divide out any power of 2; then multiply by 3 and subtract 1 and divide out any power of 2.
 
-The programs for A102421, the canonical program `A102421.P2977344612338206016` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102421 has offset 0).
+The programs for A102421, the canonical program `A102421.P2977344612338206016` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102421 has offset 0).
 
 The definition of A102421 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1735,7 +1734,7 @@ The definition of A102421 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A337349(2*n+1)`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A102421
@@ -9245,7 +9244,7 @@ end A102484
 /-!
 # A102485: a(n) = 5*3^n - 4*2^n.
 
-The programs for A102485, the canonical program `A102485.P7070884402818879828` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102485 has offset 0).
+The programs for A102485, the canonical program `A102485.P7070884402818879828` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102485 has offset 0).
 
 The definition of A102485 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*3^n-4*2^n` (program `A102485.P7070884402818879828`, by `A102485.P7070884402818879828.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9281,7 +9280,7 @@ end A102485
 
 `5*3^n-4*2^n`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102485
@@ -9754,7 +9753,7 @@ end A102485
 /-!
 # A102486: a(n) = 4*a(n-1) - 5*a(n-2).
 
-The programs for A102486, the canonical program `A102486.P13871036396575024077` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102486 has offset 0).
+The programs for A102486, the canonical program `A102486.P13871036396575024077` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102486 has offset 0).
 
 The definition of A102486 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*a(n-1)-5*a(n-2)` (program `A102486.P13871036396575024077`, by `A102486.P13871036396575024077.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9790,7 +9789,7 @@ end A102486
 
 `4*a(n-1)-5*a(n-2)` with `a(0)=2, a(1)=6`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C019`.
 -/
 
 namespace A102486

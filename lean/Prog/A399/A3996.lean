@@ -278,24 +278,6 @@ end
 
 end A399607.P7581973288755295739
 
-/-! ## A399607.P9706288827551564841
-
-`A304090(A162348(Δ[n²])²)%4`
--/
-
-namespace A399607.P9706288827551564841
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304090 (A162348 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat ^ 2).toNat) 4
-
-end
-
-end A399607.P9706288827551564841
-
 /-! ## A399607.P15128831077763846375
 
 `A001222(A033676(n+1)*A073648(n+1))`

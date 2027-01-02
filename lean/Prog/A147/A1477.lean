@@ -7024,25 +7024,25 @@ end A147791.P10025229202900664392
 /-!
 # A147792: A quadrisection of A061042.
 
-The programs for A147792, the canonical program `A147792.P9426744247077594127` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A147792 has offset 0).
+The programs for A147792, the canonical program `A147792.P12161091111280078812` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A147792 has offset 0).
 
 The definition of A147792 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A147792.P9426744247077594127
+/-! ## A147792.P12161091111280078812
 
-`A061042(4*(n+1))`
+`A061042(4*n+4)`
 
 The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A147792
 
-/-- `A061042(4*(n+1))` -/
-def P9426744247077594127.Spec : Prop :=
-  ∀ n, P9426744247077594127.a n = A147792 n
+/-- `A061042(4*n+4)` -/
+def P12161091111280078812.Spec : Prop :=
+  ∀ n, P12161091111280078812.a n = A147792 n
 
-theorem P9426744247077594127.correct : P9426744247077594127.Spec := by
+theorem P12161091111280078812.correct : P12161091111280078812.Spec := by
   intro n
   simp only [A147792]
 

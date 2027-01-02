@@ -1495,21 +1495,6 @@ end
 
 end A186716.P9776213706054789198
 
-/-! ## A186716.P16569040088572013928
-
-`A190482(A330577(n+1))%2`
--/
-
-namespace A186716.P16569040088572013928
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A190482 (A330577 (n + 1)).toNat) 2
-
-end
-
-end A186716.P16569040088572013928
-
 /-! ## A186716.P13678849975052834359
 
 `and(A096872(n+1), A173857(n+1))`
@@ -4109,7 +4094,7 @@ end A186738
 /-!
 # A186739: a(0)=0, a(1)=0; for n>1, a(n) = a(n-1) + (n-2)*a(n-2) + 1.
 
-The programs for A186739, the canonical program `A186739.P10827599999874926647` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186739 has offset 0).
+The programs for A186739, the canonical program `A186739.P10827599999874926647` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186739 has offset 0).
 
 The definition of A186739 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `1+a(n-1)+(n-2)*a(n-2)` (program `A186739.P10827599999874926647`, by `A186739.P10827599999874926647.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4118,7 +4103,7 @@ The definition of A186739 is `verified`: the Lean definition is proven equivalen
 
 `1+a(n-1)+(n-2)*a(n-2)` with `a(0)=0, a(1)=0`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A186739
@@ -4326,7 +4311,7 @@ end A186740.P9713266128650440621
 /-!
 # A186741: Expansion of f(x^5, x^7) in powers of x where f(, ) is Ramanujan's general theta function.
 
-The programs for A186741, the canonical program `A186741.P4944564238021584770` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186741 has offset 0).
+The programs for A186741, the canonical program `A186741.P4944564238021584770` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A186741 has offset 0).
 
 The definition of A186741 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4335,7 +4320,7 @@ The definition of A186741 is `conjectured`: the Lean definition is a formula tha
 
 `char[∑[5^(n%2)*n]]`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A186741

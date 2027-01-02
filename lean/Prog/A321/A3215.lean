@@ -3468,29 +3468,8 @@ end A321535.P1599656639309746595
 /-!
 # A321536: Write n in base 10, lengthen all the runs of successive identical digits by 1.
 
-The programs for A321536, the canonical program `A321536.P785688843830008010` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321536 has offset 0).
-
-The definition of A321536 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The programs for A321536, there is no canonical definition to state claims against.
 -/
-
-/-! ## A321536.P785688843830008010
-
-`A106612(A338754(n)-n)+n`
-
-The canonical program, it is in `Seq.B002.C007`.
--/
-
-namespace A321536
-
-/-- `A106612(A338754(n)-n)+n` -/
-def P785688843830008010.Spec : Prop :=
-  ∀ n, P785688843830008010.a n = A321536 n
-
-theorem P785688843830008010.correct : P785688843830008010.Spec := by
-  intro n
-  simp only [A321536]
-
-end A321536
 
 /-! ## A321536.P12656764494406393079
 
@@ -3510,14 +3489,6 @@ end
 
 end A321536.P12656764494406393079
 
-namespace A321536
-
-/-- `A321797(A338754(n)-(n-n*(1-val(∏{p}[n, #], 11)))/11)` -/
-def P12656764494406393079.Spec : Prop :=
-  ∀ n, P12656764494406393079.a n = A321536 n
-
-end A321536
-
 /-! ## A321536.P12053015187937758413
 
 `A321538(A338754(n)-A107846(n))`
@@ -3532,14 +3503,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321536.P12053015187937758413
-
-namespace A321536
-
-/-- `A321538(A338754(n)-A107846(n))` -/
-def P12053015187937758413.Spec : Prop :=
-  ∀ n, P12053015187937758413.a n = A321536 n
-
-end A321536
 
 /-!
 # A321537: Write n in base 10, shorten all the runs of successive identical digits by 1.

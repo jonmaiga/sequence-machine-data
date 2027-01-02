@@ -6449,21 +6449,6 @@ end A259973.P10297316097782066059
 The programs for A259976, there is no canonical definition to state claims against.
 -/
 
-/-! ## A259976.P12833825337268673326
-
-`A075223(A347129(n+2))%4`
--/
-
-namespace A259976.P12833825337268673326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A075223 (A347129 (n + 2)).toNat) 4
-
-end
-
-end A259976.P12833825337268673326
-
 /-! ## A259976.P15699169696518442670
 
 `A045872(A167325(n+1)%(n+1))`

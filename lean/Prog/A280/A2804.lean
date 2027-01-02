@@ -216,33 +216,6 @@ def P7160300449673630044.Spec : Prop :=
 
 end A280400
 
-/-! ## A280400.P18297996511422010831
-
-`A219755(n+4)-1+A219755(n+4)-1`
--/
-
-namespace A280400.P18297996511422010831
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A219755 (n + 4) - 1 + (A219755 (n + 4) - 1)
-
-end
-
-end A280400.P18297996511422010831
-
-namespace A280400
-
-/-- `A219755(n+4)-1+A219755(n+4)-1` -/
-def P18297996511422010831.Spec : Prop :=
-  ∀ n, P18297996511422010831.a n = A280400 (n + 1)
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P18297996511422010831.correct : P18297996511422010831.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A280400] [A280400.P18297996511422010831.a, A280400.P1395747118551970306.a] [A219755, A219755.P810050337168283635.a]
-
-end A280400
-
 /-! ## A280400.P14559454760082818108
 
 `A279896(n+2)-A074828(A140524(n+1))`

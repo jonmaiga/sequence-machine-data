@@ -6,6 +6,18 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
+/-- A036174: Log base 2 (n) mod 67. -/
+opaque A036174 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A036174.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A036175: Log base 7 (n) mod 71. -/
+opaque A036175 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A036175.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A036176: Log base 5 (n) mod 73. -/
 opaque A036176 : ℕ → ℤ
 
@@ -59993,16 +60005,4 @@ opaque A052412 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A052412.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A052415: Number of n-crossing hyperbolic knots having symmetry group D1. -/
-opaque A052415 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A052415.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A052417: Number of n-crossing hyperbolic knots having symmetry group D3. -/
-opaque A052417 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A052417.provenance : SequenceMachineLib.Provenance := .undefined
 

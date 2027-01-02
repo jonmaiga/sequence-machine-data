@@ -5580,20 +5580,20 @@ end A291765
 The programs for A291767, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291767.P11291608403860553677
+/-! ## A291767.P256770635630058628
 
-`A291761(2*n+1)`
+`A291761(2*(n+1)-1)`
 -/
 
-namespace A291767.P11291608403860553677
+namespace A291767.P256770635630058628
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A291761 (2 * n + 1)
+  A291761 (2 * (n + 1) - 1)
 
 end
 
-end A291767.P11291608403860553677
+end A291767.P256770635630058628
 
 /-! ## A291767.P7013018632644634563
 

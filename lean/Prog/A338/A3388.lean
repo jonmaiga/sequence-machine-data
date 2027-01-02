@@ -64,7 +64,6 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
-import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -3208,7 +3207,7 @@ end A338853.P10452020269479245176
 /-!
 # A338854: Product of the nonzero digits of (n written in base 4).
 
-The programs for A338854, the canonical program `A338854.P6322233544526817225` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338854 has offset 0).
+The programs for A338854, the canonical program `A338854.P6322233544526817225` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338854 has offset 0).
 
 The definition of A338854 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A160382, A160383, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3217,7 +3216,7 @@ The definition of A338854 is `conditional`: the Lean definition is an OEIS formu
 
 `2^A160382(n)*3^A160383(n)`
 
-The canonical program, it is in `Seq.B004.C004`.
+The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A338854

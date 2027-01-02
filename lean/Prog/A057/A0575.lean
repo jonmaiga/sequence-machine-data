@@ -77,7 +77,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
@@ -9375,25 +9374,25 @@ end A057542.P17567728265671234884
 /-!
 # A057543: Maximum cycle length (orbit size) in the rotation permutation of 2n non-crossing handshakes.
 
-The programs for A057543, the canonical program `A057543.P5843633314234588472` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A057543 has offset 0).
+The programs for A057543, the canonical program `A057543.P9119234087088912604` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A057543 has offset 0).
 
 The definition of A057543 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A057543.P5843633314234588472
+/-! ## A057543.P9119234087088912604
 
-`n*a(2)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
+`2+a(n-1)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3, a(4)=8`
 
 The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A057543
 
-/-- `n*a(2)` -/
-def P5843633314234588472.Spec : Prop :=
-  ∀ n, (P5843633314234588472.a n : ℤ) = A057543 n
+/-- `2+a(n-1)` -/
+def P9119234087088912604.Spec : Prop :=
+  ∀ n, (P9119234087088912604.a n : ℤ) = A057543 n
 
-theorem P5843633314234588472.correct : P5843633314234588472.Spec := by
+theorem P9119234087088912604.correct : P9119234087088912604.Spec := by
   intro n
   simp only [A057543]
 
@@ -11543,7 +11542,7 @@ def P10097327817312719523.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P10097327817312719523.correct : P10097327817312719523.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A057553] [A057553.P10097327817312719523.f1, A057553.P10097327817312719523.a, A057553.P1797791324425883318.f1, A057553.P1797791324425883318.a] [A000108, A000108.P17551949696095299361.a, A001791, A001791.P9713013280951293137.a, A112849, A112849.P15650256239364234113.a, A001700, A001700.P11212155124506223364.a, A057427, A057427.P17645173493419391152.a]
+  sequence_tactic Tactics.keepers_merged_references [A057553] [A057553.P10097327817312719523.f1, A057553.P10097327817312719523.a, A057553.P1797791324425883318.f1, A057553.P1797791324425883318.a] [A000108, A000108.P17551949696095299361.a, A001791, A001791.P9713013280951293137.a, A112849, A112849.P15650256239364234113.a, A001700, A001700.P13563887325105027121.a, A057427, A057427.P17645173493419391152.a]
 
 end A057553
 

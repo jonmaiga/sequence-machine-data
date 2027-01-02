@@ -7332,29 +7332,6 @@ def P926292919779678919.Spec : Prop :=
 
 end A276162
 
-/-! ## A276162.P17464697464811202749
-
-`A003188(A333143(n))%5`
--/
-
-namespace A276162.P17464697464811202749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003188 (A333143 n).toNat) 5
-
-end
-
-end A276162.P17464697464811202749
-
-namespace A276162
-
-/-- `A003188(A333143(n))%5` -/
-def P17464697464811202749.Spec : Prop :=
-  ∀ n, P17464697464811202749.a n = A276162 (n + 1)
-
-end A276162
-
 /-!
 # A276163: a(n) is the maximum first-player score difference of a "Coins in a Row" game over all permutations of coins 1..n with both players using a minimax strategy.
 
@@ -10514,31 +10491,4 @@ theorem P14246465269572759540.correct : P14246465269572759540.Spec := by
   simp only [A276196]
 
 end A276196
-
-/-!
-# A276198: Smallest prime >= decimal expansion of phi truncated to n places (A011551), where phi is the golden ratio (A001622).
-
-The programs for A276198, the canonical program `A276198.P12861520052574373321` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A276198 has offset 0).
-
-The definition of A276198 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A011551, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
--/
-
-/-! ## A276198.P12861520052574373321
-
-`A000040(A000720(A011551(n)-1+1)+1)`
-
-The canonical program, it is in `Seq.B001.C011`.
--/
-
-namespace A276198
-
-/-- `A000040(A000720(A011551(n)-1+1)+1)` -/
-def P12861520052574373321.Spec : Prop :=
-  ∀ n, P12861520052574373321.a n = A276198 n
-
-theorem P12861520052574373321.correct : P12861520052574373321.Spec := by
-  intro n
-  simp only [A276198]
-
-end A276198
 

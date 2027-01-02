@@ -8267,57 +8267,6 @@ end A113188.P12730217281672461320
 The programs for A113189, there is no canonical definition to state claims against.
 -/
 
-/-! ## A113189.P1284907274476368501
-
-`A001227(A131613(n+2))%4`
--/
-
-namespace A113189.P1284907274476368501
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001227 (A131613 (n + 2)).toNat) 4
-
-end
-
-end A113189.P1284907274476368501
-
-/-! ## A113189.P4507008508065238317
-
-`(∑[∑[A079323(A109090(n))]]+2)%3`
--/
-
-namespace A113189.P4507008508065238317
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A079323 (A109090 n).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j + 2) 3
-
-end
-
-end A113189.P4507008508065238317
-
-/-! ## A113189.P15169325138403191304
-
-`(A126841(n+1)+A018966(n+2))%3`
--/
-
-namespace A113189.P15169325138403191304
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A126841 (n + 1) + A018966 (n + 2)) 3
-
-end
-
-end A113189.P15169325138403191304
-
 /-! ## A113189.P13482584642216860594
 
 `A060990(A033718(A123707(n+1)))`

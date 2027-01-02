@@ -3078,21 +3078,6 @@ end A308234.P16321686199369695085
 The programs for A308235, there is no canonical definition to state claims against.
 -/
 
-/-! ## A308235.P18279834588688276373
-
-`A300372(A038503(n))%77`
--/
-
-namespace A308235.P18279834588688276373
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A300372 (A038503 n).toNat) 77
-
-end
-
-end A308235.P18279834588688276373
-
 /-! ## A308235.P5717167310435357669
 
 `A085393(A299164(n)+A075217(n+1))`
@@ -6939,21 +6924,6 @@ end A308289.P12300490512444633631
 
 The programs for A308292, there is no canonical definition to state claims against.
 -/
-
-/-! ## A308292.P9402038075456832703
-
-`A032559(A125860(n))%23`
--/
-
-namespace A308292.P9402038075456832703
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A032559 (A125860 n).toNat) 23
-
-end
-
-end A308292.P9402038075456832703
 
 /-! ## A308292.P12781544807874270991
 

@@ -107,7 +107,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.unfold_ring
 import Tactics.generating_function
@@ -1917,25 +1916,25 @@ end A363026
 /-!
 # A363027: Sum of divisors of 5*n-4 of form 5*k+2.
 
-The programs for A363027, the canonical program `A363027.P4064144166879926127` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363027 has offset 1).
+The programs for A363027, the canonical program `A363027.P2606424253227782485` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363027 has offset 1).
 
 The definition of A363027 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363027.P4064144166879926127
+/-! ## A363027.P2606424253227782485
 
-`A284280(5*n+1)`
+`A284280(5*(n+1)-4)`
 
 The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363027
 
-/-- `A284280(5*n+1)` -/
-def P4064144166879926127.Spec : Prop :=
-  ∀ n, P4064144166879926127.a n = A363027 (n + 1)
+/-- `A284280(5*(n+1)-4)` -/
+def P2606424253227782485.Spec : Prop :=
+  ∀ n, P2606424253227782485.a n = A363027 (n + 1)
 
-theorem P4064144166879926127.correct : P4064144166879926127.Spec := by
+theorem P2606424253227782485.correct : P2606424253227782485.Spec := by
   intro n
   simp only [A363027, Nat.add_sub_cancel]
 
@@ -2346,9 +2345,9 @@ namespace A363031
 def P12345838481356388129.Spec : Prop :=
   ∀ n, P12345838481356388129.a n = A363031 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `unfold_references`. -/
 theorem P12345838481356388129.correct : P12345838481356388129.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A363031] [A363031.P12345838481356388129.a, A363031.P17719480416991960385.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008438, A008438.P15910146822394179905.a]
+  sequence_tactic Tactics.unfold_references [A363031] [A363031.P12345838481356388129.a, A363031.P17719480416991960385.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008438, A008438.P10724248590758397010.a] {features := []}
 
 end A363031
 
@@ -2373,9 +2372,9 @@ namespace A363031
 def P6317368222537323847.Spec : Prop :=
   ∀ n, P6317368222537323847.a n = A363031 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
+/-- Found by the tactic `unfold_references`. -/
 theorem P6317368222537323847.correct : P6317368222537323847.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A363031] [A363031.P6317368222537323847.a, A363031.P17719480416991960385.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A144614, A144614.P18308185026346886960.a]
+  sequence_tactic Tactics.unfold_references [A363031] [A363031.P6317368222537323847.a, A363031.P17719480416991960385.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A144614, A144614.P17938140406171166888.a] {features := []}
 
 end A363031
 
@@ -3715,21 +3714,6 @@ end
 
 end A363048.P13844265814581099521
 
-/-! ## A363048.P12822648651413755195
-
-`A211795(A256893(n))%7`
--/
-
-namespace A363048.P12822648651413755195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A211795 (A256893 n).toNat) 7
-
-end
-
-end A363048.P12822648651413755195
-
 /-! ## A363048.P6224022016446486525
 
 `A307297(A187557(n))`
@@ -4145,25 +4129,25 @@ end A363051.P14384742256907805192
 /-!
 # A363053: Sum of divisors of 5*n-4 of form 5*k+3.
 
-The programs for A363053, the canonical program `A363053.P13013895526662378901` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363053 has offset 1).
+The programs for A363053, the canonical program `A363053.P12834498688082902751` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363053 has offset 1).
 
 The definition of A363053 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284281, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A363053.P13013895526662378901
+/-! ## A363053.P12834498688082902751
 
-`A284281(5*n+1)`
+`A284281(5*(n+1)-4)`
 
 The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A363053
 
-/-- `A284281(5*n+1)` -/
-def P13013895526662378901.Spec : Prop :=
-  ∀ n, P13013895526662378901.a n = A363053 (n + 1)
+/-- `A284281(5*(n+1)-4)` -/
+def P12834498688082902751.Spec : Prop :=
+  ∀ n, P12834498688082902751.a n = A363053 (n + 1)
 
-theorem P13013895526662378901.correct : P13013895526662378901.Spec := by
+theorem P12834498688082902751.correct : P12834498688082902751.Spec := by
   intro n
   simp only [A363053, Nat.add_sub_cancel]
 

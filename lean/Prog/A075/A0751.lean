@@ -1689,33 +1689,6 @@ The programs for A075113, the canonical program `A075113.P11777112523547195368` 
 The definition of A075113 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A048702, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A075113.P648209067311094305
-
-`n*(n+1)/2-A048702(n)`
--/
-
-namespace A075113.P648209067311094305
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n * (n + 1) : ℚ) / 2 - (A048702 n : ℚ)
-
-end
-
-end A075113.P648209067311094305
-
-namespace A075113
-
-/-- `n*(n+1)/2-A048702(n)` -/
-def P648209067311094305.Spec : Prop :=
-  ∀ n, P648209067311094305.a n = (A075113 n : ℚ)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P648209067311094305.correct : P648209067311094305.Spec := by
-  sequence_tactic Tactics.unfold_references [A075113] [A075113.P648209067311094305.a, A075113.P11777112523547195368.a] [A000217, A000217.P10269402890581615239.a, A048702, A048702.P3727629024629284360.a, A048701, A048701.P12021779623566832141.a, A030101, A030101.P16184294017372777612.a, A062383, A062383.P4595411753464333460.a, A055945, A055945.P5963763732554067333.a] {features := ["choose"]}
-
-end A075113
-
 /-! ## A075113.P11777112523547195368
 
 `A000217(n)-A048702(n)`

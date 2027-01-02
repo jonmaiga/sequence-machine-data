@@ -59,6 +59,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C015
@@ -5283,29 +5284,6 @@ theorem P15097387036834541861.correct : P15097387036834541861.Spec := by
 
 end A140354
 
-/-! ## A140354.P14697721720665533389
-
-`2*a(n-1)+A140325(n)` with `a(0)=1`
--/
-
-namespace A140354.P14697721720665533389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  2 * a (n - 1) + A140325 n
-
-end
-
-end A140354.P14697721720665533389
-
-namespace A140354
-
-/-- `2*a(n-1)+A140325(n)` -/
-def P14697721720665533389.Spec : Prop :=
-  ∀ n, P14697721720665533389.a n = A140354 n
-
-end A140354
-
 /-! ## A140354.P11090253456966117551
 
 `C(n+9, 9)/(1/2)^n`
@@ -5406,6 +5384,29 @@ namespace A140354
 /-- `2^n*∑[A000581(n+8)]` -/
 def P14516418857483688086.Spec : Prop :=
   ∀ n, P14516418857483688086.a n = A140354 n
+
+end A140354
+
+/-! ## A140354.P14697721720665533389
+
+`2*a(n-1)+A140325(n)` with `a(0)=1`
+-/
+
+namespace A140354.P14697721720665533389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  2 * a (n - 1) + A140325 n
+
+end
+
+end A140354.P14697721720665533389
+
+namespace A140354
+
+/-- `2*a(n-1)+A140325(n)` -/
+def P14697721720665533389.Spec : Prop :=
+  ∀ n, P14697721720665533389.a n = A140354 n
 
 end A140354
 

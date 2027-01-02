@@ -14119,23 +14119,6 @@ end A133096.P14574095759270245398
 The programs for A133097, there is no canonical definition to state claims against.
 -/
 
-/-! ## A133097.P3289829792694167111
-
-`A005282(n+1)-A011185(n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A133097.P3289829792694167111
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005282 (n + 1) - A011185 (n + 1)
-
-end
-
-end A133097.P3289829792694167111
-
 /-! ## A133097.P11174539152638421375
 
 `A025582(1+n)-A010672(n)`
@@ -14165,6 +14148,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A133097.P16477250649887128814
+
+/-! ## A133097.P3289829792694167111
+
+`A005282(n+1)-A011185(n+1)`
+-/
+
+namespace A133097.P3289829792694167111
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005282 (n + 1) - A011185 (n + 1)
+
+end
+
+end A133097.P3289829792694167111
 
 /-! ## A133097.P15559127901279254140
 

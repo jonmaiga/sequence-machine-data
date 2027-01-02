@@ -5157,7 +5157,7 @@ end A072728
 /-!
 # A072729: Denominator of rationals >= 1 whose continued fractions consist only of 1's and 2's, in ascending order by the sum of the continued fraction terms and descending by lowest order continued fraction terms to highest.
 
-The programs for A072729, the canonical program `A072729.P1910500847283528743` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072729 has offset 0).
+The programs for A072729, the canonical program `A072729.P1910500847283528743` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072729 has offset 0).
 
 The definition of A072729 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 610 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5166,7 +5166,7 @@ The definition of A072729 is `conjectured`: the Lean definition is a formula tha
 
 `A071766(eq[0, A334076(n)])`
 
-The canonical program, it is in `Seq.B009.C000`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A072729

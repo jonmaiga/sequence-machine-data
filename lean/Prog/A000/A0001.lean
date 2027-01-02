@@ -20029,6 +20029,32 @@ def P4275329956961210307.Spec : Prop :=
 
 end A000194
 
+/-! ## A000194.P4374760241879241421
+
+`∑{#}[floor((n+1)/2)-1, A010054(#)]`
+-/
+
+namespace A000194.P4374760241879241421
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n + 1 : ℚ) / 2⌋ - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, A010054 k
+
+end
+
+end A000194.P4374760241879241421
+
+namespace A000194
+
+/-- `∑{#}[floor((n+1)/2)-1, A010054(#)]` -/
+def P4374760241879241421.Spec : Prop :=
+  ∀ n, P4374760241879241421.a n = A000194 n
+
+end A000194
+
 /-!
 # A000195: a(n) = floor(log(n)).
 

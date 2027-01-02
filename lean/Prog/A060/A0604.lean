@@ -6198,24 +6198,6 @@ end A060446
 The programs for A060448, there is no canonical definition to state claims against.
 -/
 
-/-! ## A060448.P18028073717019435001
-
-`A322705(∏{e}[n+1, #+1])%17`
--/
-
-namespace A060448.P18028073717019435001
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322705 (∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1))) 17
-
-end
-
-end A060448.P18028073717019435001
-
 /-! ## A060448.P6805670128815946805
 
 `A129363(∏{e}[n+1, #+1]!)+1`
@@ -6233,42 +6215,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060448.P6805670128815946805
-
-/-! ## A060448.P11195243216058898524
-
-`A322705(∑{d}[n+1, ceil(1/#)])%(-17)`
--/
-
-namespace A060448.P11195243216058898524
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322705 (∑ d ∈ Nat.divisors (f1 n), ⌈1 / (d : ℚ)⌉).toNat) (-17)
-
-end
-
-end A060448.P11195243216058898524
-
-/-! ## A060448.P3423700976913796325
-
-`A322705(-∑{d}[n+1, or(#, -1)])%(-17)`
--/
-
-namespace A060448.P3423700976913796325
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A322705 (-(∑ d ∈ Nat.divisors (f1 n), Int.lor (d : ℤ) (-1))).toNat) (-17)
-
-end
-
-end A060448.P3423700976913796325
 
 /-! ## A060448.P8654857353330910586
 
@@ -12118,7 +12064,7 @@ def P16639757798118014302.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P16639757798118014302.correct : P16639757798118014302.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A060482] [A060482.P16639757798118014302.a, A060482.P16684208834301054037.a] [A027383, A027383.P10469167402787846246.a, A157928, A157928.P16800723605722859619.a]
+  sequence_tactic Tactics.keepers_merged_references [A060482] [A060482.P16639757798118014302.a, A060482.P16684208834301054037.a] [A027383, A027383.P15123048933633255872.a, A157928, A157928.P16800723605722859619.a]
 
 end A060482
 

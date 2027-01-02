@@ -2600,42 +2600,6 @@ end
 
 end A328948.P9547673369470574011
 
-/-! ## A328948.P6827198406062812394
-
-`∑[A182992(A079542(n+1))]%3`
--/
-
-namespace A328948.P6827198406062812394
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182992 (A079542 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 3
-
-end
-
-end A328948.P6827198406062812394
-
-/-! ## A328948.P18062165896963691754
-
-`∑[A092782(A188808(n+1))]%3`
--/
-
-namespace A328948.P18062165896963691754
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092782 (A188808 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 3
-
-end
-
-end A328948.P18062165896963691754
-
 /-! ## A328948.P1521731306004461408
 
 `A083093(Δ[A000566(A075190(n+1))])`

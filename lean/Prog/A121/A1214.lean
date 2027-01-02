@@ -85,7 +85,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
-import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B008.C001
 import Seq.B009.C000
@@ -1053,7 +1052,7 @@ end A121405.P9195200317437972432
 /-!
 # A121406: a(1) = a(2) = 0; a(3) = 2; for n >= 4, a(n) = (prime(n-1)-2)*a(n-1), where prime(n) is the n-th prime.
 
-The programs for A121406, the canonical program `A121406.P4896191058607550494` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121406 has offset 1).
+The programs for A121406, the canonical program `A121406.P4896191058607550494` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121406 has offset 1).
 
 The definition of A121406 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(A000040(n)-2)*a(n-1)` (program `A121406.P4896191058607550494`, by `A121406.P4896191058607550494.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1062,7 +1061,7 @@ The definition of A121406 is `verified`: the Lean definition is proven equivalen
 
 `(A000040(n)-2)*a(n-1)` with `a(0)=0, a(1)=0, a(2)=2`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121406
@@ -3233,7 +3232,7 @@ end A121442
 /-!
 # A121443: Sum of divisors d of n which are odd and n/d is not divisible by 3.
 
-The programs for A121443, the canonical program `A121443.P5986038354224394648` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121443 has offset 1).
+The programs for A121443, the canonical program `A121443.P5986038354224394648` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121443 has offset 1).
 
 The definition of A121443 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A046897, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3242,7 +3241,7 @@ The definition of A121443 is `conditional`: the Lean definition is an OEIS formu
 
 `1/9*(A046897(6*(n+1))-A046897(2*(n+1)))`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A121443
@@ -6206,7 +6205,7 @@ def P9843893118116266136.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9843893118116266136.correct : P9843893118116266136.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A121454] [A121454.P9843893118116266136.a, A121454.P16119568103753494855.a] [A035162, A035162.P985168465731373250.a, A051000, A051000.P10741678327637826520.f1, A051000.P10741678327637826520.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
+  sequence_tactic Tactics.keepers_merged_references [A121454] [A121454.P9843893118116266136.a, A121454.P16119568103753494855.a] [A035162, A035162.P7175849818503366740.a, A025480, A025480.P15873863116418380882.a, A133827, A133827.P3304494112801670533.a, A006519, A006519.P10435570611646570274.a, A035182, A035182.P16435747189948859343.f1, A035182.P16435747189948859343.a, A171977, A171977.P14092944863121073856.a, A175629, A175629.P8247534657809829755.a]
 
 end A121454
 
@@ -6345,29 +6344,6 @@ namespace A121454
 /-- `A035182(A064680(n+1))-A035182(n+1)` -/
 def P15845701551215615244.Spec : Prop :=
   ∀ n, P15845701551215615244.a n = A121454 (n + 1)
-
-end A121454
-
-/-! ## A121454.P596846539100644170
-
-`A002408(n+1)%7`
--/
-
-namespace A121454.P596846539100644170
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002408 (n + 1)) 7
-
-end
-
-end A121454.P596846539100644170
-
-namespace A121454
-
-/-- `A002408(n+1)%7` -/
-def P596846539100644170.Spec : Prop :=
-  ∀ n, P596846539100644170.a n = A121454 (n + 1)
 
 end A121454
 

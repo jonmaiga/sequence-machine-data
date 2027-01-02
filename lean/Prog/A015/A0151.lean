@@ -5331,27 +5331,6 @@ end
 
 end A015182.P14376877684713863247
 
-/-! ## A015182.P4040955569690881132
-
-`(lt[A300574(2*n+3), A000720(n+5)]+2)%3-1`
--/
-
-namespace A015182.P4040955569690881132
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300574 (2 * n + 3)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (n + 5)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (((SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 2) % 3 : ℕ) : ℤ) - 1
-
-end
-
-end A015182.P4040955569690881132
-
 /-!
 # A015186: Inverse of 1177th cyclotomic polynomial.
 

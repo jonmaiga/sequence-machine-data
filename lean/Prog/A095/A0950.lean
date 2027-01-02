@@ -112,34 +112,27 @@ set_option linter.unreachableTactic false
 /-!
 # A095000: E.g.f.: exp(x)/(1-x)^4.
 
-The programs for A095000, the canonical program `A095000.P5835811688862229281` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A095000 has offset 0).
+The programs for A095000, the canonical program `A095000.P9881936844256496687` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A095000 has offset 0).
 
-The definition of A095000 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A095000 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A094816, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A095000.P9881936844256496687
 
 `∑{#}[n, A094816(C(n+1, 2)+#)*4^#]`
+
+The canonical program, it is in `Seq.B001.C004`.
 -/
-
-namespace A095000.P9881936844256496687
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), A094816 (Nat.choose (n + 1) 2 + k) * (4 ^ k : ℤ)
-
-end
-
-end A095000.P9881936844256496687
 
 namespace A095000
 
 /-- `∑{#}[n, A094816(C(n+1, 2)+#)*4^#]` -/
 def P9881936844256496687.Spec : Prop :=
   ∀ n, P9881936844256496687.a n = A095000 n
+
+theorem P9881936844256496687.correct : P9881936844256496687.Spec := by
+  intro n
+  simp only [A095000]
 
 end A095000
 
@@ -172,15 +165,27 @@ end A095000
 /-! ## A095000.P5835811688862229281
 
 `A001341(n)/6`
-
-The canonical program, it is in `Seq.B001.C004`.
 -/
+
+namespace A095000.P5835811688862229281
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001341 n : ℚ) / 6
+
+end
+
+end A095000.P5835811688862229281
 
 namespace A095000
 
 /-- `A001341(n)/6` -/
 def P5835811688862229281.Spec : Prop :=
   ∀ n, P5835811688862229281.a n = (A095000 n : ℚ)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P5835811688862229281.correct : P5835811688862229281.Spec := by
+  sequence_tactic Tactics.unfold_references [A095000] [A095000.P5835811688862229281.a, A095000.P9881936844256496687.f1, A095000.P9881936844256496687.a] [A001341, A001341.P10459431464872568827.a, A094816, A094816.P11234048066947829983.a] {features := ["choose"]}
 
 end A095000
 

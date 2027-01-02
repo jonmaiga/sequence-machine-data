@@ -50,7 +50,9 @@ import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -1268,7 +1270,7 @@ end A357824.P1826725522266563498
 /-!
 # A357825: Total number of n-tuples of semi-Dyck paths from (0,0) to (n,n-2*j) for j = 0..floor(n/2).
 
-The programs for A357825, the canonical program `A357825.P18267928389954085116` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357825 has offset 0).
+The programs for A357825, the canonical program `A357825.P18267928389954085116` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357825 has offset 0).
 
 The definition of A357825 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A120730, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1300,7 +1302,7 @@ end A357825
 
 `∑{#}[n, A120730(C(n+1, 2)+#)^n]`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A357825
@@ -2815,7 +2817,7 @@ end A357851.P12246173199020412294
 /-!
 # A357852: Replace prime(k) with prime(k+2) in the prime factorization of n.
 
-The programs for A357852, the canonical program `A357852.P15360889113800815709` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357852 has offset 1).
+The programs for A357852, the canonical program `A357852.P15360889113800815709` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357852 has offset 1).
 
 The definition of A357852 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2824,7 +2826,7 @@ The definition of A357852 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A003961(A003961(n+1))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A357852

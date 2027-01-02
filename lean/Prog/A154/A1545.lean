@@ -850,21 +850,6 @@ end A154512.P4230116991388400955
 The programs for A154513, there is no canonical definition to state claims against.
 -/
 
-/-! ## A154513.P2022785704923025297
-
-`A129808(A000040(n+1))`
--/
-
-namespace A154513.P2022785704923025297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A129808 ((A000040 (n + 1)).toNat + 1)
-
-end
-
-end A154513.P2022785704923025297
-
 /-! ## A154513.P1837451184484007954
 
 `A129808(p?[round(sqrt(n)+n)])`

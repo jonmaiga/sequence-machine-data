@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -89,6 +90,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.unfold_grind_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A380200: a(n) = A379343(A379343(n)).
@@ -2917,6 +2923,10 @@ namespace A380243
 /-- `(1+n)*A001700(n)^3` -/
 def P9556088805992669069.Spec : Prop :=
   ∀ n, P9556088805992669069.a n = A380243 (n + 1)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P9556088805992669069.correct : P9556088805992669069.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A380243] [A380243.P9556088805992669069.a, A380243.P1182176127585751644.a] [A001700, A001700.P13563887325105027121.a]
 
 end A380243
 

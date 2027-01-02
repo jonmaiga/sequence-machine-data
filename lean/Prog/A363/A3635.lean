@@ -5146,21 +5146,6 @@ end A363593.P14455985022789055179
 The programs for A363594, there is no canonical definition to state claims against.
 -/
 
-/-! ## A363594.P18072405560454454758
-
-`A361639(A363593(n+1)+2)`
--/
-
-namespace A363594.P18072405560454454758
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A361639 (A363593 (n + 1) + 2).toNat
-
-end
-
-end A363594.P18072405560454454758
-
 /-! ## A363594.P8581658300865037346
 
 `A359804(A363593(n+1)+2)/2`
@@ -5175,6 +5160,21 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A363594.P8581658300865037346
+
+/-! ## A363594.P18072405560454454758
+
+`A361639(A363593(n+1)+2)`
+-/
+
+namespace A363594.P18072405560454454758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361639 (A363593 (n + 1) + 2).toNat
+
+end
+
+end A363594.P18072405560454454758
 
 /-!
 # A363596: a(n) = (Product_{k=1..pi(n+1)} prime(k)^floor(n/(prime(k)-1) ) )/(n+1)!.

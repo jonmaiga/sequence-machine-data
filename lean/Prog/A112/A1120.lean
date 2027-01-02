@@ -566,29 +566,23 @@ end A112007
 /-!
 # A112008: Fourth diagonal of second-order Eulerian triangle A008517. Fourth column (m=3) of triangle A112007.
 
-The programs for A112008, the canonical program `A112008.P10946631168994066137` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A112008 has offset 0).
-
-The definition of A112008 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The programs for A112008, there is no canonical definition to state claims against.
 -/
 
 /-! ## A112008.P10946631168994066137
 
 `(n+7)*a(n-1)+(n+1)*A002539(n)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B002.C003`.
 -/
 
-namespace A112008
+namespace A112008.P10946631168994066137
+noncomputable section
 
-/-- `(n+7)*a(n-1)+(n+1)*A002539(n)` -/
-def P10946631168994066137.Spec : Prop :=
-  ∀ n, P10946631168994066137.a n = A112008 n
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  (n + 7 : ℤ) * a (n - 1) + (n + 1 : ℤ) * A002539 n
 
-theorem P10946631168994066137.correct : P10946631168994066137.Spec := by
-  intro n
-  simp only [A112008]
+end
 
-end A112008
+end A112008.P10946631168994066137
 
 /-! ## A112008.P16586362056774164621
 
@@ -611,14 +605,6 @@ end
 
 end A112008.P16586362056774164621
 
-namespace A112008
-
-/-- `A112007(eq[8, 2^col(n)])` -/
-def P16586362056774164621.Spec : Prop :=
-  ∀ n, P16586362056774164621.a n = A112008 n
-
-end A112008
-
 /-! ## A112008.P16632927896201505905
 
 `A008517(∑[n+4]+3)`
@@ -636,14 +622,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A112008.P16632927896201505905
-
-namespace A112008
-
-/-- `A008517(∑[n+4]+3)` -/
-def P16632927896201505905.Spec : Prop :=
-  ∀ n, P16632927896201505905.a n = A112008 n
-
-end A112008
 
 /-! ## A112008.P18334566259346206282
 
@@ -663,14 +641,6 @@ end
 
 end A112008.P18334566259346206282
 
-namespace A112008
-
-/-- `record[A008517(A019304(n))]` -/
-def P18334566259346206282.Spec : Prop :=
-  ∀ n, P18334566259346206282.a n = A112008 n
-
-end A112008
-
 /-! ## A112008.P14255643599124392814
 
 `record[A201637(A052905(n))]`
@@ -688,14 +658,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A112008.P14255643599124392814
-
-namespace A112008
-
-/-- `record[A201637(A052905(n))]` -/
-def P14255643599124392814.Spec : Prop :=
-  ∀ n, P14255643599124392814.a n = A112008 n
-
-end A112008
 
 /-!
 # A112011: Numbers m with even length such that phi(m)=phi(d_1^d_2)*phi(d_3^d_4) *...*phi(d_(k-1)^d_k) where d_1 d_2 ... d_k is the decimal expansion of m.
@@ -2134,29 +2096,6 @@ namespace A112032
 /-- `2^∑[1-a(n-1)]` -/
 def P12786219059215276918.Spec : Prop :=
   ∀ n, P12786219059215276918.a n = (A112032 n : ℚ)
-
-end A112032
-
-/-! ## A112032.P13248693956799127497
-
-`1-(1-a(n-2)-a(n-2))` with `a(0)=4, a(1)=1`
--/
-
-namespace A112032.P13248693956799127497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 1] fun n a =>
-  1 - (1 - a (n - 2) - a (n - 2))
-
-end
-
-end A112032.P13248693956799127497
-
-namespace A112032
-
-/-- `1-(1-a(n-2)-a(n-2))` -/
-def P13248693956799127497.Spec : Prop :=
-  ∀ n, P13248693956799127497.a n = A112032 n
 
 end A112032
 
@@ -4178,20 +4117,20 @@ end A112046.P15680737669199824300
 The programs for A112047, there is no canonical definition to state claims against.
 -/
 
-/-! ## A112047.P9598998555251116069
+/-! ## A112047.P7003368312804902407
 
-`A112046(2*n+1)`
+`A112046(2*(n+1)-1)`
 -/
 
-namespace A112047.P9598998555251116069
+namespace A112047.P7003368312804902407
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A112046 (2 * n + 1)
+  A112046 (2 * (n + 1) - 1)
 
 end
 
-end A112047.P9598998555251116069
+end A112047.P7003368312804902407
 
 /-! ## A112047.P6203785530006945365
 

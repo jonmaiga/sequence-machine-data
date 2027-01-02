@@ -21,7 +21,6 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
@@ -109,7 +108,7 @@ set_option linter.unreachableTactic false
 /-!
 # A239700: Given: 1. alphabet of 3 elements {x1,x2,x3}; 2. vector V of size L(V) = 10; Let w(x1) = number of failed trials before the last event x1. For all the possible configurations {w(x1),w(x2),w(x3)} admitted in vectors of L(V)=10, the sequence gives the number of vectors having the same configuration {w(x1),w(x2),w(x3)}.
 
-The programs for A239700, the canonical program `A239700.P18371025009612969375` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239700 has offset 1).
+The programs for A239700, the canonical program `A239700.P5711921026031664076` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239700 has offset 1).
 
 The definition of A239700 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -160,45 +159,22 @@ def P13441149564573727596.Spec : Prop :=
 
 end A239700
 
-/-! ## A239700.P18371025009612969375
-
-`gcd(A004273(n²), A013984(n))`
-
-The canonical program, it is in `Seq.B001.C010`.
--/
-
-namespace A239700
-
-/-- `gcd(A004273(n²), A013984(n))` -/
-def P18371025009612969375.Spec : Prop :=
-  ∀ n, (P18371025009612969375.a n : ℤ) = A239700 (n + 1)
-
-theorem P18371025009612969375.correct : P18371025009612969375.Spec := by
-  intro n
-  simp only [A239700, Nat.add_sub_cancel]
-
-end A239700
-
 /-! ## A239700.P5711921026031664076
 
 `gcd(A005811(n²), A130883(n))`
+
+The canonical program, it is in `Seq.B003.C004`.
 -/
-
-namespace A239700.P5711921026031664076
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A005811 (n ^ 2)) (A130883 n)
-
-end
-
-end A239700.P5711921026031664076
 
 namespace A239700
 
 /-- `gcd(A005811(n²), A130883(n))` -/
 def P5711921026031664076.Spec : Prop :=
   ∀ n, (P5711921026031664076.a n : ℤ) = A239700 (n + 1)
+
+theorem P5711921026031664076.correct : P5711921026031664076.Spec := by
+  intro n
+  simp only [A239700, Nat.add_sub_cancel]
 
 end A239700
 
@@ -2584,21 +2560,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239723.P15899699430347525869
-
-/-! ## A239723.P17502745125903342402
-
-`(A115136(A115121(n+1)+1)+1)%3`
--/
-
-namespace A239723.P17502745125903342402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A115136 (A115121 (n + 1) + 1).toNat + 1) 3
-
-end
-
-end A239723.P17502745125903342402
 
 /-! ## A239723.P16667326340498886292
 

@@ -5411,20 +5411,20 @@ end A122841
 The programs for A122842, there is no canonical definition to state claims against.
 -/
 
-/-! ## A122842.P10570459419506047096
+/-! ## A122842.P13844906674081196971
 
-`sqrt(A038547(2*n+1))`
+`sqrt(A038547(2*(n+1)-1))`
 -/
 
-namespace A122842.P10570459419506047096
+namespace A122842.P13844906674081196971
 noncomputable section
 
 def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A038547 (2 * n + 1) : ℝ)
+  Real.sqrt (A038547 (2 * (n + 1) - 1) : ℝ)
 
 end
 
-end A122842.P10570459419506047096
+end A122842.P13844906674081196971
 
 /-! ## A122842.P13586777246149803121
 

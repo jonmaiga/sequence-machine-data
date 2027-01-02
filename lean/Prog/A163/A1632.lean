@@ -3846,7 +3846,7 @@ end A163239
 /-!
 # A163240: Inverse permutation to A163239.
 
-The programs for A163240, the canonical program `A163240.P17762165917686190869` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163240 has offset 0).
+The programs for A163240, the canonical program `A163240.P17762165917686190869` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163240 has offset 0).
 
 The definition of A163240 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3855,7 +3855,7 @@ The definition of A163240 is `conjectured`: the Lean definition is a formula tha
 
 `A163236(A163241(n))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A163240

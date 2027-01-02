@@ -1884,21 +1884,6 @@ end A309937.P2384866231948475459
 The programs for A309938, there is no canonical definition to state claims against.
 -/
 
-/-! ## A309938.P16688351903690431268
-
-`A160170(A342133(n))%3`
--/
-
-namespace A309938.P16688351903690431268
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A160170 (A342133 n).toNat) 3
-
-end
-
-end A309938.P16688351903690431268
-
 /-! ## A309938.P4496424375755734292
 
 `A029618(n)%A059832(A008956(n))`

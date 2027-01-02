@@ -24,7 +24,6 @@ import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C035
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
@@ -250,25 +249,25 @@ end A364102
 /-!
 # A364103: Sum of divisors of 5*n-4 of form 5*k+4.
 
-The programs for A364103, the canonical program `A364103.P12973535211442151015` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A364103 has offset 1).
+The programs for A364103, the canonical program `A364103.P9881309552514298091` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A364103 has offset 1).
 
 The definition of A364103 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284103, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A364103.P12973535211442151015
+/-! ## A364103.P9881309552514298091
 
-`A284103(5*n+1)`
+`A284103(5*(n+1)-4)`
 
 The canonical program, it is in `Seq.B003.C005`.
 -/
 
 namespace A364103
 
-/-- `A284103(5*n+1)` -/
-def P12973535211442151015.Spec : Prop :=
-  ∀ n, P12973535211442151015.a n = A364103 (n + 1)
+/-- `A284103(5*(n+1)-4)` -/
+def P9881309552514298091.Spec : Prop :=
+  ∀ n, P9881309552514298091.a n = A364103 (n + 1)
 
-theorem P12973535211442151015.correct : P12973535211442151015.Spec := by
+theorem P9881309552514298091.correct : P9881309552514298091.Spec := by
   intro n
   simp only [A364103, Nat.add_sub_cancel]
 

@@ -64,6 +64,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C001
 import Seq.B006.C002
@@ -3554,29 +3555,6 @@ def P8063783442538010074.Spec : Prop :=
 
 end A303647
 
-/-! ## A303647.P14896012147101105868
-
-`A301483(n+2)-A195350(n+2)+A195339(n)`
--/
-
-namespace A303647.P14896012147101105868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301483 (n + 2) - A195350 (n + 2) + A195339 n
-
-end
-
-end A303647.P14896012147101105868
-
-namespace A303647
-
-/-- `A301483(n+2)-A195350(n+2)+A195339(n)` -/
-def P14896012147101105868.Spec : Prop :=
-  ∀ n, P14896012147101105868.a n = A303647 (n + 1)
-
-end A303647
-
 /-! ## A303647.P14383650545000775931
 
 `∑[record[Δ[A237988(n)]]]`
@@ -3742,6 +3720,29 @@ namespace A303647
 /-- `Δ[A301483(n+1)-A195350(n)]-A195350(n)` -/
 def P9976907677635885995.Spec : Prop :=
   ∀ n, P9976907677635885995.a n = A303647 (n + 1)
+
+end A303647
+
+/-! ## A303647.P14896012147101105868
+
+`A301483(n+2)-A195350(n+2)+A195339(n)`
+-/
+
+namespace A303647.P14896012147101105868
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301483 (n + 2) - A195350 (n + 2) + A195339 n
+
+end
+
+end A303647.P14896012147101105868
+
+namespace A303647
+
+/-- `A301483(n+2)-A195350(n+2)+A195339(n)` -/
+def P14896012147101105868.Spec : Prop :=
+  ∀ n, P14896012147101105868.a n = A303647 (n + 1)
 
 end A303647
 

@@ -49,7 +49,6 @@ import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
-import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
@@ -7199,6 +7198,29 @@ namespace A019446
 /-- `floor(∑[2*n+ϕ])%(n+2)` -/
 def P2296169249215341511.Spec : Prop :=
   ∀ n, P2296169249215341511.a n = A019446 (n + 1)
+
+end A019446
+
+/-! ## A019446.P16549260008347486031
+
+`A000201(n+1)-n`
+-/
+
+namespace A019446.P16549260008347486031
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000201 (n + 1) - (n : ℤ)
+
+end
+
+end A019446.P16549260008347486031
+
+namespace A019446
+
+/-- `A000201(n+1)-n` -/
+def P16549260008347486031.Spec : Prop :=
+  ∀ n, P16549260008347486031.a n = A019446 (n + 1)
 
 end A019446
 

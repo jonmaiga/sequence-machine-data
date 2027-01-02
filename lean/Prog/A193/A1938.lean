@@ -28,6 +28,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
@@ -10357,7 +10358,7 @@ end A193867
 /-!
 # A193868: Even central polygonal numbers.
 
-The programs for A193868, the canonical program `A193868.P15969816101364409185` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193868 has offset 1).
+The programs for A193868, the canonical program `A193868.P8369499930880152726` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193868 has offset 1).
 
 The definition of A193868 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10365,23 +10366,19 @@ The definition of A193868 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A193868.P8369499930880152726
 
 `ogf((2+2x+8x^2+2x^3+2x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C033`.
 -/
-
-namespace A193868.P8369499930880152726
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 2, 8, 2, 2] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A193868.P8369499930880152726
 
 namespace A193868
 
 /-- `ogf((2+2x+8x^2+2x^3+2x^4)/(1-x-2x^2+2x^3+x^4-x^5))` -/
 def P8369499930880152726.Spec : Prop :=
   ∀ n, P8369499930880152726.a n = A193868 (n + 1)
+
+theorem P8369499930880152726.correct : P8369499930880152726.Spec := by
+  intro n
+  simp only [A193868, Nat.add_sub_cancel]
 
 end A193868
 
@@ -10406,6 +10403,10 @@ namespace A193868
 def P4032451798448036527.Spec : Prop :=
   ∀ n, P4032451798448036527.a n = (A193868 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
+theorem P4032451798448036527.correct : P4032451798448036527.Spec := by
+  sequence_tactic Tactics.generating_function [A193868] [A193868.P4032451798448036527.a, A193868.P8369499930880152726.a] [] {numerator := [2, 2, 8, 2, 2], denominator := [1, -1, -2, 2, 1, -1], expansion := "canonical", features := []}
+
 end A193868
 
 /-! ## A193868.P2287184282879359945
@@ -10428,25 +10429,6 @@ namespace A193868
 /-- `2*A174114(n+1)` -/
 def P2287184282879359945.Spec : Prop :=
   ∀ n, P2287184282879359945.a n = A193868 (n + 1)
-
-end A193868
-
-/-! ## A193868.P15969816101364409185
-
-`A000124(A042963(n+1))`
-
-The canonical program, it is in `Seq.B001.C009`.
--/
-
-namespace A193868
-
-/-- `A000124(A042963(n+1))` -/
-def P15969816101364409185.Spec : Prop :=
-  ∀ n, P15969816101364409185.a n = A193868 (n + 1)
-
-theorem P15969816101364409185.correct : P15969816101364409185.Spec := by
-  intro n
-  simp only [A193868, Nat.add_sub_cancel]
 
 end A193868
 
@@ -10728,6 +10710,10 @@ namespace A193868
 def P7865192248907964989.Spec : Prop :=
   ∀ n, P7865192248907964989.a n = A193868 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P7865192248907964989.correct : P7865192248907964989.Spec := by
+  sequence_tactic Tactics.keepers_merged [A193868] [A193868.P7865192248907964989.f1, A193868.P7865192248907964989.a, A193868.P8369499930880152726.a] []
+
 end A193868
 
 /-! ## A193868.P3176675508841929337
@@ -10773,6 +10759,10 @@ namespace A193868
 /-- `2*(A074377(n)+1)` -/
 def P3994958371703062412.Spec : Prop :=
   ∀ n, P3994958371703062412.a n = A193868 (n + 1)
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P3994958371703062412.correct : P3994958371703062412.Spec := by
+  sequence_tactic Tactics.common_recurrence [A193868] [A193868.P3994958371703062412.a, A193868.P8369499930880152726.a] [A074377, A074377.P7456188805974773570.a] {expansion := "canonical", numerator := [2, 2, 8, 2, 2], denominator := [1, -1, -2, 2, 1, -1], common := [1, -1, -2, 2, 1, -1], part := [1, -1, -2, 2, 1, -1], cofactor := [1], base := 5, partial_sum := 0, terms := [[[0, 1, 6, 1], [1, -1, -2, 2, 1, -1], [1], 0, 0, []]]}
 
 end A193868
 
@@ -10854,6 +10844,29 @@ namespace A193868
 /-- `filter[∑[n], gcd(2, #)]+1` -/
 def P2379162003622235727.Spec : Prop :=
   ∀ n, (P2379162003622235727.a n : ℤ) = A193868 (n + 1)
+
+end A193868
+
+/-! ## A193868.P15969816101364409185
+
+`A000124(A042963(n+1))`
+-/
+
+namespace A193868.P15969816101364409185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000124 (A042963 (n + 1)).toNat
+
+end
+
+end A193868.P15969816101364409185
+
+namespace A193868
+
+/-- `A000124(A042963(n+1))` -/
+def P15969816101364409185.Spec : Prop :=
+  ∀ n, P15969816101364409185.a n = A193868 (n + 1)
 
 end A193868
 

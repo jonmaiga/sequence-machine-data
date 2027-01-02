@@ -5681,29 +5681,6 @@ def P977923063476578358.Spec : Prop :=
 
 end A125677
 
-/-! ## A125677.P7452914266288179828
-
-`a(n-2)-(1-a(n-1)-1)%n` with `a(0)=1, a(1)=1`
--/
-
-namespace A125677.P7452914266288179828
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  a (n - 2) - Int.tmod (1 - a (n - 1) - 1) (n : ℤ)
-
-end
-
-end A125677.P7452914266288179828
-
-namespace A125677
-
-/-- `a(n-2)-(1-a(n-1)-1)%n` -/
-def P7452914266288179828.Spec : Prop :=
-  ∀ n, P7452914266288179828.a n = A125677 n
-
-end A125677
-
 /-!
 # A125678: a(0) = 1; for n>0, a(n) = (a(n-1)^2 reduced mod n) + 1.
 

@@ -10915,30 +10915,26 @@ theorem P3360726431972061461.correct : P3360726431972061461.Spec := by
 
 end A053137
 
-/-! ## A053137.P6825107720318296444
+/-! ## A053137.P2855961031751303242
 
-`A000581(2*(n+4))`
+`A000581(2*n+8)`
 -/
 
-namespace A053137.P6825107720318296444
+namespace A053137.P2855961031751303242
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000581 (2 * (n + 4))
+  A000581 (2 * n + 8)
 
 end
 
-end A053137.P6825107720318296444
+end A053137.P2855961031751303242
 
 namespace A053137
 
-/-- `A000581(2*(n+4))` -/
-def P6825107720318296444.Spec : Prop :=
-  ∀ n, P6825107720318296444.a n = A053137 n
-
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P6825107720318296444.correct : P6825107720318296444.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A053137] [A053137.P6825107720318296444.a, A053137.P9356228252361435726.a] [A000581, A000581.P12083568850536544774.a]
+/-- `A000581(2*n+8)` -/
+def P2855961031751303242.Spec : Prop :=
+  ∀ n, P2855961031751303242.a n = A053137 n
 
 end A053137
 

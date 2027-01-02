@@ -77,7 +77,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -5449,17 +5448,25 @@ end A133826
 /-!
 # A133827: Number of solutions to x + 7 * y = 2 * n in triangular numbers.
 
-The programs for A133827, the canonical program `A133827.P13919680985496141564` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133827 has offset 0).
+The programs for A133827, the canonical program `A133827.P3304494112801670533` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133827 has offset 0).
 
-The definition of A133827 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A035162, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A133827 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A035182, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A133827.P13919680985496141564
 
 `A035162(2*n+1)`
-
-The canonical program, it is in `Seq.B005.C001`.
 -/
+
+namespace A133827.P13919680985496141564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035162 (2 * n + 1)
+
+end
+
+end A133827.P13919680985496141564
 
 namespace A133827
 
@@ -5467,32 +5474,24 @@ namespace A133827
 def P13919680985496141564.Spec : Prop :=
   ∀ n, P13919680985496141564.a n = A133827 n
 
-theorem P13919680985496141564.correct : P13919680985496141564.Spec := by
-  intro n
-  simp only [A133827]
-
 end A133827
 
 /-! ## A133827.P3304494112801670533
 
 `A035182(2*n+1)`
+
+The canonical program, it is in `Seq.B002.C003`.
 -/
-
-namespace A133827.P3304494112801670533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035182 (2 * n + 1)
-
-end
-
-end A133827.P3304494112801670533
 
 namespace A133827
 
 /-- `A035182(2*n+1)` -/
 def P3304494112801670533.Spec : Prop :=
   ∀ n, P3304494112801670533.a n = A133827 n
+
+theorem P3304494112801670533.correct : P3304494112801670533.Spec := by
+  intro n
+  simp only [A133827]
 
 end A133827
 
@@ -5565,7 +5564,7 @@ def P1082060874115228756.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1082060874115228756.correct : P1082060874115228756.Spec := by
-  sequence_tactic Tactics.unfold_references [A133827] [A133827.P1082060874115228756.a, A133827.P13919680985496141564.a] [A035162, A035162.P985168465731373250.a, A397518, A397518.P10071459291646654644.a, A051000, A051000.P10741678327637826520.f1, A051000.P10741678327637826520.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A133827] [A133827.P1082060874115228756.a, A133827.P3304494112801670533.a] [A035182, A035182.P16435747189948859343.f1, A035182.P16435747189948859343.a, A397518, A397518.P10071459291646654644.a, A175629, A175629.P8247534657809829755.a] {features := []}
 
 end A133827
 
@@ -5644,6 +5643,10 @@ namespace A133827
 /-- `∑{d}[2*n+1, A175629(#)]` -/
 def P17716136518869640065.Spec : Prop :=
   ∀ n, P17716136518869640065.a n = A133827 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17716136518869640065.correct : P17716136518869640065.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A133827] [A133827.P17716136518869640065.f1, A133827.P17716136518869640065.a, A133827.P3304494112801670533.a] [A035182, A035182.P16435747189948859343.f1, A035182.P16435747189948859343.a, A175629, A175629.P8247534657809829755.a]
 
 end A133827
 
@@ -5828,52 +5831,6 @@ namespace A133827
 /-- `A216512(8*(2*n+1))` -/
 def P17327559244250625379.Spec : Prop :=
   ∀ n, P17327559244250625379.a n = A133827 n
-
-end A133827
-
-/-! ## A133827.P13708927306247087407
-
-`A002408(2*n+1)%7`
--/
-
-namespace A133827.P13708927306247087407
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A002408 (2 * n + 1)) 7
-
-end
-
-end A133827.P13708927306247087407
-
-namespace A133827
-
-/-- `A002408(2*n+1)%7` -/
-def P13708927306247087407.Spec : Prop :=
-  ∀ n, P13708927306247087407.a n = A133827 n
-
-end A133827
-
-/-! ## A133827.P13709351476456174723
-
-`A073706(2*n+1)%7`
--/
-
-namespace A133827.P13709351476456174723
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A073706 (2 * n + 1)) 7
-
-end
-
-end A133827.P13709351476456174723
-
-namespace A133827
-
-/-- `A073706(2*n+1)%7` -/
-def P13709351476456174723.Spec : Prop :=
-  ∀ n, P13709351476456174723.a n = A133827 n
 
 end A133827
 

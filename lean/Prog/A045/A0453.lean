@@ -34409,7 +34409,7 @@ end A045373
 /-!
 # A045374: Primes congruent to {0, 2, 4} mod 7.
 
-The programs for A045374, the canonical program `A045374.P17430742098072847723` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045374 has offset 1).
+The programs for A045374, the canonical program `A045374.P17430742098072847723` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045374 has offset 1).
 
 The definition of A045374 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -34418,7 +34418,7 @@ The definition of A045374 is `conjectured`: the Lean definition is a formula tha
 
 `∪[A045462(n+1), A045383(n+1)]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A045374

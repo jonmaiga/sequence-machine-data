@@ -45,6 +45,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -5144,7 +5145,7 @@ end A075676
 /-!
 # A075677: Reduced Collatz function R applied to the odd integers: a(n) = R(2n-1), where R(k) = (3k+1)/2^r, with r as large as possible.
 
-The programs for A075677, the canonical program `A075677.P6882598793627865394` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075677 has offset 1).
+The programs for A075677, the canonical program `A075677.P7733009828808150212` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075677 has offset 1).
 
 The definition of A075677 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5152,17 +5153,9 @@ The definition of A075677 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A075677.P7733009828808150212
 
 `A000265(3*(n+1)-1)`
+
+The canonical program, it is in `Seq.B001.C003`.
 -/
-
-namespace A075677.P7733009828808150212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000265 (3 * (n + 1) - 1)
-
-end
-
-end A075677.P7733009828808150212
 
 namespace A075677
 
@@ -5170,24 +5163,32 @@ namespace A075677
 def P7733009828808150212.Spec : Prop :=
   ∀ n, P7733009828808150212.a n = A075677 (n + 1)
 
+theorem P7733009828808150212.correct : P7733009828808150212.Spec := by
+  intro n
+  simp only [A075677, Nat.add_sub_cancel]
+
 end A075677
 
-/-! ## A075677.P6882598793627865394
+/-! ## A075677.P1955462637651822108
 
-`A139391(2*n+1)`
-
-The canonical program, it is in `Seq.B002.C001`.
+`A139391(2*(n+1)-1)`
 -/
+
+namespace A075677.P1955462637651822108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139391 (2 * (n + 1) - 1)
+
+end
+
+end A075677.P1955462637651822108
 
 namespace A075677
 
-/-- `A139391(2*n+1)` -/
-def P6882598793627865394.Spec : Prop :=
-  ∀ n, P6882598793627865394.a n = A075677 (n + 1)
-
-theorem P6882598793627865394.correct : P6882598793627865394.Spec := by
-  intro n
-  simp only [A075677, Nat.add_sub_cancel]
+/-- `A139391(2*(n+1)-1)` -/
+def P1955462637651822108.Spec : Prop :=
+  ∀ n, P1955462637651822108.a n = A075677 (n + 1)
 
 end A075677
 

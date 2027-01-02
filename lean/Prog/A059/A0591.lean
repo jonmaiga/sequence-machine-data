@@ -57,6 +57,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
@@ -4053,26 +4054,26 @@ theorem P10830951508121782954.correct : P10830951508121782954.Spec := by
 
 end A059132
 
-/-! ## A059132.P1248558335445638558
+/-! ## A059132.P16553156671982890414
 
-`A059126(3*n)+A059126(3*n+1)+A059126(3*n)`
+`A059126(3*n)+A059126(3*n+1)+A059126(3*n+2)`
 -/
 
-namespace A059132.P1248558335445638558
+namespace A059132.P16553156671982890414
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059126 (3 * n) + A059126 (3 * n + 1) + A059126 (3 * n)
+  A059126 (3 * n) + A059126 (3 * n + 1) + A059126 (3 * n + 2)
 
 end
 
-end A059132.P1248558335445638558
+end A059132.P16553156671982890414
 
 namespace A059132
 
-/-- `A059126(3*n)+A059126(3*n+1)+A059126(3*n)` -/
-def P1248558335445638558.Spec : Prop :=
-  ∀ n, P1248558335445638558.a n = A059132 n
+/-- `A059126(3*n)+A059126(3*n+1)+A059126(3*n+2)` -/
+def P16553156671982890414.Spec : Prop :=
+  ∀ n, P16553156671982890414.a n = A059132 n
 
 end A059132
 
@@ -5447,26 +5448,26 @@ The programs for A059136, the canonical program `A059136.P16739539969006037217` 
 The definition of A059136 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A059136.P8844806725383016848
+/-! ## A059136.P13061441183016605073
 
-`A059128(3*n)+A059128(3*n+1)+A059128(3*n)`
+`A059128(3*n)+A059128(3*n+1)+A059128(3*n+2)`
 -/
 
-namespace A059136.P8844806725383016848
+namespace A059136.P13061441183016605073
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059128 (3 * n) + A059128 (3 * n + 1) + A059128 (3 * n)
+  A059128 (3 * n) + A059128 (3 * n + 1) + A059128 (3 * n + 2)
 
 end
 
-end A059136.P8844806725383016848
+end A059136.P13061441183016605073
 
 namespace A059136
 
-/-- `A059128(3*n)+A059128(3*n+1)+A059128(3*n)` -/
-def P8844806725383016848.Spec : Prop :=
-  ∀ n, P8844806725383016848.a n = A059136 n
+/-- `A059128(3*n)+A059128(3*n+1)+A059128(3*n+2)` -/
+def P13061441183016605073.Spec : Prop :=
+  ∀ n, P13061441183016605073.a n = A059136 n
 
 end A059136
 
@@ -5723,26 +5724,26 @@ theorem P16002026558254797629.correct : P16002026558254797629.Spec := by
 
 end A059137
 
-/-! ## A059137.P14673186199904056860
+/-! ## A059137.P12937054628945258567
 
-`A059136(3*n)+A059136(3*n+1)+A059136(3*n)`
+`A059136(3*n)+A059136(3*n+1)+A059136(3*n+2)`
 -/
 
-namespace A059137.P14673186199904056860
+namespace A059137.P12937054628945258567
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059136 (3 * n) + A059136 (3 * n + 1) + A059136 (3 * n)
+  A059136 (3 * n) + A059136 (3 * n + 1) + A059136 (3 * n + 2)
 
 end
 
-end A059137.P14673186199904056860
+end A059137.P12937054628945258567
 
 namespace A059137
 
-/-- `A059136(3*n)+A059136(3*n+1)+A059136(3*n)` -/
-def P14673186199904056860.Spec : Prop :=
-  ∀ n, P14673186199904056860.a n = A059137 n
+/-- `A059136(3*n)+A059136(3*n+1)+A059136(3*n+2)` -/
+def P12937054628945258567.Spec : Prop :=
+  ∀ n, P12937054628945258567.a n = A059137 n
 
 end A059137
 
@@ -7249,25 +7250,25 @@ end A059142.P13365324461194456569
 /-!
 # A059143: A hierarchical sequence (W3{2,2}*c - see A059126).
 
-The programs for A059143, the canonical program `A059143.P3220239693564370248` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059143 has offset 0).
+The programs for A059143, the canonical program `A059143.P13045194710747391705` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059143 has offset 0).
 
 The definition of A059143 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A059131, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A059143.P3220239693564370248
+/-! ## A059143.P13045194710747391705
 
-`A059131(3*n)+A059131(3*n+1)+A059131(3*n)`
+`A059131(3*n)+A059131(3*n+1)+A059131(3*n+2)`
 
 The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A059143
 
-/-- `A059131(3*n)+A059131(3*n+1)+A059131(3*n)` -/
-def P3220239693564370248.Spec : Prop :=
-  ∀ n, P3220239693564370248.a n = A059143 n
+/-- `A059131(3*n)+A059131(3*n+1)+A059131(3*n+2)` -/
+def P13045194710747391705.Spec : Prop :=
+  ∀ n, P13045194710747391705.a n = A059143 n
 
-theorem P3220239693564370248.correct : P3220239693564370248.Spec := by
+theorem P13045194710747391705.correct : P13045194710747391705.Spec := by
   intro n
   simp only [A059143]
 
@@ -7326,7 +7327,7 @@ def P4912102960397744980.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P4912102960397744980.correct : P4912102960397744980.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A059143] [A059143.P4912102960397744980.a, A059143.P3220239693564370248.a] [A059129, A059129.P3613843884237192219.a, A059131, A059131.P15079196428124471253.a, A002264, A002264.P5647656940077635922.a, A099254, A099254.P6132378684276804127.a]
+  sequence_tactic Tactics.keepers_merged_references [A059143] [A059143.P4912102960397744980.a, A059143.P13045194710747391705.a] [A059129, A059129.P3613843884237192219.a, A059131, A059131.P15079196428124471253.a, A002264, A002264.P5647656940077635922.a, A099254, A099254.P6132378684276804127.a]
 
 end A059143
 
@@ -7402,7 +7403,7 @@ def P12368625932006121513.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P12368625932006121513.correct : P12368625932006121513.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A059143] [A059143.P12368625932006121513.a, A059143.P3220239693564370248.a] [A059131, A059131.P15079196428124471253.a, A099254, A099254.P6132378684276804127.a, A002264, A002264.P5647656940077635922.a, A059129, A059129.P3613843884237192219.a]
+  sequence_tactic Tactics.keepers_merged_references [A059143] [A059143.P12368625932006121513.a, A059143.P13045194710747391705.a] [A059131, A059131.P15079196428124471253.a, A099254, A099254.P6132378684276804127.a, A002264, A002264.P5647656940077635922.a, A059129, A059129.P3613843884237192219.a]
 
 end A059143
 
@@ -7544,7 +7545,7 @@ def P1917710605897953399.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P1917710605897953399.correct : P1917710605897953399.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A059143] [A059143.P1917710605897953399.a, A059143.P3220239693564370248.a] [A059131, A059131.P15079196428124471253.a, A002264, A002264.P5647656940077635922.a, A059129, A059129.P3613843884237192219.a, A099254, A099254.P6132378684276804127.a]
+  sequence_tactic Tactics.keepers_merged_references [A059143] [A059143.P1917710605897953399.a, A059143.P13045194710747391705.a] [A059131, A059131.P15079196428124471253.a, A002264, A002264.P5647656940077635922.a, A059129, A059129.P3613843884237192219.a, A099254, A099254.P6132378684276804127.a]
 
 end A059143
 
@@ -7574,25 +7575,25 @@ end A059143
 /-!
 # A059144: A hierarchical sequence (W3{2,2}*cc - see A059126).
 
-The programs for A059144, the canonical program `A059144.P1467077077877523239` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059144 has offset 0).
+The programs for A059144, the canonical program `A059144.P10170425628303262898` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059144 has offset 0).
 
 The definition of A059144 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A059143, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A059144.P1467077077877523239
+/-! ## A059144.P10170425628303262898
 
-`A059143(3*n)+A059143(3*n+1)+A059143(3*n)`
+`A059143(3*n)+A059143(3*n+1)+A059143(3*n+2)`
 
 The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A059144
 
-/-- `A059143(3*n)+A059143(3*n+1)+A059143(3*n)` -/
-def P1467077077877523239.Spec : Prop :=
-  ∀ n, P1467077077877523239.a n = A059144 n
+/-- `A059143(3*n)+A059143(3*n+1)+A059143(3*n+2)` -/
+def P10170425628303262898.Spec : Prop :=
+  ∀ n, P10170425628303262898.a n = A059144 n
 
-theorem P1467077077877523239.correct : P1467077077877523239.Spec := by
+theorem P10170425628303262898.correct : P10170425628303262898.Spec := by
   intro n
   simp only [A059144]
 
@@ -8572,7 +8573,7 @@ def P13676561437030927063.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P13676561437030927063.correct : P13676561437030927063.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A059149] [A059149.P13676561437030927063.a, A059149.P6273711001114290364.a] [A016116, A016116.P6211292814120846871.a, A059126, A059126.P15563603059737863123.a, A059163, A059163.P2638595537801817336.a, A007814, A007814.P13537437864234730737.a, A008620, A008620.P16090772857505074278.a, A059151, A059151.P2977374088639099994.a, A131534, A131534.P9796451474263753488.a, A001511, A001511.P17146462531039486101.a, A006519, A006519.P10435570611646570274.a]
+  sequence_tactic Tactics.keepers_merged_references [A059149] [A059149.P13676561437030927063.a, A059149.P6273711001114290364.a] [A016116, A016116.P6211292814120846871.a, A059126, A059126.P15563603059737863123.a, A059163, A059163.P14839606938977267558.a, A007814, A007814.P13537437864234730737.a, A008620, A008620.P16090772857505074278.a, A059151, A059151.P2977374088639099994.a, A131534, A131534.P9796451474263753488.a, A001511, A001511.P17146462531039486101.a, A006519, A006519.P10435570611646570274.a]
 
 end A059149
 
@@ -11295,26 +11296,26 @@ The programs for A059156, the canonical program `A059156.P7671134672404718204` i
 The definition of A059156 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A059156.P9698780507876698539
+/-! ## A059156.P13262166752314829420
 
-`A059148(3*n)+A059148(3*n+1)+A059148(3*n)`
+`A059148(3*n)+A059148(3*n+1)+A059148(3*n+2)`
 -/
 
-namespace A059156.P9698780507876698539
+namespace A059156.P13262166752314829420
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A059148 (3 * n) + A059148 (3 * n + 1) + A059148 (3 * n)
+  A059148 (3 * n) + A059148 (3 * n + 1) + A059148 (3 * n + 2)
 
 end
 
-end A059156.P9698780507876698539
+end A059156.P13262166752314829420
 
 namespace A059156
 
-/-- `A059148(3*n)+A059148(3*n+1)+A059148(3*n)` -/
-def P9698780507876698539.Spec : Prop :=
-  ∀ n, P9698780507876698539.a n = A059156 n
+/-- `A059148(3*n)+A059148(3*n+1)+A059148(3*n+2)` -/
+def P13262166752314829420.Spec : Prop :=
+  ∀ n, P13262166752314829420.a n = A059156 n
 
 end A059156
 
@@ -13566,25 +13567,25 @@ end A059162
 /-!
 # A059163: A hierarchical sequence (W'3{2,2}*c - see A059126).
 
-The programs for A059163, the canonical program `A059163.P2638595537801817336` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059163 has offset 0).
+The programs for A059163, the canonical program `A059163.P14839606938977267558` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059163 has offset 0).
 
 The definition of A059163 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A059151, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A059163.P2638595537801817336
+/-! ## A059163.P14839606938977267558
 
-`A059151(3*n)+A059151(3*n+1)+A059151(3*n)`
+`A059151(3*n)+A059151(3*n+1)+A059151(3*n+2)`
 
 The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A059163
 
-/-- `A059151(3*n)+A059151(3*n+1)+A059151(3*n)` -/
-def P2638595537801817336.Spec : Prop :=
-  ∀ n, P2638595537801817336.a n = A059163 n
+/-- `A059151(3*n)+A059151(3*n+1)+A059151(3*n+2)` -/
+def P14839606938977267558.Spec : Prop :=
+  ∀ n, P14839606938977267558.a n = A059163 n
 
-theorem P2638595537801817336.correct : P2638595537801817336.Spec := by
+theorem P14839606938977267558.correct : P14839606938977267558.Spec := by
   intro n
   simp only [A059163]
 
@@ -13666,7 +13667,7 @@ def P14629231861819293782.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P14629231861819293782.correct : P14629231861819293782.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A059163] [A059163.P14629231861819293782.a, A059163.P2638595537801817336.a] [A059149, A059149.P6273711001114290364.a, A059151, A059151.P2977374088639099994.a, A016116, A016116.P6211292814120846871.a, A059126, A059126.P15563603059737863123.a, A007814, A007814.P13537437864234730737.a, A008620, A008620.P16090772857505074278.a, A131534, A131534.P9796451474263753488.a, A001511, A001511.P17146462531039486101.a]
+  sequence_tactic Tactics.keepers_merged_references [A059163] [A059163.P14629231861819293782.a, A059163.P14839606938977267558.a] [A059149, A059149.P6273711001114290364.a, A059151, A059151.P2977374088639099994.a, A016116, A016116.P6211292814120846871.a, A059126, A059126.P15563603059737863123.a, A007814, A007814.P13537437864234730737.a, A008620, A008620.P16090772857505074278.a, A131534, A131534.P9796451474263753488.a, A001511, A001511.P17146462531039486101.a]
 
 end A059163
 
@@ -13953,7 +13954,7 @@ def P9484507386935134224.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P9484507386935134224.correct : P9484507386935134224.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A059163] [A059163.P9484507386935134224.a, A059163.P2638595537801817336.a] [A059151, A059151.P2977374088639099994.a, A059149, A059149.P6273711001114290364.a, A016116, A016116.P6211292814120846871.a, A059126, A059126.P15563603059737863123.a, A007814, A007814.P13537437864234730737.a, A008620, A008620.P16090772857505074278.a, A131534, A131534.P9796451474263753488.a]
+  sequence_tactic Tactics.keepers_merged_references [A059163] [A059163.P9484507386935134224.a, A059163.P14839606938977267558.a] [A059151, A059151.P2977374088639099994.a, A059149, A059149.P6273711001114290364.a, A016116, A016116.P6211292814120846871.a, A059126, A059126.P15563603059737863123.a, A007814, A007814.P13537437864234730737.a, A008620, A008620.P16090772857505074278.a, A131534, A131534.P9796451474263753488.a]
 
 end A059163
 

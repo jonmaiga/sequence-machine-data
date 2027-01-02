@@ -130,42 +130,6 @@ end
 
 end A123400.P12789281450525587064
 
-/-! ## A123400.P12232822371913203717
-
-`(∑[(A269747(2*n)+A098928(n+1))%2]+n)%3+1`
--/
-
-namespace A123400.P12232822371913203717
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A269747 (2 * n) + A098928 (n + 1)) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j + (n : ℤ)) 3 + 1
-
-end
-
-end A123400.P12232822371913203717
-
-/-! ## A123400.P9972081577850282786
-
-`(∑[(A269747(2*n)+A000332(2*(n+1)))%2]+n)%3+1`
--/
-
-namespace A123400.P9972081577850282786
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A269747 (2 * n) + A000332 (2 * (n + 1))) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j + (n : ℤ)) 3 + 1
-
-end
-
-end A123400.P9972081577850282786
-
 /-! ## A123400.P12640105074865704236
 
 `A144611(n)+A115362(A212804(n))`

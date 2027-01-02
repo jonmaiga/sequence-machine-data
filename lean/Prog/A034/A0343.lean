@@ -6247,27 +6247,6 @@ end
 end A034371.P9268213571970788029
 
 /-!
-# A034372: Triangle of number of indecomposable linear [ n,k ] GF(5) codes (n >= 1, k >= 1) without 0 columns.
-
-The programs for A034372, there is no canonical definition to state claims against.
--/
-
-/-! ## A034372.P1412657714724607508
-
-`A018645(A183610(n))%19`
--/
-
-namespace A034372.P1412657714724607508
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018645 (A183610 n).toNat) 19
-
-end
-
-end A034372.P1412657714724607508
-
-/-!
 # A034373: Triangle of number of projective linear [ n,k ] GF(5) codes (n >= 1, k >= 1) without 0 columns.
 
 The programs for A034373, there is no canonical definition to state claims against.
@@ -9213,21 +9192,6 @@ end A034392.P17614045287658096373
 
 The programs for A034393, there is no canonical definition to state claims against.
 -/
-
-/-! ## A034393.P6570705551730585435
-
-`A283315(A185316(n))%6`
--/
-
-namespace A034393.P6570705551730585435
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A283315 (A185316 n).toNat) 6
-
-end
-
-end A034393.P6570705551730585435
 
 /-! ## A034393.P9527318181405172692
 

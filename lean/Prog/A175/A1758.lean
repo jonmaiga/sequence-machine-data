@@ -10824,32 +10824,6 @@ def P12472645450455168722.Spec : Prop :=
 
 end A175884
 
-/-! ## A175884.P4051239750431118549
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=2, a(2)=2, a(3)=3, a(4)=2, a(5)=3`
--/
-
-namespace A175884.P4051239750431118549
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 2, 2, 3, 2, 3] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A175884.P4051239750431118549
-
-namespace A175884
-
-/-- `∑[a(n-5)]` -/
-def P4051239750431118549.Spec : Prop :=
-  ∀ n, (P4051239750431118549.a n : ℤ) = A175884 (n + 1)
-
-end A175884
-
 /-! ## A175884.P13656362472951580068
 
 `comp[a(n-2)+7]+n` with `a(0)=3, a(1)=6`

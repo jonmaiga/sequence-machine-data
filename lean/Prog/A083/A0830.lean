@@ -4536,36 +4536,6 @@ def P11028377558607200211.Spec : Prop :=
 
 end A083032
 
-/-! ## A083032.P16249666628755144893
-
-`∑[a(n-4)]` with `a(0)=0, a(1)=4, a(2)=3, a(3)=3, a(4)=2`
--/
-
-namespace A083032.P16249666628755144893
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 4, 3, 3, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A083032.P16249666628755144893
-
-namespace A083032
-
-/-- `∑[a(n-4)]` -/
-def P16249666628755144893.Spec : Prop :=
-  ∀ n, (P16249666628755144893.a n : ℤ) = A083032 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P16249666628755144893.correct : P16249666628755144893.Spec := by
-  sequence_tactic Tactics.keepers_merged [A083032] [A083032.P16249666628755144893.f1, A083032.P16249666628755144893.a, A083032.P13289112164827680644.a] []
-
-end A083032
-
 /-! ## A083032.P14970824015876155813
 
 `xor(3*n+1, char[4*n])`

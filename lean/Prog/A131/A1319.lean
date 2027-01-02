@@ -4684,21 +4684,6 @@ end A131928.P16952210564699244308
 The programs for A131929, there is no canonical definition to state claims against.
 -/
 
-/-! ## A131929.P3349523634299064855
-
-`A304527(A069188(n+1))%2`
--/
-
-namespace A131929.P3349523634299064855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A304527 (A069188 (n + 1)).toNat) 2
-
-end
-
-end A131929.P3349523634299064855
-
 /-! ## A131929.P7456904280672201095
 
 `and(A000051(n), A304527(A069188(n+1)))`

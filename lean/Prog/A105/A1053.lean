@@ -62,7 +62,6 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
-import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -393,7 +392,7 @@ end A105306
 /-!
 # A105307: Base-2 logarithm of the number of divisors of Fibonacci(n) if that number is a power of 2, otherwise -1.
 
-The programs for A105307, the canonical program `A105307.P2294193602787503455` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105307 has offset 1).
+The programs for A105307, the canonical program `A105307.P2294193602787503455` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A105307 has offset 1).
 
 The definition of A105307 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 119 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -402,7 +401,7 @@ The definition of A105307 is `conjectured`: the Lean definition is a formula tha
 
 `A104117(A063375(1+n))-1`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C000`.
 -/
 
 namespace A105307
@@ -5418,27 +5417,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105363.P14639997098386831698
-
-/-! ## A105363.P14972193128601513404
-
-`∑[Δ[A332805(n+1)]]`
--/
-
-namespace A105363.P14972193128601513404
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A332805 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A105363.P14972193128601513404
 
 /-! ## A105363.P9134010316112548233
 

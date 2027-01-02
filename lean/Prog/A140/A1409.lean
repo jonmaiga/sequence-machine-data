@@ -6808,6 +6808,29 @@ def P8755029839294562500.Spec : Prop :=
 
 end A140978
 
+/-! ## A140978.P12138889901156480517
+
+`A000290(row(n)+2)`
+-/
+
+namespace A140978.P12138889901156480517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000290 (SequenceMachineLib.triRow n + 2)
+
+end
+
+end A140978.P12138889901156480517
+
+namespace A140978
+
+/-- `A000290(row(n)+2)` -/
+def P12138889901156480517.Spec : Prop :=
+  ∀ n, P12138889901156480517.a n = A140978 (n + 1)
+
+end A140978
+
 /-!
 # A140979: a(n) = floor(2*phi*floor(n*phi)) where phi = A001622.
 

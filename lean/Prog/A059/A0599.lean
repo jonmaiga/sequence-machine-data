@@ -111,6 +111,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.Generated.bitwise_constants
+import Tactics.Generated.floor_residues_references
 import Tactics.Generated.induction_first_order
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
@@ -14717,6 +14718,33 @@ namespace A059995
 /-- `∑[char[10*C(n+1, n)]]` -/
 def P4361105063181957513.Spec : Prop :=
   ∀ n, (P4361105063181957513.a n : ℤ) = A059995 n
+
+end A059995
+
+/-! ## A059995.P1239524768513285008
+
+`A004526(A002266(n))`
+-/
+
+namespace A059995.P1239524768513285008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (A002266 n).toNat
+
+end
+
+end A059995.P1239524768513285008
+
+namespace A059995
+
+/-- `A004526(A002266(n))` -/
+def P1239524768513285008.Spec : Prop :=
+  ∀ n, P1239524768513285008.a n = A059995 n
+
+/-- Found by the tactic `floor_residues_references`. -/
+theorem P1239524768513285008.correct : P1239524768513285008.Spec := by
+  sequence_tactic Tactics.floor_residues_references [A059995] [A059995.P1239524768513285008.a, A059995.P135539884652528526.a] [A002266, A002266.P12055520221930490546.a, A004526, A004526.P10084182425416171735.a]
 
 end A059995
 

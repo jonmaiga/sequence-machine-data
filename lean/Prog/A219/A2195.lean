@@ -89,7 +89,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
@@ -1868,36 +1867,6 @@ def P11562670573213702759.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P11562670573213702759.correct : P11562670573213702759.Spec := by
   sequence_tactic Tactics.generating_function [A219529] [A219529.P11562670573213702759.a, A219529.P17213401734047467764.a] [] {numerator := [1, 4, 6, 4, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 4, shifts := [3], features := []}
-
-end A219529
-
-/-! ## A219529.P4584724419930617000
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=4, a(2)=6, a(3)=5, a(4)=5`
--/
-
-namespace A219529.P4584724419930617000
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 6, 5, 5] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A219529.P4584724419930617000
-
-namespace A219529
-
-/-- `∑[a(n-3)]` -/
-def P4584724419930617000.Spec : Prop :=
-  ∀ n, (P4584724419930617000.a n : ℤ) = A219529 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P4584724419930617000.correct : P4584724419930617000.Spec := by
-  sequence_tactic Tactics.keepers_merged [A219529] [A219529.P4584724419930617000.f1, A219529.P4584724419930617000.a, A219529.P17213401734047467764.a] []
 
 end A219529
 

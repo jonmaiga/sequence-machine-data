@@ -770,9 +770,9 @@ end A010902
 /-!
 # A010903: Pisot sequence E(3,13): a(n) = floor(a(n-1)^2/a(n-2) + 1/2).
 
-The programs for A010903, the canonical program `A010903.P6320549018173423699` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010903 has offset 0).
+The programs for A010903, the canonical program `A010903.P4116262960507745335` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010903 has offset 0).
 
-The definition of A010903 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2))` (program `A010903.P6320549018173423699`, by `A010903.P6320549018173423699.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A010903 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2)+1/2)` (program `A010903.P4116262960507745335`, by `A010903.P4116262960507745335.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A010903.P8211468306680827827
@@ -821,47 +821,22 @@ def P6466741039202606970.Spec : Prop :=
 
 end A010903
 
-/-! ## A010903.P6320549018173423699
+/-! ## A010903.P4116262960507745335
 
-`floor(a(n-1)²/a(n-2))` with `a(0)=3, a(1)=13`
+`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=3, a(1)=13`
 
 The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A010903
 
-/-- `floor(a(n-1)²/a(n-2))` -/
-def P6320549018173423699.Spec : Prop :=
-  ∀ n, P6320549018173423699.a n = A010903 n
-
-theorem P6320549018173423699.correct : P6320549018173423699.Spec := by
-  intro n
-  simp only [A010903]
-
-end A010903
-
-/-! ## A010903.P4116262960507745335
-
-`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=3, a(1)=13`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A010903.P4116262960507745335
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 13] fun n a =>
-  ⌊(a (n - 1) ^ 2 : ℚ) / (a (n - 2) : ℚ) + (1 : ℚ) / 2⌋
-
-end
-
-end A010903.P4116262960507745335
-
-namespace A010903
-
 /-- `floor(a(n-1)²/a(n-2)+1/2)` -/
 def P4116262960507745335.Spec : Prop :=
   ∀ n, P4116262960507745335.a n = A010903 n
+
+theorem P4116262960507745335.correct : P4116262960507745335.Spec := by
+  intro n
+  simp only [A010903]
 
 end A010903
 
@@ -1593,9 +1568,9 @@ end A010904
 /-!
 # A010905: Pisot sequence E(4,15): a(n) = floor(a(n-1)^2/a(n-2)+1/2) for n>1, a(0)=4, a(1)=15.
 
-The programs for A010905, the canonical program `A010905.P7188051469185711225` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010905 has offset 0).
+The programs for A010905, the canonical program `A010905.P16572191484986861734` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010905 has offset 0).
 
-The definition of A010905 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2))` (program `A010905.P7188051469185711225`, by `A010905.P7188051469185711225.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A010905 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2)+1/2)` (program `A010905.P16572191484986861734`, by `A010905.P16572191484986861734.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A010905.P3184273287008455051
@@ -1621,47 +1596,22 @@ def P3184273287008455051.Spec : Prop :=
 
 end A010905
 
-/-! ## A010905.P7188051469185711225
+/-! ## A010905.P16572191484986861734
 
-`floor(a(n-1)²/a(n-2))` with `a(0)=4, a(1)=15`
+`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=4, a(1)=15`
 
 The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A010905
 
-/-- `floor(a(n-1)²/a(n-2))` -/
-def P7188051469185711225.Spec : Prop :=
-  ∀ n, P7188051469185711225.a n = A010905 n
-
-theorem P7188051469185711225.correct : P7188051469185711225.Spec := by
-  intro n
-  simp only [A010905]
-
-end A010905
-
-/-! ## A010905.P16572191484986861734
-
-`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=4, a(1)=15`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A010905.P16572191484986861734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 15] fun n a =>
-  ⌊(a (n - 1) ^ 2 : ℚ) / (a (n - 2) : ℚ) + (1 : ℚ) / 2⌋
-
-end
-
-end A010905.P16572191484986861734
-
-namespace A010905
-
 /-- `floor(a(n-1)²/a(n-2)+1/2)` -/
 def P16572191484986861734.Spec : Prop :=
   ∀ n, P16572191484986861734.a n = A010905 n
+
+theorem P16572191484986861734.correct : P16572191484986861734.Spec := by
+  intro n
+  simp only [A010905]
 
 end A010905
 
@@ -2213,9 +2163,9 @@ end A010907
 /-!
 # A010908: Pisot sequence E(4,21), a(n) = floor(a(n-1)^2/a(n-2) + 1/2).
 
-The programs for A010908, the canonical program `A010908.P2971340399398682962` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010908 has offset 0).
+The programs for A010908, the canonical program `A010908.P17953769650562197578` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010908 has offset 0).
 
-The definition of A010908 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2))` (program `A010908.P2971340399398682962`, by `A010908.P2971340399398682962.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A010908 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2)+1/2)` (program `A010908.P17953769650562197578`, by `A010908.P17953769650562197578.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A010908.P10146130887176051284
@@ -2264,47 +2214,22 @@ def P4549743366698928687.Spec : Prop :=
 
 end A010908
 
-/-! ## A010908.P2971340399398682962
+/-! ## A010908.P17953769650562197578
 
-`floor(a(n-1)²/a(n-2))` with `a(0)=4, a(1)=21`
+`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=4, a(1)=21`
 
 The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A010908
 
-/-- `floor(a(n-1)²/a(n-2))` -/
-def P2971340399398682962.Spec : Prop :=
-  ∀ n, P2971340399398682962.a n = A010908 n
-
-theorem P2971340399398682962.correct : P2971340399398682962.Spec := by
-  intro n
-  simp only [A010908]
-
-end A010908
-
-/-! ## A010908.P17953769650562197578
-
-`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=4, a(1)=21`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A010908.P17953769650562197578
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 21] fun n a =>
-  ⌊(a (n - 1) ^ 2 : ℚ) / (a (n - 2) : ℚ) + (1 : ℚ) / 2⌋
-
-end
-
-end A010908.P17953769650562197578
-
-namespace A010908
-
 /-- `floor(a(n-1)²/a(n-2)+1/2)` -/
 def P17953769650562197578.Spec : Prop :=
   ∀ n, P17953769650562197578.a n = A010908 n
+
+theorem P17953769650562197578.correct : P17953769650562197578.Spec := by
+  intro n
+  simp only [A010908]
 
 end A010908
 
@@ -3749,9 +3674,9 @@ end A010912
 /-!
 # A010913: Pisot sequence E(3,17), a(n) = floor( a(n-1)^2/a(n-2)+1/2 ).
 
-The programs for A010913, the canonical program `A010913.P7171878859025101115` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010913 has offset 0).
+The programs for A010913, the canonical program `A010913.P13435253205688252308` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A010913 has offset 0).
 
-The definition of A010913 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2))` (program `A010913.P7171878859025101115`, by `A010913.P7171878859025101115.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A010913 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(a(n-1)²/a(n-2)+1/2)` (program `A010913.P13435253205688252308`, by `A010913.P13435253205688252308.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A010913.P16478715542077158219
@@ -3777,47 +3702,22 @@ def P16478715542077158219.Spec : Prop :=
 
 end A010913
 
-/-! ## A010913.P7171878859025101115
+/-! ## A010913.P13435253205688252308
 
-`floor(a(n-1)²/a(n-2))` with `a(0)=3, a(1)=17`
+`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=3, a(1)=17`
 
 The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A010913
 
-/-- `floor(a(n-1)²/a(n-2))` -/
-def P7171878859025101115.Spec : Prop :=
-  ∀ n, P7171878859025101115.a n = A010913 n
-
-theorem P7171878859025101115.correct : P7171878859025101115.Spec := by
-  intro n
-  simp only [A010913]
-
-end A010913
-
-/-! ## A010913.P13435253205688252308
-
-`floor(a(n-1)²/a(n-2)+1/2)` with `a(0)=3, a(1)=17`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A010913.P13435253205688252308
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 17] fun n a =>
-  ⌊(a (n - 1) ^ 2 : ℚ) / (a (n - 2) : ℚ) + (1 : ℚ) / 2⌋
-
-end
-
-end A010913.P13435253205688252308
-
-namespace A010913
-
 /-- `floor(a(n-1)²/a(n-2)+1/2)` -/
 def P13435253205688252308.Spec : Prop :=
   ∀ n, P13435253205688252308.a n = A010913 n
+
+theorem P13435253205688252308.correct : P13435253205688252308.Spec := by
+  intro n
+  simp only [A010913]
 
 end A010913
 
@@ -3962,6 +3862,29 @@ def P909606290314689375.Spec : Prop :=
 
 end A010913
 
+/-! ## A010913.P7171878859025101115
+
+`floor(a(n-1)²/a(n-2))` with `a(0)=3, a(1)=17`
+-/
+
+namespace A010913.P7171878859025101115
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 17] fun n a =>
+  ⌊(a (n - 1) ^ 2 : ℚ) / (a (n - 2) : ℚ)⌋
+
+end
+
+end A010913.P7171878859025101115
+
+namespace A010913
+
+/-- `floor(a(n-1)²/a(n-2))` -/
+def P7171878859025101115.Spec : Prop :=
+  ∀ n, P7171878859025101115.a n = A010913 n
+
+end A010913
+
 /-!
 # A010914: Pisot sequence E(5,17), a(n) = floor(a(n-1)^2 / a(n-2) + 1/2).
 
@@ -4036,31 +3959,6 @@ namespace A010914
 /-- `A079496(n+3)*A016116(n)` -/
 def P8172795662051372341.Spec : Prop :=
   ∀ n, P8172795662051372341.a n = A010914 n
-
-end A010914
-
-/-! ## A010914.P5538894434017735336
-
-`floor(a(n-1)²/a(n-2)+1)` with `a(0)=5, a(1)=17`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A010914.P5538894434017735336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 17] fun n a =>
-  ⌊(a (n - 1) ^ 2 : ℚ) / (a (n - 2) : ℚ) + 1⌋
-
-end
-
-end A010914.P5538894434017735336
-
-namespace A010914
-
-/-- `floor(a(n-1)²/a(n-2)+1)` -/
-def P5538894434017735336.Spec : Prop :=
-  ∀ n, P5538894434017735336.a n = A010914 n
 
 end A010914
 

@@ -5835,35 +5835,6 @@ def P8067228774697964100.Spec : Prop :=
 
 end A300270
 
-/-! ## A300270.P17163969254997887717
-
-`∑[ceil(sin(∏{p}[n+1, -1]))]`
--/
-
-namespace A300270.P17163969254997887717
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.sin ((∏ p ∈ Nat.primeFactors (f2 n), (-1) : ℤ) : ℝ)⌉
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A300270.P17163969254997887717
-
-namespace A300270
-
-/-- `∑[ceil(sin(∏{p}[n+1, -1]))]` -/
-def P17163969254997887717.Spec : Prop :=
-  ∀ n, P17163969254997887717.a n = A300270 (n + 1)
-
-end A300270
-
 /-! ## A300270.P550484084159127462
 
 `∑[ceil(acot(∏{p}[n+1, -#]))]`

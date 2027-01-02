@@ -5556,23 +5556,6 @@ end A250471.P3301470144383592326
 The programs for A250472, there is no canonical definition to state claims against.
 -/
 
-/-! ## A250472.P3082857152112660430
-
-`A250470(2*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A250472.P3082857152112660430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A250470 (2 * n + 1)
-
-end
-
-end A250472.P3082857152112660430
-
 /-! ## A250472.P18420722299086549196
 
 `A250470(2*(n+1)-1)`

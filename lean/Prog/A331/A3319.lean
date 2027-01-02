@@ -1791,21 +1791,6 @@ end
 
 end A331923.P3666150819273510483
 
-/-! ## A331923.P5925615846053539640
-
-`(A303362(A023534(3*n+5))+1)%4`
--/
-
-namespace A331923.P5925615846053539640
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A303362 (A023534 (3 * n + 5)).toNat + 1) 4
-
-end
-
-end A331923.P5925615846053539640
-
 /-! ## A331923.P11315475329403436884
 
 `A011558(A261584(n))*A301504(n)`
@@ -3114,35 +3099,6 @@ namespace A331943
 /-- `∑[6+a(n-3)]` -/
 def P2429281596705493556.Spec : Prop :=
   ∀ n, (P2429281596705493556.a n : ℤ) = A331943 (n + 1)
-
-end A331943
-
-/-! ## A331943.P16848824950777937222
-
-`∑[∑[a(n-3)]]` with `a(0)=1, a(1)=1, a(2)=3, a(3)=2`
--/
-
-namespace A331943.P16848824950777937222
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 3, 2] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A331943.P16848824950777937222
-
-namespace A331943
-
-/-- `∑[∑[a(n-3)]]` -/
-def P16848824950777937222.Spec : Prop :=
-  ∀ n, (P16848824950777937222.a n : ℤ) = A331943 (n + 1)
 
 end A331943
 

@@ -13439,33 +13439,6 @@ theorem P7837853991617270404.correct : P7837853991617270404.Spec := by
 
 end A154691
 
-/-! ## A154691.P13748810599035773107
-
-`4-(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=3`
--/
-
-namespace A154691.P13748810599035773107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
-  4 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A154691.P13748810599035773107
-
-namespace A154691
-
-/-- `4-(1-a(n-1)-a(n-2))` -/
-def P13748810599035773107.Spec : Prop :=
-  ∀ n, P13748810599035773107.a n = A154691 n
-
-/-- Found by the tactic `generating_function`. -/
-theorem P13748810599035773107.correct : P13748810599035773107.Spec := by
-  sequence_tactic Tactics.generating_function [A154691] [A154691.P13748810599035773107.a, A154691.P6142259610213504236.a] [] {numerator := [1, 1, 1], denominator := [1, -2, 0, 1], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
-
-end A154691
-
 /-! ## A154691.P11182598190068853712
 
 `A168193(n)+1`

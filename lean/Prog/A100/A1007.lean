@@ -10985,7 +10985,7 @@ end A100775
 /-!
 # A100776: a(n) = 997*n + 1009.
 
-The programs for A100776, the canonical program `A100776.P9194688046961064193` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100776 has offset 0).
+The programs for A100776, the canonical program `A100776.P9194688046961064193` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100776 has offset 0).
 
 The definition of A100776 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100776.anchor (n : ℕ) : A100776 n = 997 * (n : ℤ) + 1009` in `Proof.A100.A100776`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10994,7 +10994,7 @@ The definition of A100776 is `verified`: an anchor theorem with a hand-written p
 
 `A362361(1+n)-A154266(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100776
@@ -12076,7 +12076,7 @@ end A100788
 /-!
 # A100789: First differences of A000543.
 
-The programs for A100789, the canonical program `A100789.P571457685267019163` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100789 has offset 0).
+The programs for A100789, the canonical program `A100789.P571457685267019163` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100789 has offset 0).
 
 The definition of A100789 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12085,7 +12085,7 @@ The definition of A100789 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A000543(n)]`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100789
@@ -12260,7 +12260,7 @@ end A100789
 /-!
 # A100790: First differences of A047780.
 
-The programs for A100790, the canonical program `A100790.P16906089651456679774` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100790 has offset 0).
+The programs for A100790, the canonical program `A100790.P16906089651456679774` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100790 has offset 0).
 
 The definition of A100790 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12379,7 +12379,7 @@ end A100790
 
 `A047780(1+n)-A047780(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100790
@@ -12741,7 +12741,7 @@ end A100793.P12563539498391233369
 /-!
 # A100794: First differences of A060530.
 
-The programs for A100794, the canonical program `A100794.P18098992418490120474` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100794 has offset 0).
+The programs for A100794, the canonical program `A100794.P18098992418490120474` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100794 has offset 0).
 
 The definition of A100794 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12773,7 +12773,7 @@ end A100794
 
 `Δ[A060530(n)]`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C004`.
 -/
 
 namespace A100794

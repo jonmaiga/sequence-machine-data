@@ -53,12 +53,12 @@ import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C004
-import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B007.C001
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -1792,32 +1792,6 @@ The programs for A224516, the canonical program `A224516.P10263178331303486740` 
 
 The definition of A224516 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A224516.P8610860162154605876
-
-`A061142(3^A357905(1+n)*∏{p}[n+1, 2])`
--/
-
-namespace A224516.P8610860162154605876
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061142 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A357905 (1 + n) : ℤ) * ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℚ))).toNat
-
-end
-
-end A224516.P8610860162154605876
-
-namespace A224516
-
-/-- `A061142(3^A357905(1+n)*∏{p}[n+1, 2])` -/
-def P8610860162154605876.Spec : Prop :=
-  ∀ n, P8610860162154605876.a n = A224516 (n + 1)
-
-end A224516
 
 /-! ## A224516.P10263178331303486740
 

@@ -8,7 +8,6 @@ import Seq.B000.C029
 import Seq.B000.C052
 import Seq.B001.C009
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C003
 import Seq.B002.C005
@@ -221,7 +220,7 @@ end A388846.P17874331047315853149
 /-!
 # A388847: G.f. A(x) satisfies A(x) = 1 + x*(1-x^2)*A(x)^3.
 
-The programs for A388847, the canonical program `A388847.P2305125992169687665` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388847 has offset 0).
+The programs for A388847, the canonical program `A388847.P2305125992169687665` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388847 has offset 0).
 
 The definition of A388847 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -230,7 +229,7 @@ The definition of A388847 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/3), (-1)^#*C(n-2*#, #)*A001764(n-2*#)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A388847
@@ -427,7 +426,7 @@ end A388851.P5100922606179833957
 /-!
 # A388857: G.f. A(x) satisfies A(x) = 1 + x*(1-x^3)*A(x)^3.
 
-The programs for A388857, the canonical program `A388857.P13766880446048329441` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388857 has offset 0).
+The programs for A388857, the canonical program `A388857.P13766880446048329441` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388857 has offset 0).
 
 The definition of A388857 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -436,7 +435,7 @@ The definition of A388857 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/4), (-1)^#*C(n-3*#, #)*A001764(n-3*#)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A388857

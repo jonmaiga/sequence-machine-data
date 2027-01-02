@@ -12216,24 +12216,6 @@ end
 
 end A054070.P16996699321307030887
 
-/-! ## A054070.P8610099903339237544
-
-`(A294220(n)%Δ[A278792(n+3)])%3`
--/
-
-namespace A054070.P8610099903339237544
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A278792 (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A294220 n) (f1 (n + 1) - f1 n)) 3
-
-end
-
-end A054070.P8610099903339237544
-
 /-! ## A054070.P8196218733035668308
 
 `A330166(A268435(n))`

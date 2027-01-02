@@ -5161,21 +5161,6 @@ end
 
 end A330268.P1200234242518891140
 
-/-! ## A330268.P16159421173755645803
-
-`A351895(A146356(n+2))%2`
--/
-
-namespace A330268.P16159421173755645803
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351895 (A146356 (n + 2)).toNat) 2
-
-end
-
-end A330268.P16159421173755645803
-
 /-!
 # A330269: The number of semi-meanders with n top arches and concentric arches within the starting arch or a starting arch with length one.
 

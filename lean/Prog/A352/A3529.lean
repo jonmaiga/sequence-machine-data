@@ -46,7 +46,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -318,7 +318,7 @@ end A352904.P4460686933867971570
 /-!
 # A352905: Expansion of e.g.f. sin(x) * exp(exp(x) - 1).
 
-The programs for A352905, the canonical program `A352905.P6320706658918530859` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352905 has offset 0).
+The programs for A352905, the canonical program `A352905.P6320706658918530859` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352905 has offset 0).
 
 The definition of A352905 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -327,7 +327,7 @@ The definition of A352905 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor((n-1)/2), (-1)^#*C(n, 2*#+1)*A000110(n-2*#-1)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352905
@@ -1085,7 +1085,7 @@ end A352914.P17469499267488255976
 /-!
 # A352915: Moebius transform of odd primes.
 
-The programs for A352915, the canonical program `A352915.P15076221876407145702` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352915 has offset 1).
+The programs for A352915, the canonical program `A352915.P15076221876407145702` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352915 has offset 1).
 
 The definition of A352915 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1094,7 +1094,7 @@ The definition of A352915 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A008683((n+1)/#)*A000040(#+1)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352915
@@ -6107,7 +6107,7 @@ end A352995.P5892956890797204941
 /-!
 # A352996: a(n) = n*(n+1)/2 mod (sum (with multiplicity) of prime factors of n).
 
-The programs for A352996, the canonical program `A352996.P14783613498304322493` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352996 has offset 2).
+The programs for A352996, the canonical program `A352996.P14783613498304322493` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352996 has offset 2).
 
 The definition of A352996 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6116,7 +6116,7 @@ The definition of A352996 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000217(n+2)%A001414(n+2)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A352996

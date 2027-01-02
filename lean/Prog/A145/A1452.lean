@@ -3107,53 +3107,27 @@ end A145225
 /-!
 # A145229: Coefficients in expansion of E'_1(q).
 
-The programs for A145229, the canonical program `A145229.P16492410366773871029` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145229 has offset 0).
+The programs for A145229, the canonical program `A145229.P5965951149820839551` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145229 has offset 0).
 
 The definition of A145229 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A145229.P16492410366773871029
+/-! ## A145229.P5965951149820839551
 
-`∑{d}[n+1, (n+1)*4]`
+`4*(n+1)*∏{e}[n+1, #+1]`
 
 The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A145229
 
-/-- `∑{d}[n+1, (n+1)*4]` -/
-def P16492410366773871029.Spec : Prop :=
-  ∀ n, (P16492410366773871029.a n : ℤ) = A145229 n
-
-theorem P16492410366773871029.correct : P16492410366773871029.Spec := by
-  intro n
-  simp only [A145229]
-
-end A145229
-
-/-! ## A145229.P5965951149820839551
-
-`4*(n+1)*∏{e}[n+1, #+1]`
--/
-
-namespace A145229.P5965951149820839551
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * ((n + 1) * (∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1)))
-
-end
-
-end A145229.P5965951149820839551
-
-namespace A145229
-
 /-- `4*(n+1)*∏{e}[n+1, #+1]` -/
 def P5965951149820839551.Spec : Prop :=
   ∀ n, (P5965951149820839551.a n : ℤ) = A145229 n
+
+theorem P5965951149820839551.correct : P5965951149820839551.Spec := by
+  intro n
+  simp only [A145229]
 
 end A145229
 

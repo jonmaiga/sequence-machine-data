@@ -8867,36 +8867,6 @@ end
 
 end A025668.P8047832277285289220
 
-/-! ## A025668.P9864782518143562399
-
-`A007814(A130328(n))%12`
--/
-
-namespace A025668.P9864782518143562399
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007814 (A130328 n).toNat) 12
-
-end
-
-end A025668.P9864782518143562399
-
-/-! ## A025668.P1652907424173303187
-
-`A007814(A276618(n))%12`
--/
-
-namespace A025668.P1652907424173303187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007814 (A276618 n).toNat) 12
-
-end
-
-end A025668.P1652907424173303187
-
 /-! ## A025668.P9141869079025079768
 
 `A002262(n)%A293722(∑[n])`
@@ -8914,51 +8884,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025668.P9141869079025079768
-
-/-! ## A025668.P14655011770686382566
-
-`A079071(A018900(n+1))%12`
--/
-
-namespace A025668.P14655011770686382566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079071 (A018900 (n + 1)).toNat) 12
-
-end
-
-end A025668.P14655011770686382566
-
-/-! ## A025668.P15879277499765695239
-
-`A068076(A066884(n+1))%12`
--/
-
-namespace A025668.P15879277499765695239
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A068076 (A066884 (n + 1)).toNat) 12
-
-end
-
-end A025668.P15879277499765695239
-
-/-! ## A025668.P9662469973488140934
-
-`A265910(A265347(n+1))%12`
--/
-
-namespace A025668.P9662469973488140934
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A265910 (A265347 (n + 1)).toNat) 12
-
-end
-
-end A025668.P9662469973488140934
 
 /-!
 # A025669: Exponent of 7 (value of i) in n-th number of form 7^i*8^j.
@@ -9481,21 +9406,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A025681.P14201577325704680897
-
-/-! ## A025681.P4857985792861418229
-
-`A007814(3^(row(n)-col(n))*2^col(n))%8`
--/
-
-namespace A025681.P4857985792861418229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A007814 (SequenceMachineLib.roundAway ((3 : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ) * (2 ^ SequenceMachineLib.triCol n : ℚ))).toNat) 8
-
-end
-
-end A025681.P4857985792861418229
 
 /-! ## A025681.P13358825432109847202
 

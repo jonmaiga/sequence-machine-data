@@ -2481,25 +2481,25 @@ end A371963
 /-!
 # A371964: a(n) is the sum of all symmetric valleys in the set of Catalan words of length n.
 
-The programs for A371964, the canonical program `A371964.P10610814366866510044` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371964 has offset 0).
+The programs for A371964, the canonical program `A371964.P12669887470558154127` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371964 has offset 0).
 
 The definition of A371964 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A371964.P10610814366866510044
+/-! ## A371964.P12669887470558154127
 
-`a(n-1)+C(2*n-4, n)` with `a(0)=0, a(1)=0`
+`a(n-1)+C(2*n-4, n-4)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0`
 
 The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A371964
 
-/-- `a(n-1)+C(2*n-4, n)` -/
-def P10610814366866510044.Spec : Prop :=
-  ∀ n, (P10610814366866510044.a n : ℤ) = A371964 n
+/-- `a(n-1)+C(2*n-4, n-4)` -/
+def P12669887470558154127.Spec : Prop :=
+  ∀ n, (P12669887470558154127.a n : ℤ) = A371964 n
 
-theorem P10610814366866510044.correct : P10610814366866510044.Spec := by
+theorem P12669887470558154127.correct : P12669887470558154127.Spec := by
   intro n
   simp only [A371964]
 
@@ -2615,25 +2615,25 @@ end A371964
 /-!
 # A371965: a(n) is the sum of all peaks in the set of Catalan words of length n.
 
-The programs for A371965, the canonical program `A371965.P3597572726997863257` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371965 has offset 0).
+The programs for A371965, the canonical program `A371965.P15131774145190145365` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371965 has offset 0).
 
 The definition of A371965 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A371965.P3597572726997863257
+/-! ## A371965.P15131774145190145365
 
-`a(n-1)+C(2*n-3, n)` with `a(0)=0, a(1)=0`
+`a(n-1)+C(2*n-3, n-3)` with `a(0)=0, a(1)=0, a(2)=0`
 
 The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A371965
 
-/-- `a(n-1)+C(2*n-3, n)` -/
-def P3597572726997863257.Spec : Prop :=
-  ∀ n, (P3597572726997863257.a n : ℤ) = A371965 n
+/-- `a(n-1)+C(2*n-3, n-3)` -/
+def P15131774145190145365.Spec : Prop :=
+  ∀ n, (P15131774145190145365.a n : ℤ) = A371965 n
 
-theorem P3597572726997863257.correct : P3597572726997863257.Spec := by
+theorem P15131774145190145365.correct : P15131774145190145365.Spec := by
   intro n
   simp only [A371965]
 

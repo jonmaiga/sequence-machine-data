@@ -3946,35 +3946,6 @@ def P11084533502989908359.Spec : Prop :=
 
 end A185456
 
-/-! ## A185456.P10462654711519440784
-
-`eq[0, a(floor(n/2)+1)]` with `a(0)=1, a(1)=0, a(2)=2, a(3)=0, a(4)=1`
--/
-
-namespace A185456.P10462654711519440784
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 2, 0, 1] fun n f2 =>
-  f2 (⌊(n : ℚ) / 2⌋ + 1).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A185456.P10462654711519440784
-
-namespace A185456
-
-/-- `eq[0, a(floor(n/2)+1)]` -/
-def P10462654711519440784.Spec : Prop :=
-  ∀ n, (P10462654711519440784.a n : ℤ) = A185456 (n + 1)
-
-end A185456
-
 /-! ## A185456.P11303262509427994558
 
 `or(n-1, a(n-1)-1)+2` with `a(0)=1, a(1)=3`

@@ -6102,21 +6102,6 @@ end A050246.P8753956404700972478
 The programs for A050247, there is no canonical definition to state claims against.
 -/
 
-/-! ## A050247.P14577762182033148248
-
-`A007504(A045345(n+1))`
--/
-
-namespace A050247.P14577762182033148248
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007504 (A045345 (n + 1)).toNat
-
-end
-
-end A050247.P14577762182033148248
-
 /-! ## A050247.P10063676338119121822
 
 `A045345(n+1)*A050248(n+1)`

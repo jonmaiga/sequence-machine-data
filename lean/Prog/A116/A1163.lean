@@ -4226,6 +4226,10 @@ namespace A116368
 def P3835113761144543232.Spec : Prop :=
   ∀ n, P3835113761144543232.a n = A116368 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
+theorem P3835113761144543232.correct : P3835113761144543232.Spec := by
+  sequence_tactic Tactics.unfold_references [A116368] [A116368.P3835113761144543232.a, A116368.P4128061207012300454.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A031368, A031368.P14889722970412698262.a, A100479, A100479.P2671842593850112912.a] {features := []}
+
 end A116368
 
 /-! ## A116368.P11490854837815349671
@@ -4886,27 +4890,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A116377.P16024237596184018686
-
-/-! ## A116377.P7558084994688239859
-
-`∑[∑[A008642(A019565(2*(n+1)))]]%2`
--/
-
-namespace A116377.P7558084994688239859
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008642 (A019565 (2 * (n + 1))).toNat
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) 2
-
-end
-
-end A116377.P7558084994688239859
 
 /-! ## A116377.P14190173962060523424
 

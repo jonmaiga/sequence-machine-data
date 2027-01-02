@@ -88,7 +88,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -13869,6 +13868,32 @@ namespace A063488
 /-- `lcm(2*n+1, n²+n)/2+2*n+1` -/
 def P1452529752036935268.Spec : Prop :=
   ∀ n, P1452529752036935268.a n = (A063488 (n + 1) : ℚ)
+
+end A063488
+
+/-! ## A063488.P11175296674068229818
+
+`2*n+1+∑{#}[n-1, n²+n+#+1]`
+-/
+
+namespace A063488.P11175296674068229818
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1 + ∑ k ∈ Finset.range (f1 n + 1).toNat, (n ^ 2 + n + (k + 1))
+
+end
+
+end A063488.P11175296674068229818
+
+namespace A063488
+
+/-- `2*n+1+∑{#}[n-1, n²+n+#+1]` -/
+def P11175296674068229818.Spec : Prop :=
+  ∀ n, (P11175296674068229818.a n : ℤ) = A063488 (n + 1)
 
 end A063488
 

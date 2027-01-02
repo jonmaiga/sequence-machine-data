@@ -947,20 +947,20 @@ end A352709.P6152574816315926594
 The programs for A352710, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352710.P1183440377218171801
+/-! ## A352710.P16570344679194721275
 
-`A351913(2*n+1)`
+`A351913(2*(n+1)-1)`
 -/
 
-namespace A352710.P1183440377218171801
+namespace A352710.P16570344679194721275
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A351913 (2 * n + 1)
+  A351913 (2 * (n + 1) - 1)
 
 end
 
-end A352710.P1183440377218171801
+end A352710.P16570344679194721275
 
 /-!
 # A352711: The left Aurifeuillian factor of p^p - 1 for primes p congruent to 1 (mod 4).
@@ -5908,7 +5908,7 @@ end A352774.P3561709969638732274
 /-!
 # A352775: a(n) = pi(n) * (Sum_{n <= q < 2n, q prime} q) + (pi(2n-1) - pi(n-1)) * (Sum_{p <= n, p prime} p).
 
-The programs for A352775, the canonical program `A352775.P2048892064585624364` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352775 has offset 1).
+The programs for A352775, the canonical program `A352775.P2048892064585624364` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352775 has offset 1).
 
 The definition of A352775 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A352753, A352754, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5917,7 +5917,7 @@ The definition of A352775 is `conditional`: the Lean definition is an OEIS formu
 
 `A352753(n+1)+A352754(n+1)`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A352775
@@ -9240,20 +9240,20 @@ end A352797.P7247944441444599063
 The programs for A352798, there is no canonical definition to state claims against.
 -/
 
-/-! ## A352798.P9266754126180904551
+/-! ## A352798.P6412387358756918877
 
-`A084844(n+1)*A084845(n+1)*(-1)^n`
+`A084844(n+1)*A084845(n+1)*(-1)^(n+2)`
 -/
 
-namespace A352798.P9266754126180904551
+namespace A352798.P6412387358756918877
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A084844 (n + 1) * A084845 (n + 1) * (-1) ^ n
+  A084844 (n + 1) * A084845 (n + 1) * (-1) ^ (n + 2)
 
 end
 
-end A352798.P9266754126180904551
+end A352798.P6412387358756918877
 
 /-!
 # A352799: Inventory sequence of binary weights.

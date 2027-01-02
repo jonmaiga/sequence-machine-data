@@ -48,7 +48,6 @@ import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
-import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
@@ -2258,25 +2257,25 @@ end A125957.P3589958535191758546
 /-!
 # A125959: Infinite array of nine columns, read by rows: A(j,k) = digital root of j*k for j >= 1, 1 <= k <= 9.
 
-The programs for A125959, the canonical program `A125959.P4849886120965517372` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A125959 has offset 1).
+The programs for A125959, the canonical program `A125959.P928078497636057421` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A125959 has offset 1).
 
 The definition of A125959 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A125959.P4849886120965517372
+/-! ## A125959.P928078497636057421
 
-`dr((1+floor(n/9))*(1+n))`
+`dr((1+floor((n+1)/9))*(1+n%9))`
 
 The canonical program, it is in `Seq.B000.C022`.
 -/
 
 namespace A125959
 
-/-- `dr((1+floor(n/9))*(1+n))` -/
-def P4849886120965517372.Spec : Prop :=
-  ∀ n, (P4849886120965517372.a n : ℤ) = A125959 (n + 1)
+/-- `dr((1+floor((n+1)/9))*(1+n%9))` -/
+def P928078497636057421.Spec : Prop :=
+  ∀ n, (P928078497636057421.a n : ℤ) = A125959 (n + 1)
 
-theorem P4849886120965517372.correct : P4849886120965517372.Spec := by
+theorem P928078497636057421.correct : P928078497636057421.Spec := by
   intro n
   simp only [A125959, Nat.add_sub_cancel]
 

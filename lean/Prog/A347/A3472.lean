@@ -9609,21 +9609,6 @@ end A347295.P15110862387314700037
 The programs for A347296, there is no canonical definition to state claims against.
 -/
 
-/-! ## A347296.P516823406481803829
-
-`A341231(A077741(n+1))%8`
--/
-
-namespace A347296.P516823406481803829
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A341231 (A077741 (n + 1)).toNat) 8
-
-end
-
-end A347296.P516823406481803829
-
 /-! ## A347296.P16957330264950669826
 
 `∑{e}[∑[A188550(n+4)+A001008(n+1)], #]`

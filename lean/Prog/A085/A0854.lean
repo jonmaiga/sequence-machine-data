@@ -16182,27 +16182,6 @@ end
 
 end A085493.P3090855571797286429
 
-/-! ## A085493.P11497011732094990929
-
-`∑[Δ[A125225(n+1)]]`
--/
-
-namespace A085493.P11497011732094990929
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A125225 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A085493.P11497011732094990929
-
 /-!
 # A085494: Numbers k having exactly one partition into distinct divisors of k+1.
 

@@ -8259,7 +8259,7 @@ end A141351
 /-!
 # A141352: Expansion of (1-2x-5x^2-7x^3+x^6)/((1-x)(1-x^3)^2).
 
-The programs for A141352, the canonical program `A141352.P5536946298510214450` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141352 has offset 0).
+The programs for A141352, the canonical program `A141352.P5536946298510214450` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141352 has offset 0).
 
 The definition of A141352 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-2x-5x^2-7x^3+x^6)/(1-x-2x^3+2x^4+x^6-x^7))` (program `A141352.P5536946298510214450`, by `A141352.P5536946298510214450.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8268,7 +8268,7 @@ The definition of A141352 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-2x-5x^2-7x^3+x^6)/(1-x-2x^3+2x^4+x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141352
@@ -8880,7 +8880,7 @@ end A141353
 /-!
 # A141354: Expansion of (1-5*x-x^2+x^3)/((1+x)*(1-x)^3).
 
-The programs for A141354, the canonical program `A141354.P5817696684207853048` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141354 has offset 0).
+The programs for A141354, the canonical program `A141354.P5817696684207853048` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141354 has offset 0).
 
 The definition of A141354 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-5x-x^2+x^3)/(1-2x+2x^3-x^4))` (program `A141354.P5817696684207853048`, by `A141354.P5817696684207853048.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8889,7 +8889,7 @@ The definition of A141354 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-5x-x^2+x^3)/(1-2x+2x^3-x^4))`
 
-The canonical program, it is in `Seq.B000.C024`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A141354

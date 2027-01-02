@@ -4789,21 +4789,6 @@ end
 
 end A319853.P13506333545718849864
 
-/-! ## A319853.P6323541788638639728
-
-`A001620(A124501(n))%7`
--/
-
-namespace A319853.P6323541788638639728
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A001620 (A124501 n).toNat) 7
-
-end
-
-end A319853.P6323541788638639728
-
 /-!
 # A319854: Number of ways to write n as the sum of 4 positive integers a, b, c, d such that d < b and a/b - c/d = (a - c)/(b + d).
 

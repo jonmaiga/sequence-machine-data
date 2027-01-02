@@ -7873,46 +7873,17 @@ end A194144
 /-!
 # A194145: Beatty sequence for -1+sqrt(6), a(n) = floor(n*(-1+sqrt(6))); complement of A194146.
 
-The programs for A194145, the canonical program `A194145.P8325608198081642426` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194145 has offset 1).
+The programs for A194145, the canonical program `A194145.P3448033956575133155` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194145 has offset 1).
 
-The definition of A194145 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((-1+sqrt(6))*(n+1))` (program `A194145.P8325608198081642426`, by `A194145.P8325608198081642426.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A194145 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)*(-1+sqrt(6)))` (program `A194145.P3448033956575133155`, by `A194145.P3448033956575133155.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A194145.P8325608198081642426
-
-`floor((-1+sqrt(6))*(n+1))`
-
-The canonical program, it is in `Seq.B000.C033`.
--/
-
-namespace A194145
-
-/-- `floor((-1+sqrt(6))*(n+1))` -/
-def P8325608198081642426.Spec : Prop :=
-  ∀ n, P8325608198081642426.a n = A194145 (n + 1)
-
-theorem P8325608198081642426.correct : P8325608198081642426.Spec := by
-  intro n
-  simp only [A194145, Nat.add_sub_cancel]
-
-end A194145
 
 /-! ## A194145.P3448033956575133155
 
 `floor((n+1)*(-1+sqrt(6)))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C033`.
 -/
-
-namespace A194145.P3448033956575133155
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n + 1 : ℝ) * (-1 + Real.sqrt (6 : ℝ))⌋
-
-end
-
-end A194145.P3448033956575133155
 
 namespace A194145
 
@@ -7920,9 +7891,9 @@ namespace A194145
 def P3448033956575133155.Spec : Prop :=
   ∀ n, P3448033956575133155.a n = A194145 (n + 1)
 
-/-- Found by the tactic `unfold_ring`. -/
 theorem P3448033956575133155.correct : P3448033956575133155.Spec := by
-  sequence_tactic Tactics.unfold_ring [A194145] [A194145.P3448033956575133155.a, A194145.P8325608198081642426.a] []
+  intro n
+  simp only [A194145, Nat.add_sub_cancel]
 
 end A194145
 
@@ -10861,25 +10832,25 @@ end A194157
 /-!
 # A194158: Product of first n nonzero odd-indexed Fibonacci numbers F(1), ..., F(2*n-1).
 
-The programs for A194158, the canonical program `A194158.P10027610832487113876` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194158 has offset 1).
+The programs for A194158, the canonical program `A194158.P2739458235627609201` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194158 has offset 1).
 
 The definition of A194158 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A194158.P10027610832487113876
+/-! ## A194158.P2739458235627609201
 
-`A123029(2*n+1)`
+`A123029(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A194158
 
-/-- `A123029(2*n+1)` -/
-def P10027610832487113876.Spec : Prop :=
-  ∀ n, P10027610832487113876.a n = A194158 (n + 1)
+/-- `A123029(2*(n+1)-1)` -/
+def P2739458235627609201.Spec : Prop :=
+  ∀ n, P2739458235627609201.a n = A194158 (n + 1)
 
-theorem P10027610832487113876.correct : P10027610832487113876.Spec := by
+theorem P2739458235627609201.correct : P2739458235627609201.Spec := by
   intro n
   simp only [A194158, Nat.add_sub_cancel]
 
@@ -13863,21 +13834,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A194177.P17368747706111154818
-
-/-! ## A194177.P11979292656557073485
-
-`(A194251(n+1)+A001489(n))*-1`
--/
-
-namespace A194177.P11979292656557073485
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A194251 (n + 1) + A001489 n) * (-1)
-
-end
-
-end A194177.P11979292656557073485
 
 /-! ## A194177.P2095719221011317451
 

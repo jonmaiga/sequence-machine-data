@@ -6028,32 +6028,6 @@ def P2974168263129137409.Spec : Prop :=
 
 end A289139
 
-/-! ## A289139.P6466421433196864511
-
-`∑[a(n-7)]` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=0, a(5)=0, a(6)=1, a(7)=1`
--/
-
-namespace A289139.P6466421433196864511
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 1, 1, 0, 0, 1, 1] fun n f1 =>
-  f1 (n - 7)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A289139.P6466421433196864511
-
-namespace A289139
-
-/-- `∑[a(n-7)]` -/
-def P6466421433196864511.Spec : Prop :=
-  ∀ n, (P6466421433196864511.a n : ℤ) = A289139 n
-
-end A289139
-
 /-! ## A289139.P5938577724978287537
 
 `Δ[round(2*(n-1)*(n-1)/7)]`
@@ -10141,21 +10115,6 @@ end
 
 end A289171.P12365049328938063737
 
-/-! ## A289171.P6481092193765753850
-
-`A000069(A218914(n))%5`
--/
-
-namespace A289171.P6481092193765753850
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000069 (A218914 n).toNat) 5
-
-end
-
-end A289171.P6481092193765753850
-
 /-! ## A289171.P1689846293745560013
 
 `gcd(A026249(A076928(n+2)), A328502(2*(n+1)))`
@@ -13205,36 +13164,6 @@ def P328620863474583483.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P328620863474583483.correct : P328620863474583483.Spec := by
   sequence_tactic Tactics.keepers_merged [A289195] [A289195.P328620863474583483.a, A289195.P9670692969625687094.a] []
-
-end A289195
-
-/-! ## A289195.P1525225773891262881
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=0, a(2)=2, a(3)=0, a(4)=0, a(5)=2`
--/
-
-namespace A289195.P1525225773891262881
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 2, 0, 0, 2] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A289195.P1525225773891262881
-
-namespace A289195
-
-/-- `∑[a(n-5)]` -/
-def P1525225773891262881.Spec : Prop :=
-  ∀ n, (P1525225773891262881.a n : ℤ) = A289195 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P1525225773891262881.correct : P1525225773891262881.Spec := by
-  sequence_tactic Tactics.keepers_merged [A289195] [A289195.P1525225773891262881.f1, A289195.P1525225773891262881.a, A289195.P9670692969625687094.a] []
 
 end A289195
 

@@ -48,7 +48,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
@@ -8996,29 +8995,6 @@ def P6761113030852553573.Spec : Prop :=
 
 end A284562
 
-/-! ## A284562.P8049468754559532060
-
-`A000188(A246039(n))%3`
--/
-
-namespace A284562.P8049468754559532060
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000188 (A246039 n).toNat) 3
-
-end
-
-end A284562.P8049468754559532060
-
-namespace A284562
-
-/-- `A000188(A246039(n))%3` -/
-def P8049468754559532060.Spec : Prop :=
-  ∀ n, P8049468754559532060.a n = A284562 n
-
-end A284562
-
 /-!
 # A284563: a(n) = A247503(A277324(n)).
 
@@ -14279,21 +14255,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284592.P7085260755217117428
-
-/-! ## A284592.P6400314316866903279
-
-`A072832(A257614(n))%8`
--/
-
-namespace A284592.P6400314316866903279
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A072832 (A257614 n).toNat) 8
-
-end
-
-end A284592.P6400314316866903279
 
 /-! ## A284592.P12826422121754677439
 

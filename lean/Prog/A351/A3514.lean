@@ -6459,7 +6459,7 @@ end A351457
 /-!
 # A351460: Lexicographically earliest infinite sequence such that a(i) = a(j) => A006530(i) = A006530(j), A206787(i) = A206787(j) and A336651(i) = A336651(j) for all i, j >= 1.
 
-The programs for A351460, the canonical program `A351460.P8243129244187876021` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351460 has offset 1).
+The programs for A351460, the canonical program `A351460.P8243129244187876021` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351460 has offset 1).
 
 The definition of A351460 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 410 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6583,7 +6583,7 @@ end A351460
 
 `A003602(n+1)+A001065(A008578(3*n+1))`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A351460

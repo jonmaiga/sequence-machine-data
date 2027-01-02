@@ -482,25 +482,6 @@ end
 
 end A100910.P13969112972900691843
 
-/-! ## A100910.P12810139635689422123
-
-`A122196(char[A137564(n)]+n²)%2`
--/
-
-namespace A100910.P12810139635689422123
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A137564 n
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A122196 ((if ∃ j, f1 j = (n : ℤ) then 1 else 0) + n ^ 2)) 2
-
-end
-
-end A100910.P12810139635689422123
-
 /-! ## A100910.P14614794892180170049
 
 `1-A145568(A002620(2*n))`
@@ -3526,21 +3507,6 @@ end A100950.P17417222512494669021
 The programs for A100951, there is no canonical definition to state claims against.
 -/
 
-/-! ## A100951.P17986065079490710507
-
-`A184963(A268674(n+1))%8`
--/
-
-namespace A100951.P17986065079490710507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A184963 (A268674 (n + 1)).toNat) 8
-
-end
-
-end A100951.P17986065079490710507
-
 /-! ## A100951.P18014829961387505503
 
 `A353433(n)%A353430(∑{p}[n+1, #])`
@@ -3558,21 +3524,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A100951.P18014829961387505503
-
-/-! ## A100951.P1689745581102768476
-
-`(A187283(A300383(n+1)+1)+1)%5`
--/
-
-namespace A100951.P1689745581102768476
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A187283 (A300383 (n + 1) + 1).toNat + 1) 5
-
-end
-
-end A100951.P1689745581102768476
 
 /-! ## A100951.P17507884407730776630
 
@@ -6285,35 +6236,6 @@ def P14471507926954328727.Spec : Prop :=
 theorem P14471507926954328727.correct : P14471507926954328727.Spec := by
   intro n
   simp only [A100992, Nat.add_sub_cancel]
-
-end A100992
-
-/-! ## A100992.P11704113195107072237
-
-`∑[Δ[A123976(n+1)]]`
--/
-
-namespace A100992.P11704113195107072237
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A123976 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A100992.P11704113195107072237
-
-namespace A100992
-
-/-- `∑[Δ[A123976(n+1)]]` -/
-def P11704113195107072237.Spec : Prop :=
-  ∀ n, P11704113195107072237.a n = A100992 (n + 1)
 
 end A100992
 

@@ -48,7 +48,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -7298,33 +7297,6 @@ def P214191323979898195.Spec : Prop :=
 /-- Found by the tactic `offset_window_closers`. -/
 theorem P214191323979898195.correct : P214191323979898195.Spec := by
   sequence_tactic Tactics.offset_window_closers [A266550] [A266550.P214191323979898195.a, A266550.P14581450661997540046.a] []
-
-end A266550
-
-/-! ## A266550.P15900203835423434624
-
-`2-(1-a(n-1)-a(n-1))` with `a(0)=1, a(1)=1, a(2)=2`
--/
-
-namespace A266550.P15900203835423434624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2] fun n a =>
-  2 - (1 - a (n - 1) - a (n - 1))
-
-end
-
-end A266550.P15900203835423434624
-
-namespace A266550
-
-/-- `2-(1-a(n-1)-a(n-1))` -/
-def P15900203835423434624.Spec : Prop :=
-  ∀ n, P15900203835423434624.a n = A266550 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P15900203835423434624.correct : P15900203835423434624.Spec := by
-  sequence_tactic Tactics.keepers_merged [A266550] [A266550.P15900203835423434624.a, A266550.P14581450661997540046.a] []
 
 end A266550
 

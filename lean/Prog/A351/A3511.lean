@@ -2310,36 +2310,6 @@ end
 
 end A351127.P18047300643186437715
 
-/-! ## A351127.P10995294859925165429
-
-`A004086(A346632(n)+A184955(n))%5`
--/
-
-namespace A351127.P10995294859925165429
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004086 (A346632 n + A184955 n).toNat) 5
-
-end
-
-end A351127.P10995294859925165429
-
-/-! ## A351127.P10254258850612864016
-
-`A004086(xor(A184955(n), A346632(n)))%5`
--/
-
-namespace A351127.P10254258850612864016
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A004086 (Int.xor (A184955 n) (A346632 n)).toNat) 5
-
-end
-
-end A351127.P10254258850612864016
-
 /-!
 # A351128: G.f. A(x) satisfies: A(x) = x + x^2 * A(x/(1 - 4*x)) / (1 - 4*x).
 

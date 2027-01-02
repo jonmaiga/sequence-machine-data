@@ -13627,7 +13627,7 @@ end A065361
 /-!
 # A065362: Rebase n from 4 to 2. Replace 4^k with 2^k in quaternary expansion of n.
 
-The programs for A065362, the canonical program `A065362.P2399931159317083685` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065362 has offset 1).
+The programs for A065362, the canonical program `A065362.P2399931159317083685` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065362 has offset 1).
 
 The definition of A065362 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13636,7 +13636,7 @@ The definition of A065362 is `conjectured`: the Lean definition is a formula tha
 
 `a(n-1-floor((xor(n, n+1)-1)/3))+1` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A065362

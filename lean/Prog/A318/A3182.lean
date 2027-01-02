@@ -2163,32 +2163,6 @@ theorem P1701484646777562474.correct : P1701484646777562474.Spec := by
 
 end A318249
 
-/-! ## A318249.P18417646242807622562
-
-`∑{d}[n+1, n!]`
--/
-
-namespace A318249.P18417646242807622562
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), Nat.factorial n
-
-end
-
-end A318249.P18417646242807622562
-
-namespace A318249
-
-/-- `∑{d}[n+1, n!]` -/
-def P18417646242807622562.Spec : Prop :=
-  ∀ n, (P18417646242807622562.a n : ℤ) = A318249 (n + 1)
-
-end A318249
-
 /-! ## A318249.P17634990406905352081
 
 `∏{e}[1+n, #+1]*n!`

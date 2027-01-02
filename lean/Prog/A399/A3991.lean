@@ -28,7 +28,6 @@ import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -4681,29 +4680,10 @@ end A399186.P13616140369807790077
 /-!
 # A399188: Numbers x such that recursion {x -> A000005(x)+1} reaches a fixed-point of 4 rather than 3.
 
-The programs for A399188, the canonical program `A399188.P790816007616923801` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399188 has offset 1).
+The programs for A399188, the canonical program `A399188.P999583609456850985` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399188 has offset 1).
 
 The definition of A399188 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A399188.P790816007616923801
-
-`eq[-1, a(A000005(n+1))]+1` with `a(0)=7, a(1)=1, a(2)=-2, a(3)=-1, a(4)=4`
-
-The canonical program, it is in `Seq.B004.C004`.
--/
-
-namespace A399188
-
-/-- `eq[-1, a(A000005(n+1))]+1` -/
-def P790816007616923801.Spec : Prop :=
-  ∀ n, (P790816007616923801.a n : ℤ) = A399188 (n + 1)
-
-theorem P790816007616923801.correct : P790816007616923801.Spec := by
-  intro n
-  simp only [A399188, Nat.add_sub_cancel]
-
-end A399188
 
 /-! ## A399188.P2716322434472888
 
@@ -4737,29 +4717,19 @@ end A399188
 /-! ## A399188.P999583609456850985
 
 `eq[2, A325765(A000005(n+1))]+1`
+
+The canonical program, it is in `Seq.B004.C004`.
 -/
-
-namespace A399188.P999583609456850985
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325765 (A000005 (n + 1)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1
-
-end
-
-end A399188.P999583609456850985
 
 namespace A399188
 
 /-- `eq[2, A325765(A000005(n+1))]+1` -/
 def P999583609456850985.Spec : Prop :=
   ∀ n, (P999583609456850985.a n : ℤ) = A399188 (n + 1)
+
+theorem P999583609456850985.correct : P999583609456850985.Spec := by
+  intro n
+  simp only [A399188, Nat.add_sub_cancel]
 
 end A399188
 
@@ -4936,21 +4906,6 @@ end A399189.P9802972255134161803
 
 The programs for A399190, there is no canonical definition to state claims against.
 -/
-
-/-! ## A399190.P16187310308753303846
-
-`(A181391(n+1)-A000035(A389995(2*(n+2))))%3+2`
--/
-
-namespace A399190.P16187310308753303846
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A181391 (n + 1) - A000035 (A389995 (2 * (n + 2))).toNat) 3 + 2
-
-end
-
-end A399190.P16187310308753303846
 
 /-! ## A399190.P13581747010515173917
 

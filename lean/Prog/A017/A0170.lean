@@ -26,7 +26,7 @@ import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C045
 import Seq.B000.C052
-import Seq.B001.C011
+import Seq.B001.C010
 import Seq.Opaque.C003
 import Tactics.Generated.bitwise_constants
 import Tactics.Generated.floor_residues_references

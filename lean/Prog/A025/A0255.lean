@@ -4925,10 +4925,6 @@ namespace A025535
 def P14845670482185203963.Spec : Prop :=
   ∀ n, P14845670482185203963.a n = A025535 n
 
-/-- Found by the tactic `keepers_merged_references`. -/
-theorem P14845670482185203963.correct : P14845670482185203963.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A025535] [A025535.P14845670482185203963.a, A025535.P13577828374207711061.a] [A001405, A001405.P5205018418992951678.a, A001700, A001700.P11212155124506223364.a, A180000, A180000.P9582620330911628146.a, A003418, A003418.P6976248655893080794.a, A056040, A056040.P782074390748687976.a]
-
 end A025535
 
 /-! ## A025535.P5122950322933212010
@@ -5900,27 +5896,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A025541.P6497345153355025417
-
-/-!
-# A025542: (1/binomial(0,0) - 1/binomial(2,1) + ... + d/binomial(2n,n))*L, where d = (-1)^n, L = LCM{binomial(0,0), binomial(2,1),..., binomial(2n,n)}.
-
-The programs for A025542, there is no canonical definition to state claims against.
--/
-
-/-! ## A025542.P1954513023489337375
-
-`A115063(n!²)%343`
--/
-
-namespace A025542.P1954513023489337375
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A115063 (Nat.factorial n ^ 2)) 343
-
-end
-
-end A025542.P1954513023489337375
 
 /-!
 # A025543: Least common multiple of the first n composite numbers.

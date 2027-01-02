@@ -5413,25 +5413,25 @@ end A330172
 /-!
 # A330173: a(n) = n + floor(ns/r) + floor(nt/r), where r = sqrt(2), s = sqrt(2) + 1, t = sqrt(2) + 2.
 
-The programs for A330173, the canonical program `A330173.P5202137111988474681` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330173 has offset 1).
+The programs for A330173, the canonical program `A330173.P2724118819751606951` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330173 has offset 1).
 
 The definition of A330173 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A330173.P5202137111988474681
+/-! ## A330173.P2724118819751606951
 
-`floor((n+1)*(sqrt(2)+1)/sqrt(2))+floor((n+1)*(sqrt(2)+2))`
+`n+1+floor((n+1)*(sqrt(2)+1)/sqrt(2))+floor((n+1)*(sqrt(2)+2)/sqrt(2))`
 
 The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A330173
 
-/-- `floor((n+1)*(sqrt(2)+1)/sqrt(2))+floor((n+1)*(sqrt(2)+2))` -/
-def P5202137111988474681.Spec : Prop :=
-  ∀ n, P5202137111988474681.a n = A330173 (n + 1)
+/-- `n+1+floor((n+1)*(sqrt(2)+1)/sqrt(2))+floor((n+1)*(sqrt(2)+2)/sqrt(2))` -/
+def P2724118819751606951.Spec : Prop :=
+  ∀ n, P2724118819751606951.a n = A330173 (n + 1)
 
-theorem P5202137111988474681.correct : P5202137111988474681.Spec := by
+theorem P2724118819751606951.correct : P2724118819751606951.Spec := by
   intro n
   simp only [A330173, Nat.add_sub_cancel]
 

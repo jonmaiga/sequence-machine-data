@@ -4106,24 +4106,6 @@ end
 
 end A334744.P330656262597926829
 
-/-! ## A334744.P6079161964923334813
-
-`A204011(∏{d}[n+1, ceil(atan(#))])%5`
--/
-
-namespace A334744.P6079161964923334813
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A204011 (∏ d ∈ Nat.divisors (f1 n), ⌈Real.arctan (d : ℝ)⌉).toNat) 5
-
-end
-
-end A334744.P6079161964923334813
-
 /-! ## A334744.P11190409781988191102
 
 `A336939(∏{e}[n+1, 6*#])-∑{p}[n+1, gcd(n, #)]`
@@ -4414,21 +4396,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A334749.P14968152322905711732
-
-/-! ## A334749.P2262024018423626368
-
-`A081710(A306286(n))%5`
--/
-
-namespace A334749.P2262024018423626368
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A081710 (A306286 n).toNat) 5
-
-end
-
-end A334749.P2262024018423626368
 
 /-! ## A334749.P569438406884661612
 

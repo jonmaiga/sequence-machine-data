@@ -6685,6 +6685,21 @@ end
 
 end A006667.P11187632092380028516
 
+/-! ## A006667.P9659915390059880564
+
+`floor(log(2^A006666(n+1)/(n+1))/log(3))`
+-/
+
+namespace A006667.P9659915390059880564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊Real.log ((2 : ℚ) ^ (A006666 (n + 1) : ℤ) / (n + 1 : ℚ) : ℝ) / Real.log (3 : ℝ)⌋
+
+end
+
+end A006667.P9659915390059880564
+
 /-! ## A006667.P5563082009125702049
 
 `floor(A220182(1+n)/2)`
@@ -6954,21 +6969,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A006667.P1466648110687968027
-
-/-! ## A006667.P6516610400726965651
-
-`A008908(n+1)-A006666(2*(n+1))`
--/
-
-namespace A006667.P6516610400726965651
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008908 (n + 1) - A006666 (2 * (n + 1))
-
-end
-
-end A006667.P6516610400726965651
 
 /-!
 # A006668: Exponential self-convolution of Pell numbers (divided by 2).

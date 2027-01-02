@@ -105,7 +105,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -11410,36 +11409,6 @@ theorem P15524174935424758879.correct : P15524174935424758879.Spec := by
 
 end A063089
 
-/-! ## A063089.P10076749793896084819
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=5, a(2)=6, a(3)=4, a(4)=6`
--/
-
-namespace A063089.P10076749793896084819
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 5, 6, 4, 6] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A063089.P10076749793896084819
-
-namespace A063089
-
-/-- `∑[a(n-3)]` -/
-def P10076749793896084819.Spec : Prop :=
-  ∀ n, (P10076749793896084819.a n : ℤ) = A063089 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P10076749793896084819.correct : P10076749793896084819.Spec := by
-  sequence_tactic Tactics.keepers_merged [A063089] [A063089.P10076749793896084819.f1, A063089.P10076749793896084819.a, A063089.P2137032872820124832.a] []
-
-end A063089
-
 /-! ## A063089.P7663188243514702442
 
 `floor(2/acot(ceil(8*n/3)))`
@@ -14375,36 +14344,6 @@ def P13926399446587245033.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P13926399446587245033.correct : P13926399446587245033.Spec := by
   sequence_tactic Tactics.generating_function [A063099] [A063099.P13926399446587245033.a, A063099.P12951045834725687478.a] [] {numerator := [2, 5, 6, 2, 1], denominator := [1, -1, 0, -1, 1], expansion := "canonical", seeds := 4, shifts := [3], features := []}
-
-end A063099
-
-/-! ## A063099.P17266368364052914040
-
-`∑[a(n-3)]` with `a(0)=2, a(1)=5, a(2)=6, a(3)=4, a(4)=6`
--/
-
-namespace A063099.P17266368364052914040
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [2, 5, 6, 4, 6] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A063099.P17266368364052914040
-
-namespace A063099
-
-/-- `∑[a(n-3)]` -/
-def P17266368364052914040.Spec : Prop :=
-  ∀ n, (P17266368364052914040.a n : ℤ) = A063099 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P17266368364052914040.correct : P17266368364052914040.Spec := by
-  sequence_tactic Tactics.keepers_merged [A063099] [A063099.P17266368364052914040.f1, A063099.P17266368364052914040.a, A063099.P12951045834725687478.a] []
 
 end A063099
 

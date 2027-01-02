@@ -7,6 +7,34 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A232921.P5382062113630533139
+
+`2*(a(n-1)+a(n-2))` with `a(0)=9, a(1)=18`
+-/
+
+namespace A232921.P5382062113630533139
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [9, 18] fun n a =>
+  2 * (a (n - 1) + a (n - 2))
+
+end
+
+end A232921.P5382062113630533139
+
+noncomputable section
+
+/-- A232921: Number of 2 X n 0..2 arrays with no element x(i,j) adjacent to value 2-x(i,j) horizontally, diagonally or antidiagonally.
+
+Offset 1, canonical program `A232921.P5382062113630533139`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 228 terms. -/
+def A232921 (n : ℕ) : ℤ :=
+  (A232921.P5382062113630533139.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 228 terms. -/
+def A232921.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A232922.P12845057144083581427
 
 `3*a(n-1)+4*a(n-2)-2*a(n-3)` with `a(0)=27, a(1)=54, a(2)=246, a(3)=912`
@@ -28966,34 +28994,4 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+6x+16x^2+8x^3+x^4)/(1-8x+28x^2-56x^3+70x^4-56x^5+28x^6-8x^7+x^8))` (program `A244883.P13909553192450282364`, by `A244883.P13909553192450282364.correct`). Lean does not check the parsing of the name. -/
 def A244883.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A244885.P25653695534897666
-
-`ogf((1-6x+12x^2-8x^3+x^4)/(1-7x+17x^2-16x^3+4x^4))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A244885.P25653695534897666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -6, 12, -8, 1] [1, -7, 17, -16, 4] n
-
-end
-
-end A244885.P25653695534897666
-
-noncomputable section
-
-/-- A244885: Expansion of (1-6*x+12*x^2-8*x^3+x^4)/((1-2*x)^2*(1-3*x+x^2)).
-
-Offset 0, canonical program `A244885.P25653695534897666`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-6x+12x^2-8x^3+x^4)/(1-7x+17x^2-16x^3+4x^4))` (program `A244885.P25653695534897666`, by `A244885.P25653695534897666.correct`). Lean does not check the parsing of the name. -/
-def A244885 (n : ℕ) : ℤ :=
-  A244885.P25653695534897666.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-6x+12x^2-8x^3+x^4)/(1-7x+17x^2-16x^3+4x^4))` (program `A244885.P25653695534897666`, by `A244885.P25653695534897666.correct`). Lean does not check the parsing of the name. -/
-def A244885.provenance : SequenceMachineLib.Provenance := .verified
 

@@ -30,7 +30,6 @@ import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B000.C051
@@ -5129,24 +5128,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093476.P5546502387488751209
-
-/-! ## A093476.P14883594061583699069
-
-`p?[A055943(A275709(n)^and(1, n+1))]%7`
--/
-
-namespace A093476.P14883594061583699069
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055943 (A275709 n ^ Nat.land 1 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) 7
-
-end
-
-end A093476.P14883594061583699069
 
 /-! ## A093476.P7823886523896472026
 

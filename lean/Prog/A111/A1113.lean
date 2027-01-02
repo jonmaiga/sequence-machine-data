@@ -1839,33 +1839,6 @@ theorem P9485497114020104548.correct : P9485497114020104548.Spec := by
 
 end A111314
 
-/-! ## A111314.P7381231156106755824
-
-`3-(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=1`
--/
-
-namespace A111314.P7381231156106755824
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
-  3 - (1 - a (n - 1) - a (n - 2))
-
-end
-
-end A111314.P7381231156106755824
-
-namespace A111314
-
-/-- `3-(1-a(n-1)-a(n-2))` -/
-def P7381231156106755824.Spec : Prop :=
-  ∀ n, P7381231156106755824.a n = A111314 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P7381231156106755824.correct : P7381231156106755824.Spec := by
-  sequence_tactic Tactics.keepers_merged [A111314] [A111314.P7381231156106755824.a, A111314.P12517068158908780936.a] []
-
-end A111314
-
 /-! ## A111314.P10364511015437776801
 
 `A377628(n)-1`
@@ -2111,7 +2084,7 @@ def P18035162411455291974.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P18035162411455291974.correct : P18035162411455291974.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A111314] [A111314.P18035162411455291974.a, A111314.P12517068158908780936.a] [A027383, A027383.P10469167402787846246.a, A295735, A295735.P14099339525112978363.a]
+  sequence_tactic Tactics.keepers_merged_references [A111314] [A111314.P18035162411455291974.a, A111314.P12517068158908780936.a] [A027383, A027383.P15123048933633255872.a, A295735, A295735.P14099339525112978363.a]
 
 end A111314
 
@@ -5103,21 +5076,6 @@ end A111327
 
 The programs for A111329, there is no canonical definition to state claims against.
 -/
-
-/-! ## A111329.P10542298085079932510
-
-`A000041(A165355(n+1))`
--/
-
-namespace A111329.P10542298085079932510
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (A165355 (n + 1)).toNat
-
-end
-
-end A111329.P10542298085079932510
 
 /-! ## A111329.P13323213124473384906
 
@@ -9457,21 +9415,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A111377.P7162370162102750956
-
-/-! ## A111377.P11192782805118708272
-
-`A296610(A136535(n+1))%8`
--/
-
-namespace A111377.P11192782805118708272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A296610 (A136535 (n + 1)).toNat) 8
-
-end
-
-end A111377.P11192782805118708272
 
 /-!
 # A111378: Squares that are equal to the sum of two Fibonacci numbers.

@@ -1372,21 +1372,6 @@ end A068212
 The programs for A068215, there is no canonical definition to state claims against.
 -/
 
-/-! ## A068215.P16273354338706213763
-
-`A097801(A068214(n)+n)`
--/
-
-namespace A068215.P16273354338706213763
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097801 (A068214 n + (n : ℤ)).toNat
-
-end
-
-end A068215.P16273354338706213763
-
 /-! ## A068215.P9426491356780636716
 
 `∏[∏{e}[9^n, #]+1]`
@@ -1425,6 +1410,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A068215.P9468396831504786409
+
+/-! ## A068215.P16273354338706213763
+
+`A097801(A068214(n)+n)`
+-/
+
+namespace A068215.P16273354338706213763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097801 (A068214 n + (n : ℤ)).toNat
+
+end
+
+end A068215.P16273354338706213763
 
 /-!
 # A068216: a(n) is the smallest n-digit pseudoprime (to base 2).

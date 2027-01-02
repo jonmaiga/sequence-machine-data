@@ -50,8 +50,10 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -107,7 +109,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -5521,27 +5522,23 @@ end A191898
 /-!
 # A191899: Number of compositions of odd natural numbers into 8 parts <=n.
 
-The programs for A191899, the canonical program `A191899.P12754929775591864237` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191899 has offset 0).
+The programs for A191899, the canonical program `A191899.P17487536040968805521` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191899 has offset 0).
 
 The definition of A191899 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A191899.P12754929775591864237
+/-! ## A191899.P17487536040968805521
 
-`floor(1/2*(n+1)^8)`
+`1/2*((n+1)^8-(1+(-1)^n)/2)`
 
 The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A191899
 
-/-- `floor(1/2*(n+1)^8)` -/
-def P12754929775591864237.Spec : Prop :=
-  ∀ n, P12754929775591864237.a n = A191899 n
-
-theorem P12754929775591864237.correct : P12754929775591864237.Spec := by
-  intro n
-  simp only [A191899]
+/-- `1/2*((n+1)^8-(1+(-1)^n)/2)` -/
+def P17487536040968805521.Spec : Prop :=
+  ∀ n, P17487536040968805521.a n = (A191899 n : ℚ)
 
 end A191899
 
@@ -5690,10 +5687,6 @@ namespace A191899
 def P12969584134987857027.Spec : Prop :=
   ∀ n, P12969584134987857027.a n = A191899 n
 
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P12969584134987857027.correct : P12969584134987857027.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191899] [A191899.P12969584134987857027.a, A191899.P12754929775591864237.a] [A258809, A258809.P14956886538832011338.a]
-
 end A191899
 
 /-! ## A191899.P15483697488488981461
@@ -5739,33 +5732,6 @@ namespace A191899
 /-- `A191495(n)-A059841(n)` -/
 def P10561779684564498556.Spec : Prop :=
   ∀ n, P10561779684564498556.a n = A191899 n
-
-end A191899
-
-/-! ## A191899.P8297154046406798915
-
-`2*A171714(n)*A191903(n)`
--/
-
-namespace A191899.P8297154046406798915
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * (A171714 n * A191903 n)
-
-end
-
-end A191899.P8297154046406798915
-
-namespace A191899
-
-/-- `2*A171714(n)*A191903(n)` -/
-def P8297154046406798915.Spec : Prop :=
-  ∀ n, P8297154046406798915.a n = A191899 n
-
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P8297154046406798915.correct : P8297154046406798915.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191899] [A191899.P8297154046406798915.a, A191899.P12754929775591864237.a] [A171714, A171714.P14344141333699193977.a, A191903, A191903.P5998615871764801794.a]
 
 end A191899
 
@@ -5885,10 +5851,6 @@ namespace A191899
 def P15363141561835668334.Spec : Prop :=
   ∀ n, P15363141561835668334.a n = (A191899 n : ℚ)
 
-/-- Found by the tactic `floor_residues_references`. -/
-theorem P15363141561835668334.correct : P15363141561835668334.Spec := by
-  sequence_tactic Tactics.floor_residues_references [A191899] [A191899.P15363141561835668334.a, A191899.P12754929775591864237.a] [A000035, A000035.P2023072528413494694.a, A001016, A001016.P10257285112668202493.a]
-
 end A191899
 
 /-! ## A191899.P12166602657934989575
@@ -5964,10 +5926,6 @@ namespace A191899
 /-- `A191903(n*(n+2))` -/
 def P14399301058207482152.Spec : Prop :=
   ∀ n, P14399301058207482152.a n = A191899 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P14399301058207482152.correct : P14399301058207482152.Spec := by
-  sequence_tactic Tactics.unfold_references [A191899] [A191899.P14399301058207482152.a, A191899.P12754929775591864237.a] [A191903, A191903.P5998615871764801794.a] {features := []}
 
 end A191899
 

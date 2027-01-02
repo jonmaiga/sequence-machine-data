@@ -50,7 +50,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -911,7 +911,7 @@ end A353210.P2324473926052214243
 /-!
 # A353211: a(n) is the number of diagonalizable 2 X 2 matrices over GF(prime(n)).
 
-The programs for A353211, the canonical program `A353211.P4742650383540092944` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353211 has offset 1).
+The programs for A353211, the canonical program `A353211.P4742650383540092944` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353211 has offset 1).
 
 The definition of A353211 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -943,7 +943,7 @@ end A353211
 
 `A101374(A000040(n+1))`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353211
@@ -8317,7 +8317,7 @@ end A353294.P1120569592943757638
 /-!
 # A353295: Square nearest to the sum of the first n positive squares.
 
-The programs for A353295, the canonical program `A353295.P5807671858517643059` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353295 has offset 0).
+The programs for A353295, the canonical program `A353295.P5807671858517643059` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A353295 has offset 0).
 
 The definition of A353295 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8326,7 +8326,7 @@ The definition of A353295 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A053187(A000330(n))`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A353295

@@ -1498,7 +1498,7 @@ end A357925.P16976871059411760546
 /-!
 # A357927: Number of subsets of [n] in which exactly half of the elements are Fibonacci numbers.
 
-The programs for A357927, the canonical program `A357927.P10800580115692162370` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357927 has offset 0).
+The programs for A357927, the canonical program `A357927.P10800580115692162370` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357927 has offset 0).
 
 The definition of A357927 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1590,7 +1590,7 @@ end A357927
 
 `C(A028310(n), A072649(A028310(n)))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A357927

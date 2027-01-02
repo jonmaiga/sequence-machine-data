@@ -4611,25 +4611,25 @@ end A304274
 /-!
 # A304275: a(n) = Sum_{k = 1..n} gcd(k,n) / cos(Pi*k/n)^2 for odd n.
 
-The programs for A304275, the canonical program `A304275.P15555862402224262054` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A304275 has offset 1).
+The programs for A304275, the canonical program `A304275.P892351721510386897` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A304275 has offset 1).
 
 The definition of A304275 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A304275.P15555862402224262054
+/-! ## A304275.P892351721510386897
 
-`A069097(2*n+1)`
+`A069097(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A304275
 
-/-- `A069097(2*n+1)` -/
-def P15555862402224262054.Spec : Prop :=
-  ∀ n, P15555862402224262054.a n = A304275 (n + 1)
+/-- `A069097(2*(n+1)-1)` -/
+def P892351721510386897.Spec : Prop :=
+  ∀ n, P892351721510386897.a n = A304275 (n + 1)
 
-theorem P15555862402224262054.correct : P15555862402224262054.Spec := by
+theorem P892351721510386897.correct : P892351721510386897.Spec := by
   intro n
   simp only [A304275, Nat.add_sub_cancel]
 

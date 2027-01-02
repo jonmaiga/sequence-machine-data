@@ -30,6 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
@@ -5979,36 +5980,6 @@ end
 
 end A274648.P5767955552930469708
 
-/-! ## A274648.P3317607949869852860
-
-`A350578(A008554(n+1))%57`
--/
-
-namespace A274648.P3317607949869852860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A350578 (A008554 (n + 1)).toNat) 57
-
-end
-
-end A274648.P3317607949869852860
-
-/-! ## A274648.P10277483414237227778
-
-`A350578(A229621(n+1))%57`
--/
-
-namespace A274648.P10277483414237227778
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A350578 (A229621 (n + 1)).toNat) 57
-
-end
-
-end A274648.P10277483414237227778
-
 /-! ## A274648.P14469153092346107870
 
 `A113880(n)%A000194(A031553(n+1))`
@@ -8956,6 +8927,10 @@ namespace A274682
 /-- `A299645(n+1)+A193868(n+1)` -/
 def P16995806712702777186.Spec : Prop :=
   ∀ n, P16995806712702777186.a n = A274682 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16995806712702777186.correct : P16995806712702777186.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A274682] [A274682.P16995806712702777186.a, A274682.P18267979970825770067.a] [A193868, A193868.P8369499930880152726.a, A299645, A299645.P15618354668102227947.a]
 
 end A274682
 

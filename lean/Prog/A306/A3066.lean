@@ -1005,21 +1005,6 @@ end A306614.P3501628773121591742
 The programs for A306615, there is no canonical definition to state claims against.
 -/
 
-/-! ## A306615.P6271451123706287546
-
-`A175126(A239554(n))%3`
--/
-
-namespace A306615.P6271451123706287546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A175126 (A239554 n).toNat) 3
-
-end
-
-end A306615.P6271451123706287546
-
 /-! ## A306615.P7609167818997378177
 
 `A005087(A235963(A154560(n))²)`
@@ -6751,24 +6736,6 @@ end A306689.P17437547979688685611
 
 The programs for A306691, there is no canonical definition to state claims against.
 -/
-
-/-! ## A306691.P8328926136682432143
-
-`A125090(record[A101950(n)])%5`
--/
-
-namespace A306691.P8328926136682432143
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101950 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A125090 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat) 5
-
-end
-
-end A306691.P8328926136682432143
 
 /-! ## A306691.P16081544655912171513
 

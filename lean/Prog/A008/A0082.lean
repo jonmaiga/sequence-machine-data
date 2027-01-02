@@ -7882,35 +7882,6 @@ theorem P4866009821679721444.correct : P4866009821679721444.Spec := by
 
 end A008283
 
-/-! ## A008283.P4609421607828811277
-
-`A008282(lt[T(n-1,k-1), 1]+1)` with `a(0)=1, a(1)=1`
--/
-
-namespace A008283.P4609421607828811277
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n f1 =>
-  SequenceMachineLib.triUpLeft f1 n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008282 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1)
-
-end
-
-end A008283.P4609421607828811277
-
-namespace A008283
-
-/-- `A008282(lt[T(n-1,k-1), 1]+1)` -/
-def P4609421607828811277.Spec : Prop :=
-  ∀ n, P4609421607828811277.a n = A008283 (n + 3)
-
-end A008283
-
 /-! ## A008283.P2149981024556447
 
 `record[A008282(floor((lcm(2, n)/2-1)/2)+2)]`

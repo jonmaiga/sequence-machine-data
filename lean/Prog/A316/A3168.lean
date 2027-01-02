@@ -3194,7 +3194,7 @@ end A316829
 /-!
 # A316830: Replace successive blocks of length 3 in the Thue-Morse sequence A010060 with their decimal equivalents.
 
-The programs for A316830, the canonical program `A316830.P17390463371232287021` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A316830 has offset 1).
+The programs for A316830, the canonical program `A316830.P17390463371232287021` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A316830 has offset 1).
 
 The definition of A316830 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3334 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3203,7 +3203,7 @@ The definition of A316830 is `conjectured`: the Lean definition is a formula tha
 
 `A381848(1+3*n)+1`
 
-The canonical program, it is in `Seq.B009.C000`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A316830
@@ -3672,21 +3672,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316836.P4370680372359644223
-
-/-! ## A316836.P8826029015234753550
-
-`A217843(A236433(n+1))%4`
--/
-
-namespace A316836.P8826029015234753550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A217843 (A236433 (n + 1)).toNat) 4
-
-end
-
-end A316836.P8826029015234753550
 
 /-! ## A316836.P663671181684967240
 

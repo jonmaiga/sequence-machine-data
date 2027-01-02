@@ -34,7 +34,6 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -1593,27 +1592,6 @@ def P7807279033783641084.Spec : Prop :=
   ∀ n, P7807279033783641084.a n = A243307 (n + 1)
 
 end A243307
-
-/-!
-# A243310: Smallest k such that both prime(k)*prime(k+1) +/ - 2^n are prime, or 0 if no such k exists.
-
-The programs for A243310, there is no canonical definition to state claims against.
--/
-
-/-! ## A243310.P4718762002162661765
-
-`a(4)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=2, a(4)=0, a(5)=3`
--/
-
-namespace A243310.P4718762002162661765
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 2, 2, 0, 3] fun n a =>
-  a 4
-
-end
-
-end A243310.P4718762002162661765
 
 /-!
 # A243312: The total T(d,n) of expressions with n instances of a digit d between 6 and 9 (and using the four arithmetic operators) which have a defined value when evaluated.

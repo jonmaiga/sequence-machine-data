@@ -4235,7 +4235,7 @@ end A187557
 /-!
 # A187558: Triangle a(n,k) read by rows: product s(n,k)*s(n+1,k+1) of Stirling numbers of the first kind.
 
-The programs for A187558, the canonical program `A187558.P15655993347021723507` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187558 has offset 0).
+The programs for A187558, the canonical program `A187558.P15655993347021723507` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187558 has offset 0).
 
 The definition of A187558 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4244,7 +4244,7 @@ The definition of A187558 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A048994(C(row(n)+1, 2)+col(n))*A048994(C(row(n)+2, 2)+col(n)+1)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187558
@@ -5932,7 +5932,7 @@ end A187570
 /-!
 # A187571: Complement of A187570.
 
-The programs for A187571, the canonical program `A187571.P5003095769329786883` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187571 has offset 1).
+The programs for A187571, the canonical program `A187571.P5003095769329786883` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187571 has offset 1).
 
 The definition of A187571 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5941,7 +5941,7 @@ The definition of A187571 is `conjectured`: the Lean definition is a formula tha
 
 `3*A187570(n+1)+n+1`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187571
@@ -6561,7 +6561,7 @@ end A187572
 /-!
 # A187573: Complement of A187572.
 
-The programs for A187573, the canonical program `A187573.P10231415554477677640` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187573 has offset 1).
+The programs for A187573, the canonical program `A187573.P10231415554477677640` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187573 has offset 1).
 
 The definition of A187573 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6570,7 +6570,7 @@ The definition of A187573 is `conjectured`: the Lean definition is a formula tha
 
 `3*A187572(1+n)+2+n`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A187573

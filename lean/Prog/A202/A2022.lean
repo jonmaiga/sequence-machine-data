@@ -4360,35 +4360,6 @@ theorem P1891483943351168607.correct : P1891483943351168607.Spec := by
 
 end A202253
 
-/-! ## A202253.P5014241932738661070
-
-`∑[∑[a(n-3)]]` with `a(0)=3, a(1)=3, a(2)=2, a(3)=2, a(4)=4`
--/
-
-namespace A202253.P5014241932738661070
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [3, 3, 2, 2, 4] fun n f2 =>
-  f2 (n - 3)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A202253.P5014241932738661070
-
-namespace A202253
-
-/-- `∑[∑[a(n-3)]]` -/
-def P5014241932738661070.Spec : Prop :=
-  ∀ n, (P5014241932738661070.a n : ℤ) = A202253 (n + 1)
-
-end A202253
-
 /-! ## A202253.P4097462161566353465
 
 `2*∑[∑[C(2, n%3)]]+1`
@@ -8667,30 +8638,30 @@ def P2026121138318616444.Spec : Prop :=
 
 end A202299
 
-/-! ## A202299.P12131738731776899905
+/-! ## A202299.P4823607904787069163
 
-`1/3*A001542(2*n)`
+`1/3*A001542(2*(n+1)-2)`
 -/
 
-namespace A202299.P12131738731776899905
+namespace A202299.P4823607904787069163
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (1 : ℚ) / 3 * (A001542 (2 * n) : ℚ)
+  (1 : ℚ) / 3 * (A001542 (2 * (n + 1) - 2) : ℚ)
 
 end
 
-end A202299.P12131738731776899905
+end A202299.P4823607904787069163
 
 namespace A202299
 
-/-- `1/3*A001542(2*n)` -/
-def P12131738731776899905.Spec : Prop :=
-  ∀ n, P12131738731776899905.a n = (A202299 (n + 1) : ℚ)
+/-- `1/3*A001542(2*(n+1)-2)` -/
+def P4823607904787069163.Spec : Prop :=
+  ∀ n, P4823607904787069163.a n = (A202299 (n + 1) : ℚ)
 
 /-- Found by the tactic `keepers_merged_references`. -/
-theorem P12131738731776899905.correct : P12131738731776899905.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A202299] [A202299.P12131738731776899905.a, A202299.P13817909703461216673.a] [A001542, A001542.P12377176778292333708.a]
+theorem P4823607904787069163.correct : P4823607904787069163.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A202299] [A202299.P4823607904787069163.a, A202299.P13817909703461216673.a] [A001542, A001542.P12377176778292333708.a]
 
 end A202299
 

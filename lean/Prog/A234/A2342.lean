@@ -100,21 +100,6 @@ set_option linter.unreachableTactic false
 The programs for A234200, there is no canonical definition to state claims against.
 -/
 
-/-! ## A234200.P13375557155832095351
-
-`A000720(A325922(n))%4`
--/
-
-namespace A234200.P13375557155832095351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000720 (A325922 n).toNat) 4
-
-end
-
-end A234200.P13375557155832095351
-
 /-! ## A234200.P15608055879444937936
 
 `∑{e}[A330513(A001611(n)), A134451(#)]`

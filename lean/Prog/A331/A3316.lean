@@ -1612,21 +1612,6 @@ end A331630.P10384053550639520158
 The programs for A331631, there is no canonical definition to state claims against.
 -/
 
-/-! ## A331631.P6231173171491833882
-
-`A003961(A000079(n))%241`
--/
-
-namespace A331631.P6231173171491833882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003961 (A000079 n).toNat) 241
-
-end
-
-end A331631.P6231173171491833882
-
 /-! ## A331631.P2065994914284020173
 
 `A360648(A101943(n))`
@@ -1641,21 +1626,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331631.P2065994914284020173
-
-/-! ## A331631.P9282591426227383969
-
-`A000027(A000244(n))%241`
--/
-
-namespace A331631.P9282591426227383969
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A000027 (A000244 n).toNat) 241
-
-end
-
-end A331631.P9282591426227383969
 
 /-! ## A331631.P14618590913341249412
 

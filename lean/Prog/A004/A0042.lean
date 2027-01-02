@@ -10035,7 +10035,7 @@ end A004247
 /-!
 # A004248: Array read by ascending antidiagonals: A(n, k) = k^n.
 
-The programs for A004248, the canonical program `A004248.P16023718882041671071` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004248 has offset 0).
+The programs for A004248, the canonical program `A004248.P16023718882041671071` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A004248 has offset 0).
 
 The definition of A004248 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A004248.anchor (n : ℕ) : (A004248 n : ℚ) = (SequenceMachineLib.triCol n : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)` in `Proof.A004.A004248`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10044,7 +10044,7 @@ The definition of A004248 is `verified`: an anchor theorem with a hand-written p
 
 `col(n)^(row(n)-col(n))`
 
-The canonical program, it is in `Seq.B000.C001`.
+The canonical program, it is in `Seq.B000.C000`.
 -/
 
 namespace A004248

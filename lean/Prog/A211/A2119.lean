@@ -4159,20 +4159,20 @@ end A211964.P18303434181690347865
 The programs for A211965, there is no canonical definition to state claims against.
 -/
 
-/-! ## A211965.P3405819810552665396
+/-! ## A211965.P11702331853305144174
 
-`2*A093371(2*n+1)`
+`2*A093371(2*(n+1)-1)`
 -/
 
-namespace A211965.P3405819810552665396
+namespace A211965.P11702331853305144174
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A093371 (2 * n + 1)
+  2 * A093371 (2 * (n + 1) - 1)
 
 end
 
-end A211965.P3405819810552665396
+end A211965.P11702331853305144174
 
 /-! ## A211965.P10874032630154855034
 
@@ -7978,29 +7978,6 @@ namespace A211996
 /-- `A363886(A294297(3*n+2)+A000203(3*n+2))` -/
 def P6293621684412879905.Spec : Prop :=
   ∀ n, P6293621684412879905.a n = A211996 (n + 1)
-
-end A211996
-
-/-! ## A211996.P17217059543637709905
-
-`(A332975(2*(n+1))%A034448(n+1))%4`
--/
-
-namespace A211996.P17217059543637709905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (Int.tmod (A332975 (2 * (n + 1))) (A034448 (n + 1))) 4
-
-end
-
-end A211996.P17217059543637709905
-
-namespace A211996
-
-/-- `(A332975(2*(n+1))%A034448(n+1))%4` -/
-def P17217059543637709905.Spec : Prop :=
-  ∀ n, P17217059543637709905.a n = A211996 (n + 1)
 
 end A211996
 

@@ -2021,7 +2021,7 @@ end A239440.P10999098945440389861
 /-!
 # A239442: a(n) = phi(n^7).
 
-The programs for A239442, the canonical program `A239442.P15847655363987109605` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239442 has offset 1).
+The programs for A239442, the canonical program `A239442.P15847655363987109605` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239442 has offset 1).
 
 The definition of A239442 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000010((n+1)^7)` (program `A239442.P15847655363987109605`, by `A239442.P15847655363987109605.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2053,7 +2053,7 @@ end A239442
 
 `A000010((n+1)^7)`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A239442
@@ -2491,7 +2491,7 @@ end A239442
 /-!
 # A239443: a(n) = phi(n^9), where phi = A000010.
 
-The programs for A239443, the canonical program `A239443.P10336153813408353762` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239443 has offset 1).
+The programs for A239443, the canonical program `A239443.P10336153813408353762` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239443 has offset 1).
 
 The definition of A239443 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2500,7 +2500,7 @@ The definition of A239443 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)^8*A000010(n+1)`
 
-The canonical program, it is in `Seq.B003.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A239443
@@ -7597,32 +7597,6 @@ namespace A239492
 /-- `6+a(n-5)` -/
 def P1330234716413067619.Spec : Prop :=
   ∀ n, (P1330234716413067619.a n : ℤ) = A239492 n
-
-end A239492
-
-/-! ## A239492.P6189841366918931088
-
-`∑[a(n-5)]` with `a(0)=0, a(1)=0, a(2)=2, a(3)=1, a(4)=1, a(5)=2`
--/
-
-namespace A239492.P6189841366918931088
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 2, 1, 1, 2] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A239492.P6189841366918931088
-
-namespace A239492
-
-/-- `∑[a(n-5)]` -/
-def P6189841366918931088.Spec : Prop :=
-  ∀ n, (P6189841366918931088.a n : ℤ) = A239492 n
 
 end A239492
 

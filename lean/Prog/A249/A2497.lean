@@ -2903,16 +2903,16 @@ end A249724.P9029538832934827194
 /-!
 # A249725: Inverse permutation to A135764.
 
-The programs for A249725, the canonical program `A249725.P5047833433213757881` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249725 has offset 1).
+The programs for A249725, the canonical program `A249725.P5047833433213757881` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249725 has offset 1).
 
-The definition of A249725 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A003602, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A249725 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A249725.P5047833433213757881
 
 `1+((A003602(n+1)+A007814(n+1))²+A007814(n+1)-A003602(n+1))/2`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A249725
@@ -5009,25 +5009,25 @@ end A249734
 /-!
 # A249735: Odd bisection of A003961: Replace in 2n-1 each prime factor p(k) with prime p(k+1).
 
-The programs for A249735, the canonical program `A249735.P12424842754456983110` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249735 has offset 1).
+The programs for A249735, the canonical program `A249735.P1642699893271629342` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A249735 has offset 1).
 
 The definition of A249735 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A249735.P12424842754456983110
+/-! ## A249735.P1642699893271629342
 
-`A003961(2*n+1)`
+`A003961(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A249735
 
-/-- `A003961(2*n+1)` -/
-def P12424842754456983110.Spec : Prop :=
-  ∀ n, P12424842754456983110.a n = A249735 (n + 1)
+/-- `A003961(2*(n+1)-1)` -/
+def P1642699893271629342.Spec : Prop :=
+  ∀ n, P1642699893271629342.a n = A249735 (n + 1)
 
-theorem P12424842754456983110.correct : P12424842754456983110.Spec := by
+theorem P1642699893271629342.correct : P1642699893271629342.Spec := by
   intro n
   simp only [A249735, Nat.add_sub_cancel]
 
@@ -5152,9 +5152,9 @@ namespace A249735
 def P1486125036689824870.Spec : Prop :=
   ∀ n, P1486125036689824870.a n = A249735 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P1486125036689824870.correct : P1486125036689824870.Spec := by
-  sequence_tactic Tactics.unfold_references [A249735] [A249735.P1486125036689824870.f1, A249735.P1486125036689824870.a, A249735.P12424842754456983110.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A336853, A336853.P17153510744129978778.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_grind_references [A249735] [A249735.P1486125036689824870.f1, A249735.P1486125036689824870.a, A249735.P1642699893271629342.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A336853, A336853.P17153510744129978778.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A249735
 
@@ -5179,9 +5179,9 @@ namespace A249735
 def P16208213155346200354.Spec : Prop :=
   ∀ n, P16208213155346200354.a n = A249735 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P16208213155346200354.correct : P16208213155346200354.Spec := by
-  sequence_tactic Tactics.unfold_references [A249735] [A249735.P16208213155346200354.a, A249735.P12424842754456983110.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A286385, A286385.P7583078268767377745.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_grind_references [A249735] [A249735.P16208213155346200354.a, A249735.P1642699893271629342.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A286385, A286385.P7583078268767377745.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A249735
 
@@ -5301,9 +5301,9 @@ namespace A249735
 def P16049460361695289445.Spec : Prop :=
   ∀ n, P16049460361695289445.a n = A249735 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
+/-- Found by the tactic `unfold_grind_references`. -/
 theorem P16049460361695289445.correct : P16049460361695289445.Spec := by
-  sequence_tactic Tactics.unfold_references [A249735] [A249735.P16049460361695289445.a, A249735.P12424842754456983110.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A253885, A253885.P1125485714523403060.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_grind_references [A249735] [A249735.P16049460361695289445.a, A249735.P1642699893271629342.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A253885, A253885.P1125485714523403060.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A249735
 
@@ -5454,7 +5454,7 @@ def P5263581597767949304.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P5263581597767949304.correct : P5263581597767949304.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A249735] [A249735.P5263581597767949304.a, A249735.P12424842754456983110.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A191002, A191002.P17774142683052749299.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
+  sequence_tactic Tactics.unfold_grind_references [A249735] [A249735.P5263581597767949304.a, A249735.P1642699893271629342.a] [A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A191002, A191002.P17774142683052749299.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A249735
 
@@ -6877,27 +6877,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249742.P1412519373365430881
-
-/-! ## A249742.P873656099743532936
-
-`∑[Δ[A252460(n+1)]]`
--/
-
-namespace A249742.P873656099743532936
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A252460 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A249742.P873656099743532936
 
 /-! ## A249742.P14627998912761222143
 

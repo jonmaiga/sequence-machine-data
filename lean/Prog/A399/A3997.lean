@@ -51,7 +51,6 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C007
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -4703,7 +4702,7 @@ end A399784.P11005759344682589580
 /-!
 # A399787: Length of the longest palindromic substring of n written in base 10.
 
-The programs for A399787, the canonical program `A399787.P2495405610167651069` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399787 has offset 0).
+The programs for A399787, the canonical program `A399787.P17782709472296736247` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399787 has offset 0).
 
 The definition of A399787 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5033,23 +5032,9 @@ end A399787
 /-! ## A399787.P17782709472296736247
 
 `(2-∑{p}[n^3, val(#, 11)]^(n/10))²%(∑{digits}[n, 10^#]%9)+1`
+
+The canonical program, it is in `Seq.B000.C053`.
 -/
-
-namespace A399787.P17782709472296736247
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 3
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (SequenceMachineLib.roundAway ((2 - ((∑ p ∈ Nat.primeFactors (f1 n), SequenceMachineLib.valuation p 11 : ℕ) : ℝ) ^ ((n : ℚ) / 10 : ℝ)) ^ 2)) ((((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => 10 ^ x).sum % 9 : ℕ) : ℤ) + 1
-
-end
-
-end A399787.P17782709472296736247
 
 namespace A399787
 
@@ -5057,22 +5042,7 @@ namespace A399787
 def P17782709472296736247.Spec : Prop :=
   ∀ n, P17782709472296736247.a n = A399787 n
 
-end A399787
-
-/-! ## A399787.P2495405610167651069
-
-`A055642(n-n*(1-val(∏{p}[n^3, #], 11)))`
-
-The canonical program, it is in `Seq.B002.C008`.
--/
-
-namespace A399787
-
-/-- `A055642(n-n*(1-val(∏{p}[n^3, #], 11)))` -/
-def P2495405610167651069.Spec : Prop :=
-  ∀ n, P2495405610167651069.a n = A399787 n
-
-theorem P2495405610167651069.correct : P2495405610167651069.Spec := by
+theorem P17782709472296736247.correct : P17782709472296736247.Spec := by
   intro n
   simp only [A399787]
 

@@ -2025,51 +2025,6 @@ end
 
 end A377131.P1166538770599117067
 
-/-! ## A377131.P943026644932229580
-
-`A046314(A325349(n))%2`
--/
-
-namespace A377131.P943026644932229580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A046314 (A325349 n).toNat) 2
-
-end
-
-end A377131.P943026644932229580
-
-/-! ## A377131.P10592241483491641995
-
-`A318720(A299274(n))%2`
--/
-
-namespace A377131.P10592241483491641995
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A318720 (A299274 n).toNat) 2
-
-end
-
-end A377131.P10592241483491641995
-
-/-! ## A377131.P13014053275894071864
-
-`A347935(A285175(n+1))%3`
--/
-
-namespace A377131.P13014053275894071864
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A347935 (A285175 (n + 1)).toNat) 3
-
-end
-
-end A377131.P13014053275894071864
-
 /-! ## A377131.P14638677885793734420
 
 `val(A124944(A143773(n+1)), 5)`

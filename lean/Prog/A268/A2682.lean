@@ -45,6 +45,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C053
 import Seq.B001.C000
@@ -59,7 +60,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -108,6 +108,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -6177,6 +6178,32 @@ namespace A268234
 /-- `∑[A110813(n)%2]` -/
 def P3296758573779289996.Spec : Prop :=
   ∀ n, P3296758573779289996.a n = A268234 n
+
+end A268234
+
+/-! ## A268234.P13063835761800720300
+
+`∑{#}[n, A047999(n-#)]`
+-/
+
+namespace A268234.P13063835761800720300
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A047999 (n - k)
+
+end
+
+end A268234.P13063835761800720300
+
+namespace A268234
+
+/-- `∑{#}[n, A047999(n-#)]` -/
+def P13063835761800720300.Spec : Prop :=
+  ∀ n, P13063835761800720300.a n = A268234 n
 
 end A268234
 

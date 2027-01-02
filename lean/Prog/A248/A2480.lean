@@ -43,7 +43,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
@@ -105,7 +104,6 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
-import Tactics.Generated.unfold_grind_references
 import Tactics.generating_function
 import Tactics.unfold_references
 
@@ -398,32 +396,6 @@ namespace A248003
 /-- `A002618(n+1)/2^A001221(n+1)` -/
 def P17291790091422127469.Spec : Prop :=
   ∀ n, P17291790091422127469.a n = (A248003 (n + 1) : ℚ)
-
-end A248003
-
-/-! ## A248003.P10933752683424446903
-
-`A002618(n+1)/A322362(∏{p}[n+1, 2])`
--/
-
-namespace A248003.P10933752683424446903
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A002618 (n + 1) : ℚ) / (A322362 (∏ p ∈ Nat.primeFactors (f1 n), 2) : ℚ)
-
-end
-
-end A248003.P10933752683424446903
-
-namespace A248003
-
-/-- `A002618(n+1)/A322362(∏{p}[n+1, 2])` -/
-def P10933752683424446903.Spec : Prop :=
-  ∀ n, P10933752683424446903.a n = (A248003 (n + 1) : ℚ)
 
 end A248003
 
@@ -3970,17 +3942,25 @@ end A248056
 /-!
 # A248057: Positions of 1,1 in the Thue-Morse sequence (A010060).
 
-The programs for A248057, the canonical program `A248057.P14508397276911672393` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248057 has offset 1).
+The programs for A248057, the canonical program `A248057.P554440371414157447` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A248057 has offset 1).
 
-The definition of A248057 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A157971, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A248057 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A091855, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A248057.P14508397276911672393
 
 `A157971(n+1)+1`
-
-The canonical program, it is in `Seq.B003.C004`.
 -/
+
+namespace A248057.P14508397276911672393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157971 (n + 1) + 1
+
+end
+
+end A248057.P14508397276911672393
 
 namespace A248057
 
@@ -3988,26 +3968,18 @@ namespace A248057
 def P14508397276911672393.Spec : Prop :=
   ∀ n, P14508397276911672393.a n = A248057 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P14508397276911672393.correct : P14508397276911672393.Spec := by
-  intro n
-  simp only [A248057, Nat.add_sub_cancel]
+  sequence_tactic Tactics.unfold_references [A248057] [A248057.P14508397276911672393.a, A248057.P554440371414157447.a] [A091855, A091855.P5608761426499694844.a, A157971, A157971.P12147094294193459901.a, A036554, A036554.P8175060370953883075.a, A072939, A072939.P3298129372781019083.f1, A072939.P3298129372781019083.f2, A072939.P3298129372781019083.a] {features := []}
 
 end A248057
 
 /-! ## A248057.P554440371414157447
 
 `2*A091855(n+1)`
+
+The canonical program, it is in `Seq.B003.C004`.
 -/
-
-namespace A248057.P554440371414157447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A091855 (n + 1)
-
-end
-
-end A248057.P554440371414157447
 
 namespace A248057
 
@@ -4015,9 +3987,9 @@ namespace A248057
 def P554440371414157447.Spec : Prop :=
   ∀ n, P554440371414157447.a n = A248057 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
 theorem P554440371414157447.correct : P554440371414157447.Spec := by
-  sequence_tactic Tactics.unfold_references [A248057] [A248057.P554440371414157447.a, A248057.P14508397276911672393.a] [A091855, A091855.P1047884060551790839.a, A157971, A157971.P3473186245332457378.a, A003159, A003159.P11089210282787626786.f1, A003159.P11089210282787626786.f2, A003159.P11089210282787626786.a] {features := []}
+  intro n
+  simp only [A248057, Nat.add_sub_cancel]
 
 end A248057
 
@@ -4309,10 +4281,6 @@ namespace A248057
 /-- `2*A003159(Δ[n²])` -/
 def P3820452331052451651.Spec : Prop :=
   ∀ n, P3820452331052451651.a n = A248057 (n + 1)
-
-/-- Found by the tactic `unfold_grind_references`. -/
-theorem P3820452331052451651.correct : P3820452331052451651.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A248057] [A248057.P3820452331052451651.f1, A248057.P3820452331052451651.a, A248057.P14508397276911672393.a] [A003159, A003159.P11089210282787626786.f1, A003159.P11089210282787626786.f2, A003159.P11089210282787626786.a, A157971, A157971.P3473186245332457378.a, A091855, A091855.P1047884060551790839.a]
 
 end A248057
 

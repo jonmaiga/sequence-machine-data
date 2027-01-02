@@ -33,7 +33,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -2002,27 +2001,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A367934.P6497490443013123600
-
-/-!
-# A367936: Lexicographically earliest sequence of distinct positive integers such that the sum of the distinct prime factors of a(n) + a(n + 1) is a composite number.
-
-The programs for A367936, there is no canonical definition to state claims against.
--/
-
-/-! ## A367936.P2419085290262450810
-
-`A316729(A077741(n+1))%14`
--/
-
-namespace A367936.P2419085290262450810
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A316729 (A077741 (n + 1)).toNat) 14
-
-end
-
-end A367936.P2419085290262450810
 
 /-!
 # A367937: Expansion of e.g.f. exp(4*(exp(x) - 1) + 3*x).

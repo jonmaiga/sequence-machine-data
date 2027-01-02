@@ -22,6 +22,7 @@ import Seq.B000.C030
 import Seq.B000.C043
 import Seq.B000.C048
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1958,7 +1959,7 @@ end A375033
 /-!
 # A375034: The difference between the maximum odd exponent and the maximum even exponent in the prime factorization of n, where 0 is assigned to each maximum exponent if no such exponent exists.
 
-The programs for A375034, the canonical program `A375034.P14557958102364292036` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375034 has offset 1).
+The programs for A375034, the canonical program `A375034.P14557958102364292036` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375034 has offset 1).
 
 The definition of A375034 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A375032, A375033, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1967,7 +1968,7 @@ The definition of A375034 is `conditional`: the Lean definition is an OEIS formu
 
 `A375032(n+1)-A375033(n+1)`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A375034
@@ -2247,25 +2248,25 @@ end A375038.P3972953018326334993
 /-!
 # A375039: The maximum exponent in the prime factorization of 2*n-1.
 
-The programs for A375039, the canonical program `A375039.P1824785250283838263` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375039 has offset 1).
+The programs for A375039, the canonical program `A375039.P7228023223969540996` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375039 has offset 1).
 
 The definition of A375039 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051903, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A375039.P1824785250283838263
+/-! ## A375039.P7228023223969540996
 
-`A051903(2*n+1)`
+`A051903(2*(n+1)-1)`
 
 The canonical program, it is in `Seq.B003.C006`.
 -/
 
 namespace A375039
 
-/-- `A051903(2*n+1)` -/
-def P1824785250283838263.Spec : Prop :=
-  ∀ n, P1824785250283838263.a n = A375039 (n + 1)
+/-- `A051903(2*(n+1)-1)` -/
+def P7228023223969540996.Spec : Prop :=
+  ∀ n, P7228023223969540996.a n = A375039 (n + 1)
 
-theorem P1824785250283838263.correct : P1824785250283838263.Spec := by
+theorem P7228023223969540996.correct : P7228023223969540996.Spec := by
   intro n
   simp only [A375039, Nat.add_sub_cancel]
 
@@ -2637,7 +2638,7 @@ def P9658719335552379437.Spec : Prop :=
 
 /-- Found by the tactic `unfold_grind_references`. -/
 theorem P9658719335552379437.correct : P9658719335552379437.Spec := by
-  sequence_tactic Tactics.unfold_grind_references [A375039] [A375039.P9658719335552379437.f1, A375039.P9658719335552379437.a, A375039.P1824785250283838263.a] [A051903, A051903.P2322391309586276104.a, A067132, A067132.P2149404699775634079.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A067029, A067029.P8935409760018782162.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
+  sequence_tactic Tactics.unfold_grind_references [A375039] [A375039.P9658719335552379437.f1, A375039.P9658719335552379437.a, A375039.P7228023223969540996.a] [A051903, A051903.P2322391309586276104.a, A067132, A067132.P2149404699775634079.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A067029, A067029.P8935409760018782162.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
 
 end A375039
 
@@ -7841,7 +7842,7 @@ end A375091.P7533643897791888129
 /-!
 # A375092: Number of permutations p of the multiset {0,0,1,1,2,2,...,n,n} such that p(1) = 0, p(2n+2) = n, and |p(i) - p(i-1)| is always 1 or 2.
 
-The programs for A375092, the canonical program `A375092.P9322626543466846907` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375092 has offset 1).
+The programs for A375092, the canonical program `A375092.P9322626543466846907` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375092 has offset 1).
 
 The definition of A375092 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7850,7 +7851,7 @@ The definition of A375092 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+2x+13x^2+4x^3-5x^4-2x^5-13x^6-x^8+2x^9+x^10)/(1-2x-3x^2-14x^3-21x^4+4x^5+6x^6+4x^7+19x^8+2x^9-4x^10+4x^11-6x^12+2x^13-x^14))`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A375092

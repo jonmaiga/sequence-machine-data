@@ -110,6 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
 import Tactics.Generated.window7_closers_references
@@ -1303,6 +1304,33 @@ namespace A163102
 /-- `∑[a(n-1)+sqrt(2)]²` -/
 def P15751021722579979489.Spec : Prop :=
   ∀ n, P15751021722579979489.a n = (A163102 n : ℝ)
+
+end A163102
+
+/-! ## A163102.P1858510515987064816
+
+`(n+1)*C(n+1, 2)*n`
+-/
+
+namespace A163102.P1858510515987064816
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) * Nat.choose (n + 1) 2 * n
+
+end
+
+end A163102.P1858510515987064816
+
+namespace A163102
+
+/-- `(n+1)*C(n+1, 2)*n` -/
+def P1858510515987064816.Spec : Prop :=
+  ∀ n, (P1858510515987064816.a n : ℤ) = A163102 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1858510515987064816.correct : P1858510515987064816.Spec := by
+  sequence_tactic Tactics.keepers_merged [A163102] [A163102.P1858510515987064816.a, A163102.P18078649972256092389.a] []
 
 end A163102
 

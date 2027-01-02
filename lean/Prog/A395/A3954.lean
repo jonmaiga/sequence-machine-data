@@ -216,21 +216,6 @@ end
 
 end A395406.P9894178367068313829
 
-/-! ## A395406.P5802529516551971139
-
-`A065710(A173279(n+1))%4`
--/
-
-namespace A395406.P5802529516551971139
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A065710 (A173279 (n + 1)).toNat) 4
-
-end
-
-end A395406.P5802529516551971139
-
 /-! ## A395406.P13939903606046837106
 
 `A209318(n)^A209318(A269939(n))`
@@ -1048,32 +1033,6 @@ def P18346761836883339857.Spec : Prop :=
 theorem P18346761836883339857.correct : P18346761836883339857.Spec := by
   intro n
   simp only [A395435, Nat.add_sub_cancel]
-
-end A395435
-
-/-! ## A395435.P2142875766019495104
-
-`A048146(n+1)+∏{p}[n+1, 2]`
--/
-
-namespace A395435.P2142875766019495104
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048146 (n + 1) + ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ)
-
-end
-
-end A395435.P2142875766019495104
-
-namespace A395435
-
-/-- `A048146(n+1)+∏{p}[n+1, 2]` -/
-def P2142875766019495104.Spec : Prop :=
-  ∀ n, P2142875766019495104.a n = A395435 (n + 1)
 
 end A395435
 

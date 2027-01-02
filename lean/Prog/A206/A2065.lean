@@ -5054,21 +5054,6 @@ end A206566.P15891303931746729015
 The programs for A206567, there is no canonical definition to state claims against.
 -/
 
-/-! ## A206567.P14138955075299148983
-
-`A328003(A280544(n))%2`
--/
-
-namespace A206567.P14138955075299148983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A328003 (A280544 n).toNat) 2
-
-end
-
-end A206567.P14138955075299148983
-
 /-! ## A206567.P10059537033734110011
 
 `A056558(A129600(n))^n²`

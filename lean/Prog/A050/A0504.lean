@@ -50,6 +50,7 @@ import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -3832,42 +3833,6 @@ end
 end A050415.P18060133371420016858
 
 /-!
-# A050416: a(1)=a(2)=1, then a(n+1) = floor(a(n)/3) if this is not among 0, a(1), ..., a(n); otherwise a(n+1) = a(n) + a(n-1).
-
-The programs for A050416, there is no canonical definition to state claims against.
--/
-
-/-! ## A050416.P384147455813165216
-
-`A041101(A004906(n+1))%31`
--/
-
-namespace A050416.P384147455813165216
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A041101 (A004906 (n + 1)).toNat) 31
-
-end
-
-end A050416.P384147455813165216
-
-/-! ## A050416.P13793461936095114840
-
-`A041101(A004917(n+1))%31`
--/
-
-namespace A050416.P13793461936095114840
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A041101 (A004917 (n + 1)).toNat) 31
-
-end
-
-end A050416.P13793461936095114840
-
-/-!
 # A050417: Least k such that A050416(k) = n.
 
 The programs for A050417, there is no canonical definition to state claims against.
@@ -4807,7 +4772,7 @@ end A050432.P14211582866033666523
 /-!
 # A050433: Length of longest palindromic subword of (n base 5).
 
-The programs for A050433, the canonical program `A050433.P14682806207402057435` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A050433 has offset 1).
+The programs for A050433, the canonical program `A050433.P14682806207402057435` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A050433 has offset 1).
 
 The definition of A050433 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 625 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4816,7 +4781,7 @@ The definition of A050433 is `conjectured`: the Lean definition is a formula tha
 
 `A399787(A007091(n+1))`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A050433

@@ -6522,21 +6522,6 @@ end A104149.P14107590902878700783
 The programs for A104150, there is no canonical definition to state claims against.
 -/
 
-/-! ## A104150.P14049029660921562469
-
-`(n-a(2))!` with `a(0)=0, a(1)=1, a(2)=1`
--/
-
-namespace A104150.P14049029660921562469
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 1] fun n a =>
-  Nat.factorial ((n : ℤ) - (a 2 : ℤ)).toNat
-
-end
-
-end A104150.P14049029660921562469
-
 /-! ## A104150.P16887854441790387638
 
 `abs(1-n)!-floor(acot(n))`

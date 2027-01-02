@@ -6,12 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A107914: Numbers k that require four iterations of the sigma function to be >= 2*k. -/
-opaque A107914 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A107914.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A107918: Length of continued fraction for the harmonic mean of n and n-th prime. -/
 opaque A107918 : ℕ → ℤ
 
@@ -13020,6 +13014,12 @@ opaque A112006 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A112006.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A112008: Fourth diagonal of second-order Eulerian triangle A008517. Fourth column (m=3) of triangle A112007. -/
+opaque A112008 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A112008.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A112010: Numbers m with even length such that phi(m)=phi(d_1^d_2*d_3^d_4*...* d_(k-1)^d_k) where d_1 d_2 ... d_k is the decimal expansion of m. -/
 opaque A112010 : ℕ → ℤ
 
@@ -14879,6 +14879,12 @@ opaque A112483 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A112483.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A112485: Fifth diagonal of second-order Eulerian triangle A008517. Fifth column (m=4) of triangle A112007. -/
+opaque A112485 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A112485.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A112500: Triangle of column sequences with a certain o.g.f. pattern. -/
 opaque A112500 : ℕ → ℤ
@@ -44585,12 +44591,6 @@ opaque A120942 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A120942.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A120945: Triangle T(n,k) of number of labeled directed multigraphs (with loops), without isolated vertices, with n arrows and k vertices (n = 1,2,.., k = 1..2*n). -/
-opaque A120945 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A120945.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A120946: Least positive k such that Z(n) + k is prime, where Z(n) = 1357986420*(10^(10*n)-1)/(10^10-1). -/
 opaque A120946 : ℕ → ℤ

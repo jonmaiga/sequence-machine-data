@@ -28,7 +28,6 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
@@ -2390,23 +2389,6 @@ end A305423.P2835841222245909831
 The programs for A305424, there is no canonical definition to state claims against.
 -/
 
-/-! ## A305424.P10328385679516374793
-
-`A305422(2*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A305424.P10328385679516374793
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A305422 (2 * n + 1)
-
-end
-
-end A305424.P10328385679516374793
-
 /-! ## A305424.P2946301151645407768
 
 `A305422(2*(n+1)-1)`
@@ -3196,21 +3178,6 @@ end A305432.P1612557362190837997
 
 The programs for A305434, there is no canonical definition to state claims against.
 -/
-
-/-! ## A305434.P7817535265308276847
-
-`A018767(A285713(n))%7`
--/
-
-namespace A305434.P7817535265308276847
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A018767 (A285713 n).toNat) 7
-
-end
-
-end A305434.P7817535265308276847
 
 /-! ## A305434.P15739986407812316486
 

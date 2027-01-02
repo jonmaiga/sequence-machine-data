@@ -10200,21 +10200,6 @@ end A360169.P5622379417785554039
 The programs for A360170, there is no canonical definition to state claims against.
 -/
 
-/-! ## A360170.P13702088889470498099
-
-`A174344(A068613(n))`
--/
-
-namespace A360170.P13702088889470498099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A174344 (A068613 n).toNat
-
-end
-
-end A360170.P13702088889470498099
-
 /-! ## A360170.P13728199377533165703
 
 `A174344(A068609(n))`
@@ -10265,21 +10250,6 @@ end A360170.P1512011559869906829
 
 The programs for A360171, there is no canonical definition to state claims against.
 -/
-
-/-! ## A360171.P5942515447157863008
-
-`A274923(A068613(n))`
--/
-
-namespace A360171.P5942515447157863008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274923 (A068613 n).toNat
-
-end
-
-end A360171.P5942515447157863008
 
 /-! ## A360171.P12347616109576479840
 
@@ -11314,21 +11284,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360189.P3669312434656746348
-
-/-! ## A360189.P7172930234464140231
-
-`A295824(A008289(n+4)²)%4`
--/
-
-namespace A360189.P7172930234464140231
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A295824 (A008289 (n + 4) ^ 2).toNat) 4
-
-end
-
-end A360189.P7172930234464140231
 
 /-! ## A360189.P13389893497411860159
 

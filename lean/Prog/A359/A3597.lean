@@ -1106,27 +1106,6 @@ end
 end A359739.P13960474426765555460
 
 /-!
-# A359740: Maximum number of moves needed by a knight to reach every cell from a fixed position on an n X n X n chessboard, or -1 if it is not possible to reach every square.
-
-The programs for A359740, there is no canonical definition to state claims against.
--/
-
-/-! ## A359740.P7057201163680343913
-
-`n-a(2)` with `a(0)=0, a(1)=-1, a(2)=-1`
--/
-
-namespace A359740.P7057201163680343913
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, -1, -1] fun n a =>
-  (n : ℤ) - a 2
-
-end
-
-end A359740.P7057201163680343913
-
-/-!
 # A359741: Number of n-step self-avoiding walks on a 3D cubic lattice whose end-to-end distance is an integer.
 
 The programs for A359741, there is no canonical definition to state claims against.

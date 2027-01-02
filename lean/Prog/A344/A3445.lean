@@ -23,7 +23,6 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -3651,72 +3650,6 @@ end
 end A344537.P1067100705538097564
 
 /-!
-# A344538: Lexicographically earliest sequence such that |a(n+1)-a(n)| is a cube > 1 and no number occurs twice; a(0) = 0.
-
-The programs for A344538, there is no canonical definition to state claims against.
--/
-
-/-! ## A344538.P17759256566092814418
-
-`A056926(A017066(n))%35`
--/
-
-namespace A344538.P17759256566092814418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056926 (A017066 n).toNat) 35
-
-end
-
-end A344538.P17759256566092814418
-
-/-! ## A344538.P6089697151798799297
-
-`A056926(A008590(n)²)%35`
--/
-
-namespace A344538.P6089697151798799297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A056926 (A008590 n ^ 2).toNat) 35
-
-end
-
-end A344538.P6089697151798799297
-
-/-! ## A344538.P16707919271351159019
-
-`A158393(A158219(2*n+3))%(-35)`
--/
-
-namespace A344538.P16707919271351159019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A158393 (A158219 (2 * n + 3)).toNat) (-35)
-
-end
-
-end A344538.P16707919271351159019
-
-/-! ## A344538.P17829675361834969430
-
-`A224787(A220051(n))%35`
--/
-
-namespace A344538.P17829675361834969430
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A224787 (A220051 n).toNat) 35
-
-end
-
-end A344538.P17829675361834969430
-
-/-!
 # A344543: Lexicographically earliest sequence S of distinct positive terms such that the product of the last k digits of S is even, k being the rightmost digit of a(n).
 
 The programs for A344543, there is no canonical definition to state claims against.
@@ -6276,41 +6209,6 @@ namespace A344575
 /-- `∑{d}[n+1, #^A008683((n+1)/#)²]` -/
 def P7399090778941784999.Spec : Prop :=
   ∀ n, P7399090778941784999.a n = (A344575 (n + 1) : ℚ)
-
-end A344575
-
-/-! ## A344575.P9762864103715566886
-
-`∏{e}[n+1, #+1]+∑{d}[∏{p}[n+1, #], (n+1)/#]-∏{p}[n+1, 2]`
--/
-
-namespace A344575.P9762864103715566886
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f3 n), p
-
-def f4 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), (Nat.factorization (f1 n) p + 1) : ℕ) : ℚ) + (∑ d ∈ Nat.divisors (f2 n), (n + 1 : ℚ) / (d : ℚ) - ((∏ p ∈ Nat.primeFactors (f4 n), 2 : ℕ) : ℚ))
-
-end
-
-end A344575.P9762864103715566886
-
-namespace A344575
-
-/-- `∏{e}[n+1, #+1]+∑{d}[∏{p}[n+1, #], (n+1)/#]-∏{p}[n+1, 2]` -/
-def P9762864103715566886.Spec : Prop :=
-  ∀ n, P9762864103715566886.a n = (A344575 (n + 1) : ℚ)
 
 end A344575
 

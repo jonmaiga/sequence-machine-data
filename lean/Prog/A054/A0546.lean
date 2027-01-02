@@ -6374,24 +6374,6 @@ end
 
 end A054637.P4763585701922189172
 
-/-! ## A054637.P15723677420288587355
-
-`∑[a(A003137(n))]` with `a(0)=0, a(1)=1, a(2)=2`
--/
-
-namespace A054637.P15723677420288587355
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2] fun n f1 =>
-  f1 (A003137 n).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A054637.P15723677420288587355
-
 /-! ## A054637.P17835608832126510101
 
 `∑[A003137(abs(2-n)+2)]`

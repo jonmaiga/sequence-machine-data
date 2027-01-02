@@ -36,6 +36,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
@@ -76,7 +77,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -4304,23 +4304,6 @@ end A257244.P6774018250255782918
 
 The programs for A257245, there is no canonical definition to state claims against.
 -/
-
-/-! ## A257245.P16709023110222925177
-
-`A257244(2*n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A257245.P16709023110222925177
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A257244 (2 * n + 1)
-
-end
-
-end A257245.P16709023110222925177
 
 /-! ## A257245.P16377899801215980768
 

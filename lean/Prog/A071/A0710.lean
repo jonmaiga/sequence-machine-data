@@ -2188,7 +2188,7 @@ end A071016.P16562569900664406994
 /-!
 # A071017: Moebius transform of A002487.
 
-The programs for A071017, the canonical program `A071017.P7489268746479520871` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071017 has offset 0).
+The programs for A071017, the canonical program `A071017.P7489268746479520871` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071017 has offset 0).
 
 The definition of A071017 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2197,7 +2197,7 @@ The definition of A071017 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n+1, A007427(#)*A071018((n+1)/#-1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C000`.
 -/
 
 namespace A071017
@@ -2215,7 +2215,7 @@ end A071017
 /-!
 # A071018: Inverse Moebius transform of A002487.
 
-The programs for A071018, the canonical program `A071018.P12734946586284091472` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071018 has offset 0).
+The programs for A071018, the canonical program `A071018.P12734946586284091472` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071018 has offset 0).
 
 The definition of A071018 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2224,7 +2224,7 @@ The definition of A071018 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n+1, A007306(A025480(#)+1)]`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A071018

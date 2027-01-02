@@ -482,46 +482,17 @@ end A398913
 /-!
 # A398914: a(n) = n * (n + 2) * binomial(2*n + 1, n + 1).
 
-The programs for A398914, the canonical program `A398914.P5120649322330680519` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A398914 has offset 0).
+The programs for A398914, the canonical program `A398914.P15143735534167947314` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A398914 has offset 0).
 
-The definition of A398914 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n+2)*C(2*n+1, n)` (program `A398914.P5120649322330680519`, by `A398914.P5120649322330680519.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A398914 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*(n+2)*C(2*n+1, n+1)` (program `A398914.P15143735534167947314`, by `A398914.P15143735534167947314.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A398914.P5120649322330680519
-
-`n*(n+2)*C(2*n+1, n)`
-
-The canonical program, it is in `Seq.B000.C053`.
--/
-
-namespace A398914
-
-/-- `n*(n+2)*C(2*n+1, n)` -/
-def P5120649322330680519.Spec : Prop :=
-  ∀ n, (P5120649322330680519.a n : ℤ) = A398914 n
-
-theorem P5120649322330680519.correct : P5120649322330680519.Spec := by
-  intro n
-  simp only [A398914]
-
-end A398914
 
 /-! ## A398914.P15143735534167947314
 
 `n*(n+2)*C(2*n+1, n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B000.C053`.
 -/
-
-namespace A398914.P15143735534167947314
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (n + 2) * Nat.choose (2 * n + 1) (n + 1)
-
-end
-
-end A398914.P15143735534167947314
 
 namespace A398914
 
@@ -529,9 +500,9 @@ namespace A398914
 def P15143735534167947314.Spec : Prop :=
   ∀ n, (P15143735534167947314.a n : ℤ) = A398914 n
 
-/-- Found by the tactic `unfold_references`. -/
 theorem P15143735534167947314.correct : P15143735534167947314.Spec := by
-  sequence_tactic Tactics.unfold_references [A398914] [A398914.P15143735534167947314.a, A398914.P5120649322330680519.a] [] {features := ["choose"]}
+  intro n
+  simp only [A398914]
 
 end A398914
 
@@ -679,7 +650,7 @@ def P18171528506002081890.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P18171528506002081890.correct : P18171528506002081890.Spec := by
-  sequence_tactic Tactics.unfold_references [A398914] [A398914.P18171528506002081890.a, A398914.P5120649322330680519.a] [A001700, A001700.P11212155124506223364.a, A002544, A002544.P16587238265721360612.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A398914] [A398914.P18171528506002081890.a, A398914.P15143735534167947314.a] [A001700, A001700.P13563887325105027121.a, A002544, A002544.P16587238265721360612.a] {features := ["choose"]}
 
 end A398914
 
@@ -706,7 +677,7 @@ def P4782896572732314667.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4782896572732314667.correct : P4782896572732314667.Spec := by
-  sequence_tactic Tactics.unfold_references [A398914] [A398914.P4782896572732314667.a, A398914.P5120649322330680519.a] [A001700, A001700.P11212155124506223364.a, A005563, A005563.P13300161655551567421.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A398914] [A398914.P4782896572732314667.a, A398914.P15143735534167947314.a] [A001700, A001700.P13563887325105027121.a, A005563, A005563.P13300161655551567421.a] {features := ["choose"]}
 
 end A398914
 
@@ -871,7 +842,7 @@ def P17444692574132057102.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P17444692574132057102.correct : P17444692574132057102.Spec := by
-  sequence_tactic Tactics.unfold_references [A398914] [A398914.P17444692574132057102.a, A398914.P5120649322330680519.a] [A001700, A001700.P11212155124506223364.a, A008865, A008865.P16699731729816255732.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A398914] [A398914.P17444692574132057102.a, A398914.P15143735534167947314.a] [A001700, A001700.P13563887325105027121.a, A008865, A008865.P16699731729816255732.a] {features := ["choose"]}
 
 end A398914
 
@@ -898,7 +869,7 @@ def P18259282245363868262.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P18259282245363868262.correct : P18259282245363868262.Spec := by
-  sequence_tactic Tactics.unfold_references [A398914] [A398914.P18259282245363868262.a, A398914.P5120649322330680519.a] [A000290, A000290.P12206242496348924484.a, A001700, A001700.P11212155124506223364.a] {features := ["choose"]}
+  sequence_tactic Tactics.unfold_references [A398914] [A398914.P18259282245363868262.a, A398914.P15143735534167947314.a] [A000290, A000290.P12206242496348924484.a, A001700, A001700.P13563887325105027121.a] {features := ["choose"]}
 
 end A398914
 

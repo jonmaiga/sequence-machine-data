@@ -990,21 +990,6 @@ end
 
 end A206714.P18190116179902468779
 
-/-! ## A206714.P16160062458379743641
-
-`A140959(n+1)²%7`
--/
-
-namespace A206714.P16160062458379743641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A140959 (n + 1) ^ 2) 7
-
-end
-
-end A206714.P16160062458379743641
-
 /-!
 # A206715: Numbers matched to polynomials divisible by x^2+1.
 

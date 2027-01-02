@@ -56,6 +56,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -4740,26 +4741,26 @@ theorem P2466535460440526700.correct : P2466535460440526700.Spec := by
 
 end A136017
 
-/-! ## A136017.P3692035290212903829
+/-! ## A136017.P6805627207765725294
 
-`A061037(12*(n+1))`
+`A061037(12*n+10+2)`
 -/
 
-namespace A136017.P3692035290212903829
+namespace A136017.P6805627207765725294
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A061037 (12 * (n + 1))
+  A061037 (12 * n + 10 + 2)
 
 end
 
-end A136017.P3692035290212903829
+end A136017.P6805627207765725294
 
 namespace A136017
 
-/-- `A061037(12*(n+1))` -/
-def P3692035290212903829.Spec : Prop :=
-  ∀ n, P3692035290212903829.a n = A136017 (n + 1)
+/-- `A061037(12*n+10+2)` -/
+def P6805627207765725294.Spec : Prop :=
+  ∀ n, P6805627207765725294.a n = A136017 (n + 1)
 
 end A136017
 
@@ -7251,27 +7252,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A136040.P5596167119940626603
-
-/-! ## A136040.P15195327760631111071
-
-`∑[Δ[A293715(n+1)]]`
--/
-
-namespace A136040.P15195327760631111071
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A293715 (n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A136040.P15195327760631111071
 
 /-! ## A136040.P11678392566094480840
 

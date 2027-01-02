@@ -559,30 +559,6 @@ end
 
 end A104607.P13469882879588137048
 
-/-! ## A104607.P18354088289056673276
-
-`∑[Δ[A054635(∑[n])]]`
--/
-
-namespace A104607.P18354088289056673276
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A054635 (∑ j ∈ Finset.range (n + 1), f3 j)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A104607.P18354088289056673276
-
 /-! ## A104607.P9992459715077956269
 
 `2-A030351(∑[1+n])`
@@ -9684,33 +9660,6 @@ def P7856394666428129801.Spec : Prop :=
 
 end A104679
 
-/-! ## A104679.P6765414373557894599
-
-`252*A001287(n)`
--/
-
-namespace A104679.P6765414373557894599
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  252 * A001287 (n + 10)
-
-end
-
-end A104679.P6765414373557894599
-
-namespace A104679
-
-/-- `252*A001287(n)` -/
-def P6765414373557894599.Spec : Prop :=
-  ∀ n, P6765414373557894599.a n = A104679 n
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P6765414373557894599.correct : P6765414373557894599.Spec := by
-  sequence_tactic Tactics.unfold_references [A104679] [A104679.P6765414373557894599.a, A104679.P17902959647601968710.a] [A001287, A001287.P7309496825709961420.a] {features := ["choose"]}
-
-end A104679
-
 /-! ## A104679.P1727988399910519163
 
 `A000389(n+5)*A000389(n+10)`
@@ -9735,6 +9684,33 @@ def P1727988399910519163.Spec : Prop :=
 /-- Found by the tactic `unfold_references`. -/
 theorem P1727988399910519163.correct : P1727988399910519163.Spec := by
   sequence_tactic Tactics.unfold_references [A104679] [A104679.P1727988399910519163.a, A104679.P17902959647601968710.a] [A000389, A000389.P15450220129395289428.a] {features := ["choose"]}
+
+end A104679
+
+/-! ## A104679.P6765414373557894599
+
+`252*A001287(n)`
+-/
+
+namespace A104679.P6765414373557894599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  252 * A001287 (n + 10)
+
+end
+
+end A104679.P6765414373557894599
+
+namespace A104679
+
+/-- `252*A001287(n)` -/
+def P6765414373557894599.Spec : Prop :=
+  ∀ n, P6765414373557894599.a n = A104679 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P6765414373557894599.correct : P6765414373557894599.Spec := by
+  sequence_tactic Tactics.unfold_references [A104679] [A104679.P6765414373557894599.a, A104679.P17902959647601968710.a] [A001287, A001287.P7309496825709961420.a] {features := ["choose"]}
 
 end A104679
 

@@ -5159,36 +5159,6 @@ end
 
 end A370278.P1088061351347078593
 
-/-! ## A370278.P5059598085621025411
-
-`A015614(A049357(n+4))²%3`
--/
-
-namespace A370278.P5059598085621025411
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A015614 (A049357 (n + 4)).toNat ^ 2) 3
-
-end
-
-end A370278.P5059598085621025411
-
-/-! ## A370278.P2051626157230927580
-
-`A343082(A211018(2*n+5))%2`
--/
-
-namespace A370278.P2051626157230927580
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A343082 (A211018 (2 * n + 5)).toNat) 2
-
-end
-
-end A370278.P2051626157230927580
-
 /-!
 # A370279: Indices of record high values in A370278.
 

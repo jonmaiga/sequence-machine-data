@@ -10451,32 +10451,6 @@ def P4495165601188079050.Spec : Prop :=
 
 end A174396
 
-/-! ## A174396.P17321014683303069593
-
-`∑[a(n-4)]` with `a(0)=1, a(1)=3, a(2)=1, a(3)=3, a(4)=2`
--/
-
-namespace A174396.P17321014683303069593
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 1, 3, 2] fun n f1 =>
-  f1 (n - 4)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A174396.P17321014683303069593
-
-namespace A174396
-
-/-- `∑[a(n-4)]` -/
-def P17321014683303069593.Spec : Prop :=
-  ∀ n, (P17321014683303069593.a n : ℤ) = A174396 (n + 1)
-
-end A174396
-
 /-! ## A174396.P6959209615286780525
 
 `∑[C(2, gcd(4, n+2))]+n`

@@ -6011,50 +6011,46 @@ end A062028
 /-!
 # A062029: Group even numbers into (2), (4,6), (8,10,12), (14,16,18,20), ...; a(n) = product of n-th group.
 
-The programs for A062029, the canonical program `A062029.P12791945871435776065` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A062029 has offset 1).
+The programs for A062029, the canonical program `A062029.P18330782776344346849` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A062029 has offset 1).
 
 The definition of A062029 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A062029.P12791945871435776065
-
-`2^(n+1)*A057003(n+1)`
-
-The canonical program, it is in `Seq.B001.C002`.
--/
-
-namespace A062029
-
-/-- `2^(n+1)*A057003(n+1)` -/
-def P12791945871435776065.Spec : Prop :=
-  ∀ n, P12791945871435776065.a n = A062029 (n + 1)
-
-theorem P12791945871435776065.correct : P12791945871435776065.Spec := by
-  intro n
-  simp only [A062029, Nat.add_sub_cancel]
-
-end A062029
-
 /-! ## A062029.P18330782776344346849
 
 `2^(n+1)*(((n+1)²+n+1)/2)!/(((n+1)²-(n+1))/2)!`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A062029.P18330782776344346849
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 ^ (n + 1) * Nat.factorial (SequenceMachineLib.roundAway (((n + 1) ^ 2 + (n + 1) : ℚ) / 2)).toNat : ℚ) / (Nat.factorial (SequenceMachineLib.roundAway ((((n + 1) ^ 2 : ℤ) - (n + 1 : ℤ) : ℚ) / 2)).toNat : ℚ)
-
-end
-
-end A062029.P18330782776344346849
 
 namespace A062029
 
 /-- `2^(n+1)*(((n+1)²+n+1)/2)!/(((n+1)²-(n+1))/2)!` -/
 def P18330782776344346849.Spec : Prop :=
   ∀ n, P18330782776344346849.a n = (A062029 (n + 1) : ℚ)
+
+end A062029
+
+/-! ## A062029.P12791945871435776065
+
+`2^(n+1)*A057003(n+1)`
+-/
+
+namespace A062029.P12791945871435776065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ (n + 1) : ℤ) * A057003 (n + 1)
+
+end
+
+end A062029.P12791945871435776065
+
+namespace A062029
+
+/-- `2^(n+1)*A057003(n+1)` -/
+def P12791945871435776065.Spec : Prop :=
+  ∀ n, P12791945871435776065.a n = A062029 (n + 1)
 
 end A062029
 
@@ -6078,10 +6074,6 @@ namespace A062029
 /-- `A057003(n+1)*A000079(n+1)` -/
 def P3502190357214503679.Spec : Prop :=
   ∀ n, P3502190357214503679.a n = A062029 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P3502190357214503679.correct : P3502190357214503679.Spec := by
-  sequence_tactic Tactics.unfold_references [A062029] [A062029.P3502190357214503679.a, A062029.P12791945871435776065.a] [A000079, A000079.P10855139691139572931.a, A057003, A057003.P14613228913504739719.a] {features := ["zpow", "choose"]}
 
 end A062029
 
@@ -6128,10 +6120,6 @@ namespace A062029
 /-- `A000051(n+1)*A057003(n+1)-A057003(n+1)` -/
 def P14270646839503990625.Spec : Prop :=
   ∀ n, P14270646839503990625.a n = A062029 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P14270646839503990625.correct : P14270646839503990625.Spec := by
-  sequence_tactic Tactics.unfold_references [A062029] [A062029.P14270646839503990625.a, A062029.P12791945871435776065.a] [A000051, A000051.P14067217022188782580.a, A057003, A057003.P14613228913504739719.a] {features := ["zpow", "choose"]}
 
 end A062029
 

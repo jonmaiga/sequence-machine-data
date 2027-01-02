@@ -40,6 +40,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -9411,21 +9412,6 @@ end A374080.P8715397478470672612
 
 The programs for A374081, there is no canonical definition to state claims against.
 -/
-
-/-! ## A374081.P15499383468378871208
-
-`(A353619(3*(n+1))-A239667(A038702(n+5)+1))%2`
--/
-
-namespace A374081.P15499383468378871208
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A353619 (3 * (n + 1)) - A239667 (A038702 (n + 5) + 1).toNat) 2
-
-end
-
-end A374081.P15499383468378871208
 
 /-! ## A374081.P7420120630536885250
 

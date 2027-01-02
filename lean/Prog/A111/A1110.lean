@@ -518,7 +518,7 @@ end A111006
 /-!
 # A111007: Triangle T(n,m) which contains in row n the rounded ordinate value at abscissa m along the upper rim of the circle with diameter n centered at (n/2, 1).
 
-The programs for A111007, the canonical program `A111007.P10750197142784258135` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111007 has offset 0).
+The programs for A111007, the canonical program `A111007.P10750197142784258135` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111007 has offset 0).
 
 The definition of A111007 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 106 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -646,7 +646,7 @@ end A111007
 
 `A368941(A004247(n))`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A111007
@@ -2260,7 +2260,7 @@ end A111019
 /-!
 # A111020: Indices of Catalan numbers (A000108) that are == 2 mod 3.
 
-The programs for A111020, the canonical program `A111020.P1849780843808022538` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111020 has offset 1).
+The programs for A111020, the canonical program `A111020.P1849780843808022538` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111020 has offset 1).
 
 The definition of A111020 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 768 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2296,7 +2296,7 @@ end A111020
 
 `eq[2, A039970(2*n+1)]`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A111020
@@ -4092,7 +4092,7 @@ end A111036.P10177288122909195826
 /-!
 # A111037: Number of squares plus number of cubes between 10n and 10n+9 (inclusive).
 
-The programs for A111037, the canonical program `A111037.P2009686031977942018` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111037 has offset 0).
+The programs for A111037, the canonical program `A111037.P2009686031977942018` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111037 has offset 0).
 
 The definition of A111037 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A110916, A111025, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4101,7 +4101,7 @@ The definition of A111037 is `conditional`: the Lean definition is an OEIS formu
 
 `A110916(n)+A111025(n)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A111037
@@ -5235,7 +5235,7 @@ def P16195457839564515185.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P16195457839564515185.correct : P16195457839564515185.Spec := by
-  sequence_tactic Tactics.unfold_references [A111046] [A111046.P16195457839564515185.a, A111046.P4495621465565882332.a] [A054735, A054735.P17392456198016609014.a, A135283, A135283.P740554623869463875.a, A135284, A135284.P4928143440831884536.a, A001359, A001359.P8865495035699438537.a, A014574, A014574.P4587706211531852143.a, A077800, A077800.P16009445446139691322.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a, A000010, A000010.P4673923239450215316.a, A063919, A063919.P11181265949704613022.a, A096281, A096281.P9870488552655544131.a, A166597, A166597.P946268539703227290.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A111046] [A111046.P16195457839564515185.a, A111046.P4495621465565882332.a] [A054735, A054735.P17392456198016609014.a, A135283, A135283.P740554623869463875.a, A135284, A135284.P4928143440831884536.a, A001359, A001359.P6694703919863420206.a, A014574, A014574.P4587706211531852143.a, A077800, A077800.P16009445446139691322.a, A129297, A129297.P6596998359982084627.f1, A129297.P6596998359982084627.f2, A129297.P6596998359982084627.a, A000010, A000010.P4673923239450215316.a, A063919, A063919.P11181265949704613022.a, A096281, A096281.P9870488552655544131.a, A166597, A166597.P946268539703227290.a] {features := []}
 
 end A111046
 

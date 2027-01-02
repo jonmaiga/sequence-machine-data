@@ -2328,32 +2328,6 @@ def P16686887926206441376.Spec : Prop :=
 
 end A293227
 
-/-! ## A293227.P3678225497674148094
-
-`∏{p}[n+1, 2]-A008966(n+1)`
--/
-
-namespace A293227.P3678225497674148094
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ p ∈ Nat.primeFactors (f1 n), 2 : ℕ) : ℤ) - A008966 (n + 1)
-
-end
-
-end A293227.P3678225497674148094
-
-namespace A293227
-
-/-- `∏{p}[n+1, 2]-A008966(n+1)` -/
-def P3678225497674148094.Spec : Prop :=
-  ∀ n, P3678225497674148094.a n = A293227 (n + 1)
-
-end A293227
-
 /-! ## A293227.P7005445213519725777
 
 `floor((A387633(1+n)-1)/(n+1))`
@@ -4236,29 +4210,6 @@ namespace A293234
 /-- `∑{#}[n, floor((n+1)/(#+1)²)-floor(n/(#+1)²)]-char[n*(n+2)]` -/
 def P15400263102561853316.Spec : Prop :=
   ∀ n, P15400263102561853316.a n = A293234 (n + 1)
-
-end A293234
-
-/-! ## A293234.P1931128764801281426
-
-`A293235(A003961(n+1))%8`
--/
-
-namespace A293234.P1931128764801281426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A293235 (A003961 (n + 1)).toNat) 8
-
-end
-
-end A293234.P1931128764801281426
-
-namespace A293234
-
-/-- `A293235(A003961(n+1))%8` -/
-def P1931128764801281426.Spec : Prop :=
-  ∀ n, P1931128764801281426.a n = A293234 (n + 1)
 
 end A293234
 

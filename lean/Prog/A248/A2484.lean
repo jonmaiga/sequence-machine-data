@@ -28,7 +28,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -688,35 +687,6 @@ def P8447675986398564391.Spec : Prop :=
 theorem P8447675986398564391.correct : P8447675986398564391.Spec := by
   intro n
   simp only [A248420, Nat.add_sub_cancel]
-
-end A248420
-
-/-! ## A248420.P10862992195769484860
-
-`∑[Δ[A248421(n+5)]]`
--/
-
-namespace A248420.P10862992195769484860
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A248421 (n + 5)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A248420.P10862992195769484860
-
-namespace A248420
-
-/-- `∑[Δ[A248421(n+5)]]` -/
-def P10862992195769484860.Spec : Prop :=
-  ∀ n, P10862992195769484860.a n = A248420 (n + 1)
 
 end A248420
 

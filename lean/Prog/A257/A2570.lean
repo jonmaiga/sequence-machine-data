@@ -10020,24 +10020,6 @@ end
 
 end A257099.P4608443313612408524
 
-/-! ## A257099.P400854004816836328
-
-`∏{p}[n+1, -1]-A316197(ceil(xor(n, n+1)/4))`
--/
-
-namespace A257099.P400854004816836328
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ p ∈ Nat.primeFactors (f1 n), (-1) - A316197 ⌈(Nat.xor n (n + 1) : ℚ) / 4⌉.toNat
-
-end
-
-end A257099.P400854004816836328
-
 /-! ## A257099.P5362409617972965434
 
 `A206076(A124859(n+1))`

@@ -33,7 +33,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
-import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -59,7 +59,7 @@ import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B004.C004
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -7973,7 +7973,7 @@ end A212894
 /-!
 # A212895: Number of (w,x,y,z) with all terms in {0,...,n} and (least gapsize)=2.
 
-The programs for A212895, the canonical program `A212895.P11736727764256027544` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212895 has offset 0).
+The programs for A212895, the canonical program `A212895.P11736727764256027544` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212895 has offset 0).
 
 The definition of A212895 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8005,7 +8005,7 @@ end A212895
 
 `A212897(n)-A212899(n)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212895
@@ -8138,7 +8138,7 @@ end A212895
 /-!
 # A212896: Number of (w,x,y,z) with all terms in {0,...,n} and (least gapsize)<2.
 
-The programs for A212896, the canonical program `A212896.P11639783286541819929` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212896 has offset 0).
+The programs for A212896, the canonical program `A212896.P11639783286541819929` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212896 has offset 0).
 
 The definition of A212896 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8147,7 +8147,7 @@ The definition of A212896 is `conjectured`: the Lean definition is a formula tha
 
 `(n+1)^4-A212897(n)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A212896

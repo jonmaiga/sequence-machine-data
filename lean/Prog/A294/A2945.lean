@@ -50,7 +50,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -5480,36 +5479,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294585.P3539979774469108182
-
-/-! ## A294585.P3695277249177634063
-
-`A351870(A283674(n))%18`
--/
-
-namespace A294585.P3695277249177634063
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351870 (A283674 n).toNat) 18
-
-end
-
-end A294585.P3695277249177634063
-
-/-! ## A294585.P10098782242738091229
-
-`A351870(A294758(n))%18`
--/
-
-namespace A294585.P10098782242738091229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A351870 (A294758 n).toNat) 18
-
-end
-
-end A294585.P10098782242738091229
 
 /-!
 # A294586: Expansion of Product_{k>=1} 1/(1 - k^2*x^k)^(k^2).

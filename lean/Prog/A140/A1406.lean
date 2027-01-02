@@ -17,6 +17,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -14986,33 +14987,6 @@ def P6821184278077143935.Spec : Prop :=
 theorem P6821184278077143935.correct : P6821184278077143935.Spec := by
   intro n
   simp only [A140653, Nat.add_sub_cancel]
-
-end A140653
-
-/-! ## A140653.P14237192527665317586
-
-`char[A193732(floor(n/a(2)))]` with `a(0)=-1, a(1)=0, a(2)=2`
--/
-
-namespace A140653.P14237192527665317586
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [-1, 0, 2] fun n f1 =>
-  A193732 ⌊(n : ℚ) / (f1 2 : ℚ)⌋.toNat
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f1 j = (n : ℤ) then 1 else 0
-
-end
-
-end A140653.P14237192527665317586
-
-namespace A140653
-
-/-- `char[A193732(floor(n/a(2)))]` -/
-def P14237192527665317586.Spec : Prop :=
-  ∀ n, (P14237192527665317586.a n : ℤ) = A140653 (n + 1)
 
 end A140653
 

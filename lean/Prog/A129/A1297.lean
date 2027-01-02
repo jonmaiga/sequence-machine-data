@@ -7921,7 +7921,7 @@ end A129755
 /-!
 # A129756: Repetitions of odd numbers four times.
 
-The programs for A129756, the canonical program `A129756.P177371408475453503` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129756 has offset 0).
+The programs for A129756, the canonical program `A129756.P177371408475453503` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129756 has offset 0).
 
 The definition of A129756 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7930,7 +7930,7 @@ The definition of A129756 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1+2*floor(n/4)`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129756
@@ -8415,7 +8415,7 @@ end A129756
 /-!
 # A129757: a(n) = ceiling((2^n + 1 - 2*floor(2^(n/2)))/2).
 
-The programs for A129757, the canonical program `A129757.P2167394274768752537` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129757 has offset 1).
+The programs for A129757, the canonical program `A129757.P2167394274768752537` is in `Seq.B000.C023`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A129757 has offset 1).
 
 The definition of A129757 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ceil((2^(n+1)+1-2*floor(2^((n+1)/2)))/2)` (program `A129757.P2167394274768752537`, by `A129757.P2167394274768752537.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8424,7 +8424,7 @@ The definition of A129757 is `verified`: the Lean definition is proven equivalen
 
 `ceil((2^(n+1)+1-2*floor(2^((n+1)/2)))/2)`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C023`.
 -/
 
 namespace A129757
@@ -12204,7 +12204,7 @@ def P1562575147848975584.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1562575147848975584.correct : P1562575147848975584.Spec := by
-  sequence_tactic Tactics.unfold_references [A129780] [A129780.P1562575147848975584.a, A129780.P84992319018896243.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001359, A001359.P8865495035699438537.a, A129781, A129781.P14667007780721229883.a, A006512, A006512.P8157243218962949380.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a] {features := []}
+  sequence_tactic Tactics.unfold_references [A129780] [A129780.P1562575147848975584.a, A129780.P84992319018896243.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001359, A001359.P6694703919863420206.a, A129781, A129781.P14667007780721229883.a, A006512, A006512.P8157243218962949380.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a] {features := []}
 
 end A129780
 
@@ -12498,7 +12498,7 @@ def P6452743092961038199.Spec : Prop :=
 
 /-- Found by the tactic `keepers_merged_references`. -/
 theorem P6452743092961038199.correct : P6452743092961038199.Spec := by
-  sequence_tactic Tactics.keepers_merged_references [A129781] [A129781.P6452743092961038199.a, A129781.P14667007780721229883.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006512, A006512.P8157243218962949380.a, A129780, A129780.P84992319018896243.a, A001359, A001359.P8865495035699438537.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a]
+  sequence_tactic Tactics.keepers_merged_references [A129781] [A129781.P6452743092961038199.a, A129781.P14667007780721229883.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006512, A006512.P8157243218962949380.a, A129780, A129780.P84992319018896243.a, A001359, A001359.P6694703919863420206.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a]
 
 end A129781
 

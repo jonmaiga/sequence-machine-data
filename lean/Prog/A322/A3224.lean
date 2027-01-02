@@ -11593,21 +11593,6 @@ end
 
 end A322494.P15114869996169964539
 
-/-! ## A322494.P12410576864831483019
-
-`A079383(A219924(n))%9`
--/
-
-namespace A322494.P12410576864831483019
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A079383 (A219924 n).toNat) 9
-
-end
-
-end A322494.P12410576864831483019
-
 /-!
 # A322495: Number of tilings of an n X n square using V (2m+1)-ominoes (m >= 0) in standard orientation.
 

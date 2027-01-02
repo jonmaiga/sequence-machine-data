@@ -59,7 +59,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
-import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C004
@@ -3460,21 +3459,6 @@ end A241422
 
 The programs for A241424, there is no canonical definition to state claims against.
 -/
-
-/-! ## A241424.P12766082396587876325
-
-`A293227(A127976(n+1))%4`
--/
-
-namespace A241424.P12766082396587876325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A293227 (A127976 (n + 1)).toNat) 4
-
-end
-
-end A241424.P12766082396587876325
 
 /-! ## A241424.P14791875453048062230
 

@@ -5911,21 +5911,6 @@ end A022827.P14922425769830246416
 The programs for A022828, there is no canonical definition to state claims against.
 -/
 
-/-! ## A022828.P13558671845670065941
-
-`A369433(A345168(n+1))%3`
--/
-
-namespace A022828.P13558671845670065941
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A369433 (A345168 (n + 1)).toNat) 3
-
-end
-
-end A022828.P13558671845670065941
-
 /-! ## A022828.P4245125428339642904
 
 `A105700(A049916(n+1)+1-n)`
@@ -12721,27 +12706,31 @@ end A022851
 /-!
 # A022852: Integer nearest n * e, where e is the natural log base.
 
-The programs for A022852, the canonical program `A022852.P4440263258004053212` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A022852 has offset 0).
+The programs for A022852, the canonical program `A022852.P2742406941007305851` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A022852 has offset 0).
 
-The definition of A022852 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A022852 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A022852.P4440263258004053212
+/-! ## A022852.P6755990526638578633
 
-`round(n*e)`
-
-The canonical program, it is in `Seq.B000.C005`.
+`round(e*n)`
 -/
+
+namespace A022852.P6755990526638578633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway (Real.exp 1 * (n : ℝ))
+
+end
+
+end A022852.P6755990526638578633
 
 namespace A022852
 
-/-- `round(n*e)` -/
-def P4440263258004053212.Spec : Prop :=
-  ∀ n, P4440263258004053212.a n = A022852 n
-
-theorem P4440263258004053212.correct : P4440263258004053212.Spec := by
-  intro n
-  simp only [A022852]
+/-- `round(e*n)` -/
+def P6755990526638578633.Spec : Prop :=
+  ∀ n, P6755990526638578633.a n = A022852 n
 
 end A022852
 
@@ -12774,26 +12763,19 @@ end A022852
 /-! ## A022852.P2742406941007305851
 
 `fp[(n+1)*((n+1)/(n+2))^(n+2)]`
+
+The canonical program, it is in `Seq.B000.C005`.
 -/
-
-namespace A022852.P2742406941007305851
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) * ((n + 1 : ℚ) / (n + 2 : ℚ)) ^ (n + 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (n : ℚ) < f1 j) 0
-
-end
-
-end A022852.P2742406941007305851
 
 namespace A022852
 
 /-- `fp[(n+1)*((n+1)/(n+2))^(n+2)]` -/
 def P2742406941007305851.Spec : Prop :=
   ∀ n, (P2742406941007305851.a n : ℤ) = A022852 n
+
+theorem P2742406941007305851.correct : P2742406941007305851.Spec := by
+  intro n
+  simp only [A022852]
 
 end A022852
 

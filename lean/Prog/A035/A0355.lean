@@ -199,29 +199,6 @@ end
 
 end A035500.P15304475752643265833
 
-/-! ## A035500.P9451444228220184832
-
-`comp[comp[A035490(n+1)]]`
--/
-
-namespace A035500.P9451444228220184832
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035490 (n + 1)
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f2 j ≠ (x : ℤ)) n
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n
-
-end
-
-end A035500.P9451444228220184832
-
 /-! ## A035500.P6378090134012951336
 
 `eq[A035490(A035485(n)), A118759(n)]`

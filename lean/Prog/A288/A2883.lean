@@ -10026,21 +10026,6 @@ end
 
 end A288387.P9287914202982347788
 
-/-! ## A288387.P17058530273576777677
-
-`(A117707(A198261(n))^7)%9`
--/
-
-namespace A288387.P17058530273576777677
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A117707 (A198261 n).toNat ^ 7) 9
-
-end
-
-end A288387.P17058530273576777677
-
 /-!
 # A288388: Number of Dyck paths of semilength n such that the number of peaks in each level is a Fibonacci number.
 

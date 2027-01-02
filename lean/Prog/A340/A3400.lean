@@ -8101,7 +8101,7 @@ end A340082
 /-!
 # A340083: a(n) = (n-1) / gcd(n-1, A003958(n)).
 
-The programs for A340083, the canonical program `A340083.P188478940144942709` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340083 has offset 1).
+The programs for A340083, the canonical program `A340083.P188478940144942709` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340083 has offset 1).
 
 The definition of A340083 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A340081, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -8110,7 +8110,7 @@ The definition of A340083 is `conditional`: the Lean definition is an OEIS formu
 
 `n/A340081(n+1)`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A340083
@@ -8310,7 +8310,7 @@ end A340083
 /-!
 # A340084: a(n) = gcd(n-1, A336466(n)); Odd part of A340081(n).
 
-The programs for A340084, the canonical program `A340084.P17512865495283900918` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340084 has offset 1).
+The programs for A340084, the canonical program `A340084.P17512865495283900918` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340084 has offset 1).
 
 The definition of A340084 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336466, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -8319,7 +8319,7 @@ The definition of A340084 is `conditional`: the Lean definition is an OEIS formu
 
 `gcd(n, A336466(n+1))`
 
-The canonical program, it is in `Seq.B006.C002`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A340084

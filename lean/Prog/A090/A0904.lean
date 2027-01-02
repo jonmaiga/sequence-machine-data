@@ -58,7 +58,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -411,21 +410,6 @@ end A090401
 
 The programs for A090402, there is no canonical definition to state claims against.
 -/
-
-/-! ## A090402.P11704263998356473746
-
-`A325357(A174449(n))%5`
--/
-
-namespace A090402.P11704263998356473746
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A325357 (A174449 n).toNat) 5
-
-end
-
-end A090402.P11704263998356473746
 
 /-! ## A090402.P7923879665980335358
 

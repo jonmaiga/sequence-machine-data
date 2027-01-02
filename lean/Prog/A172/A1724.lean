@@ -62,7 +62,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -10434,7 +10433,7 @@ end A172480.P12845231244216956073
 /-!
 # A172481: a(n) = (3*n*2^n+2^(n+4)+2*(-1)^n)/18.
 
-The programs for A172481, the canonical program `A172481.P6759869960663341763` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172481 has offset 0).
+The programs for A172481, the canonical program `A172481.P6759869960663341763` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A172481 has offset 0).
 
 The definition of A172481 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A172481.anchor (n : ℕ) : (A172481 n : ℚ) = ((3 * n * 2 ^ n + 2 ^ (n + 4) : ℤ) + 2 * (-1) ^ n : ℚ) / 18` in `Proof.A172.A172481`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10535,7 +10534,7 @@ end A172481
 
 `(3*n*2^n+2^(n+4)+2*(-1)^n)/18`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A172481

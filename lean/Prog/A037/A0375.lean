@@ -51,7 +51,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B003.C001
-import Seq.B007.C001
+import Seq.B006.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C011
 import Seq.Opaque.C012

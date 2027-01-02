@@ -9952,7 +9952,7 @@ end A064578
 /-!
 # A064579: Inverse permutation to A054082.
 
-The programs for A064579, the canonical program `A064579.P6357362564671584677` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064579 has offset 1).
+The programs for A064579, the canonical program `A064579.P6357362564671584677` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064579 has offset 1).
 
 The definition of A064579 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8090 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9987,7 +9987,7 @@ end A064579
 
 `A064786(A054082(A064786(n+1)))`
 
-The canonical program, it is in `Seq.B005.C000`.
+The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A064579

@@ -12486,36 +12486,6 @@ theorem P1697703857585942970.correct : P1697703857585942970.Spec := by
 
 end A131452
 
-/-! ## A131452.P4297854920377762425
-
-`∑[a(n-3)]-n` with `a(0)=0, a(1)=3, a(2)=0, a(3)=4`
--/
-
-namespace A131452.P4297854920377762425
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 3, 0, 4] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - (n : ℤ)
-
-end
-
-end A131452.P4297854920377762425
-
-namespace A131452
-
-/-- `∑[a(n-3)]-n` -/
-def P4297854920377762425.Spec : Prop :=
-  ∀ n, P4297854920377762425.a n = A131452 n
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P4297854920377762425.correct : P4297854920377762425.Spec := by
-  sequence_tactic Tactics.keepers_merged [A131452] [A131452.P4297854920377762425.f1, A131452.P4297854920377762425.a, A131452.P1215932315928028951.a] []
-
-end A131452
-
 /-! ## A131452.P9814226381245244487
 
 `n-Δ[a(n-3)-(n-3)]` with `a(0)=1, a(1)=1, a(2)=0`
@@ -16987,29 +16957,6 @@ theorem P15355810054103580021.correct : P15355810054103580021.Spec := by
 
 end A131479
 
-/-! ## A131479.P14831350435010475492
-
-`4*A011863(n)`
--/
-
-namespace A131479.P14831350435010475492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * A011863 n
-
-end
-
-end A131479.P14831350435010475492
-
-namespace A131479
-
-/-- `4*A011863(n)` -/
-def P14831350435010475492.Spec : Prop :=
-  ∀ n, P14831350435010475492.a n = A131479 n
-
-end A131479
-
 /-! ## A131479.P1062414686209922202
 
 `A007590(n)*A000982(n)`
@@ -17303,6 +17250,29 @@ def P886312444495390839.Spec : Prop :=
 /-- Found by the tactic `floor_residues_references`. -/
 theorem P886312444495390839.correct : P886312444495390839.Spec := by
   sequence_tactic Tactics.floor_residues_references [A131479] [A131479.P886312444495390839.a, A131479.P2960064825643267612.a] [A212714, A212714.P1515048965482107800.a]
+
+end A131479
+
+/-! ## A131479.P14831350435010475492
+
+`4*A011863(n)`
+-/
+
+namespace A131479.P14831350435010475492
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 * A011863 n
+
+end
+
+end A131479.P14831350435010475492
+
+namespace A131479
+
+/-- `4*A011863(n)` -/
+def P14831350435010475492.Spec : Prop :=
+  ∀ n, P14831350435010475492.a n = A131479 n
 
 end A131479
 

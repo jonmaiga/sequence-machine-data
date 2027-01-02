@@ -53,7 +53,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
-import Seq.B002.C001
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -2722,24 +2721,6 @@ end A301336
 
 The programs for A301337, there is no canonical definition to state claims against.
 -/
-
-/-! ## A301337.P2824546675231117680
-
-`∑[a(n-6)]+n` with `a(0)=1, a(1)=-1, a(2)=0, a(3)=-1, a(4)=-1, a(5)=0, a(6)=0, a(7)=-1, a(8)=1`
--/
-
-namespace A301337.P2824546675231117680
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, -1, 0, -1, -1, 0, 0, -1, 1] fun n f1 =>
-  f1 (n - 6)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + (n : ℤ)
-
-end
-
-end A301337.P2824546675231117680
 
 /-! ## A301337.P1317220680052129404
 

@@ -65,7 +65,7 @@ import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
-import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -5699,6 +5699,32 @@ def P15004165905384940722.Spec : Prop :=
 /-- Found by the tactic `generating_function`. -/
 theorem P15004165905384940722.correct : P15004165905384940722.Spec := by
   sequence_tactic Tactics.generating_function [A052531] [A052531.P15004165905384940722.a, A052531.P18426066918128371194.a] [] {numerator := [2, -2, -1], denominator := [1, -2, -1, 2], expansion := "canonical", seeds := 2, shifts := [1, 2], features := []}
+
+end A052531
+
+/-! ## A052531.P5865172601746014425
+
+`∑{#}[n, C(n, #)+(-1)^(n-#)]`
+-/
+
+namespace A052531.P5865172601746014425
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), ((Nat.choose n k : ℚ) + (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ))
+
+end
+
+end A052531.P5865172601746014425
+
+namespace A052531
+
+/-- `∑{#}[n, C(n, #)+(-1)^(n-#)]` -/
+def P5865172601746014425.Spec : Prop :=
+  ∀ n, P5865172601746014425.a n = (A052531 n : ℚ)
 
 end A052531
 

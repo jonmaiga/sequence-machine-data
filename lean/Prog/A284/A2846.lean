@@ -3375,25 +3375,25 @@ end A284623.P10386501117286596045
 /-!
 # A284624: Positions of 1 in A284749.
 
-The programs for A284624, the canonical program `A284624.P10333445182018701270` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284624 has offset 1).
+The programs for A284624, the canonical program `A284624.P2896802919534284164` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284624 has offset 1).
 
 The definition of A284624 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A284624.P10333445182018701270
+/-! ## A284624.P2896802919534284164
 
-`floor(n*ϕ)+2*(n+1)`
+`floor(n*ϕ)+2*n+2`
 
 The canonical program, it is in `Seq.B000.C043`.
 -/
 
 namespace A284624
 
-/-- `floor(n*ϕ)+2*(n+1)` -/
-def P10333445182018701270.Spec : Prop :=
-  ∀ n, P10333445182018701270.a n = A284624 (n + 1)
+/-- `floor(n*ϕ)+2*n+2` -/
+def P2896802919534284164.Spec : Prop :=
+  ∀ n, P2896802919534284164.a n = A284624 (n + 1)
 
-theorem P10333445182018701270.correct : P10333445182018701270.Spec := by
+theorem P2896802919534284164.correct : P2896802919534284164.Spec := by
   intro n
   simp only [A284624, Nat.add_sub_cancel]
 
@@ -5154,29 +5154,6 @@ namespace A284630
 /-- `n--a(n-2)%n` -/
 def P6249642181398378881.Spec : Prop :=
   ∀ n, P6249642181398378881.a n = A284630 (n + 1)
-
-end A284630
-
-/-! ## A284630.P5395216597740703018
-
-`n-(1-a(n-2)-1)%n` with `a(0)=1, a(1)=2`
--/
-
-namespace A284630.P5395216597740703018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  (n : ℤ) - Int.tmod (1 - a (n - 2) - 1) (n : ℤ)
-
-end
-
-end A284630.P5395216597740703018
-
-namespace A284630
-
-/-- `n-(1-a(n-2)-1)%n` -/
-def P5395216597740703018.Spec : Prop :=
-  ∀ n, P5395216597740703018.a n = A284630 (n + 1)
 
 end A284630
 
@@ -14589,7 +14566,7 @@ end A284691.P12568314025246249025
 /-!
 # A284694: Least prime number appearing in the prime tower factorization of n (when n > 1); a(1) = 1.
 
-The programs for A284694, the canonical program `A284694.P15350367335971207296` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284694 has offset 1).
+The programs for A284694, the canonical program `A284694.P15350367335971207296` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284694 has offset 1).
 
 The definition of A284694 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14621,7 +14598,7 @@ end A284694
 
 `A020639(∏{p}[n+1, #*val(n+1, #)])`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A284694

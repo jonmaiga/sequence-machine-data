@@ -67,7 +67,6 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C003
-import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -5392,27 +5391,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A356677.P1686717951420490327
-
-/-! ## A356677.P3618970615252367717
-
-`lt[A000586(n), A326031(n)]%3`
--/
-
-namespace A356677.P3618970615252367717
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000586 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A326031 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n % 3
-
-end
-
-end A356677.P3618970615252367717
 
 /-!
 # A356678: The lexicographically earliest infinite squarefree sequence of nonnegative integers that starts with 2.

@@ -1661,46 +1661,17 @@ end A372714
 /-!
 # A372715: a(n) = tau(3*n-2) = A000005(3*n-2).
 
-The programs for A372715, the canonical program `A372715.P12208428737339877040` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A372715 has offset 1).
+The programs for A372715, the canonical program `A372715.P105222306517004428` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A372715 has offset 1).
 
-The definition of A372715 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000005(3*n+1)` (program `A372715.P12208428737339877040`, by `A372715.P12208428737339877040.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A372715 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000005(3*(n+1)-2)` (program `A372715.P105222306517004428`, by `A372715.P105222306517004428.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
-
-/-! ## A372715.P12208428737339877040
-
-`A000005(3*n+1)`
-
-The canonical program, it is in `Seq.B004.C004`.
--/
-
-namespace A372715
-
-/-- `A000005(3*n+1)` -/
-def P12208428737339877040.Spec : Prop :=
-  ∀ n, P12208428737339877040.a n = A372715 (n + 1)
-
-theorem P12208428737339877040.correct : P12208428737339877040.Spec := by
-  intro n
-  simp only [A372715, Nat.add_sub_cancel]
-
-end A372715
 
 /-! ## A372715.P105222306517004428
 
 `A000005(3*(n+1)-2)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B004.C004`.
 -/
-
-namespace A372715.P105222306517004428
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000005 (3 * (n + 1) - 2)
-
-end
-
-end A372715.P105222306517004428
 
 namespace A372715
 
@@ -1708,9 +1679,9 @@ namespace A372715
 def P105222306517004428.Spec : Prop :=
   ∀ n, P105222306517004428.a n = A372715 (n + 1)
 
-/-- Found by the tactic `keepers_merged`. -/
 theorem P105222306517004428.correct : P105222306517004428.Spec := by
-  sequence_tactic Tactics.keepers_merged [A372715] [A372715.P105222306517004428.a, A372715.P12208428737339877040.a] []
+  intro n
+  simp only [A372715, Nat.add_sub_cancel]
 
 end A372715
 

@@ -48,6 +48,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
@@ -3472,21 +3473,6 @@ end A214179.P11654517630861829881
 
 The programs for A214180, there is no canonical definition to state claims against.
 -/
-
-/-! ## A214180.P13107667394317257419
-
-`A014963(A007318(A038371(n)))%4`
--/
-
-namespace A214180.P13107667394317257419
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A014963 (A007318 (A038371 n).toNat).toNat) 4
-
-end
-
-end A214180.P13107667394317257419
 
 /-! ## A214180.P17172375712487164905
 

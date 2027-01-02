@@ -1591,21 +1591,6 @@ end A333623
 The programs for A333624, there is no canonical definition to state claims against.
 -/
 
-/-! ## A333624.P2675696683364988133
-
-`A153006(A005783(n+1))%3`
--/
-
-namespace A333624.P2675696683364988133
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A153006 (A005783 (n + 1)).toNat) 3
-
-end
-
-end A333624.P2675696683364988133
-
 /-! ## A333624.P3878757363737081262
 
 `A060571(2*A327963(3*(n+1)))`

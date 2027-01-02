@@ -6,6 +6,18 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
+/-- A052415: Number of n-crossing hyperbolic knots having symmetry group D1. -/
+opaque A052415 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A052415.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A052417: Number of n-crossing hyperbolic knots having symmetry group D3. -/
+opaque A052417 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A052417.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A052418: Number of n-crossing hyperbolic knots having symmetry group D4. -/
 opaque A052418 : ℕ → ℤ
 
@@ -21425,12 +21437,6 @@ opaque A058742 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A058742.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A058743: McKay-Thompson series of class 69A for Monster. -/
-opaque A058743 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A058743.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A058745: McKay-Thompson series of class 70B for Monster. -/
 opaque A058745 : ℕ → ℤ
@@ -50994,6 +51000,12 @@ opaque A068178 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A068178.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A068181: a(n)=-1/b(2n) where 1/(e^y-e^(y/3))= sum(i=-1,inf,b(i)*y^i). -/
+opaque A068181 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A068181.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A068183: Largest number without decimal digits equal to 1 whose product of digits gives n!. -/
 opaque A068183 : ℕ → ℤ
 
@@ -59993,16 +60005,4 @@ opaque A071302 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A071302.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A071303: 1/2 times the number of n X n 0..3 matrices M with MM' mod 4 = I, where M' is the transpose of M and I is the n X n identity matrix. -/
-opaque A071303 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A071303.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A071304: a(n) = (1/2) * (number of n X n 0..4 matrices M with MM' mod 5 = I, where M' is the transpose of M and I is the n X n identity matrix). -/
-opaque A071304 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A071304.provenance : SequenceMachineLib.Provenance := .undefined
 

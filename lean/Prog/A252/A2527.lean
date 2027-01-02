@@ -7051,36 +7051,6 @@ end
 
 end A252781.P1414569135008886412
 
-/-! ## A252781.P9457341069319878782
-
-`A124107(n+1)%57`
--/
-
-namespace A252781.P9457341069319878782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A124107 (n + 1)) 57
-
-end
-
-end A252781.P9457341069319878782
-
-/-! ## A252781.P14483753333183169539
-
-`A282782(n+2)%98`
--/
-
-namespace A252781.P14483753333183169539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A282782 (n + 2)) 98
-
-end
-
-end A252781.P14483753333183169539
-
 /-! ## A252781.P397959529827517991
 
 `record[gcd(n+1, A324435(n))]`

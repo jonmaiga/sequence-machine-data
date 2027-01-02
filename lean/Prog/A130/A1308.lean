@@ -65,7 +65,7 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B004.C004
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
@@ -4992,32 +4992,6 @@ namespace A130823
 /-- `2+a(n-3)` -/
 def P17857865839217931514.Spec : Prop :=
   ∀ n, (P17857865839217931514.a n : ℤ) = A130823 (n + 1)
-
-end A130823
-
-/-! ## A130823.P6254041637711904865
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=2`
--/
-
-namespace A130823.P6254041637711904865
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 2] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A130823.P6254041637711904865
-
-namespace A130823
-
-/-- `∑[a(n-3)]` -/
-def P6254041637711904865.Spec : Prop :=
-  ∀ n, (P6254041637711904865.a n : ℤ) = A130823 (n + 1)
 
 end A130823
 

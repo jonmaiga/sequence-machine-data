@@ -1456,7 +1456,7 @@ end A387319
 /-!
 # A387325: Self-inverse permutation of the nonnegative integers, by swapping and converting the head and tail parts of n in binary and using the rightmost 0-bit as their separator.
 
-The programs for A387325, the canonical program `A387325.P12366465277394037670` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387325 has offset 0).
+The programs for A387325, the canonical program `A387325.P12366465277394037670` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387325 has offset 0).
 
 The definition of A387325 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 666 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1465,7 +1465,7 @@ The definition of A387325 is `conjectured`: the Lean definition is a formula tha
 
 `A117303(n+1)-1`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A387325

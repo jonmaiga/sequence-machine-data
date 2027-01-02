@@ -53,7 +53,6 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C001
 import Seq.B002.C002
@@ -104,6 +103,8 @@ import Tactics.Generated.floor_residues
 import Tactics.Generated.floor_residues_references
 import Tactics.Generated.keepers_merged_references
 import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_grind
+import Tactics.Generated.unfold_grind_references
 import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
@@ -2601,21 +2602,6 @@ end A257813.P17611138969431578054
 
 The programs for A257814, there is no canonical definition to state claims against.
 -/
-
-/-! ## A257814.P7620280820221906003
-
-`A249517(n+3)%57`
--/
-
-namespace A257814.P7620280820221906003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A249517 (n + 3)) 57
-
-end
-
-end A257814.P7620280820221906003
 
 /-! ## A257814.P14654522868591894154
 
@@ -7983,50 +7969,50 @@ end A257887.P9895442108675842290
 /-!
 # A257888: Number of nonintersecting (or self-avoiding) rook paths of length 2n+2 joining opposite corners of an n X n grid.
 
-The programs for A257888, the canonical program `A257888.P17485197680427452743` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257888 has offset 3).
+The programs for A257888, the canonical program `A257888.P10724858613544846697` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257888 has offset 3).
 
 The definition of A257888 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A257888.P17485197680427452743
-
-`4*A002055(n+5)`
-
-The canonical program, it is in `Seq.B001.C011`.
--/
-
-namespace A257888
-
-/-- `4*A002055(n+5)` -/
-def P17485197680427452743.Spec : Prop :=
-  ∀ n, P17485197680427452743.a n = A257888 (n + 3)
-
-theorem P17485197680427452743.correct : P17485197680427452743.Spec := by
-  intro n
-  simp only [A257888, Nat.add_sub_cancel]
-
-end A257888
-
 /-! ## A257888.P10724858613544846697
 
 `2*(n+2)*C(2*(n+3)-2, n)`
+
+The canonical program, it is in `Seq.B000.C040`.
 -/
-
-namespace A257888.P10724858613544846697
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 2) * Nat.choose ((2 * (n + 3) : ℤ) - 2).toNat n
-
-end
-
-end A257888.P10724858613544846697
 
 namespace A257888
 
 /-- `2*(n+2)*C(2*(n+3)-2, n)` -/
 def P10724858613544846697.Spec : Prop :=
   ∀ n, (P10724858613544846697.a n : ℤ) = A257888 (n + 3)
+
+theorem P10724858613544846697.correct : P10724858613544846697.Spec := by
+  intro n
+  simp only [A257888, Nat.add_sub_cancel]
+
+end A257888
+
+/-! ## A257888.P17485197680427452743
+
+`4*A002055(n+5)`
+-/
+
+namespace A257888.P17485197680427452743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 * A002055 (n + 5)
+
+end
+
+end A257888.P17485197680427452743
+
+namespace A257888
+
+/-- `4*A002055(n+5)` -/
+def P17485197680427452743.Spec : Prop :=
+  ∀ n, P17485197680427452743.a n = A257888 (n + 3)
 
 end A257888
 
@@ -8074,6 +8060,10 @@ namespace A257888
 def P148306032107432958.Spec : Prop :=
   ∀ n, P148306032107432958.a n = A257888 (n + 3)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P148306032107432958.correct : P148306032107432958.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A257888] [A257888.P148306032107432958.a, A257888.P10724858613544846697.a] [A006659, A006659.P17029999458645631274.a]
+
 end A257888
 
 /-! ## A257888.P9400549081977926610
@@ -8119,6 +8109,10 @@ namespace A257888
 /-- `2*(n+2)*A002694(n+2)` -/
 def P16247876590415218407.Spec : Prop :=
   ∀ n, P16247876590415218407.a n = A257888 (n + 3)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16247876590415218407.correct : P16247876590415218407.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A257888] [A257888.P16247876590415218407.a, A257888.P10724858613544846697.a] [A002694, A002694.P4701693230279570942.a]
 
 end A257888
 
@@ -8224,6 +8218,10 @@ namespace A257888
 def P8343420752236435688.Spec : Prop :=
   ∀ n, P8343420752236435688.a n = A257888 (n + 3)
 
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P8343420752236435688.correct : P8343420752236435688.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A257888] [A257888.P8343420752236435688.f1, A257888.P8343420752236435688.a, A257888.P10724858613544846697.a] [A002694, A002694.P4701693230279570942.a, A028552, A028552.P13982725828206412774.a]
+
 end A257888
 
 /-! ## A257888.P17863401781681144446
@@ -8269,6 +8267,10 @@ namespace A257888
 /-- `A002694(n+2)*A005843(n+2)` -/
 def P16011649057468133252.Spec : Prop :=
   ∀ n, P16011649057468133252.a n = A257888 (n + 3)
+
+/-- Found by the tactic `unfold_grind_references`. -/
+theorem P16011649057468133252.correct : P16011649057468133252.Spec := by
+  sequence_tactic Tactics.unfold_grind_references [A257888] [A257888.P16011649057468133252.a, A257888.P10724858613544846697.a] [A002694, A002694.P4701693230279570942.a, A005843, A005843.P3167286115683555970.a]
 
 end A257888
 
@@ -8419,6 +8421,10 @@ namespace A257888
 /-- `2*(n+2)*C(2*(n+2), n)` -/
 def P13771497889456221256.Spec : Prop :=
   ∀ n, (P13771497889456221256.a n : ℤ) = A257888 (n + 3)
+
+/-- Found by the tactic `unfold_grind`. -/
+theorem P13771497889456221256.correct : P13771497889456221256.Spec := by
+  sequence_tactic Tactics.unfold_grind [A257888] [A257888.P13771497889456221256.a, A257888.P10724858613544846697.a] []
 
 end A257888
 

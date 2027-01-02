@@ -1969,7 +1969,7 @@ end A313810.P7102779298782481547
 /-!
 # A313811: Coordination sequence Gal.6.649.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313811, the canonical program `A313811.P15472108025893280203` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313811 has offset 0).
+The programs for A313811, the canonical program `A313811.P15472108025893280203` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313811 has offset 0).
 
 The definition of A313811 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2308 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1978,7 +1978,7 @@ The definition of A313811 is `conjectured`: the Lean definition is a formula tha
 
 `2*A313780(n)-A313738(n)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A313811
@@ -2065,7 +2065,7 @@ end A313811
 /-!
 # A313812: Coordination sequence Gal.5.310.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313812, the canonical program `A313812.P6628673086175508618` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313812 has offset 0).
+The programs for A313812, the canonical program `A313812.P6628673086175508618` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313812 has offset 0).
 
 The definition of A313812 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2277 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2143,7 +2143,7 @@ end A313812
 
 `A312974(n)+A004525(A004525(n)+n)`
 
-The canonical program, it is in `Seq.B002.C006`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A313812

@@ -6707,21 +6707,6 @@ end A335173.P5557665893617836035
 The programs for A335174, there is no canonical definition to state claims against.
 -/
 
-/-! ## A335174.P2114328677554727668
-
-`A048309(A059922(n))%8`
--/
-
-namespace A335174.P2114328677554727668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A048309 (A059922 n).toNat) 8
-
-end
-
-end A335174.P2114328677554727668
-
 /-! ## A335174.P10691537881807544923
 
 `gcd(A049695(n), A335069(n+1))`

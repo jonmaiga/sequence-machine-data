@@ -4553,20 +4553,20 @@ end A075256.P10457800216553836359
 The programs for A075257, there is no canonical definition to state claims against.
 -/
 
-/-! ## A075257.P15171446475748156530
+/-! ## A075257.P11497569540352252165
 
-`A075256(2*n+1)`
+`A075256(2*(n+1)-1)`
 -/
 
-namespace A075257.P15171446475748156530
+namespace A075257.P11497569540352252165
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A075256 (2 * n + 1)
+  A075256 (2 * (n + 1) - 1)
 
 end
 
-end A075257.P15171446475748156530
+end A075257.P11497569540352252165
 
 /-!
 # A075258: Larger terms of the pairs (a < b) in the sequence {a,b}-> {Max[{a,b}]-Min[{a,b}],k*Min[{a,b}]} with k=3 and the first pair {a=1,b=2}. See A075256.

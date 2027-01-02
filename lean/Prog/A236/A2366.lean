@@ -3410,36 +3410,6 @@ theorem P18296035511399507645.correct : P18296035511399507645.Spec := by
 
 end A236652
 
-/-! ## A236652.P12713954773517618871
-
-`∑[a(n-5)]` with `a(0)=1, a(1)=3, a(2)=5, a(3)=1, a(4)=8`
--/
-
-namespace A236652.P12713954773517618871
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 5, 1, 8] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A236652.P12713954773517618871
-
-namespace A236652
-
-/-- `∑[a(n-5)]` -/
-def P12713954773517618871.Spec : Prop :=
-  ∀ n, (P12713954773517618871.a n : ℤ) = A236652 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P12713954773517618871.correct : P12713954773517618871.Spec := by
-  sequence_tactic Tactics.keepers_merged [A236652] [A236652.P12713954773517618871.f1, A236652.P12713954773517618871.a, A236652.P18296035511399507645.a] []
-
-end A236652
-
 /-! ## A236652.P1573755884742200897
 
 `record[n+1-lcm(2, dr(lcm(2, n)))]`
@@ -3711,36 +3681,6 @@ def P7980281470057301904.Spec : Prop :=
 /-- Found by the tactic `keepers_merged`. -/
 theorem P7980281470057301904.correct : P7980281470057301904.Spec := by
   sequence_tactic Tactics.keepers_merged [A236653] [A236653.P7980281470057301904.a, A236653.P16358387774222037522.a] []
-
-end A236653
-
-/-! ## A236653.P5243061913024165022
-
-`∑[a(n-3)]` with `a(0)=1, a(1)=7, a(2)=2, a(3)=9`
--/
-
-namespace A236653.P5243061913024165022
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 7, 2, 9] fun n f1 =>
-  f1 (n - 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A236653.P5243061913024165022
-
-namespace A236653
-
-/-- `∑[a(n-3)]` -/
-def P5243061913024165022.Spec : Prop :=
-  ∀ n, (P5243061913024165022.a n : ℤ) = A236653 (n + 1)
-
-/-- Found by the tactic `keepers_merged`. -/
-theorem P5243061913024165022.correct : P5243061913024165022.Spec := by
-  sequence_tactic Tactics.keepers_merged [A236653] [A236653.P5243061913024165022.f1, A236653.P5243061913024165022.a, A236653.P16358387774222037522.a] []
 
 end A236653
 

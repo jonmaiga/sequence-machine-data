@@ -14454,20 +14454,20 @@ end A002286.P17361386927057478811
 The programs for A002287, there is no canonical definition to state claims against.
 -/
 
-/-! ## A002287.P15971855256202372020
+/-! ## A002287.P16411070780675174196
 
-`A002470(2*n)`
+`A002470(2*(n+1)-2)`
 -/
 
-namespace A002287.P15971855256202372020
+namespace A002287.P16411070780675174196
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002470 (2 * n)
+  A002470 (2 * (n + 1) - 2)
 
 end
 
-end A002287.P15971855256202372020
+end A002287.P16411070780675174196
 
 /-! ## A002287.P11058966560389829664
 

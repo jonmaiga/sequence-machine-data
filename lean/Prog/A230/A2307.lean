@@ -3211,7 +3211,7 @@ end A230741.P11489188720266151100
 /-!
 # A230745: Odious Loeschian numbers.
 
-The programs for A230745, the canonical program `A230745.P17335340068142128914` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A230745 has offset 1).
+The programs for A230745, the canonical program `A230745.P17335340068142128914` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A230745 has offset 1).
 
 The definition of A230745 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3697 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3246,7 +3246,7 @@ end A230745
 
 `filter[A091855(n+1), A353816(#)]`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A230745
@@ -3511,10 +3511,6 @@ namespace A230745
 /-- `filter[A003159(2*n+1), A353816(#)]` -/
 def P6831093725921571852.Spec : Prop :=
   ∀ n, P6831093725921571852.a n = A230745 (n + 1)
-
-/-- Found by the tactic `offset_window_closers`. -/
-theorem P6831093725921571852.correct : P6831093725921571852.Spec := by
-  sequence_tactic Tactics.offset_window_closers [A230745] [A230745.P6831093725921571852.f1, A230745.P6831093725921571852.a, A230745.P17335340068142128914.f1, A230745.P17335340068142128914.a] []
 
 end A230745
 

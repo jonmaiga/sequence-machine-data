@@ -4347,6 +4347,29 @@ def P2721877443072699701.Spec : Prop :=
 
 end A057353
 
+/-! ## A057353.P10352424419925394945
+
+`n-1-floor(a(n-1)/3)` with `a(0)=0`
+-/
+
+namespace A057353.P10352424419925394945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  (n : ℤ) - 1 - ⌊(a (n - 1) : ℚ) / 3⌋
+
+end
+
+end A057353.P10352424419925394945
+
+namespace A057353
+
+/-- `n-1-floor(a(n-1)/3)` -/
+def P10352424419925394945.Spec : Prop :=
+  ∀ n, P10352424419925394945.a n = A057353 n
+
+end A057353
+
 /-!
 # A057354: a(n) = floor(2*n/5).
 

@@ -7999,21 +7999,6 @@ end A079667
 The programs for A079668, there is no canonical definition to state claims against.
 -/
 
-/-! ## A079668.P12760400474666195516
-
-`A058127(A133675(n+1))%6`
--/
-
-namespace A079668.P12760400474666195516
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A058127 (A133675 (n + 1)).toNat) 6
-
-end
-
-end A079668.P12760400474666195516
-
 /-! ## A079668.P1287189704194612685
 
 `sqrt(and(A121460(3*(n+1)), A121513(3*(n+1))))`
