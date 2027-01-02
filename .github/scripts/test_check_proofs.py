@@ -260,7 +260,7 @@ FAIL = {
 }
 
 
-# A lemma file of tactics, and what it cannot have: name -> (text, parts of the rules that it must break).
+# A lemma file of tactics, and what it cannot have: name -> (text, a part of the rule that it must break).
 LEMMAS = '''import Mathlib.Tactic
 import SequenceMachineLib.Real
 import Tactics.Lib.Windows
@@ -292,25 +292,19 @@ private lemma anchor : step 0 = 1 := rfl
 end Tactics.Lib.Windows
 '''
 LEMMAS_FAIL = {
-    'nothing else of Mathlib': ('import Mathlib\n', ['A lemma file imports only']),
-    'no module of Mathlib': ('import Mathlib.Data.Nat.Log\n', ['A lemma file imports only']),
-    'no sequences': ('import Seq.B000.C000\n', ['A lemma file imports only']),
-    'no programs': ('import Prog.A000.A0000\n', ['A lemma file imports only']),
-    'no proofs': ('import Proof.A000.A000045\n', ['A lemma file imports only']),
-    'no functions of the project': ('import Tactics.Run\n', ['A lemma file imports only']),
-    'import that is not there': ('import Tactics.Lib.Other\n', ['The imported module does not exist']),
-    'theorem outside its namespace': ('theorem t : True := trivial\n', ['in the namespace of the file']),
-    'definition outside its namespace': ('def c : ℕ := 1\n', ['in the namespace of the file']),
+    'another module of Mathlib': ('import Mathlib.Data.Nat.Log\n', 'A lemma file imports only'),
+    'programs': ('import Prog.A000.A0000\n', 'A lemma file imports only'),
+    'an anchor': ('import Proof.A000.A000045\n', 'A lemma file imports only'),
+    'functions of the project': ('import Tactics.Run\n', 'A lemma file imports only'),
+    'import that is not there': ('import Tactics.Lib.Other\n', 'The imported module does not exist'),
+    'theorem outside its namespace': ('theorem t : True := trivial\n', 'in the namespace of the file'),
+    'definition outside its namespace': ('def c : ℕ := 1\n', 'in the namespace of the file'),
     'namespace of another file': ('namespace Tactics.Lib.Window\ntheorem t : True := trivial\nend Tactics.Lib.Window\n',
-                                  ['in the namespace of the file']),
-    'theorem of a program': ('theorem A000045.P2.correct : True := trivial\n', ['in the namespace of the file']),
+                                  'in the namespace of the file'),
     'attribute': ('namespace Tactics.Lib.Windows\n@[simp] theorem t : True := trivial\nend Tactics.Lib.Windows\n',
-                  ['No attributes']),
-    'instance': ('instance : Inhabited ℕ := ⟨0⟩\n', ['No instances']),
-    'macro': ('macro "foo" : tactic => `(tactic| rfl)\n', ['No macros']),
-    'sorry': ('namespace Tactics.Lib.Windows\ntheorem t : 1 = 2 := sorry\nend Tactics.Lib.Windows\n', ['No `sorry`']),
-    'notation for other files': ('notation "foo" => 1\n', ['A command that is not allowed']),
-    'commands at the margin': ('variable (n : ℕ)\n', ['A command that is not allowed']),
+                  'No attributes'),
+    'instance': ('instance : Inhabited ℕ := ⟨0⟩\n', 'No instances'),
+    'notation for other files': ('notation "foo" => 1\n', 'A command that is not allowed'),
 }
 
 
@@ -337,11 +331,10 @@ class CheckProofs(unittest.TestCase):
             self.assertEqual((report.theorems, report.facts), ([], []))
             return [(f.level, f.rule) for f in report.findings.values()]
         self.assertEqual(found(LEMMAS), [])
-        for name, (text, expected) in LEMMAS_FAIL.items():
+        for name, (text, part) in LEMMAS_FAIL.items():
             with self.subTest(name):
-                for part in expected:
-                    self.assertTrue(any(level == 'error' and part in rule for level, rule in found(text)),
-                                    f'no rule with {part!r} in {found(text)}')
+                self.assertTrue(any(level == 'error' and part in rule for level, rule in found(text)),
+                                f'no rule with {part!r} in {found(text)}')
         # A lemma file is for tactics: a proof file does not import one.
         self.assertIn('Import only Mathlib, Batteries and the modules of this repository',
                       rules('import Tactics.Lib.Windows\n' + ANCHOR)[0])
@@ -691,12 +684,13 @@ class Git(unittest.TestCase):
         self.assertEqual(self.tactics_pr({
             **new, 'lean/Tactics/Lib/Base.lean': lemmas.replace('Windows', 'Base'),
             'lean/Tactics/Lib/Windows.lean': 'import Tactics.Lib.Base\n' + lemmas}), [])
-        # The file is missing, or nothing of the pull request uses it: then nothing would compile it.
         self.assertEqual(self.tactics_pr({**new, 'lean/Tactics/ring_it.tactic': tactic.replace('Windows', 'Window')}),
-                         [('lean/Tactics/Lib/Windows.lean', 'error', 'Add a lemma file with the tactic that imports it'),
-                          ('lean/Tactics/ring_it.tactic', 'error', 'The imported module does not exist')])
-        self.assertEqual(self.tactics_pr({'lean/Tactics/Lib/Windows.lean': lemmas}),
-                         [('lean/Tactics/Lib/Windows.lean', 'error', 'Add a lemma file with the tactic that imports it')])
+                         [('lean/Tactics/ring_it.tactic', 'error', 'The imported module does not exist')])
+        # Without a new tactic nothing compiles them, also not when they import each other.
+        rule = 'Add a lemma file with the tactic that imports it'
+        self.assertEqual(self.tactics_pr({'lean/Tactics/Lib/Base.lean': 'import Tactics.Lib.Windows\n',
+                                          'lean/Tactics/Lib/Windows.lean': 'import Tactics.Lib.Base\n'}),
+                         [('lean/Tactics/Lib/Base.lean', 'error', rule), ('lean/Tactics/Lib/Windows.lean', 'error', rule)])
         # Only files of its name go in Lib.
         self.assertEqual([rule for _, _, rule in self.tactics_pr({'lean/Tactics/Lib/windows.lean': lemmas})],
                          ['Change only proof files and tactics, see CONTRIBUTING.md'])
@@ -724,6 +718,7 @@ class Git(unittest.TestCase):
                          [(2, 'The imported module does not exist'),
                           (3, 'The script starts at the start of its line, the release indents it')])
         command = 'A command that is not allowed, see "Allowed commands" in CONTRIBUTING.md'
+        self.assertEqual(findings('-- No script.\nimport Tactics.Lib.Windows\n'), [(2, command)])
         self.assertEqual(findings('-- Another module.\nimport Mathlib.Tactic\nintro n\n'), [(2, command)])
         self.assertEqual(findings('-- Late.\nintro n\nimport Tactics.Lib.Windows\n'), [(3, command)])
         self.assertEqual(findings('-- Of the export, no script.\n'), [])

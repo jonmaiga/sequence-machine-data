@@ -168,7 +168,8 @@ def main():
         sys.exit(1)
     if not report.tactics:
         sys.exit(f'{args.tactic} is not a tactic, it is lean/Tactics/<name>.tactic.')
-    path, _, script, lemmas = report.tactics[0]
+    path, _, script = report.tactics[0]
+    lemmas, script = check_proofs.split_lemmas(script)
     uses_references = '{references}' in script
     function, function_lines = script_function(check_proofs.TACTIC_PATH.search(path).group(1), script)
     lake = os.environ.get('LAKE', 'lake')
